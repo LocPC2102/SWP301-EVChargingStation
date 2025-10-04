@@ -1,0 +1,105 @@
+package dto;
+
+import java.util.List;
+
+public class StationDTO {
+
+    private String stationId;  
+    private String name;
+    private String address;
+    private double latitude;
+    private double longitude;
+    private String status;
+    private String connectorSummary;
+    private List<ConnectorDTO> connectors;
+
+    public StationDTO(String stationId, String name, String address,
+            double latitude, double longitude, List<ConnectorDTO> connectors) {
+        this.stationId = stationId;
+        this.name = name;
+        this.address = address;
+        this.latitude = latitude;
+        this.longitude = longitude;
+        this.connectors = connectors;
+    }
+
+    // getters & setters
+    public String getStationId() {
+        return stationId;
+    }
+
+    public void setStationId(String stationId) {
+        this.stationId = stationId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getConnectorSummary() {
+        return connectorSummary;
+    }
+
+    public void setConnectorSummary(String connectorSummary) {
+        this.connectorSummary = connectorSummary;
+    }
+
+    public List<ConnectorDTO> getConnectors() {
+        return connectors;
+    }
+
+    public void setConnectors(List<ConnectorDTO> connectors) {
+        this.connectors = connectors;
+    }
+
+    @Override
+    public String toString() {
+        return "StationDTO{"
+                + "stationId='" + stationId + '\''
+                + ", name='" + name + '\''
+                + ", address='" + address + '\''
+                + ", latitude=" + latitude
+                + ", longitude=" + longitude
+                + ", status='" + status + '\''
+                + ", connectorSummary='" + connectorSummary + '\''
+                + ", connectors=" + connectors
+                + '}';
+    }
+
+}

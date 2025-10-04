@@ -1,0 +1,861 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/services.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:12 GMT -->
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Services – Evgrid Demo1 HTML Template</title>
+        <meta name="robots" content="noindex, follow">
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <!-- Favicon -->
+        <link rel="shortcut icon" type="image/x-icon" href="images/fevicon.png">
+        <!-- CSS
+           ============================================ -->
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <!-- Fontawesome -->
+        <link rel="stylesheet" href="css/fontawesome.css">
+        <!-- Flaticon -->
+        <link rel="stylesheet" href="css/flaticon.css">
+        <!-- Base Icons -->
+        <link rel="stylesheet" href="css/pbminfotech-base-icons.css">
+        <!-- Themify Icons -->
+        <link rel="stylesheet" href="css/themify-icons.css">
+        <!-- Slick -->
+        <link rel="stylesheet" href="css/swiper.min.css">
+        <!-- Magnific -->
+        <link rel="stylesheet" href="css/magnific-popup.css">
+        <!-- AOS -->
+        <link rel="stylesheet" href="css/aos.css">
+        <!-- Shortcode CSS -->
+        <link rel="stylesheet" href="css/shortcode.css">
+        <!-- Base CSS -->
+        <link rel="stylesheet" href="css/base.css">
+        <!-- Style CSS -->
+        <link rel="stylesheet" href="css/style.css">
+        <!-- Responsive CSS -->
+        <link rel="stylesheet" href="css/responsive.css">
+        
+        <!-- Custom Avatar Dropdown CSS -->
+        <style>
+            .pbmit-header-avatar-dropdown {
+                position: relative;
+                margin-left: 15px;
+            }
+
+            .pbmit-avatar-wrapper {
+                position: relative;
+            }
+
+            .pbmit-avatar-trigger {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .pbmit-avatar-trigger:hover {
+                opacity: 0.8;
+            }
+
+            .pbmit-avatar-trigger i {
+                margin-left: 8px;
+                font-size: 12px;
+                color: #fff;
+                transition: transform 0.3s ease;
+            }
+
+            .pbmit-avatar-trigger.active i {
+                transform: rotate(180deg);
+            }
+
+            .pbmit-dropdown-menu {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: #fff;
+                border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+                min-width: 280px;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all 0.3s ease;
+                z-index: 1000;
+                margin-top: 10px;
+                overflow: hidden;
+            }
+
+            .pbmit-dropdown-menu.show {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .pbmit-dropdown-header {
+                padding: 20px;
+                background: #f8f9fa;
+                border-bottom: 1px solid #e9ecef;
+            }
+
+            .pbmit-user-info {
+                display: flex;
+                align-items: center;
+            }
+
+            .pbmit-user-avatar {
+                margin-right: 12px;
+            }
+
+            .pbmit-user-details h4 {
+                margin: 0 0 4px 0;
+                font-size: 16px;
+                font-weight: 600;
+                color: #2c3e50;
+            }
+
+            .pbmit-user-details p {
+                margin: 0;
+                font-size: 14px;
+                color: #6c757d;
+            }
+
+            .pbmit-dropdown-divider {
+                height: 1px;
+                background: #e9ecef;
+                margin: 0;
+            }
+
+            .pbmit-dropdown-body {
+                padding: 8px 0;
+            }
+
+            .pbmit-dropdown-footer {
+                padding: 8px 0;
+            }
+
+            .pbmit-dropdown-item {
+                display: flex;
+                align-items: center;
+                padding: 12px 20px;
+                color: #495057;
+                text-decoration: none;
+                transition: all 0.2s ease;
+                font-size: 14px;
+            }
+
+            .pbmit-dropdown-item:hover {
+                background: #f8f9fa;
+                color: #2c3e50;
+            }
+
+            .pbmit-dropdown-item i {
+                margin-right: 12px;
+                font-size: 16px;
+                width: 20px;
+                text-align: center;
+            }
+
+            .pbmit-dropdown-item.pbmit-logout {
+                color: #dc3545;
+            }
+
+            .pbmit-dropdown-item.pbmit-logout:hover {
+                background: #f8d7da;
+                color: #721c24;
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                .pbmit-dropdown-menu {
+                    right: -50px;
+                    min-width: 250px;
+                }
+            }
+        </style>
+    </head>
+
+    <body class="pbmit-bg-color-light">
+        <!-- Page Wrapper -->
+        <div class="page-wrapper pbmit-bg-color-light">
+
+            <!-- Header Main Area -->
+            <header class="site-header header-style-1">
+                <div class="pbmit-header-overlay">
+                    <div class="site-header-menu">
+                        <div class="container-fluid">
+                            <div class="pbmit-header-content d-flex justify-content-between align-items-center">
+                                <div class="pbmit-logo-menuarea d-flex justify-content-between align-items-center">
+                                    <div class="site-branding">
+                                        <h1 class="site-title">
+                                            <a href="index-2.html">
+                                                <img class="logo-img" src="images/logo-white.svg" alt="EVgrid">
+                                                <img class="sticky-logo-img" src="images/logo.svg" alt="EVgrid">
+                                            </a>
+                                        </h1>
+                                    </div>
+                                </div>
+                                <div class="site-navigation">
+                                    <nav class="main-menu navbar-expand-xl navbar-light">
+                                        <div class="navbar-header">
+                                            <!-- Toggle Button --> 
+                                            <button class="navbar-toggler" type="button">
+                                                <i class="pbmit-base-icon-menu-1"></i>
+                                            </button>
+                                        </div>
+                                        <div class="pbmit-mobile-menu-bg"></div>
+                                        <div class="collapse navbar-collapse clearfix show" id="pbmit-menu">
+                                            <div class="pbmit-menu-wrap">
+                                                <span class="closepanel">
+                                                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="20.163" height="20.163" viewBox="0 0 26.163 26.163">
+                                                    <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
+                                                    <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
+                                                    </svg>
+                                                </span>
+                                                <ul class="navigation clearfix">
+                                                    <li class="">
+                                                        <a href="index-2.html">Home</a>
+                                                    </li>
+                                                    <li class="dropdown">
+                                                        <a href="about-us.html">About us</a>
+                                                        <ul>
+                                                            <li><a href="our-history.html">Our History</a></li>
+                                                            <li><a href="our-plans.html">Our Plans</a></li>
+                                                            <li><a href="faq.html">Faq</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown active">
+                                                        <a href="services.html">Services</a>
+                                                        <ul>
+                                                            <li class="active"><a href="services.html">Services</a></li>
+                                                            <li><a href="service-details.html">Service Detail</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown">
+                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <ul>
+                                                            <li class="">
+                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown">
+                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <ul>
+                                                            <li class="dropdown">
+                                                                <a href="#">Vietnam blogs</a>
+                                                                <ul>
+                                                                    <li><a href="blog-classic.html">Overview</a></li>
+                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </li>
+                                                            <li class="dropdown">
+                                                                <a href="#">World blogs</a>
+                                                                <ul>
+                                                                    <li><a href="blog-classic.html">Overview</a></li>
+                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </nav>
+                                </div>
+                                <div class="pbmit-right-box d-flex align-items-center">
+                                    <div class="pbmit-right-box d-flex align-items-center">
+                                    <div class="pbmit-header-avatar-dropdown">
+                                        <div class="pbmit-avatar-wrapper">
+                                            <a href="#" class="pbmit-avatar-trigger" title="User Menu">
+                                                <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+                                                <i class="pbmit-base-icon-arrow-down"></i>
+                                            </a>
+                                        </div>
+                                        <div class="pbmit-dropdown-menu">
+                                            <div class="pbmit-dropdown-header">
+                                                <div class="pbmit-user-info">
+                                                    <div class="pbmit-user-avatar">
+                                                        <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                    </div>
+                                                    <div class="pbmit-user-details">
+                                                        <h4 class="pbmit-user-name">Minh béo</h4>
+                                                        <p class="pbmit-user-email">user@example.com</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="pbmit-dropdown-divider"></div>
+                                            <div class="pbmit-dropdown-body">
+                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
+                                                    <i class="pbmit-base-icon-user-3"></i>
+                                                    <span>Profile manage</span>
+                                                </a>
+                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
+                                                    <i class="pbmit-base-icon-settings"></i>
+                                                    <span>Settings</span>
+                                                </a>
+                                            </div>
+                                            <div class="pbmit-dropdown-divider"></div>
+                                            <div class="pbmit-dropdown-footer">
+                                                <a href="#" class="pbmit-dropdown-item pbmit-logout">
+                                                    <i class="pbmit-base-icon-logout"></i>
+                                                    <span>Logout</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="pbmit-header-search-btn">
+                                        <a href="#" title="Search">
+                                            <i class="pbmit-base-icon-search-1"></i>
+                                        </a>
+                                    </div>
+                                    <div class="pbmit-button-box-second">
+                                        <a class="pbmit-btn " href="#">
+                                            <span class="pbmit-button-text">Find Station</span>	
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                </span>
+                                            </span>
+                                        </a>
+                                        <div class="pbmit-sticky-corner  pbmit-top-right-corner">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M20 20V0C20 16 16 20 0 20H20Z" fill="red"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="pbmit-sticky-corner pbmit-bottom-left-corner">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Header Main Area End Here -->
+
+            <!-- Title Bar -->
+            <div class="pbmit-title-bar-wrapper">
+                <div class="container">
+                    <div class="pbmit-title-bar-content">
+                        <div class="pbmit-title-bar-content-inner">
+                            <div class="pbmit-tbar">
+                                <div class="pbmit-tbar-inner container">
+                                    <h1 class="pbmit-tbar-title">Services</h1>
+                                </div>
+                            </div>
+                            <div class="pbmit-breadcrumb">
+                                <div class="pbmit-breadcrumb-inner">
+                                    <span>
+                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/index-2.html" class="home"><span>Evgrid</span></a>
+                                    </span>
+                                    <span class="sep">
+                                        <i class="pbmit-base-icon-angle-right"></i>
+                                    </span>
+                                    <span><span class="post-root post post-post current-item"> Services</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Title Bar End-->
+
+            <div class="page-content">
+
+                <!-- Services Start -->
+                <section class="section-xl pbmit-column-three">
+                    <div class="container">
+                        <div class="row pbmit-element-posts-wrapper">
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.html" rel="tag">Charging</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.html">Home Charging</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Home is Most popular location to charge an EV, with more than 64% of
+                                                        current EV</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-charging-station"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.html" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.html"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html" rel="tag">Corporate</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html">Residential Premises</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Connect your residential charging station to 100% renewable energy
+                                                        with solar panel</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-electric-car"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.html" rel="tag">Eco Fuel</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.html">Retail & Hospitality</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Retailers and hotels are expand their EV infrastructure to meet
+                                                        customer expectations</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.html" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.html"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.html" rel="tag">Electric</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.html">Commercial Area</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Future Of Electric Commercial Vehicles to be a clean alternative to
+                                                        fossil fuel vehicles</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-renewable-energy"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.html" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.html"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.html" rel="tag">EV Cars</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.html">Public Stations</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Public charging stations make EVs more convenient, Although the
+                                                        majority of EV owners charge at home</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-electricity"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.html" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.html"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.html" rel="tag">Ev Station</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.html">E-Commerce</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>E-commerce is one of the earliest adopters of EVs industry reports
+                                                        indicate that 15-20% of last mile</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-socket"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.html" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.html"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.html" rel="tag">Solar Energy</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.html">Ev Component</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Electric vehicles consists of an electric motor that is powered by a
+                                                        battery pack</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-ev"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.html" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.html"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.html" rel="tag">Corporate</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.html">Potential Buyers</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>As automakers attempt to find the most profitable strategy for
+                                                        providing extra features</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-map"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.html" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.html"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.html" rel="tag">Electric</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.html">Component Battery</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Some minerals make up intricate parts within the cell to ensure the
+                                                        flow of electrical current</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-fast-charge"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.html" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.html"></a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+                <!-- Services end -->
+
+            </div>
+
+            <!-- footer -->
+            <footer class="site-footer"></footer>
+            <script>
+                fetch('footer.html')
+                        .then(response => response.text())
+                        .then(data => {
+                            document.querySelector('.site-footer').innerHTML = data;
+                        })
+                        .catch(error => console.error('Error loading footer:', error));
+            </script>
+            <!-- footer End -->
+
+        </div>
+        <!-- Page Wrapper End -->
+
+        <!-- Search Box Start Here -->
+        <div class="pbmit-search-overlay">
+            <div class="pbmit-icon-close">
+                <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="28.163" height="28.163"
+                     viewBox="0 0 26.163 26.163">
+                <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
+                <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
+                </svg>
+            </div>
+            <div class="pbmit-search-outer">
+                <form class="pbmit-site-searchform">
+                    <input type="search" class="form-control field searchform-s" name="s" placeholder="Search …">
+                    <button type="submit"></button>
+                </form>
+            </div>
+        </div>
+        <!-- Search Box End Here -->
+
+        <!-- Scroll To Top -->
+        <div class="pbmit-progress-wrap">
+            <svg class="pbmit-progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"></path>
+            </svg>
+        </div>
+        <!-- Scroll To Top End -->
+
+        <!-- JS
+        ============================================ -->
+        <!-- jQuery JS -->
+        <script src="js/jquery.min.js"></script>
+        <!-- Popper JS -->
+        <script src="js/popper.min.js"></script>
+        <!-- Bootstrap JS -->
+        <script src="js/bootstrap.min.js"></script>
+        <!-- jquery Waypoints JS -->
+        <script src="js/jquery.waypoints.min.js"></script>
+        <!-- jquery Appear JS -->
+        <script src="js/jquery.appear.js"></script>
+        <!-- Numinate JS -->
+        <script src="js/numinate.min.js"></script>
+        <!-- Slick JS -->
+        <script src="js/swiper.min.js"></script>
+        <!-- Magnific JS -->
+        <script src="js/jquery.magnific-popup.min.js"></script>
+        <!-- Circle Progress JS -->
+        <script src="js/circle-progress.js"></script>
+        <!-- countdown JS -->
+        <script src="js/jquery.countdown.min.js"></script>
+        <!-- AOS -->
+        <script src="js/aos.js"></script>
+        <!-- Circle Progres -->
+        <script src='js/circle-progress.min.js'></script>
+        <!-- GSAP -->
+        <script src='js/gsap.js'></script>
+        <!-- Scroll Trigger -->
+        <script src='js/ScrollTrigger.js'></script>
+        <!-- Split Text -->
+        <script src='js/SplitText.js'></script>
+        <!-- Magnetic -->
+        <script src='js/magnetic.js'></script>
+        <!-- Masonry JS -->
+        <script src="js/masonry.min.js"></script>
+        <!-- GSAP Animation -->
+        <script src='js/gsap-animation.js'></script>
+        <!-- Theia Sticky -->
+        <script src='js/theia-sticky-sidebar.js'></script>
+        <!-- Scripts JS -->
+        <script src="js/scripts.js"></script>
+
+        <script>(function () {
+                        function c() {
+                            var b = a.contentDocument || a.contentWindow.document; if (b) {
+                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094ca64d27fd02',t:'MTc1ODExOTQwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                                b.getElementsByTagName('head')[0].appendChild(d)
+                            }
+                        }
+                        if (document.body) {
+                            var a = document.createElement('iframe');
+                            a.height = 1;
+                            a.width = 1;
+                            a.style.position = 'absolute';
+                            a.style.top = 0;
+                            a.style.left = 0;
+                            a.style.border = 'none';
+                            a.style.visibility = 'hidden';
+                            document.body.appendChild(a);
+                            if ('loading' !== document.readyState)
+                                c();
+                            else if (window.addEventListener)
+                                document.addEventListener('DOMContentLoaded', c);
+                            else {
+                                var e = document.onreadystatechange || function () { };
+                                document.onreadystatechange = function (b) {
+                                    e(b);
+                                    'loading' !== document.readyState && (document.onreadystatechange = e, c())
+                                }
+                            }
+                        }
+                    })();</script>
+        <script defer
+                src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
+                integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
+                data-cf-beacon='{"rayId":"98094ca64d27fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
+        crossorigin="anonymous"></script>
+        <!-- Avatar Dropdown JavaScript -->
+        <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        const avatarTrigger = document.querySelector('.pbmit-avatar-trigger');
+                        const dropdownMenu = document.querySelector('.pbmit-dropdown-menu');
+
+                        if (avatarTrigger && dropdownMenu) {
+                            // Toggle dropdown on click
+                            avatarTrigger.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+
+                                // Toggle dropdown
+                                dropdownMenu.classList.toggle('show');
+                                avatarTrigger.classList.toggle('active');
+                            });
+
+                            // Close dropdown when clicking outside
+                            document.addEventListener('click', function (e) {
+                                if (!avatarTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                                    dropdownMenu.classList.remove('show');
+                                    avatarTrigger.classList.remove('active');
+                                }
+                            });
+
+                            // Close dropdown on escape key
+                            document.addEventListener('keydown', function (e) {
+                                if (e.key === 'Escape') {
+                                    dropdownMenu.classList.remove('show');
+                                    avatarTrigger.classList.remove('active');
+                                }
+                            });
+
+                            // Handle dropdown item clicks
+                            const dropdownItems = document.querySelectorAll('.pbmit-dropdown-item');
+                            dropdownItems.forEach(function (item) {
+                                item.addEventListener('click', function (e) {
+                                    // Add your custom logic here for each menu item
+                                    const itemText = this.querySelector('span').textContent;
+
+                                    switch (itemText) {
+                                        case 'Xem thông tin tài khoản':
+                                            console.log('Navigate to account info');
+                                            // window.location.href = 'account-info.html';
+                                            break;
+                                        case 'Hồ sơ driver':
+                                            console.log('Navigate to driver profile');
+                                            // window.location.href = 'driver-profile.html';
+                                            break;
+                                        case 'Cài đặt':
+                                            console.log('Navigate to settings');
+                                            // window.location.href = 'settings.html';
+                                            break;
+                                        case 'Trợ giúp':
+                                            console.log('Navigate to help');
+                                            // window.location.href = 'help.html';
+                                            break;
+                                        case 'Đăng xuất':
+                                            console.log('Logout user');
+                                            // Add logout logic here
+                                            // window.location.href = 'logout.html';
+                                            break;
+                                    }
+
+                                    // Close dropdown after click
+                                    dropdownMenu.classList.remove('show');
+                                    avatarTrigger.classList.remove('active');
+                                });
+                            });
+                        }
+                    });
+        </script>
+    </body>
+
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/services.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+
+</html>

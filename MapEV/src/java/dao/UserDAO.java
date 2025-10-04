@@ -1,0 +1,324 @@
+package dao;
+
+import dto.User;
+import utils.DBUtils;
+import java.sql.*;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+
+public class UserDAO {
+
+    private String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(password.getBytes());
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : hash) {
+                String hex = Integer.toHexString(0xff & b);
+                if (hex.length() == 1) {
+                    hexString.append('0');
+                }
+                hexString.append(hex);
+            }
+            return hexString.toString();
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public boolean registerUser(User user) throws Exception {
+    String sql = "INSERT INTO Users (FullName, Email, PhoneNumber, PasswordHash) " +
+             "VALUES (?, ?, ?, ?)";
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            // Hash the password before storing
+            String hashedPassword = hashPassword(user.getPasswordHash());
+            if (hashedPassword == null) {
+                throw new Exception("Error hashing password");
+            }
+
+            ps.setNString(1, user.getFullName()); // Sử dụng setNString cho Unicode
+            ps.setString(2, user.getEmail());
+            ps.setString(3, user.getPhoneNumber());
+            ps.setString(4, hashedPassword);
+            
+            int result = ps.executeUpdate();
+            if (result > 0) {
+                ResultSet rs = ps.getGeneratedKeys();
+                if (rs.next()) {
+                    user.setUserId(rs.getString(1));
+                }
+                return true;
+            }
+            return false;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            if (e.getMessage().contains("duplicate")) {
+                if (e.getMessage().toLowerCase().contains("email")) {
+                    throw new Exception("Email đã được sử dụng", e);
+                } else if (e.getMessage().toLowerCase().contains("phone")) {
+                    throw new Exception("Số điện thoại đã được sử dụng", e);
+                }
+            }
+            throw new Exception("Error registering user: " + e.getMessage(), e);
+        }
+    }
+
+    public User loginUser(String email, String password) throws Exception {
+        String sql = "SELECT * FROM Users WHERE Email = ? AND PasswordHash = ?";
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            String hashedPassword = hashPassword(password);
+            if (hashedPassword == null) {
+                throw new Exception("Error hashing password");
+            }
+
+            ps.setString(1, email);
+            ps.setString(2, hashedPassword);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                // Nếu tài khoản là tài khoản social, không cho phép đăng nhập bằng password
+                if (rs.getString("GoogleId") != null || rs.getString("FacebookId") != null) {
+                    System.out.println("❌ Login failed: This is a social account");
+                    return null;
+                }
+                System.out.println("✅ Login successful: " + email);
+                return mapResultSetToUser(rs);
+            } else {
+                System.out.println("❌ Login failed: " + email);
+            }
+
+        } catch (SQLException e) {
+            System.out.println("❌ Login error: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Database error during login", e);
+        }
+
+        return null;
+    }
+
+    public User findOrCreateSocialUser(String socialId, String providerName, String email, String fullName, String avatarUrl) throws Exception {
+    System.out.println("👤 Processing social login for user: " + fullName);
+    System.out.println("[DEBUG] SocialId: " + socialId + ", Provider: " + providerName + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
+    System.out.println("[CHECK UNICODE] FullName from Google: " + fullName);
+        // First, check if user exists by social ID
+        String checkBySocialSql = "SELECT * FROM Users WHERE " + 
+                        ("Google".equals(providerName) ? "GoogleId = ?" : "FacebookId = ?");
+        // Then, check if email exists
+        String checkByEmailSql = "SELECT * FROM Users WHERE Email = ?";
+        // Insert new user
+        String insertSql = "INSERT INTO Users (FullName, Email, PhoneNumber, GoogleId, FacebookId, AvatarUrl) " +
+                           "VALUES (?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement checkBySocialPs = conn.prepareStatement(checkBySocialSql);
+             PreparedStatement checkByEmailPs = conn.prepareStatement(checkByEmailSql);
+             PreparedStatement insertPs = conn.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
+
+            // Check if user exists by social ID
+            checkBySocialPs.setString(1, socialId);
+            ResultSet rs = checkBySocialPs.executeQuery();
+            if (rs.next()) {
+                // Update avatar URL if it has changed
+                if (avatarUrl != null && !avatarUrl.equals(rs.getString("AvatarUrl"))) {
+                    updateUserAvatar(rs.getString("UserId"), avatarUrl);
+                }
+                return mapResultSetToUser(rs);
+            }
+
+            // Check if email exists
+            if (email != null) {
+                checkByEmailPs.setString(1, email);
+                rs = checkByEmailPs.executeQuery();
+                if (rs.next()) {
+                    User existingUser = mapResultSetToUser(rs);
+                    // Nếu tài khoản đã có GoogleId hoặc FacebookId khác
+                    if (("Google".equals(providerName) && existingUser.getFacebookId() != null) ||
+                        ("Facebook".equals(providerName) && existingUser.getGoogleId() != null)) {
+                        throw new Exception("This email is already linked to another social account");
+                    }
+                    
+                    // Cập nhật GoogleId hoặc FacebookId cho tài khoản hiện có
+                    String updateSql = "UPDATE Users SET " +
+                                    ("Google".equals(providerName) ? "GoogleId" : "FacebookId") +
+                                    " = ?, AvatarUrl = COALESCE(?, AvatarUrl), UpdatedAt = GETDATE() WHERE Email = ?";
+                    try (PreparedStatement updatePs = conn.prepareStatement(updateSql)) {
+                        updatePs.setString(1, socialId);
+                        updatePs.setString(2, avatarUrl);
+                        updatePs.setString(3, email);
+                        updatePs.executeUpdate();
+                        return getUserByEmail(email);
+                    }
+                }
+            }
+
+            // Insert new user if no existing account found
+            insertPs.setNString(1, fullName); // Sử dụng setNString cho Unicode
+            insertPs.setString(2, email);
+            // Generate a temporary phone number for social login users
+            String tempPhone = "SOCIAL" + System.currentTimeMillis();
+            insertPs.setString(3, tempPhone);
+            if ("Google".equals(providerName)) {
+                insertPs.setString(4, socialId);
+                insertPs.setNull(5, Types.VARCHAR);
+            } else {
+                insertPs.setNull(4, Types.VARCHAR);
+                insertPs.setString(5, socialId);
+            }
+            insertPs.setNString(6, avatarUrl);  // Sử dụng setNString cho AvatarUrl
+
+            int result = insertPs.executeUpdate();
+            if (result > 0) {
+                ResultSet generatedKeys = insertPs.getGeneratedKeys();
+                if (generatedKeys.next()) {
+                    User insertedUser = getUserById(generatedKeys.getString(1));
+                    if (insertedUser != null) {
+                        System.out.println("[SUCCESS] Inserted user: " + insertedUser.getFullName());
+                        return insertedUser;
+                    } else {
+                        System.out.println("[ERROR] Inserted user not found by ID!");
+                        // fallback: try get by email
+                        User fallbackUser = getUserByEmail(email);
+                        if (fallbackUser != null) {
+                            System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
+                        }
+                        return fallbackUser;
+                    }
+                } else {
+                    System.out.println("[ERROR] No generated key after insert!");
+                    User fallbackUser = getUserByEmail(email);
+                    if (fallbackUser != null) {
+                        System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
+                    }
+                    return fallbackUser;
+                }
+            } else {
+                System.out.println("[ERROR] Failed to insert social user. FullName: " + fullName + ", Email: " + email + ", SocialId: " + socialId);
+                return null;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error finding or creating social user: " + e.getMessage(), e);
+        }
+    }
+
+    private void updateUserAvatar(String userId, String avatarUrl) throws Exception {
+        String sql = "UPDATE Users SET AvatarUrl = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setNString(1, avatarUrl);
+            ps.setString(2, userId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new Exception("Error updating user avatar", e);
+        }
+    }
+
+    public User getUserByEmail(String email) throws Exception {
+        String sql = "SELECT * FROM Users WHERE Email = ?";
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return mapResultSetToUser(rs);
+            }
+            return null;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error retrieving user by email", e);
+        }
+    }
+
+    private User getUserById(String userId) throws Exception {
+        String sql = "SELECT * FROM Users WHERE UserId = ?";
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return mapResultSetToUser(rs);
+            }
+            return null;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error retrieving user by ID", e);
+        }
+    }
+
+    private User mapResultSetToUser(ResultSet rs) throws SQLException {
+        User user = new User();
+        user.setUserId(rs.getString("UserId"));
+        user.setFullName(rs.getNString("FullName"));
+        user.setEmail(rs.getString("Email"));
+        user.setPhoneNumber(rs.getString("PhoneNumber"));
+        user.setPasswordHash(rs.getString("PasswordHash"));
+        user.setRole(rs.getString("Role"));
+        user.setStatus(rs.getString("Status"));
+        user.setTotalKWhConsumed(rs.getDouble("TotalKWhConsumed"));
+        user.setLifetimeSpending(rs.getDouble("LifetimeSpending"));
+        user.setWalletBalance(rs.getDouble("WalletBalance"));
+        user.setGoogleId(rs.getString("GoogleId"));
+        user.setFacebookId(rs.getString("FacebookId"));
+        user.setAvatarUrl(rs.getNString("AvatarUrl"));
+        user.setCreatedAt(rs.getTimestamp("CreatedAt"));
+        user.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+        return user;
+    }
+
+    public boolean emailExists(String email) throws Exception {
+        String sql = "SELECT COUNT(*) FROM Users WHERE Email = ?";
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error checking if email exists", e);
+        }
+        return false;
+    }
+
+    public boolean phoneExists(String phone) throws Exception {
+        String sql = "SELECT COUNT(*) FROM Users WHERE PhoneNumber = ?";
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, phone);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error checking if phone number exists", e);
+        }
+        return false;
+    }
+
+    public boolean updatePassword(String email, String newPassword) throws Exception {
+        String sql = "UPDATE Users SET PasswordHash = ?, UpdatedAt = GETDATE() WHERE Email = ?";
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, hashPassword(newPassword));
+            ps.setString(2, email);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error updating password", e);
+        }
+    }
+}
