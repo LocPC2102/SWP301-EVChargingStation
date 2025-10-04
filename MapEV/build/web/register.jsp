@@ -98,7 +98,7 @@
                 </div>
                 
                 <div class="text-center mt-3">
-                    <a href="index.html" class="text-white text-decoration-none">
+                    <a href="login-page.html" class="text-white text-decoration-none">
                         <i class="fas fa-arrow-left"></i> Quay lại trang chủ
                     </a>
                 </div>

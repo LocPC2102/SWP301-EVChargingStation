@@ -349,7 +349,7 @@
     </head>
     <body>
         <div class="back-home">
-            <a href="index.html">
+            <a href="login-page.html">
                 <i class="fas fa-arrow-left"></i> Trang chủ
             </a>
         </div>

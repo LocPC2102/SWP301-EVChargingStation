@@ -9,21 +9,22 @@ public class StationDTO {
     private String address;
     private double latitude;
     private double longitude;
+    private String serviceHours;
     private String status;
     private String connectorSummary;
     private List<ConnectorDTO> connectors;
 
     public StationDTO(String stationId, String name, String address,
-            double latitude, double longitude, List<ConnectorDTO> connectors) {
+            double latitude, double longitude, String serviceHours, List<ConnectorDTO> connectors) {
         this.stationId = stationId;
         this.name = name;
         this.address = address;
         this.latitude = latitude;
         this.longitude = longitude;
+        this.serviceHours = serviceHours;   
         this.connectors = connectors;
     }
-
-    // getters & setters
+    
     public String getStationId() {
         return stationId;
     }
@@ -64,6 +65,14 @@ public class StationDTO {
         this.longitude = longitude;
     }
 
+    public String getServiceHours() {
+        return serviceHours;
+    }
+
+    public void setServiceHours(String serviceHours) {
+        this.serviceHours = serviceHours;
+    }
+
     public String getStatus() {
         return status;
     }
@@ -84,10 +93,11 @@ public class StationDTO {
         return connectors;
     }
 
-    public void setConnectors(List<ConnectorDTO> connectors) {
+    // getters & setters
+    public void setConnectors(List<ConnectorDTO> connectors) {    
         this.connectors = connectors;
     }
-
+   
     @Override
     public String toString() {
         return "StationDTO{"
@@ -96,6 +106,7 @@ public class StationDTO {
                 + ", address='" + address + '\''
                 + ", latitude=" + latitude
                 + ", longitude=" + longitude
+                + ", serviceHours" + serviceHours + '\''
                 + ", status='" + status + '\''
                 + ", connectorSummary='" + connectorSummary + '\''
                 + ", connectors=" + connectors

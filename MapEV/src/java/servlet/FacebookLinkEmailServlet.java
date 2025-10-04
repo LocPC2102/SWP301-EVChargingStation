@@ -35,7 +35,8 @@ public class FacebookLinkEmailServlet extends HttpServlet {
             email = "none";
         }
 
-        if (facebookId == null || facebookId.trim().isEmpty()) {
+    System.out.println("[DEBUG] FacebookLinkEmailServlet received avatarUrl: " + avatarUrl);
+    if (facebookId == null || facebookId.trim().isEmpty()) {
             request.setAttribute("error", "Thiếu thông tin Facebook!");
             request.getRequestDispatcher("/facebook-link-email.jsp").forward(request, response);
             return;
@@ -47,6 +48,7 @@ public class FacebookLinkEmailServlet extends HttpServlet {
             if (user != null) {
                 HttpSession session = request.getSession();
                 session.setAttribute("user", user);
+                System.out.println("[DEBUG] Session user avatar after linking email: " + user.getAvatarUrl());
                 response.sendRedirect("dashboard.jsp");
             } else {
                 request.setAttribute("error", "Liên kết Facebook thất bại!");

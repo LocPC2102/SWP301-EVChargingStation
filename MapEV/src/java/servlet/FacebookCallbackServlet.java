@@ -60,6 +60,7 @@ public class FacebookCallbackServlet extends HttpServlet {
             String email = userInfo.has("email") ? userInfo.get("email").getAsString() : null;
             String name = userInfo.get("name").getAsString();
             String avatarUrl = getProfilePicture(facebookId, accessToken);
+            System.out.println("[DEBUG] Facebook profile picture URL: " + avatarUrl);
 
             // Nếu không có email, chuyển hướng sang trang nhập email
             if (email == null || email.trim().isEmpty()) {
@@ -101,6 +102,7 @@ public class FacebookCallbackServlet extends HttpServlet {
             User user = userDAO.findOrCreateSocialUser(facebookId, "Facebook", email, name, avatarUrl);
             HttpSession session = request.getSession();
             session.setAttribute("user", user);
+            System.out.println("[DEBUG] Session user avatar after Facebook login: " + (user != null ? user.getAvatarUrl() : "<null-user>"));
             response.sendRedirect("dashboard.jsp");
         } catch (Exception e) {
             e.printStackTrace();

@@ -114,7 +114,7 @@
                 <% } %>
                 
                 <div class="text-center mt-4">
-                    <a href="index.html" class="btn btn-primary">
+                    <a href="login-page.html" class="btn btn-primary">
                         <i class="fas fa-arrow-left"></i> Quay lại trang Login
                     </a>
                     <a href="#" onclick="logout()" class="btn btn-secondary ms-2">
@@ -136,7 +136,7 @@
                 <div class="alert alert-danger" role="alert">
                     <h4 class="alert-heading">Lỗi!</h4>
                     <p>Không tìm thấy thông tin người dùng trong session.</p>
-                    <a href="index.html" class="btn btn-primary">Đăng nhập lại</a>
+                    <a href="login-page.html" class="btn btn-primary">Đăng nhập lại</a>
                 </div>
                 <%
                     }

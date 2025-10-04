@@ -7,6 +7,7 @@ import java.io.IOException;
 
 @WebServlet(name = "MainController", urlPatterns = {"/MainController"})
 public class MainController extends HttpServlet {
+
     private static final String WELCOME_PAGE = "welcome.jsp";
     private static final String MAP_PAGE = "map.jsp";
 
@@ -30,6 +31,16 @@ public class MainController extends HttpServlet {
             String action = request.getParameter("action");
             if ("findStation".equals(action)) {
                 url = MAP_PAGE;   // chuyển đến map.jsp
+            } else if (action.equalsIgnoreCase("updateUserInfo")) {
+                url = "UpdateController";
+            }else if (action.equalsIgnoreCase("logout")) {
+                url = "LogoutController";
+            }else if (action.equalsIgnoreCase("login")) {
+                url = "LoginServlet";
+            }else if (action.equalsIgnoreCase("register")) {
+                url = "RegisterServlet";
+            }else if (action.equalsIgnoreCase("forgotPassword")) {
+                url = "ForgotPasswordServlet";
             }
         } catch (Exception e) {
             log("Error at MainController: " + e.toString());
@@ -38,4 +49,3 @@ public class MainController extends HttpServlet {
         }
     }
 }
-

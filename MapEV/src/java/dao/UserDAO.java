@@ -28,11 +28,10 @@ public class UserDAO {
     }
 
     public boolean registerUser(User user) throws Exception {
-    String sql = "INSERT INTO Users (FullName, Email, PhoneNumber, PasswordHash) " +
-             "VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO Users (FullName, Email, PhoneNumber, PasswordHash) "
+                + "VALUES (?, ?, ?, ?)";
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             // Hash the password before storing
             String hashedPassword = hashPassword(user.getPasswordHash());
             if (hashedPassword == null) {
@@ -43,7 +42,7 @@ public class UserDAO {
             ps.setString(2, user.getEmail());
             ps.setString(3, user.getPhoneNumber());
             ps.setString(4, hashedPassword);
-            
+
             int result = ps.executeUpdate();
             if (result > 0) {
                 ResultSet rs = ps.getGeneratedKeys();
@@ -69,8 +68,7 @@ public class UserDAO {
     public User loginUser(String email, String password) throws Exception {
         String sql = "SELECT * FROM Users WHERE Email = ? AND PasswordHash = ?";
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
             String hashedPassword = hashPassword(password);
             if (hashedPassword == null) {
@@ -104,22 +102,19 @@ public class UserDAO {
     }
 
     public User findOrCreateSocialUser(String socialId, String providerName, String email, String fullName, String avatarUrl) throws Exception {
-    System.out.println("👤 Processing social login for user: " + fullName);
-    System.out.println("[DEBUG] SocialId: " + socialId + ", Provider: " + providerName + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
-    System.out.println("[CHECK UNICODE] FullName from Google: " + fullName);
+        System.out.println("👤 Processing social login for user: " + fullName);
+        System.out.println("[DEBUG] SocialId: " + socialId + ", Provider: " + providerName + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
+        System.out.println("[CHECK UNICODE] FullName from Google: " + fullName);
         // First, check if user exists by social ID
-        String checkBySocialSql = "SELECT * FROM Users WHERE " + 
-                        ("Google".equals(providerName) ? "GoogleId = ?" : "FacebookId = ?");
+        String checkBySocialSql = "SELECT * FROM Users WHERE "
+                + ("Google".equals(providerName) ? "GoogleId = ?" : "FacebookId = ?");
         // Then, check if email exists
         String checkByEmailSql = "SELECT * FROM Users WHERE Email = ?";
         // Insert new user
-        String insertSql = "INSERT INTO Users (FullName, Email, PhoneNumber, GoogleId, FacebookId, AvatarUrl) " +
-                           "VALUES (?, ?, ?, ?, ?, ?)";
+        String insertSql = "INSERT INTO Users (FullName, Email, PhoneNumber, GoogleId, FacebookId, AvatarUrl) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement checkBySocialPs = conn.prepareStatement(checkBySocialSql);
-             PreparedStatement checkByEmailPs = conn.prepareStatement(checkByEmailSql);
-             PreparedStatement insertPs = conn.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement checkBySocialPs = conn.prepareStatement(checkBySocialSql);  PreparedStatement checkByEmailPs = conn.prepareStatement(checkByEmailSql);  PreparedStatement insertPs = conn.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
 
             // Check if user exists by social ID
             checkBySocialPs.setString(1, socialId);
@@ -139,16 +134,16 @@ public class UserDAO {
                 if (rs.next()) {
                     User existingUser = mapResultSetToUser(rs);
                     // Nếu tài khoản đã có GoogleId hoặc FacebookId khác
-                    if (("Google".equals(providerName) && existingUser.getFacebookId() != null) ||
-                        ("Facebook".equals(providerName) && existingUser.getGoogleId() != null)) {
+                    if (("Google".equals(providerName) && existingUser.getFacebookId() != null)
+                            || ("Facebook".equals(providerName) && existingUser.getGoogleId() != null)) {
                         throw new Exception("This email is already linked to another social account");
                     }
-                    
+
                     // Cập nhật GoogleId hoặc FacebookId cho tài khoản hiện có
-                    String updateSql = "UPDATE Users SET " +
-                                    ("Google".equals(providerName) ? "GoogleId" : "FacebookId") +
-                                    " = ?, AvatarUrl = COALESCE(?, AvatarUrl), UpdatedAt = GETDATE() WHERE Email = ?";
-                    try (PreparedStatement updatePs = conn.prepareStatement(updateSql)) {
+                    String updateSql = "UPDATE Users SET "
+                            + ("Google".equals(providerName) ? "GoogleId" : "FacebookId")
+                            + " = ?, AvatarUrl = COALESCE(?, AvatarUrl), UpdatedAt = GETDATE() WHERE Email = ?";
+                    try ( PreparedStatement updatePs = conn.prepareStatement(updateSql)) {
                         updatePs.setString(1, socialId);
                         updatePs.setString(2, avatarUrl);
                         updatePs.setString(3, email);
@@ -210,8 +205,7 @@ public class UserDAO {
 
     private void updateUserAvatar(String userId, String avatarUrl) throws Exception {
         String sql = "UPDATE Users SET AvatarUrl = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setNString(1, avatarUrl);
             ps.setString(2, userId);
             ps.executeUpdate();
@@ -223,8 +217,7 @@ public class UserDAO {
     public User getUserByEmail(String email) throws Exception {
         String sql = "SELECT * FROM Users WHERE Email = ?";
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, email);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
@@ -240,8 +233,7 @@ public class UserDAO {
     private User getUserById(String userId) throws Exception {
         String sql = "SELECT * FROM Users WHERE UserId = ?";
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, userId);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
@@ -277,8 +269,7 @@ public class UserDAO {
     public boolean emailExists(String email) throws Exception {
         String sql = "SELECT COUNT(*) FROM Users WHERE Email = ?";
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, email);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
@@ -294,8 +285,7 @@ public class UserDAO {
     public boolean phoneExists(String phone) throws Exception {
         String sql = "SELECT COUNT(*) FROM Users WHERE PhoneNumber = ?";
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, phone);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
@@ -311,14 +301,28 @@ public class UserDAO {
     public boolean updatePassword(String email, String newPassword) throws Exception {
         String sql = "UPDATE Users SET PasswordHash = ?, UpdatedAt = GETDATE() WHERE Email = ?";
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, hashPassword(newPassword));
             ps.setString(2, email);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();
             throw new Exception("Error updating password", e);
+        }
+    }
+
+    public boolean updateUser(String userId, String fullName, String email, String phone) throws Exception {
+        String sql = "UPDATE Users SET FullName = ?, Email = ?, PhoneNumber = ? WHERE UserId = ?";
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, fullName);
+            ps.setString(2, email);
+            ps.setString(3, phone);
+            ps.setString(4, userId);
+
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error updating user", e);
         }
     }
 }

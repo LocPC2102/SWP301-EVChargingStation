@@ -1,3 +1,10 @@
+<%-- 
+    Document   : index-2
+    Created on : Oct 4, 2025, 10:08:07 PM
+    Author     : Dep Bo
+--%>
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!doctype html>
 <html class="no-js" lang="en">
 
@@ -287,14 +294,14 @@
                                                         <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">Minh béo</h4>
-                                                        <p class="pbmit-user-email">user@example.com</p>
+                                                        <h4 class="pbmit-user-name">${sessionScope.user.fullName}</h4>
+                                                        <p class="pbmit-user-email">${sessionScope.user.email}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
+                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>
@@ -305,7 +312,7 @@
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
-                                                <a href="#" class="pbmit-dropdown-item pbmit-logout">
+                                                <a href="${pageContext.request.contextPath}/LogoutController" class="pbmit-dropdown-item pbmit-logout">                                   
                                                     <i class="pbmit-base-icon-logout"></i>
                                                     <span>Logout</span>
                                                 </a>
@@ -2112,107 +2119,109 @@
         <script src="js/scripts.js"></script>
 
         <script>(function () {
-                        function c() {
-                            var b = a.contentDocument || a.contentWindow.document;if (b) {
-                                var d = b.createElement('script');d.innerHTML = "window.__CF$cv$params={r:'98094c788ecf4e66',t:'MTc1ODExOTM5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
-                                b.getElementsByTagName('head')[0].appendChild(d)
+                    function c() {
+                        var b = a.contentDocument || a.contentWindow.document;
+                        if (b) {
+                            var d = b.createElement('script');
+                            d.innerHTML = "window.__CF$cv$params={r:'98094c788ecf4e66',t:'MTc1ODExOTM5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                            b.getElementsByTagName('head')[0].appendChild(d)
+                        }
+                    }
+                    if (document.body) {
+                        var a = document.createElement('iframe');
+                        a.height = 1;
+                        a.width = 1;
+                        a.style.position = 'absolute';
+                        a.style.top = 0;
+                        a.style.left = 0;
+                        a.style.border = 'none';
+                        a.style.visibility = 'hidden';
+                        document.body.appendChild(a);
+                        if ('loading' !== document.readyState)
+                            c();
+                        else if (window.addEventListener)
+                            document.addEventListener('DOMContentLoaded', c);
+                        else {
+                            var e = document.onreadystatechange || function () {};
+                            document.onreadystatechange = function (b) {
+                                e(b);
+                                'loading' !== document.readyState && (document.onreadystatechange = e, c())
                             }
                         }
-                        if (document.body) {
-                            var a = document.createElement('iframe');
-                            a.height = 1;
-                            a.width = 1;
-                            a.style.position = 'absolute';
-                            a.style.top = 0;
-                            a.style.left = 0;
-                            a.style.border = 'none';
-                            a.style.visibility = 'hidden';
-                            document.body.appendChild(a);
-                            if ('loading' !== document.readyState)
-                                c();
-                            else if (window.addEventListener)
-                                document.addEventListener('DOMContentLoaded', c);
-                            else {
-                                var e = document.onreadystatechange || function () {};
-                                document.onreadystatechange = function (b) {
-                                    e(b);
-                                    'loading' !== document.readyState && (document.onreadystatechange = e, c())
-                                }
-                            }
-                        }
-                    })();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"98094c788ecf4e66","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}' crossorigin="anonymous"></script>
+                    }
+                })();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"98094c788ecf4e66","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}' crossorigin="anonymous"></script>
 
         <!-- Avatar Dropdown JavaScript -->
         <script>
-                    document.addEventListener('DOMContentLoaded', function () {
-                        const avatarTrigger = document.querySelector('.pbmit-avatar-trigger');
-                        const dropdownMenu = document.querySelector('.pbmit-dropdown-menu');
+                document.addEventListener('DOMContentLoaded', function () {
+                    const avatarTrigger = document.querySelector('.pbmit-avatar-trigger');
+                    const dropdownMenu = document.querySelector('.pbmit-dropdown-menu');
 
-                        if (avatarTrigger && dropdownMenu) {
-                            // Toggle dropdown on click
-                            avatarTrigger.addEventListener('click', function (e) {
-                                e.preventDefault();
-                                e.stopPropagation();
+                    if (avatarTrigger && dropdownMenu) {
+                        // Toggle dropdown on click
+                        avatarTrigger.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            e.stopPropagation();
 
-                                // Toggle dropdown
-                                dropdownMenu.classList.toggle('show');
-                                avatarTrigger.classList.toggle('active');
-                            });
+                            // Toggle dropdown
+                            dropdownMenu.classList.toggle('show');
+                            avatarTrigger.classList.toggle('active');
+                        });
 
-                            // Close dropdown when clicking outside
-                            document.addEventListener('click', function (e) {
-                                if (!avatarTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) {
-                                    dropdownMenu.classList.remove('show');
-                                    avatarTrigger.classList.remove('active');
+                        // Close dropdown when clicking outside
+                        document.addEventListener('click', function (e) {
+                            if (!avatarTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                                dropdownMenu.classList.remove('show');
+                                avatarTrigger.classList.remove('active');
+                            }
+                        });
+
+                        // Close dropdown on escape key
+                        document.addEventListener('keydown', function (e) {
+                            if (e.key === 'Escape') {
+                                dropdownMenu.classList.remove('show');
+                                avatarTrigger.classList.remove('active');
+                            }
+                        });
+
+                        // Handle dropdown item clicks
+                        const dropdownItems = document.querySelectorAll('.pbmit-dropdown-item');
+                        dropdownItems.forEach(function (item) {
+                            item.addEventListener('click', function (e) {
+                                // Add your custom logic here for each menu item
+                                const itemText = this.querySelector('span').textContent;
+
+                                switch (itemText) {
+                                    case 'Xem thông tin tài khoản':
+                                        console.log('Navigate to account info');
+                                        // window.location.href = 'account-info.html';
+                                        break;
+                                    case 'Hồ sơ driver':
+                                        console.log('Navigate to driver profile');
+                                        // window.location.href = 'driver-profile.html';
+                                        break;
+                                    case 'Cài đặt':
+                                        console.log('Navigate to settings');
+                                        // window.location.href = 'settings.html';
+                                        break;
+                                    case 'Trợ giúp':
+                                        console.log('Navigate to help');
+                                        // window.location.href = 'help.html';
+                                        break;
+                                    case 'Đăng xuất':
+                                        console.log('Logout user');
+                                        // Add logout logic here
+                                        // window.location.href = 'logout.html';
+                                        break;
                                 }
+
+                                // Close dropdown after click
+                                dropdownMenu.classList.remove('show');
+                                avatarTrigger.classList.remove('active');
                             });
-
-                            // Close dropdown on escape key
-                            document.addEventListener('keydown', function (e) {
-                                if (e.key === 'Escape') {
-                                    dropdownMenu.classList.remove('show');
-                                    avatarTrigger.classList.remove('active');
-                                }
-                            });
-
-                            // Handle dropdown item clicks
-                            const dropdownItems = document.querySelectorAll('.pbmit-dropdown-item');
-                            dropdownItems.forEach(function (item) {
-                                item.addEventListener('click', function (e) {
-                                    // Add your custom logic here for each menu item
-                                    const itemText = this.querySelector('span').textContent;
-
-                                    switch (itemText) {
-                                        case 'Xem thông tin tài khoản':
-                                            console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
-                                            break;
-                                        case 'Hồ sơ driver':
-                                            console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
-                                            break;
-                                        case 'Cài đặt':
-                                            console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
-                                            break;
-                                        case 'Trợ giúp':
-                                            console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
-                                            break;
-                                        case 'Đăng xuất':
-                                            console.log('Logout user');
-                                            // Add logout logic here
-                                            // window.location.href = 'logout.html';
-                                            break;
-                                    }
-
-                                    // Close dropdown after click
-                                    dropdownMenu.classList.remove('show');
-                                    avatarTrigger.classList.remove('active');
-                                });
-                            });
-                        }
-                    });
+                        });
+                    }
+                });
         </script>
     </body>
 

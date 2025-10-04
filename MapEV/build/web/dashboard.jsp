@@ -17,7 +17,7 @@
     } else if ("STAFF".equalsIgnoreCase(role)) {
         response.sendRedirect("staff.jsp");
     } else if ("USER".equalsIgnoreCase(role) || "DRIVER".equalsIgnoreCase(role)) {
-        response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.html");
+        response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
     } else {
         // Nếu role không xác định thì quay lại login
         response.sendRedirect("login.jsp?error=InvalidRole");
