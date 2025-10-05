@@ -135,7 +135,7 @@
                 <!--<h3>${sessionScope.user.userId}</h3>-->
                 <h3>${sessionScope.user.fullName}</h3>
                 <p>${sessionScope.user.email}</p>
-                
+
                 <c:if test="${not empty subscription}"> 
                     <p><strong>${subscription.planName}</strong></p> 
                 </c:if> 
@@ -191,12 +191,16 @@
 
             // Khi bấm "Chỉnh sửa"
             editBtn.addEventListener('click', () => {
-                inputs.forEach(input => input.disabled = false);
+                inputs.forEach(input => {
+                    // Giữ nguyên email không cho sửa
+                    if (input.name !== 'email') {
+                        input.disabled = false;
+                    }
+                });
                 editBtn.style.display = 'none';
                 updateBtn.style.display = 'inline';
                 cancelBtn.style.display = 'inline';
             });
-
             // Khi bấm "Hủy"
             cancelBtn.addEventListener('click', () => {
                 inputs.forEach(input => {
