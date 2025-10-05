@@ -3,13 +3,11 @@ package controllers;
 import com.google.gson.Gson;
 import dao.StationDAO;
 import dto.StationDTO;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.IOException;
 import java.util.List;
 
@@ -24,32 +22,36 @@ public class StationController extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
 
         try {
-            StationDAO dao = new StationDAO();
-            List<StationDTO> stations = dao.getAllStations();
-
-            // Debug chi tiết từng station
-            System.out.println("=== StationController Debug ===");
-            System.out.println("Total stations found: " + stations.size());
+            // Get search parameters
+            String searchText = request.getParameter("search");
+            String location = request.getParameter("location");
+            String connectorType = request.getParameter("connectorType");
+            String status = request.getParameter("status");
+            String chargingSpeed = request.getParameter("chargingSpeed");
+            String minPriceStr = request.getParameter("minPrice");
+            String maxPriceStr = request.getParameter("maxPrice");
             
-            for (int i = 0; i < stations.size(); i++) {
-                StationDTO station = stations.get(i);
-                System.out.println("Station " + (i+1) + ":");
-                System.out.println("  - stationId: " + station.getStationId());
-                System.out.println("  - name: " + station.getName());
-                System.out.println("  - address: " + station.getAddress());
-                System.out.println("  - latitude: " + station.getLatitude());
-                System.out.println("  - longitude: " + station.getLongitude());
-                System.out.println("  - status: " + station.getStatus());
-                System.out.println("  - connectorSummary: " + station.getConnectorSummary());
+            Double minPrice = null;
+            Double maxPrice = null;
+            
+            if (minPriceStr != null && !minPriceStr.trim().isEmpty()) {
+                try { minPrice = Double.parseDouble(minPriceStr); } catch (NumberFormatException e) {}
             }
+            if (maxPriceStr != null && !maxPriceStr.trim().isEmpty()) {
+                try { maxPrice = Double.parseDouble(maxPriceStr); } catch (NumberFormatException e) {}
+            }
+
+            StationDAO dao = new StationDAO();
+            List<StationDTO> stations = dao.searchStations(searchText, location, connectorType, 
+                                                         status, chargingSpeed, minPrice, maxPrice);
+
+            System.out.println("=== StationController Search Debug ===");
+            System.out.println("Search params - text:" + searchText + ", connectorType:" + connectorType + 
+                             ", status:" + status + ", speed:" + chargingSpeed);
+            System.out.println("Found stations: " + stations.size());
 
             Gson gson = new Gson();
             String json = gson.toJson(stations);
-            
-            System.out.println("JSON Output:");
-            System.out.println(json);
-            System.out.println("================================");
-
             response.getWriter().print(json);
             
         } catch (Exception e) {

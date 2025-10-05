@@ -67,12 +67,14 @@ public class GoogleCallbackServlet extends HttpServlet {
                 String picture = userInfo.has("picture") ? userInfo.get("picture").getAsString() : null;
 
                 // Save to database using UserDAO
+                System.out.println("[DEBUG] Google picture URL: " + picture);
                 User user = userDAO.findOrCreateSocialUser(googleId, "Google", email, name, picture);
                 
                 if (user != null) {
                     // Save to session
                     HttpSession session = request.getSession();
                     session.setAttribute("user", user);
+                    System.out.println("[DEBUG] Session user avatar after Google login: " + user.getAvatarUrl());
                     session.setAttribute("userId", user.getUserId());
                     session.setAttribute("userEmail", user.getEmail());
                     session.setAttribute("userRole", user.getRole());
