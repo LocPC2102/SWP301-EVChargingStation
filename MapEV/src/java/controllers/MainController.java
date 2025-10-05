@@ -1,11 +1,13 @@
 package controllers;
 
+import dao.VehicleDAO;
+import dto.User;
+import dto.Vehicle;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import java.io.IOException;
+import java.util.List;
 
-@WebServlet(name = "MainController", urlPatterns = {"/MainController"})
 public class MainController extends HttpServlet {
 
     private static final String WELCOME_PAGE = "welcome.jsp";
@@ -31,21 +33,42 @@ public class MainController extends HttpServlet {
             String action = request.getParameter("action");
             if ("findStation".equals(action)) {
                 url = MAP_PAGE;   // chuyển đến map.jsp
-            } else if (action.equalsIgnoreCase("updateUserInfo")) {
+            } else if ("updateUserInfo".equalsIgnoreCase(action)) {
                 url = "UpdateController";
-            }else if (action.equalsIgnoreCase("logout")) {
+            } else if ("addVehicle".equalsIgnoreCase(action)) {
+                url = "VehicleController";
+            } else if ("updateVehicle".equalsIgnoreCase(action)) {
+                url = "VehicleController";
+            } else if ("deleteVehicle".equalsIgnoreCase(action)) {
+                url = "VehicleController";
+            } else if ("manageVehicles".equalsIgnoreCase(action)) {
+                // Load danh sách xe cho người dùng hiện tại
+                HttpSession session = request.getSession();
+                User loginUser = (User) session.getAttribute("user");
+                if (loginUser == null) {
+                    response.sendRedirect("index.html");
+                    return;
+                }
+                String userId = loginUser.getUserId();
+                VehicleDAO dao = new VehicleDAO();
+                List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                request.setAttribute("vehicles", vehicles);
+                url = "/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp";
+            } else if ("logout".equalsIgnoreCase(action)) {
                 url = "LogoutController";
-            }else if (action.equalsIgnoreCase("login")) {
+            } else if ("login".equalsIgnoreCase(action)) {
                 url = "LoginServlet";
-            }else if (action.equalsIgnoreCase("register")) {
+            } else if ("register".equalsIgnoreCase(action)) {
                 url = "RegisterServlet";
-            }else if (action.equalsIgnoreCase("forgotPassword")) {
+            } else if ("forgotPassword".equalsIgnoreCase(action)) {
                 url = "ForgotPasswordServlet";
             }
         } catch (Exception e) {
             log("Error at MainController: " + e.toString());
         } finally {
-            request.getRequestDispatcher(url).forward(request, response);
+            if (!"index.html".equals(url)) {  // Tránh forward nếu redirect login
+                request.getRequestDispatcher(url).forward(request, response);
+            }
         }
     }
 }

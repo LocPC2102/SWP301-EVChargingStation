@@ -13,8 +13,11 @@
     </head>
     <body>
         <a href="profile.jsp" class="nav-link">
-            <i class="fas fa-user"></i>
             <span>Hồ sơ</span>
-        </a>  
+        </a> 
+        <br/>
+        <a href="vehicles.jsp" class="nav-link">
+            <span>Vehicle</span>
+        </a> 
     </body>
 </html>

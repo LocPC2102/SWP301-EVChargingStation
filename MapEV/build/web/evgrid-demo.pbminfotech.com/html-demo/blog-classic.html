@@ -195,7 +195,7 @@
                                 <div class="pbmit-logo-menuarea d-flex justify-content-between align-items-center">
                                     <div class="site-branding">
                                         <h1 class="site-title">
-                                            <a href="index-2.html">
+                                            <a href="index-2.jsp">
                                                 <img class="logo-img" src="images/logo-white.svg" alt="EVgrid">
                                                 <img class="sticky-logo-img" src="images/logo.svg" alt="EVgrid">
                                             </a>
@@ -224,7 +224,7 @@
                                                 </span>
                                                 <ul class="navigation clearfix">
                                                     <li class="">
-                                                        <a href="index-2.html">Home</a>
+                                                        <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
                                                         <a href="about-us.html">About us</a>
@@ -300,11 +300,11 @@
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
+                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
+                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-settings"></i>
                                                     <span>Settings</span>
                                                 </a>
@@ -366,7 +366,7 @@
                             <div class="pbmit-breadcrumb">
                                 <div class="pbmit-breadcrumb-inner">
                                     <span>
-                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/index-2.html" class="home"><span>Evgrid</span></a>
+                                        <a title="" href="index-2.jsp" class="home"><span>Evgrid</span></a>
                                     </span>
                                 </div>
                             </div>
@@ -991,12 +991,12 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html')
-                        .then(response => response.text())
-                        .then(data => {
-                            document.querySelector('.site-footer').innerHTML = data;
-                        })
-                        .catch(error => console.error('Error loading footer:', error));
+                fetch('footer.html?v=' + new Date().getTime()) 
+                    .then(response => response.text())
+                    .then(data => {
+                        document.querySelector('.site-footer').innerHTML = data;
+                    })
+                    .catch(error => console.error('Error loading footer:', error));
             </script>
             <!-- footer End -->
 

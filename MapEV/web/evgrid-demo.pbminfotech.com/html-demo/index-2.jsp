@@ -2042,12 +2042,12 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html')
-                        .then(response => response.text())
-                        .then(data => {
-                            document.querySelector('.site-footer').innerHTML = data;
-                        })
-                        .catch(error => console.error('Error loading footer:', error));
+                fetch('footer.html?v=' + new Date().getTime()) 
+                    .then(response => response.text())
+                    .then(data => {
+                        document.querySelector('.site-footer').innerHTML = data;
+                    })
+                    .catch(error => console.error('Error loading footer:', error));
             </script>
             <!-- footer End -->
 
