@@ -18,7 +18,9 @@
             <span>Profile</span>
         </a>  
         <br/>
-        <a href="vehicles.jsp" class="nav-link">
+        <!--<a href="vehicles.jsp" class="nav-link">-->
+                    <a href="${pageContext.request.contextPath}/MainController?action=listVehicles" method="doGet" class="nav-link">
+
             <span>Vehicle</span>
         </a> 
     </body>
