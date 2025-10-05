@@ -41,6 +41,8 @@ public class MainController extends HttpServlet {
                 url = "RegisterServlet";
             }else if (action.equalsIgnoreCase("forgotPassword")) {
                 url = "ForgotPasswordServlet";
+            }else if (action.equalsIgnoreCase("updateAvt")) {
+                url = "UpdateAvtController";
             }
         } catch (Exception e) {
             log("Error at MainController: " + e.toString());

@@ -283,7 +283,7 @@
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
                                             <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+                                                <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
                                                 <i class="pbmit-base-icon-arrow-down"></i>
                                             </a>
                                         </div>
@@ -291,7 +291,7 @@
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
                                                     </div>
                                                     <div class="pbmit-user-details">
                                                         <h4 class="pbmit-user-name">${sessionScope.user.fullName}</h4>
@@ -302,6 +302,8 @@
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
                                                 <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+                                                <!--<a href="${pageContext.request.contextPath}/MainController?action=viewProfile" class="pbmit-dropdown-item">-->
+
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>

@@ -108,25 +108,37 @@
         <!-- Khu vực hiển thị avatar -->
         <div class="avatar-info">
             <c:choose>
-                <c:when test="${not empty sessionScope.user.avatarUrl}">
+                <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
                     <c:choose>
                         <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
-                            <img src="${sessionScope.user.avatarUrl}" alt="Avatar người dùng" onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/images/default-avatar.jpg'" />
+                            <img src="${sessionScope.user.avatarUrl}" 
+                                 alt="Avatar người dùng" 
+                                 onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png'" />
                         </c:when>
                         <c:otherwise>
-                            <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar người dùng" onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/images/default-avatar.jpg'" />
+                            <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                 alt="Avatar người dùng" 
+                                 onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png'" />
                         </c:otherwise>
                     </c:choose>
                 </c:when>
                 <c:otherwise>
-                    <img src="images/avtar/default-avt.jpg" alt="Avatar người dùng"/>
+                    <!--<img src="images/avtar/default-avt.jpg" alt=""/>-->
+                    <!--<img src="${pageContext.request.contextPath}/images/default-avt-2.png" alt="Avatar người dùng"/>-->
+                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png"
+                         alt="Avatar người dùng" />
+
                 </c:otherwise>
             </c:choose>
 
             <div class="avatar-text">
-                <h3>${sessionScope.user.userId}</h3>
+                <!--<h3>${sessionScope.user.userId}</h3>-->
                 <h3>${sessionScope.user.fullName}</h3>
                 <p>${sessionScope.user.email}</p>
+                
+                <c:if test="${not empty subscription}"> 
+                    <p><strong>${subscription.planName}</strong></p> 
+                </c:if> 
                 <span class="member-since">
                     Thành viên từ 
                     <fmt:formatDate value="${sessionScope.user.createdAt}" pattern="dd/MM/yyyy" />
@@ -134,6 +146,13 @@
             </div>
         </div>
 
+        <c:if test="${not empty error}">
+            <div class="error-message">${error}</div>
+        </c:if>
+
+        <c:if test="${not empty SUCCESS}">
+            <div class="success-message">${SUCCESS}</div>
+        </c:if>
 
         <!-- Form Thông tin cá nhân -->
         <form id="profileForm" action="${pageContext.request.contextPath}/MainController" method="post">

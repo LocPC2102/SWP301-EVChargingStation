@@ -12,9 +12,10 @@
         <title>Manage Profile</title>
     </head>
     <body>
-        <a href="profile.jsp" class="nav-link">
+        <!--<a href="profile.jsp" class="nav-link">-->
+        <a href="${pageContext.request.contextPath}/ViewProfileController" class="nav-link">
             <i class="fas fa-user"></i>
-            <span>Hồ sơ</span>
+            <span>Profile</span>
         </a>  
     </body>
 </html>

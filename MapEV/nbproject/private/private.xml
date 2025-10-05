@@ -2,17 +2,6 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/index.html</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/controllers/MainController.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dao/UserDAO.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile.jsp</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/servlet/LoginServlet.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dao/StationDAO.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/index.html</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/servlet/RegisterServlet.java</file>
-        </group>
+        <group/>
     </open-files>
 </project-private>
