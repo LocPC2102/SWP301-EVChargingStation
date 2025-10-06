@@ -19,7 +19,7 @@ public class UpdateController extends HttpServlet {
             User loginUser = (User) session.getAttribute("user");
 
             if (loginUser == null) {
-                response.sendRedirect("login.jsp");
+                response.sendRedirect(request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/index.html");
                 return;
             }
 
@@ -35,14 +35,14 @@ public class UpdateController extends HttpServlet {
                     || phone == null || phone.trim().isEmpty()) {
 
                 request.setAttribute("error", "Vui lòng nhập đầy đủ thông tin.");
-                request.getRequestDispatcher("index.jsp").forward(request, response);
+                request.getRequestDispatcher("profile.jsp").forward(request, response);
                 return;
             }
 
             // Kiểm tra định dạng số điện thoại (VN: 10 chữ số, bắt đầu bằng 0)
             if (!phone.matches("^0\\d{9}$")) {
                 request.setAttribute("error", "Số điện thoại không hợp lệ (phải có 10 chữ số và bắt đầu bằng 0).");
-                request.getRequestDispatcher("index.jsp").forward(request, response);
+                request.getRequestDispatcher("profile.jsp").forward(request, response);
                 return;
             }
 
@@ -58,17 +58,17 @@ public class UpdateController extends HttpServlet {
                 loginUser.setEmail(email);
                 loginUser.setPhoneNumber(phone);
                 session.setAttribute("user", loginUser);
-                response.sendRedirect("/evgrid-demo.pbminfotech.com/html-demo/index.jsp?success=true");
+                response.sendRedirect(request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/profile.jsp?success=true");
             } else {
                 request.setAttribute("error", "Không thể cập nhật thông tin. Vui lòng thử lại!");
                 // Khi forward, path phải là đường dẫn trong context (không kèm contextPath)
-                request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/index.jsp").forward(request, response);
+                request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
             }
 
         } catch (Exception e) {
             e.printStackTrace();
             request.setAttribute("error", "Lỗi hệ thống: " + e.getMessage());
-            request.getRequestDispatcher("index.jsp").forward(request, response);
+            request.getRequestDispatcher("profile.jsp").forward(request, response);
         }
     }
 }
