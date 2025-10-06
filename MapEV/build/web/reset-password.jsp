@@ -12,7 +12,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đặt lại mật khẩu - EV Charging</title>
+    <title>Reset Password - EV Charging</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -33,7 +33,7 @@
             <div class="col-md-5">
                 <div class="card reset-card">
                     <div class="card-header bg-success text-white text-center py-4">
-                        <h3><i class="fas fa-lock"></i> Đặt lại mật khẩu</h3>
+                        <h3><i class="fas fa-lock"></i> Reset password</h3>
                     </div>
                     <div class="card-body p-4">
                         
@@ -47,28 +47,31 @@
                         <% } %>
                         
                         <p class="text-muted text-center mb-4">
-                            Nhập mật khẩu mới cho tài khoản của bạn
+                            Enter a new password for your account
                         </p>
                         
                         <form action="ResetPasswordServlet" method="post" onsubmit="return validatePassword()">
                             <input type="hidden" name="action" value="resetPassword">
                             
                             <div class="mb-3">
-                                <label class="form-label">Mật khẩu mới</label>
+                                <label class="form-label">New password</label>
                                 <input type="password" name="newPassword" id="newPassword" 
                                        class="form-control" minlength="6" required>
-                                <small class="text-muted">Tối thiểu 6 ký tự</small>
+                                <small class="text-muted">Minimum 6 characters</small>
                             </div>
                             
                             <div class="mb-3">
-                                <label class="form-label">Xác nhận mật khẩu</label>
+                                <label class="form-label">Confirm password</label>
                                 <input type="password" name="confirmPassword" id="confirmPassword" 
-                                       class="form-control" required>
+                                       class="form-control" minlength="6" required>
                             </div>
                             
                             <button type="submit" class="btn btn-success w-100">
-                                <i class="fas fa-save"></i> Đặt lại mật khẩu
+                                Reset Password
                             </button>
+                        </form>
+                            
+                       
                         </form>
                     </div>
                 </div>
