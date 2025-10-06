@@ -2,6 +2,8 @@ package servlet;
 
 import dao.UserDAO;
 import dto.User;
+import utils.EmailUtil;  // dùng để gửi email thật
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -13,76 +15,93 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Forgot Password Servlet
+ * Servlet xử lý yêu cầu "Quên mật khẩu"
+ * Bước 1: Nhập email → gửi mã OTP qua email
  */
 public class ForgotPasswordServlet extends HttpServlet {
-    
+
     private UserDAO userDAO;
-    
+
     @Override
     public void init() throws ServletException {
         userDAO = new UserDAO();
     }
-    
+
     /**
-     * Generate 6-digit OTP
+     * Sinh mã OTP ngẫu nhiên 6 chữ số
      */
     private String generateOTP() {
         Random random = new Random();
         int otp = 100000 + random.nextInt(900000);
         return String.valueOf(otp);
     }
-    
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
-        // Set encoding
+
+        // Thiết lập encoding
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
-        
-        // Get parameters
+
         String email = request.getParameter("email");
-        
-        // Validate input
+
         if (email == null || email.trim().isEmpty()) {
             request.setAttribute("error", "Vui lòng nhập email!");
             request.getRequestDispatcher("/forgot-password.jsp").forward(request, response);
             return;
         }
-        
-        // Check if email exists
-        User user=null;
+
         try {
-            user = userDAO.getUserByEmail(email);
-        } catch (Exception ex) {
-            Logger.getLogger(ForgotPasswordServlet.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        
-        if (user != null) {
-            // Generate OTP
-            String otp = generateOTP();
+            // Kiểm tra email có tồn tại không
+            User user = userDAO.getUserByEmail(email);
+            if (user == null) {
+                request.setAttribute("error", "Email not found. Please enter a registered email.");
+                request.getRequestDispatcher("/forgot-password.jsp").forward(request, response);
+                return;
+            }
             
-            // Store OTP in session (in real app, send via email)
+            // Sinh OTP
+            String otp = generateOTP();
+
+            // Lưu OTP vào session (hết hạn sau 5 phút)
             HttpSession session = request.getSession();
             session.setAttribute("resetEmail", email);
             session.setAttribute("resetOTP", otp);
             session.setAttribute("otpGeneratedTime", System.currentTimeMillis());
-            
-            // In real application, send OTP via email
-            // For demo, we'll display it on the page
-            System.out.println("OTP for " + email + ": " + otp);
-            
-            request.setAttribute("success", "Mã OTP đã được gửi đến email của bạn!");
+            session.setMaxInactiveInterval(5 * 60);
+
+            // 📨 Gửi OTP qua email thật
+            String subject = "OTP reset code[DO NOT REPLY]";
+            String message = "Hi,\n\n"
+                    + "Your otp code is " + otp + "\n\n"
+                    + "This code is valid for 5 minutes.\n\n"
+                    + "Regards,\nEV Charger Support";
+
+            boolean sent = EmailUtil.sendEmail(email, subject, message);
+
+            if (!sent) {
+                request.setAttribute("error", "Failed to send OTP email. Please try again later.");
+                request.getRequestDispatcher("/forgot-password.jsp").forward(request, response);
+                return;
+            }
+
+            // ✅ Thành công
+            request.setAttribute("success", "OTP code has been sent to your email!");
             request.setAttribute("email", email);
-            request.setAttribute("showOTP", otp); // For demo only
+
+            // (debug) In OTP ra console
+            System.out.println("📩 OTP gửi đến " + email + ": " + otp);
+
             request.getRequestDispatcher("/verify-otp.jsp").forward(request, response);
-        } else {
-            request.setAttribute("error", "Email không tồn tại trong hệ thống!");
+
+        } catch (Exception ex) {
+            Logger.getLogger(ForgotPasswordServlet.class.getName()).log(Level.SEVERE, null, ex);
+            request.setAttribute("error", "Lỗi trong quá trình gửi OTP: " + ex.getMessage());
             request.getRequestDispatcher("/forgot-password.jsp").forward(request, response);
         }
     }
-    
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {

@@ -41,10 +41,10 @@
                         </div>
                         <% } %>
                         
-                        <form action="ForgotPasswordServlet" method="post">
+                        <form id="forgotPasswordForm" action="ForgotPasswordServlet" method="post">
                             <div class="mb-3">
                                 <label class="form-label">Email</label>
-                                <input type="email" name="email" class="form-control" required>
+                                <input type="email" id="resetEmail" name="email" class="form-control" required>
                             </div>
                             
                             <button type="submit" class="btn btn-warning w-100 text-white">
