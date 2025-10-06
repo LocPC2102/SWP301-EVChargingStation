@@ -3,11 +3,7 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/MainController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/VehicleController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/index.html</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/dao/VehicleDAO.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/dto/ChargingSession.java</file>
         </group>
     </open-files>
 </project-private>

@@ -7,6 +7,28 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@page import="dao.VehicleDAO"%>
+<%@page import="dto.Vehicle"%>
+<%@page import="dto.User"%>
+<%@page import="java.util.List"%>
+
+<%
+    // Tự động load danh sách xe nếu chưa có trong request
+    if (request.getAttribute("vehicles") == null) {
+        try {
+            User loginUser = (User) session.getAttribute("user");
+            if (loginUser != null) {
+                VehicleDAO vehicleDAO = new VehicleDAO();
+                List<Vehicle> vehicles = vehicleDAO.getVehiclesByUserId(loginUser.getUserId());
+                request.setAttribute("vehicles", vehicles);
+                System.out.println("Auto-loaded " + vehicles.size() + " vehicles for user: " + loginUser.getUserId());
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            request.setAttribute("error", "Lỗi tải danh sách xe: " + e.getMessage());
+        }
+    }
+%>
 
 <!DOCTYPE html>
 <html>
@@ -202,7 +224,7 @@
                                         <!-- Nút chỉnh sửa -->
                                         <button onclick="showEditForm('${vehicle.vehicleId}')">Sửa</button>
                                         <!-- Form xóa -->
-                                        <form action="${pageContext.request.contextPath}/MainController" method="post" style="display: inline;">
+                                        <form action="${pageContext.request.contextPath}/VehicleController" method="post" style="display: inline;">
                                             <input type="hidden" name="action" value="deleteVehicle">
                                             <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
                                             <input type="hidden" name="userId" value="${sessionScope.user.userId}">
@@ -213,7 +235,7 @@
                                 <!-- Form chỉnh sửa (ẩn) - Phần dưới mỗi hàng xe -->
                                 <tr id="editForm_${vehicle.vehicleId}" class="edit-vehicle-form">
                                     <td colspan="8">
-                                        <form action="${pageContext.request.contextPath}/MainController" method="post">
+                                        <form action="${pageContext.request.contextPath}/VehicleController" method="post">
                                             <input type="hidden" name="action" value="updateVehicle">
                                             <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
                                             <input type="hidden" name="userId" value="${sessionScope.user.userId}">
@@ -256,7 +278,7 @@
             <!-- Form thêm xe mới (phía dưới danh sách) -->
             <div class="add-vehicle-form">
                 <h3>Thêm phương tiện mới:</h3>
-                <form action="${pageContext.request.contextPath}/MainController" method="post">
+                <form action="${pageContext.request.contextPath}/VehicleController" method="post">
                     <input type="hidden" name="action" value="addVehicle">
                     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
 

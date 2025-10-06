@@ -14,6 +14,49 @@ public class StationDAO {
         return searchStations(null, null, null, null, null, null, null);
     }
     
+    public StationDTO getStationById(String stationId) throws Exception {
+        String sql = "SELECT StationId, Name, Address, Latitude, Longitude, ServiceHours, Status " +
+                    "FROM ChargingStations WHERE StationId = ?";
+        
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            ps.setString(1, stationId);
+            ResultSet rs = ps.executeQuery();
+            
+            if (rs.next()) {
+                String name = rs.getString("Name");
+                String address = rs.getString("Address");
+                double latitude = rs.getDouble("Latitude");
+                double longitude = rs.getDouble("Longitude");
+                String serviceHours = rs.getString("ServiceHours");
+                String stationStatus = rs.getString("Status");
+
+                // Get connectors for this station
+                List<ConnectorDTO> connectors = connectorDao.getConnectorsByStation(stationId);
+
+                // Calculate connector summary
+                long chargingCount = connectors.stream()
+                        .filter(c -> "Charging".equalsIgnoreCase(c.getStatus()))
+                        .count();
+                long availableCount = connectors.stream()
+                        .filter(c -> "Available".equalsIgnoreCase(c.getStatus()))
+                        .count();
+
+                String summary = chargingCount + "/" + connectors.size();
+
+                StationDTO station = new StationDTO(
+                        stationId, name, address, latitude, longitude, serviceHours, connectors
+                );
+                station.setStatus(stationStatus);
+                station.setConnectorSummary(summary);
+
+                return station;
+            }
+        }
+        return null; // Station not found
+    }
+    
     public List<StationDTO> searchStations(String searchText, String location, String connectorType, 
                                          String status, String chargingSpeed, Double minPrice, Double maxPrice) throws Exception {
         List<StationDTO> stations = new ArrayList<>();

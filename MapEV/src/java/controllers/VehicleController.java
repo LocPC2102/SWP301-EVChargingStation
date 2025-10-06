@@ -15,7 +15,7 @@ public class VehicleController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // Load danh sách xe khi truy cập trang vehicles.jsp (nếu cần)
+        // Load danh sách xe khi truy cập trang vehicles.jsp
         try {
             HttpSession session = request.getSession();
             User loginUser = (User) session.getAttribute("user");
@@ -53,10 +53,6 @@ public class VehicleController extends HttpServlet {
             String action = request.getParameter("action");
             VehicleDAO dao = new VehicleDAO();
 
-            // Lấy lại danh sách xe sau mỗi thao tác
-            List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
-            request.setAttribute("vehicles", vehicles);
-
             if ("addVehicle".equalsIgnoreCase(action)) {
                 // Xử lý thêm xe
                 String licensePlate = request.getParameter("licensePlate");
@@ -73,6 +69,10 @@ public class VehicleController extends HttpServlet {
                     brandName == null || brandName.trim().isEmpty() ||
                     modelName == null || modelName.trim().isEmpty() ||
                     batteryCapacityKWH <= 0) {
+                    
+                    // Load lại danh sách xe trước khi hiển thị lỗi
+                    List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                    request.setAttribute("vehicles", vehicles);
                     request.setAttribute("error", "Vui lòng nhập đầy đủ và hợp lệ thông tin xe.");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp").forward(request, response);
                     return;
@@ -80,6 +80,8 @@ public class VehicleController extends HttpServlet {
 
                 // Kiểm tra biển số tồn tại
                 if (dao.licensePlateExists(licensePlate)) {
+                    List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                    request.setAttribute("vehicles", vehicles);
                     request.setAttribute("error", "Biển số xe đã được sử dụng.");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp").forward(request, response);
                     return;
@@ -97,8 +99,10 @@ public class VehicleController extends HttpServlet {
 
                 boolean added = dao.addVehicle(newVehicle);
                 if (added) {
-                    response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles&success=true");
+                    response.sendRedirect(request.getContextPath() + "/VehicleController?success=true");
                 } else {
+                    List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                    request.setAttribute("vehicles", vehicles);
                     request.setAttribute("error", "Không thể thêm xe. Vui lòng thử lại!");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp").forward(request, response);
                 }
@@ -120,6 +124,9 @@ public class VehicleController extends HttpServlet {
                     brandName == null || brandName.trim().isEmpty() ||
                     modelName == null || modelName.trim().isEmpty() ||
                     batteryCapacityKWH <= 0) {
+                    
+                    List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                    request.setAttribute("vehicles", vehicles);
                     request.setAttribute("error", "Vui lòng nhập đầy đủ và hợp lệ thông tin xe.");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp").forward(request, response);
                     return;
@@ -127,6 +134,8 @@ public class VehicleController extends HttpServlet {
 
                 Vehicle existingVehicle = dao.getVehicleById(vehicleId);
                 if (existingVehicle == null) {
+                    List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                    request.setAttribute("vehicles", vehicles);
                     request.setAttribute("error", "Không tìm thấy xe để cập nhật.");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp").forward(request, response);
                     return;
@@ -134,6 +143,8 @@ public class VehicleController extends HttpServlet {
 
                 // Kiểm tra biển số tồn tại (ngoại trừ xe hiện tại)
                 if (dao.licensePlateExists(licensePlate) && !licensePlate.equals(existingVehicle.getLicensePlate())) {
+                    List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                    request.setAttribute("vehicles", vehicles);
                     request.setAttribute("error", "Biển số xe đã được sử dụng.");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp").forward(request, response);
                     return;
@@ -149,8 +160,10 @@ public class VehicleController extends HttpServlet {
 
                 boolean updated = dao.updateVehicle(existingVehicle);
                 if (updated) {
-                    response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles&success=true");
+                    response.sendRedirect(request.getContextPath() + "/VehicleController?success=true");
                 } else {
+                    List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                    request.setAttribute("vehicles", vehicles);
                     request.setAttribute("error", "Không thể cập nhật xe. Vui lòng thử lại!");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp").forward(request, response);
                 }
@@ -160,6 +173,8 @@ public class VehicleController extends HttpServlet {
                 String vehicleId = request.getParameter("vehicleId");
 
                 if (vehicleId == null || vehicleId.trim().isEmpty()) {
+                    List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                    request.setAttribute("vehicles", vehicles);
                     request.setAttribute("error", "Không xác định xe để xóa.");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp").forward(request, response);
                     return;
@@ -167,8 +182,10 @@ public class VehicleController extends HttpServlet {
 
                 boolean deleted = dao.deleteVehicle(vehicleId);
                 if (deleted) {
-                    response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles&success=true");
+                    response.sendRedirect(request.getContextPath() + "/VehicleController?success=true");
                 } else {
+                    List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
+                    request.setAttribute("vehicles", vehicles);
                     request.setAttribute("error", "Không thể xóa xe. Vui lòng thử lại!");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp").forward(request, response);
                 }
