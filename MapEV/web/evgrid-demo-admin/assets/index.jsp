@@ -16,5 +16,6 @@
         <a href="admin.jsp">Phan quyen staff</a><br/>
         <a href="staff.jsp">Quản lí Staff</a><br/>
         <a href="user.jsp">Quản lí User</a><br/>
+        <a href="<%= request.getContextPath() %>/MainController?action=listIncidents">Xem Danh Sách Incidents</a>
     </body>
 </html>

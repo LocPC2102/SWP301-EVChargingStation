@@ -8,6 +8,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 @WebServlet("/IncidentController")
@@ -19,17 +20,25 @@ public class IncidentController extends HttpServlet {
         try {
             String action = request.getParameter("action");
             if ("listIncidents".equalsIgnoreCase(action)) {
-                List<Incident> incidents = dao.getAllIncidents();
-                request.setAttribute("incidents", incidents);
-                request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-incidents.jsp").forward(request, response);
+                try {
+                    List<Incident> incidents = dao.getAllIncidents();
+                    System.out.println("DEBUG: Loaded " + (incidents != null ? incidents.size() : 0) + " incidents");  // Log ra console
+                    request.setAttribute("incidents", incidents);
+                    request.getRequestDispatcher("/evgrid-demo-admin/assets/incident.jsp").forward(request, response);  // Hoặc thử path tương đối: "admin-incidents.jsp"
+                } catch (Exception e) {
+                    System.out.println("ERROR in listIncidents: " + e.getMessage());  // Log lỗi
+                    e.printStackTrace();
+                    request.setAttribute("incidents", new ArrayList<Incident>());  // Set empty list để tránh null
+                    request.getRequestDispatcher("/evgrid-demo-admin/assets/incident.jsp").forward(request, response);
+                }
                 return;
             }
             // Default: show staff form
-            request.getRequestDispatcher("/evgrid-demo-staff/assets/staff.jsp").forward(request, response);
+            request.getRequestDispatcher("/evgrid-demo-admin/assets/incident.jsp").forward(request, response);
         } catch (Exception e) {
             log("Error in IncidentController GET: " + e.getMessage(), e);
             request.setAttribute("msg", "Lỗi: " + e.getMessage());
-            request.getRequestDispatcher("/evgrid-demo-staff/assets/staff.jsp").forward(request, response);
+            request.getRequestDispatcher("/evgrid-demo-admin/assets/incident.jsp").forward(request, response);
         }
     }
 
@@ -71,11 +80,11 @@ public class IncidentController extends HttpServlet {
                 // show list again
                 List<Incident> incidents = dao.getAllIncidents();
                 request.setAttribute("incidents", incidents);
-                request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-incidents.jsp").forward(request, response);
+                request.getRequestDispatcher("/evgrid-demo-admin/assets/incident.jsp").forward(request, response);
                 return;
             } else {
                 // Unknown action -> forward back to staff form
-                request.getRequestDispatcher("/evgrid-demo-staff/assets/staff.jsp").forward(request, response);
+                request.getRequestDispatcher("/evgrid-demo-admin/assets/incident.jsp").forward(request, response);
                 return;
             }
         } catch (Exception e) {

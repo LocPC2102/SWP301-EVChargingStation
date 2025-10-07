@@ -24,7 +24,7 @@ public class IncidentDAO {
         String sql = "INSERT INTO Incidents (IncidentId, ConnectorId, PoleId, IncidentType, Description, Severity, Status, AssignedToUserId, StatusHistory, ReportedByStaffId, CreatedAt, UpdatedAt) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, GETDATE(), GETDATE())";
 
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newId);
             ps.setString(2, inc.getConnectorId());
             ps.setString(3, inc.getPoleId());
@@ -58,7 +58,7 @@ public class IncidentDAO {
     public List<Incident> getAllIncidents() throws Exception {
         String sql = "SELECT * FROM Incidents ORDER BY CreatedAt DESC";
         List<Incident> list = new ArrayList<>();
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Incident i = map(rs);
@@ -73,7 +73,7 @@ public class IncidentDAO {
 
     public boolean updateIncidentStatus(String incidentId, String newStatus) throws Exception {
         String sql = "UPDATE Incidents SET Status = ?, UpdatedAt = GETDATE() WHERE IncidentId = ?";
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, newStatus);
             ps.setString(2, incidentId);
             return ps.executeUpdate() > 0;
