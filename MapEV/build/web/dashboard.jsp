@@ -6,20 +6,20 @@
 
     if (user == null) {
         // Nếu chưa login thì quay lại login.jsp
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("index.html");
         return;
     }
 
     String role = user.getRole();
 
     if ("ADMIN".equalsIgnoreCase(role)) {
-        response.sendRedirect("admin.jsp");
+        response.sendRedirect("/MapEV/evgrid-demo-admin/assets/index.jsp");
     } else if ("STAFF".equalsIgnoreCase(role)) {
-        response.sendRedirect("staff.jsp");
+        response.sendRedirect("/MapEV/evgrid-demo-staff/assets/index.jsp");
     } else if ("USER".equalsIgnoreCase(role) || "DRIVER".equalsIgnoreCase(role)) {
         response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
     } else {
         // Nếu role không xác định thì quay lại login
-        response.sendRedirect("login.jsp?error=InvalidRole");
+        response.sendRedirect("index.html?error=InvalidRole");
     }
 %>
