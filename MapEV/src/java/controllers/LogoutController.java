@@ -32,7 +32,7 @@ public class LogoutController extends HttpServlet {
         }
 
         // Redirect back to the demo index page using context path
-        String redirectUrl = request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/index.html";
+        String redirectUrl = request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp";
         response.sendRedirect(redirectUrl);
 
     }
