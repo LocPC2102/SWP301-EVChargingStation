@@ -75,7 +75,7 @@ public class ViewProfileController extends HttpServlet {
         } catch (Exception e) {
             e.printStackTrace();
             request.setAttribute("error", "Không thể tải thông tin profile: " + e.getMessage());
-            request.getRequestDispatcher(request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/index.html").forward(request, response);
+            request.getRequestDispatcher(request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
         }
     }
 }
