@@ -212,24 +212,25 @@ public class UserDAO {
 //            throw new Exception("Error updating user avatar", e);
 //        }
 //    }
-    public boolean updateUserAvatar(String userId, String avatarUrl) throws Exception{
+    public boolean updateUserAvatar(String userId, String avatarUrl) throws Exception {
         String sql = "UPDATE Users SET AvatarUrl = ? , UpdatedAt = GETDATE() WHERE UserId = ?";
-        
-        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
-            
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setNString(1, avatarUrl);
             ps.setNString(2, userId);
-            
+
             int result = ps.executeUpdate();
             System.out.println("[DEBUG] UserDAO.updateUserAvatar: " + result + " rows affected");
             return result > 0;
-            
+
         } catch (SQLException e) {
             System.err.println("[ERROR] UserDAO.updateUserAvatar: " + e.getMessage());
             e.printStackTrace();
             return false;
         }
     }
+
     public User getUserByEmail(String email) throws Exception {
         String sql = "SELECT * FROM Users WHERE Email = ?";
 
