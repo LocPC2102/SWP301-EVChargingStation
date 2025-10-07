@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const registerPassword = document.getElementById('registerPassword');
     const confirmPasswordToggle = document.getElementById('confirmPasswordToggle');
     const confirmPassword = document.getElementById('confirmPassword');
+    const registerSubmitForm = document.getElementById('registerUserForm');
+    const registerSubmitButton = document.getElementById('registerBtn');
+    const registerCaptchaNotice = document.getElementById('registerCaptchaNotice');
     
     // Forgot Password Elements
     const forgotPasswordFormElement = document.getElementById('forgotPasswordForm');
@@ -45,6 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let emailSubmitted = false;
     let resendTimer = null;
     let resendSeconds = 60;
+    let registerCaptchaVerified = false;
     
     // ========== FORM SWITCHING FUNCTIONS ==========
     
@@ -209,6 +213,10 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (forgotPasswordFormElement) {
         forgotPasswordFormElement.addEventListener('submit', (e) => {
+            const useMockOtp = forgotPasswordFormElement.dataset.mock === 'true';
+            if (!useMockOtp) {
+                return;
+            }
             e.preventDefault();
             
             if (!emailSubmitted) {
@@ -407,38 +415,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1500);
     }
     
-    // ========== FORM SUBMISSIONS ==========
-    
-//    const loginFormElement = loginForm?.querySelector('form');
-//    const registerFormElement = registerForm?.querySelector('form');
-    
-    if (loginFormElement) {
-        loginFormElement.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const username = loginFormElement.querySelector('input[type="text"]').value;
-            const password = loginFormElement.querySelector('input[type="password"]').value;
-            
-            console.log('Login attempt:', { username, password });
-            alert('✅ Login functionality would be implemented here!');
-        });
-    }
-    
-    if (registerFormElement) {
-        registerFormElement.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const inputs = registerFormElement.querySelectorAll('input');
-            const username = inputs[0].value;
-            const email = inputs[1].value;
-            const phone = inputs[2].value;
-            const password = inputs[3].value;
-            
-            console.log('Register attempt:', { username, email, phone, password });
-            alert('✅ Registration functionality would be implemented here!');
-        });
-    }
-    
     // ========== INPUT FOCUS EFFECTS ==========
     
     document.querySelectorAll('.input-box input').forEach(input => {
@@ -527,6 +503,99 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.style.overflowX = 'auto';
         }
     });
+
+    // ========== reCAPTCHA HANDLERS ========== 
+
+    let loginCaptchaVerified = false;
+    const loginSubmitButton = document.getElementById('loginBtn');
+    const loginSubmitForm = document.getElementById('loginForm');
+    const loginCaptchaNotice = document.getElementById('loginCaptchaNotice');
+
+    window.onLoginRecaptchaSuccess = function (token) {
+        console.log('Login reCAPTCHA verified successfully');
+        loginCaptchaVerified = true;
+        if (loginSubmitButton) {
+            loginSubmitButton.disabled = false;
+        }
+        if (loginCaptchaNotice) {
+            loginCaptchaNotice.classList.add('verified');
+            loginCaptchaNotice.innerHTML = '<i class="bx bx-check-circle"></i> Verification successful!';
+        }
+    };
+
+    window.onLoginRecaptchaExpired = function () {
+        console.log('Login reCAPTCHA expired');
+        loginCaptchaVerified = false;
+        if (loginSubmitButton) {
+            loginSubmitButton.disabled = true;
+        }
+        if (loginCaptchaNotice) {
+            loginCaptchaNotice.classList.remove('verified');
+            loginCaptchaNotice.innerHTML = '<i class="bx bx-shield-alt"></i> Please verify reCAPTCHA to continue';
+        }
+        alert('reCAPTCHA expired. Please verify again!');
+    };
+
+    if (loginSubmitForm) {
+        loginSubmitForm.addEventListener('submit', (e) => {
+            if (!loginCaptchaVerified) {
+                e.preventDefault();
+                alert('Please complete reCAPTCHA verification before logging in!');
+                return;
+            }
+
+            const email = loginSubmitForm.querySelector('input[name="email"]').value.trim();
+            const password = loginSubmitForm.querySelector('input[name="password"]').value;
+
+            if (!email || !password) {
+                e.preventDefault();
+                alert('Please enter both email and password!');
+            }
+        });
+    }
+
+    window.onRegisterRecaptchaSuccess = function (token) {
+        console.log('Register reCAPTCHA verified successfully');
+        registerCaptchaVerified = true;
+        if (registerSubmitButton) {
+            registerSubmitButton.disabled = false;
+        }
+        if (registerCaptchaNotice) {
+            registerCaptchaNotice.classList.add('verified');
+            registerCaptchaNotice.innerHTML = '<i class="bx bx-check-circle"></i> Verification successful!';
+        }
+    };
+
+    window.onRegisterRecaptchaExpired = function () {
+        console.log('Register reCAPTCHA expired');
+        registerCaptchaVerified = false;
+        if (registerSubmitButton) {
+            registerSubmitButton.disabled = true;
+        }
+        if (registerCaptchaNotice) {
+            registerCaptchaNotice.classList.remove('verified');
+            registerCaptchaNotice.innerHTML = '<i class="bx bx-shield-alt"></i> Please verify reCAPTCHA to continue';
+        }
+        alert('reCAPTCHA expired. Please verify again!');
+    };
+
+    if (registerSubmitForm) {
+        registerSubmitForm.addEventListener('submit', (e) => {
+            if (!registerCaptchaVerified) {
+                e.preventDefault();
+                alert('Please complete reCAPTCHA verification before registering!');
+            }
+        });
+    }
+
+    window.addEventListener('load', () => {
+        if (loginSubmitButton) {
+            loginSubmitButton.disabled = true;
+        }
+        if (registerSubmitButton) {
+            registerSubmitButton.disabled = true;
+        }
+    });
     
     // ========== INITIALIZE PAGE ==========
     
@@ -538,5 +607,5 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('loaded');
     }, 100);
     
-    console.log('✅ Login/Register system initialized successfully!');
-});
+        console.log('✅ Login/Register system initialized successfully!');
+    });

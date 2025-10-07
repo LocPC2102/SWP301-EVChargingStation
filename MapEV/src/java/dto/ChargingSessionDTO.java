@@ -4,8 +4,11 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Random;
+import java.util.UUID;
+import java.util.Date;
 
-public class ChargingSession {
+public class ChargingSessionDTO {
+    // Core session fields
     private String sessionId;
     private String userId;
     private String companyId;
@@ -21,6 +24,7 @@ public class ChargingSession {
     private float totalCost;
     private String status;
     private String stationName;
+    private Timestamp createdAt;
     
     // Vehicle info
     private String vehicleName;
@@ -32,8 +36,32 @@ public class ChargingSession {
     private static final Random random = new Random();
     
     // Constructors
-    public ChargingSession() {}
+    public ChargingSessionDTO() {}
     
+    // Constructor with all fields (từ ChargingSessionDTO)
+    public ChargingSessionDTO(String sessionId, String userId, String companyId, String vehicleId,
+                          int connectorId, String poleId, float basePricePerKWH,
+                          float appliedPricePerKWH, String subscriptionId,
+                          Timestamp startTime, Timestamp endTime, float energyDeliveredKWH,
+                          float totalCost, String status, Timestamp createdAt) {
+        this.sessionId = sessionId;
+        this.userId = userId;
+        this.companyId = companyId;
+        this.vehicleId = vehicleId;
+        this.connectorId = connectorId;
+        this.poleID = poleId;
+        this.basePricePerkWh = basePricePerKWH;
+        this.appliedPricePerkWh = appliedPricePerKWH;
+        this.subscriptionId = subscriptionId;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.energyDeliveredkWh = energyDeliveredKWH;
+        this.totalCost = totalCost;
+        this.status = status;
+        this.createdAt = createdAt;
+    }
+    
+    // Business logic methods
     public double getChargedPercentage() {
         if (batteryCapacityKWH <= 0 || energyDeliveredkWh <= 0) {
             return 0;
@@ -44,6 +72,7 @@ public class ChargingSession {
     public String getChargedPercentageFormatted() {
         return String.format("%.0f%%", getChargedPercentage());
     }
+    
     // Calculate current SOC based on charging time
     public double getCurrentSOC() {
         if (startTime == null) return 0;
@@ -151,4 +180,20 @@ public class ChargingSession {
     
     public float getMaxChargingPowerKW() { return maxChargingPowerKW; }
     public void setMaxChargingPowerKW(float maxChargingPowerKW) { this.maxChargingPowerKW = maxChargingPowerKW; }
+    
+    public Timestamp getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }
+    
+    @Override
+    public String toString() {
+        return "ChargingSession{" +
+                "sessionId='" + sessionId + '\'' +
+                ", userId='" + userId + '\'' +
+                ", vehicleId='" + vehicleId + '\'' +
+                ", connectorId=" + connectorId +
+                ", status='" + status + '\'' +
+                ", energyDelivered=" + energyDeliveredkWh +
+                ", totalCost=" + totalCost +
+                '}';
+    }
 }

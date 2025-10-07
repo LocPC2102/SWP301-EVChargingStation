@@ -181,6 +181,57 @@
                     min-width: 250px;
                 }
             }
+
+            /* Sign In Button Styles */
+            .pbmit-sign-in-btn {
+                margin-right: 15px;
+            }
+
+            .pbmit-sign-in-btn .pbmit-btn {
+                padding: 8px 20px;
+                font-size: 14px;
+                font-weight: 500;
+                border: 2px solid #fff;
+                border-radius: 25px;
+                color: #fff;
+                background: transparent;
+                transition: all 0.3s ease;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .pbmit-sign-in-btn .pbmit-btn:hover {
+                background: #fff;
+                color: #333;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            }
+
+            .pbmit-sign-in-btn .pbmit-btn i {
+                font-size: 16px;
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                .pbmit-sign-in-btn {
+                    margin-right: 10px;
+                }
+
+                .pbmit-sign-in-btn .pbmit-btn {
+                    padding: 6px 15px;
+                    font-size: 13px;
+                }
+
+                .pbmit-sign-in-btn .pbmit-btn-text {
+                    display: none;
+                }
+
+                .pbmit-sign-in-btn .pbmit-btn i {
+                    margin: 0;
+                }
+            }
         </style>
     </head>
     <body>
@@ -280,10 +331,13 @@
                                     </nav>
                                 </div>
                                 <div class="pbmit-right-box d-flex align-items-center">
+                                    <!-- Check if user is logged in -->
+                                    <% if (session.getAttribute("user") != null) { %>
+                                    <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
                                             <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+                                                <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
                                                 <i class="pbmit-base-icon-arrow-down"></i>
                                             </a>
                                         </div>
@@ -291,7 +345,7 @@
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
                                                     </div>
                                                     <div class="pbmit-user-details">
                                                         <h4 class="pbmit-user-name">${sessionScope.user.fullName}</h4>
@@ -319,6 +373,17 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <% } else { %>
+                                    <!-- Not logged in - Show Sign In button -->
+                                    <div class="pbmit-sign-in-btn">
+                                        <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/index.html">
+                                            <span class="pbmit-button-text">
+                                                <i class="pbmit-base-icon-user-3"></i> Sign In
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <% } %>
+
                                     <div class="pbmit-header-search-btn">
                                         <a href="#" title="Search">
                                             <i class="pbmit-base-icon-search-1"></i>
@@ -2042,12 +2107,12 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
-                    .then(response => response.text())
-                    .then(data => {
-                        document.querySelector('.site-footer').innerHTML = data;
-                    })
-                    .catch(error => console.error('Error loading footer:', error));
+                fetch('footer.html?v=' + new Date().getTime())
+                        .then(response => response.text())
+                        .then(data => {
+                            document.querySelector('.site-footer').innerHTML = data;
+                        })
+                        .catch(error => console.error('Error loading footer:', error));
             </script>
             <!-- footer End -->
 

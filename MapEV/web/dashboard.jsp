@@ -6,7 +6,7 @@
 
     if (user == null) {
         // Nếu chưa login thì quay lại login.jsp
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("index.html");
         return;
     }
 
@@ -20,6 +20,6 @@
         response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
     } else {
         // Nếu role không xác định thì quay lại login
-        response.sendRedirect("login.jsp?error=InvalidRole");
+        response.sendRedirect("index.html?error=InvalidRole");
     }
 %>

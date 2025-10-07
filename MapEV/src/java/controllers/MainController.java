@@ -37,6 +37,8 @@ public class MainController extends HttpServlet {
                 url = "UpdateController";
             } else if ("addVehicle".equalsIgnoreCase(action)) {
                 url = "VehicleController";
+            } else if ("listVehicles".equalsIgnoreCase(action)) {
+                url = "VehicleController";
             } else if ("updateVehicle".equalsIgnoreCase(action)) {
                 url = "VehicleController";
             } else if ("deleteVehicle".equalsIgnoreCase(action)) {
@@ -53,7 +55,7 @@ public class MainController extends HttpServlet {
                 VehicleDAO dao = new VehicleDAO();
                 List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
                 request.setAttribute("vehicles", vehicles);
-                url = "/evgrid-demo.pbminfotech.com/html-demo/vehicles.jsp";
+                url = "/evgrid-demo.pbminfotech.com/html-demo/profile.jsp";
             } else if ("logout".equalsIgnoreCase(action)) {
                 url = "LogoutController";
             } else if ("login".equalsIgnoreCase(action)) {
@@ -62,6 +64,8 @@ public class MainController extends HttpServlet {
                 url = "RegisterServlet";
             } else if ("forgotPassword".equalsIgnoreCase(action)) {
                 url = "ForgotPasswordServlet";
+            } else if (action.equalsIgnoreCase("updateAvt")) {
+                url = "UpdateAvtController";
             }
         } catch (Exception e) {
             log("Error at MainController: " + e.toString());
