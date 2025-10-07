@@ -30,6 +30,10 @@ public class RegisterServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
 
+    // Detect AJAX request to return JSON instead of forwarding HTML
+    boolean isAjax = "XMLHttpRequest".equalsIgnoreCase(request.getHeader("X-Requested-With"))
+        || (request.getHeader("Accept") != null && request.getHeader("Accept").toLowerCase().contains("application/json"));
+
         // Get parameters
         String email = request.getParameter("email");
         String password = request.getParameter("password");
@@ -51,8 +55,12 @@ public class RegisterServlet extends HttpServlet {
                 || phone == null || phone.trim().isEmpty()) {
             System.out.println("❌ [ERROR] Missing required fields!");
 
-            request.setAttribute("error", "Vui lòng điền đầy đủ thông tin bắt buộc!");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            if (isAjax) {
+                writeJson(response, false, "Please fill in all required fields!");
+            } else {
+                request.setAttribute("error", "Please fill in all required fields!");
+                request.getRequestDispatcher("/index.html").forward(request, response);
+            }
             return;
         }
 
@@ -60,57 +68,89 @@ public class RegisterServlet extends HttpServlet {
         if (password.length() < 6 || !password.matches("^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).*$")) {
             System.out.println("❌ [ERROR] Weak password: " + password);
 
-            request.setAttribute("error", "Mật khẩu phải có ít nhất 6 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt!");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            if (isAjax) {
+                writeJson(response, false, "Password must be at least 6 characters and include uppercase, lowercase, number, and special character!");
+            } else {
+                request.setAttribute("error", "Password must be at least 6 characters and include uppercase, lowercase, number, and special character!");
+                request.getRequestDispatcher("/index.html").forward(request, response);
+            }
             return;
         }
 
         // Validate fullName (chỉ cho phép chữ cái, khoảng trắng và dấu)
         if (!fullName.matches("^[\\p{L}\\s]+$")) {
-            request.setAttribute("error", "Họ tên chỉ được chứa chữ cái và khoảng trắng!");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            if (isAjax) {
+                writeJson(response, false, "Full name may only contain letters and spaces!");
+            } else {
+                request.setAttribute("error", "Full name may only contain letters and spaces!");
+                request.getRequestDispatcher("/index.html").forward(request, response);
+            }
             return;
         }
 
         // Check password match
         if (!password.equals(confirmPassword)) {
-            request.setAttribute("error", "Mật khẩu xác nhận không khớp!");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            if (isAjax) {
+                writeJson(response, false, "Confirm password does not match!");
+            } else {
+                request.setAttribute("error", "Confirm password does not match!");
+                request.getRequestDispatcher("/index.html").forward(request, response);
+            }
             return;
         }
 
         // Validate email format
         if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
-            request.setAttribute("error", "Định dạng email không hợp lệ!");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            if (isAjax) {
+                writeJson(response, false, "Invalid email format!");
+            } else {
+                request.setAttribute("error", "Invalid email format!");
+                request.getRequestDispatcher("/index.html").forward(request, response);
+            }
             return;
         }
 
         // Validate phone number (Vietnamese format)
         if (!phone.matches("^(\\+84|0)[0-9]{9,10}$")) {
-            request.setAttribute("error", "Số điện thoại không hợp lệ! (VD: 0987654321 hoặc +84987654321)");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            if (isAjax) {
+                writeJson(response, false, "Invalid phone number! (e.g., 0987654321 or +84987654321)");
+            } else {
+                request.setAttribute("error", "Invalid phone number! (e.g., 0987654321 or +84987654321)");
+                request.getRequestDispatcher("/index.html").forward(request, response);
+            }
             return;
         }
 
         try {
             // Check if email exists
             if (userDAO.emailExists(email)) {
-                request.setAttribute("error", "Email đã được sử dụng!");
-                request.getRequestDispatcher("/index.html").forward(request, response);
+                if (isAjax) {
+                    writeJson(response, false, "Email is already in use!");
+                } else {
+                    request.setAttribute("error", "Email is already in use!");
+                    request.getRequestDispatcher("/index.html").forward(request, response);
+                }
                 return;
             }
 
             // Check if phone exists
             if (userDAO.phoneExists(phone)) {
-                request.setAttribute("error", "Số điện thoại đã được sử dụng!");
-                request.getRequestDispatcher("/index.html").forward(request, response);
+                if (isAjax) {
+                    writeJson(response, false, "Phone number is already in use!");
+                } else {
+                    request.setAttribute("error", "Phone number is already in use!");
+                    request.getRequestDispatcher("/index.html").forward(request, response);
+                }
                 return;
             }
         } catch (Exception ex) {
             Logger.getLogger(RegisterServlet.class.getName()).log(Level.SEVERE, null, ex);
-            request.setAttribute("error", "Lỗi hệ thống khi kiểm tra thông tin! Vui lòng thử lại.");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            if (isAjax) {
+                writeJson(response, false, "System error while validating information! Please try again.");
+            } else {
+                request.setAttribute("error", "System error while validating information! Please try again.");
+                request.getRequestDispatcher("/index.html").forward(request, response);
+            }
             return;
         }
 
@@ -127,15 +167,22 @@ public class RegisterServlet extends HttpServlet {
             if (userDAO.registerUser(user)) {
                 System.out.println("✅ [SUCCESS] User registered successfully: " + email);
 
-                // Registration successful
-                request.setAttribute("success", "Đăng ký thành công! Vui lòng đăng nhập.");
-                request.getRequestDispatcher("/index.html").forward(request, response);
+                if (isAjax) {
+                    writeJson(response, true, "Registration successful! Please log in.");
+                } else {
+                    // Registration successful
+                    request.setAttribute("success", "Registration successful! Please log in.");
+                    request.getRequestDispatcher("/index.html").forward(request, response);
+                }
             } else {
                 // Registration failed
                 System.out.println("❌ [ERROR] User registration failed: " + email);
-
-                request.setAttribute("error", "Đăng ký thất bại! Vui lòng thử lại.");
-                request.getRequestDispatcher("/register.jsp").forward(request, response);
+                if (isAjax) {
+                    writeJson(response, false, "Registration failed! Please try again.");
+                } else {
+                    request.setAttribute("error", "Registration failed! Please try again.");
+                    request.getRequestDispatcher("/index.html").forward(request, response);
+                }
             }
         } catch (Exception ex) {
             Logger.getLogger(RegisterServlet.class.getName()).log(Level.SEVERE, null, ex);
@@ -146,22 +193,52 @@ public class RegisterServlet extends HttpServlet {
                 System.out.println("⚠️ Duplicate key error (email hoặc phone)");
 
                 if (ex.getMessage().toLowerCase().contains("email")) {
-                    request.setAttribute("error", "Email đã được sử dụng bởi tài khoản khác!");
+                    if (isAjax) {
+                        writeJson(response, false, "Email is already used by another account!");
+                        return;
+                    }
+                    request.setAttribute("error", "Email is already used by another account!");
                 } else if (ex.getMessage().toLowerCase().contains("phone")) {
-                    request.setAttribute("error", "Số điện thoại đã được sử dụng bởi tài khoản khác!");
+                    if (isAjax) {
+                        writeJson(response, false, "Phone number is already used by another account!");
+                        return;
+                    }
+                    request.setAttribute("error", "Phone number is already used by another account!");
                 } else {
-                    request.setAttribute("error", "Thông tin đã tồn tại trong hệ thống!");
+                    if (isAjax) {
+                        writeJson(response, false, "Information already exists in the system!");
+                        return;
+                    }
+                    request.setAttribute("error", "Information already exists in the system!");
                 }
             } else {
-                request.setAttribute("error", "Lỗi hệ thống khi đăng ký! Vui lòng thử lại sau.");
+                if (isAjax) {
+                    writeJson(response, false, "System error during registration! Please try again later.");
+                    return;
+                }
+                request.setAttribute("error", "System error during registration! Please try again later.");
             }
-            request.getRequestDispatcher("/register.jsp").forward(request, response);
+            if (!isAjax) {
+                request.getRequestDispatcher("/index.html").forward(request, response);
+            }
         }
     }
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.sendRedirect("register.jsp");
+        response.sendRedirect("index.html");
+    }
+
+    private void writeJson(HttpServletResponse response, boolean success, String message) throws IOException {
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json; charset=UTF-8");
+        String json = String.format("{\"success\":%s,\"message\":\"%s\"}", success ? "true" : "false", escapeJson(message));
+        response.getWriter().write(json);
+    }
+
+    private String escapeJson(String text) {
+        if (text == null) return "";
+        return text.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r");
     }
 }
