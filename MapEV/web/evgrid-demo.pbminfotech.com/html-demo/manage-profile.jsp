@@ -5,6 +5,10 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="dto.ChargingSessionDTO"%>
+<%@page import="dto.User"%>
+<%@page import="dao.ChargingSessionDAO"%>
+<%@page import="java.util.List"%>
 <!DOCTYPE html>
 <html lang="vi">
     <head>
@@ -561,6 +565,18 @@ transform: translateY(0);
                         <span>→</span>
                     </div>
                 </a>
+                    
+                <a href="${pageContext.request.contextPath}/dashboardDriver.jsp" class="nav-card">
+                    <div class="card-icon">
+                        <span>🏡</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Dashboard</h3>
+                    </div>
+                    <div class="card-arrow">
+                        <span>→</span>
+                    </div>
+                </a>    
             </div>
         </div>
 

@@ -66,7 +66,28 @@ public class MainController extends HttpServlet {
                 url = "ForgotPasswordServlet";
             } else if (action.equalsIgnoreCase("updateAvt")) {
                 url = "UpdateAvtController";
+            } else if ("showAddStaff".equalsIgnoreCase(action)) {
+                // Hiển thị form thêm staff
+                url = "/evgrid-demo-admin/assets/admin.jsp";
+            } else if ("createStaff".equalsIgnoreCase(action)) {
+                // forward request đến AddStaffController (là servlet)
+                url = "AddStaffController";
             }
+             // -------------- INCIDENTS related actions ---------------
+            else if ("showReportForm".equalsIgnoreCase(action)) {
+                // Hiển thị form báo cáo sự cố cho staff
+                url = "/evgrid-demo-staff/assets/staff.jsp";
+            } else if ("submitIncident".equalsIgnoreCase(action)) {
+                // gửi tới IncidentController để xử lý POST
+                url = "IncidentController";
+            } else if ("listIncidents".equalsIgnoreCase(action)) {
+                // Admin muốn xem list -> gọi IncidentController (GET)
+                url = "IncidentController";
+            } else if ("updateIncidentStatus".equalsIgnoreCase(action)) {
+                // Admin submit cập nhật trạng thái -> IncidentController xử lý POST
+                url = "IncidentController";
+            }
+            // --------------------------------------------------------
         } catch (Exception e) {
             log("Error at MainController: " + e.toString());
         } finally {
