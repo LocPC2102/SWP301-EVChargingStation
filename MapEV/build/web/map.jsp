@@ -41,7 +41,7 @@
             .menu-btn {
                 position:fixed;
                 top:18px;
-                left:30px;
+                left:65px;
                 width:40px;
                 height:40px;
                 border-radius:8px;
@@ -57,11 +57,40 @@
                 z-index:1005;
             }
 
+            /* Back Button - Square with rounded corners, left of menu */
+            .back-btn {
+                position: fixed;
+                top: 18px; /* Same as menu button */
+                left: 15px; /* 30px (menu left) + 40px (menu width) + 8px (gap) */
+                width: 40px;
+                height: 40px;
+                border-radius: 8px; /* Bo góc nhẹ */
+                background: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1005; /* Same as menu button to avoid being under search */
+                box-shadow: var(--shadow);
+                border: none;
+                cursor: pointer;
+                font-size: 18px;
+                color: #333;
+                transition: all 0.2s ease;
+            }
+            .back-btn:hover {
+                background: #f8f9fa;
+                transform: scale(1.05);
+            }
+            .back-btn:active {
+                transform: scale(0.95);
+            }
+
+
             /* Top Search Bar */
             .top-search-bar {
                 position:fixed;
                 top:16px;
-                left:78px;
+                left:116px;
                 right:140px;
                 z-index:1004;
                 background:#fff;
@@ -320,9 +349,46 @@
                     right:20px !important;
                 }
             }
+
+            @media (max-width: 768px) {
+                .menu-btn {
+                    width: 40px;
+                    height: 40px;
+                    top: 15px;
+                    left: 15px;
+                }
+
+                .back-btn {
+                    width: 40px;
+                    height: 40px;
+                    top: 15px;
+                    left: 63px; /* 15px + 40px + 8px */
+                    font-size: 16px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .menu-btn {
+                    width: 36px;
+                    height: 36px;
+                    top: 12px;
+                    left: 12px;
+                }
+
+                .back-btn {
+                    width: 36px;
+                    height: 36px;
+                    top: 12px;
+                    left: 56px; /* 12px + 36px + 8px */
+                    font-size: 14px;
+                }
+            }
         </style>
     </head>
     <body>
+        <!-- Back Button -->
+        <button id="backBtn" class="back-btn" title="Go Back">←</button>
+
         <!-- Menu button -->
         <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="dropdownPanel">☰</button>
 
@@ -619,6 +685,11 @@
                 });
                 document.getElementById('locateBtn').addEventListener('click', locateUser);
 
+                // Back Button Event Listener - ADD THIS
+                document.getElementById('backBtn').addEventListener('click', function () {
+                    goBack();
+                });
+
                 // close dropdown on escape
                 document.addEventListener('keydown', function (e) {
                     if (e.key === 'Escape')
@@ -631,6 +702,18 @@
                 } catch (e) {
                 }
             });
+
+            // Back Button Function
+            function goBack() {
+                console.log('Back button clicked'); // Debug log
+                // Check if there's history to go back to
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    // Fallback if no history (e.g., direct access to map)
+                    window.location.href = '${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp';
+                }
+            }
 
             function applyFiltersAndClose() {
                 const searchText = document.getElementById('searchText').value;
