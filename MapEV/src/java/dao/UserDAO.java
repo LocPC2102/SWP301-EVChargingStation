@@ -1,5 +1,8 @@
 package dao;
 
+import java.math.BigDecimal;
+import java.sql.*;
+import java.util.UUID;
 import dto.User;
 import utils.DBUtils;
 import java.sql.*;
@@ -340,6 +343,78 @@ public class UserDAO {
         } catch (SQLException e) {
             e.printStackTrace();
             throw new Exception("Error updating user", e);
+        }
+    }
+    public String createStaff(User user, BigDecimal salary, String stationId) throws Exception {
+        String insertUserSql = "INSERT INTO dbo.Users (UserId, FullName, Email, PhoneNumber, PasswordHash, Role, Status, CreatedAt, UpdatedAt) "
+                + "VALUES (?, ?, ?, ?, ?, 'STAFF', 'Active', GETDATE(), GETDATE())";
+        String insertStaffSql = "INSERT INTO dbo.Staff (UserId, StationId, Salary, Status, Notes, CreatedAt, UpdatedAt) "
+                + "VALUES (?, ?, ?, 'Active', ?, GETDATE(), GETDATE())";
+
+        String newUserId = UUID.randomUUID().toString();
+
+        try ( Connection conn = DBUtils.getConnection();
+              PreparedStatement userPs = conn.prepareStatement(insertUserSql);
+              PreparedStatement staffPs = conn.prepareStatement(insertStaffSql)) {
+
+            conn.setAutoCommit(false); // start transaction
+
+            // Hash password
+            String hashed = hashPassword(user.getPasswordHash());
+            if (hashed == null) {
+                throw new Exception("Error hashing password");
+            }
+
+            // Insert Users
+            userPs.setString(1, newUserId);
+            userPs.setNString(2, user.getFullName());
+            userPs.setString(3, user.getEmail());
+            userPs.setString(4, user.getPhoneNumber());
+            userPs.setString(5, hashed);
+
+            int r1 = userPs.executeUpdate();
+            if (r1 == 0) {
+                conn.rollback();
+                throw new Exception("Failed to insert user");
+            }
+
+            // Insert Staff
+            staffPs.setString(1, newUserId);
+
+            // Kiểm tra stationId theo cách tương thích Java 8
+            if (stationId == null || stationId.trim().isEmpty()) {
+                staffPs.setNull(2, Types.VARCHAR);
+            } else {
+                staffPs.setString(2, stationId.trim());
+            }
+
+            if (salary != null) {
+                staffPs.setBigDecimal(3, salary);
+            } else {
+                staffPs.setNull(3, Types.DECIMAL);
+            }
+
+            staffPs.setNString(4, ""); // Notes, leave empty
+
+            int r2 = staffPs.executeUpdate();
+            if (r2 == 0) {
+                conn.rollback();
+                throw new Exception("Failed to insert staff row");
+            }
+
+            conn.commit();
+            return newUserId;
+        } catch (SQLException e) {
+            // try to give helpful messages on unique constraint
+            String msg = e.getMessage();
+            if (msg != null && msg.toLowerCase().contains("duplicate")) {
+                if (msg.toLowerCase().contains("email")) {
+                    throw new Exception("Email đã được sử dụng", e);
+                } else if (msg.toLowerCase().contains("phonenumber") || msg.toLowerCase().contains("phone")) {
+                    throw new Exception("Số điện thoại đã được sử dụng", e);
+                }
+            }
+            throw new Exception("Error creating staff: " + e.getMessage(), e);
         }
     }
 }
