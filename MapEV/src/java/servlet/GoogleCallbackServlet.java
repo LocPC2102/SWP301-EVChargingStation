@@ -28,72 +28,72 @@ public class GoogleCallbackServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
-    request.setCharacterEncoding("UTF-8");
-    response.setContentType("text/html; charset=UTF-8");
-    System.out.println("=== GOOGLE CALLBACK ===");
-        
+
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html; charset=UTF-8");
+        System.out.println("=== GOOGLE CALLBACK ===");
+
         String code = request.getParameter("code");
         String error = request.getParameter("error");
-        
-        // Handle cancel/deny
+
         if (error != null) {
             System.out.println("User cancelled: " + error);
             if ("access_denied".equals(error)) {
-                response.sendRedirect("login.jsp?cancelled=true");
+                response.sendRedirect("index.html?oauth=google&status=cancelled");
                 return;
             }
-            response.sendRedirect("login.jsp?error=" + URLEncoder.encode("Google login failed", "UTF-8"));
+            response.sendRedirect("index.html?oauth=google&status=error&message=" +
+                    URLEncoder.encode("Google login failed", "UTF-8"));
             return;
         }
-        
+
         if (code == null) {
-            response.sendRedirect("login.jsp?error=" + URLEncoder.encode("No code received", "UTF-8"));
+            response.sendRedirect("index.html?oauth=google&status=error&message=" +
+                    URLEncoder.encode("No code received", "UTF-8"));
             return;
         }
-        
+
         try {
-            // Get access token
             String accessToken = exchangeCodeForToken(code);
-            
+
             if (accessToken != null) {
-                // Get user info
                 JsonObject userInfo = getUserInfo(accessToken);
-                System.out.println("[RAW GOOGLE JSON] " + userInfo.toString());
+                System.out.println("[RAW GOOGLE JSON] " + userInfo);
 
                 String googleId = userInfo.get("id").getAsString();
                 String email = userInfo.get("email").getAsString();
                 String name = userInfo.get("name").getAsString();
                 String picture = userInfo.has("picture") ? userInfo.get("picture").getAsString() : null;
 
-                // Save to database using UserDAO
-                System.out.println("[DEBUG] Google picture URL: " + picture);
                 User user = userDAO.findOrCreateSocialUser(googleId, "Google", email, name, picture);
-                
+
                 if (user != null) {
-                    // Save to session
+                    // FIX: use explicit type instead of 'var' for Java 8 compatibility
                     HttpSession session = request.getSession();
                     session.setAttribute("user", user);
-                    System.out.println("[DEBUG] Session user avatar after Google login: " + user.getAvatarUrl());
                     session.setAttribute("userId", user.getUserId());
                     session.setAttribute("userEmail", user.getEmail());
                     session.setAttribute("userRole", user.getRole());
                     session.setAttribute("loginProvider", "Google");
-                    
+
                     System.out.println("✅ Google login successful");
-                    response.sendRedirect("dashboard.jsp");
+                    response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
                 } else {
-                    response.sendRedirect("login.jsp?error=" + URLEncoder.encode("Failed to save user", "UTF-8"));
+                    response.sendRedirect("index.html?oauth=google&status=error&message=" +
+                            URLEncoder.encode("Failed to save user", "UTF-8"));
                 }
             } else {
-                response.sendRedirect("login.jsp?error=" + URLEncoder.encode("Failed to get token", "UTF-8"));
+                response.sendRedirect("index.html?oauth=google&status=error&message=" +
+                        URLEncoder.encode("Failed to get token", "UTF-8"));
             }
-            
+
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect("login.jsp?error=" + URLEncoder.encode(e.getMessage(), "UTF-8"));
+            response.sendRedirect("index.html?oauth=google&status=error&message=" +
+                    URLEncoder.encode(e.getMessage(), "UTF-8"));
         }
     }
+
     
     private String exchangeCodeForToken(String code) throws IOException {
         URL url = new URL(GoogleConfig.GOOGLE_TOKEN_URL);

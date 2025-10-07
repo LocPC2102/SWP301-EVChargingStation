@@ -49,6 +49,31 @@ document.addEventListener('DOMContentLoaded', () => {
     let resendTimer = null;
     let resendSeconds = 60;
     let registerCaptchaVerified = false;
+
+    // Inline message helpers for Register form
+    function getOrCreateRegisterMessageEl() {
+        let el = document.getElementById('registerMessage');
+        if (!el && registerSubmitForm) {
+            el = document.createElement('div');
+            el.id = 'registerMessage';
+            el.style.margin = '8px 0 12px';
+            el.style.fontSize = '0.95rem';
+            el.style.lineHeight = '1.4';
+            registerSubmitForm.insertBefore(el, registerSubmitForm.firstChild);
+        }
+        return el;
+    }
+    function showRegisterMessage(type, message) {
+        const el = getOrCreateRegisterMessageEl();
+        if (!el) return;
+        el.textContent = message || '';
+        el.style.display = message ? 'block' : 'none';
+        el.style.padding = '10px 12px';
+        el.style.borderRadius = '8px';
+        el.style.background = type === 'success' ? '#ecfdf5' : '#fef2f2';
+        el.style.color = type === 'success' ? '#065f46' : '#991b1b';
+        el.style.border = `1px solid ${type === 'success' ? '#a7f3d0' : '#fecaca'}`;
+    }
     
     // ========== FORM SWITCHING FUNCTIONS ==========
     
@@ -434,15 +459,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     
-    // ========== SOCIAL LOGIN PLACEHOLDERS ==========
-    
-    document.querySelectorAll('.social-icons a').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const platform = link.querySelector('i').classList.contains('bxl-google') ? 'Google' : 'Facebook';
-            alert(`${platform} login would be implemented here!`);
-        });
-    });
+    // ========== SOCIAL LOGIN PLACEHOLDERS ========== 
+    // Remove JS blocking social login links so they redirect to OAuth endpoints
     
     // ========== KEYBOARD NAVIGATION ==========
     
@@ -528,6 +546,17 @@ document.addEventListener('DOMContentLoaded', () => {
         loginCaptchaVerified = false;
         if (loginSubmitButton) {
             loginSubmitButton.disabled = true;
+        function showRegisterMessage(type, message) {
+            const el = getOrCreateRegisterMessageEl();
+            if (!el) return;
+            el.textContent = message || '';
+            el.style.display = message ? 'block' : 'none';
+            el.style.padding = '10px 12px';
+            el.style.borderRadius = '8px';
+            el.style.background = type === 'success' ? '#ecfdf5' : '#fef2f2';
+            el.style.color = type === 'success' ? '#065f46' : '#991b1b';
+            el.style.border = `1px solid ${type === 'success' ? '#a7f3d0' : '#fecaca'}`;
+        }
         }
         if (loginCaptchaNotice) {
             loginCaptchaNotice.classList.remove('verified');
@@ -579,11 +608,94 @@ document.addEventListener('DOMContentLoaded', () => {
         alert('reCAPTCHA expired. Please verify again!');
     };
 
+    // AJAX submission for register form to display server-side errors inline
     if (registerSubmitForm) {
-        registerSubmitForm.addEventListener('submit', (e) => {
+        // Replace default submit with AJAX to capture server errors
+        registerSubmitForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = registerSubmitForm.querySelector('input[name="fullName"]').value.trim();
+            const email = registerSubmitForm.querySelector('input[name="email"]').value.trim();
+            const phone = registerSubmitForm.querySelector('input[name="phone"]').value.trim();
+            const password = registerSubmitForm.querySelector('input[name="password"]').value;
+            const confirm = registerSubmitForm.querySelector('input[name="confirmPassword"]').value;
+
             if (!registerCaptchaVerified) {
-                e.preventDefault();
-                alert('Please complete reCAPTCHA verification before registering!');
+                showRegisterMessage('error', 'Please verify reCAPTCHA to continue');
+                return;
+            }
+            if (!fullName || !email || !phone || !password || !confirm) {
+                showRegisterMessage('error', 'Please fill in all required fields!');
+                return;
+            }
+            if (!/^[\p{L}\s]+$/u.test(fullName)) {
+                showRegisterMessage('error', 'Full name may only contain letters and spaces!');
+                return;
+            }
+            if (!/^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
+                showRegisterMessage('error', 'Invalid email format!');
+                return;
+            }
+            if (!/^(\+84|0)[0-9]{9,10}$/.test(phone)) {
+                showRegisterMessage('error', 'Invalid phone number! (e.g., 0987654321 or +84987654321)');
+                return;
+            }
+            if (!/^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{6,}$/.test(password)) {
+                showRegisterMessage('error', 'Password must be at least 6 characters and include uppercase, lowercase, number, and special character!');
+                return;
+            }
+            if (password !== confirm) {
+                showRegisterMessage('error', 'Confirm password does not match!');
+                return;
+            }
+
+            const originalBtnText = registerSubmitButton ? registerSubmitButton.textContent : '';
+            if (registerSubmitButton) {
+                registerSubmitButton.disabled = true;
+                registerSubmitButton.textContent = 'Processing...';
+            }
+            showRegisterMessage('success', 'Processing registration...');
+
+            try {
+                // Send as application/x-www-form-urlencoded so Servlet getParameter can read values
+                const urlEncoded = new URLSearchParams(new FormData(registerSubmitForm));
+                const res = await fetch(registerSubmitForm.action, {
+                    method: 'POST',
+                    body: urlEncoded.toString(),
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                    },
+                    credentials: 'same-origin'
+                });
+
+                const contentType = res.headers.get('content-type') || '';
+                if (contentType.includes('application/json')) {
+                    const data = await res.json();
+                    if (data.success) {
+                        showRegisterMessage('success', data.message || 'Registration successful! Please log in.');
+                        setTimeout(() => switchToLogin(), 900);
+                    } else {
+                        showRegisterMessage('error', data.message || 'Registration failed! Please try again.');
+                    }
+                } else {
+                    const text = await res.text();
+                    if (res.ok && /Registration successful|Đăng ký thành công|success/i.test(text)) {
+                        showRegisterMessage('success', 'Registration successful! Please log in.');
+                        setTimeout(() => switchToLogin(), 900);
+                    } else {
+                        showRegisterMessage('error', text || 'Registration failed! Please try again.');
+                    }
+                }
+            } catch (err) {
+                console.error('Register submit error:', err);
+                showRegisterMessage('error', 'System error during registration! Please try again later.');
+            } finally {
+                if (registerSubmitButton) {
+                    registerSubmitButton.disabled = false;
+                    registerSubmitButton.textContent = originalBtnText || 'Sign Up';
+                }
             }
         });
     }
