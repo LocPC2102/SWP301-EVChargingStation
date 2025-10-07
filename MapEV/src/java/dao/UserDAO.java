@@ -84,11 +84,7 @@ public class UserDAO {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                // Nếu tài khoản là tài khoản social, không cho phép đăng nhập bằng password
-                if (rs.getString("GoogleId") != null || rs.getString("FacebookId") != null) {
-                    System.out.println("❌ Login failed: This is a social account");
-                    return null;
-                }
+                // Allow password login even if the account is also linked with social providers
                 System.out.println("✅ Login successful: " + email);
                 return mapResultSetToUser(rs);
             } else {
