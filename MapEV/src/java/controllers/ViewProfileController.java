@@ -29,53 +29,53 @@ public class ViewProfileController extends HttpServlet {
     }
 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+        throws ServletException, IOException {
 
-        try {
-            HttpSession session = request.getSession();
-            User loginUser = (User) session.getAttribute("user");
+    try {
+        HttpSession session = request.getSession();
+        User loginUser = (User) session.getAttribute("user");
 
-            if (loginUser == null) {
-                response.sendRedirect("index.html");
-                return;
-            }
-            String userId = loginUser.getUserId();
-
-            // Load subscription data
-            SubscriptionDAO subDAO = new SubscriptionDAO();
-            SubscriptionDTO subscription = subDAO.getActiveB2CSubscriptionByUser(userId);
-
-            System.out.println("[DEBUG] ProfileController - User: " + loginUser.getUserId());
-            System.out.println("[DEBUG] ProfileController - Subscription: " + (subscription != null ? subscription.getPlanName() : "null"));
-            System.out.println("DEBUG avatarUrl: " + loginUser.getAvatarUrl());
-
-            session.setAttribute("subscription", subscription);
-
-            // Load vehicles
-            VehicleDAO vehicleDAO = new VehicleDAO();
-            List<Vehicle> vehicles = vehicleDAO.getVehiclesByUserId(userId);
-            request.setAttribute("vehicles", vehicles);
-//            request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
-
-            // Kwh Consumed
-            ChargingSessionDAO sessionDAO = new ChargingSessionDAO();
-            double totalKWh = sessionDAO.getTotalKWhByUser(userId); // Tính tổng EnergyDeliveredKWH của các session Completed
-            session.setAttribute("totalKWhConsumed", totalKWh);
-
-            // Total Charged
-            int totalChargingSession = sessionDAO.getTotalChargingSessionsByUserId(userId);
-            session.setAttribute("totalChargingSession", totalChargingSession);
-
-            // Total Charging Time
-            String totalChargingTime = sessionDAO.getTotalChargingTimeByUser(userId);
-            session.setAttribute("totalChargingTime", totalChargingTime);
-
-            // Forward tới profile page
-            request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
-        } catch (Exception e) {
-            e.printStackTrace();
-            request.setAttribute("error", "Không thể tải thông tin profile: " + e.getMessage());
-            request.getRequestDispatcher(request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
+        if (loginUser == null) {
+            response.sendRedirect("index.html");
+            return;
         }
+        String userId = loginUser.getUserId();
+
+        // Load subscription data
+        SubscriptionDAO subDAO = new SubscriptionDAO();
+        SubscriptionDTO subscription = subDAO.getActiveB2CSubscriptionByUser(userId);
+
+        System.out.println("[DEBUG] ProfileController  User: - ViewProfileController.java:48" + loginUser.getUserId());
+        System.out.println("[DEBUG] ProfileController  Subscription: - ViewProfileController.java:49" + (subscription != null ? subscription.getPlanName() : "null"));
+        System.out.println("DEBUG avatarUrl: - ViewProfileController.java:50" + loginUser.getAvatarUrl());
+
+        session.setAttribute("subscription", subscription);
+
+        // Load vehicles
+        VehicleDAO vehicleDAO = new VehicleDAO();
+        List<Vehicle> vehicles = vehicleDAO.getVehiclesByUserId(userId);
+        request.setAttribute("vehicles", vehicles);
+
+        // Kwh Consumed
+        ChargingSessionDAO sessionDAO = new ChargingSessionDAO();
+        double totalKWh = sessionDAO.getTotalKWhByUser(userId);
+        session.setAttribute("totalKWhConsumed", totalKWh);
+
+        // Total Charged
+        int totalChargingSession = sessionDAO.getTotalChargingSessionsByUserId(userId);
+        session.setAttribute("totalChargingSession", totalChargingSession);
+
+        // Total Charging Time
+        String totalChargingTime = sessionDAO.getTotalChargingTimeByUser(userId);
+        session.setAttribute("totalChargingTime", totalChargingTime);
+
+        // Forward to profile page - FIXED PATH
+        request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
+        
+    } catch (Exception e) {
+        e.printStackTrace();
+        request.setAttribute("error", "Unable to load profile information: " + e.getMessage());
+        request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
     }
+}
 }

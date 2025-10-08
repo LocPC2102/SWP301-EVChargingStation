@@ -91,7 +91,25 @@
                 padding: 32px;
                 background: #f9f9f9;
             }
+            
+            .back-btn {
+                display: inline-block;
+                padding: 8px 16px;
+                margin-bottom: 24px;
+                background: #6b7280;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 14px;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
 
+            .back-btn:hover {
+                background: #4b5563;
+            }
+            
             .container {
                 max-width: 1200px;
                 margin: 0 auto;
@@ -759,30 +777,31 @@
                             <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
                             </svg>
                             Dashboard
-                        </a>
-                        <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp" class="nav-item">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
-                            </svg>
-                            Lịch sử
-                        </a>
+                        </a> 
                         <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/profile.jsp" class="nav-item">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                             </svg>
-                            Hồ sơ
+                            Profile
+                        </a> 
+                        <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp" class="nav-item">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
+                            </svg>
+                            History
                         </a>
                     </nav>
                 </div>
             </div>
 
             <div class="main-content">
+                <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="back-btn">← Back</a>
                 <div class="container">
                     <!-- Page Header -->
                     <div class="page-header">
                         <h1>Dashboard EV Station</h1>
-                        <p>Tổng quan hoạt động sạc điện của bạn</p>
+                        <p>Overview of your charging activities</p>
                     </div>
 
                     <!-- Dashboard Cards -->
@@ -792,9 +811,9 @@
                             <div class="card-icon sessions">
                                 <i class='bx bxs-ev-station'></i>
                             </div>
-                            <div class="card-title">Lần sạc hôm nay</div>
+                            <div class="card-title">Number of charges today</div>
                             <div class="card-value"><%= todayChargingCount %></div>
-                            <div class="card-subtitle">Đã hoàn thành</div>
+                            <div class="card-subtitle">Completed</div>
                         </div>
 
                         <!-- Pin hiện tại -->
@@ -804,7 +823,7 @@
                                      style="width: <%= hasActiveSession ? String.format("%.0f", activeSession.getCurrentSOC()) : "0" %>%"></div>
                                 <div class="battery-tip <%= !hasActiveSession ? "disconnected" : "" %>"></div>
                             </div>
-                            <div class="card-title">Pin hiện tại</div>
+                            <div class="card-title">Current battery</div>
                             <div class="card-value <%= !hasActiveSession ? "disconnected" : "" %>">
                                 <%= hasActiveSession ? String.format("%.0f", activeSession.getCurrentSOC()) + "%" : "--" %>
                             </div>
@@ -825,16 +844,16 @@
                                     <button type="submit" class="btn">Start</button>
                                 </form>
                                 <% } else { %>
-                                <a href="login.jsp" class="btn">Đăng nhập</a>
+                                <a href="index.html" class="btn">Login</a>
                                 <% } %>
                                 <% } %>
                             </div>
 
                             <div class="time-info">
                                 <% if (hasActiveSession) { %>
-                                Thời gian ước tính còn lại: <%= activeSession.getEstimatedTimeRemaining() %>
+                                Estimated remaining time: <%= activeSession.getEstimatedTimeRemaining() %>
                                 <% } else { %>
-                                Chưa kết nối với trạm sạc
+                                Not connected to the charging station
                                 <% } %>
                             </div>
                         </div>
@@ -844,9 +863,9 @@
                             <div class="card-icon cost">
                                 <i class='bx bxs-wallet'></i>
                             </div>
-                            <div class="card-title">Chi phí tháng này</div>
+                            <div class="card-title">Expenses for this month</div>
                             <div class="card-value"><%= currencyFormat.format(thisMonthTotalCost) %> ₫</div>
-                            <div class="card-subtitle cost">Hóa đơn sẽ được gửi vào cuối tháng</div>
+                            <div class="card-subtitle cost">The invoice will be sent at the end of the month.</div>
                         </div>
                     </div>
 
@@ -854,14 +873,14 @@
                     <% if (todaySessions != null && !todaySessions.isEmpty()) { %>
                     <div class="charging-sessions">
                         <div class="charging-sessions-header">
-                            <h2>Phiên sạc hôm nay</h2>
+                            <h2>Today's charging session</h2>
                         </div>
                         
                         <% for (ChargingSessionDTO todaySession : todaySessions) { %>
                         <div class="session-item">
                             <div class="session-info">
                                 <div class="station-name"><%= todaySession.getStationName() %></div>
-                                <div class="session-status">Đang tiến hành</div>
+                                <div class="session-status"><%= todaySession.getStatus() %></div>
                             </div>
 
                             <div class="progress-container">
@@ -877,8 +896,8 @@
                     <% } else { %>
                     <div class="charging-sessions">
                         <div class="empty-state">
-                            <p>Chưa có phiên sạc nào hôm nay</p>
-                            <small>Hãy bắt đầu phiên sạc đầu tiên của bạn!</small>
+                            <p>There has been no charging session today</p>
+                            <small>Let's start your first charging session!</small>
                         </div>
                     </div>
                     <% } %>
@@ -889,7 +908,7 @@
         <!-- Auto refresh for active sessions -->
         <% if (hasActiveSession) { %>
         <div class="refresh-indicator">
-            🔄 Tự động cập nhật sau 30s
+            🔄 Automatically updates after 30 seconds
         </div>
         <script>
             setTimeout(function () {

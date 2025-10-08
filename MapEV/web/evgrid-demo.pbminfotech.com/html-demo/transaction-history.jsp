@@ -628,18 +628,18 @@
                             </svg>
                             Dashboard
                         </a>
-                        <a href="transaction-history.jsp" class="nav-item active">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
-                            </svg>
-                            Lịch sử
-                        </a>
                         <a href="profile.jsp" class="nav-item">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                             </svg>
-                            Hồ sơ
+                            Profile
+                        </a>
+                        <a href="transaction-history.jsp" class="nav-item active">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
+                            </svg>
+                            History
                         </a>
                     </nav>
                 </div>
@@ -659,9 +659,9 @@
 
                     <!-- Page Header -->
                     <div class="page-header">
-                        <h1 class="page-title">Lịch sử giao dịch</h1>
+                        <h1 class="page-title">Transaction history</h1>
                         <div class="balance-info">
-                            <p class="balance-label">Số dư tài khoản</p>
+                            <p class="balance-label">Account balance</p>
                             <p class="balance-amount">
                                 <c:choose>
                                     <c:when test="${not empty sessionScope.accountBalance}">
@@ -678,11 +678,11 @@
                     <!-- Filters -->
                     <div class="filter-section">
                         <div class="filter-tabs">
-                            <button class="filter-tab active" onclick="filterTransactions('all')">Tất cả</button>
-                            <button class="filter-tab" onclick="filterTransactions('completed')">Hoàn thành</button>
-                            <button class="filter-tab" onclick="filterTransactions('pending')">Đang xử lý</button>
-                            <button class="filter-tab" onclick="filterTransactions('failed')">Thất bại</button>
-                            <button class="filter-tab" onclick="filterTransactions('cancelled')">Đã hủy</button>
+                            <button class="filter-tab active" onclick="filterTransactions('all')">All</button>
+                            <button class="filter-tab" onclick="filterTransactions('completed')">Completed</button>
+                            <button class="filter-tab" onclick="filterTransactions('pending')">Processing</button>
+                            <button class="filter-tab" onclick="filterTransactions('failed')">Failure</button>
+                            <button class="filter-tab" onclick="filterTransactions('cancelled')">Cancelled</button>
                         </div>
 
                         <div class="date-filters">
@@ -690,10 +690,10 @@
                                 <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
                                 </svg>
-                                Từ ngày:
+                                From the date:
                             </span>
                             <input type="date" class="date-input" id="startDate" value="2024-10-01">
-                            <span>đến</span>
+                            <span>to</span>
                             <input type="date" class="date-input" id="endDate" value="2024-10-06">
                         </div>
                     </div>
@@ -704,12 +704,12 @@
                             <table class="transaction-table">
                                 <thead>
                                     <tr>
-                                        <th>Thời gian</th>
-                                        <th>Trạm sạc</th>
+                                        <th>Time</th>
+                                        <th>Station</th>
                                         <th>KWh</th>
-                                        <th>Tổng tiền</th>
-                                        <th>Trạng thái</th>
-                                        <th>Phương thức thanh toán</th>
+                                        <th>Total amount</th>
+                                        <th>Status</th>
+                                        <th>Payment method</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -735,10 +735,10 @@
                                                     <td>
                                                         <span class="status-badge ${fn:toLowerCase(t.status)}">
                                                             <c:choose>
-                                                                <c:when test="${t.status == 'COMPLETED'}">Hoàn thành</c:when>
-                                                                <c:when test="${t.status == 'PENDING'}">Đang xử lý</c:when>
-                                                                <c:when test="${t.status == 'FAILED'}">Thất bại</c:when>
-                                                                <c:when test="${t.status == 'CANCELLED'}">Đã hủy</c:when>
+                                                                <c:when test="${t.status == 'COMPLETED'}">Completed</c:when>
+                                                                <c:when test="${t.status == 'PENDING'}">Processing</c:when>
+                                                                <c:when test="${t.status == 'FAILED'}">Failure</c:when>
+                                                                <c:when test="${t.status == 'CANCELLED'}">Cancelled</c:when>
                                                                 <c:otherwise>${t.status}</c:otherwise>
                                                             </c:choose>
                                                         </span>
@@ -765,10 +765,10 @@
                                                                     data-energyDeliveredKWH="${t.energyDeliveredKWH}"
                                                                     data-amount="<fmt:formatNumber value='${t.amount}' type='currency' currencySymbol='₫'/>"
                                                                     data-status="<c:choose>
-                                                                        <c:when test='${t.status == "COMPLETED"}'>Hoàn thành</c:when>
-                                                                        <c:when test='${t.status == "PENDING"}'>Đang xử lý</c:when>
-                                                                        <c:when test='${t.status == "FAILED"}'>Thất bại</c:when>
-                                                                        <c:when test='${t.status == "CANCELLED"}'>Đã hủy</c:when>
+                                                                        <c:when test='${t.status == "COMPLETED"}'>Completed</c:when>
+                                                                        <c:when test='${t.status == "PENDING"}'>Processing</c:when>
+                                                                        <c:when test='${t.status == "FAILED"}'>Failure</c:when>
+                                                                        <c:when test='${t.status == "CANCELLED"}'>Cancelled</c:when>
                                                                         <c:otherwise>${t.status}</c:otherwise>
                                                                     </c:choose>"
                                                                     data-transactionType="<c:choose>
@@ -788,8 +788,8 @@
                                         <c:otherwise>
                                             <tr>
                                                 <td colspan="7" class="empty-state">
-                                                    <p>Không có dữ liệu giao dịch</p>
-                                                    <small>Hãy thực hiện giao dịch sạc điện đầu tiên của bạn!</small>
+                                                    <p>No transaction data</p>
+                                                    <small>Make your first electric charging transaction!</small>
                                                 </td>
                                             </tr>
                                         </c:otherwise>
