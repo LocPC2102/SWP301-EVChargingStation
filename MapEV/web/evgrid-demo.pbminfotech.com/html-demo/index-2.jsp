@@ -182,7 +182,7 @@
                 }
             }
 
-            /* Sign In Button Styles */
+            /* Sign In Button Styles - Updated */
             .pbmit-sign-in-btn {
                 margin-right: 15px;
             }
@@ -191,10 +191,10 @@
                 padding: 8px 20px;
                 font-size: 14px;
                 font-weight: 500;
-                border: 2px solid #fff;
+                border: 2px solid #22c55e; /* Viền màu xanh lá */
                 border-radius: 25px;
-                color: #fff;
-                background: transparent;
+                color: #22c55e; /* Chữ màu xanh lá */
+                background: transparent; /* Background trong suốt */
                 transition: all 0.3s ease;
                 text-decoration: none;
                 display: inline-flex;
@@ -203,14 +203,30 @@
             }
 
             .pbmit-sign-in-btn .pbmit-btn:hover {
-                background: #fff;
-                color: #333;
+                background: #22c55e; /* Hover fill background màu xanh lá */
+                color: #fff; /* Hover chữ chuyển thành trắng */
+                border-color: #22c55e; /* Giữ viền màu xanh lá */
                 transform: translateY(-2px);
-                box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+                box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
             }
 
             .pbmit-sign-in-btn .pbmit-btn i {
                 font-size: 16px;
+                color: inherit; /* Icon cùng màu với chữ */
+            }
+
+            /* Sticky header styles for Sign In button */
+            .site-header.pbmit-header-style-sticky .pbmit-sign-in-btn .pbmit-btn {
+                border-color: #22c55e; /* Viền xanh lá khi sticky */
+                color: #22c55e; /* Chữ xanh lá khi sticky */
+                background: transparent; /* Background trong suốt khi sticky */
+            }
+
+            .site-header.pbmit-header-style-sticky .pbmit-sign-in-btn .pbmit-btn:hover {
+                background: #22c55e; /* Hover fill xanh lá khi sticky */
+                color: #fff; /* Hover chữ trắng khi sticky */
+                border-color: #22c55e;
+                box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
             }
 
             /* Responsive */
