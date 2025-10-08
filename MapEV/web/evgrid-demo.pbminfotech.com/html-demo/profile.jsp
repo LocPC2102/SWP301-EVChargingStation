@@ -631,13 +631,13 @@
                             </svg>
                             Dashboard
                         </a>
-                        <a href="${pageContext.request.contextPath}/transaction-history.jsp" class="nav-item">
+                        <a href="transaction-history.jsp" class="nav-item">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
                             </svg>
                             Lịch sử
                         </a>
-                        <a href="${pageContext.request.contextPath}/profile.jsp" class="nav-item active">
+                        <a href="profile.jsp" class="nav-item active">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
