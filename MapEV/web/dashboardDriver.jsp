@@ -25,10 +25,76 @@
                 line-height: 1.6;
             }
 
+            .app-container {
+                display: flex;
+                min-height: 100vh;
+            }
+
+            /* Sidebar Styles */
+            .sidebar {
+                width: 256px;
+                background: white;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+
+            .sidebar-content {
+                padding: 24px;
+            }
+
+            .sidebar h2 {
+                font-size: 20px;
+                font-weight: 600;
+                margin-bottom: 32px;
+                color: #374151;
+            }
+
+            .nav-menu {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .nav-item {
+                width: 100%;
+                padding: 12px;
+                border: none;
+                border-radius: 8px;
+                background: transparent;
+                color: #374151;
+                cursor: pointer;
+                text-align: left;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 14px;
+                transition: all 0.2s;
+                text-decoration: none;
+            }
+
+            .nav-item:hover {
+                background: #f3f4f6;
+            }
+
+            .nav-item.active {
+                background: #111827;
+                color: white;
+            }
+
+            .nav-icon {
+                width: 20px;
+                height: 20px;
+                flex-shrink: 0;
+            }
+
+            .main-content {
+                flex: 1;
+                padding: 32px;
+                background: #f9f9f9;
+            }
+
             .container {
                 max-width: 1200px;
                 margin: 0 auto;
-                padding: 2rem;
             }
 
             .page-header {
@@ -59,14 +125,14 @@
 
             .page-header h1 {
                 margin: 0 0 0.5rem 0;
-                fontSize: 1.875rem;
+                font-size: 1.875rem;
                 font-weight: 600;
                 color: #111827;
             }
 
             .page-header p {
                 margin: 0;
-                fontSize: 0.875rem;
+                font-size: 0.875rem;
                 color: #6b7280;
             }
 
@@ -160,24 +226,6 @@
                 opacity: 0.7;
             }
 
-            .card-icon.cost {
-                background: linear-gradient(135deg, #10b981, #34d399);
-                box-shadow: 
-                    0 8px 20px rgba(16, 185, 129, 0.4),
-                    0 4px 8px rgba(16, 185, 129, 0.2);
-            }
-
-            .card-icon.cost::before {
-                background: linear-gradient(45deg, #10b981, #34d399, #6ee7b7, #34d399, #10b981);
-            }
-
-            .card-icon.sessions {
-                background: linear-gradient(135deg, #10b981, #34d399);
-                box-shadow: 
-                    0 8px 20px rgba(16, 185, 129, 0.4),
-                    0 4px 8px rgba(16, 185, 129, 0.2);
-            }
-
             .card:hover .card-icon {
                 transform: scale(1.1) rotate(10deg);
                 animation-play-state: paused;
@@ -221,10 +269,6 @@
                 color: #10b981;
                 margin-top: 0.75rem;
                 font-weight: 500;
-            }
-
-            .card-subtitle.cost {
-                color: #10b981;
             }
 
             .battery-card {
@@ -538,7 +582,15 @@
 
             /* Responsive */
             @media (max-width: 768px) {
-                .container {
+                .app-container {
+                    flex-direction: column;
+                }
+
+                .sidebar {
+                    width: 100%;
+                }
+
+                .main-content {
                     padding: 1rem;
                 }
 
@@ -672,12 +724,12 @@
     <body>
         <%
             User loginUser = (User) session.getAttribute("user");
-        List<ChargingSessionDTO> activeSessions = null;
-        List<ChargingSessionDTO> todaySessions = null;
-        boolean hasActiveSession = false;
-        ChargingSessionDTO activeSession = null;
-        int todayChargingCount = 0;
-        double thisMonthTotalCost = 0.0;
+            List<ChargingSessionDTO> activeSessions = null;
+            List<ChargingSessionDTO> todaySessions = null;
+            boolean hasActiveSession = false;
+            ChargingSessionDTO activeSession = null;
+            int todayChargingCount = 0;
+            double thisMonthTotalCost = 0.0;
         
             if (loginUser != null) {
                 ChargingSessionDAO sessionDAO = new ChargingSessionDAO();
@@ -695,110 +747,143 @@
             NumberFormat currencyFormat = NumberFormat.getInstance(new Locale("vi", "VN"));
         %>
 
-        <div class="container">
-            <!-- Page Header -->
-            <div class="page-header">
-                <h1>Dashboard EV Station</h1>
-                <p>Tổng quan hoạt động sạc điện của bạn</p>
+        <div class="app-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-content">
+                    <h2>EV Station</h2>
+                    <nav class="nav-menu">
+                        <a href="${pageContext.request.contextPath}/dashboardDriver.jsp" class="nav-item active">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                        <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp" class="nav-item">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
+                            </svg>
+                            Lịch sử
+                        </a>
+                        <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/profile.jsp" class="nav-item">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            Hồ sơ
+                        </a>
+                    </nav>
+                </div>
             </div>
 
-            <!-- Dashboard Cards -->
-            <div class="dashboard-content">
-                <!-- Lần sạc hôm nay -->
-                <div class="card">
-                    <div class="card-icon sessions">
-                        <i class='bx bxs-ev-station'></i>
-                    </div>
-                    <div class="card-title">Lần sạc hôm nay</div>
-                    <div class="card-value"><%= todayChargingCount %></div>
-                    <div class="card-subtitle">Đã hoàn thành</div>
-                </div>
-
-                <!-- Pin hiện tại -->
-                <div class="card battery-card">
-                    <div class="battery-icon <%= !hasActiveSession ? "disconnected" : "" %>">
-                        <div class="battery-fill <%= !hasActiveSession ? "disconnected" : "" %>" 
-                             style="width: <%= hasActiveSession ? String.format("%.0f", activeSession.getCurrentSOC()) : "0" %>%"></div>
-                        <div class="battery-tip <%= !hasActiveSession ? "disconnected" : "" %>"></div>
-                    </div>
-                    <div class="card-title">Pin hiện tại</div>
-                    <div class="card-value <%= !hasActiveSession ? "disconnected" : "" %>">
-                        <%= hasActiveSession ? String.format("%.0f", activeSession.getCurrentSOC()) + "%" : "--" %>
+            <div class="main-content">
+                <div class="container">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <h1>Dashboard EV Station</h1>
+                        <p>Tổng quan hoạt động sạc điện của bạn</p>
                     </div>
 
-                    <div class="controls">
-                        <% if (hasActiveSession) { %>
-                        <!-- Đang sạc - hiển thị nút Stop -->
-                        <form action="chargingSession" method="post" style="display: inline;">
-                            <input type="hidden" name="action" value="stopSession">
-                            <input type="hidden" name="sessionId" value="<%= activeSession.getSessionId() %>">
-                            <button type="submit" class="btn">Stop</button>
-                        </form>
-                        <% } else { %>
-                        <!-- Không có phiên sạc - hiển thị nút Start -->
-                        <% if (loginUser != null) { %>
-                        <form action="chargingSession" method="post" style="display: inline;">
-                            <input type="hidden" name="action" value="startRandomSession">
-                            <button type="submit" class="btn">Start</button>
-                        </form>
-                        <% } else { %>
-                        <a href="login.jsp" class="btn">Đăng nhập</a>
+                    <!-- Dashboard Cards -->
+                    <div class="dashboard-content">
+                        <!-- Lần sạc hôm nay -->
+                        <div class="card">
+                            <div class="card-icon sessions">
+                                <i class='bx bxs-ev-station'></i>
+                            </div>
+                            <div class="card-title">Lần sạc hôm nay</div>
+                            <div class="card-value"><%= todayChargingCount %></div>
+                            <div class="card-subtitle">Đã hoàn thành</div>
+                        </div>
+
+                        <!-- Pin hiện tại -->
+                        <div class="card battery-card">
+                            <div class="battery-icon <%= !hasActiveSession ? "disconnected" : "" %>">
+                                <div class="battery-fill <%= !hasActiveSession ? "disconnected" : "" %>" 
+                                     style="width: <%= hasActiveSession ? String.format("%.0f", activeSession.getCurrentSOC()) : "0" %>%"></div>
+                                <div class="battery-tip <%= !hasActiveSession ? "disconnected" : "" %>"></div>
+                            </div>
+                            <div class="card-title">Pin hiện tại</div>
+                            <div class="card-value <%= !hasActiveSession ? "disconnected" : "" %>">
+                                <%= hasActiveSession ? String.format("%.0f", activeSession.getCurrentSOC()) + "%" : "--" %>
+                            </div>
+
+                            <div class="controls">
+                                <% if (hasActiveSession) { %>
+                                <!-- Đang sạc - hiển thị nút Stop -->
+                                <form action="chargingSession" method="post" style="display: inline;">
+                                    <input type="hidden" name="action" value="stopSession">
+                                    <input type="hidden" name="sessionId" value="<%= activeSession.getSessionId() %>">
+                                    <button type="submit" class="btn">Stop</button>
+                                </form>
+                                <% } else { %>
+                                <!-- Không có phiên sạc - hiển thị nút Start -->
+                                <% if (loginUser != null) { %>
+                                <form action="chargingSession" method="post" style="display: inline;">
+                                    <input type="hidden" name="action" value="startRandomSession">
+                                    <button type="submit" class="btn">Start</button>
+                                </form>
+                                <% } else { %>
+                                <a href="login.jsp" class="btn">Đăng nhập</a>
+                                <% } %>
+                                <% } %>
+                            </div>
+
+                            <div class="time-info">
+                                <% if (hasActiveSession) { %>
+                                Thời gian ước tính còn lại: <%= activeSession.getEstimatedTimeRemaining() %>
+                                <% } else { %>
+                                Chưa kết nối với trạm sạc
+                                <% } %>
+                            </div>
+                        </div>
+
+                        <!-- Chi phí tháng này -->
+                        <div class="card">
+                            <div class="card-icon cost">
+                                <i class='bx bxs-wallet'></i>
+                            </div>
+                            <div class="card-title">Chi phí tháng này</div>
+                            <div class="card-value"><%= currencyFormat.format(thisMonthTotalCost) %> ₫</div>
+                            <div class="card-subtitle cost">Hóa đơn sẽ được gửi vào cuối tháng</div>
+                        </div>
+                    </div>
+
+                    <!-- Charging Sessions Today -->
+                    <% if (todaySessions != null && !todaySessions.isEmpty()) { %>
+                    <div class="charging-sessions">
+                        <div class="charging-sessions-header">
+                            <h2>Phiên sạc hôm nay</h2>
+                        </div>
+                        
+                        <% for (ChargingSessionDTO todaySession : todaySessions) { %>
+                        <div class="session-item">
+                            <div class="session-info">
+                                <div class="station-name"><%= todaySession.getStationName() %></div>
+                                <div class="session-status">Đang tiến hành</div>
+                            </div>
+
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: <%= todaySession.getChargedPercentage() %>%"></div>
+                            </div>
+
+                            <div class="session-percentage">
+                                <%= todaySession.getChargedPercentageFormatted() %>
+                            </div>
+                        </div>
                         <% } %>
-                        <% } %>
                     </div>
-
-                    <div class="time-info">
-                        <% if (hasActiveSession) { %>
-                        Thời gian ước tính còn lại: <%= activeSession.getEstimatedTimeRemaining() %>
-                        <% } else { %>
-                        Chưa kết nối với trạm sạc
-                        <% } %>
+                    <% } else { %>
+                    <div class="charging-sessions">
+                        <div class="empty-state">
+                            <p>Chưa có phiên sạc nào hôm nay</p>
+                            <small>Hãy bắt đầu phiên sạc đầu tiên của bạn!</small>
+                        </div>
                     </div>
-                </div>
-
-                <!-- Chi phí tháng này -->
-                <div class="card">
-                    <div class="card-icon cost">
-                        <i class='bx bxs-wallet'></i>
-                    </div>
-                    <div class="card-title">Chi phí tháng này</div>
-                    <div class="card-value"><%= currencyFormat.format(thisMonthTotalCost) %> ₫</div>
-                    <div class="card-subtitle cost">Hóa đơn sẽ được gửi vào cuối tháng</div>
+                    <% } %>
                 </div>
             </div>
-
-            <!-- Charging Sessions Today -->
-            <% if (todaySessions != null && !todaySessions.isEmpty()) { %>
-            <div class="charging-sessions">
-                <div class="charging-sessions-header">
-                    <h2>Phiên sạc hôm nay</h2>
-                </div>
-                
-                <% for (ChargingSessionDTO todaySession : todaySessions) { %>
-                <div class="session-item">
-                    <div class="session-info">
-                        <div class="station-name"><%= todaySession.getStationName() %></div>
-                        <div class="session-status">Đang tiến hành</div>
-                    </div>
-
-                    <div class="progress-container">
-                        <div class="progress-bar" style="width: <%= todaySession.getChargedPercentage() %>%"></div>
-                    </div>
-
-                    <div class="session-percentage">
-                        <%= todaySession.getChargedPercentageFormatted() %>
-                    </div>
-                </div>
-                <% } %>
-            </div>
-            <% } else { %>
-            <div class="charging-sessions">
-                <div class="empty-state">
-                    <p>Chưa có phiên sạc nào hôm nay</p>
-                    <small>Hãy bắt đầu phiên sạc đầu tiên của bạn!</small>
-                </div>
-            </div>
-            <% } %>
         </div>
 
         <!-- Auto refresh for active sessions -->

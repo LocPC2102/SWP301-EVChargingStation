@@ -1,5 +1,5 @@
 <%-- 
-    Document   : index.jsp
+    Document   : profile.jsp
     Created on : Oct 4, 2025, 6:46:00 PM
     Author     : Dep Bo
 --%>
@@ -66,6 +66,7 @@
                 gap: 12px;
                 font-size: 14px;
                 transition: all 0.2s;
+                text-decoration: none;
             }
 
             .nav-item:hover {
@@ -623,35 +624,33 @@
                 <div class="sidebar-content">
                     <h2>EV Station</h2>
                     <nav class="nav-menu">
-                        <button class="nav-item" onclick="setCurrentPage('dashboard')">
+                        <a href="${pageContext.request.contextPath}/dashboardDriver.jsp" class="nav-item">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
                             <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
                             </svg>
                             Dashboard
-                        </button>
-                        <button class="nav-item" onclick="setCurrentPage('history')">
+                        </a>
+                        <a href="transaction-history.jsp" class="nav-item">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
                             </svg>
                             Lịch sử
-                        </button>
-                        <button class="nav-item active" onclick="setCurrentPage('profile')">
+                        </a>
+                        <a href="profile.jsp" class="nav-item active">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                             </svg>
                             Hồ sơ
-                        </button>
+                        </a>
                     </nav>
                 </div>
             </div>
-            <%--<c:if test="${not empty error}">--%>
-                <!--<div class="error-message">${error}</div>-->
-            <%--</c:if>--%>
+
             <div class="main-content">
                 <div class="content-wrapper">
-                    <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="back-btn"> Back</a>
+                    <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="back-btn">← Back</a>
 
                     <!-- Success/Error Messages -->
                     <c:if test="${not empty error}">
@@ -698,10 +697,6 @@
                                 </h2>
                                 ${sessionScope.user.email}
                                 <br>
-                                <!--<br>-->
-                                <%--<c:if test="${not empty subscription}">--%>
-                                <!--${subscription.planName}-->
-                                <%--</c:if>--%>
                                 <c:if test="${not empty subscription}">
                                     <span class="vip-badge">
                                         👑 ${subscription.planName}
@@ -732,6 +727,7 @@
                             Chỉnh sửa hồ sơ
                         </button>
                     </div>
+
                     <!-- Stats Cards -->
                     <div class="stats-grid">
                         <div class="stat-card">
@@ -909,8 +905,6 @@
                 </div>
             </div>
         </div>
-        <!-- Nút mở popup Thông tin cá nhân -->
-        <!--<button id="editProfileBtn" class="edit-profile-btn">Chỉnh sửa thông tin cá nhân</button>-->
 
         <!-- Edit Profile Modal -->
         <div id="editProfileModal" class="modal">
@@ -941,27 +935,6 @@
 
                     <button type="submit" class="modal-submit-btn">Cập nhật thông tin</button>
                 </form>
-
-                <script>
-                    function validateForm() {
-                        const fullName = document.querySelector('input[name="fullName"]').value.trim();
-                        const email = document.querySelector('input[name="email"]').value.trim();
-                        const phone = document.querySelector('input[name="phoneNumber"]').value.trim();
-
-                        if (!fullName || !email || !phone) {
-                            alert('Vui lòng nhập đầy đủ thông tin');
-                            return false;
-                        }
-
-                        if (!phone.match(/^0\d{9}$/)) {
-                            alert('Số điện thoại phải có 10 chữ số và bắt đầu bằng 0');
-                            return false;
-                        }
-
-                        return true;
-                    }
-                </script>
-
             </div>
         </div>
 
@@ -1015,119 +988,11 @@
                 </form>
             </div>
         </div>
-        <!--        <div class="container">
-                    <h2>Thông tin xe điện</h2>
-        
-                     Phần hiển thị danh sách xe đã đăng ký 
-                    <div class="vehicles-list-section">
-                        <h3>Danh sách phương tiện đã đăng ký:</h3>
-        <c:if test="${not empty requestScope.vehicles}">
-            <table class="vehicles-table">
-                <thead>
-                    <tr>
-                        <th>License Plate</th>
-                        <th>Brand / Model</th>
-                        <th>Battery Capacity (kWh)</th>
-                        <th>AC Power (kW)</th>
-                        <th>DC Power (kW)</th>
-                        <th>Connectors</th>
-                        <th>Default</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-            <c:forEach var="vehicle" items="${requestScope.vehicles}">
-                <tr>
-                    <td>${vehicle.licensePlate}</td>
-                    <td>${vehicle.brandName} / ${vehicle.modelName}</td>
-                    <td>${vehicle.batteryCapacityKWH}</td>
-                    <td>${vehicle.maxChargingPowerKW_AC != null ? vehicle.maxChargingPowerKW_AC : 'N/A'}</td>
-                    <td>${vehicle.maxChargingPowerKW_DC != null ? vehicle.maxChargingPowerKW_DC : 'N/A'}</td>
-                    <td>${fn:substring(vehicle.supportedConnectors, 1, fn:length(vehicle.supportedConnectors) - 1)}</td>
-                    <td>${vehicle.isDefault ? 'Có' : 'Không'}</td>
-                    <td>
-                        <button onclick="showEditForm('${vehicle.vehicleId}')">Sửa</button>
-                        <form action="${pageContext.request.contextPath}/MainController" method="post" style="display: inline;">
-                            <input type="hidden" name="action" value="deleteVehicle">
-                            <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
-                            <input type="hidden" name="userId" value="${sessionScope.user.userId}">
-                            <button type="submit" class="delete-btn" onclick="return confirm('Xóa xe này?')">Xóa</button>
-                        </form>
-                    </td>
-                </tr>
-                <tr id="editForm_${vehicle.vehicleId}" class="edit-vehicle-form">
-                    <td colspan="8">
-                        <form action="${pageContext.request.contextPath}/MainController" method="post">
-                            <input type="hidden" name="action" value="updateVehicle">
-                            <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
-                            <input type="hidden" name="userId" value="${sessionScope.user.userId}">
-                            <label>Biển số xe:</label>
-                            <input type="text" name="licensePlate" required
-                                   pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
-                                   title="Nhập đúng định dạng: ô tô (51A-12345) hoặc xe máy (60G1-57356)" value="${vehicle.licensePlate}">
-                            <label>Hãng xe:</label>
-                            <input type="text" name="brandName" value="${vehicle.brandName}" required>
-                            <label>Model:</label>
-                            <input type="text" name="modelName" value="${vehicle.modelName}" required>
-                            <label>Dung lượng pin (kWh):</label>
-                            <input type="number" step="0.01" name="batteryCapacityKWH" value="${vehicle.batteryCapacityKWH}" required>
-                            <label>Công suất sạc AC max (kW):</label>
-                            <input type="number" step="0.01" name="maxChargingPowerKW_AC" value="${vehicle.maxChargingPowerKW_AC}">
-                            <label>Công suất sạc DC max (kW):</label>
-                            <input type="number" step="0.01" name="maxChargingPowerKW_DC" value="${vehicle.maxChargingPowerKW_DC}">
-                            <label>Chuẩn sạc hỗ trợ:</label>
-                            <textarea name="supportedConnectors" rows="2">${vehicle.supportedConnectors}</textarea>
-                            <button type="submit">Cập nhật</button>
-                            <button type="button" onclick="hideEditForm('${vehicle.vehicleId}')">Hủy</button>
-                        </form>
-                    </td>
-                </tr>
-            </c:forEach>
-        </tbody>
-    </table>
-        </c:if>
-        <c:if test="${empty requestScope.vehicles}">
-            <div class="no-vehicles">Chưa có phương tiện nào được đăng ký.</div>
-        </c:if>
-    </div>
 
-     Nút Thêm xe popup 
-    <button id="addVehicleBtn" class="add-vehicle-btn">Thêm xe</button>
-    <div id="addVehicleModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h3>Thêm phương tiện mới</h3>
-            <form action="${pageContext.request.contextPath}/MainController" method="post">
-                <input type="hidden" name="action" value="addVehicle">
-                <input type="hidden" name="userId" value="${sessionScope.user.userId}">
-                <label>Biển số xe:</label>
-                <input type="text" name="licensePlate" required
-                       pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
-                       title="Nhập đúng định dạng: ô tô (51A-12345) hoặc xe máy (60G1-57356)">
-                <label>Hãng xe:</label>
-                <input type="text" name="brandName" required>
-                <label>Model:</label>
-                <input type="text" name="modelName" required>
-                <label>Dung lượng pin (kWh):</label>
-                <input type="number" step="0.01" name="batteryCapacityKWH" required>
-                <label>Công suất AC (kW):</label>
-                <input type="number" step="0.01" name="maxChargingPowerKW_AC">
-                <label>Công suất DC (kW):</label>
-                <input type="number" step="0.01" name="maxChargingPowerKW_DC">
-                <label>Chuẩn sạc hỗ trợ:</label>
-                <textarea name="supportedConnectors" rows="2"></textarea>
-                <button type="submit">Thêm xe</button>
-            </form>
-        </div>
-    </div>
-</div>-->
         <script>
             // Validation functions
             function validateProfileForm(event) {
-                // Prevent default form submission
                 event.preventDefault();
-
-                // Clear previous errors
                 clearErrors();
 
                 const fullName = document.getElementById('profileFullName').value.trim();
@@ -1136,7 +1001,6 @@
 
                 let isValid = true;
 
-                // Validate full name
                 if (!fullName) {
                     showError('fullNameError', 'Vui lòng nhập họ và tên');
                     isValid = false;
@@ -1145,7 +1009,6 @@
                     isValid = false;
                 }
 
-                // Validate email
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                 if (!email) {
                     showError('emailError', 'Vui lòng nhập email');
@@ -1155,8 +1018,6 @@
                     isValid = false;
                 }
 
-                // Validate phone
-                console.log('Phone input:', phone, 'Length:', phone.length);
                 const phoneRegex = /^0\d{9}$/;
                 if (!phone) {
                     showError('phoneError', 'Vui lòng nhập số điện thoại');
@@ -1164,19 +1025,13 @@
                 } else if (!phoneRegex.test(phone)) {
                     showError('phoneError', 'Số điện thoại phải có 10 chữ số và bắt đầu bằng 0');
                     isValid = false;
-                    console.log('Phone validation failed:', phone, 'Regex test:', phoneRegex.test(phone));
                 }
 
-                // If validation passes, submit the form
                 if (isValid) {
-                    console.log('Validation passed, submitting form...');
-                    // Submit form programmatically
                     event.target.submit();
-                } else {
-                    console.log('Validation failed');
                 }
 
-                return false; // Always return false to prevent default submission
+                return false;
             }
 
             function showError(elementId, message) {
@@ -1198,52 +1053,23 @@
                 const phoneInput = document.getElementById('profilePhone');
                 if (phoneInput) {
                     phoneInput.addEventListener('input', function (e) {
-                        // Remove non-numeric characters
                         let value = e.target.value.replace(/\D/g, '');
-
-                        // Limit to 10 digits
                         if (value.length > 10) {
                             value = value.substring(0, 10);
                         }
-
                         e.target.value = value;
-
-                        // Clear error if phone is valid
                         if (value.length === 10 && value.startsWith('0')) {
                             clearErrors();
                         }
                     });
 
                     phoneInput.addEventListener('keypress', function (e) {
-                        // Only allow numbers
                         if (!/[0-9]/.test(e.key) && !['Backspace', 'Delete', 'Tab', 'Enter'].includes(e.key)) {
                             e.preventDefault();
                         }
                     });
                 }
             });
-
-            // Current page state
-            let currentPage = 'profile';
-
-            // Set current page
-            function setCurrentPage(page) {
-                currentPage = page;
-
-                // Update navigation active state
-                document.querySelectorAll('.nav-item').forEach(item => {
-                    item.classList.remove('active');
-                });
-
-                // Set active item
-                const navItems = document.querySelectorAll('.nav-item');
-                if (page === 'dashboard')
-                    navItems[0].classList.add('active');
-                else if (page === 'history')
-                    navItems[1].classList.add('active');
-                else if (page === 'profile')
-                    navItems[2].classList.add('active');
-            }
 
             // Modal functions
             function openModal(modalId) {
@@ -1252,7 +1078,6 @@
 
             function closeModal(modalId) {
                 document.getElementById(modalId).style.display = 'none';
-                // Clear errors when closing modal
                 clearErrors();
             }
 
@@ -1280,55 +1105,5 @@
                 document.getElementById('editForm_' + vehicleId).style.display = 'none';
             }
         </script>
-        <!--        <script>
-                    // Popup chỉnh sửa thông tin cá nhân
-                    const editProfileBtn = document.getElementById('editProfileBtn');
-                    const editProfileModal = document.getElementById('editProfileModal');
-                    const closeProfileBtn = editProfileModal.querySelector('.close-profile-btn');
-        
-                    editProfileBtn.onclick = () => {
-                        editProfileModal.classList.add('show');
-                        editProfileModal.style.display = 'block';
-                    };
-        
-                    closeProfileBtn.onclick = () => {
-                        editProfileModal.classList.remove('show');
-                        setTimeout(() => editProfileModal.style.display = 'none', 300);
-                    };
-        
-                    window.onclick = (event) => {
-                        if (event.target == editProfileModal) {
-                            editProfileModal.classList.remove('show');
-                            setTimeout(() => editProfileModal.style.display = 'none', 300);
-                        }
-                        if (event.target == addVehicleModal) {
-                            addVehicleModal.classList.remove('show');
-                            setTimeout(() => addVehicleModal.style.display = 'none', 300);
-                        }
-                    };
-        
-                    // Popup thêm xe
-                    const addVehicleBtn = document.getElementById('addVehicleBtn');
-                    const addVehicleModal = document.getElementById('addVehicleModal');
-                    const closeBtn = addVehicleModal.querySelector('.close-btn');
-        
-                    addVehicleBtn.onclick = () => {
-                        addVehicleModal.classList.add('show');
-                        addVehicleModal.style.display = 'block';
-                    };
-        
-                    closeBtn.onclick = () => {
-                        addVehicleModal.classList.remove('show');
-                        setTimeout(() => addVehicleModal.style.display = 'none', 300);
-                    };
-        
-                    // Edit vehicle form
-                    function showEditForm(id) {
-                        document.getElementById('editForm_' + id).style.display = 'table-row';
-                    }
-                    function hideEditForm(id) {
-                        document.getElementById('editForm_' + id).style.display = 'none';
-                    }
-                </script>-->
     </body>
 </html>
