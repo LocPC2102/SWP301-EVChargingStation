@@ -141,6 +141,8 @@ body::before {
   color: #374151;
   font-weight: 500;
   transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
 }
 
 .input-box input:focus,
@@ -150,6 +152,7 @@ body::before {
   transform: scale(1.02);
 }
 
+/* Label cơ bản */
 .input-box label {
   position: absolute;
   top: 50%;
@@ -158,15 +161,21 @@ body::before {
   font-size: 0.875rem;
   color: #6b7280;
   pointer-events: none;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease-in-out;
+  z-index: 1;
 }
 
+/* Khi focus hoặc có giá trị => label nhảy lên */
+.input-box.focused label,
 .input-box input:focus ~ label,
 .input-box input:valid ~ label {
-  top: -5px;  /* Lên cao hơn nữa để tránh chạm border */
+  top: -10px;
+  font-size: 0.75rem;
   color: #10b981;
   font-weight: 600;
-  font-size: 0.75rem;
+  background: #fff; /* nền trắng giúp tránh đè lên text */
+  padding: 0 5px;
+  border-radius: 4px;
 }
 
 .input-box i {
