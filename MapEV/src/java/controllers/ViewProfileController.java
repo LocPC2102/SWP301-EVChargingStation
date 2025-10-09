@@ -70,11 +70,13 @@ public class ViewProfileController extends HttpServlet {
         session.setAttribute("totalChargingTime", totalChargingTime);
 
         // Forward to profile page - FIXED PATH
+        request.setAttribute("activePage", "profile");
         request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
         
     } catch (Exception e) {
         e.printStackTrace();
         request.setAttribute("error", "Unable to load profile information: " + e.getMessage());
+        request.setAttribute("activePage", "profile");
         request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
     }
 }
