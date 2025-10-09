@@ -77,7 +77,7 @@ public class ChargingSessionDAO {
                 return rs.getDouble("TotalCost");
             }
         } catch (Exception e) {
-            System.out.println("Error getting this month's total cost: " + e.getMessage());
+            System.out.println("Error getting this month's total cost: - ChargingSessionDAO.java:80" + e.getMessage());
             e.printStackTrace();
         }
         return 0.0;
@@ -95,7 +95,7 @@ public class ChargingSessionDAO {
                 return rs.getInt("SessionCount");
             }
         } catch (Exception e) {
-            System.out.println("Error getting today's charging count: " + e.getMessage());
+            System.out.println("Error getting today's charging count: - ChargingSessionDAO.java:98" + e.getMessage());
             e.printStackTrace();
         }
         return 0;
@@ -126,9 +126,9 @@ public class ChargingSessionDAO {
                     vehicleId = rs.getString("VehicleId");
                     supportedConnectors = rs.getString("SupportedConnectors");
 
-                    System.out.println("Found vehicle: " + vehicleId + " with supported connectors: " + supportedConnectors);
+                    System.out.println("Found vehicle: - ChargingSessionDAO.java:129" + vehicleId + " with supported connectors: " + supportedConnectors);
                 } else {
-                    System.out.println("No vehicle found for user: " + userId);
+                    System.out.println("No vehicle found for user: - ChargingSessionDAO.java:131" + userId);
                     return false;
                 }
             }
@@ -148,9 +148,9 @@ public class ChargingSessionDAO {
                     connectorId = rs.getInt("ConnectorId");
                     poleId = rs.getString("PoleId");
 
-                    System.out.println("Found connector: " + connectorId + " at pole: " + poleId);
+                    System.out.println("Found connector: - ChargingSessionDAO.java:151" + connectorId + " at pole: " + poleId);
                 } else {
-                    System.out.println("No available connector found for supported types: " + cleanConnectors);
+                    System.out.println("No available connector found for supported types: - ChargingSessionDAO.java:153" + cleanConnectors);
                     return false;
                 }
             }
@@ -158,7 +158,7 @@ public class ChargingSessionDAO {
             return startChargingSession(userId, vehicleId, connectorId, poleId);
 
         } catch (Exception e) {
-            System.out.println("Error in startRandomChargingSession: " + e.getMessage());
+            System.out.println("Error in startRandomChargingSession: - ChargingSessionDAO.java:161" + e.getMessage());
             e.printStackTrace();
             return false;
         }
@@ -200,18 +200,18 @@ public class ChargingSessionDAO {
                 }
 
                 conn.commit();
-                System.out.println("Started charging session: " + sessionId);
+                System.out.println("Started charging session: - ChargingSessionDAO.java:203" + sessionId);
                 return true;
 
             } catch (SQLException e) {
                 conn.rollback();
-                System.out.println("Error starting charging session: " + e.getMessage());
+                System.out.println("Error starting charging session: - ChargingSessionDAO.java:208" + e.getMessage());
                 e.printStackTrace();
                 return false;
             }
 
         } catch (Exception e) {
-            System.out.println("Database connection error: " + e.getMessage());
+            System.out.println("Database connection error: - ChargingSessionDAO.java:214" + e.getMessage());
             e.printStackTrace();
             return false;
         }
@@ -255,18 +255,18 @@ public class ChargingSessionDAO {
                 }
 
                 conn.commit();
-                System.out.println("Stopped charging session: " + sessionId);
+                System.out.println("Stopped charging session: - ChargingSessionDAO.java:258" + sessionId);
                 return true;
 
             } catch (SQLException e) {
                 conn.rollback();
-                System.out.println("Error stopping charging session: " + e.getMessage());
+                System.out.println("Error stopping charging session: - ChargingSessionDAO.java:263" + e.getMessage());
                 e.printStackTrace();
                 return false;
             }
 
         } catch (Exception e) {
-            System.out.println("Database connection error: " + e.getMessage());
+            System.out.println("Database connection error: - ChargingSessionDAO.java:269" + e.getMessage());
             e.printStackTrace();
             return false;
         }
@@ -327,7 +327,7 @@ public class ChargingSessionDAO {
             }
         } catch (Exception e) {
 
-            System.out.println("Error getting active sessions: " + e.getMessage());
+            System.out.println("Error getting active sessions: - ChargingSessionDAO.java:330" + e.getMessage());
             e.printStackTrace();
         }
 
@@ -389,7 +389,7 @@ public class ChargingSessionDAO {
                 sessions.add(session);
             }
         } catch (Exception e) {
-            System.out.println("Error getting today's charging sessions: " + e.getMessage());
+            System.out.println("Error getting today's charging sessions: - ChargingSessionDAO.java:392" + e.getMessage());
             e.printStackTrace();
         }
 
@@ -426,7 +426,7 @@ public class ChargingSessionDAO {
             }
         } catch (Exception e) {
 
-            System.out.println("Error getting user vehicles: " + e.getMessage());
+            System.out.println("Error getting user vehicles: - ChargingSessionDAO.java:429" + e.getMessage());
             e.printStackTrace();
         }
 
@@ -447,10 +447,10 @@ public class ChargingSessionDAO {
 
             int updated = stmt.executeUpdate();
             if (updated > 0) {
-                System.out.println("Updated energy for " + updated + " active sessions");
+                System.out.println("Updated energy for - ChargingSessionDAO.java:450" + updated + " active sessions");
             }
         } catch (Exception e) {
-            System.out.println("Error updating session energy: " + e.getMessage());
+            System.out.println("Error updating session energy: - ChargingSessionDAO.java:453" + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -470,10 +470,10 @@ public class ChargingSessionDAO {
 
             int result = stmt.executeUpdate();
             if (result > 0) {
-                System.out.println("Updated session " + sessionId + " with energy: " + energyDelivered + " kWh");
+                System.out.println("Updated session - ChargingSessionDAO.java:473" + sessionId + " with energy: " + energyDelivered + " kWh");
             }
         } catch (Exception e) {
-            System.out.println("Error updating session energy and cost: " + e.getMessage());
+            System.out.println("Error updating session energy and cost: - ChargingSessionDAO.java:476" + e.getMessage());
             e.printStackTrace();
         }
     }

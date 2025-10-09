@@ -13,7 +13,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Thông tin người dùng</title>
+        <title>User information</title>
         <style>
             body {
                 font-family: "Segoe UI", sans-serif;
@@ -631,18 +631,18 @@
                             </svg>
                             Dashboard
                         </a>
-                        <a href="transaction-history.jsp" class="nav-item">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
-                            </svg>
-                            Lịch sử
-                        </a>
                         <a href="profile.jsp" class="nav-item active">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                             </svg>
-                            Hồ sơ
+                            Profile
+                        </a>    
+                        <a href="transaction-history.jsp" class="nav-item">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
+                            </svg>
+                            History
                         </a>
                     </nav>
                 </div>
@@ -668,19 +668,19 @@
                                     <c:choose>
                                         <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
                                             <img src="${sessionScope.user.avatarUrl}" 
-                                                 alt="Avatar người dùng" class="avatar"
+                                                 alt="User Avatar" class="avatar"
                                                  onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png'" />
                                         </c:when>
                                         <c:otherwise>
                                             <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
-                                                 alt="Avatar người dùng" class="avatar"
+                                                 alt="User Avatar" class="avatar"
                                                  onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png'" />
                                         </c:otherwise>
                                     </c:choose>
                                 </c:when>
                                 <c:otherwise>
                                     <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png"
-                                         alt="Avatar người dùng" class="avatar"/>
+                                         alt="User Avatar" class="avatar"/>
                                 </c:otherwise>
                             </c:choose>
 
@@ -691,7 +691,7 @@
                                             ${sessionScope.user.fullName}
                                         </c:when>
                                         <c:otherwise>
-                                            Người dùng
+                                            User
                                         </c:otherwise>
                                     </c:choose>
                                 </h2>
@@ -706,7 +706,7 @@
                                     <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
                                     </svg>
-                                    Tham gia từ: 
+                                    Participate from: 
                                     <c:choose>
                                         <c:when test="${not empty sessionScope.user.createdAt}">
                                             <fmt:formatDate value="${sessionScope.user.createdAt}" pattern="dd/MM/yyyy" />
@@ -724,7 +724,7 @@
                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                             </svg>
-                            Chỉnh sửa hồ sơ
+                            Edit profile
                         </button>
                     </div>
 
@@ -746,7 +746,7 @@
                                     </c:otherwise>
                                 </c:choose>
                             </div>
-                            <div class="stat-label">Tổng năng lượng sạc</div>
+                            <div class="stat-label">Total Energy Consumed</div>
                         </div>
 
                         <div class="stat-card">
@@ -766,7 +766,7 @@
                                     </c:otherwise>
                                 </c:choose>
                             </div>
-                            <div class="stat-label">Lần sạc hoàn thành</div>
+                            <div class="stat-label">Completed Sessions</div>
                         </div>
 
                         <div class="stat-card">
@@ -786,20 +786,20 @@
                                     </c:otherwise>
                                 </c:choose>
                             </div>
-                            <div class="stat-label">Tổng thời gian sạc</div>
+                            <div class="stat-label">Total Charging Time</div>
                         </div>
                     </div>
 
                     <!-- Vehicle Section -->
                     <div class="vehicle-section">
                         <div class="section-header">
-                            <h3 class="section-title">Thông tin xe điện</h3>
+                            <h3 class="section-title">Vehicle Information</h3>
                             <button id="addVehicleBtn" class="add-vehicle-btn">
                                 <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <line x1="12" y1="5" x2="12" y2="19"/>
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                                 </svg>
-                                Thêm xe
+                                Add Vehicle
                             </button>
                         </div>
 
@@ -813,9 +813,9 @@
                                                 <h4 class="vehicle-brand">${vehicle.brandName}</h4>
                                                 <div class="vehicle-model">${vehicle.modelName}</div>
                                                 <div class="vehicle-details">
-                                                    Biển số: ${vehicle.licensePlate}<br>
-                                                    Pin: ${vehicle.batteryCapacityKWH} kWh<br>
-                                                    Loại cổng: 
+                                                    License Plate: ${vehicle.licensePlate}<br>
+                                                    Battery: ${vehicle.batteryCapacityKWH} kWh<br>
+                                                    Connector Type: 
                                                     <c:choose>
                                                         <c:when test="${fn:startsWith(vehicle.supportedConnectors, '[') and fn:endsWith(vehicle.supportedConnectors, ']')}">
                                                             ${fn:substring(vehicle.supportedConnectors, 1, fn:length(vehicle.supportedConnectors) - 1)}
@@ -828,7 +828,7 @@
                                             </div>
                                             <div class="vehicle-actions">
                                                 <span class="status-badge ${vehicle.isDefault ? 'active' : 'maintenance'}">
-                                                    ${vehicle.isDefault ? 'Hoạt động' : 'Bảo trì'}
+                                                    ${vehicle.isDefault ? 'Active' : 'Maintenance'}
                                                 </span>
                                                 <button class="action-btn" onclick="showEditForm('${vehicle.vehicleId}')">
                                                     <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -840,7 +840,7 @@
                                                     <input type="hidden" name="action" value="deleteVehicle">
                                                     <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
                                                     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
-                                                    <button type="submit" class="action-btn delete" onclick="return confirm('Xóa xe này?')">
+                                                    <button type="submit" class="action-btn delete" onclick="return confirm('Delete this vehicle?')">
                                                         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"/>
                                                         </svg>
@@ -858,13 +858,13 @@
 
                                                 <div class="form-grid">
                                                     <div class="form-group">
-                                                        <label>Biển số xe:</label>
+                                                        <label>License Plate:</label>
                                                         <input type="text" name="licensePlate" value="${vehicle.licensePlate}" required
                                                                pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
-                                                               title="Nhập đúng định dạng: ô tô (51A-12345) hoặc xe máy (60G1-57356)">
+                                                               title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>Hãng xe:</label>
+                                                        <label>Brand:</label>
                                                         <input type="text" name="brandName" value="${vehicle.brandName}" required>
                                                     </div>
                                                     <div class="form-group">
@@ -872,32 +872,32 @@
                                                         <input type="text" name="modelName" value="${vehicle.modelName}" required>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>Dung lượng pin (kWh):</label>
+                                                        <label>Battery Capacity (kWh):</label>
                                                         <input type="number" step="0.01" name="batteryCapacityKWH" value="${vehicle.batteryCapacityKWH}" required>
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>Công suất sạc AC max (kW):</label>
+                                                        <label>Max AC Charging Power (kW):</label>
                                                         <input type="number" step="0.01" name="maxChargingPowerKW_AC" value="${vehicle.maxChargingPowerKW_AC}">
                                                     </div>
                                                     <div class="form-group">
-                                                        <label>Công suất sạc DC max (kW):</label>
+                                                        <label>Max DC Charging Power (kW):</label>
                                                         <input type="number" step="0.01" name="maxChargingPowerKW_DC" value="${vehicle.maxChargingPowerKW_DC}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label>Chuẩn sạc hỗ trợ:</label>
+                                                    <label>Supported Connectors:</label>
                                                     <textarea name="supportedConnectors" rows="2">${vehicle.supportedConnectors}</textarea>
                                                 </div>
                                                 <div class="form-actions">
-                                                    <button type="submit" class="btn-primary">Cập nhật</button>
-                                                    <button type="button" class="btn-secondary" onclick="hideEditForm('${vehicle.vehicleId}')">Hủy</button>
+                                                    <button type="submit" class="btn-primary">Update</button>
+                                                    <button type="button" class="btn-secondary" onclick="hideEditForm('${vehicle.vehicleId}')">Cancel</button>
                                                 </div>
                                             </form>
                                         </div>
                                     </c:forEach>
                                 </c:when>
                                 <c:otherwise>
-                                    <div class="no-vehicles">Chưa có phương tiện nào được đăng ký.</div>
+                                    <div class="no-vehicles">No vehicles registered yet.</div>
                                 </c:otherwise>
                             </c:choose>
                         </div>
@@ -910,12 +910,12 @@
         <div id="editProfileModal" class="modal">
             <div class="modal-content">
                 <span class="close-btn" onclick="closeModal('editProfileModal')">&times;</span>
-                <h3>Chỉnh sửa thông tin cá nhân</h3>
+                <h3>Edit Personal Information</h3>
                 <form action="${pageContext.request.contextPath}/UpdateController" method="post" class="modal-form" onsubmit="return validateProfileForm(event)">
                     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
 
                     <div>
-                        <label>Họ và Tên:</label>
+                        <label>Full Name:</label>
                         <input type="text" name="fullName" id="profileFullName" value="${sessionScope.user.fullName}" required maxlength="255">
                         <div class="error-text" id="fullNameError" style="color: red; font-size: 12px; display: none;"></div>
                     </div>
@@ -927,13 +927,13 @@
                     </div>
 
                     <div>
-                        <label>Số điện thoại:</label>
+                        <label>Phone Number:</label>
                         <input type="text" name="phoneNumber" id="profilePhone" value="${sessionScope.user.phoneNumber}" 
-                               placeholder="Ví dụ: 0123456789" required maxlength="10">
+                               placeholder="e.g: 0123456789" required maxlength="10">
                         <div class="error-text" id="phoneError" style="color: red; font-size: 12px; display: none;"></div>
                     </div>
 
-                    <button type="submit" class="modal-submit-btn">Cập nhật thông tin</button>
+                    <button type="submit" class="modal-submit-btn">Update Information</button>
                 </form>
             </div>
         </div>
@@ -942,20 +942,20 @@
         <div id="addVehicleModal" class="modal">
             <div class="modal-content">
                 <span class="close-btn" onclick="closeModal('addVehicleModal')">&times;</span>
-                <h3>Thêm phương tiện mới</h3>
+                <h3>Add New Vehicle</h3>
                 <form action="${pageContext.request.contextPath}/MainController" method="post" class="modal-form">
                     <input type="hidden" name="action" value="addVehicle">
                     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
 
                     <div>
-                        <label>Biển số xe:</label>
+                        <label>License Plate:</label>
                         <input type="text" name="licensePlate" required
                                pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
-                               title="Nhập đúng định dạng: ô tô (51A-12345) hoặc xe máy (60G1-57356)">
+                               title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
                     </div>
 
                     <div>
-                        <label>Hãng xe:</label>
+                        <label>Brand:</label>
                         <input type="text" name="brandName" required>
                     </div>
 
@@ -965,26 +965,26 @@
                     </div>
 
                     <div>
-                        <label>Dung lượng pin (kWh):</label>
+                        <label>Battery Capacity (kWh):</label>
                         <input type="number" step="0.01" name="batteryCapacityKWH" required>
                     </div>
 
                     <div>
-                        <label>Công suất AC (kW):</label>
+                        <label>AC Power (kW):</label>
                         <input type="number" step="0.01" name="maxChargingPowerKW_AC">
                     </div>
 
                     <div>
-                        <label>Công suất DC (kW):</label>
+                        <label>DC Power (kW):</label>
                         <input type="number" step="0.01" name="maxChargingPowerKW_DC">
                     </div>
 
                     <div>
-                        <label>Chuẩn sạc hỗ trợ:</label>
-                        <textarea name="supportedConnectors" rows="2" placeholder="Ví dụ: Type 2, CCS2"></textarea>
+                        <label>Supported Connectors:</label>
+                        <textarea name="supportedConnectors" rows="2" placeholder="e.g: Type 2, CCS2"></textarea>
                     </div>
 
-                    <button type="submit" class="modal-submit-btn">Thêm xe</button>
+                    <button type="submit" class="modal-submit-btn">Add Vehicle</button>
                 </form>
             </div>
         </div>
@@ -1002,28 +1002,28 @@
                 let isValid = true;
 
                 if (!fullName) {
-                    showError('fullNameError', 'Vui lòng nhập họ và tên');
+                    showError('fullNameError', 'Please enter your full name.');
                     isValid = false;
                 } else if (fullName.length < 2) {
-                    showError('fullNameError', 'Họ và tên phải có ít nhất 2 ký tự');
+                    showError('fullNameError', 'Full name must have at least 2 characters.');
                     isValid = false;
                 }
 
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                 if (!email) {
-                    showError('emailError', 'Vui lòng nhập email');
+                    showError('emailError', 'Please enter your email.');
                     isValid = false;
                 } else if (!emailRegex.test(email)) {
-                    showError('emailError', 'Định dạng email không hợp lệ');
+                    showError('emailError', 'Invalid email format.');
                     isValid = false;
                 }
 
                 const phoneRegex = /^0\d{9}$/;
                 if (!phone) {
-                    showError('phoneError', 'Vui lòng nhập số điện thoại');
+                    showError('phoneError', 'Please enter your phone number.');
                     isValid = false;
                 } else if (!phoneRegex.test(phone)) {
-                    showError('phoneError', 'Số điện thoại phải có 10 chữ số và bắt đầu bằng 0');
+                    showError('phoneError', 'The phone number must have 10 digits and start with 0.');
                     isValid = false;
                 }
 
