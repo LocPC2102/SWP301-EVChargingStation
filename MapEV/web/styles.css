@@ -115,18 +115,18 @@ body::before {
 }
 
 .form-box.register h2 {
-  margin-bottom: 1.1rem;
+  margin-bottom: 0rem;
 }
 
 .input-box {
   position: relative;
   width: 100%;
   height: 48px;
-  margin: 1.35rem 0;
+  margin: 2rem 0;
 }
 
 .form-box.register .input-box {
-  margin: 0.7rem 0;
+  margin: 1.2rem 0;
 }
 
 .input-box input {
@@ -137,7 +137,7 @@ body::before {
   outline: none;
   border-bottom: 2px solid #d1d5db;
   padding-right: 3rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: #374151;
   font-weight: 500;
   transition: all 0.3s ease;
@@ -155,7 +155,7 @@ body::before {
   top: 50%;
   left: 0;
   transform: translateY(-50%);
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: #6b7280;
   pointer-events: none;
   transition: all 0.3s ease;
@@ -163,10 +163,10 @@ body::before {
 
 .input-box input:focus ~ label,
 .input-box input:valid ~ label {
-  top: -8px;
+  top: -5px;  /* Lên cao hơn nữa để tránh chạm border */
   color: #10b981;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
 }
 
 .input-box i {
@@ -189,6 +189,10 @@ body::before {
   color: #10b981;
 }
 
+/* Ẩn icon toggle cho confirm password */
+.input-box.no-toggle i {
+  display: none !important;
+}
 .forgot-link {
   text-align: right;
   margin: -0.5rem 0 1rem;
@@ -649,29 +653,51 @@ body::before {
 
 
 .recaptcha-container {
-                margin: 20px 0;
-                display: flex;
-                justify-content: center;
-                transform: scale(0.85);
-                transform-origin: center;
-            }
-            
-            .captcha-notice {
-                text-align: center;
-                color: #dc3545;
-                font-size: 0.85rem;
-                margin: 10px 0 15px 0;
-                font-weight: 500;
-                transition: all 0.3s ease;
-            }
-            
-            .captcha-notice.verified {
-                color: #28a745;
-            }
-            
-            .btn:disabled {
-                opacity: 0.6;
-                cursor: not-allowed;
-                background: #999 !important;
-                pointer-events: none;
-            }
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  transform: scale(0.85);
+  transform-origin: center;
+}
+
+.captcha-notice {
+  text-align: center;
+  color: #dc3545;
+  font-size: 0.85rem;
+  margin: 10px 0 15px 0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.captcha-notice.verified {
+  color: #28a745;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #999 !important;
+  pointer-events: none;
+}
+/* Tắt icon show/hide password mặc định của trình duyệt */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+/* Đặc biệt cho Confirm Password - tắt hẳn mọi icon */
+#confirmPassword::-ms-reveal,
+#confirmPassword::-ms-clear,
+#confirmPassword::-webkit-contacts-auto-fill-button,
+#confirmPassword::-webkit-credentials-auto-fill-button {
+  display: none !important;
+  visibility: hidden !important;
+}
