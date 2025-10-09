@@ -1,4 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
 <%@page import="java.util.List"%>
 <%@page import="dto.ChargingSessionDTO, dto.User"%>
 <%@page import="dao.ChargingSessionDAO"%>
@@ -11,10 +13,9 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Dashboard - EV Station</title>
-        
+
         <!-- Boxicons CSS -->
-        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-        
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
         <style>
             body {
                 font-family: "Segoe UI", sans-serif;
@@ -30,68 +31,12 @@
                 min-height: 100vh;
             }
 
-            /* Sidebar Styles */
-            .sidebar {
-                width: 256px;
-                background: white;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            }
-
-            .sidebar-content {
-                padding: 24px;
-            }
-
-            .sidebar h2 {
-                font-size: 20px;
-                font-weight: 600;
-                margin-bottom: 32px;
-                color: #374151;
-            }
-
-            .nav-menu {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-            }
-
-            .nav-item {
-                width: 100%;
-                padding: 12px;
-                border: none;
-                border-radius: 8px;
-                background: transparent;
-                color: #374151;
-                cursor: pointer;
-                text-align: left;
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                font-size: 14px;
-                transition: all 0.2s;
-                text-decoration: none;
-            }
-
-            .nav-item:hover {
-                background: #f3f4f6;
-            }
-
-            .nav-item.active {
-                background: #111827;
-                color: white;
-            }
-
-            .nav-icon {
-                width: 20px;
-                height: 20px;
-                flex-shrink: 0;
-            }
-
             .main-content {
                 flex: 1;
                 padding: 32px;
                 background: #f9f9f9;
             }
-            
+
             .back-btn {
                 display: inline-block;
                 padding: 8px 16px;
@@ -109,7 +54,7 @@
             .back-btn:hover {
                 background: #4b5563;
             }
-            
+
             .container {
                 max-width: 1200px;
                 margin: 0 auto;
@@ -122,7 +67,7 @@
                 border-radius: 1.5rem;
                 padding: 2rem;
                 margin-bottom: 2rem;
-                box-shadow: 
+                box-shadow:
                     0 8px 32px rgba(0, 0, 0, 0.1),
                     0 2px 8px rgba(0, 0, 0, 0.05);
                 text-align: center;
@@ -167,7 +112,7 @@
                 border: 1px solid rgba(255, 255, 255, 0.3);
                 padding: 2rem;
                 border-radius: 1.5rem;
-                box-shadow: 
+                box-shadow:
                     0 8px 32px rgba(0, 0, 0, 0.1),
                     0 2px 8px rgba(0, 0, 0, 0.05);
                 text-align: center;
@@ -195,7 +140,7 @@
 
             .card:hover {
                 transform: translateY(-8px) scale(1.02);
-                box-shadow: 
+                box-shadow:
                     0 20px 40px rgba(0, 0, 0, 0.15),
                     0 8px 16px rgba(0, 0, 0, 0.1),
                     0 0 0 1px rgba(255, 255, 255, 0.5);
@@ -216,14 +161,14 @@
                 justify-content: center;
                 font-size: 32px;
                 color: white;
-                box-shadow: 
+                box-shadow:
                     0 8px 20px rgba(16, 185, 129, 0.4),
                     0 4px 8px rgba(16, 185, 129, 0.2);
                 position: relative;
                 transition: all 0.3s ease;
                 animation: iconFloat 3s ease-in-out infinite;
             }
-            
+
             .card-icon i {
                 color: white;
                 font-size: 36px;
@@ -301,7 +246,7 @@
                 margin: 0 auto 1.5rem;
                 position: relative;
                 background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 253, 244, 0.8));
-                box-shadow: 
+                box-shadow:
                     0 4px 12px rgba(16, 185, 129, 0.3),
                     inset 0 2px 4px rgba(255, 255, 255, 0.8);
                 transition: all 0.3s ease;
@@ -309,7 +254,7 @@
 
             .battery-card:hover .battery-icon {
                 transform: scale(1.05);
-                box-shadow: 
+                box-shadow:
                     0 8px 20px rgba(16, 185, 129, 0.4),
                     inset 0 2px 4px rgba(255, 255, 255, 0.9);
             }
@@ -324,7 +269,7 @@
                 background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7);
                 border-radius: 5px;
                 transition: width 0.5s ease;
-                box-shadow: 
+                box-shadow:
                     inset 0 2px 4px rgba(255, 255, 255, 0.4),
                     0 0 10px rgba(16, 185, 129, 0.3);
                 position: relative;
@@ -384,7 +329,7 @@
                 min-width: 100px;
                 position: relative;
                 overflow: hidden;
-                box-shadow: 
+                box-shadow:
                     0 4px 15px rgba(17, 24, 39, 0.2),
                     0 2px 4px rgba(17, 24, 39, 0.1);
             }
@@ -402,7 +347,7 @@
 
             .btn:hover {
                 transform: translateY(-3px) scale(1.05);
-                box-shadow: 
+                box-shadow:
                     0 8px 25px rgba(17, 24, 39, 0.3),
                     0 4px 10px rgba(17, 24, 39, 0.2);
                 background: linear-gradient(135deg, #10b981, #34d399);
@@ -455,7 +400,7 @@
                 align-items: center;
                 min-height: 90px;
                 transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                box-shadow: 
+                box-shadow:
                     0 4px 12px rgba(0, 0, 0, 0.1),
                     0 2px 4px rgba(0, 0, 0, 0.05);
                 position: relative;
@@ -476,7 +421,7 @@
 
             .session-item:hover {
                 transform: translateY(-4px) scale(1.01);
-                box-shadow: 
+                box-shadow:
                     0 12px 25px rgba(0, 0, 0, 0.15),
                     0 4px 10px rgba(0, 0, 0, 0.1),
                     0 0 0 1px rgba(255, 255, 255, 0.5);
@@ -533,7 +478,7 @@
                 border-radius: 12px;
                 transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
                 position: relative;
-                box-shadow: 
+                box-shadow:
                     0 2px 8px rgba(16, 185, 129, 0.4),
                     inset 0 1px 0 rgba(255, 255, 255, 0.5);
                 overflow: hidden;
@@ -674,8 +619,14 @@
 
             /* Enhanced Animations */
             @keyframes batteryPulse {
-                0%, 100% { opacity: 1; transform: scale(1); }
-                50% { opacity: 0.8; transform: scale(1.02); }
+                0%, 100% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+                50% {
+                    opacity: 0.8;
+                    transform: scale(1.02);
+                }
             }
 
             .battery-fill:not(.disconnected) {
@@ -683,28 +634,48 @@
             }
 
             @keyframes batteryShine {
-                0% { left: -100%; }
-                100% { left: 100%; }
+                0% {
+                    left: -100%;
+                }
+                100% {
+                    left: 100%;
+                }
             }
 
             @keyframes progressFlow {
-                0% { left: -100%; }
-                100% { left: 100%; }
+                0% {
+                    left: -100%;
+                }
+                100% {
+                    left: 100%;
+                }
             }
 
             @keyframes iconFloat {
-                0%, 100% { transform: translateY(0px); }
-                50% { transform: translateY(-6px); }
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-6px);
+                }
             }
 
             @keyframes iconGlow {
-                0%, 100% { transform: rotate(0deg); }
-                100% { transform: rotate(360deg); }
+                0%, 100% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
             }
 
             @keyframes shimmer {
-                0% { left: -100%; }
-                100% { left: 100%; }
+                0% {
+                    left: -100%;
+                }
+                100% {
+                    left: 100%;
+                }
             }
 
             @keyframes fadeInUp {
@@ -726,81 +697,43 @@
                 animation: fadeInUp 0.8s ease-out;
             }
 
-            .card:nth-child(1) { animation-delay: 0.1s; }
-            .card:nth-child(2) { animation-delay: 0.2s; }
-            .card:nth-child(3) { animation-delay: 0.3s; }
+            .card:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+            .card:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+            .card:nth-child(3) {
+                animation-delay: 0.3s;
+            }
 
             .session-item {
                 animation: fadeInUp 0.6s ease-out;
             }
 
-            .session-item:nth-child(1) { animation-delay: 0.4s; }
-            .session-item:nth-child(2) { animation-delay: 0.5s; }
-            .session-item:nth-child(3) { animation-delay: 0.6s; }
+            .session-item:nth-child(1) {
+                animation-delay: 0.4s;
+            }
+            .session-item:nth-child(2) {
+                animation-delay: 0.5s;
+            }
+            .session-item:nth-child(3) {
+                animation-delay: 0.6s;
+            }
         </style>
     </head>
     <body>
-        <%
-            User loginUser = (User) session.getAttribute("user");
-            List<ChargingSessionDTO> activeSessions = null;
-            List<ChargingSessionDTO> todaySessions = null;
-            boolean hasActiveSession = false;
-            ChargingSessionDTO activeSession = null;
-            int todayChargingCount = 0;
-            double thisMonthTotalCost = 0.0;
-        
-            if (loginUser != null) {
-                ChargingSessionDAO sessionDAO = new ChargingSessionDAO();
-                activeSessions = sessionDAO.getActiveSessionsByUser(loginUser.getUserId());
-                todaySessions = sessionDAO.getTodayChargingSessions(loginUser.getUserId());
-            
-                if (activeSessions != null && !activeSessions.isEmpty()) {
-                    hasActiveSession = true;
-                    activeSession = activeSessions.get(0);
-                }            
-                todayChargingCount = sessionDAO.getTodayChargingCount(loginUser.getUserId());
-                thisMonthTotalCost = sessionDAO.getThisMonthTotalCost(loginUser.getUserId());
-            }
-        
-            NumberFormat currencyFormat = NumberFormat.getInstance(new Locale("vi", "VN"));
-        %>
-
         <div class="app-container">
             <!-- Sidebar -->
-            <div class="sidebar">
-                <div class="sidebar-content">
-                    <h2>EV Station</h2>
-                    <nav class="nav-menu">
-                        <a href="${pageContext.request.contextPath}/dashboardDriver.jsp" class="nav-item active">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-                            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
-                            </svg>
-                            Dashboard
-                        </a> 
-                        <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/profile.jsp" class="nav-item">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                            <circle cx="12" cy="7" r="4"/>
-                            </svg>
-                            Profile
-                        </a> 
-                        <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp" class="nav-item">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
-                            </svg>
-                            History
-                        </a>
-                    </nav>
-                </div>
-            </div>
+            <%@ include file="profile-manage-sidebar.jsp" %>
+
 
             <div class="main-content">
-                <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="back-btn">← Back</a>
                 <div class="container">
                     <!-- Page Header -->
                     <div class="page-header">
-                        <h1>Dashboard EV Station</h1>
+                        <!--<h1>Dashboard EV Station</h1>-->
+                        <h1><c:out value="${activeSession.sessionId}"/></h1>
                         <p>Overview of your charging activities</p>
                     </div>
 
@@ -812,49 +745,63 @@
                                 <i class='bx bxs-ev-station'></i>
                             </div>
                             <div class="card-title">Number of charges today</div>
-                            <div class="card-value"><%= todayChargingCount %></div>
+                            <div class="card-value">${todayChargingCount}</div>
                             <div class="card-subtitle">Completed</div>
                         </div>
 
                         <!-- Pin hiện tại -->
                         <div class="card battery-card">
-                            <div class="battery-icon <%= !hasActiveSession ? "disconnected" : "" %>">
-                                <div class="battery-fill <%= !hasActiveSession ? "disconnected" : "" %>" 
-                                     style="width: <%= hasActiveSession ? String.format("%.0f", activeSession.getCurrentSOC()) : "0" %>%"></div>
-                                <div class="battery-tip <%= !hasActiveSession ? "disconnected" : "" %>"></div>
+                            <div class="battery-icon ${!hasActiveSession ? 'disconnected' : ''}">
+                                <div class="battery-fill ${!hasActiveSession ? 'disconnected' : ''}"
+                                     style="width: ${hasActiveSession ? activeSession.currentSOC : 0}%"></div>
+                                <div class="battery-tip ${!hasActiveSession ? 'disconnected' : ''}"></div>
                             </div>
+
                             <div class="card-title">Current battery</div>
-                            <div class="card-value <%= !hasActiveSession ? "disconnected" : "" %>">
-                                <%= hasActiveSession ? String.format("%.0f", activeSession.getCurrentSOC()) + "%" : "--" %>
+                            <div class="card-value ${!hasActiveSession ? 'disconnected' : ''}">
+                                <c:choose>
+                                    <c:when test="${hasActiveSession}">
+                                        <fmt:formatNumber value="${activeSession.currentSOC}" type="number" maxFractionDigits="0" />%
+                                    </c:when>
+                                    <c:otherwise>--</c:otherwise>
+                                </c:choose>
                             </div>
 
                             <div class="controls">
-                                <% if (hasActiveSession) { %>
-                                <!-- Đang sạc - hiển thị nút Stop -->
-                                <form action="chargingSession" method="post" style="display: inline;">
-                                    <input type="hidden" name="action" value="stopSession">
-                                    <input type="hidden" name="sessionId" value="<%= activeSession.getSessionId() %>">
-                                    <button type="submit" class="btn">Stop</button>
-                                </form>
-                                <% } else { %>
-                                <!-- Không có phiên sạc - hiển thị nút Start -->
-                                <% if (loginUser != null) { %>
-                                <form action="chargingSession" method="post" style="display: inline;">
-                                    <input type="hidden" name="action" value="startRandomSession">
-                                    <button type="submit" class="btn">Start</button>
-                                </form>
-                                <% } else { %>
-                                <a href="index.html" class="btn">Login</a>
-                                <% } %>
-                                <% } %>
+                                <c:choose>
+                                    <c:when test="${hasActiveSession}">
+                                        <!-- Đang sạc - hiển thị nút Stop -->
+                                        <form action="chargingSession" method="post" style="display:inline;">
+                                            <input type="hidden" name="action" value="stopSession">
+                                            <input type="hidden" name="sessionId" value="${activeSession.sessionId}">
+                                            <button type="submit" class="btn">Stop</button>
+                                        </form>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <c:choose>
+                                            <c:when test="${not empty sessionScope.user}">
+                                                <form action="chargingSession" method="post" style="display:inline;">
+                                                    <input type="hidden" name="action" value="startRandomSession">
+                                                    <button type="submit" class="btn">Start</button>
+                                                </form>
+                                            </c:when>
+                                            <c:otherwise>
+                                                <a href="index.html" class="btn">Login</a>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </c:otherwise>
+                                </c:choose>
                             </div>
 
                             <div class="time-info">
-                                <% if (hasActiveSession) { %>
-                                Estimated remaining time: <%= activeSession.getEstimatedTimeRemaining() %>
-                                <% } else { %>
-                                Not connected to the charging station
-                                <% } %>
+                                <c:choose>
+                                    <c:when test="${hasActiveSession}">
+                                        Estimated remaining time: ${activeSession.estimatedTimeRemaining}
+                                    </c:when>
+                                    <c:otherwise>
+                                        Not connected to the charging station
+                                    </c:otherwise>
+                                </c:choose>
                             </div>
                         </div>
 
@@ -864,57 +811,63 @@
                                 <i class='bx bxs-wallet'></i>
                             </div>
                             <div class="card-title">Expenses for this month</div>
-                            <div class="card-value"><%= currencyFormat.format(thisMonthTotalCost) %> ₫</div>
-                            <div class="card-subtitle cost">The invoice will be sent at the end of the month.</div>
+                            <div class="card-value">${thisMonthTotalCost} ₫</div>
+                            <div class="card-subtitle cost">
+                                The invoice will be sent at the end of the month.
+                            </div>
                         </div>
                     </div>
 
                     <!-- Charging Sessions Today -->
-                    <% if (todaySessions != null && !todaySessions.isEmpty()) { %>
-                    <div class="charging-sessions">
-                        <div class="charging-sessions-header">
-                            <h2>Today's charging session</h2>
-                        </div>
-                        
-                        <% for (ChargingSessionDTO todaySession : todaySessions) { %>
-                        <div class="session-item">
-                            <div class="session-info">
-                                <div class="station-name"><%= todaySession.getStationName() %></div>
-                                <div class="session-status"><%= todaySession.getStatus() %></div>
-                            </div>
+                    <c:choose>
+                        <c:when test="${not empty todaySessions}">
+                            <div class="charging-sessions">
+                                <div class="charging-sessions-header">
+                                    <h2>Today's charging sessions</h2>
+                                </div>
 
-                            <div class="progress-container">
-                                <div class="progress-bar" style="width: <%= todaySession.getChargedPercentage() %>%"></div>
-                            </div>
+                                <c:forEach var="todaySession" items="${todaySessions}">
+                                    <div class="session-item">
+                                        <div class="session-info">
+                                            <div class="station-name">${todaySession.stationName}</div>
+                                            <div class="session-status">${todaySession.status}</div>
+                                        </div>
 
-                            <div class="session-percentage">
-                                <%= todaySession.getChargedPercentageFormatted() %>
+                                        <div class="progress-container">
+                                            <div class="progress-bar"
+                                                 style="width: ${todaySession.chargedPercentage}%"></div>
+                                        </div>
+
+                                        <div class="session-percentage">
+                                            ${todaySession.chargedPercentageFormatted}
+                                        </div>
+                                    </div>
+                                </c:forEach>
                             </div>
-                        </div>
-                        <% } %>
-                    </div>
-                    <% } else { %>
-                    <div class="charging-sessions">
-                        <div class="empty-state">
-                            <p>There has been no charging session today</p>
-                            <small>Let's start your first charging session!</small>
-                        </div>
-                    </div>
-                    <% } %>
+                        </c:when>
+                        <c:otherwise>
+                            <div class="charging-sessions">
+                                <div class="empty-state">
+                                    <p>There has been no charging session today</p>
+                                    <small>Let's start your first charging session!</small>
+                                </div>
+                            </div>
+                        </c:otherwise>
+                    </c:choose>
                 </div>
             </div>
         </div>
 
         <!-- Auto refresh for active sessions -->
-        <% if (hasActiveSession) { %>
-        <div class="refresh-indicator">
-            🔄 Automatically updates after 30 seconds
-        </div>
-        <script>
-            setTimeout(function () {
-                window.location.reload();
-            }, 30000); // 30 seconds
-        </script>
-        <% } %>
+        <!-- <c:if test="${hasActiveSession}">
+             <div class="refresh-indicator">
+                 🔄 Automatically updates after 30 seconds
+             </div>
+             <script>
+                 setTimeout(function () {
+                     window.location.reload();
+                 }, 30000);
+             </script>
+        </c:if>-->
     </body>
 </html>
