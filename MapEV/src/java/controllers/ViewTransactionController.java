@@ -68,6 +68,7 @@ public class ViewTransactionController extends HttpServlet {
             // Forward JSP
             String path = "/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp";
             System.out.println("[DEBUG] Forward tới: " + path);
+            request.setAttribute("activePage", "history");
             request.getRequestDispatcher(path).forward(request, response);
 
             System.out.println("===== [DEBUG] ViewTransactionHistory END =====");
@@ -82,7 +83,7 @@ public class ViewTransactionController extends HttpServlet {
             }
 
             request.setAttribute("error", "Không thể tải thông tin profile: " + e.getMessage());
-            request.getRequestDispatcher("/index.html").forward(request, response);
+        request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp").forward(request, response);
         }
     }
 

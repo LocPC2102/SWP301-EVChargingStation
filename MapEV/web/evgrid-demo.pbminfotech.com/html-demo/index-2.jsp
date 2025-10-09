@@ -264,7 +264,7 @@
                                 <div class="pbmit-logo-menuarea d-flex justify-content-between align-items-center">
                                     <div class="site-branding">
                                         <h1 class="site-title">
-                                            <a href="index-2.html">
+                                            <a href="index-2.jsp">
                                                 <img class="logo-img" src="images/logo-white.svg" alt="EVgrid">
                                                 <img class="sticky-logo-img" src="images/logo.svg" alt="EVgrid">
                                             </a>
@@ -371,7 +371,7 @@
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>

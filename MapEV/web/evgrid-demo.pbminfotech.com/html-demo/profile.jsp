@@ -28,62 +28,6 @@
                 min-height: 100vh;
             }
 
-            /* Sidebar Styles */
-            .sidebar {
-                width: 256px;
-                background: white;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            }
-
-            .sidebar-content {
-                padding: 24px;
-            }
-
-            .sidebar h2 {
-                font-size: 20px;
-                font-weight: 600;
-                margin-bottom: 32px;
-                color: #374151;
-            }
-
-            .nav-menu {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-            }
-
-            .nav-item {
-                width: 100%;
-                padding: 12px;
-                border: none;
-                border-radius: 8px;
-                background: transparent;
-                color: #374151;
-                cursor: pointer;
-                text-align: left;
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                font-size: 14px;
-                transition: all 0.2s;
-                text-decoration: none;
-            }
-
-            .nav-item:hover {
-                background: #f3f4f6;
-            }
-
-            .nav-item.active {
-                background: #111827;
-                color: white;
-            }
-
-            .nav-icon {
-                width: 20px;
-                height: 20px;
-                flex-shrink: 0;
-            }
-
             /* Main Content */
             .main-content {
                 flex: 1;
@@ -93,25 +37,6 @@
             .content-wrapper {
                 max-width: 1152px;
                 margin: 0 auto;
-            }
-
-            /* Back Button */
-            .back-btn {
-                display: inline-block;
-                padding: 8px 16px;
-                margin-bottom: 24px;
-                background: #6b7280;
-                color: white;
-                border: none;
-                border-radius: 8px;
-                text-decoration: none;
-                font-size: 14px;
-                cursor: pointer;
-                transition: background 0.2s;
-            }
-
-            .back-btn:hover {
-                background: #4b5563;
             }
 
             /* Messages */
@@ -620,37 +545,11 @@
     </head>
     <body>
         <div class="app-container">
-            <div class="sidebar">
-                <div class="sidebar-content">
-                    <h2>EV Station</h2>
-                    <nav class="nav-menu">
-                        <a href="${pageContext.request.contextPath}/dashboardDriver.jsp" class="nav-item">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-                            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
-                            </svg>
-                            Dashboard
-                        </a>
-                        <a href="profile.jsp" class="nav-item active">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                            <circle cx="12" cy="7" r="4"/>
-                            </svg>
-                            Profile
-                        </a>    
-                        <a href="transaction-history.jsp" class="nav-item">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
-                            </svg>
-                            History
-                        </a>
-                    </nav>
-                </div>
-            </div>
-
+            <!-- Sidebar -->
+            <%@ include file="profile-manage-sidebar.jsp" %>
+            
             <div class="main-content">
                 <div class="content-wrapper">
-                    <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="back-btn">← Back</a>
 
                     <!-- Success/Error Messages -->
                     <c:if test="${not empty error}">
