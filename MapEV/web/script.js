@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const registerPasswordToggle = document.getElementById('registerPasswordToggle');
     const loginPassword = document.getElementById('loginPassword');
     const registerPassword = document.getElementById('registerPassword');
-    const confirmPasswordToggle = document.getElementById('confirmPasswordToggle');
     const confirmPassword = document.getElementById('confirmPassword');
     const registerSubmitForm = document.getElementById('registerUserForm');
     const registerSubmitButton = document.getElementById('registerBtn');
@@ -220,14 +219,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Confirm password toggle
-    if (confirmPasswordToggle && confirmPassword) {
-        confirmPasswordToggle.addEventListener('click', (e) => {
-            e.preventDefault();
-            togglePassword(confirmPassword, confirmPasswordToggle);
-        });
-    }
-    
     // ========== FORGOT PASSWORD FORM LOGIC ==========
     
     // Email validation function
