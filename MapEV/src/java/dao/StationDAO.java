@@ -19,10 +19,10 @@ public class StationDAO {
         List<StationDTO> stations = new ArrayList<>();
         
         StringBuilder sql = new StringBuilder(
-            "SELECT DISTINCT s.StationId, s.Name, s.Address, s.Latitude, s.Longitude, s.ServiceHours, s.Status " +
+            "SELECT DISTINCT s.StationId, s.StationName AS Name, s.Address, s.Latitude, s.Longitude, s.ServiceHours, s.Status " +
             "FROM ChargingStations s " +
-            "INNER JOIN ChargingPoles p ON s.StationId = p.StationId " +
-            "INNER JOIN Connectors c ON p.PoleId = c.PoleId " +
+            "LEFT JOIN ChargingPoles p ON s.StationId = p.StationId " +
+            "LEFT JOIN Connectors c ON p.PoleId = c.PoleId " +
             "WHERE s.Status = 'Active'"
         );
         
@@ -30,7 +30,7 @@ public class StationDAO {
         
         // Search by name or address
         if (searchText != null && !searchText.trim().isEmpty()) {
-            sql.append(" AND (s.Name LIKE ? OR s.Address LIKE ?)");
+            sql.append(" AND (s.StationName LIKE ? OR s.Address LIKE ?)");
             String searchPattern = "%" + searchText.trim() + "%";
             params.add(searchPattern);
             params.add(searchPattern);
@@ -38,45 +38,45 @@ public class StationDAO {
         
         // Filter by connector type
         if (connectorType != null && !connectorType.trim().isEmpty() && !connectorType.equals("all")) {
-            sql.append(" AND c.ChargingType = ?");
+            sql.append(" AND c.ChargingType = ? AND c.ConnectorId IS NOT NULL");
             params.add(connectorType);
         }
         
         // Filter by connector status
         if (status != null && !status.trim().isEmpty() && !status.equals("all")) {
-            if (status.equals("available")) {
-                sql.append(" AND c.Status = 'Available'");
-            } else if (status.equals("charging")) {
-                sql.append(" AND c.Status = 'Charging'");
-            } else if (status.equals("outoforder")) {
-                sql.append(" AND c.Status = 'OutOfOrder'");
+            if (status.equalsIgnoreCase("available")) {
+                sql.append(" AND c.Status IN ('Available') AND c.ConnectorId IS NOT NULL");
+            } else if (status.equalsIgnoreCase("charging")) {
+                sql.append(" AND c.Status IN ('Inuse','Charging') AND c.ConnectorId IS NOT NULL");
+            } else if (status.equalsIgnoreCase("outoforder")) {
+                sql.append(" AND c.Status IN ('Unavailable','OutOfOrder','Maintenance') AND c.ConnectorId IS NOT NULL");
             }
         }
         
         // Filter by charging speed
         if (chargingSpeed != null && !chargingSpeed.trim().isEmpty() && !chargingSpeed.equals("all")) {
-            if (chargingSpeed.equals("slow")) {
-                sql.append(" AND JSON_VALUE(c.ChargingCapabilities, '$.maxPowerKW') <= 11");
-            } else if (chargingSpeed.equals("medium")) {
-                sql.append(" AND JSON_VALUE(c.ChargingCapabilities, '$.maxPowerKW') BETWEEN 12 AND 49");
-            } else if (chargingSpeed.equals("fast")) {
-                sql.append(" AND JSON_VALUE(c.ChargingCapabilities, '$.maxPowerKW') BETWEEN 50 AND 99");
-            } else if (chargingSpeed.equals("ultrafast")) {
-                sql.append(" AND JSON_VALUE(c.ChargingCapabilities, '$.maxPowerKW') >= 100");
+            if (chargingSpeed.equalsIgnoreCase("slow")) {
+                sql.append(" AND c.MaxPowerKW <= 11 AND c.ConnectorId IS NOT NULL");
+            } else if (chargingSpeed.equalsIgnoreCase("medium")) {
+                sql.append(" AND c.MaxPowerKW BETWEEN 12 AND 49 AND c.ConnectorId IS NOT NULL");
+            } else if (chargingSpeed.equalsIgnoreCase("fast")) {
+                sql.append(" AND c.MaxPowerKW BETWEEN 50 AND 99 AND c.ConnectorId IS NOT NULL");
+            } else if (chargingSpeed.equalsIgnoreCase("ultrafast")) {
+                sql.append(" AND c.MaxPowerKW >= 100 AND c.ConnectorId IS NOT NULL");
             }
         }
         
         // Filter by price range
         if (minPrice != null) {
-            sql.append(" AND c.BasePricePerKWH >= ?");
+            sql.append(" AND c.BasePricePerKWH >= ? AND c.ConnectorId IS NOT NULL");
             params.add(minPrice);
         }
         if (maxPrice != null) {
-            sql.append(" AND c.BasePricePerKWH <= ?");
+            sql.append(" AND c.BasePricePerKWH <= ? AND c.ConnectorId IS NOT NULL");
             params.add(maxPrice);
         }
         
-        sql.append(" ORDER BY s.Name");
+    sql.append(" ORDER BY s.StationName");
         
         try (Connection conn = DBUtils.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql.toString())) {
@@ -97,12 +97,9 @@ public class StationDAO {
 
                 List<ConnectorDTO> connectors = connectorDao.getConnectorsByStation(stationId);
 
-                long chargingCount = connectors.stream()
-                        .filter(c -> "Charging".equalsIgnoreCase(c.getStatus()))
-                        .count();
-                long availableCount = connectors.stream()
-                        .filter(c -> "Available".equalsIgnoreCase(c.getStatus()))
-                        .count();
+        long chargingCount = connectors.stream()
+            .filter(cn -> "Charging".equalsIgnoreCase(cn.getStatus()) || "Inuse".equalsIgnoreCase(cn.getStatus()))
+            .count();
 
                 String summary = chargingCount + "/" + connectors.size();
 
