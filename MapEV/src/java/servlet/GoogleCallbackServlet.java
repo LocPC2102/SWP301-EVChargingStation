@@ -65,7 +65,7 @@ public class GoogleCallbackServlet extends HttpServlet {
                 String name = userInfo.get("name").getAsString();
                 String picture = userInfo.has("picture") ? userInfo.get("picture").getAsString() : null;
 
-                User user = userDAO.findOrCreateSocialUser(googleId, "Google", email, name, picture);
+                User user = userDAO.findOrCreateSocialUser(googleId, email, name, picture);
 
                 if (user != null) {
                     // FIX: use explicit type instead of 'var' for Java 8 compatibility

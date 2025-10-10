@@ -1,34 +1,63 @@
 package dto;
 
-import java.sql.Timestamp;
+import java.util.Date;
 
 public class User {
-    private String userId;  // UNIQUEIDENTIFIER
+
+    private String userId;
     private String fullName;
     private String email;
     private String phoneNumber;
     private String passwordHash;
     private String role;
     private String status;
+
+    private String companyId;
+
     private double totalKWhConsumed;
     private double lifetimeSpending;
     private double walletBalance;
-    private String googleId; // New field for Google ID
-    private String facebookId; // New field for Facebook ID
+
+    private String googleId;
     private String avatarUrl;
-    private Timestamp createdAt;
-    private Timestamp updatedAt;
 
-    // Constructors
-    public User() {}
+    private String cccd;
+    private String cccdFrontImage;
+    private String cccdBackImage;
 
-    public User(String email, String password, String fullName, String phone) {
-        this.email = email;
-        this.passwordHash = password;
+    private Date createdAt;
+    private Date updatedAt;
+
+    public User() {
+    }
+
+    public User(String userId, String fullName, String email, String phoneNumber, String passwordHash, String role, String status, String companyId, double totalKWhConsumed, double lifetimeSpending, double walletBalance, String googleId, String avatarUrl, String cccd, String cccdFrontImage, String cccdBackImage, Date createdAt, Date updatedAt) {
+        this.userId = userId;
         this.fullName = fullName;
-        this.phoneNumber = phone;
-        this.role = "DRIVER";
-        this.status = "Active";
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.passwordHash = passwordHash;
+        this.role = role;
+        this.status = status;
+        this.companyId = companyId;
+        this.totalKWhConsumed = totalKWhConsumed;
+        this.lifetimeSpending = lifetimeSpending;
+        this.walletBalance = walletBalance;
+        this.googleId = googleId;
+        this.avatarUrl = avatarUrl;
+        this.cccd = cccd;
+        this.cccdFrontImage = cccdFrontImage;
+        this.cccdBackImage = cccdBackImage;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+
+    public User(String email, String passwordHash, String fullName, String phoneNumber) {
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.fullName = fullName;
+        this.phoneNumber = phoneNumber;
+
     }
 
     // Getters and Setters
@@ -88,6 +117,14 @@ public class User {
         this.status = status;
     }
 
+    public String getCompanyId() {
+        return companyId;
+    }
+
+    public void setCompanyId(String companyId) {
+        this.companyId = companyId;
+    }
+
     public double getTotalKWhConsumed() {
         return totalKWhConsumed;
     }
@@ -120,14 +157,6 @@ public class User {
         this.googleId = googleId;
     }
 
-    public String getFacebookId() {
-        return facebookId;
-    }
-
-    public void setFacebookId(String facebookId) {
-        this.facebookId = facebookId;
-    }
-
     public String getAvatarUrl() {
         return avatarUrl;
     }
@@ -136,19 +165,44 @@ public class User {
         this.avatarUrl = avatarUrl;
     }
 
-    public Timestamp getCreatedAt() {
+    public String getCccd() {
+        return cccd;
+    }
+
+    public void setCccd(String cccd) {
+        this.cccd = cccd;
+    }
+
+    public String getCccdFrontImage() {
+        return cccdFrontImage;
+    }
+
+    public void setCccdFrontImage(String cccdFrontImage) {
+        this.cccdFrontImage = cccdFrontImage;
+    }
+
+    public String getCccdBackImage() {
+        return cccdBackImage;
+    }
+
+    public void setCccdBackImage(String cccdBackImage) {
+        this.cccdBackImage = cccdBackImage;
+    }
+
+    public Date getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Timestamp createdAt) {
+    public void setCreatedAt(Date createdAt) {
         this.createdAt = createdAt;
     }
 
-    public Timestamp getUpdatedAt() {
+    public Date getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Timestamp updatedAt) {
+    public void setUpdatedAt(Date updatedAt) {
         this.updatedAt = updatedAt;
     }
+
 }

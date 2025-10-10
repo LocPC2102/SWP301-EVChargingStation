@@ -40,7 +40,7 @@ public class ChargingSessionController extends HttpServlet {
 
             System.out.println("[DEBUG] startRandomChargingSession returned: " + success);
             if (success) {
-                response.sendRedirect("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp");
+                request.getRequestDispatcher("ViewChargingController").forward(request, response);
             } else {
                 response.sendRedirect("dashboardDriver.jsp?error=Cannot start session");
             }
@@ -48,19 +48,21 @@ public class ChargingSessionController extends HttpServlet {
         } else if ("stopSession".equals(action)) {
             String sessionId = request.getParameter("sessionId");
             System.out.println("[DEBUG] Stopping sessionId: " + sessionId);
+            System.out.println("sessionId received from form: " + sessionId);
 
             if (sessionId != null && !sessionId.isEmpty()) {
                 boolean success = sessionDAO.stopChargingSession(sessionId);
                 System.out.println("[DEBUG] stopChargingSession returned: " + success);
-                response.sendRedirect("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp");
+                request.getRequestDispatcher("ViewChargingController").forward(request, response);
+
             } else {
                 System.out.println("[DEBUG] Invalid sessionId");
-                response.sendRedirect("dashboardDriver.jsp?error=Invalid session");
+//                request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp").forward(request, response);
+                request.getRequestDispatcher("ViewChargingController").forward(request, response);
             }
-
         } else {
             System.out.println("[DEBUG] Unknown action, redirecting to dashboard");
-            response.sendRedirect("dashboardDriver.jsp");
+            response.sendRedirect("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp");
         }
 
         System.out.println("===== [DEBUG] ChargingSessionController.doPost END =====");
