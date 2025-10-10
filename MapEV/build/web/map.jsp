@@ -554,13 +554,19 @@
                 let connectorsHtml = '';
                 if (station.connectors && station.connectors.length > 0) {
                     station.connectors.forEach(conn => {
-                        let power = '';
-                        try {
-                            const caps = JSON.parse(conn.chargingCapabilities || '{}');
-                            power = caps.maxPowerKW ? (' (' + caps.maxPowerKW + 'kW)') : '';
-                        } catch (e) {
-                        }
-                        connectorsHtml += '<div style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">' + (conn.chargingType || conn.typeName || 'Unknown') + power + '<span style="font-size:12px;padding:4px 8px;border-radius:9px;background:#eef6f4;color:var(--bs-green);">' + (conn.status || 'Available') + '</span></div><div style="color:#666;margin-top:6px;">' + (conn.typeDescription || 'No description') + '</div><div style="color:#666;margin-top:6px;">Price: ' + (conn.basePricePerKWH || 'N/A') + ' VND/kWh</div></div>';
+                        const power = conn.maxPowerKW ? (' (' + conn.maxPowerKW + 'kW)') : '';
+                        const price = conn.basePricePerKWH ? (conn.basePricePerKWH + ' VND/kWh') : 'N/A';
+                        const level = conn.chargingLevel ? (' - ' + conn.chargingLevel) : '';
+                        
+                        connectorsHtml += '<div style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;">' +
+                            '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">' + 
+                            (conn.chargingType || 'Unknown') + level + power + 
+                            '<span style="font-size:12px;padding:4px 8px;border-radius:9px;background:#eef6f4;color:var(--bs-green);">' + 
+                            (conn.status || 'Available') + '</span></div>' +
+                            '<div style="color:#666;margin-top:6px;">' + (conn.typeDescription || 'No description') + '</div>' +
+                            '<div style="color:#666;margin-top:6px;">Price: ' + price + '</div>' +
+                            (conn.position ? '<div style="color:#888;font-size:12px;margin-top:4px;">Position: ' + conn.position + '</div>' : '') +
+                            '</div>';
                     });
                 } else
                     connectorsHtml = '<div style="color:#999;padding:18px;text-align:center;">No connector info</div>';
