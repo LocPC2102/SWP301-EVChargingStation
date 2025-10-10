@@ -100,48 +100,143 @@ public class UserDAO {
         return null;
     }
 
-    public User findOrCreateSocialUser(String socialId, String providerName, String email, String fullName, String avatarUrl) throws Exception {
+//    public User findOrCreateSocialUser(String socialId, String providerName, String email, String fullName, String avatarUrl) throws Exception {
+//        System.out.println("👤 Processing social login for user: " + fullName);
+//        System.out.println("[DEBUG] SocialId: " + socialId + ", Provider: " + providerName + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
+//        System.out.println("[CHECK UNICODE] FullName from Google: " + fullName);
+//        // First, check if user exists by social ID
+//        String checkBySocialSql = "SELECT * FROM Users WHERE "
+//                + ("Google".equals(providerName) ? "GoogleId = ?" : "FacebookId = ?");
+//        // Then, check if email exists
+//        String checkByEmailSql = "SELECT * FROM Users WHERE Email = ?";
+//        // Insert new user
+//        String insertSql = "INSERT INTO Users (FullName, Email, PhoneNumber, GoogleId, FacebookId, AvatarUrl) "
+//                + "VALUES (?, ?, ?, ?, ?, ?)";
+//
+//        try ( Connection conn = DBUtils.getConnection();  PreparedStatement checkBySocialPs = conn.prepareStatement(checkBySocialSql);  PreparedStatement checkByEmailPs = conn.prepareStatement(checkByEmailSql);  PreparedStatement insertPs = conn.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
+//
+//            // Check if user exists by social ID
+//            checkBySocialPs.setString(1, socialId);
+//            ResultSet rs = checkBySocialPs.executeQuery();
+//            if (rs.next()) {
+//                // Update avatar URL if it has changed
+//                if (avatarUrl != null && !avatarUrl.equals(rs.getString("AvatarUrl"))) {
+//                    updateUserAvatar(rs.getString("UserId"), avatarUrl);
+//                }
+//                return mapResultSetToUser(rs);
+//            }
+//
+//            // Check if email exists
+//            if (email != null) {
+//                checkByEmailPs.setString(1, email);
+//                rs = checkByEmailPs.executeQuery();
+//                if (rs.next()) {
+//                    User existingUser = mapResultSetToUser(rs);
+//                    // Nếu tài khoản đã có GoogleId hoặc FacebookId khác
+//                    if (("Google".equals(providerName) && existingUser.getFacebookId() != null)
+//                            || ("Facebook".equals(providerName) && existingUser.getGoogleId() != null)) {
+//                        throw new Exception("This email is already linked to another social account");
+//                    }
+//
+//                    // Cập nhật GoogleId hoặc FacebookId cho tài khoản hiện có
+//                    String updateSql = "UPDATE Users SET "
+//                            + ("Google".equals(providerName) ? "GoogleId" : "FacebookId")
+//                            + " = ?, AvatarUrl = COALESCE(?, AvatarUrl), UpdatedAt = GETDATE() WHERE Email = ?";
+//                    try ( PreparedStatement updatePs = conn.prepareStatement(updateSql)) {
+//                        updatePs.setString(1, socialId);
+//                        updatePs.setString(2, avatarUrl);
+//                        updatePs.setString(3, email);
+//                        updatePs.executeUpdate();
+//                        return getUserByEmail(email);
+//                    }
+//                }
+//            }
+//
+//            // Insert new user if no existing account found
+//            insertPs.setNString(1, fullName); // Sử dụng setNString cho Unicode
+//            insertPs.setString(2, email);
+//            // Generate a temporary phone number for social login users
+//            String tempPhone = "SOCIAL" + System.currentTimeMillis();
+//            insertPs.setString(3, tempPhone);
+//            if ("Google".equals(providerName)) {
+//                insertPs.setString(4, socialId);
+//                insertPs.setNull(5, Types.VARCHAR);
+//            } else {
+//                insertPs.setNull(4, Types.VARCHAR);
+//                insertPs.setString(5, socialId);
+//            }
+//            insertPs.setNString(6, avatarUrl);  // Sử dụng setNString cho AvatarUrl
+//
+//            int result = insertPs.executeUpdate();
+//            if (result > 0) {
+//                ResultSet generatedKeys = insertPs.getGeneratedKeys();
+//                if (generatedKeys.next()) {
+//                    User insertedUser = getUserById(generatedKeys.getString(1));
+//                    if (insertedUser != null) {
+//                        System.out.println("[SUCCESS] Inserted user: " + insertedUser.getFullName());
+//                        return insertedUser;
+//                    } else {
+//                        System.out.println("[ERROR] Inserted user not found by ID!");
+//                        // fallback: try get by email
+//                        User fallbackUser = getUserByEmail(email);
+//                        if (fallbackUser != null) {
+//                            System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
+//                        }
+//                        return fallbackUser;
+//                    }
+//                } else {
+//                    System.out.println("[ERROR] No generated key after insert!");
+//                    User fallbackUser = getUserByEmail(email);
+//                    if (fallbackUser != null) {
+//                        System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
+//                    }
+//                    return fallbackUser;
+//                }
+//            } else {
+//                System.out.println("[ERROR] Failed to insert social user. FullName: " + fullName + ", Email: " + email + ", SocialId: " + socialId);
+//                return null;
+//            }
+//        } catch (SQLException e) {
+//            e.printStackTrace();
+//            throw new Exception("Error finding or creating social user: " + e.getMessage(), e);
+//        }
+//    }
+    public User findOrCreateSocialUser(String socialId, String email, String fullName, String avatarUrl) throws Exception {
         System.out.println("👤 Processing social login for user: " + fullName);
-        System.out.println("[DEBUG] SocialId: " + socialId + ", Provider: " + providerName + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
-        System.out.println("[CHECK UNICODE] FullName from Google: " + fullName);
-        // First, check if user exists by social ID
-        String checkBySocialSql = "SELECT * FROM Users WHERE "
-                + ("Google".equals(providerName) ? "GoogleId = ?" : "FacebookId = ?");
-        // Then, check if email exists
+        System.out.println("[DEBUG] SocialId: " + socialId + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
+
+        // SQL check user by GoogleId
+        String checkBySocialSql = "SELECT * FROM Users WHERE GoogleId = ?";
+        // SQL check user by Email
         String checkByEmailSql = "SELECT * FROM Users WHERE Email = ?";
-        // Insert new user
-        String insertSql = "INSERT INTO Users (FullName, Email, PhoneNumber, GoogleId, FacebookId, AvatarUrl) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
+        // SQL insert new user
+        String insertSql = "INSERT INTO Users (FullName, Email, PhoneNumber, GoogleId, AvatarUrl) VALUES (?, ?, ?, ?, ?)";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement checkBySocialPs = conn.prepareStatement(checkBySocialSql);  PreparedStatement checkByEmailPs = conn.prepareStatement(checkByEmailSql);  PreparedStatement insertPs = conn.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
 
-            // Check if user exists by social ID
             checkBySocialPs.setString(1, socialId);
             ResultSet rs = checkBySocialPs.executeQuery();
             if (rs.next()) {
-                // Update avatar URL if it has changed
                 if (avatarUrl != null && !avatarUrl.equals(rs.getString("AvatarUrl"))) {
                     updateUserAvatar(rs.getString("UserId"), avatarUrl);
                 }
                 return mapResultSetToUser(rs);
             }
 
-            // Check if email exists
+            // 2️⃣ Check by Email
             if (email != null) {
                 checkByEmailPs.setString(1, email);
                 rs = checkByEmailPs.executeQuery();
                 if (rs.next()) {
                     User existingUser = mapResultSetToUser(rs);
-                    // Nếu tài khoản đã có GoogleId hoặc FacebookId khác
-                    if (("Google".equals(providerName) && existingUser.getFacebookId() != null)
-                            || ("Facebook".equals(providerName) && existingUser.getGoogleId() != null)) {
-                        throw new Exception("This email is already linked to another social account");
+
+                    // Nếu tài khoản đã có GoogleId khác
+                    if (existingUser.getGoogleId() != null) {
+                        throw new Exception("This email is already linked to another Google account");
                     }
 
-                    // Cập nhật GoogleId hoặc FacebookId cho tài khoản hiện có
-                    String updateSql = "UPDATE Users SET "
-                            + ("Google".equals(providerName) ? "GoogleId" : "FacebookId")
-                            + " = ?, AvatarUrl = COALESCE(?, AvatarUrl), UpdatedAt = GETDATE() WHERE Email = ?";
+                    // Cập nhật GoogleId và AvatarUrl
+                    String updateSql = "UPDATE Users SET GoogleId = ?, AvatarUrl = COALESCE(?, AvatarUrl), UpdatedAt = GETDATE() WHERE Email = ?";
                     try ( PreparedStatement updatePs = conn.prepareStatement(updateSql)) {
                         updatePs.setString(1, socialId);
                         updatePs.setString(2, avatarUrl);
@@ -152,20 +247,13 @@ public class UserDAO {
                 }
             }
 
-            // Insert new user if no existing account found
-            insertPs.setNString(1, fullName); // Sử dụng setNString cho Unicode
-            insertPs.setString(2, email);
-            // Generate a temporary phone number for social login users
+            // 3️⃣ Insert new user
+            insertPs.setNString(1, fullName); // FullName
+            insertPs.setString(2, email);     // Email
             String tempPhone = "SOCIAL" + System.currentTimeMillis();
-            insertPs.setString(3, tempPhone);
-            if ("Google".equals(providerName)) {
-                insertPs.setString(4, socialId);
-                insertPs.setNull(5, Types.VARCHAR);
-            } else {
-                insertPs.setNull(4, Types.VARCHAR);
-                insertPs.setString(5, socialId);
-            }
-            insertPs.setNString(6, avatarUrl);  // Sử dụng setNString cho AvatarUrl
+            insertPs.setString(3, tempPhone); // PhoneNumber
+            insertPs.setString(4, socialId);  // GoogleId
+            insertPs.setNString(5, avatarUrl); // AvatarUrl
 
             int result = insertPs.executeUpdate();
             if (result > 0) {
@@ -176,8 +264,6 @@ public class UserDAO {
                         System.out.println("[SUCCESS] Inserted user: " + insertedUser.getFullName());
                         return insertedUser;
                     } else {
-                        System.out.println("[ERROR] Inserted user not found by ID!");
-                        // fallback: try get by email
                         User fallbackUser = getUserByEmail(email);
                         if (fallbackUser != null) {
                             System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
@@ -185,7 +271,6 @@ public class UserDAO {
                         return fallbackUser;
                     }
                 } else {
-                    System.out.println("[ERROR] No generated key after insert!");
                     User fallbackUser = getUserByEmail(email);
                     if (fallbackUser != null) {
                         System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
@@ -196,22 +281,13 @@ public class UserDAO {
                 System.out.println("[ERROR] Failed to insert social user. FullName: " + fullName + ", Email: " + email + ", SocialId: " + socialId);
                 return null;
             }
+
         } catch (SQLException e) {
             e.printStackTrace();
             throw new Exception("Error finding or creating social user: " + e.getMessage(), e);
         }
     }
 
-//    private void updateUserAvatar(String userId, String avatarUrl) throws Exception {
-//        String sql = "UPDATE Users SET AvatarUrl = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
-//        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-//            ps.setNString(1, avatarUrl);
-//            ps.setString(2, userId);
-//            ps.executeUpdate();
-//        } catch (SQLException e) {
-//            throw new Exception("Error updating user avatar", e);
-//        }
-//    }
     public boolean updateUserAvatar(String userId, String avatarUrl) throws Exception {
         String sql = "UPDATE Users SET AvatarUrl = ? , UpdatedAt = GETDATE() WHERE UserId = ?";
 
@@ -272,14 +348,23 @@ public class UserDAO {
         user.setPasswordHash(rs.getString("PasswordHash"));
         user.setRole(rs.getString("Role"));
         user.setStatus(rs.getString("Status"));
+
+        user.setCompanyId(rs.getString("CompanyId"));
+
         user.setTotalKWhConsumed(rs.getDouble("TotalKWhConsumed"));
         user.setLifetimeSpending(rs.getDouble("LifetimeSpending"));
         user.setWalletBalance(rs.getDouble("WalletBalance"));
+
         user.setGoogleId(rs.getString("GoogleId"));
-        user.setFacebookId(rs.getString("FacebookId"));
         user.setAvatarUrl(rs.getNString("AvatarUrl"));
+
+        user.setCccd(rs.getString("CCCD"));
+        user.setCccdFrontImage(rs.getNString("CccdFrontImage"));
+        user.setCccdBackImage(rs.getNString("CccdBackImage"));
+
         user.setCreatedAt(rs.getTimestamp("CreatedAt"));
         user.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+
         return user;
     }
 
@@ -342,6 +427,7 @@ public class UserDAO {
             throw new Exception("Error updating user", e);
         }
     }
+
     public String createStaff(User user, BigDecimal salary, String stationId) throws Exception {
         String insertUserSql = "INSERT INTO dbo.Users (UserId, FullName, Email, PhoneNumber, PasswordHash, Role, Status, CreatedAt, UpdatedAt) "
                 + "VALUES (?, ?, ?, ?, ?, 'STAFF', 'Active', GETDATE(), GETDATE())";
@@ -350,9 +436,7 @@ public class UserDAO {
 
         String newUserId = UUID.randomUUID().toString();
 
-        try ( Connection conn = DBUtils.getConnection();
-              PreparedStatement userPs = conn.prepareStatement(insertUserSql);
-              PreparedStatement staffPs = conn.prepareStatement(insertStaffSql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement userPs = conn.prepareStatement(insertUserSql);  PreparedStatement staffPs = conn.prepareStatement(insertStaffSql)) {
 
             conn.setAutoCommit(false); // start transaction
 

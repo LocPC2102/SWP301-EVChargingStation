@@ -858,16 +858,65 @@
             </div>
         </div>
 
-        <!-- Auto refresh for active sessions -->
-        <!-- <c:if test="${hasActiveSession}">
-             <div class="refresh-indicator">
-                 🔄 Automatically updates after 30 seconds
-             </div>
-             <script>
-                 setTimeout(function () {
-                     window.location.reload();
-                 }, 30000);
-             </script>
-        </c:if>-->
+        <script>
+            function updateBatterySOC() {
+                console.log('Fetching SOC update...');
+                fetch('getActiveSessionSOC')
+                        .then(res => {
+                            console.log('Response status:', res.status);
+                            if (!res.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return res.json();
+                        })
+                        .then(data => {
+                            console.log('SOC data received:', data);
+
+                            // Get all battery elements
+                            const batteryIcon = document.querySelector('.battery-card .battery-icon');
+                            const batteryFill = document.querySelector('.battery-card .battery-fill');
+                            const batteryTip = document.querySelector('.battery-card .battery-tip');
+                            const batteryValue = document.querySelector('.battery-card .card-value');
+
+                            if (data.SOC !== null && data.SOC !== undefined) {
+                                // Has active session
+                                if (batteryFill && batteryValue && batteryIcon && batteryTip) {
+                                    // Remove disconnected classes
+                                    batteryFill.classList.remove('disconnected');
+                                    batteryIcon.classList.remove('disconnected');
+                                    batteryTip.classList.remove('disconnected');
+                                    batteryValue.classList.remove('disconnected');
+
+                                    // Update values
+                                    batteryFill.style.width = data.SOC + '%';
+                                    batteryValue.textContent = Math.round(data.SOC) + '%';
+
+                                    console.log('SOC updated to:', Math.round(data.SOC) + '%');
+                                }
+                            } else {
+                                // No active session
+                                if (batteryFill && batteryValue && batteryIcon && batteryTip) {
+                                    // Add disconnected classes
+                                    batteryFill.classList.add('disconnected');
+                                    batteryIcon.classList.add('disconnected');
+                                    batteryTip.classList.add('disconnected');
+                                    batteryValue.classList.add('disconnected');
+
+                                    batteryFill.style.width = '0%';
+                                    batteryValue.textContent = '--';
+
+                                    console.log('No active session - SOC set to disconnected');
+                                }
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error fetching SOC:', err);
+                        });
+            }
+
+            // Start updating immediately and then every 5 seconds
+            updateBatterySOC();
+            setInterval(updateBatterySOC, 5000);
+        </script>
     </body>
 </html>

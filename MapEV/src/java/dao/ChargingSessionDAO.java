@@ -306,15 +306,19 @@ public class ChargingSessionDAO {
                 session.setTotalCost(rs.getFloat("TotalCost"));
 
                 // Vehicle info
-                Object batteryCapacity = rs.getObject("BatteryCapacityKWH");
-                if (batteryCapacity != null) {
-                    session.setBatteryCapacityKWH(rs.getFloat("BatteryCapacityKWH"));
-                }
+Object batteryCapacity = rs.getObject("BatteryCapacityKWH");
+if (batteryCapacity != null) {
+    session.setBatteryCapacityKWH(rs.getFloat("BatteryCapacityKWH"));
+} else {
+    session.setBatteryCapacityKWH(75.0f); // Default value
+}
 
-                Object maxPower = rs.getObject("MaxChargingPowerKW_DC");
-                if (maxPower != null) {
-                    session.setMaxChargingPowerKW(rs.getFloat("MaxChargingPowerKW_DC"));
-                }
+Object maxPower = rs.getObject("MaxChargingPowerKW_DC");
+if (maxPower != null) {
+    session.setMaxChargingPowerKW(rs.getFloat("MaxChargingPowerKW_DC"));
+} else {
+    session.setMaxChargingPowerKW(50.0f); // Default value
+}
 
                 String brandName = rs.getString("BrandName");
                 String modelName = rs.getString("ModelName");
