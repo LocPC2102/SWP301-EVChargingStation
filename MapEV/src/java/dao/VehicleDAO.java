@@ -63,7 +63,7 @@ public class VehicleDAO {
                 if (rs.next()) {
                     vehicle.setVehicleId(rs.getString(1));
                 }
-                System.out.println("✅ Added vehicle: " + vehicle.getLicensePlate() + " for user: " + vehicle.getUserId());
+                System.out.println("Added vehicle: " + vehicle.getLicensePlate() + " for user: " + vehicle.getUserId());
                 return true;
             }
             return false;

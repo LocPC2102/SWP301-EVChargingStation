@@ -296,12 +296,12 @@
                 font-weight: 500;
             }
 
-            .status-badge.active {
+            .status-badge.default {
                 background: #d1fae5;
                 color: #065f46;
             }
 
-            .status-badge.maintenance {
+            .status-badge.non-default {
                 background: #fee2e2;
                 color: #991b1b;
             }
@@ -726,8 +726,8 @@
                                                 </div>
                                             </div>
                                             <div class="vehicle-actions">
-                                                <span class="status-badge ${vehicle.isDefault ? 'active' : 'maintenance'}">
-                                                    ${vehicle.isDefault ? 'Active' : 'Maintenance'}
+                                                <span class="status-badge ${vehicle.isDefault ? 'default' : 'non-default'}">
+                                                    ${vehicle.isDefault ? 'Default' : 'Non-default'}
                                                 </span>
                                                 <button class="action-btn" onclick="showEditForm('${vehicle.vehicleId}')">
                                                     <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -985,15 +985,15 @@
             document.getElementById('addVehicleBtn').onclick = () => openModal('addVehicleModal');
 
             // Close modal when clicking outside
-            window.onclick = function (event) {
-                const modals = ['editProfileModal', 'addVehicleModal'];
-                modals.forEach(modalId => {
-                    const modal = document.getElementById(modalId);
-                    if (event.target == modal) {
-                        closeModal(modalId);
-                    }
-                });
-            }
+//            window.onclick = function (event) {
+//                const modals = ['editProfileModal', 'addVehicleModal'];
+//                modals.forEach(modalId => {
+//                    const modal = document.getElementById(modalId);
+//                    if (event.target == modal) {
+//                        closeModal(modalId);
+//                    }
+//                });
+//            }
 
             // Vehicle edit functions
             function showEditForm(vehicleId) {
