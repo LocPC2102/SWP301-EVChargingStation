@@ -1,18 +1,25 @@
-<%-- 
-    Document   : profile.jsp
-    Created on : Oct 4, 2025, 6:46:00 PM
-    Author     : Dep Bo
---%>
+<%-- Document : profile.jsp Created on : Oct 4, 2025, 6:46:00 PM Author : Dep Bo --%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <!DOCTYPE html>
 <html>
+
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <!-- CSS của Select2 -->
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+              rel="stylesheet" />
+
+        <!-- jQuery -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <!-- JS của Select2 -->
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
         <title>User information</title>
         <style>
             body {
@@ -64,7 +71,7 @@
                 border-radius: 16px;
                 padding: 24px;
                 margin-bottom: 24px;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
@@ -148,7 +155,7 @@
                 border-radius: 16px;
                 padding: 24px;
                 text-align: center;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             }
 
             .stat-icon {
@@ -194,7 +201,7 @@
                 background: white;
                 border-radius: 16px;
                 padding: 24px;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             }
 
             .section-header {
@@ -420,7 +427,7 @@
                 width: 100%;
                 height: 100%;
                 overflow: auto;
-                background-color: rgba(0,0,0,0.6);
+                background-color: rgba(0, 0, 0, 0.6);
                 transition: opacity 0.3s ease;
             }
 
@@ -431,7 +438,7 @@
                 border-radius: 16px;
                 width: 448px;
                 max-width: 90%;
-                box-shadow: 0 20px 48px rgba(0,0,0,0.2);
+                box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
                 position: relative;
             }
 
@@ -543,11 +550,12 @@
             }
         </style>
     </head>
+
     <body>
         <div class="app-container">
             <!-- Sidebar -->
             <%@ include file="profile-manage-sidebar.jsp" %>
-            
+
             <div class="main-content">
                 <div class="content-wrapper">
 
@@ -563,15 +571,17 @@
                     <div class="profile-header">
                         <div class="profile-info">
                             <c:choose>
-                                <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                <c:when
+                                    test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
                                     <c:choose>
-                                        <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
-                                            <img src="${sessionScope.user.avatarUrl}" 
+                                        <c:when
+                                            test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                            <img src="${sessionScope.user.avatarUrl}"
                                                  alt="User Avatar" class="avatar"
                                                  onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png'" />
                                         </c:when>
                                         <c:otherwise>
-                                            <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                            <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}"
                                                  alt="User Avatar" class="avatar"
                                                  onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png'" />
                                         </c:otherwise>
@@ -579,7 +589,7 @@
                                 </c:when>
                                 <c:otherwise>
                                     <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png"
-                                         alt="User Avatar" class="avatar"/>
+                                         alt="User Avatar" class="avatar" />
                                 </c:otherwise>
                             </c:choose>
 
@@ -602,13 +612,16 @@
                                     </span>
                                 </c:if>
                                 <div class="member-since">
-                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                                    <svg width="16" height="16" fill="currentColor"
+                                         viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
                                     </svg>
-                                    Participate from: 
+                                    Participate from:
                                     <c:choose>
                                         <c:when test="${not empty sessionScope.user.createdAt}">
-                                            <fmt:formatDate value="${sessionScope.user.createdAt}" pattern="dd/MM/yyyy" />
+                                            <fmt:formatDate value="${sessionScope.user.createdAt}"
+                                                            pattern="dd/MM/yyyy" />
                                         </c:when>
                                         <c:otherwise>
                                             15/03/2023
@@ -619,9 +632,11 @@
                         </div>
 
                         <button id="editProfileBtn" class="edit-profile-btn">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            <svg width="16" height="16" fill="none" stroke="currentColor"
+                                 viewBox="0 0 24 24">
+                            <path
+                                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                             </svg>
                             Edit profile
                         </button>
@@ -632,7 +647,7 @@
                         <div class="stat-card">
                             <div class="stat-icon energy">
                                 <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M13 0L9 7h4v17l4-7h-4V0z"/>
+                                <path d="M13 0L9 7h4v17l4-7h-4V0z" />
                                 </svg>
                             </div>
                             <div class="stat-value">
@@ -651,8 +666,8 @@
                         <div class="stat-card">
                             <div class="stat-icon sessions">
                                 <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                <polyline points="22,4 12,14.01 9,11.01"/>
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22,4 12,14.01 9,11.01" />
                                 </svg>
                             </div>
                             <div class="stat-value">
@@ -671,8 +686,8 @@
                         <div class="stat-card">
                             <div class="stat-icon time">
                                 <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="10"/>
-                                <polyline points="12,6 12,12 16,14"/>
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12,6 12,12 16,14" />
                                 </svg>
                             </div>
                             <div class="stat-value">
@@ -694,9 +709,10 @@
                         <div class="section-header">
                             <h3 class="section-title">Vehicle Information</h3>
                             <button id="addVehicleBtn" class="add-vehicle-btn">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <line x1="12" y1="5" x2="12" y2="19"/>
-                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <svg width="16" height="16" fill="none" stroke="currentColor"
+                                     viewBox="0 0 24 24">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
                                 </svg>
                                 Add Vehicle
                             </button>
@@ -710,14 +726,19 @@
                                             <div class="vehicle-icon">🚗</div>
                                             <div class="vehicle-info">
                                                 <h4 class="vehicle-brand">${vehicle.brandName}</h4>
-                                                <div class="vehicle-model">${vehicle.modelName}</div>
+                                                <div class="vehicle-model">${vehicle.modelName}
+                                                </div>
                                                 <div class="vehicle-details">
                                                     License Plate: ${vehicle.licensePlate}<br>
                                                     Battery: ${vehicle.batteryCapacityKWH} kWh<br>
-                                                    Connector Type: 
+                                                    Connector Type:
                                                     <c:choose>
-                                                        <c:when test="${fn:startsWith(vehicle.supportedConnectors, '[') and fn:endsWith(vehicle.supportedConnectors, ']')}">
-                                                            ${fn:substring(vehicle.supportedConnectors, 1, fn:length(vehicle.supportedConnectors) - 1)}
+                                                        <c:when
+                                                            test="${fn:startsWith(vehicle.supportedConnectors, '[') and fn:endsWith(vehicle.supportedConnectors, ']')}">
+                                                            ${fn:substring(vehicle.supportedConnectors,
+                                                              1,
+                                                              fn:length(vehicle.supportedConnectors) -
+                                                              1)}
                                                         </c:when>
                                                         <c:otherwise>
                                                             ${vehicle.supportedConnectors}
@@ -726,22 +747,36 @@
                                                 </div>
                                             </div>
                                             <div class="vehicle-actions">
-                                                <span class="status-badge ${vehicle.isDefault ? 'active' : 'maintenance'}">
+                                                <span
+                                                    class="status-badge ${vehicle.isDefault ? 'active' : 'maintenance'}">
                                                     ${vehicle.isDefault ? 'Active' : 'Maintenance'}
                                                 </span>
-                                                <button class="action-btn" onclick="showEditForm('${vehicle.vehicleId}')">
-                                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                                <button class="action-btn"
+                                                        onclick="showEditForm('${vehicle.vehicleId}')">
+                                                    <svg width="16" height="16" fill="none"
+                                                         stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                                    <path
+                                                        d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                                                     </svg>
                                                 </button>
-                                                <form action="${pageContext.request.contextPath}/MainController" method="post" style="display: inline;">
-                                                    <input type="hidden" name="action" value="deleteVehicle">
-                                                    <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
-                                                    <input type="hidden" name="userId" value="${sessionScope.user.userId}">
-                                                    <button type="submit" class="action-btn delete" onclick="return confirm('Delete this vehicle?')">
-                                                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"/>
+                                                <form
+                                                    action="${pageContext.request.contextPath}/MainController"
+                                                    method="post" style="display: inline;">
+                                                    <input type="hidden" name="action"
+                                                           value="deleteVehicle">
+                                                    <input type="hidden" name="vehicleId"
+                                                           value="${vehicle.vehicleId}">
+                                                    <input type="hidden" name="userId"
+                                                           value="${sessionScope.user.userId}">
+                                                    <button type="submit" class="action-btn delete"
+                                                            onclick="return confirm('Delete this vehicle?')">
+                                                        <svg width="16" height="16" fill="none"
+                                                             stroke="currentColor"
+                                                             viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6" />
                                                         </svg>
                                                     </button>
                                                 </form>
@@ -749,47 +784,66 @@
                                         </div>
 
                                         <!-- Edit Form (Hidden) -->
-                                        <div id="editForm_${vehicle.vehicleId}" class="edit-vehicle-form">
-                                            <form action="${pageContext.request.contextPath}/MainController" method="post">
-                                                <input type="hidden" name="action" value="updateVehicle">
-                                                <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
-                                                <input type="hidden" name="userId" value="${sessionScope.user.userId}">
+                                        <div id="editForm_${vehicle.vehicleId}"
+                                             class="edit-vehicle-form">
+                                            <form
+                                                action="${pageContext.request.contextPath}/MainController"
+                                                method="post">
+                                                <input type="hidden" name="action"
+                                                       value="updateVehicle">
+                                                <input type="hidden" name="vehicleId"
+                                                       value="${vehicle.vehicleId}">
+                                                <input type="hidden" name="userId"
+                                                       value="${sessionScope.user.userId}">
 
                                                 <div class="form-grid">
                                                     <div class="form-group">
                                                         <label>License Plate:</label>
-                                                        <input type="text" name="licensePlate" value="${vehicle.licensePlate}" required
+                                                        <input type="text" name="licensePlate"
+                                                               value="${vehicle.licensePlate}" required
                                                                pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
                                                                title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Brand:</label>
-                                                        <input type="text" name="brandName" value="${vehicle.brandName}" required>
+                                                        <input type="text" name="brandName"
+                                                               value="${vehicle.brandName}" required>
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Model:</label>
-                                                        <input type="text" name="modelName" value="${vehicle.modelName}" required>
+                                                        <input type="text" name="modelName"
+                                                               value="${vehicle.modelName}" required>
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Battery Capacity (kWh):</label>
-                                                        <input type="number" step="0.01" name="batteryCapacityKWH" value="${vehicle.batteryCapacityKWH}" required>
+                                                        <input type="number" step="0.01"
+                                                               name="batteryCapacityKWH"
+                                                               value="${vehicle.batteryCapacityKWH}"
+                                                               required>
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Max AC Charging Power (kW):</label>
-                                                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" value="${vehicle.maxChargingPowerKW_AC}">
+                                                        <input type="number" step="0.01"
+                                                               name="maxChargingPowerKW_AC"
+                                                               value="${vehicle.maxChargingPowerKW_AC}">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Max DC Charging Power (kW):</label>
-                                                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" value="${vehicle.maxChargingPowerKW_DC}">
+                                                        <input type="number" step="0.01"
+                                                               name="maxChargingPowerKW_DC"
+                                                               value="${vehicle.maxChargingPowerKW_DC}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
                                                     <label>Supported Connectors:</label>
-                                                    <textarea name="supportedConnectors" rows="2">${vehicle.supportedConnectors}</textarea>
+                                                    <textarea name="supportedConnectors"
+                                                              rows="2">${vehicle.supportedConnectors}</textarea>
                                                 </div>
                                                 <div class="form-actions">
-                                                    <button type="submit" class="btn-primary">Update</button>
-                                                    <button type="button" class="btn-secondary" onclick="hideEditForm('${vehicle.vehicleId}')">Cancel</button>
+                                                    <button type="submit"
+                                                            class="btn-primary">Update</button>
+                                                    <button type="button" class="btn-secondary"
+                                                            onclick="hideEditForm('${vehicle.vehicleId}')">Cancel</button>
                                                 </div>
                                             </form>
                                         </div>
@@ -810,26 +864,33 @@
             <div class="modal-content">
                 <span class="close-btn" onclick="closeModal('editProfileModal')">&times;</span>
                 <h3>Edit Personal Information</h3>
-                <form action="${pageContext.request.contextPath}/UpdateController" method="post" class="modal-form" onsubmit="return validateProfileForm(event)">
+                <form action="${pageContext.request.contextPath}/UpdateController" method="post"
+                      class="modal-form" onsubmit="return validateProfileForm(event)">
                     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
 
                     <div>
                         <label>Full Name:</label>
-                        <input type="text" name="fullName" id="profileFullName" value="${sessionScope.user.fullName}" required maxlength="255">
-                        <div class="error-text" id="fullNameError" style="color: red; font-size: 12px; display: none;"></div>
+                        <input type="text" name="fullName" id="profileFullName"
+                               value="${sessionScope.user.fullName}" required maxlength="255">
+                        <div class="error-text" id="fullNameError"
+                             style="color: red; font-size: 12px; display: none;"></div>
                     </div>
 
                     <div>
                         <label>Email:</label>
-                        <input type="email" name="email" id="profileEmail" value="${sessionScope.user.email}" readonly required maxlength="255">
-                        <div class="error-text" id="emailError" style="color: red; font-size: 12px; display: none;"></div>
+                        <input type="email" name="email" id="profileEmail"
+                               value="${sessionScope.user.email}" readonly required maxlength="255">
+                        <div class="error-text" id="emailError"
+                             style="color: red; font-size: 12px; display: none;"></div>
                     </div>
 
                     <div>
                         <label>Phone Number:</label>
-                        <input type="text" name="phoneNumber" id="profilePhone" value="${sessionScope.user.phoneNumber}" 
-                               placeholder="e.g: 0123456789" required maxlength="10">
-                        <div class="error-text" id="phoneError" style="color: red; font-size: 12px; display: none;"></div>
+                        <input type="text" name="phoneNumber" id="profilePhone"
+                               value="${sessionScope.user.phoneNumber}" placeholder="e.g: 0123456789"
+                               required maxlength="10">
+                        <div class="error-text" id="phoneError"
+                             style="color: red; font-size: 12px; display: none;"></div>
                     </div>
 
                     <button type="submit" class="modal-submit-btn">Update Information</button>
@@ -837,12 +898,13 @@
             </div>
         </div>
 
-        <!-- Add Vehicle Modal -->
+        <!-- Add Vehicle Modal (REPLACE existing block) -->
         <div id="addVehicleModal" class="modal">
             <div class="modal-content">
                 <span class="close-btn" onclick="closeModal('addVehicleModal')">&times;</span>
                 <h3>Add New Vehicle</h3>
-                <form action="${pageContext.request.contextPath}/MainController" method="post" class="modal-form">
+                <form id="addVehicleForm" action="${pageContext.request.contextPath}/MainController"
+                      method="post" class="modal-form">
                     <input type="hidden" name="action" value="addVehicle">
                     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
 
@@ -880,13 +942,21 @@
 
                     <div>
                         <label>Supported Connectors:</label>
-                        <textarea name="supportedConnectors" rows="2" placeholder="e.g: Type 2, CCS2"></textarea>
+                        <!-- hidden input giữ đúng name backend -->
+                        <input type="hidden" name="supportedConnectors" id="add_supportedConnectors"
+                               value="" />
+                        <!-- select2 tag input -->
+                        <select id="add_connectors_select" class="connectors-select" multiple="multiple"
+                                style="width:100%;" aria-label="Add supported connectors"></select>
+                        <small style="color:#6b7280; display:block; margin-top:6px;">Nhập và nhấn Enter
+                            để thêm, hoặc chọn từ danh sách.</small>
                     </div>
 
                     <button type="submit" class="modal-submit-btn">Add Vehicle</button>
                 </form>
             </div>
         </div>
+
 
         <script>
             // Validation functions
@@ -1004,5 +1074,141 @@
                 document.getElementById('editForm_' + vehicleId).style.display = 'none';
             }
         </script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Helper parse raw stored connectors (loại bỏ [ ] nếu có, split bởi , ; hoặc newline)
+                function parseConnectors(raw) {
+                    if (!raw)
+                        return [];
+                    raw = String(raw).trim();
+                    raw = raw.replace(/^\[|\]$/g, ''); // remove [ and ]
+                    return raw.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+                }
+
+                // Một số connector phổ biến (tuỳ bạn thêm bớt)
+                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+
+                // --- INIT Add Vehicle Select2 ---
+                // add options then initialize Select2 as tags (người dùng có thể nhập giá trị mới)
+                commonConnectors.forEach(c => {
+                    if (!$('#add_connectors_select option[value="' + c + '"]').length) {
+                        $('#add_connectors_select').append(new Option(c, c, false, false));
+                    }
+                });
+                $('#add_connectors_select').select2({
+                    tags: true,
+                    tokenSeparators: [','],
+                    placeholder: 'Type or choose connectors'
+                });
+
+                // on submit của Add form: ghép giá trị và gán vào hidden input
+                $('#addVehicleForm').on('submit', function () {
+                    const vals = $('#add_connectors_select').val() || [];
+                    $('#add_supportedConnectors').val(vals.join(', '));
+                    // allow submit
+                    return true;
+                });
+
+                // --- INIT Edit forms (nhiều form) ---
+                // Tất cả select edit có class .edit-connectors-select
+                document.querySelectorAll('.edit-connectors-select').forEach(function (sel) {
+                    const $sel = $('#' + sel.id);
+                    // thêm các option phổ biến nếu chưa có
+                    commonConnectors.forEach(c => {
+                        if (!$sel.find('option[value="' + c + '"]').length) {
+                            $sel.append(new Option(c, c, false, false));
+                        }
+                    });
+                    // init select2
+                    $sel.select2({
+                        tags: true,
+                        tokenSeparators: [','],
+                        placeholder: 'Type or choose connectors'
+                    });
+
+                    // prefill từ data-raw
+                    const raw = sel.dataset.raw || '';
+                    const values = parseConnectors(raw);
+                    if (values.length) {
+                        $sel.val(values).trigger('change');
+                    }
+                });
+
+                // Bắt submit cho các edit form để gán hidden input cùng tên
+                // Mỗi edit form wrapper có class .edit-vehicle-form (theo mã cũ của bạn)
+                document.querySelectorAll('.edit-vehicle-form form').forEach(function (form) {
+                    form.addEventListener('submit', function (e) {
+                        // tìm select trong form rồi gán vào hidden input[name="supportedConnectors"]
+                        const sel = form.querySelector('.edit-connectors-select');
+                        if (sel) {
+                            const vals = $('#' + sel.id).val() || [];
+                            const hidden = form.querySelector('input[name="supportedConnectors"]');
+                            if (hidden)
+                                hidden.value = vals.join(', ');
+                        }
+                        // cho submit tiếp tục
+                    });
+                });
+            });
+
+        </script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // danh sách connector mặc định (tuỳ chỉnh nếu cần)
+                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+
+                // đảm bảo select tồn tại trước khi init
+                const $addSelect = $('#add_connectors_select');
+                if ($addSelect.length) {
+                    // add default options
+                    commonConnectors.forEach(function (c) {
+                        if (!$addSelect.find('option[value="' + c + '"]').length) {
+                            $addSelect.append(new Option(c, c, false, false));
+                        }
+                    });
+
+                    // init select2 (tags cho phép nhập mới)
+                    $addSelect.select2({
+                        tags: true,
+                        tokenSeparators: [',', ';'],
+                        placeholder: 'Type or choose connectors'
+                    });
+                }
+
+                // Bắt submit của form add vehicle: gán giá trị select2 -> hidden input trước submit
+                const addForm = document.getElementById('addVehicleForm');
+                if (addForm) {
+                    addForm.addEventListener('submit', function (e) {
+                        // lấy giá trị select2 (mảng)
+                        const vals = $addSelect.val() || [];
+
+                        // Format gửi về backend: mặc định giữ dạng "a, b" (giống textarea cũ)
+                        // Nếu backend cần dạng khác (ví dụ JSON array hoặc có ngoặc []), đổi ở chỗ này.
+                        const out = vals.join(', ');
+
+                        const hidden = document.getElementById('add_supportedConnectors');
+                        if (hidden) {
+                            hidden.value = out;
+                        } else {
+                            // phòng trường hợp không có hidden (không xảy ra nếu bạn đã copy đúng)
+                            const newHidden = document.createElement('input');
+                            newHidden.type = 'hidden';
+                            newHidden.name = 'supportedConnectors';
+                            newHidden.value = out;
+                            addForm.appendChild(newHidden);
+                        }
+
+                        // optional debug: uncomment nếu cần
+                        // console.log('Submitting addVehicleForm supportedConnectors =', out);
+
+                        // allow form submit normally
+                    });
+                } else {
+                    console.warn('addVehicleForm not found — please ensure you replaced the Add Vehicle Modal correctly.');
+                }
+            });
+        </script>
+
     </body>
+
 </html>
