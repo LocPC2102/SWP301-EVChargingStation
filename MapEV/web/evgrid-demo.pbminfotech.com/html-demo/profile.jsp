@@ -523,6 +523,96 @@
                 font-size: 16px;
             }
 
+            /* Clickable status badge */
+            .status-badge.clickable-badge {
+                cursor: pointer;
+                transition: all 0.2s ease;
+                user-select: none;
+            }
+
+            .status-badge.clickable-badge:hover {
+                transform: scale(1.05);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            }
+
+            .status-badge.default:hover {
+                background: #a7f3d0;
+            }
+
+            .status-badge.non-default:hover {
+                background: #fca5a5;
+            }
+
+            /* Radio group styling */
+            .radio-group {
+                margin-top: 8px;
+            }
+
+            .radio-option {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                padding: 8px 12px;
+                border-radius: 8px;
+                transition: background 0.2s;
+            }
+
+            .radio-option:hover {
+                background: #f3f4f6;
+            }
+
+            .radio-option input[type="radio"] {
+                margin: 0;
+                width: 16px;
+                height: 16px;
+            }
+
+            /* Radio group styling */
+            .radio-group {
+                margin-top: 8px;
+            }
+
+            .radio-option {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                padding: 8px 12px;
+                border-radius: 8px;
+                transition: background 0.2s;
+            }
+
+            .radio-option:hover {
+                background: #f3f4f6;
+            }
+
+            .radio-option input[type="radio"] {
+                margin: 0;
+                width: 16px;
+                height: 16px;
+            }
+
+            /* Clickable status badge */
+            .status-badge.clickable-badge {
+                cursor: pointer;
+                transition: all 0.2s ease;
+                user-select: none;
+            }
+
+            .status-badge.clickable-badge:hover {
+                transform: scale(1.05);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            }
+
+            .status-badge.default:hover {
+                background: #a7f3d0;
+            }
+
+            .status-badge.non-default:hover {
+                background: #fca5a5;
+            }
+            
             /* Responsive */
             @media (max-width: 768px) {
                 .app-container {
@@ -747,7 +837,9 @@
                                                 </div>
                                             </div>
                                             <div class="vehicle-actions">
-                                                <span class="status-badge ${vehicle.isDefault ? 'default' : 'non-default'}">
+                                                <span class="status-badge ${vehicle.isDefault ? 'default' : 'non-default'} clickable-badge" 
+                                                      onclick="toggleVehicleDefault('${vehicle.vehicleId}', ${vehicle.isDefault})"
+                                                      title="Click to change default status">
                                                     ${vehicle.isDefault ? 'Default' : 'Non-default'}
                                                 </span>
                                                 <button class="action-btn"
@@ -930,13 +1022,13 @@
                     </div>
 
                     <div>
-                        <label>AC Power (kW):</label>
-                        <input type="number" step="0.01" name="maxChargingPowerKW_AC">
+                        <label>Maximum AC Charging Power (kW):</label>
+                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" placeholder="maximum the vehicle can charge on AC">
                     </div>
 
                     <div>
-                        <label>DC Power (kW):</label>
-                        <input type="number" step="0.01" name="maxChargingPowerKW_DC">
+                        <label>Maximum DC Charging Power (kW):</label>
+                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" placeholder="maximum the vehicle can charge on DC">
                     </div>
 
                     <div>
@@ -949,6 +1041,24 @@
                                 style="width:100%;" aria-label="Add supported connectors"></select>
                         <small style="color:#6b7280; display:block; margin-top:6px;">Nhập và nhấn Enter
                             để thêm, hoặc chọn từ danh sách.</small>
+                    </div>
+
+                    <!-- Default Vehicle Radio Buttons -->
+                    <div>
+                        <label>Vehicle Status:</label>
+                        <div class="radio-group" style="display: flex; gap: 20px; margin-top: 8px;">
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="isDefault" value="1" style="margin: 0;">
+                                <span>Default Vehicle</span>
+                            </label>
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="isDefault" value="0" checked style="margin: 0;">
+                                <span>Non-default Vehicle</span>
+                            </label>
+                        </div>
+                        <small style="color:#6b7280; display:block; margin-top:6px;">
+                            Only one vehicle can be set as default. Setting a new default will change your current default vehicle.
+                        </small>
                     </div>
 
                     <button type="submit" class="modal-submit-btn">Add Vehicle</button>
@@ -1053,17 +1163,6 @@
             document.getElementById('editProfileBtn').onclick = () => openModal('editProfileModal');
             document.getElementById('addVehicleBtn').onclick = () => openModal('addVehicleModal');
 
-            // Close modal when clicking outside
-//            window.onclick = function (event) {
-//                const modals = ['editProfileModal', 'addVehicleModal'];
-//                modals.forEach(modalId => {
-//                    const modal = document.getElementById(modalId);
-//                    if (event.target == modal) {
-//                        closeModal(modalId);
-//                    }
-//                });
-//            }
-
             // Vehicle edit functions
             function showEditForm(vehicleId) {
                 document.getElementById('editForm_' + vehicleId).style.display = 'block';
@@ -1085,7 +1184,7 @@
                 }
 
                 // Một số connector phổ biến (tuỳ bạn thêm bớt)
-                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+                const commonConnectors = ['Type2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type1'];
 
                 // --- INIT Add Vehicle Select2 ---
                 // add options then initialize Select2 as tags (người dùng có thể nhập giá trị mới)
@@ -1207,7 +1306,51 @@
                 }
             });
         </script>
+        <script>
+            function toggleVehicleDefault(vehicleId, currentIsDefault) {
+                // Show confirmation
+                const action = currentIsDefault ? 'remove default status from' : 'set as default';
+                const message = 'Are you sure you want to ' + action + ' this vehicle?';
+                if (!confirm(message)) {
+                    return;
+                }
 
+                // Create and submit form
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '${pageContext.request.contextPath}/MainController';
+                form.style.display = 'none';
+
+                // Add hidden inputs
+                const actionInput = document.createElement('input');
+                actionInput.type = 'hidden';
+                actionInput.name = 'action';
+                actionInput.value = 'toggleVehicleDefault';
+                form.appendChild(actionInput);
+
+                const vehicleIdInput = document.createElement('input');
+                vehicleIdInput.type = 'hidden';
+                vehicleIdInput.name = 'vehicleId';
+                vehicleIdInput.value = vehicleId;
+                form.appendChild(vehicleIdInput);
+
+                const userIdInput = document.createElement('input');
+                userIdInput.type = 'hidden';
+                userIdInput.name = 'userId';
+                userIdInput.value = '${sessionScope.user.userId}';
+                form.appendChild(userIdInput);
+
+                const newDefaultInput = document.createElement('input');
+                newDefaultInput.type = 'hidden';
+                newDefaultInput.name = 'newIsDefault';
+                newDefaultInput.value = currentIsDefault ? '0' : '1';
+                form.appendChild(newDefaultInput);
+
+                // Submit form
+                document.body.appendChild(form);
+                form.submit();
+            }
+        </script>
     </body>
 
 </html>

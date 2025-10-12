@@ -1,6 +1,7 @@
 package controllers;
 
 import dao.ChargingSessionDAO;
+import dto.ChargingSessionDTO;
 import dto.User;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
@@ -10,7 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@WebServlet(name = "ChargingSessionController", urlPatterns = {"/chargingSession"})
+@WebServlet(name = "ChargingSessionController", urlPatterns = {"/ChargingSessionController"})
 public class ChargingSessionController extends HttpServlet {
 
     private ChargingSessionDAO sessionDAO = new ChargingSessionDAO();
@@ -34,15 +35,37 @@ public class ChargingSessionController extends HttpServlet {
 
         System.out.println("[DEBUG] Logged-in UserId: " + loginUser.getUserId());
 
-        if ("startRandomSession".equals(action)) {
-            System.out.println("[DEBUG] Starting random charging session...");
-            boolean success = sessionDAO.startRandomChargingSession(loginUser.getUserId());
+        if ("startQRSession".equals(action)) {
+            // New action for QR-based session start
+            String stationId = request.getParameter("stationId");
+            String poleId = request.getParameter("poleId");
+            String connectorId = request.getParameter("connectorId");
 
-            System.out.println("[DEBUG] startRandomChargingSession returned: " + success);
-            if (success) {
-                request.getRequestDispatcher("ViewChargingController").forward(request, response);
+            System.out.println("[DEBUG] Starting QR-based charging session...");
+            System.out.println("[DEBUG] StationId: " + stationId + ", PoleId: " + poleId + ", ConnectorId: " + connectorId);
+
+            // SET CONTENT TYPE FOR JSON RESPONSE
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+
+            if (stationId != null && poleId != null && connectorId != null) {
+                boolean success = sessionDAO.startQRChargingSession(loginUser.getUserId(), stationId, poleId, connectorId);
+                System.out.println("[DEBUG] startQRChargingSession returned: " + success);
+
+                if (success) {
+                    response.setContentType("application/json");
+                    response.setCharacterEncoding("UTF-8");
+                    System.out.println("{\"success\": true, \"message\": \"Charging session started successfully!\"}");
+                    request.getRequestDispatcher("ViewChargingController").forward(request, response);
+                } else {
+                    response.setContentType("application/json");
+                    response.setCharacterEncoding("UTF-8");
+                    System.out.println("{\"success\": false, \"message\": \"Failed to start charging session. Please try again.\"}");
+                    request.getRequestDispatcher("ViewChargingController").forward(request, response);
+                }
             } else {
-                response.sendRedirect("dashboardDriver.jsp?error=Cannot start session");
+                System.out.println("[DEBUG] Missing QR parameters");
+                response.getWriter().write("{\"success\": false, \"message\": \"Invalid QR code data.\"}");
             }
 
         } else if ("stopSession".equals(action)) {
@@ -57,15 +80,8 @@ public class ChargingSessionController extends HttpServlet {
 
             } else {
                 System.out.println("[DEBUG] Invalid sessionId");
-//                request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp").forward(request, response);
                 request.getRequestDispatcher("ViewChargingController").forward(request, response);
             }
-        } else {
-            System.out.println("[DEBUG] Unknown action, redirecting to dashboard");
-            response.sendRedirect("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp");
         }
-
-        System.out.println("===== [DEBUG] ChargingSessionController.doPost END =====");
     }
-
 }

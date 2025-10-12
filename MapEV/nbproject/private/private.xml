@@ -2,21 +2,16 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-<<<<<<< HEAD
         <group>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dao/UserDAO.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dto/ConnectorDTO.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/servlet/LoginServlet.java</file>
+            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile.jsp</file>
             <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dao/StationDAO.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/servlet/RegisterServlet.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dto/StationDTO.java</file>
+            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/controllers/SelectStationController.java</file>
+            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp</file>
+            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/controllers/StationController.java</file>
             <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dao/ConnectorDAO.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dto/User.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/servlet/GoogleCallbackServlet.java</file>
+            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp</file>
             <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/utils/DBUtils.java</file>
+            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/map.jsp</file>
         </group>
-=======
-        <group/>
->>>>>>> origin/main
     </open-files>
 </project-private>

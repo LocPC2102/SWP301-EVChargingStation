@@ -10,7 +10,7 @@ import java.util.List;
 
 public class MainController extends HttpServlet {
 
-    private static final String WELCOME_PAGE = "welcome.jsp";
+    private static final String WELCOME_PAGE = "/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp";
     private static final String MAP_PAGE = "map.jsp";
 
     @Override
@@ -35,7 +35,8 @@ public class MainController extends HttpServlet {
                 url = MAP_PAGE;   // chuyển đến map.jsp
             } else if ("updateUserInfo".equalsIgnoreCase(action)) {
                 url = "UpdateController";
-            } else if ("addVehicle".equalsIgnoreCase(action)) {
+            } // -------------- Vehicles related actions ---------------
+            else if ("addVehicle".equalsIgnoreCase(action)) {
                 url = "VehicleController";
             } else if ("listVehicles".equalsIgnoreCase(action)) {
                 url = "VehicleController";
@@ -56,6 +57,8 @@ public class MainController extends HttpServlet {
                 List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
                 request.setAttribute("vehicles", vehicles);
                 url = "/evgrid-demo.pbminfotech.com/html-demo/profile.jsp";
+            } else if ("toggleVehicleDefault".equalsIgnoreCase(action)) {
+                url = "VehicleController";
             } else if ("logout".equalsIgnoreCase(action)) {
                 url = "LogoutController";
             } else if ("login".equalsIgnoreCase(action)) {
@@ -72,8 +75,7 @@ public class MainController extends HttpServlet {
             } else if ("createStaff".equalsIgnoreCase(action)) {
                 // forward request đến AddStaffController (là servlet)
                 url = "AddStaffController";
-            }
-             // -------------- INCIDENTS related actions ---------------
+            } // -------------- INCIDENTS related actions ---------------
             else if ("showReportForm".equalsIgnoreCase(action)) {
                 // Hiển thị form báo cáo sự cố cho staff
                 url = "/evgrid-demo-staff/assets/staff.jsp";

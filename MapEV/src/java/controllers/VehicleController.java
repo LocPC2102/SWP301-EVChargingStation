@@ -69,6 +69,10 @@ public class VehicleController extends HttpServlet {
                         ? Double.parseDouble(request.getParameter("maxChargingPowerKW_DC")) : null;
                 String supportedConnectors = request.getParameter("supportedConnectors");
 
+                // NEW: Get isDefault from radio button
+                String isDefaultParam = request.getParameter("isDefault");
+                boolean isDefault = "1".equals(isDefaultParam);
+
                 if (licensePlate == null || licensePlate.trim().isEmpty()
                         || brandName == null || brandName.trim().isEmpty()
                         || modelName == null || modelName.trim().isEmpty()
@@ -94,7 +98,8 @@ public class VehicleController extends HttpServlet {
                 newVehicle.setMaxChargingPowerKW_AC(maxChargingPowerKW_AC);
                 newVehicle.setMaxChargingPowerKW_DC(maxChargingPowerKW_DC);
                 newVehicle.setSupportedConnectors(supportedConnectors != null ? supportedConnectors : "[]");
-
+                newVehicle.setIsDefault(isDefault);
+                
                 boolean added = dao.addVehicle(newVehicle);
                 if (added) {
                     response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles&success=true");
@@ -173,6 +178,28 @@ public class VehicleController extends HttpServlet {
                     request.setAttribute("error", "Không thể xóa xe. Vui lòng thử lại!");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
                 }
+            } else if ("toggleVehicleDefault".equalsIgnoreCase(action)) {
+                // Xử lý toggle default status
+                String vehicleId = request.getParameter("vehicleId");
+                String newIsDefaultStr = request.getParameter("newIsDefault");
+
+                if (userId != null && vehicleId != null && newIsDefaultStr != null) {
+                    try {
+                        boolean newIsDefault = "1".equals(newIsDefaultStr);
+                        boolean success = dao.toggleVehicleDefault(userId, vehicleId, newIsDefault);
+
+                        if (success) {
+                            session.setAttribute("SUCCESS", "Vehicle status updated successfully!");
+                        } else {
+                            session.setAttribute("error", "Failed to update vehicle status.");
+                        }
+                    } catch (Exception e) {
+                        session.setAttribute("error", "Error updating vehicle status: " + e.getMessage());
+                    }
+                }
+
+                response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles");
+                return;
             }
 
         } catch (Exception e) {
