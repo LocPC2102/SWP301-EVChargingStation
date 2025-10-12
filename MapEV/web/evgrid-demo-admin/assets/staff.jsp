@@ -1,17 +1,32 @@
-<%-- 
-    Document   : staff
-    Created on : Oct 7, 2025, 9:05:59 AM
-    Author     : ACER
---%>
-
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
-    </head>
-    <body>
-        <h1>Hello World!</h1>
-    </body>
-</html>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<h2>Danh sách Staff</h2>
+<table>
+    <tr>
+        <th>StaffId</th>
+        <th>StationId</th>
+        <th>FullName</th>
+        <th>Salary</th>
+        <th>CashHandledToday</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    <c:forEach var="s" items="${staffs}">
+        <tr data-staffid="${s.staffId}" data-stationid="${s.stationId}" data-fullname="${s.fullName}" data-salary="${s.salary}" data-cashhandledtoday="${s.cashHandledToday}" data-status="${s.status}">
+            <td>${s.staffId}</td>
+            <td>${s.stationId}</td>
+            <td>${s.fullName}</td>
+            <td>${s.salary}</td>
+            <td>${s.cashHandledToday}</td>
+            <td>${s.status}</td>
+            <td>
+                <form method="post" action="${pageContext.request.contextPath}/StaffController" style="display:inline">
+                    <input type="hidden" name="action" value="deleteStaff" />
+                    <input type="hidden" name="staffId" value="${s.staffId}" />
+                    <button type="submit">Delete</button>
+                </form>
+                <button type="button" class="btn-detail-staff">Detail</button>
+            </td>
+        </tr>
+    </c:forEach>
+</table>

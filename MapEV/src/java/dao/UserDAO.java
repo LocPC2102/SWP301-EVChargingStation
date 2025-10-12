@@ -315,7 +315,7 @@ public class UserDAO {
         }
     }
 
-    private User getUserById(String userId) throws Exception {
+    public User getUserById(String userId) throws Exception {
         String sql = "SELECT * FROM Users WHERE UserId = ?";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -417,6 +417,32 @@ public class UserDAO {
         } catch (SQLException e) {
             e.printStackTrace();
             throw new Exception("Error updating user", e);
+        }
+    }
+
+    public java.util.List<User> getAllUsers() throws Exception {
+        String sql = "SELECT * FROM Users";
+        java.util.List<User> list = new java.util.ArrayList<>();
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(mapResultSetToUser(rs));
+            }
+            return list;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error retrieving users", e);
+        }
+    }
+
+    public boolean deleteUserById(String userId) throws Exception {
+        String sql = "DELETE FROM Users WHERE UserId = ?";
+        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error deleting user", e);
         }
     }
 

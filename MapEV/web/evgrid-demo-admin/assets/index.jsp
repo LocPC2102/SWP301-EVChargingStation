@@ -12,10 +12,7 @@
         <title>JSP Page</title>
     </head>
     <body>
-        <h1>Hello World!</h1>
-        <a href="admin.jsp">Phan quyen staff</a><br/>
-        <a href="staff.jsp">Quản lí Staff</a><br/>
-        <a href="user.jsp">Quản lí User</a><br/>
-        <a href="<%= request.getContextPath() %>/MainController?action=listIncidents">Xem Danh Sách Incidents</a>
+    <h1>Admin Dashboard</h1>
+    <a href="<%= request.getContextPath() %>/MainController?action=showAddStaff">Phân quyền staff</a><br/>
     </body>
 </html>
