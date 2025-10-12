@@ -14,8 +14,7 @@ public class ChargingSessionDTO {
     private String userId;
     private String companyId;
     private String vehicleId;
-    private int connectorId;
-    private String poleID;
+    private String connectorId;
     private float basePricePerkWh;
     private float appliedPricePerkWh;
     private String subscriptionId;
@@ -40,9 +39,9 @@ public class ChargingSessionDTO {
     public ChargingSessionDTO() {
     }
 
-    // Constructor with all fields (từ ChargingSessionDTO)
+    // Constructor with all fields (tá»« ChargingSessionDTO)
     public ChargingSessionDTO(String sessionId, String userId, String companyId, String vehicleId,
-            int connectorId, String poleId, float basePricePerKWH,
+            String connectorId, float basePricePerKWH,
             float appliedPricePerKWH, String subscriptionId,
             Timestamp startTime, Timestamp endTime, float energyDeliveredKWH,
             float totalCost, String status, Timestamp createdAt) {
@@ -51,7 +50,6 @@ public class ChargingSessionDTO {
         this.companyId = companyId;
         this.vehicleId = vehicleId;
         this.connectorId = connectorId;
-        this.poleID = poleId;
         this.basePricePerkWh = basePricePerKWH;
         this.appliedPricePerkWh = appliedPricePerKWH;
         this.subscriptionId = subscriptionId;
@@ -75,48 +73,60 @@ public class ChargingSessionDTO {
         return String.format("%.0f%%", getChargedPercentage());
     }
 
-    // Calculate current SOC based on charging time
     public double getCurrentSOC() {
-        if (startTime == null) {
+        if (batteryCapacityKWH <= 0) {
             return 0;
         }
 
-        LocalDateTime start = startTime.toLocalDateTime();
-        LocalDateTime now = LocalDateTime.now();
-        long minutesCharging = ChronoUnit.SECONDS.between(start, now);
+        // Tính SOC dựa trên năng lượng thực tế đã sạc
+        double socFromEnergy = (energyDeliveredkWh / batteryCapacityKWH) * 100.0;
 
-        // Random starting SOC between 1-70%
-        int sessionHash = Math.abs(sessionId != null ? sessionId.hashCode() : 0);
-        double initialSOC = 1 + (sessionHash % 70); // 1-70%
+        // SOC ban đầu cố định cho mỗi session (dựa trên sessionId để consistent)
+        double initialSOC = getInitialSOCForSession();
 
-        // Charge rate: about 1% per minute (can adjust based on power)
-//        double chargeRate = maxChargingPowerKW > 0 ? (maxChargingPowerKW / batteryCapacityKWH) * 1.67 : 1.0; // 1.67 = 100/60 minutes
-        double chargeRate = maxChargingPowerKW / batteryCapacityKWH * (100.0 / 3600.0); // %/giây
-
-        double currentSOC = initialSOC + (minutesCharging * chargeRate);
+        // SOC hiện tại = SOC ban đầu + SOC từ năng lượng đã sạc
+        double currentSOC = initialSOC + socFromEnergy;
 
         return Math.min(currentSOC, 100.0);
+    }
+
+// Method để lấy SOC ban đầu nhất quán cho mỗi session
+    private double getInitialSOCForSession() {
+        if (sessionId == null) {
+            return 20.0; // Default
+        }
+
+        // Dùng hash của sessionId để tạo SOC ban đầu nhất quán (15-35%)
+        int hash = Math.abs(sessionId.hashCode());
+        return 15.0 + (hash % 21); // 15-35%
     }
 
     // Calculate estimated time remaining to full charge
     public String getEstimatedTimeRemaining() {
         if (startTime == null || batteryCapacityKWH <= 0 || maxChargingPowerKW <= 0) {
-            return "-- phút";
+            return "-- minutes";
         }
 
         double currentSOC = getCurrentSOC();
+        if (currentSOC >= 100.0) {
+            return "Completed";
+        }
+        
+        // Tính dung lượng pin còn lại cần sạc
         double remainingCapacity = batteryCapacityKWH * (100 - currentSOC) / 100;
+        
+        // Tính thời gian còn lại dựa trên công suất sạc
         double hoursRemaining = remainingCapacity / maxChargingPowerKW;
         int minutesRemaining = (int) (hoursRemaining * 60);
 
         if (minutesRemaining <= 0) {
-            return "Hoàn thành";
+            return "Completed";
         } else if (minutesRemaining < 60) {
-            return minutesRemaining + " phút";
+            return minutesRemaining + " minutes";
         } else {
             int hours = minutesRemaining / 60;
             int minutes = minutesRemaining % 60;
-            return hours + " giờ " + minutes + " phút";
+            return hours + "h " + minutes + "m";
         }
     }
 
@@ -158,20 +168,12 @@ public class ChargingSessionDTO {
         this.vehicleId = vehicleId;
     }
 
-    public int getConnectorId() {
+    public String getConnectorId() {
         return connectorId;
     }
 
-    public void setConnectorId(int connectorId) {
+    public void setConnectorId(String connectorId) {
         this.connectorId = connectorId;
-    }
-
-    public String getPoleID() {
-        return poleID;
-    }
-
-    public void setPoleID(String poleID) {
-        this.poleID = poleID;
     }
 
     public float getBasePricePerkWh() {

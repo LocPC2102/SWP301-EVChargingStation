@@ -151,10 +151,11 @@ public class UserDAO {
             }
 
             // Insert new user (nếu chưa tồn tại Email)
-            String tempPhone = "SOCIAL" + System.currentTimeMillis();
+//            String tempPhone = "SOCIAL" + System.currentTimeMillis();
             insertPs.setNString(1, fullName); // Sử dụng setNString cho Unicode
             insertPs.setString(2, email);
-            insertPs.setString(3, tempPhone);
+//            insertPs.setString(3, tempPhone);
+            insertPs.setString(3, null);
             insertPs.setString(4, socialId);
             insertPs.setNString(5, avatarUrl);
 

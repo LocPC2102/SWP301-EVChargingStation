@@ -371,14 +371,14 @@
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewChargingController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
+<!--                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-settings"></i>
                                                     <span>Settings</span>
-                                                </a>
+                                                </a>-->
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">

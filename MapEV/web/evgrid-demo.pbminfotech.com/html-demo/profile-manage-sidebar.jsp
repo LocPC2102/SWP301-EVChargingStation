@@ -98,7 +98,7 @@
                 <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
                 </svg>
-                History
+                Transaction History
             </a>
 
         </nav>

@@ -13,8 +13,7 @@ public class ConnectorDAO {
         // Use the correct schema columns
         String sql = "SELECT c.ConnectorId, c.PoleId, c.ChargingType, c.ChargingLevel, " +
                     "c.MaxPowerKW, c.BasePricePerKWH, c.TypeDescription, " +
-                    "c.Position, c.Status, c.IsBookingOnly, " +
-                    "p.PoleName " +
+                    "c.Position, c.Status " +
                     "FROM Connectors c " +
                     "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId " +
                     "WHERE p.StationId = ? " +
@@ -35,9 +34,7 @@ public class ConnectorDAO {
                 connector.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
                 connector.setTypeDescription(rs.getString("TypeDescription"));
                 connector.setPosition(rs.getString("Position"));
-                connector.setStatus(rs.getString("Status"));
-                connector.setPoleName(rs.getString("PoleName"));
-                
+                connector.setStatus(rs.getString("Status"));                
                 connectors.add(connector);
             }
         } catch (SQLException e) {

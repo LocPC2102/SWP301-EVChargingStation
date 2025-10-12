@@ -543,6 +543,128 @@
                 box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
             }
 
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 9999;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.6);
+                justify-content: center;
+                align-items: center;
+            }
+            .modal-content {
+                background: #fff;
+                padding: 30px;
+                border-radius: 16px;
+                text-align: center;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+                animation: fadeIn 0.3s ease;
+                width: 90%;
+                max-width: 900px;
+            }
+            #reader {
+                width: 600px !important;
+                height: 450px !important;
+                margin: 20px auto;
+            }
+            .close-btn {
+                float: right;
+                font-size: 22px;
+                cursor: pointer;
+            }
+
+            .session-info-modal {
+                max-width: 500px;
+                width: 90%;
+            }
+
+            .session-info-modal h3 {
+                color: #10b981;
+                margin-bottom: 2rem;
+                font-size: 1.5rem;
+                text-align: center;
+                border-bottom: 2px solid #10b981;
+                padding-bottom: 1rem;
+            }
+
+            .session-summary {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .summary-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem;
+                background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+                border-radius: 12px;
+                border-left: 4px solid #10b981;
+                transition: all 0.3s ease;
+            }
+
+            .summary-item:hover {
+                transform: translateX(4px);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+            }
+
+            .summary-item.total-duration {
+                background: linear-gradient(135deg, #10b981, #34d399);
+                color: white;
+                font-weight: 600;
+                border-left: 4px solid #059669;
+            }
+
+            .summary-label {
+                font-weight: 500;
+                color: #374151;
+                font-size: 0.9rem;
+            }
+
+            .total-duration .summary-label {
+                color: white;
+            }
+
+            .summary-value {
+                font-weight: 700;
+                color: #111827;
+                font-size: 1rem;
+                text-align: right;
+            }
+
+            .total-duration .summary-value {
+                color: white;
+            }
+
+            .modal-actions {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #10b981, #34d399);
+                border: none;
+                padding: 0.75rem 2rem;
+                color: white;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #059669, #10b981);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            }
+
             /* Responsive */
             @media (max-width: 768px) {
                 .app-container {
@@ -771,19 +893,19 @@
                                 <c:choose>
                                     <c:when test="${hasActiveSession}">
                                         <!-- Đang sạc - hiển thị nút Stop -->
-                                        <form action="chargingSession" method="post" style="display:inline;">
+                                        <form action="ChargingSessionController" method="post" style="display:inline;">
                                             <input type="hidden" name="action" value="stopSession">
                                             <input type="hidden" name="sessionId" value="${activeSession.sessionId}">
-                                            <button type="submit" class="btn">Stop</button>
+                                            <button id="stop-btn" type="submit" class="btn">Stop</button>
                                         </form>
                                     </c:when>
                                     <c:otherwise>
                                         <c:choose>
                                             <c:when test="${not empty sessionScope.user}">
-                                                <form action="chargingSession" method="post" style="display:inline;">
-                                                    <input type="hidden" name="action" value="startRandomSession">
-                                                    <button type="submit" class="btn">Start</button>
+                                                <form>
+                                                    <button type="button" class="btn" id="startBtn">Quét QR để bắt đầu sạc</button>
                                                 </form>
+
                                             </c:when>
                                             <c:otherwise>
                                                 <a href="index.html" class="btn">Login</a>
@@ -835,11 +957,12 @@
 
                                         <div class="progress-container">
                                             <div class="progress-bar"
-                                                 style="width: ${todaySession.chargedPercentage}%"></div>
+                                                 style="width: ${todaySession.currentSOC}%">
+                                            </div>
                                         </div>
 
                                         <div class="session-percentage">
-                                            ${todaySession.chargedPercentageFormatted}
+                                            <fmt:formatNumber value="${todaySession.currentSOC}" type="number" maxFractionDigits="0" />%
                                         </div>
                                     </div>
                                 </c:forEach>
@@ -857,11 +980,141 @@
                 </div>
             </div>
         </div>
+        <!-- Modal quét QR -->
+        <div id="qrModal" class="modal">
+            <div class="modal-content">
+                <span id="closeModal" class="close-btn">&times;</span>
+                <h3>Quét mã QR</h3>
+                <div id="reader"></div>
+            </div>
+            <!--style="width:350px; margin:auto;"-->
+        </div>
+
+        <script src="https://unpkg.com/html5-qrcode"></script>
+        <script>
+                        let html5QrCode = null;
+
+                        function parseQrDataCompact(qrText) {
+                            const parts = qrText.trim().split("|");
+                            if (parts.length < 3) {
+                                throw new Error("QR thiếu dữ liệu hoặc sai định dạng (cần 3 phần).");
+                            }
+                            return {
+                                stationId: parts[0].trim(),
+                                poleId: parts[1].trim(),
+                                connectorId: parts[2].trim()
+                            };
+                        }
+
+                        function onScanSuccess(decodedText) {
+                            console.log("QR data:", decodedText);
+                            try {
+                                const data = parseQrDataCompact(decodedText);
+                                const {stationId, poleId, connectorId} = data;
+                                console.log("Data", stationId, poleId, connectorId);
+                                // Sau đó mới dừng camera và đóng modal
+                                if (html5QrCode) {
+                                    html5QrCode.stop().then(() => {
+                                        document.getElementById("qrModal").style.display = "none";
+                                        document.getElementById("reader").innerHTML = "";
+                                        console.log("Camera stopped successfully");
+                                        startQRChargingSession(stationId, poleId, connectorId);
+                                    }).catch(err => {
+                                        console.error("Không thể dừng quét:", err);
+                                        document.getElementById("qrModal").style.display = "none";
+                                    });
+                                }
+
+                            } catch (e) {
+                                alert("Mã QR không đúng định dạng:\n" + e.message + "\nNội dung: " + decodedText);
+                            }
+                        }
+
+                        function startQRChargingSession(stationId, poleId, connectorId) {
+                            console.log("Redirecting to servlet via form.submit()...");
+
+                            // 1. Tạo form ẩn
+                            const form = document.createElement("form");
+                            form.method = "POST";
+
+                            form.action = `ChargingSessionController`;
+
+                            // 2. Thêm các input ẩn
+                            const params = {
+                                action: 'startQRSession',
+                                stationId: stationId,
+                                poleId: poleId,
+                                connectorId: connectorId
+                            };
+
+                            for (const key in params) {
+                                const input = document.createElement("input");
+                                input.type = "hidden";
+                                input.name = key;
+                                input.value = params[key];
+                                form.appendChild(input);
+                            }
+
+                            // 3. Thêm form vào body và submit
+                            document.body.appendChild(form);
+                            form.submit();
+                        }
+
+                        function onScanError(errorMessage) {
+                            // Bỏ qua lỗi nhỏ
+                        }
+
+                        // Khi bấm nút "Quét QR"
+                        document.getElementById("startBtn").addEventListener("click", () => {
+                            console.log("Mở modal quét QR...");
+                            document.getElementById("qrModal").style.display = "flex";
+
+                            if (!html5QrCode) {
+                                html5QrCode = new Html5Qrcode("reader");
+                            }
+
+                            html5QrCode.start(
+                                    {facingMode: "environment"},
+                                    {
+                                        fps: 10,
+                                        qrbox: {width: 400, height: 400}
+                                    },
+                                    onScanSuccess,
+                                    onScanError
+                                    ).catch(err => {
+                                console.error("Lỗi khi bật camera:", err);
+                                alert("Không thể bật camera. Hãy kiểm tra quyền truy cập.");
+                            });
+                        });
+
+                        // Khi bấm nút đóng (×)
+                        document.getElementById("closeModal").addEventListener("click", () => {
+                            if (html5QrCode) {
+                                html5QrCode.stop().then(() => {
+                                    document.getElementById("reader").innerHTML = "";
+                                    document.getElementById("qrModal").style.display = "none";
+                                });
+                            } else {
+                                document.getElementById("qrModal").style.display = "none";
+                            }
+                        });
+
+                        document.getElementById('stop-btn').onclick = () => openModal('sessionInfoModal');
+                        // Modal functions
+                        function openModal(modalId) {
+                            document.getElementById(modalId).style.display = 'block';
+                        }
+
+                        function closeModal(modalId) {
+                            document.getElementById(modalId).style.display = 'none';
+                            clearErrors();
+                        }
+        </script>
 
         <script>
-            function updateBatterySOC() {
-                console.log('Fetching SOC update...');
-                fetch('getActiveSessionSOC')
+            function updateBatteryAndSessionInfo() {
+                console.log('Fetching session info update...');
+                fetch('getActiveSessionInfo')
                         .then(res => {
                             console.log('Response status:', res.status);
                             if (!res.ok) {
@@ -870,16 +1123,17 @@
                             return res.json();
                         })
                         .then(data => {
-                            console.log('SOC data received:', data);
+                            console.log('Session data received:', data);
 
                             // Get all battery elements
                             const batteryIcon = document.querySelector('.battery-card .battery-icon');
                             const batteryFill = document.querySelector('.battery-card .battery-fill');
                             const batteryTip = document.querySelector('.battery-card .battery-tip');
                             const batteryValue = document.querySelector('.battery-card .card-value');
+                            const timeInfo = document.querySelector('.time-info');
 
-                            if (data.SOC !== null && data.SOC !== undefined) {
-                                // Has active session
+                            if (data.hasActiveSession && data.SOC !== null) {
+                                // Has active session - update all elements
                                 if (batteryFill && batteryValue && batteryIcon && batteryTip) {
                                     // Remove disconnected classes
                                     batteryFill.classList.remove('disconnected');
@@ -893,6 +1147,13 @@
 
                                     console.log('SOC updated to:', Math.round(data.SOC) + '%');
                                 }
+
+                                // Update estimated time remaining
+                                if (timeInfo) {
+                                    timeInfo.textContent = 'Estimated remaining time: ' + data.estimatedTimeRemaining;
+                                    console.log('Time remaining updated to:', data.estimatedTimeRemaining);
+                                }
+
                             } else {
                                 // No active session
                                 if (batteryFill && batteryValue && batteryIcon && batteryTip) {
@@ -904,19 +1165,24 @@
 
                                     batteryFill.style.width = '0%';
                                     batteryValue.textContent = '--';
-
-                                    console.log('No active session - SOC set to disconnected');
                                 }
+
+                                // Update time info
+                                if (timeInfo) {
+                                    timeInfo.textContent = data.estimatedTimeRemaining;
+                                }
+
+                                console.log('No active session - set to disconnected');
                             }
                         })
                         .catch(err => {
-                            console.error('Error fetching SOC:', err);
+                            console.error('Error fetching session info:', err);
                         });
             }
 
-            // Start updating immediately and then every 5 seconds
-            updateBatterySOC();
-            setInterval(updateBatterySOC, 5000);
+            // Start updating immediately and then every 3 seconds
+            updateBatteryAndSessionInfo();
+            setInterval(updateBatteryAndSessionInfo, 3000);
         </script>
     </body>
 </html>
