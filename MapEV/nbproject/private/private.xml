@@ -2,6 +2,19 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group/>
+        <group>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/UpdateController.java</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/ViewProfileController.java</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/index.jsp</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile.jsp</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/MainController.java</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/VehicleController.java</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile-manage-sidebar.jsp</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/admin.jsp</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/ViewChargingController.java</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/users.jsp</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/incident.jsp</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/staff.jsp</file>
+        </group>
     </open-files>
 </project-private>

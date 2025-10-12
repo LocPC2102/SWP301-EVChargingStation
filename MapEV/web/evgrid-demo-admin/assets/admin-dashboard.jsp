@@ -1,0 +1,400 @@
+<%-- File: /evgrid-demo-admin/assets/admin-dashboard.jsp --%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin Dashboard</title>
+        <style>
+            /* General Layout Styles */
+            body {
+                font-family: "Segoe UI", sans-serif;
+                background: #f9fafb; /* Light gray background */
+                margin: 0;
+                color: #374151;
+            }
+            .app-container {
+                display: flex;
+                min-height: 100vh;
+            }
+            .main-content {
+                flex: 1; /* Take up remaining space */
+                padding: 32px;
+                overflow-y: auto;
+            }
+            .content-wrapper {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            /* Card style for content */
+            .content-card {
+                background: white;
+                border-radius: 16px;
+                padding: 24px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            }
+            .content-card h2 {
+                margin-top: 0;
+                font-size: 20px;
+                font-weight: 600;
+                color: #111827;
+            }
+
+            /* Table styles to match the modern look */
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th, td {
+                border: 1px solid #e5e7eb;
+                padding: 12px 16px;
+                text-align: left;
+                font-size: 14px;
+            }
+            th {
+                background: #f9fafb;
+                font-weight: 600;
+                color: #4b5563;
+            }
+            tr:nth-child(even) {
+                background-color: #f9fafb;
+            }
+            /* sliding detail panel styles */
+            #userDetailModal, #staffDetailModal, #incidentDetailModal {
+                display:none;
+                position:fixed;
+                left:0;
+                top:0;
+                right:0;
+                bottom:0;
+                background:rgba(0,0,0,0.35);
+                z-index:9999;
+            }
+            #userDetailPanel, #staffDetailPanel, #incidentDetailPanel {
+                position:absolute;
+                top:0;
+                right:0;
+                height:100%;
+                width:500px;
+                max-width:95%;
+                background:#fff;
+                box-shadow: -6px 0 24px rgba(0,0,0,0.25);
+                transform:translateX(100%);
+                transition:transform 300ms cubic-bezier(.2,.8,.2,1);
+                overflow:auto;
+                padding:18px;
+                box-sizing: border-box;
+            }
+            #userDetailPanel.open, #staffDetailPanel.open, #incidentDetailPanel.open {
+                transform:translateX(0);
+            }
+            #userDetailPanel h3, #staffDetailPanel h3, #incidentDetailPanel h3 {
+                margin-top:0;
+            }
+            #userDetailPanel .panel-actions, #staffDetailPanel .panel-actions, #incidentDetailPanel .panel-actions {
+                display:flex;
+                gap:8px;
+                align-items:center;
+            }
+            @media (max-width:480px){
+                #userDetailPanel, #staffDetailPanel, #incidentDetailPanel {
+                    width:95%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="app-container">
+
+            <%-- 1. Include the Sidebar --%>
+            <%@ include file="admin-sidebar.jsp" %>
+
+            <div class="main-content">
+                <div class="content-wrapper">
+                    <div class="content-card">
+
+                        <%-- 2. This is where dynamic content will be loaded --%>
+                        <c:choose>
+                            <c:when test="${not empty view}">
+                                <c:import url="${view}" />
+                            </c:when>
+                            <c:otherwise>
+                                <h2>Welcome, Admin!</h2>
+                                <p>Please select an option from the sidebar to manage the system.</p>
+                            </c:otherwise>
+                        </c:choose>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <%-- Chỉ hiển thị panel này khi controller đã gửi dữ liệu detailedUser --%>
+        <c:if test="${not empty detailedUser}">
+            <div id="userDetailModal" style="display: block;"> <%-- Mở sẵn panel --%>
+                <div id="userDetailPanel" class="open" aria-hidden="false"> <%-- Thêm class 'open' để panel trượt ra --%>
+
+                    <%-- Nút đóng bây giờ là một link quay về trang danh sách --%>
+                    <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers" id="detail_close_top" style="float:right; background:transparent; border:0; font-size:22px; line-height:1; text-decoration: none; color: #333; cursor: pointer;">&times;</a>
+
+                    <h3>User Details</h3>
+                    <form id="userDetailForm" method="post" action="${pageContext.request.contextPath}/UserAdminController">
+                        <input type="hidden" name="userId" value="${detailedUser.userId}" />
+
+                        <div style="display:flex; gap:12px; flex-direction:column;">
+                            <div>
+                                <label>Full name</label>
+                                <input type="text" name="fullName" value="${detailedUser.fullName}" style="width:100%" />
+                            </div>
+                            <div>
+                                <label>Email</label>
+                                <input type="email" name="email" value="${detailedUser.email}" style="width:100%" />
+                            </div>
+                            <div>
+                                <label>Phone</label>
+                                <input type="text" name="phone" value="${detailedUser.phoneNumber}" style="width:100%" />
+                            </div>
+                            <div>
+                                <label>Status</label>
+                                <select name="status" style="width:100%">
+                                    <option value="ACTIVE" ${detailedUser.status == 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
+                                    <option value="INACTIVE" ${detailedUser.status == 'INACTIVE' ? 'selected' : ''}>INACTIVE</option>
+                                    <option value="BANNED" ${detailedUser.status == 'BANNED' ? 'selected' : ''}>BANNED</option>
+                                </select>
+                            </div>
+
+                            <hr />
+                            <h4 style="margin:8px 0 6px 0;">Vehicles</h4>
+                            <div id="vehicleList" style="border:1px solid #eee; padding:8px; max-height:200px; overflow:auto; background:#fafafa;">
+
+                                <%-- HIỂN THỊ DANH SÁCH XE BẰNG JSTL --%>
+                                <c:choose>
+                                    <c:when test="${not empty userVehicles}">
+                                        <ul style="list-style:none;padding:0;margin:0;">
+                                            <c:forEach var="v" items="${userVehicles}">
+                                                <li style="padding:6px 4px;border-bottom:1px solid #eee;">
+                                                    ${v.licensePlate} — ${v.brandName} ${v.modelName}
+                                                </li>
+                                            </c:forEach>
+                                        </ul>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <em>No vehicles found for this user.</em>
+                                    </c:otherwise>
+                                </c:choose>
+
+                            </div>
+                            <%-- Xóa div vehicleDetail vì không cần nữa --%>
+                        </div>
+                        <div class="panel-actions" style="margin-top:14px;">
+                            <button type="submit" name="action" value="updateUser">Save changes</button>
+                            <%-- Nút cancel cũng là link quay về --%>
+                            <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers">Cancel</a>
+                            <button type="submit" name="action" value="deleteUser" style="margin-left:auto; background:#c33; color:#fff;" onclick="return confirm('Are you sure you want to delete this user?')">Delete User</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </c:if>
+
+        <div id="staffDetailModal">
+            <div id="staffDetailPanel" aria-hidden="true">
+                <button id="detail_close_top_staff" style="float:right; background:transparent; border:0; font-size:22px; line-height:1;">&times;</button>
+                <h3>Staff Details</h3>
+                <form id="staffDetailForm" method="post" action="${pageContext.request.contextPath}/StaffController">
+                    <input type="hidden" name="staffId" id="detail_staffId" />
+                    <div style="display:flex; gap:12px; flex-direction:column;">
+                        <div>
+                            <label>Full name</label>
+                            <input type="text" id="detail_fullName_staff" style="width:100%" readonly />
+                        </div>
+                        <div>
+                            <label>Station ID</label>
+                            <input type="text" name="stationId" id="detail_stationId" style="width:100%" />
+                        </div>
+                        <div>
+                            <label>Salary</label>
+                            <input type="number" step="0.01" name="salary" id="detail_salary" style="width:100%" />
+                        </div>
+                        <div>
+                            <label>Cash Handled Today</label>
+                            <input type="text" id="detail_cashHandledToday" style="width:100%" readonly />
+                        </div>
+                        <div>
+                            <label>Status</label>
+                            <select name="status" id="detail_status_staff" style="width:100%">
+                                <option value="Active">Active</option>
+                                <option value="OnLeave">OnLeave</option>
+                                <option value="Resigned">Resigned</option>
+                                <option value="Suspended">Suspended</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="panel-actions" style="margin-top:14px;">
+                        <button type="button" id="detail_save_staff">Save changes</button>
+                        <button type="button" id="detail_cancel_staff">Cancel</button>
+                        <button type="button" id="detail_delete_staff" style="margin-left:auto; background:#c33; color:#fff;">Delete Staff</button>
+                    </div>
+                    <input type="hidden" name="action" id="detail_action" value="" />
+                </form>
+            </div>
+        </div>
+
+        <div id="incidentDetailModal">
+            <div id="incidentDetailPanel" aria-hidden="true">
+                <button id="detail_close_top_incident" style="float:right; background:transparent; border:0; font-size:22px; line-height:1;">&times;</button>
+                <h3>Incident Details</h3>
+                <form id="incidentDetailForm" method="post" action="${pageContext.request.contextPath}/MainController">
+                    <input type="hidden" name="incidentId" id="detail_incidentId" />
+                    <div style="display:flex; gap:12px; flex-direction:column;">
+                        <div>
+                            <label>Connector ID</label>
+                            <input type="text" id="detail_connectorId" style="width:100%" readonly />
+                        </div>
+                        <div>
+                            <label>Pole ID</label>
+                            <input type="text" id="detail_poleId" style="width:100%" readonly />
+                        </div>
+                        <div>
+                            <label>Type</label>
+                            <input type="text" id="detail_type" style="width:100%" readonly />
+                        </div>
+                        <div>
+                            <label>Severity</label>
+                            <input type="text" id="detail_severity" style="width:100%" readonly />
+                        </div>
+                        <div>
+                            <label>Description</label>
+                            <textarea id="detail_description" style="width:100%" rows="3" readonly></textarea>
+                        </div>
+                        <div>
+                            <label>Reported By</label>
+                            <input type="text" id="detail_reportedBy" style="width:100%" readonly />
+                        </div>
+                        <div>
+                            <label>Created At</label>
+                            <input type="text" id="detail_createdAt" style="width:100%" readonly />
+                        </div>
+                        <div>
+                            <label>Status</label>
+                            <select name="newStatus" id="detail_status_incident" style="width:100%">
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="panel-actions" style="margin-top:14px;">
+                        <button type="button" id="detail_save_incident">Save changes</button>
+                        <button type="button" id="detail_cancel_incident">Cancel</button>
+                        <button type="button" id="detail_delete_incident" style="margin-left:auto; background:#c33; color:#fff;">Delete Incident</button>
+                    </div>
+                    <input type="hidden" name="action" id="detail_action_incident" value="" />
+                </form>
+            </div>
+        </div>
+
+        <script>
+            // --- HÀM MỞ/ĐÓNG PANEL CHUNG (DÙNG CHO STAFF & INCIDENT) ---
+            function openSlidingPanel(modalId) {
+                const overlay = document.getElementById(modalId);
+                if (!overlay)
+                    return;
+                const panel = overlay.querySelector('[aria-hidden]');
+                overlay.style.display = 'block';
+                requestAnimationFrame(() => {
+                    panel.classList.add('open');
+                    panel.setAttribute('aria-hidden', 'false');
+                });
+            }
+
+            function closeSlidingPanel(modalId) {
+                const overlay = document.getElementById(modalId);
+                if (!overlay)
+                    return;
+                const panel = overlay.querySelector('[aria-hidden]');
+                panel.classList.remove('open');
+                panel.setAttribute('aria-hidden', 'true');
+                panel.addEventListener('transitionend', function handler() {
+                    overlay.style.display = 'none';
+                    panel.removeEventListener('transitionend', handler);
+                });
+            }
+
+            // --- CÀI ĐẶT SỰ KIỆN CHO STAFF PANEL ---
+            document.querySelectorAll('.btn-detail-staff').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const tr = btn.closest('tr');
+                    const form = document.getElementById('staffDetailForm');
+                    form.querySelector('#detail_staffId').value = tr.dataset.staffid || '';
+                    form.querySelector('#detail_fullName_staff').value = tr.dataset.fullname || '';
+                    form.querySelector('#detail_stationId').value = tr.dataset.stationid || '';
+                    form.querySelector('#detail_salary').value = tr.dataset.salary || '';
+                    form.querySelector('#detail_cashHandledToday').value = tr.dataset.cashhandledtoday || '';
+                    if (tr.dataset.status)
+                        form.querySelector('#detail_status_staff').value = tr.dataset.status;
+                    openSlidingPanel('staffDetailModal');
+                });
+            });
+            // Các nút của Staff Panel
+            document.querySelector('#staffDetailModal button#detail_close_top_staff').addEventListener('click', () => closeSlidingPanel('staffDetailModal'));
+            document.querySelector('#staffDetailModal button#detail_cancel_staff').addEventListener('click', () => closeSlidingPanel('staffDetailModal'));
+            document.getElementById('staffDetailModal').addEventListener('click', (e) => {
+                if (e.target.id === 'staffDetailModal')
+                    closeSlidingPanel('staffDetailModal');
+            });
+            document.querySelector('#staffDetailForm #detail_save_staff').addEventListener('click', () => {
+                const form = document.getElementById('staffDetailForm');
+                form.querySelector('input[name="action"]').value = 'updateStaff';
+                form.submit();
+            });
+            document.querySelector('#staffDetailForm #detail_delete_staff').addEventListener('click', () => {
+                if (confirm('Are you sure you want to delete this staff?')) {
+                    const form = document.getElementById('staffDetailForm');
+                    form.querySelector('input[name="action"]').value = 'deleteStaff';
+                    form.submit();
+                }
+            });
+
+            // --- CÀI ĐẶT SỰ KIỆN CHO INCIDENT PANEL ---
+            document.querySelectorAll('.btn-detail-incident').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const tr = btn.closest('tr');
+                    const form = document.getElementById('incidentDetailForm');
+                    form.querySelector('#detail_incidentId').value = tr.dataset.incidentid || '';
+                    form.querySelector('#detail_connectorId').value = tr.dataset.connectorid || '';
+                    form.querySelector('#detail_poleId').value = tr.dataset.poleid || '';
+                    form.querySelector('#detail_type').value = tr.dataset.type || '';
+                    form.querySelector('#detail_severity').value = tr.dataset.severity || '';
+                    form.querySelector('#detail_description').value = tr.dataset.description || '';
+                    form.querySelector('#detail_reportedBy').value = tr.dataset.reportedby || '';
+                    form.querySelector('#detail_createdAt').value = tr.dataset.createdat || '';
+                    if (tr.dataset.status)
+                        form.querySelector('#detail_status_incident').value = tr.dataset.status;
+                    openSlidingPanel('incidentDetailModal');
+                });
+            });
+            // Các nút của Incident Panel
+            document.querySelector('#incidentDetailModal button#detail_close_top_incident').addEventListener('click', () => closeSlidingPanel('incidentDetailModal'));
+            document.querySelector('#incidentDetailModal button#detail_cancel_incident').addEventListener('click', () => closeSlidingPanel('incidentDetailModal'));
+            document.getElementById('incidentDetailModal').addEventListener('click', (e) => {
+                if (e.target.id === 'incidentDetailModal')
+                    closeSlidingPanel('incidentDetailModal');
+            });
+            document.querySelector('#incidentDetailForm #detail_save_incident').addEventListener('click', () => {
+                const form = document.getElementById('incidentDetailForm');
+                form.querySelector('input[name="action"]').value = 'updateIncidentStatus';
+                form.submit();
+            });
+            document.querySelector('#incidentDetailForm #detail_delete_incident').addEventListener('click', () => {
+                if (confirm('Are you sure you want to delete this incident?')) {
+                    const form = document.getElementById('incidentDetailForm');
+                    form.querySelector('input[name="action"]').value = 'deleteIncident';
+                    form.submit();
+                }
+            });
+        </script>
+    </body>
+</html>

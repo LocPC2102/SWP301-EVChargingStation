@@ -1,0 +1,78 @@
+<%-- File: /evgrid-demo-admin/assets/admin-sidebar.jsp --%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<style>
+    .sidebar {
+        width: 256px;
+        background: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        flex-shrink: 0; /* Prevent sidebar from shrinking */
+    }
+    .sidebar-content {
+        padding: 24px;
+    }
+    .logo-img {
+        width: 140px; height: auto; display: block; margin: 0 auto 32px;
+    }
+    .nav-menu {
+        display: flex; flex-direction: column; gap: 4px; padding: 0; list-style: none; margin: 0;
+    }
+    .nav-item a {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px; border-radius: 8px;
+        background: transparent; color: #374151;
+        cursor: pointer; text-decoration: none;
+        font-size: 14px; font-weight: 500;
+        transition: all 0.2s;
+    }
+    .nav-item a:hover {
+        background: #f3f4f6; /* Light gray on hover */
+    }
+    .nav-item.active a {
+        background: #111827; /* Dark background when active */
+        color: white;
+    }
+    .nav-icon {
+        width: 20px; height: 20px; flex-shrink: 0;
+    }
+</style>
+
+<div class="sidebar">
+    <div class="sidebar-content">
+        <a href="#">
+            <img class="logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid Admin">
+        </a>
+        
+        <ul class="nav-menu">
+            <li class="nav-item ${activePage == 'dashboard' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/MainController?action=adminDashboard">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item ${activePage == 'users' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/MainController?action=manageUsers">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Manage Users
+                </a>
+            </li>
+            <li class="nav-item ${activePage == 'addStaff' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/MainController?action=showAddStaff">
+                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    Add New Staff
+                </a>
+            </li>
+            <li class="nav-item ${activePage == 'staff' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/MainController?action=manageStaff">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Manage Staff
+                </a>
+            </li>
+            <li class="nav-item ${activePage == 'incidents' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/MainController?action=listIncidents">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Manage Incidents
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

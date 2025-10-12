@@ -67,13 +67,17 @@ public class MainController extends HttpServlet {
             } else if (action.equalsIgnoreCase("updateAvt")) {
                 url = "UpdateAvtController";
             } else if ("showAddStaff".equalsIgnoreCase(action)) {
-                // Hiển thị form thêm staff
-                url = "/evgrid-demo-admin/assets/admin.jsp";
+                request.setAttribute("view", "/evgrid-demo-admin/assets/admin.jsp");
+                request.setAttribute("activePage", "addStaff"); // Dùng activePage mới
+                url = "/evgrid-demo-admin/assets/admin-dashboard.jsp";
             } else if ("createStaff".equalsIgnoreCase(action)) {
                 // forward request đến AddStaffController (là servlet)
                 url = "AddStaffController";
-            }
-             // -------------- INCIDENTS related actions ---------------
+            } else if ("manageStaff".equalsIgnoreCase(action)) {
+                url = "StaffController"; // StaffController sẽ xử lý và forward đến dashboard
+            } else if ("manageUsers".equalsIgnoreCase(action)) {
+                url = "UserAdminController"; // UserAdminController sẽ xử lý
+            } // -------------- INCIDENTS related actions ---------------
             else if ("showReportForm".equalsIgnoreCase(action)) {
                 // Hiển thị form báo cáo sự cố cho staff
                 url = "/evgrid-demo-staff/assets/staff.jsp";
