@@ -8,9 +8,133 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>User information</title>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/fe/style.css?v=2.0">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/fe.css">
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+        
+        <!-- Select2 for enhanced dropdowns -->
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        
+        <!-- Profile-specific styles not in fe.css -->
+        <style>
+            /* Profile-specific enhancements */
+            .user-role {
+                color: #6b7280;
+                font-size: 11px;
+                margin: 4px 0 8px 0;
+            }
+
+            .vip-badge {
+                background: linear-gradient(135deg, #f97316, #ea580c);
+                color: white;
+                padding: 4px 12px;
+                border-radius: 16px;
+                font-size: 12px;
+                font-weight: 500;
+                display: inline-block;
+                margin-bottom: 8px;
+            }
+            
+            /* Enhanced stat icon colors */
+            .stat-icon.energy {
+                background: #fef3c7;
+                color: #d97706;
+            }
+
+            .stat-icon.sessions {
+                background: #dbeafe;
+                color: #2563eb;
+            }
+
+            .stat-icon.time {
+                background: #e0e7ff;
+                color: #6366f1;
+            }
+            
+            /* Clickable status badge */
+            .status-badge.clickable-badge {
+                cursor: pointer;
+                transition: all 0.2s ease;
+                user-select: none;
+            }
+
+            .status-badge.clickable-badge:hover {
+                transform: scale(1.05);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            }
+
+            .status-badge.default:hover {
+                background: #a7f3d0;
+            }
+
+            .status-badge.non-default:hover {
+                background: #fca5a5;
+            }
+            
+            /* Radio group styling */
+            .radio-group {
+                margin-top: 8px;
+            }
+
+            .radio-option {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                padding: 8px 12px;
+                border-radius: 8px;
+                transition: background 0.2s;
+            }
+
+            .radio-option:hover {
+                background: #f3f4f6;
+            }
+
+            .radio-option input[type="radio"] {
+                margin: 0;
+                width: 16px;
+                height: 16px;
+            }
+            
+            /* Form sections for profile edit */
+            .form-section {
+                margin-bottom: 24px;
+            }
+            
+            .form-section h4 {
+                margin: 0 0 12px 0;
+                color: #374151;
+                border-bottom: 1px solid #e5e7eb;
+                padding-bottom: 8px;
+            }
+            
+            /* CCCD preview styles */
+            #cccdEditPreview {
+                display: none;
+                margin-top: 16px;
+            }
+            
+            #frontPreviewContainer,
+            #backPreviewContainer {
+                display: none;
+                text-align: center;
+            }
+            
+            /* Image view modal */
+            #imageViewModal .modal-content {
+                text-align: center;
+                width: auto;
+                max-width: 800px;
+            }
+            
+            #fullImage {
+                max-width: 100%;
+                max-height: 70vh;
+                border-radius: 8px;
+            }
+        </style>
     </head>
     <body>
         <div class="app-container">
@@ -21,7 +145,6 @@
             <div class="main-content">
                 <div class="content-wrapper">
 
-                    <!-- Success/Error Messages -->
                     <c:if test="${not empty error}">
                         <div class="error-msg">${error}</div>
                     </c:if>
@@ -29,7 +152,6 @@
                         <div class="success-msg">${SUCCESS}</div>
                     </c:if>
 
-                    <!-- Profile Header -->
                     <div class="profile-header">
                         <div class="profile-info">
                             <div class="avatar-wrapper">
@@ -100,7 +222,6 @@
                         </button>
                     </div>
 
-                    <!-- Stats Cards -->
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-icon energy">
@@ -162,7 +283,6 @@
                         </div>
                     </div>
 
-                    <!-- Vehicle Section -->
                     <div class="vehicle-section">
                         <div class="section-header">
                             <h3 class="section-title">Vehicle Information</h3>
@@ -201,8 +321,10 @@
                                                 </div>
                                             </div>
                                             <div class="vehicle-actions">
-                                                <span class="status-badge ${vehicle.isDefault ? 'active' : 'maintenance'}">
-                                                    ${vehicle.isDefault ? 'Active' : 'Maintenance'}
+                                                <span class="status-badge ${vehicle.isDefault ? 'default' : 'non-default'} clickable-badge" 
+                                                      onclick="toggleVehicleDefault('${vehicle.vehicleId}', '${vehicle.isDefault}')"
+                                                      title="Click to change default status">
+                                                    ${vehicle.isDefault ? 'Default' : 'Non-default'}
                                                 </span>
                                                 <button class="action-btn" onclick="showEditForm('${vehicle.vehicleId}')">
                                                     <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -223,12 +345,17 @@
                                             </div>
                                         </div>
 
-                                        <!-- Edit Form (Hidden) -->
-                                        <div id="editForm_${vehicle.vehicleId}" class="edit-vehicle-form">
-                                            <form action="${pageContext.request.contextPath}/MainController" method="post">
-                                                <input type="hidden" name="action" value="updateVehicle">
-                                                <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
-                                                <input type="hidden" name="userId" value="${sessionScope.user.userId}">
+                                        <div id="editForm_${vehicle.vehicleId}"
+                                             class="edit-vehicle-form">
+                                            <form
+                                                action="${pageContext.request.contextPath}/MainController"
+                                                method="post">
+                                                <input type="hidden" name="action"
+                                                       value="updateVehicle">
+                                                <input type="hidden" name="vehicleId"
+                                                       value="${vehicle.vehicleId}">
+                                                <input type="hidden" name="userId"
+                                                       value="${sessionScope.user.userId}">
 
                                                 <div class="form-grid">
                                                     <div class="form-group">
@@ -276,43 +403,138 @@
                             </c:choose>
                         </div>
                     </div>
+
+                    <div class="vehicle-section" style="margin-top: 24px;">
+                        <div class="section-header">
+                            <h3 class="section-title">CCCD Information</h3>
+                        </div>
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.user.cccd}">
+                                <div class="cccd-info">
+                                    <div style="display: flex; align-items: center; gap: 20px; padding: 20px; background: #f9fafb; border-radius: 12px;">
+                                        <div style="flex: 1;">
+                                            <h4 style="margin: 0 0 8px 0; color: #111827;">CCCD Number: ${sessionScope.user.cccd}</h4>
+                                            <p style="margin: 0; color: #6b7280; font-size: 14px;">Your identity has not been verified.</p>
+                                        </div>
+                                        <div style="display: flex; gap: 12px;">
+                                            <c:if test="${sessionScope.user.cccdFront != null}">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front" 
+                                                     alt="CCCD Front" 
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front', 'CCCD Front')"
+                                                     title="Click to view full size">
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.cccdBack != null}">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back" 
+                                                     alt="CCCD Back" 
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back', 'CCCD Back')"
+                                                     title="Click to view full size">
+                                            </c:if>
+                                        </div>
+                                    </div>
+                                </div>
+                            </c:when>
+                            <c:otherwise>
+                                <div class="no-vehicles" style="text-align: center; padding: 40px; color: #6b7280;">
+                                    📄 No CCCD uploaded yet. <br>
+                                    <small>Use the "Edit Profile" button to upload your CCCD for verification.</small>
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
+
                 </div>
             </div>
         </div>
 
-        <!-- Edit Profile Modal -->
         <div id="editProfileModal" class="modal">
-            <div class="modal-content">
+            <div class="modal-content" style="width: 600px; max-height: 90vh; overflow-y: auto;">
                 <span class="close-btn" onclick="closeModal('editProfileModal')">&times;</span>
                 <h3>Edit Personal Information</h3>
-                <form action="${pageContext.request.contextPath}/UpdateController" method="post" class="modal-form" onsubmit="return validateProfileForm(event)">
-                    <input type="hidden" name="userId" value="${sessionScope.user.userId}">
+                <form action="${pageContext.request.contextPath}/UpdateController" method="post" 
+                      class="modal-form" enctype="multipart/form-data" onsubmit="return validateProfileForm()">
 
-                    <div class="form-group">
-                        <label>Full Name:</label>
-                        <input type="text" name="fullName" id="profileFullName" value="${sessionScope.user.fullName}" required maxlength="255">
-                        <div class="error-text" id="fullNameError" style="color: #ef4444; font-size: 12px; display: none; margin-top: 4px;"></div>
+                    <div class="form-section">
+                        <h4 style="margin: 0 0 12px 0; color: #374151; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px;">Basic Information</h4>
+                        <div>
+                            <label>Full Name:</label>
+                            <input type="text" name="fullName" id="editFullName" value="${sessionScope.user.fullName}" required>
+                            <div id="fullNameError" class="error-text" style="display: none;"></div>
+                        </div>
+                        <div>
+                            <label>Phone Number:</label>
+                            <input type="tel" name="phoneNumber" id="editPhoneNumber" value="${sessionScope.user.phoneNumber}" required>
+                            <div id="phoneError" class="error-text" style="display: none;"></div>
+                        </div>
+                        <div>
+                            <label>Email:</label>
+                            <input type="email" name="email" id="editEmail" value="${sessionScope.user.email}" readonly style="background-color: #f3f4f6; cursor: not-allowed;">
+                            <div id="emailError" class="error-text" style="display: none;"></div>
+                            <small style="color: #6b7280;">Email cannot be changed</small>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Email:</label>
-                        <input type="email" name="email" id="profileEmail" value="${sessionScope.user.email}" readonly required maxlength="255">
-                        <div class="error-text" id="emailError" style="color: #ef4444; font-size: 12px; display: none; margin-top: 4px;"></div>
+                    <div class="form-section" style="margin-top: 24px;">
+                        <h4 style="margin: 0 0 12px 0; color: #374151; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px;">
+                            CCCD Information
+                            <span style="font-size: 12px; color: #6b7280; font-weight: normal;">(Required for identity verification)</span>
+                        </h4>
+                        <div>
+                            <label>CCCD Number:</label>
+                            <input type="text" name="cccdNumber" id="editCccdNumber" value="${sessionScope.user.cccd}" placeholder="Enter 12-digit CCCD number" maxlength="12">
+                            <small style="color: #6b7280;">Must be exactly 12 digits (leave empty to remove).</small>
+                        </div>
+                        <c:if test="${not empty sessionScope.user.cccd}">
+                            <div style="margin: 12px 0;">
+                                <p style="margin: 0 0 8px 0; font-weight: 500; color: #374151;">Current CCCD Images:</p>
+                                <div style="display: flex; gap: 12px;">
+                                    <c:if test="${sessionScope.user.cccdFront != null}">
+                                        <div style="text-align: center;">
+                                            <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front" alt="Current CCCD Front" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front', 'Current CCCD Front')">
+                                            <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">Front</p>
+                                        </div>
+                                    </c:if>
+                                    <c:if test="${sessionScope.user.cccdBack != null}">
+                                        <div style="text-align: center;">
+                                            <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back" alt="Current CCCD Back" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back', 'Current CCCD Back')">
+                                            <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">Back</p>
+                                        </div>
+                                    </c:if>
+                                </div>
+                            </div>
+                        </c:if>
+                        <div>
+                            <label>CCCD Front Image:</label>
+                            <input type="file" name="cccdFrontImage" id="editCccdFrontImage" accept="image/jpeg,image/jpg,image/png">
+                            <small style="color: #6b7280;">JPG, JPEG, PNG only. Max 10MB. Leave empty to keep current image.</small>
+                        </div>
+                        <div>
+                            <label>CCCD Back Image:</label>
+                            <input type="file" name="cccdBackImage" id="editCccdBackImage" accept="image/jpeg,image/jpg,image/png">
+                            <small style="color: #6b7280;">JPG, JPEG, PNG only. Max 10MB. Leave empty to keep current image.</small>
+                        </div>
+                        <div id="cccdEditPreview" style="display: none; margin-top: 16px;">
+                            <p style="margin: 0 0 8px 0; font-weight: 500; color: #374151;">New Images Preview:</p>
+                            <div style="display: flex; gap: 12px;">
+                                <div id="frontPreviewContainer" style="display: none; text-align: center;">
+                                    <img id="editFrontPreview" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;">
+                                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">New Front</p>
+                                </div>
+                                <div id="backPreviewContainer" style="display: none; text-align: center;">
+                                    <img id="editBackPreview" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;">
+                                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">New Back</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label>Phone Number:</label>
-                        <input type="text" name="phoneNumber" id="profilePhone" value="${sessionScope.user.phoneNumber}" 
-                               placeholder="e.g: 0123456789" required maxlength="10">
-                        <div class="error-text" id="phoneError" style="color: #ef4444; font-size: 12px; display: none; margin-top: 4px;"></div>
-                    </div>
-
-                    <button type="submit" class="modal-submit-btn">Update Information</button>
+                    <button type="submit" class="modal-submit-btn" style="margin-top: 24px;">
+                        Save Changes
+                    </button>
                 </form>
             </div>
         </div>
 
-        <!-- Add Vehicle Modal -->
         <div id="addVehicleModal" class="modal">
             <div class="modal-content">
                 <span class="close-btn" onclick="closeModal('addVehicleModal')">&times;</span>
@@ -320,126 +542,102 @@
                 <form action="${pageContext.request.contextPath}/MainController" method="post" class="modal-form">
                     <input type="hidden" name="action" value="addVehicle">
                     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
-
-                    <div class="modal-form-grid">
-                        <div class="form-group">
-                            <label>License Plate:</label>
-                            <input type="text" name="licensePlate" required
-                                   pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
-                                   title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
-                        </div>
-
-                        <div class="form-group">
-                            <label>Brand:</label>
-                            <input type="text" name="brandName" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Model:</label>
-                            <input type="text" name="modelName" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Battery Capacity (kWh):</label>
-                            <input type="number" step="0.01" name="batteryCapacityKWH" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>AC Power (kW):</label>
-                            <input type="number" step="0.01" name="maxChargingPowerKW_AC">
-                        </div>
-
-                        <div class="form-group">
-                            <label>DC Power (kW):</label>
-                            <input type="number" step="0.01" name="maxChargingPowerKW_DC">
-                        </div>
+                    <div>
+                        <label>License Plate:</label>
+                        <input type="text" name="licensePlate" required
+                               pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
+                               title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
                     </div>
-
-                    <div class="form-group">
+                    <div>
+                        <label>Brand:</label>
+                        <input type="text" name="brandName" required>
+                    </div>
+                    <div>
+                        <label>Model:</label>
+                        <input type="text" name="modelName" required>
+                    </div>
+                    <div>
+                        <label>Battery Capacity (kWh):</label>
+                        <input type="number" step="0.01" name="batteryCapacityKWH" required>
+                    </div>
+                    <div>
+                        <label>Maximum AC Charging Power (kW):</label>
+                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" placeholder="maximum the vehicle can charge on AC">
+                    </div>
+                    <div>
+                        <label>Maximum DC Charging Power (kW):</label>
+                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" placeholder="maximum the vehicle can charge on DC">
+                    </div>
+                    <div>
                         <label>Supported Connectors:</label>
-                        <textarea name="supportedConnectors" rows="2" placeholder="e.g: Type 2, CCS2"></textarea>
+                        <input type="hidden" name="supportedConnectors" id="add_supportedConnectors" value="" />
+                        <select id="add_connectors_select" class="connectors-select" multiple="multiple" style="width:100%;" aria-label="Add supported connectors"></select>
+                        <small style="color:#6b7280; display:block; margin-top:6px;">Type and press Enter to add, or select from the list.</small>
                     </div>
-
+                    <div>
+                        <label>Vehicle Status:</label>
+                        <div class="radio-group" style="display: flex; gap: 20px; margin-top: 8px;">
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="isDefault" value="1" style="margin: 0;">
+                                <span>Default Vehicle</span>
+                            </label>
+                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="isDefault" value="0" checked style="margin: 0;">
+                                <span>Non-default Vehicle</span>
+                            </label>
+                        </div>
+                        <small style="color:#6b7280; display:block; margin-top:6px;">
+                            Only one vehicle can be default. Setting a new default will change your current one.
+                        </small>
+                    </div>
                     <button type="submit" class="modal-submit-btn">Add Vehicle</button>
                 </form>
             </div>
         </div>
 
-        <!-- Upload Avatar Modal -->
-        <div id="uploadAvatarModal" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('uploadAvatarModal')">&times;</span>
-                <h3>Change Profile Picture</h3>
-                <form id="uploadAvatarForm" enctype="multipart/form-data" class="modal-form">
-                    <input type="hidden" name="userId" value="${sessionScope.user.userId}">
-                    
-                    <!-- Avatar Preview -->
-                    <div class="avatar-preview-container">
-                        <div class="avatar-preview" id="avatarPreview">
-                            <c:choose>
-                                <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
-                                    <c:choose>
-                                        <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
-                                            <img id="previewImage" src="${sessionScope.user.avatarUrl}" alt="Avatar Preview">
-                                        </c:when>
-                                        <c:otherwise>
-                                            <img id="previewImage" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar Preview">
-                                        </c:otherwise>
-                                    </c:choose>
-                                </c:when>
-                                <c:otherwise>
-                                    <svg id="previewImage" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                        <circle cx="12" cy="7" r="4"/>
-                                    </svg>
-                                </c:otherwise>
-                            </c:choose>
-                        </div>
-                        <p style="color: #6b7280; font-size: 14px; margin-top: 12px;">Recommended: Square image, max 5MB</p>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="file-upload-label">
-                            <input type="file" name="avatar" id="avatarInput" accept="image/*" onchange="previewAvatar(event)" style="display: none;">
-                            <span class="file-upload-btn">
-                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                    <polyline points="17 8 12 3 7 8"/>
-                                    <line x1="12" y1="3" x2="12" y2="15"/>
-                                </svg>
-                                Choose Image
-                            </span>
-                        </label>
-                        <span id="fileName" style="color: #6b7280; font-size: 14px; margin-left: 12px;">No file selected</span>
-                    </div>
-
-                    <div id="uploadError" style="color: #ef4444; font-size: 14px; display: none; margin-top: 8px;"></div>
-                    <div id="uploadSuccess" style="color: #10b981; font-size: 14px; display: none; margin-top: 8px;"></div>
-
-                    <button type="button" onclick="uploadAvatar()" class="modal-submit-btn" id="uploadBtn">
-                        <span id="uploadBtnText">Upload Avatar</span>
-                        <span id="uploadSpinner" style="display: none;">
-                            <svg class="spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <circle cx="12" cy="12" r="10" stroke-width="3" stroke-dasharray="32" stroke-dashoffset="32">
-                                    <animate attributeName="stroke-dashoffset" dur="1s" from="32" to="0" repeatCount="indefinite"/>
-                                </circle>
-                            </svg>
-                            Uploading...
-                        </span>
-                    </button>
-                </form>
+        <div id="imageViewModal" class="modal">
+            <div class="modal-content" style="text-align: center; width: auto; max-width: 800px;">
+                <span class="close-btn" onclick="closeModal('imageViewModal')">&times;</span>
+                <h3 id="imageTitle" style="margin-bottom: 20px;">Image</h3>
+                <img id="fullImage" src="" alt="Full size image" style="max-width: 100%; max-height: 70vh; border-radius: 8px;">
             </div>
         </div>
 
         <script>
-            // Validation functions
-            function validateProfileForm(event) {
-                event.preventDefault();
+            // Show/hide vehicle edit forms
+            function showEditForm(vehicleId) {
+                document.getElementById('editForm_' + vehicleId).style.display = 'block';
+            }
+
+            function hideEditForm(vehicleId) {
+                document.getElementById('editForm_' + vehicleId).style.display = 'none';
+            }
+
+            // --- VALIDATION FUNCTIONS (FIXED) ---
+
+            function showError(elementId, message) {
+                const errorElement = document.getElementById(elementId);
+                if (errorElement) {
+                    errorElement.textContent = message;
+                    errorElement.style.display = 'block';
+                }
+            }
+
+            function clearErrors() {
+                const errorElements = document.querySelectorAll('.error-text');
+                errorElements.forEach(element => {
+                    element.style.display = 'none';
+                    element.textContent = '';
+                });
+            }
+
+            // 🛠️ FIXED: This function now works correctly with the onsubmit event.
+            function validateProfileForm() {
                 clearErrors();
 
-                const fullName = document.getElementById('profileFullName').value.trim();
-                const email = document.getElementById('profileEmail').value.trim();
-                const phone = document.getElementById('profilePhone').value.trim();
+                const fullName = document.getElementById('editFullName').value.trim();
+                const email = document.getElementById('editEmail').value.trim();
+                const phone = document.getElementById('editPhoneNumber').value.trim();
 
                 let isValid = true;
 
@@ -465,178 +663,159 @@
                     showError('phoneError', 'Please enter your phone number.');
                     isValid = false;
                 } else if (!phoneRegex.test(phone)) {
-                    showError('phoneError', 'The phone number must have 10 digits and start with 0.');
+                    showError('phoneError', 'Phone number must have 10 digits and start with 0.');
                     isValid = false;
                 }
 
-                if (isValid) {
-                    event.target.submit();
-                }
-
-                return false;
+                return isValid; // Return true to submit, false to stop.
             }
 
-            function showError(elementId, message) {
-                const errorElement = document.getElementById(elementId);
-                errorElement.textContent = message;
-                errorElement.style.display = 'block';
-            }
+            // --- EVENT LISTENERS ---
 
-            function clearErrors() {
-                const errorElements = document.querySelectorAll('.error-text');
-                errorElements.forEach(element => {
-                    element.style.display = 'none';
-                    element.textContent = '';
-                });
-            }
-
-            // Real-time phone validation
             document.addEventListener('DOMContentLoaded', function () {
-                const phoneInput = document.getElementById('profilePhone');
+                // Main buttons
+                document.getElementById('addVehicleBtn').onclick = () => openModal('addVehicleModal');
+                document.getElementById('editProfileBtn').onclick = () => openModal('editProfileModal');
+
+                // Real-time phone number formatting
+                const phoneInput = document.getElementById('editPhoneNumber');
                 if (phoneInput) {
                     phoneInput.addEventListener('input', function (e) {
-                        let value = e.target.value.replace(/\D/g, '');
+                        let value = e.target.value.replace(/\D/g, ''); // Allow only digits
                         if (value.length > 10) {
                             value = value.substring(0, 10);
                         }
                         e.target.value = value;
-                        if (value.length === 10 && value.startsWith('0')) {
-                            clearErrors();
+                    });
+                }
+
+                // --- SELECT2 INITIALIZATION FOR CONNECTORS ---
+                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+                const $addSelect = $('#add_connectors_select');
+
+                if ($addSelect.length) {
+                    // Add default options
+                    commonConnectors.forEach(function (c) {
+                        if (!$addSelect.find('option[value="' + c + '"]').length) {
+                            $addSelect.append(new Option(c, c, false, false));
                         }
                     });
 
-                    phoneInput.addEventListener('keypress', function (e) {
-                        if (!/[0-9]/.test(e.key) && !['Backspace', 'Delete', 'Tab', 'Enter'].includes(e.key)) {
-                            e.preventDefault();
+                    // Initialize Select2
+                    $addSelect.select2({
+                        tags: true,
+                        tokenSeparators: [',', ';'],
+                        placeholder: 'Type or choose connectors'
+                    });
+                }
+
+                // Handle Add Vehicle form submission
+                const addForm = document.getElementById('addVehicleForm');
+                if (addForm) {
+                    addForm.addEventListener('submit', function (e) {
+                        const vals = $addSelect.val() || [];
+                        const hiddenInput = document.getElementById('add_supportedConnectors');
+                        if (hiddenInput) {
+                            hiddenInput.value = vals.join(', ');
                         }
+                    });
+                }
+
+                // CCCD number validation (allow only 12 digits)
+                const cccdInput = document.getElementById('editCccdNumber');
+                if (cccdInput) {
+                    cccdInput.addEventListener('input', function (e) {
+                        let value = e.target.value.replace(/\D/g, '');
+                        if (value.length > 12) {
+                            value = value.substring(0, 12);
+                        }
+                        e.target.value = value;
+                    });
+                }
+
+                // File preview functionality for CCCD images
+                const frontImageInput = document.getElementById('editCccdFrontImage');
+                if (frontImageInput) {
+                    frontImageInput.addEventListener('change', function (e) {
+                        previewEditImage(e.target, 'editFrontPreview', 'frontPreviewContainer');
+                        toggleEditPreviewVisibility();
+                    });
+                }
+
+                const backImageInput = document.getElementById('editCccdBackImage');
+                if (backImageInput) {
+                    backImageInput.addEventListener('change', function (e) {
+                        previewEditImage(e.target, 'editBackPreview', 'backPreviewContainer');
+                        toggleEditPreviewVisibility();
                     });
                 }
             });
 
-            // Modal functions
-            function openModal(modalId) {
-                document.getElementById(modalId).style.display = 'block';
-            }
+            // --- DYNAMIC FORM SUBMISSIONS ---
 
-            function closeModal(modalId) {
-                document.getElementById(modalId).style.display = 'none';
-                clearErrors();
-            }
-
-            // Event listeners
-            document.getElementById('editProfileBtn').onclick = () => openModal('editProfileModal');
-            document.getElementById('addVehicleBtn').onclick = () => openModal('addVehicleModal');
-
-            // Close modal when clicking outside
-            window.onclick = function (event) {
-                const modals = ['editProfileModal', 'addVehicleModal', 'uploadAvatarModal'];
-                modals.forEach(modalId => {
-                    const modal = document.getElementById(modalId);
-                    if (event.target == modal) {
-                        closeModal(modalId);
-                    }
-                });
-            }
-
-            // Avatar Upload Functions
-            function previewAvatar(event) {
-                const file = event.target.files[0];
-                const fileName = document.getElementById('fileName');
-                const uploadError = document.getElementById('uploadError');
-                
-                uploadError.style.display = 'none';
-                
-                if (file) {
-                    // Validate file size (5MB)
-                    if (file.size > 5 * 1024 * 1024) {
-                        uploadError.textContent = 'File size must be less than 5MB';
-                        uploadError.style.display = 'block';
-                        event.target.value = '';
-                        fileName.textContent = 'No file selected';
-                        return;
-                    }
-                    
-                    // Validate file type
-                    if (!file.type.startsWith('image/')) {
-                        uploadError.textContent = 'Please select an image file';
-                        uploadError.style.display = 'block';
-                        event.target.value = '';
-                        fileName.textContent = 'No file selected';
-                        return;
-                    }
-                    
-                    fileName.textContent = file.name;
-                    
-                    // Preview image
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        const preview = document.getElementById('avatarPreview');
-                        preview.innerHTML = '<img id="previewImage" src="' + e.target.result + '" alt="Avatar Preview">';
-                    };
-                    reader.readAsDataURL(file);
-                }
-            }
-
-            function uploadAvatar() {
-                const fileInput = document.getElementById('avatarInput');
-                const file = fileInput.files[0];
-                
-                if (!file) {
-                    document.getElementById('uploadError').textContent = 'Please select an image';
-                    document.getElementById('uploadError').style.display = 'block';
+            function toggleVehicleDefault(vehicleId, currentIsDefault) {
+                const action = currentIsDefault === 'true' ? 'remove default status from' : 'set as default';
+                if (!confirm('Are you sure you want to ' + action + ' this vehicle?')) {
                     return;
                 }
-                
-                // Show loading state
-                document.getElementById('uploadBtnText').style.display = 'none';
-                document.getElementById('uploadSpinner').style.display = 'inline-block';
-                document.getElementById('uploadBtn').disabled = true;
-                
-                // Read file and update avatar
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    // Update header avatar
-                    const headerAvatar = document.getElementById('headerAvatar');
-                    if (headerAvatar.tagName === 'IMG') {
-                        headerAvatar.src = e.target.result;
-                    } else {
-                        // Replace SVG with IMG
-                        const img = document.createElement('img');
-                        img.id = 'headerAvatar';
-                        img.src = e.target.result;
-                        img.alt = 'User Avatar';
-                        headerAvatar.parentNode.replaceChild(img, headerAvatar);
-                    }
-                    
-                    // Save to localStorage
-                    localStorage.setItem('userAvatar', e.target.result);
-                    
-                    // Show success message
-                    setTimeout(() => {
-                        document.getElementById('uploadBtnText').style.display = 'inline-block';
-                        document.getElementById('uploadSpinner').style.display = 'none';
-                        document.getElementById('uploadBtn').disabled = false;
-                        
-                        document.getElementById('uploadSuccess').textContent = 'Avatar updated successfully!';
-                        document.getElementById('uploadSuccess').style.display = 'block';
-                        
-                        // Close modal after 1 second
-                        setTimeout(() => {
-                            closeModal('uploadAvatarModal');
-                            document.getElementById('uploadSuccess').style.display = 'none';
-                        }, 1000);
-                    }, 500);
+
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '${pageContext.request.contextPath}/MainController';
+                form.style.display = 'none';
+
+                const inputs = {
+                    action: 'toggleVehicleDefault',
+                    vehicleId: vehicleId,
+                    userId: '${sessionScope.user.userId}',
+                    newIsDefault: currentIsDefault === 'true' ? '0' : '1'
                 };
-                reader.readAsDataURL(file);
+
+                for (const key in inputs) {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    input.value = inputs[key];
+                    form.appendChild(input);
+                }
+
+                document.body.appendChild(form);
+                form.submit();
             }
 
-            // Vehicle edit functions
-            function showEditForm(vehicleId) {
-                document.getElementById('editForm_' + vehicleId).style.display = 'block';
+            function previewEditImage(input, previewId, containerId) {
+                const container = document.getElementById(containerId);
+                const preview = document.getElementById(previewId);
+
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        preview.src = e.target.result;
+                        container.style.display = 'block';
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                } else {
+                    container.style.display = 'none';
+                }
             }
 
-            function hideEditForm(vehicleId) {
-                document.getElementById('editForm_' + vehicleId).style.display = 'none';
+            function toggleEditPreviewVisibility() {
+                const frontFile = document.getElementById('editCccdFrontImage').files[0];
+                const backFile = document.getElementById('editCccdBackImage').files[0];
+                const preview = document.getElementById('cccdEditPreview');
+
+                if (frontFile || backFile) {
+                    preview.style.display = 'block';
+                } else {
+                    preview.style.display = 'none';
+                }
+            }
+
+            // Function to show the image modal
+            function showImageModal(imageSrc, title) {
+                document.getElementById('fullImage').src = imageSrc;
+                document.getElementById('imageTitle').textContent = title;
+                openModal('imageViewModal');
             }
         </script>
     </body>

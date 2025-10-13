@@ -85,14 +85,14 @@ public class UserDAO {
 
             if (rs.next()) {
                 // Allow password login even if the account is also linked with social providers
-                System.out.println("✅ Login successful: " + email);
+                System.out.println("✅ Login successful: - UserDAO.java:88" + email);
                 return mapResultSetToUser(rs);
             } else {
-                System.out.println("❌ Login failed: " + email);
+                System.out.println("❌ Login failed: - UserDAO.java:91" + email);
             }
 
         } catch (SQLException e) {
-            System.out.println("❌ Login error: " + e.getMessage());
+            System.out.println("❌ Login error: - UserDAO.java:95" + e.getMessage());
             e.printStackTrace();
             throw new Exception("Database error during login", e);
         }
@@ -101,9 +101,9 @@ public class UserDAO {
     }
 
     public User findOrCreateSocialUser(String socialId, String email, String fullName, String avatarUrl) throws Exception {
-        System.out.println("👤 Processing social login for user: " + fullName);
-        System.out.println("[DEBUG] SocialId: " + socialId + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
-        System.out.println("[CHECK UNICODE] FullName from Google: " + fullName);
+        System.out.println("👤 Processing social login for user: - UserDAO.java:104" + fullName);
+        System.out.println("[DEBUG] SocialId: - UserDAO.java:105" + socialId + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
+        System.out.println("[CHECK UNICODE] FullName from Google: - UserDAO.java:106" + fullName);
         // First, check if user exists by social ID
         String checkBySocialSql = "SELECT * FROM Users WHERE GoogleId = ?";
 
@@ -151,10 +151,11 @@ public class UserDAO {
             }
 
             // Insert new user (nếu chưa tồn tại Email)
-            String tempPhone = "SOCIAL" + System.currentTimeMillis();
+//            String tempPhone = "SOCIAL" + System.currentTimeMillis();
             insertPs.setNString(1, fullName); // Sử dụng setNString cho Unicode
             insertPs.setString(2, email);
-            insertPs.setString(3, tempPhone);
+//            insertPs.setString(3, tempPhone);
+            insertPs.setString(3, null);
             insertPs.setString(4, socialId);
             insertPs.setNString(5, avatarUrl);
 
@@ -164,27 +165,27 @@ public class UserDAO {
                 if (generatedKeys.next()) {
                     User insertedUser = getUserById(generatedKeys.getString(1));
                     if (insertedUser != null) {
-                        System.out.println("[SUCCESS] Inserted user: " + insertedUser.getFullName());
+                        System.out.println("[SUCCESS] Inserted user: - UserDAO.java:168" + insertedUser.getFullName());
                         return insertedUser;
                     } else {
-                        System.out.println("[ERROR] Inserted user not found by ID!");
+                        System.out.println("[ERROR] Inserted user not found by ID! - UserDAO.java:171");
                         // fallback: try get by email
                         User fallbackUser = getUserByEmail(email);
                         if (fallbackUser != null) {
-                            System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
+                            System.out.println("[FALLBACK] Found user by email: - UserDAO.java:175" + fallbackUser.getFullName());
                         }
                         return fallbackUser;
                     }
                 } else {
-                    System.out.println("[ERROR] No generated key after insert!");
+                    System.out.println("[ERROR] No generated key after insert! - UserDAO.java:180");
                     User fallbackUser = getUserByEmail(email);
                     if (fallbackUser != null) {
-                        System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
+                        System.out.println("[FALLBACK] Found user by email: - UserDAO.java:183" + fallbackUser.getFullName());
                     }
                     return fallbackUser;
                 }
             } else {
-                System.out.println("[ERROR] Failed to insert social user. FullName: " + fullName + ", Email: " + email + ", SocialId: " + socialId);
+                System.out.println("[ERROR] Failed to insert social user. FullName: - UserDAO.java:188" + fullName + ", Email: " + email + ", SocialId: " + socialId);
                 return null;
             }
         } catch (SQLException e) {
@@ -288,11 +289,11 @@ public class UserDAO {
             ps.setNString(2, userId);
 
             int result = ps.executeUpdate();
-            System.out.println("[DEBUG] UserDAO.updateUserAvatar: " + result + " rows affected");
+            System.out.println("[DEBUG] UserDAO.updateUserAvatar: - UserDAO.java:292" + result + " rows affected");
             return result > 0;
 
         } catch (SQLException e) {
-            System.err.println("[ERROR] UserDAO.updateUserAvatar: " + e.getMessage());
+            System.err.println("[ERROR] UserDAO.updateUserAvatar: - UserDAO.java:296" + e.getMessage());
             e.printStackTrace();
             return false;
         }
@@ -350,8 +351,8 @@ public class UserDAO {
         user.setAvatarUrl(rs.getNString("AvatarUrl"));
 
         user.setCccd(rs.getString("CCCD"));
-        user.setCccdFrontImage(rs.getNString("CccdFrontImage"));
-        user.setCccdBackImage(rs.getNString("CccdBackImage"));
+        user.setCccdFront(rs.getBytes("CccdFront"));
+        user.setCccdBack(rs.getBytes("CccdBack"));
 
         user.setCreatedAt(rs.getTimestamp("CreatedAt"));
         user.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
@@ -422,7 +423,7 @@ public class UserDAO {
     public java.util.List<User> getAllUsers() throws Exception {
         String sql = "SELECT * FROM Users";
         java.util.List<User> list = new java.util.ArrayList<>();
-        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 list.add(mapResultSetToUser(rs));
@@ -436,7 +437,7 @@ public class UserDAO {
 
     public boolean deleteUserById(String userId) throws Exception {
         String sql = "DELETE FROM Users WHERE UserId = ?";
-        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, userId);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -513,6 +514,25 @@ public class UserDAO {
                 }
             }
             throw new Exception("Error creating staff: " + e.getMessage(), e);
+        }
+    }
+
+    // Thêm method này vào UserDAO.java
+    public boolean updateUserCCCD(String userId, String cccd, byte[] frontImageData, byte[] backImageData) throws Exception {
+        String sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, cccd);
+            ps.setBytes(2, frontImageData);
+            ps.setBytes(3, backImageData);
+            ps.setString(4, userId);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.err.println("Error updating CCCD: " + e.getMessage());
+            throw new Exception("Error updating CCCD", e);
         }
     }
 }

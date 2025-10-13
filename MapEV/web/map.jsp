@@ -523,7 +523,18 @@
             }
 
             function addMarker(station, index) {
-                const stationData = {name: station.name || station.Name || ('Station ' + (index + 1)), address: station.address || station.Address || 'N/A', status: station.status || 'Unknown', serviceHours: station.serviceHours || '24/7', latitude: station.latitude || station.Latitude, longitude: station.longitude || station.Longitude, connectorSummary: station.connectorSummary || '0/0', connectors: station.connectors || [], image: station.imageUrl || station.image || ''};
+                const stationData = {
+                    stationId: station.stationId || station.StationId || '',
+                    name: station.name || station.Name || ('Station ' + (index + 1)), 
+                    address: station.address || station.Address || 'N/A', 
+                    status: station.status || 'Unknown', 
+                    serviceHours: station.serviceHours || '24/7', 
+                    latitude: station.latitude || station.Latitude, 
+                    longitude: station.longitude || station.Longitude, 
+                    connectorSummary: station.connectorSummary || '0/0', 
+                    connectors: station.connectors || [], 
+                    image: station.imageUrl || station.image || ''
+                };
                 let marker;
                 try {
                     const customIcon = L.icon({iconUrl: 'images/iconevmap.png', iconSize: [32, 32], iconAnchor: [16, 32]});
@@ -554,9 +565,21 @@
                 let connectorsHtml = '';
                 if (station.connectors && station.connectors.length > 0) {
                     station.connectors.forEach(conn => {
+                        console.log('Station status:', station.status);
                         const power = conn.maxPowerKW ? (' (' + conn.maxPowerKW + 'kW)') : '';
                         const price = conn.basePricePerKWH ? (conn.basePricePerKWH + ' VND/kWh') : 'N/A';
                         const level = conn.chargingLevel ? (' - ' + conn.chargingLevel) : '';
+                        
+//                        const isAvailable = conn.status && conn.status.toLowerCase() === 'available';
+//
+//                        const selectBtn = isAvailable
+//                            ? `<button 
+//                                class="select-btn" 
+//                                style="margin-top:8px;padding:6px 10px;border:none;background:#007bff;color:white;border-radius:6px;cursor:pointer;"
+//                                onclick="selectStation('${station.stationId}','${conn.poleId}','${conn.connectorId}')">
+//                                Chọn trạm
+//                              </button>`
+//                            : '';
                         
                         connectorsHtml += '<div style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;">' +
                             '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">' + 
@@ -566,6 +589,7 @@
                             '<div style="color:#666;margin-top:6px;">' + (conn.typeDescription || 'No description') + '</div>' +
                             '<div style="color:#666;margin-top:6px;">Price: ' + price + '</div>' +
                             (conn.position ? '<div style="color:#888;font-size:12px;margin-top:4px;">Position: ' + conn.position + '</div>' : '') +
+                           // selectBtn +
                             '</div>';
                     });
                 } else
@@ -584,7 +608,15 @@
                 document.getElementById('infoPanel').setAttribute('aria-hidden', 'false');
                 document.body.classList.add('info-open');
             }
-
+            
+//            function selectStation(stationId, poleId, connectorId) {
+//
+//                const selectedStation = { stationId, poleId, connectorId };
+//                localStorage.setItem('selectedStation', JSON.stringify(selectedStation));
+//                alert('Đã chọn trạm thành công!');
+//                console.log('Selected Station:', selectedStation);
+//            }
+//            
             function hideInfoPanel() {
                 document.getElementById('infoPanel').classList.remove('show');
                 document.getElementById('infoPanel').setAttribute('aria-hidden', 'true');
