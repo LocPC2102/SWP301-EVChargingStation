@@ -3,27 +3,29 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile.jsp</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dao/StationDAO.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/controllers/SelectStationController.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/controllers/StationController.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/dao/ConnectorDAO.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/src/java/utils/DBUtils.java</file>
-            <file>file:/D:/SWP301-EVChargingStation/MapEV/web/map.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/UpdateController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/ViewProfileController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/index.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/MainController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/VehicleController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile-manage-sidebar.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/admin.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/ViewChargingController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/users.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/incident.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/staff.jsp</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/dao/ChargingSessionDAO.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/dto/TransactionHistoryDTO.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/controllers/VehicleController.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/controllers/ChargingSessionController.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/dto/ChargingSessionDTO.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/utils/FacebookConfig.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/servlet/GoogleCallbackServlet.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/controllers/ViewProfileController.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/utils/EmailUtil.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.html</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile.jsp</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/dao/UserDAO.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/dao/StationDAO.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/web/dashboard.jsp</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/dao/VehicleDAO.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/web/WEB-INF/web.xml</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/dto/User.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/utils/DBUtils.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/src/java/dao/TransactionHistoryDAO.java</file>
+            <file>file:/D:/Ki5/SWP301-EVChargingStation/MapEV/web/verify-otp.jsp</file>
         </group>
     </open-files>
 </project-private>
