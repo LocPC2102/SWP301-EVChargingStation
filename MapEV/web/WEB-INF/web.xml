@@ -87,5 +87,5 @@
     <session-config>
         <session-timeout>30</session-timeout>
     </session-config>
-    <!-- https://mvnrepository.com/artifact/javax/javaee-endorsed-api -->
+    
 </web-app>
