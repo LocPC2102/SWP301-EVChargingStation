@@ -1,9 +1,9 @@
 package controllers;
 
 import dao.UserDAO;
-import dao.VehicleDAO; // Thêm import này
+import dao.VehicleDAO;
 import dto.User;
-import dto.Vehicle; // Thêm import này
+import dto.Vehicle;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -11,13 +11,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Base64; // Thêm import này
 import java.util.List;
 
 @WebServlet("/UserAdminController")
 public class UserAdminController extends HttpServlet {
 
     private UserDAO userDAO = new UserDAO();
-    private VehicleDAO vehicleDAO = new VehicleDAO(); // Thêm DAO của Vehicle
+    private VehicleDAO vehicleDAO = new VehicleDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -36,13 +38,28 @@ public class UserAdminController extends HttpServlet {
                 String userId = request.getParameter("userId");
                 if (userId != null && !userId.isEmpty()) {
                     // Lấy thông tin chi tiết của user được chọn
-                    User detailedUser = userDAO.getUserById(userId); // Bạn cần có method này trong UserDAO
+                    User detailedUser = userDAO.getUserById(userId);
                     // Lấy danh sách xe của user đó
                     List<Vehicle> userVehicles = vehicleDAO.getVehiclesByUserId(userId);
 
                     // Gửi cả 2 object này tới JSP
                     request.setAttribute("detailedUser", detailedUser);
                     request.setAttribute("userVehicles", userVehicles);
+
+                    // --- PHẦN ĐÃ SỬA: XỬ LÝ ẢNH CCCD ---
+                    if (detailedUser != null) {
+                        // Chuyển đổi ảnh mặt trước (nếu có) sang Base64
+                        if (detailedUser.getCccdFront() != null && detailedUser.getCccdFront().length > 0) {
+                            String cccdFrontBase64 = Base64.getEncoder().encodeToString(detailedUser.getCccdFront());
+                            request.setAttribute("cccdFrontBase64", cccdFrontBase64);
+                        }
+                        // Chuyển đổi ảnh mặt sau (nếu có) sang Base64
+                        if (detailedUser.getCccdBack() != null && detailedUser.getCccdBack().length > 0) {
+                            String cccdBackBase64 = Base64.getEncoder().encodeToString(detailedUser.getCccdBack());
+                            request.setAttribute("cccdBackBase64", cccdBackBase64);
+                        }
+                    }
+                    // --- KẾT THÚC PHẦN SỬA ---
                 }
             }
 
@@ -52,6 +69,7 @@ public class UserAdminController extends HttpServlet {
             request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp").forward(request, response);
 
         } catch (Exception e) {
+            log("Error in UserAdminController doGet: " + e.getMessage());
             throw new ServletException(e);
         }
     }
