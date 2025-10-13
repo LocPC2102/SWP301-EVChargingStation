@@ -19,195 +19,381 @@
         
         <!-- Dashboard-specific styles not in fe.css -->
         <style>
-            /* Enhanced battery animations */
-            @keyframes batteryShine {
-                0% { left: -100%; }
-                100% { left: 100%; }
+            /* Reset & Base */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
             }
-            
-            @keyframes progressFlow {
-                0% { left: -100%; }
-                100% { left: 100%; }
+
+            body {
+                font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                background-color: #f8f9fa;
+                color: #1f2937;
+                overflow-x: hidden;
             }
-            
-            @keyframes batteryPulse {
-                0%, 100% {
-                    opacity: 1;
-                    transform: scale(1);
-                }
-                50% {
-                    opacity: 0.8;
-                    transform: scale(1.02);
-                }
+
+            /* Emerald Icon Colors */
+            svg:not(.sticky-logo-img svg) {
+                color: #10b981;
             }
-            
-            @keyframes iconFloat {
-                0%, 100% { transform: translateY(0px); }
-                50% { transform: translateY(-6px); }
+
+            i[class^="bx"],
+            i[class*=" bx"] {
+                color: #10b981;
             }
-            
-            @keyframes iconGlow {
-                0%, 100% { transform: rotate(0deg); }
-                100% { transform: rotate(360deg); }
-            }
-            
-            @keyframes shimmer {
-                0% { left: -100%; }
-                100% { left: 100%; }
-            }
-            
-            /* Battery enhancements */
-            .battery-fill:not(.disconnected) {
-                animation: batteryPulse 2s infinite;
-            }
-            
-            .battery-fill::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: -100%;
+
+            /* App Container */
+            .app-container {
+                display: flex;
+                min-height: 100vh;
                 width: 100%;
-                height: 100%;
-                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-                animation: batteryShine 2s infinite;
             }
-            
-            /* Progress bar enhancements */
-            .progress-bar::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: -100%;
+
+            /* Main Content */
+            .main-content {
+                flex: 1;
+                margin-left: 256px;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            .container {
+                padding: 32px;
+                max-width: 1400px;
                 width: 100%;
-                height: 100%;
-                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-                animation: progressFlow 2s infinite;
+                margin: 0 auto;
             }
-            
-            .progress-bar::after {
+
+            /* Page Header */
+            .page-header {
+                margin-bottom: 32px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+                font-weight: 700;
+                color: #1f2937;
+                margin-bottom: 8px;
+            }
+
+            .page-header p {
+                font-size: 15px;
+                color: #6b7280;
+            }
+
+            /* Dashboard Cards */
+            .dashboard-content {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 24px;
+                margin-bottom: 32px;
+            }
+
+            .card {
+                background: white;
+                border-radius: 16px;
+                padding: 28px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                border: 1px solid #e5e7eb;
+                transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .card::before {
                 content: '';
                 position: absolute;
                 top: 0;
                 left: 0;
                 right: 0;
-                height: 50%;
-                background: linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.2));
-                border-radius: 12px 12px 0 0;
+                height: 3px;
+                background: linear-gradient(90deg, #10b981, #059669);
+                opacity: 0;
+                transition: opacity 0.3s ease;
             }
-            
-            /* Card icon enhancements */
+
+            .card:hover {
+                box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+                transform: translateY(-4px);
+            }
+
+            .card:hover::before {
+                opacity: 1;
+            }
+
             .card-icon {
-                animation: iconFloat 3s ease-in-out infinite;
+                width: 56px;
+                height: 56px;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                margin-bottom: 20px;
+                color: #ffffff;
+                background: linear-gradient(135deg, #10b981, #059669);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
             }
-            
-            .card-icon::before {
-                content: '';
-                position: absolute;
-                top: -2px;
-                left: -2px;
-                right: -2px;
-                bottom: -2px;
-                background: linear-gradient(45deg, #10b981, #34d399, #6ee7b7, #34d399, #10b981);
-                border-radius: 50%;
-                z-index: -1;
-                animation: iconGlow 2s linear infinite;
-                opacity: 0.7;
+
+            .card-icon i {
+                color: #ffffff;
+                font-size: 28px;
+                filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
             }
-            
-            .card:hover .card-icon {
-                animation-play-state: paused;
+
+            .card-title {
+                font-size: 14px;
+                color: #6b7280;
+                font-weight: 500;
+                margin-bottom: 12px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
             }
-            
-            /* Page header shimmer effect */
-            .page-header::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: -100%;
-                width: 100%;
-                height: 100%;
-                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-                animation: shimmer 2s infinite;
+
+            .card-value {
+                font-size: 36px;
+                font-weight: 700;
+                color: #1f2937;
+                margin-bottom: 8px;
+                line-height: 1.2;
             }
-            
-            /* Session info modal styles */
-            .session-info-modal {
-                max-width: 500px;
-                width: 90%;
+
+            .card-subtitle {
+                font-size: 14px;
+                color: #6b7280;
+                line-height: 1.6;
             }
-            
-            .session-info-modal h3 {
-                color: #10b981;
-                margin-bottom: 2rem;
-                font-size: 1.5rem;
-                text-align: center;
-                border-bottom: 2px solid #10b981;
-                padding-bottom: 1rem;
+
+            .card-subtitle.cost {
+                color: #059669;
+                font-weight: 500;
             }
-            
-            .session-summary {
+
+            /* Battery Card */
+            .battery-card {
                 display: flex;
                 flex-direction: column;
-                gap: 1rem;
-                margin-bottom: 2rem;
+                align-items: center;
+                text-align: center;
             }
-            
-            .summary-item {
+
+            .battery-icon {
+                width: 80px;
+                height: 40px;
+                border: 3px solid #10b981;
+                border-radius: 6px;
+                position: relative;
+                margin-bottom: 20px;
+                background: white;
+                overflow: hidden;
+            }
+
+            .battery-icon.disconnected {
+                border-color: #d1d5db;
+            }
+
+            .battery-fill {
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                background: linear-gradient(90deg, #10b981, #059669);
+                transition: width 0.5s ease;
+            }
+
+            .battery-fill.disconnected {
+                background: #e5e7eb;
+            }
+
+            .battery-tip {
+                position: absolute;
+                right: -8px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 6px;
+                height: 16px;
+                background: #10b981;
+                border-radius: 0 3px 3px 0;
+            }
+
+            .battery-tip.disconnected {
+                background: #d1d5db;
+            }
+
+            .card-value.disconnected {
+                color: #9ca3af;
+            }
+
+            /* Buttons */
+            .btn {
+                padding: 10px 24px;
+                border-radius: 10px;
+                border: none;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .btn:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+                transform: translateY(-2px);
+            }
+
+            .controls {
+                margin: 16px 0;
+            }
+
+            .time-info {
+                font-size: 13px;
+                color: #6b7280;
+                margin-top: 12px;
+                font-style: italic;
+            }
+
+            /* Charging Sessions */
+            .charging-sessions {
+                background: white;
+                border-radius: 16px;
+                padding: 28px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                border: 1px solid #e5e7eb;
+            }
+
+            .charging-sessions-header {
+                margin-bottom: 24px;
+            }
+
+            .charging-sessions-header h2 {
+                font-size: 20px;
+                font-weight: 600;
+                color: #1f2937;
+            }
+
+            .session-item {
+                padding: 20px;
+                background: #f9fafb;
+                border-radius: 12px;
+                margin-bottom: 16px;
+                transition: all 0.3s ease;
+                border: 1px solid #e5e7eb;
+            }
+
+            .session-item:hover {
+                background: #f3f4f6;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            }
+
+            .session-info {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                padding: 1rem;
-                background: linear-gradient(135deg, #f8fafc, #f1f5f9);
-                border-radius: 12px;
-                border-left: 4px solid #10b981;
-                transition: all 0.3s ease;
+                margin-bottom: 12px;
             }
-            
-            .summary-item:hover {
-                transform: translateX(4px);
-                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
-            }
-            
-            .summary-item.total-duration {
-                background: linear-gradient(135deg, #10b981, #34d399);
-                color: white;
+
+            .station-name {
+                font-size: 16px;
                 font-weight: 600;
-                border-left: 4px solid #059669;
+                color: #1f2937;
             }
-            
-            .summary-label {
+
+            .session-status {
+                font-size: 13px;
+                color: #059669;
+                background: #ecfdf5;
+                padding: 4px 12px;
+                border-radius: 20px;
                 font-weight: 500;
-                color: #374151;
-                font-size: 0.9rem;
             }
-            
-            .total-duration .summary-label {
-                color: white;
+
+            .progress-container {
+                width: 100%;
+                height: 8px;
+                background: #e5e7eb;
+                border-radius: 10px;
+                overflow: hidden;
+                margin-bottom: 8px;
             }
-            
-            .summary-value {
-                font-weight: 700;
-                color: #111827;
-                font-size: 1rem;
+
+            .progress-bar {
+                height: 100%;
+                background: linear-gradient(90deg, #10b981, #059669);
+                border-radius: 10px;
+                transition: width 0.5s ease;
+            }
+
+            .session-percentage {
                 text-align: right;
+                font-size: 14px;
+                font-weight: 600;
+                color: #059669;
             }
-            
-            .total-duration .summary-value {
+
+            .empty-state {
+                text-align: center;
+                padding: 60px 20px;
+                color: #9ca3af;
+            }
+
+            .empty-state p {
+                font-size: 16px;
+                font-weight: 500;
+                margin-bottom: 8px;
+            }
+
+            .empty-state small {
+                font-size: 14px;
+                color: #d1d5db;
+            }
+
+            /* Refresh Indicator - Static (no animation) */
+            .refresh-indicator {
+                position: fixed;
+                bottom: 24px;
+                right: 24px;
+                background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
+                padding: 12px 20px;
+                border-radius: 50px;
+                font-size: 13px;
+                font-weight: 500;
+                box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+                z-index: 999;
             }
-            
-            .modal-actions {
-                display: flex;
-                justify-content: center;
-                gap: 1rem;
-                margin-top: 1.5rem;
+
+            /* Responsive */
+            @media (max-width: 1024px) {
+                .main-content {
+                    margin-left: 0;
+                }
+                
+                .dashboard-content {
+                    grid-template-columns: 1fr;
+                }
             }
-            
-            /* QR Scanner specific styles */
-            #reader {
-                width: 600px !important;
-                height: 450px !important;
-                margin: 20px auto;
+
+            @media (max-width: 768px) {
+                .container {
+                    padding: 20px;
+                }
+
+                .page-header h1 {
+                    font-size: 22px;
+                }
+
+                .card-value {
+                    font-size: 28px;
+                }
             }
         </style>
     </head>
