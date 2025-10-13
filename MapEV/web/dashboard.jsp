@@ -5,8 +5,8 @@
     User user = (User) session.getAttribute("user");
 
     if (user == null) {
-        // Nếu chưa login thì quay lại login.jsp
-        response.sendRedirect("index.html");
+        // Nếu chưa login thì quay lại http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp
+        response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
         return;
     }
 

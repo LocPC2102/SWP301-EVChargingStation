@@ -992,123 +992,123 @@
 
         <script src="https://unpkg.com/html5-qrcode"></script>
         <script>
-                        let html5QrCode = null;
+            let html5QrCode = null;
 
-                        function parseQrDataCompact(qrText) {
-                            const parts = qrText.trim().split("|");
-                            if (parts.length < 3) {
-                                throw new Error("QR thiếu dữ liệu hoặc sai định dạng (cần 3 phần).");
-                            }
-                            return {
-                                stationId: parts[0].trim(),
-                                poleId: parts[1].trim(),
-                                connectorId: parts[2].trim()
-                            };
-                        }
+            function parseQrDataCompact(qrText) {
+                const parts = qrText.trim().split("|");
+                if (parts.length < 3) {
+                    throw new Error("QR thiếu dữ liệu hoặc sai định dạng (cần 3 phần).");
+                }
+                return {
+                    stationId: parts[0].trim(),
+                    poleId: parts[1].trim(),
+                    connectorId: parts[2].trim()
+                };
+            }
 
-                        function onScanSuccess(decodedText) {
-                            console.log("QR data:", decodedText);
-                            try {
-                                const data = parseQrDataCompact(decodedText);
-                                const {stationId, poleId, connectorId} = data;
-                                console.log("Data", stationId, poleId, connectorId);
-                                // Sau đó mới dừng camera và đóng modal
-                                if (html5QrCode) {
-                                    html5QrCode.stop().then(() => {
-                                        document.getElementById("qrModal").style.display = "none";
-                                        document.getElementById("reader").innerHTML = "";
-                                        console.log("Camera stopped successfully");
-                                        startQRChargingSession(stationId, poleId, connectorId);
-                                    }).catch(err => {
-                                        console.error("Không thể dừng quét:", err);
-                                        document.getElementById("qrModal").style.display = "none";
-                                    });
-                                }
-
-                            } catch (e) {
-                                alert("Mã QR không đúng định dạng:\n" + e.message + "\nNội dung: " + decodedText);
-                            }
-                        }
-
-                        function startQRChargingSession(stationId, poleId, connectorId) {
-                            console.log("Redirecting to servlet via form.submit()...");
-
-                            // 1. Tạo form ẩn
-                            const form = document.createElement("form");
-                            form.method = "POST";
-
-                            form.action = `ChargingSessionController`;
-
-                            // 2. Thêm các input ẩn
-                            const params = {
-                                action: 'startQRSession',
-                                stationId: stationId,
-                                poleId: poleId,
-                                connectorId: connectorId
-                            };
-
-                            for (const key in params) {
-                                const input = document.createElement("input");
-                                input.type = "hidden";
-                                input.name = key;
-                                input.value = params[key];
-                                form.appendChild(input);
-                            }
-
-                            // 3. Thêm form vào body và submit
-                            document.body.appendChild(form);
-                            form.submit();
-                        }
-
-                        function onScanError(errorMessage) {
-                            // Bỏ qua lỗi nhỏ
-                        }
-
-                        // Khi bấm nút "Quét QR"
-                        document.getElementById("startBtn").addEventListener("click", () => {
-                            console.log("Mở modal quét QR...");
-                            document.getElementById("qrModal").style.display = "flex";
-
-                            if (!html5QrCode) {
-                                html5QrCode = new Html5Qrcode("reader");
-                            }
-
-                            html5QrCode.start(
-                                    {facingMode: "environment"},
-                                    {
-                                        fps: 10,
-                                        qrbox: {width: 400, height: 400}
-                                    },
-                                    onScanSuccess,
-                                    onScanError
-                                    ).catch(err => {
-                                console.error("Lỗi khi bật camera:", err);
-                                alert("Không thể bật camera. Hãy kiểm tra quyền truy cập.");
-                            });
+            function onScanSuccess(decodedText) {
+                console.log("QR data:", decodedText);
+                try {
+                    const data = parseQrDataCompact(decodedText);
+                    const {stationId, poleId, connectorId} = data;
+                    console.log("Data", stationId, poleId, connectorId);
+                    // Sau đó mới dừng camera và đóng modal
+                    if (html5QrCode) {
+                        html5QrCode.stop().then(() => {
+                            document.getElementById("qrModal").style.display = "none";
+                            document.getElementById("reader").innerHTML = "";
+                            console.log("Camera stopped successfully");
+                            startQRChargingSession(stationId, poleId, connectorId);
+                        }).catch(err => {
+                            console.error("Không thể dừng quét:", err);
+                            document.getElementById("qrModal").style.display = "none";
                         });
+                    }
 
-                        // Khi bấm nút đóng (×)
-                        document.getElementById("closeModal").addEventListener("click", () => {
-                            if (html5QrCode) {
-                                html5QrCode.stop().then(() => {
-                                    document.getElementById("reader").innerHTML = "";
-                                    document.getElementById("qrModal").style.display = "none";
-                                });
-                            } else {
-                                document.getElementById("qrModal").style.display = "none";
-                            }
-                        });
+                } catch (e) {
+                    alert("Mã QR không đúng định dạng:\n" + e.message + "\nNội dung: " + decodedText);
+                }
+            }
 
-                        document.getElementById('stop-btn').onclick = () => openModal('sessionInfoModal');
-                        // Modal functions
-                        function openModal(modalId) {
-                            document.getElementById(modalId).style.display = 'block';
-                        }
+            function startQRChargingSession(stationId, poleId, connectorId) {
+                console.log("Redirecting to servlet via form.submit()...");
 
-                        function closeModal(modalId) {
-                            document.getElementById(modalId).style.display = 'none';
-                            clearErrors();
-                        }
+                // 1. Tạo form ẩn
+                const form = document.createElement("form");
+                form.method = "POST";
+
+                form.action = `ChargingSessionController`;
+
+                // 2. Thêm các input ẩn
+                const params = {
+                    action: 'startQRSession',
+                    stationId: stationId,
+                    poleId: poleId,
+                    connectorId: connectorId
+                };
+
+                for (const key in params) {
+                    const input = document.createElement("input");
+                    input.type = "hidden";
+                    input.name = key;
+                    input.value = params[key];
+                    form.appendChild(input);
+                }
+
+                // 3. Thêm form vào body và submit
+                document.body.appendChild(form);
+                form.submit();
+            }
+
+            function onScanError(errorMessage) {
+                // Bỏ qua lỗi nhỏ
+            }
+
+            // Khi bấm nút "Quét QR"
+            document.getElementById("startBtn").addEventListener("click", () => {
+                console.log("Mở modal quét QR...");
+                document.getElementById("qrModal").style.display = "flex";
+
+                if (!html5QrCode) {
+                    html5QrCode = new Html5Qrcode("reader");
+                }
+
+                html5QrCode.start(
+                        {facingMode: "environment"},
+                        {
+                            fps: 10,
+                            qrbox: {width: 400, height: 400}
+                        },
+                        onScanSuccess,
+                        onScanError
+                        ).catch(err => {
+                    console.error("Lỗi khi bật camera:", err);
+                    alert("Không thể bật camera. Hãy kiểm tra quyền truy cập.");
+                });
+            });
+
+            // Khi bấm nút đóng (×)
+            document.getElementById("closeModal").addEventListener("click", () => {
+                if (html5QrCode) {
+                    html5QrCode.stop().then(() => {
+                        document.getElementById("reader").innerHTML = "";
+                        document.getElementById("qrModal").style.display = "none";
+                    });
+                } else {
+                    document.getElementById("qrModal").style.display = "none";
+                }
+            });
+
+            document.getElementById('stop-btn').onclick = () => openModal('sessionInfoModal');
+            // Modal functions
+            function openModal(modalId) {
+                document.getElementById(modalId).style.display = 'block';
+            }
+
+            function closeModal(modalId) {
+                document.getElementById(modalId).style.display = 'none';
+                clearErrors();
+            }
         </script>
 
         <script>
@@ -1184,5 +1184,94 @@
             updateBatteryAndSessionInfo();
             setInterval(updateBatteryAndSessionInfo, 3000);
         </script>
+
+
+
+    <script>
+    function showLoadingAndRedirect(stationId, poleId, connectorId) {
+        // Show loading overlay
+        const overlay = document.createElement('div');
+        overlay.id = 'charging-overlay';
+        overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10000;';
+        
+        overlay.innerHTML = `
+            <div style="text-align:center;color:white;">
+                <div style="font-size:80px;margin-bottom:20px;animation:pulse 1.5s ease-in-out infinite;">⚡</div>
+                <div style="font-size:24px;font-weight:600;margin-bottom:10px;">Starting Charging Session</div>
+                <div style="font-size:14px;opacity:0.9;">Connecting to charging station...</div>
+                <div style="margin-top:20px;">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            <style>
+                @keyframes pulse {
+                    0%, 100% { transform: scale(1); opacity: 1; }
+                    50% { transform: scale(1.1); opacity: 0.8; }
+                }
+                .spinner {
+                    border: 4px solid rgba(255,255,255,0.3);
+                    border-top: 4px solid white;
+                    border-radius: 50%;
+                    width: 40px;
+                    height: 40px;
+                    animation: spin 1s linear infinite;
+                    margin: 0 auto;
+                }
+                @keyframes spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+            </style>
+        `;
+        
+        document.body.appendChild(overlay);
+
+        // Use AJAX to start session
+        const formData = new FormData();
+        formData.append('action', 'startQRSession');
+        formData.append('stationId', stationId);
+        formData.append('poleId', poleId);
+        formData.append('connectorId', connectorId);
+
+        fetch('ChargingSessionController', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (response.redirected) {
+                // Server sent redirect - follow it
+                console.log("[INFO] Redirecting to:", response.url);
+                window.location.href = response.url;
+            } else {
+                return response.text();
+            }
+        })
+        .then(text => {
+            if (text) {
+                // Handle error response
+                document.body.removeChild(overlay);
+                
+                // Check if it's a script response
+                if (text.includes('<script>')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = text;
+                    const scriptContent = tempDiv.querySelector('script');
+                    if (scriptContent) {
+                        eval(scriptContent.textContent);
+                    }
+                } else {
+                    alert('Error starting charging session');
+                    window.location.href = 'evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp';
+                }
+            }
+        })
+        .catch(error => {
+            console.error('[ERROR] AJAX error:', error);
+            document.body.removeChild(overlay);
+            alert('⚠ Connection error. Please try again.');
+            window.location.href = 'evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp';
+        });
+    }
+</script>
     </body>
 </html>

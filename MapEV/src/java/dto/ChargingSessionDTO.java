@@ -1,107 +1,129 @@
 package dto;
 
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
 import java.util.Random;
-import java.util.UUID;
-import java.util.Date;
 
 public class ChargingSessionDTO {
-
-    // Core session fields
+    // Core fields
     private String sessionId;
     private String userId;
     private String companyId;
     private String vehicleId;
     private String connectorId;
-    private float basePricePerkWh;
-    private float appliedPricePerkWh;
+    private String bookingId;
+    
+    // Pricing fields
+    private double basePricePerKWH;
+    private double appliedPricePerKWH;
     private String subscriptionId;
+    
+    // Session data
     private Timestamp startTime;
     private Timestamp endTime;
-    private float energyDeliveredkWh;
-    private float totalCost;
+    private double energyDeliveredKWH;
+    private double totalCost;
     private String status;
-    private String stationName;
+    
+    // Invoice fields
+    private String userInvoiceId;
+    private String companyInvoiceId;
     private Timestamp createdAt;
-
-    // Vehicle info
+    
+    // Display fields (for UI)
+    private String stationName;
+    private String poleName;
+    private String connectorType;
     private String vehicleName;
     private String licensePlate;
-    private float batteryCapacityKWH;
-    private float maxChargingPowerKW;
+    private double batteryCapacityKWH;
+    private double maxChargingPowerKW;
 
-    // Random initial SOC for each session
+    // Random generator for initial SOC
     private static final Random random = new Random();
 
-    // Constructors
+    // ===== CONSTRUCTORS =====
+    
     public ChargingSessionDTO() {
     }
 
-    // Constructor with all fields (tá»« ChargingSessionDTO)
+    // Constructor with core fields (updated to use double)
     public ChargingSessionDTO(String sessionId, String userId, String companyId, String vehicleId,
-            String connectorId, float basePricePerKWH,
-            float appliedPricePerKWH, String subscriptionId,
-            Timestamp startTime, Timestamp endTime, float energyDeliveredKWH,
-            float totalCost, String status, Timestamp createdAt) {
+            String connectorId, double basePricePerKWH, double appliedPricePerKWH, 
+            String subscriptionId, Timestamp startTime, Timestamp endTime, 
+            double energyDeliveredKWH, double totalCost, String status, Timestamp createdAt) {
         this.sessionId = sessionId;
         this.userId = userId;
         this.companyId = companyId;
         this.vehicleId = vehicleId;
         this.connectorId = connectorId;
-        this.basePricePerkWh = basePricePerKWH;
-        this.appliedPricePerkWh = appliedPricePerKWH;
+        this.basePricePerKWH = basePricePerKWH;
+        this.appliedPricePerKWH = appliedPricePerKWH;
         this.subscriptionId = subscriptionId;
         this.startTime = startTime;
         this.endTime = endTime;
-        this.energyDeliveredkWh = energyDeliveredKWH;
+        this.energyDeliveredKWH = energyDeliveredKWH;
         this.totalCost = totalCost;
         this.status = status;
         this.createdAt = createdAt;
     }
 
-    // Business logic methods
+    // ===== BUSINESS LOGIC METHODS =====
+    
+    /**
+     * Calculate charged percentage based on energy delivered vs battery capacity
+     */
     public double getChargedPercentage() {
-        if (batteryCapacityKWH <= 0 || energyDeliveredkWh <= 0) {
+        if (batteryCapacityKWH <= 0 || energyDeliveredKWH <= 0) {
             return 0;
         }
-        return Math.min((energyDeliveredkWh / batteryCapacityKWH) * 100, 100.0);
+        return Math.min((energyDeliveredKWH / batteryCapacityKWH) * 100, 100.0);
     }
 
+    /**
+     * Get formatted charged percentage string
+     */
     public String getChargedPercentageFormatted() {
         return String.format("%.0f%%", getChargedPercentage());
     }
 
+    /**
+     * Calculate current State of Charge (SOC)
+     * SOC = Initial SOC + Charged Percentage
+     */
     public double getCurrentSOC() {
         if (batteryCapacityKWH <= 0) {
             return 0;
         }
 
-        // Tính SOC dựa trên năng lượng thực tế đã sạc
-        double socFromEnergy = (energyDeliveredkWh / batteryCapacityKWH) * 100.0;
+        // Calculate SOC from delivered energy
+        double socFromEnergy = (energyDeliveredKWH / batteryCapacityKWH) * 100.0;
 
-        // SOC ban đầu cố định cho mỗi session (dựa trên sessionId để consistent)
+        // Get consistent initial SOC for this session
         double initialSOC = getInitialSOCForSession();
 
-        // SOC hiện tại = SOC ban đầu + SOC từ năng lượng đã sạc
+        // Current SOC = Initial SOC + charged amount
         double currentSOC = initialSOC + socFromEnergy;
 
         return Math.min(currentSOC, 100.0);
     }
 
-// Method để lấy SOC ban đầu nhất quán cho mỗi session
+    /**
+     * Get consistent initial SOC for each session (15-35%)
+     * Uses sessionId hash to ensure same initial SOC for same session
+     */
     private double getInitialSOCForSession() {
         if (sessionId == null) {
-            return 20.0; // Default
+            return 20.0; // Default initial SOC
         }
 
-        // Dùng hash của sessionId để tạo SOC ban đầu nhất quán (15-35%)
+        // Use hash of sessionId to generate consistent initial SOC (15-35%)
         int hash = Math.abs(sessionId.hashCode());
-        return 15.0 + (hash % 21); // 15-35%
+        return 15.0 + (hash % 21); // Range: 15-35%
     }
 
-    // Calculate estimated time remaining to full charge
+    /**
+     * Calculate estimated time remaining to full charge
+     */
     public String getEstimatedTimeRemaining() {
         if (startTime == null || batteryCapacityKWH <= 0 || maxChargingPowerKW <= 0) {
             return "-- minutes";
@@ -112,10 +134,10 @@ public class ChargingSessionDTO {
             return "Completed";
         }
         
-        // Tính dung lượng pin còn lại cần sạc
+        // Calculate remaining battery capacity to charge
         double remainingCapacity = batteryCapacityKWH * (100 - currentSOC) / 100;
         
-        // Tính thời gian còn lại dựa trên công suất sạc
+        // Calculate remaining time based on charging power
         double hoursRemaining = remainingCapacity / maxChargingPowerKW;
         int minutesRemaining = (int) (hoursRemaining * 60);
 
@@ -130,12 +152,29 @@ public class ChargingSessionDTO {
         }
     }
 
-    // Get random initial SOC (1-70%) for display when no session
-    public static double getRandomInitialSOC() {
-        return 1 + random.nextInt(70); // 1-70%
+    /**
+     * Get charging duration in human-readable format
+     */
+    public String getChargingDuration() {
+        if (startTime == null) {
+            return "0 minutes";
+        }
+
+        Timestamp currentTime = endTime != null ? endTime : new Timestamp(System.currentTimeMillis());
+        long durationMillis = currentTime.getTime() - startTime.getTime();
+        long durationMinutes = durationMillis / (1000 * 60);
+
+        if (durationMinutes < 60) {
+            return durationMinutes + " minutes";
+        } else {
+            long hours = durationMinutes / 60;
+            long minutes = durationMinutes % 60;
+            return hours + "h " + minutes + "m";
+        }
     }
 
-    // Getters and Setters
+    // ===== GETTERS & SETTERS =====
+    
     public String getSessionId() {
         return sessionId;
     }
@@ -176,20 +215,28 @@ public class ChargingSessionDTO {
         this.connectorId = connectorId;
     }
 
-    public float getBasePricePerkWh() {
-        return basePricePerkWh;
+    public String getBookingId() {
+        return bookingId;
     }
 
-    public void setBasePricePerkWh(float basePricePerkWh) {
-        this.basePricePerkWh = basePricePerkWh;
+    public void setBookingId(String bookingId) {
+        this.bookingId = bookingId;
     }
 
-    public float getAppliedPricePerkWh() {
-        return appliedPricePerkWh;
+    public double getBasePricePerKWH() {
+        return basePricePerKWH;
     }
 
-    public void setAppliedPricePerkWh(float appliedPricePerkWh) {
-        this.appliedPricePerkWh = appliedPricePerkWh;
+    public void setBasePricePerKWH(double basePricePerKWH) {
+        this.basePricePerKWH = basePricePerKWH;
+    }
+
+    public double getAppliedPricePerKWH() {
+        return appliedPricePerKWH;
+    }
+
+    public void setAppliedPricePerKWH(double appliedPricePerKWH) {
+        this.appliedPricePerKWH = appliedPricePerKWH;
     }
 
     public String getSubscriptionId() {
@@ -216,19 +263,28 @@ public class ChargingSessionDTO {
         this.endTime = endTime;
     }
 
-    public float getEnergyDeliveredkWh() {
-        return energyDeliveredkWh;
+    public double getEnergyDeliveredKWH() {
+        return energyDeliveredKWH;
     }
 
-    public void setEnergyDeliveredkWh(float energyDeliveredkWh) {
-        this.energyDeliveredkWh = energyDeliveredkWh;
+    public void setEnergyDeliveredKWH(double energyDeliveredKWH) {
+        this.energyDeliveredKWH = energyDeliveredKWH;
+    }
+    
+    // ✅ Backward compatibility (old naming convention)
+    public double getEnergyDeliveredkWh() {
+        return energyDeliveredKWH;
+    }
+    
+    public void setEnergyDeliveredkWh(double energyDeliveredkWh) {
+        this.energyDeliveredKWH = energyDeliveredkWh;
     }
 
-    public float getTotalCost() {
+    public double getTotalCost() {
         return totalCost;
     }
 
-    public void setTotalCost(float totalCost) {
+    public void setTotalCost(double totalCost) {
         this.totalCost = totalCost;
     }
 
@@ -240,12 +296,52 @@ public class ChargingSessionDTO {
         this.status = status;
     }
 
+    public String getUserInvoiceId() {
+        return userInvoiceId;
+    }
+
+    public void setUserInvoiceId(String userInvoiceId) {
+        this.userInvoiceId = userInvoiceId;
+    }
+
+    public String getCompanyInvoiceId() {
+        return companyInvoiceId;
+    }
+
+    public void setCompanyInvoiceId(String companyInvoiceId) {
+        this.companyInvoiceId = companyInvoiceId;
+    }
+
+    public Timestamp getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Timestamp createdAt) {
+        this.createdAt = createdAt;
+    }
+
     public String getStationName() {
-        return stationName != null ? stationName : "Station A";
+        return stationName;
     }
 
     public void setStationName(String stationName) {
         this.stationName = stationName;
+    }
+
+    public String getPoleName() {
+        return poleName;
+    }
+
+    public void setPoleName(String poleName) {
+        this.poleName = poleName;
+    }
+
+    public String getConnectorType() {
+        return connectorType;
+    }
+
+    public void setConnectorType(String connectorType) {
+        this.connectorType = connectorType;
     }
 
     public String getVehicleName() {
@@ -264,40 +360,19 @@ public class ChargingSessionDTO {
         this.licensePlate = licensePlate;
     }
 
-    public float getBatteryCapacityKWH() {
+    public double getBatteryCapacityKWH() {
         return batteryCapacityKWH;
     }
 
-    public void setBatteryCapacityKWH(float batteryCapacityKWH) {
+    public void setBatteryCapacityKWH(double batteryCapacityKWH) {
         this.batteryCapacityKWH = batteryCapacityKWH;
     }
 
-    public float getMaxChargingPowerKW() {
+    public double getMaxChargingPowerKW() {
         return maxChargingPowerKW;
     }
 
-    public void setMaxChargingPowerKW(float maxChargingPowerKW) {
+    public void setMaxChargingPowerKW(double maxChargingPowerKW) {
         this.maxChargingPowerKW = maxChargingPowerKW;
-    }
-
-    public Timestamp getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(Timestamp createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    @Override
-    public String toString() {
-        return "ChargingSession{"
-                + "sessionId='" + sessionId + '\''
-                + ", userId='" + userId + '\''
-                + ", vehicleId='" + vehicleId + '\''
-                + ", connectorId=" + connectorId
-                + ", status='" + status + '\''
-                + ", energyDelivered=" + energyDeliveredkWh
-                + ", totalCost=" + totalCost
-                + '}';
     }
 }

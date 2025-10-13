@@ -157,6 +157,10 @@ public class User {
         this.googleId = googleId;
     }
 
+    public String getFacebookId() {
+        return null; // Add this method for compatibility
+    }
+
     public String getAvatarUrl() {
         return avatarUrl;
     }

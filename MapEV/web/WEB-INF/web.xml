@@ -77,7 +77,6 @@
         <servlet-name>VehicleController</servlet-name>
         <url-pattern>/VehicleController</url-pattern>
     </servlet-mapping>
-    
     <!-- Welcome File -->
     <!--    <welcome-file-list>
         <welcome-file>index.html</welcome-file>
