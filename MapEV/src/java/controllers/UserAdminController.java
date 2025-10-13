@@ -1,5 +1,6 @@
 package controllers;
 
+import dao.AdminDAO;
 import dao.UserDAO;
 import dao.VehicleDAO;
 import dto.User;
@@ -75,27 +76,82 @@ public class UserAdminController extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        try {
-            String action = request.getParameter("action");
-            if ("deleteUser".equalsIgnoreCase(action)) {
-                String userId = request.getParameter("userId");
-                if (userId != null) {
-                    userDAO.deleteUserById(userId);
-                }
-            } else if ("updateUser".equalsIgnoreCase(action)) {
-                String userId = request.getParameter("userId");
-                String fullName = request.getParameter("fullName");
-                String email = request.getParameter("email");
-                String phone = request.getParameter("phone");
-                if (userId != null) {
-                    userDAO.updateUser(userId, fullName, email, phone);
-                }
+protected void doPost(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
+
+    String action = request.getParameter("action");
+    System.out.println("UserAdminController POST - Action: " + action);
+
+    try {
+        if ("updateUser".equals(action)) {
+            String userId = request.getParameter("userId");
+            String status = request.getParameter("status");
+
+            System.out.println("Updating user: " + userId + " with status: " + status);
+
+            AdminDAO adminDAO = new AdminDAO();
+            boolean success = adminDAO.updateUserStatus(userId, status);
+
+            if (success) {
+                System.out.println("✅ User status updated successfully");
+                request.setAttribute("SUCCESS", "User status updated successfully!");
+            } else {
+                System.out.println("❌ Failed to update user status");
+                request.setAttribute("error", "Failed to update user status.");
             }
-        } catch (Exception e) {
-            log("Error in UserAdminController doPost: " + e.getMessage());
+
+            // SỬA: Load lại users và forward về đúng view
+            UserDAO userDAO = new UserDAO();
+            List<User> users = userDAO.getAllUsers();
+            request.setAttribute("users", users);
+            request.setAttribute("view", "/evgrid-demo-admin/assets/users.jsp");  // ← SỬA ĐÂY
+            request.setAttribute("activePage", "users");  // ← SỬA ĐÂY
+
+            request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp")
+                    .forward(request, response);
+            return;
+
+        } else if ("deleteUser".equals(action)) {
+            String userId = request.getParameter("userId");
+            
+            AdminDAO adminDAO = new AdminDAO();
+            boolean success = adminDAO.deleteUserByAdmin(userId);
+            
+            if (success) {
+                request.setAttribute("SUCCESS", "User deleted successfully!");
+            } else {
+                request.setAttribute("error", "Failed to delete user.");
+            }
+            
+            // Load lại users
+            UserDAO userDAO = new UserDAO();
+            List<User> users = userDAO.getAllUsers();
+            request.setAttribute("users", users);
+            request.setAttribute("view", "/evgrid-demo-admin/assets/users.jsp");
+            request.setAttribute("activePage", "users");
+
+            request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp")
+                    .forward(request, response);
+            return;
         }
-        // Sau khi xử lý POST, redirect về trang danh sách để tránh submit lại form
-        response.sendRedirect(request.getContextPath() + "/UserAdminController?action=manageUsers");
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        request.setAttribute("error", "Error: " + e.getMessage());
+
+        // Load users cho error case
+        try {
+            UserDAO userDAO = new UserDAO();
+            List<User> users = userDAO.getAllUsers();
+            request.setAttribute("users", users);
+        } catch (Exception ex) {
+            // Ignore
+        }
+        
+        request.setAttribute("view", "/evgrid-demo-admin/assets/users.jsp");
+        request.setAttribute("activePage", "users");
+        request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp")
+                .forward(request, response);
     }
+}
 }

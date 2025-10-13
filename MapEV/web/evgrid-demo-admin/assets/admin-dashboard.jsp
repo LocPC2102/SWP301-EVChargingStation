@@ -140,6 +140,7 @@
 
                     <h3>User Details</h3>
                     <form id="userDetailForm" method="post" action="${pageContext.request.contextPath}/UserAdminController">
+                        <input type="hidden" name="action" value="updateUser">
                         <input type="hidden" name="userId" value="${detailedUser.userId}" />
                         <div style="display:flex; gap:12px; flex-direction:column;">
                             <%-- Các trường thông tin user giữ nguyên --%>
@@ -192,7 +193,7 @@
                                 <c:if test="${not empty cccdBackBase64}">
                                     <img src="data:image/jpeg;base64,${cccdBackBase64}" alt="CCCD Back" style="width: 100%; border: 1px solid #ddd; border-radius: 8px; max-width: 400px; display: block;" />
                                 </c:if>
-                                 <c:if test="${empty cccdBackBase64}">
+                                <c:if test="${empty cccdBackBase64}">
                                     <em>Chưa có ảnh</em>
                                 </c:if>
                             </div>
@@ -219,9 +220,9 @@
                             </div>
                         </div>
                         <div class="panel-actions" style="margin-top:14px;">
-                            <button type="submit" name="action" value="updateUser">Save changes</button>
+                            <button type="submit">Save changes</button>
                             <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers">Cancel</a>
-                            <button type="submit" name="action" value="deleteUser" style="margin-left:auto; background:#c33; color:#fff;" onclick="return confirm('Are you sure you want to delete this user?')">Delete User</button>
+                            <button type="submit" onclick="document.querySelector('input[name=action]').value='deleteUser'; return confirm('Are you sure you want to delete this user?')">Delete User</button>
                         </div>
                     </form>
                 </div>
