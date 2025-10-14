@@ -170,7 +170,7 @@
             }
             #userDetailPanel .detail-value input,
             #userDetailPanel .detail-value select {
-                width: 100%;
+                width: 90%;
                 padding: 8px 12px;
                 border: 1px solid #d1d5db;
                 border-radius: 6px;
@@ -260,15 +260,6 @@
                                 <label class="detail-label">Phone</label>
                                 <div class="detail-value"><input type="text" name="phone" value="${detailedUser.phoneNumber}" /></div>
 
-                            <%-- Ảnh mặt sau --%>
-                            <div style="margin-top: 15px;">
-                                <label>CCCD Mặt sau</label>
-                                <c:if test="${not empty cccdBackBase64}">
-                                    <img src="data:image/jpeg;base64,${cccdBackBase64}" alt="CCCD Back" style="width: 100%; border: 1px solid #ddd; border-radius: 8px; max-width: 400px; display: block;" />
-                                </c:if>
-                                <c:if test="${empty cccdBackBase64}">
-                                    <em>Chưa có ảnh</em>
-                                </c:if>
                                 <label class="detail-label">Status</label>
                                 <div class="detail-value">
                                     <select name="status">
@@ -333,15 +324,10 @@
                                 </div>
                             </details>
                         </div>
-                        <div class="panel-actions" style="margin-top:14px;">
-                            <button type="submit">Save changes</button>
-                            <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers">Cancel</a>
-                            <button type="submit" onclick="document.querySelector('input[name=action]').value='deleteUser'; return confirm('Are you sure you want to delete this user?')">Delete User</button>
-
                         <div class="panel-actions" style="margin-top:24px;">
                             <button type="submit" name="action" value="updateUser">Save changes</button>
                             <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers">Cancel</a>
-                            <button type="submit" name="action" value="deleteUser" style="margin-left:auto; background:#c33; color:#fff;" onclick="return confirm('Are you sure?')">Delete User</button>
+                            <button type="submit" name="action" value="deleteUser" style="background:#c33; color:#fff;" onclick="return confirm('Are you sure?')">Delete User</button>
                         </div>
                     </form>
                 </div>
