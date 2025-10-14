@@ -4,6 +4,7 @@ public class StaffDTO {
     private String staffId;
     private String userId;
     private String stationId;
+
     private String fullName;
     private Double salary;
     private Double cashHandledToday;

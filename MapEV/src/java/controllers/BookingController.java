@@ -1,0 +1,253 @@
+package controllers;
+
+import com.google.gson.Gson;
+import dao.BookingDAO;
+import dto.BookingDTO;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import java.io.IOException;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+
+@WebServlet("/BookingController")
+public class BookingController extends HttpServlet {
+
+    private BookingDAO bookingDAO = new BookingDAO();
+    private Gson gson = new Gson();
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        
+        String action = request.getParameter("action");
+        HttpSession session = request.getSession();
+        String userId = (String) session.getAttribute("userId");
+        
+        if (userId == null) {
+            writeErrorResponse(response, "User not logged in");
+            return;
+        }
+        
+        try {
+            switch (action) {
+                case "create":
+                    handleCreateBooking(request, response, userId);
+                    break;
+                case "cancel":
+                    handleCancelBooking(request, response, userId);
+                    break;
+                case "confirm":
+                    handleConfirmBooking(request, response, userId);
+                    break;
+                case "complete":
+                    handleCompleteSession(request, response, userId);
+                    break;
+                case "expireOld":  // ✅ NEW: Manual trigger to expire old bookings
+                    handleExpireOldBookings(request, response);
+                    break;
+                default:
+                    writeErrorResponse(response, "Invalid action");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            writeErrorResponse(response, e.getMessage());
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        
+        String action = request.getParameter("action");
+        HttpSession session = request.getSession();
+        String userId = (String) session.getAttribute("userId");
+        
+        if (userId == null) {
+            writeErrorResponse(response, "User not logged in");
+            return;
+        }
+        
+        try {
+            switch (action) {
+                case "getUserBookings":
+                    handleGetUserBookings(request, response, userId);
+                    break;
+                case "getStationBookings":
+                    handleGetStationBookings(request, response, userId);
+                    break;
+                case "checkUserBooking":
+                    handleCheckUserBooking(request, response, userId);
+                    break;
+                case "getExpiredBookings":  // ✅ NEW: Get expired bookings
+                    handleGetExpiredBookings(request, response, userId);
+                    break;
+                default:
+                    writeErrorResponse(response, "Invalid action");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            writeErrorResponse(response, e.getMessage());
+        }
+    }
+
+    private void handleCreateBooking(HttpServletRequest request, HttpServletResponse response, String userId) 
+            throws Exception, IOException {
+        
+        String connectorId = request.getParameter("connectorId");
+        
+        if (connectorId == null || connectorId.trim().isEmpty()) {
+            writeErrorResponse(response, "Connector ID is required");
+            return;
+        }
+        
+        // Set booking time: now to 30 minutes later
+        Date startTime = new Date();
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(startTime);
+        cal.add(Calendar.MINUTE, 30);
+        Date endTime = cal.getTime();
+        
+        boolean success = bookingDAO.createBooking(userId, connectorId, startTime, endTime);
+        
+        if (success) {
+            writeSuccessResponse(response, "Booking created successfully");
+        } else {
+            writeErrorResponse(response, "Failed to create booking");
+        }
+    }
+
+    private void handleCancelBooking(HttpServletRequest request, HttpServletResponse response, String userId) 
+            throws Exception, IOException {
+        
+        String bookingId = request.getParameter("bookingId");
+        
+        if (bookingId == null || bookingId.trim().isEmpty()) {
+            writeErrorResponse(response, "Booking ID is required");
+            return;
+        }
+        
+        boolean success = bookingDAO.cancelBooking(bookingId, userId);
+        
+        if (success) {
+            writeSuccessResponse(response, "Booking cancelled successfully");
+        } else {
+            writeErrorResponse(response, "Failed to cancel booking");
+        }
+    }
+
+    private void handleConfirmBooking(HttpServletRequest request, HttpServletResponse response, String userId) 
+            throws Exception, IOException {
+        
+        String bookingId = request.getParameter("bookingId");
+        
+        if (bookingId == null || bookingId.trim().isEmpty()) {
+            writeErrorResponse(response, "Booking ID is required");
+            return;
+        }
+        
+        boolean success = bookingDAO.confirmBookingAndUnlock(bookingId, userId);
+        
+        if (success) {
+            writeSuccessResponse(response, "Booking confirmed and connector unlocked");
+        } else {
+            writeErrorResponse(response, "Failed to confirm booking");
+        }
+    }
+
+    private void handleCompleteSession(HttpServletRequest request, HttpServletResponse response, String userId) 
+            throws Exception, IOException {
+        
+        String connectorId = request.getParameter("connectorId");
+        
+        if (connectorId == null || connectorId.trim().isEmpty()) {
+            writeErrorResponse(response, "Connector ID is required");
+            return;
+        }
+        
+        boolean success = bookingDAO.completeChargingSession(connectorId);
+        
+        if (success) {
+            writeSuccessResponse(response, "Charging session completed");
+        } else {
+            writeErrorResponse(response, "Failed to complete session");
+        }
+    }
+
+    private void handleGetUserBookings(HttpServletRequest request, HttpServletResponse response, String userId) 
+            throws Exception, IOException {
+        
+        List<BookingDTO> bookings = bookingDAO.getUserBookings(userId);
+        response.getWriter().write(gson.toJson(bookings));
+    }
+
+    private void handleGetStationBookings(HttpServletRequest request, HttpServletResponse response, String userId) 
+            throws Exception, IOException {
+        
+        String stationId = request.getParameter("stationId");
+        
+        if (stationId == null || stationId.trim().isEmpty()) {
+            writeErrorResponse(response, "Station ID is required");
+            return;
+        }
+        
+        List<BookingDTO> bookings = bookingDAO.getActiveBookingsForStation(stationId);
+        response.getWriter().write(gson.toJson(bookings));
+    }
+
+    private void handleCheckUserBooking(HttpServletRequest request, HttpServletResponse response, String userId) 
+            throws Exception, IOException {
+        
+        String connectorId = request.getParameter("connectorId");
+        
+        if (connectorId == null || connectorId.trim().isEmpty()) {
+            writeErrorResponse(response, "Connector ID is required");
+            return;
+        }
+        
+        BookingDTO booking = bookingDAO.getUserActiveBookingForConnector(userId, connectorId);
+        response.getWriter().write(gson.toJson(booking));
+    }
+
+    private void writeSuccessResponse(HttpServletResponse response, String message) throws IOException {
+        String json = "{\"success\": true, \"message\": \"" + escapeJson(message) + "\"}";
+        response.getWriter().write(json);
+    }
+
+    private void writeErrorResponse(HttpServletResponse response, String message) throws IOException {
+        String json = "{\"success\": false, \"message\": \"" + escapeJson(message) + "\"}";
+        response.getWriter().write(json);
+    }
+
+    private String escapeJson(String text) {
+        if (text == null) return "";
+        return text.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r");
+    }
+    
+    private void handleExpireOldBookings(HttpServletRequest request, HttpServletResponse response) 
+            throws Exception, IOException {
+        
+        int expiredCount = bookingDAO.expireOldBookings();
+        writeSuccessResponse(response, "Expired " + expiredCount + " old bookings");
+    }
+
+    /**
+     * ✅ NEW: Get user's expired bookings
+     */
+    private void handleGetExpiredBookings(HttpServletRequest request, HttpServletResponse response, String userId) 
+            throws Exception, IOException {
+        
+        List<BookingDTO> bookings = bookingDAO.getExpiredBookings(userId);
+        response.getWriter().write(gson.toJson(bookings));
+    }
+}
