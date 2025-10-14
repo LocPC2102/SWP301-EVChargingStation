@@ -3,13 +3,12 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/web/WEB-INF/web.xml</file>
-            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html</file>
-            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile-manage-sidebar.jsp</file>
-            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/src/java/dao/UserDAO.java</file>
-            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/src/java/job/BookingExpirationJob.java</file>
+            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/nbproject/private/private.xml</file>
+            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/src/java/controllers/BookingController.java</file>
+            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/src/java/controllers/UpdateController.java</file>
+            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/booking-history.jsp</file>
             <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp</file>
-            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/src/java/controllers/ViewCCCD.java</file>
+            <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/nbproject/private/private.properties</file>
             <file>file:/C:/Users/phoen/SWP301-EVChargingStation/MapEV/src/java/dto/User.java</file>
         </group>
     </open-files>

@@ -1,5 +1,3 @@
-<!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\build\web\evgrid-demo.pbminfotech.com\html-demo\booking-history.jsp -->
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
@@ -29,15 +27,18 @@
             color: #333;
         }
         
+        /* ===== FIX: Match sidebar width from profile-manage-sidebar.jsp ===== */
         .app-container {
             display: flex;
             min-height: 100vh;
         }
         
-        /* ===== MAIN CONTENT ===== */
+        /* ===== MAIN CONTENT - ADD LEFT MARGIN FOR SIDEBAR ===== */
         .main-content {
             flex: 1;
+            margin-left: 256px; /* ✅ Match sidebar width */
             padding: 32px;
+            width: calc(100% - 256px);
         }
         
         .content-wrapper {
@@ -84,7 +85,7 @@
             padding: 20px;
             margin-bottom: 16px;
             background: #f9fafb;
-            border-left: 5px solid #198754;
+            border-left: 5px solid #10b981;
             transition: all 0.2s;
         }
         
@@ -112,32 +113,37 @@
         }
         
         .booking-status {
-            padding: 4px 12px;
-            border-radius: 16px;
+            padding: 6px 14px;
+            border-radius: 20px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
             text-transform: capitalize;
         }
         
         .status-active { 
-            background: #dbeafe;
-            color: #1e40af;
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            color: #059669;
+            border: 1px solid #10b981;
         }
         .status-confirmed { 
             background: #fef3c7;
             color: #92400e;
+            border: 1px solid #fbbf24;
         }
         .status-completed { 
             background: #d1fae5;
             color: #065f46;
+            border: 1px solid #10b981;
         }
         .status-cancelled { 
             background: #fee2e2;
             color: #991b1b;
+            border: 1px solid #ef4444;
         }
         .status-expired { 
             background: #fff3cd;
             color: #856404;
+            border: 1px solid #ffc107;
         }
         
         .booking-details {
@@ -154,16 +160,18 @@
         
         .detail-label {
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
             color: #6b7280;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         
         .detail-value {
-            font-size: 14px;
+            font-size: 15px;
             color: #111827;
             font-weight: 500;
         }
@@ -177,12 +185,12 @@
         }
         
         .action-btn {
-            padding: 8px 16px;
+            padding: 10px 20px;
             border: none;
             border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -190,12 +198,13 @@
         }
         
         .btn-cancel {
-            background: #991b1b;
+            background: #dc2626;
             color: white;
         }
         
         .btn-cancel:hover {
-            background: #7f1d1d;
+            background: #b91c1c;
+            transform: scale(1.02);
         }
         
         /* ===== EMPTY STATE ===== */
@@ -228,16 +237,16 @@
         }
         
         .empty-text a {
-            color: #2563eb;
+            color: #10b981;
             text-decoration: none;
-            font-weight: 500;
-            border-bottom: 1px solid #2563eb;
+            font-weight: 600;
+            border-bottom: 2px solid #10b981;
             transition: all 0.2s;
         }
         
         .empty-text a:hover {
-            color: #1e40af;
-            border-bottom-color: #1e40af;
+            color: #059669;
+            border-bottom-color: #059669;
         }
         
         /* ===== SUCCESS/ERROR MESSAGES ===== */
@@ -245,26 +254,42 @@
             background: #d1fae5;
             border: 1px solid #a7f3d0;
             color: #065f46;
-            padding: 12px 16px;
-            border-radius: 8px;
+            padding: 14px 18px;
+            border-radius: 10px;
             margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
         }
 
         .error-msg {
             background: #fee2e2;
             border: 1px solid #fca5a5;
             color: #991b1b;
-            padding: 12px 16px;
-            border-radius: 8px;
+            padding: 14px 18px;
+            border-radius: 10px;
             margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
         }
         
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .app-container {
-                flex-direction: column;
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 24px;
             }
             
+            .booking-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
             .main-content {
                 padding: 20px;
             }
@@ -288,6 +313,7 @@
 <body>
     <div class="app-container">
         <!-- Sidebar -->
+        <c:set var="activePage" value="bookings" scope="request"/>
         <%@ include file="profile-manage-sidebar.jsp" %>
 
         <!-- Main Content -->
@@ -296,17 +322,31 @@
                 
                 <!-- Success/Error Messages -->
                 <c:if test="${not empty error}">
-                    <div class="error-msg">${error}</div>
+                    <div class="error-msg">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        ${error}
+                    </div>
                 </c:if>
                 <c:if test="${not empty SUCCESS}">
-                    <div class="success-msg">${SUCCESS}</div>
+                    <div class="success-msg">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                        ${SUCCESS}
+                    </div>
+                    <c:remove var="SUCCESS" scope="session"/>
                 </c:if>
 
                 <!-- Page Header -->
                 <div class="page-header">
                     <h1>
-                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
                         </svg>
                         Booking History
                     </h1>
@@ -321,8 +361,8 @@
                                 <div class="booking-card">
                                     <div class="booking-header">
                                         <div class="booking-id">
-                                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                                                <path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+                                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                             </svg>
                                             Booking #${booking.bookingId.substring(0, 8).toUpperCase()}
                                         </div>
@@ -334,8 +374,9 @@
                                     <div class="booking-details">
                                         <div class="detail-item">
                                             <span class="detail-label">
-                                                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                                    <circle cx="12" cy="10" r="3"/>
                                                 </svg>
                                                 Station
                                             </span>
@@ -343,8 +384,9 @@
                                         </div>
                                         <div class="detail-item">
                                             <span class="detail-label">
-                                                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/>
+                                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <rect x="3" y="8" width="18" height="12" rx="2"/>
+                                                    <path d="M7 8V6a3 3 0 0 1 6 0v2"/>
                                                 </svg>
                                                 Pole
                                             </span>
@@ -352,8 +394,8 @@
                                         </div>
                                         <div class="detail-item">
                                             <span class="detail-label">
-                                                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M13 0L9 7h4v17l4-7h-4V0z"/>
+                                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                                                 </svg>
                                                 Connector Type
                                             </span>
@@ -361,8 +403,8 @@
                                         </div>
                                         <div class="detail-item">
                                             <span class="detail-label">
-                                                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M15.5 1h-8C6.12 1 5 2.12 5 3.5v17C5 21.88 6.12 23 7.5 23h8c1.38 0 2.5-1.12 2.5-2.5v-17C18 2.12 16.88 1 15.5 1z"/>
+                                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
                                                 </svg>
                                                 Power Rating
                                             </span>
@@ -370,9 +412,9 @@
                                         </div>
                                         <div class="detail-item">
                                             <span class="detail-label">
-                                                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+                                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                                     <circle cx="12" cy="12" r="10"/>
-                                                    <polyline points="12,6 12,12 16,14"/>
+                                                    <polyline points="12 6 12 12 16 14"/>
                                                 </svg>
                                                 Start Time
                                             </span>
@@ -382,9 +424,9 @@
                                         </div>
                                         <div class="detail-item">
                                             <span class="detail-label">
-                                                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+                                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                                     <circle cx="12" cy="12" r="10"/>
-                                                    <polyline points="12,6 12,12 16,14"/>
+                                                    <polyline points="12 6 12 12 16 14"/>
                                                 </svg>
                                                 End Time
                                             </span>
@@ -394,12 +436,13 @@
                                         </div>
                                         <div class="detail-item">
                                             <span class="detail-label">
-                                                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
                                                 </svg>
                                                 Booking Fee
                                             </span>
-                                            <span class="detail-value" style="color: #065f46; font-weight: 600;">
+                                            <span class="detail-value" style="color: #10b981; font-weight: 600;">
                                                 <fmt:formatNumber value="${booking.bookingFee}" pattern="#,###" /> VND
                                             </span>
                                         </div>
@@ -408,7 +451,7 @@
                                     <c:if test="${booking.status == 'Active'}">
                                         <div class="booking-actions">
                                             <button class="action-btn btn-cancel" onclick="cancelBooking('${booking.bookingId}')">
-                                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                                     <line x1="18" y1="6" x2="6" y2="18"/>
                                                     <line x1="6" y1="6" x2="18" y2="18"/>
                                                 </svg>
@@ -421,7 +464,7 @@
                         </c:when>
                         <c:otherwise>
                             <div class="no-bookings">
-                                <div class="empty-icon">📱</div>
+                                <div class="empty-icon">📅</div>
                                 <h2 class="empty-title">No Bookings Yet</h2>
                                 <p class="empty-text">
                                     You haven't made any bookings yet.<br>
@@ -442,7 +485,7 @@
     
     <script>
         function cancelBooking(bookingId) {
-            if (confirm('Are you sure you want to cancel this booking?\n\nYour booking fee (15,000 VND) will be lost.')) {
+            if (confirm('⚠️ Are you sure you want to cancel this booking?\n\nYour booking fee (15,000 VND) will be lost.')) {
                 fetch('${pageContext.request.contextPath}/BookingController', {
                     method: 'POST',
                     headers: {
@@ -453,15 +496,15 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        alert('Booking cancelled successfully!');
+                        alert('✅ Booking cancelled successfully!');
                         location.reload();
                     } else {
-                        alert('Cancellation failed: ' + data.message);
+                        alert('❌ Cancellation failed: ' + data.message);
                     }
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    alert('An error occurred while cancelling your booking.');
+                    alert('❌ An error occurred while cancelling your booking.');
                 });
             }
         }
