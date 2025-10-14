@@ -917,6 +917,9 @@
                                                     <c:when test="${sessionScope.user.status == 'REJECTED'}">
                                                         CCCD has been rejected. You need to upload CCCD again.
                                                     </c:when>
+                                                    <c:when test="${sessionScope.user.status == 'REJECTED'}">
+                                                        CCCD is being reviewed by admin.
+                                                    </c:when>
                                                     <c:otherwise>
                                                         Waiting for verification
                                                     </c:otherwise>

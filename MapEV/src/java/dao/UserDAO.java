@@ -8,6 +8,8 @@ import utils.DBUtils;
 import java.sql.*;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserDAO {
 
@@ -534,5 +536,137 @@ public class UserDAO {
             System.err.println("Error updating CCCD: " + e.getMessage());
             throw new Exception("Error updating CCCD", e);
         }
+    }
+// Thêm vào UserDAO.java
+
+    /**
+     * Update CCCD with automatic status change detection
+     */
+    public boolean updateUserCCCDWithStatusCheck(String userId, String cccd, byte[] frontImageData, byte[] backImageData) throws Exception {
+
+        // Get current CCCD to check for changes
+        boolean cccdChanged = detectCCCDChanges(userId, cccd, frontImageData, backImageData);
+
+        // Update CCCD and set status if changed
+        String sql;
+        if (cccdChanged) {
+            sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, Status = 'PENDING', UpdatedAt = GETDATE() WHERE UserId = ?";
+            System.out.println("🔄 CCCD changed detected - setting status to PENDING for user: " + userId);
+        } else {
+            sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
+            System.out.println("ℹ️ No CCCD changes detected for user: " + userId);
+        }
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, cccd);
+            ps.setBytes(2, frontImageData);
+            ps.setBytes(3, backImageData);
+            ps.setString(4, userId);
+
+            int result = ps.executeUpdate();
+
+            if (result > 0 && cccdChanged) {
+                System.out.println("✅ User " + userId + " CCCD updated and status set to PENDING");
+            }
+
+            return result > 0;
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error updating CCCD: " + e.getMessage());
+            throw new Exception("Error updating CCCD", e);
+        }
+    }
+
+    /**
+     * Check if CCCD data has changed
+     */
+    private boolean detectCCCDChanges(String userId, String newCccd, byte[] newFrontImage, byte[] newBackImage) throws Exception {
+        String sql = "SELECT CCCD, CccdFront, CccdBack FROM Users WHERE UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+
+            try ( ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    String currentCccd = rs.getString("CCCD");
+                    byte[] currentFront = rs.getBytes("CccdFront");
+                    byte[] currentBack = rs.getBytes("CccdBack");
+
+                    // Check CCCD number change
+                    boolean numberChanged = false;
+                    if (currentCccd == null && newCccd != null && !newCccd.trim().isEmpty()) {
+                        numberChanged = true;
+                        System.out.println("🔄 CCCD number added: null → " + newCccd);
+                    } else if (currentCccd != null && !currentCccd.equals(newCccd)) {
+                        numberChanged = true;
+                        System.out.println("🔄 CCCD number changed: " + currentCccd + " → " + newCccd);
+                    }
+
+                    // Check image changes
+                    boolean frontImageChanged = false;
+                    boolean backImageChanged = false;
+
+                    if (newFrontImage != null && newFrontImage.length > 0) {
+                        if (currentFront == null || !java.util.Arrays.equals(currentFront, newFrontImage)) {
+                            frontImageChanged = true;
+                            System.out.println("🔄 CCCD front image changed");
+                        }
+                    }
+
+                    if (newBackImage != null && newBackImage.length > 0) {
+                        if (currentBack == null || !java.util.Arrays.equals(currentBack, newBackImage)) {
+                            backImageChanged = true;
+                            System.out.println("🔄 CCCD back image changed");
+                        }
+                    }
+
+                    boolean changed = numberChanged || frontImageChanged || backImageChanged;
+                    System.out.println("🔍 CCCD change detection result: " + changed);
+                    return changed;
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error checking CCCD changes: " + e.getMessage());
+            throw new Exception("Error checking CCCD changes", e);
+        }
+
+        return false; // If user not found, assume no change
+    }
+
+    /**
+     * Get CCCD status message for UI
+     */
+    public String getCCCDStatusMessage(String userId) throws Exception {
+        String sql = "SELECT Status, UpdatedAt FROM Users WHERE UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+
+            try ( ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    String status = rs.getString("Status");
+
+                    switch (status) {
+                        case "PENDING":
+                            return "CCCD is being reviewed by admin.";
+                        case "ACTIVE":
+                            return "CCCD has been verified.";
+                        case "REJECTED":
+                            return "CCCD was rejected. Please upload again.";
+                        default:
+                            return "";
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error getting CCCD status: " + e.getMessage());
+        }
+
+        return "";
     }
 }

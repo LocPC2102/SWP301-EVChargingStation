@@ -141,10 +141,12 @@ public class UpdateController extends HttpServlet {
             System.out.println("[DEBUG] Update result: " + updated);
 
             boolean cccdUpdated = false;
+            String cccdStatusMessage = "";
+
             if (cccdNumber != null && !cccdNumber.trim().isEmpty()) {
                 System.out.println("[DEBUG] Updating CCCD information...");
 
-                // Handle CCCD images
+                // Handle CCCD images - Keep existing if no new upload
                 byte[] frontImageData = loginUser.getCccdFront(); // Keep existing
                 byte[] backImageData = loginUser.getCccdBack();   // Keep existing
 
@@ -158,8 +160,12 @@ public class UpdateController extends HttpServlet {
                     System.out.println("[DEBUG] New back image uploaded, size: " + backImageData.length);
                 }
 
-                cccdUpdated = dao.updateUserCCCD(userId, cccdNumber.trim(), frontImageData, backImageData);
+                cccdUpdated = dao.updateUserCCCDWithStatusCheck(userId, cccdNumber.trim(), frontImageData, backImageData);
                 System.out.println("[DEBUG] CCCD update result: " + cccdUpdated);
+
+                if (cccdUpdated) {
+                    cccdStatusMessage = dao.getCCCDStatusMessage(userId);
+                }
             }
 
             if (updated || cccdUpdated) {
@@ -171,24 +177,25 @@ public class UpdateController extends HttpServlet {
                 loginUser.setPhoneNumber(phone);
 
                 if (cccdUpdated) {
-                    // Reload user để lấy CCCD data mới
+                    // Reload user để lấy CCCD data và status mới
                     User updatedUser = dao.getUserById(userId);
                     if (updatedUser != null) {
                         loginUser = updatedUser;
                     }
                 }
                 session.setAttribute("user", loginUser);
+
                 String successMessage = "Cập nhật thông tin thành công!";
                 if (cccdUpdated) {
-                    successMessage += " Thông tin CCCD đã được cập nhật.";
-
-                    request.setAttribute("SUCCESS", "Cập nhật thông tin thành công!");
-                    request.getRequestDispatcher("ViewProfileController").forward(request, response);
-                } else {
-                    System.out.println("[ERROR] Update failed - no rows affected");
-                    request.setAttribute("error", "Không thể cập nhật thông tin. Có thể UserId không tồn tại hoặc không có thay đổi nào.");
-                    request.getRequestDispatcher("ViewProfileController").forward(request, response);
+                    successMessage += " " + cccdStatusMessage;
                 }
+
+                request.setAttribute("SUCCESS", successMessage);
+                request.getRequestDispatcher("ViewProfileController").forward(request, response);
+            } else {
+                System.out.println("[ERROR] Update failed - no rows affected");
+                request.setAttribute("error", "Không thể cập nhật thông tin. Có thể UserId không tồn tại hoặc không có thay đổi nào.");
+                request.getRequestDispatcher("ViewProfileController").forward(request, response);
             }
 
         } catch (Exception e) {

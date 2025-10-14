@@ -28,6 +28,22 @@ public class AdminDAO {
             throw new Exception("Error updating user status", e);
         }
     }
+    
+    public boolean updateUser(String userId, String fullName, String email, String phone,String status) throws Exception {
+        String sql = "UPDATE Users SET FullName = ?, Email = ?, PhoneNumber = ?, Status = ? WHERE UserId = ?";
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, fullName);
+            ps.setString(2, email);
+            ps.setString(3, phone);
+            ps.setString(4, status);
+            ps.setString(5, userId);
+
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error updating user", e);
+        }
+    }
 
     // Thêm vào AdminDAO.java
     public boolean deleteUserByAdmin(String userId) throws Exception {

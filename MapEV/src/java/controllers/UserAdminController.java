@@ -85,18 +85,21 @@ protected void doPost(HttpServletRequest request, HttpServletResponse response)
     try {
         if ("updateUser".equals(action)) {
             String userId = request.getParameter("userId");
+            String fullName = request.getParameter("fullName");
+            String email = request.getParameter("email");
+            String phone = request.getParameter("phone");
             String status = request.getParameter("status");
 
             System.out.println("Updating user: " + userId + " with status: " + status);
 
             AdminDAO adminDAO = new AdminDAO();
-            boolean success = adminDAO.updateUserStatus(userId, status);
+            boolean success = adminDAO.updateUser(userId, fullName, email, phone, status);
 
             if (success) {
-                System.out.println("✅ User status updated successfully");
+                System.out.println("User status updated successfully");
                 request.setAttribute("SUCCESS", "User status updated successfully!");
             } else {
-                System.out.println("❌ Failed to update user status");
+                System.out.println("Failed to update user status");
                 request.setAttribute("error", "Failed to update user status.");
             }
 
