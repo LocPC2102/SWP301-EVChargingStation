@@ -133,17 +133,16 @@
         </div>
         <%-- Chỉ hiển thị panel này khi controller đã gửi dữ liệu detailedUser --%>
         <c:if test="${not empty detailedUser}">
-            <div id="userDetailModal" style="display: block;"> <%-- Mở sẵn panel --%>
-                <div id="userDetailPanel" class="open" aria-hidden="false"> <%-- Thêm class 'open' để panel trượt ra --%>
+            <div id="userDetailModal" style="display: block;">
+                <div id="userDetailPanel" class="open" aria-hidden="false">
 
-                    <%-- Nút đóng bây giờ là một link quay về trang danh sách --%>
                     <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers" id="detail_close_top" style="float:right; background:transparent; border:0; font-size:22px; line-height:1; text-decoration: none; color: #333; cursor: pointer;">&times;</a>
 
                     <h3>User Details</h3>
                     <form id="userDetailForm" method="post" action="${pageContext.request.contextPath}/UserAdminController">
                         <input type="hidden" name="userId" value="${detailedUser.userId}" />
-
                         <div style="display:flex; gap:12px; flex-direction:column;">
+                            <%-- Các trường thông tin user giữ nguyên --%>
                             <div>
                                 <label>Full name</label>
                                 <input type="text" name="fullName" value="${detailedUser.fullName}" style="width:100%" />
@@ -159,17 +158,50 @@
                             <div>
                                 <label>Status</label>
                                 <select name="status" style="width:100%">
+                                    <option value="PENDING" ${detailedUser.status == 'PENDING' ? 'selected' : ''}>PENDING</option>
                                     <option value="ACTIVE" ${detailedUser.status == 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
+                                    <option value="REJECTED" ${detailedUser.status == 'REJECTED' ? 'selected' : ''}>REJECTED</option> <%-- THÊM MỚI --%>
                                     <option value="INACTIVE" ${detailedUser.status == 'INACTIVE' ? 'selected' : ''}>INACTIVE</option>
                                     <option value="BANNED" ${detailedUser.status == 'BANNED' ? 'selected' : ''}>BANNED</option>
                                 </select>
                             </div>
 
                             <hr />
+
+                            <%-- SỬA LẠI BỐ CỤC HIỂN THỊ CCCD TẠI ĐÂY --%>
+                            <h4 style="margin:8px 0 6px 0;">CCCD Information</h4>
+                            <div>
+                                <label>Số CCCD</label>
+                                <input type="text" value="${detailedUser.cccd}" readonly style="width:100%; background:#f3f4f6;" />
+                            </div>
+
+                            <%-- Ảnh mặt trước --%>
+                            <div style="margin-top: 15px;">
+                                <label>CCCD Mặt trước</label>
+                                <c:if test="${not empty cccdFrontBase64}">
+                                    <img src="data:image/jpeg;base64,${cccdFrontBase64}" alt="CCCD Front" style="width: 100%; border: 1px solid #ddd; border-radius: 8px; max-width: 400px; display: block;" />
+                                </c:if>
+                                <c:if test="${empty cccdFrontBase64}">
+                                    <em>Chưa có ảnh</em>
+                                </c:if>
+                            </div>
+
+                            <%-- Ảnh mặt sau --%>
+                            <div style="margin-top: 15px;">
+                                <label>CCCD Mặt sau</label>
+                                <c:if test="${not empty cccdBackBase64}">
+                                    <img src="data:image/jpeg;base64,${cccdBackBase64}" alt="CCCD Back" style="width: 100%; border: 1px solid #ddd; border-radius: 8px; max-width: 400px; display: block;" />
+                                </c:if>
+                                 <c:if test="${empty cccdBackBase64}">
+                                    <em>Chưa có ảnh</em>
+                                </c:if>
+                            </div>
+                            <%-- KẾT THÚC PHẦN SỬA --%>
+
+                            <hr />
                             <h4 style="margin:8px 0 6px 0;">Vehicles</h4>
                             <div id="vehicleList" style="border:1px solid #eee; padding:8px; max-height:200px; overflow:auto; background:#fafafa;">
-
-                                <%-- HIỂN THỊ DANH SÁCH XE BẰNG JSTL --%>
+                                <%-- ... JSTL hiển thị vehicle giữ nguyên ... --%>
                                 <c:choose>
                                     <c:when test="${not empty userVehicles}">
                                         <ul style="list-style:none;padding:0;margin:0;">
@@ -184,13 +216,10 @@
                                         <em>No vehicles found for this user.</em>
                                     </c:otherwise>
                                 </c:choose>
-
                             </div>
-                            <%-- Xóa div vehicleDetail vì không cần nữa --%>
                         </div>
                         <div class="panel-actions" style="margin-top:14px;">
                             <button type="submit" name="action" value="updateUser">Save changes</button>
-                            <%-- Nút cancel cũng là link quay về --%>
                             <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers">Cancel</a>
                             <button type="submit" name="action" value="deleteUser" style="margin-left:auto; background:#c33; color:#fff;" onclick="return confirm('Are you sure you want to delete this user?')">Delete User</button>
                         </div>

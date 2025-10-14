@@ -35,6 +35,10 @@ public class MainController extends HttpServlet {
                 url = MAP_PAGE;   // chuyển đến map.jsp
             } else if ("updateUserInfo".equalsIgnoreCase(action)) {
                 url = "UpdateController";
+            }else if ("viewProfile".equalsIgnoreCase(action)) {
+                url = "ViewProfileController";
+            } else if ("updateProfile".equalsIgnoreCase(action)) {
+                url = "UpdateController"; // Sử dụng UpdateController có sẵn 
             } // -------------- Vehicles related actions ---------------
             else if ("addVehicle".equalsIgnoreCase(action)) {
                 url = "VehicleController";

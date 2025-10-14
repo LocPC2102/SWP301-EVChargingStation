@@ -22,8 +22,8 @@ public class User {
     private String avatarUrl;
 
     private String cccd;
-    private String cccdFrontImage;
-    private String cccdBackImage;
+    private byte[] cccdFront;
+    private byte[] cccdBack;
 
     private Date createdAt;
     private Date updatedAt;
@@ -31,7 +31,7 @@ public class User {
     public User() {
     }
 
-    public User(String userId, String fullName, String email, String phoneNumber, String passwordHash, String role, String status, String companyId, double totalKWhConsumed, double lifetimeSpending, double walletBalance, String googleId, String avatarUrl, String cccd, String cccdFrontImage, String cccdBackImage, Date createdAt, Date updatedAt) {
+    public User(String userId, String fullName, String email, String phoneNumber, String passwordHash, String role, String status, String companyId, double totalKWhConsumed, double lifetimeSpending, double walletBalance, String googleId, String avatarUrl, String cccd, byte[] cccdFront, byte[] cccdBack, Date createdAt, Date updatedAt) {
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
@@ -46,11 +46,13 @@ public class User {
         this.googleId = googleId;
         this.avatarUrl = avatarUrl;
         this.cccd = cccd;
-        this.cccdFrontImage = cccdFrontImage;
-        this.cccdBackImage = cccdBackImage;
+        this.cccdFront = cccdFront;
+        this.cccdBack = cccdBack;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
+
+    
 
     public User(String email, String passwordHash, String fullName, String phoneNumber) {
         this.email = email;
@@ -177,20 +179,20 @@ public class User {
         this.cccd = cccd;
     }
 
-    public String getCccdFrontImage() {
-        return cccdFrontImage;
+    public byte[] getCccdFront() {
+        return cccdFront;
     }
 
-    public void setCccdFrontImage(String cccdFrontImage) {
-        this.cccdFrontImage = cccdFrontImage;
+    public void setCccdFront(byte[] cccdFront) {
+        this.cccdFront = cccdFront;
     }
 
-    public String getCccdBackImage() {
-        return cccdBackImage;
+    public byte[] getCccdBack() {
+        return cccdBack;
     }
 
-    public void setCccdBackImage(String cccdBackImage) {
-        this.cccdBackImage = cccdBackImage;
+    public void setCccdBack(byte[] cccdBack) {
+        this.cccdBack = cccdBack;
     }
 
     public Date getCreatedAt() {

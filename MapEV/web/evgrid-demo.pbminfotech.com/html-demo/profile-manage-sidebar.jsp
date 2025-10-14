@@ -8,67 +8,90 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <style>
-    .logo-img,
-    .sticky-logo-img {
-        width: 140px;         
-        height: auto;       
-        display: block;    
-        margin: 0 auto 24px;
-    }
     /* Sidebar Styles */
     .sidebar {
         width: 256px;
         background: white;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border-right: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        z-index: 1000;
     }
 
     .sidebar-content {
-        padding: 24px;
+        flex: 1;
+        padding: 24px 16px;
+        overflow-y: auto;
     }
 
-    .sidebar h2 {
-        font-size: 20px;
-        font-weight: 600;
+    .sidebar-content .sticky-logo-img {
+        width: 140px;
+        height: auto;
         margin-bottom: 32px;
-        color: #374151;
+        display: block;
     }
 
     .nav-menu {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 6px;
     }
 
     .nav-item {
-        width: 100%;
-        padding: 12px;
-        border: none;
-        border-radius: 8px;
-        background: transparent;
-        color: #374151;
-        cursor: pointer;
-        text-align: left;
         display: flex;
         align-items: center;
         gap: 12px;
-        font-size: 14px;
-        transition: all 0.2s;
+        padding: 12px 16px;
+        border-radius: 10px;
+        color: #374151;
         text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        cursor: pointer;
     }
 
     .nav-item:hover {
-        background: #f3f4f6;
+        background-color: #f3f4f6;
+        color: #1f2937;
+        transform: translateX(4px);
     }
 
     .nav-item.active {
-        background: #111827;
-        color: white;
+        background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        color: #059669;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
     }
 
     .nav-icon {
         width: 20px;
         height: 20px;
+        stroke-width: 2;
         flex-shrink: 0;
+        color: #10b981;
+        stroke: #10b981;
+    }
+
+    .nav-item.active .nav-icon {
+        color: #059669;
+        stroke: #059669;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
+        }
     }
 </style>
 
@@ -80,26 +103,27 @@
         <nav class="nav-menu">
             <a href="${pageContext.request.contextPath}/ViewChargingController" class="nav-item ${activePage == 'charging' ? 'active' : ''}">
                 <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
                 </svg>
                 Dashboard
             </a>
 
             <a href="${pageContext.request.contextPath}/ViewProfileController" class="nav-item ${activePage == 'profile' ? 'active' : ''}">
                 <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
                 </svg>
                 Profile
             </a>    
 
             <a href="${pageContext.request.contextPath}/ViewTransactionController" class="nav-item ${activePage == 'history' ? 'active' : ''}">
                 <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
+                    <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
                 </svg>
-                Transaction History
+                Transaction-History
             </a>
+
 
             <a href="${pageContext.request.contextPath}/ViewBookingHistoryController" class="nav-item ${activePage == 'bookings' ? 'active' : ''}">
                 <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -108,7 +132,7 @@
                 Bookings
             </a>
 
+
         </nav>
     </div>
 </div>
-
