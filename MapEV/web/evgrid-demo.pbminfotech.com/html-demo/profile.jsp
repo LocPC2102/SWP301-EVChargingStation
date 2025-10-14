@@ -1173,7 +1173,22 @@
                                     <div style="display: flex; align-items: center; gap: 20px; padding: 20px; background: #f9fafb; border-radius: 12px;">
                                         <div style="flex: 1;">
                                             <h4 style="margin: 0 0 8px 0; color: #111827;">CCCD Number: ${sessionScope.user.cccd}</h4>
-                                            <p style="margin: 0; color: #6b7280; font-size: 14px;">Your identity has not been verified.</p>
+                                            <p style="margin: 0; color: #6b7280; font-size: 14px;">
+                                                <c:choose>
+                                                    <c:when test="${sessionScope.user.status == 'ACTIVE'}">
+                                                        CCCD has been verified
+                                                    </c:when>
+                                                    <c:when test="${sessionScope.user.status == 'REJECTED'}">
+                                                        CCCD has been rejected. You need to upload CCCD again.
+                                                    </c:when>
+                                                    <c:when test="${sessionScope.user.status == 'REJECTED'}">
+                                                        CCCD is being reviewed by admin.
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        Waiting for verification
+                                                    </c:otherwise>
+                                                </c:choose>
+                                            </p>
                                         </div>
                                         <div style="display: flex; gap: 12px;">
                                             <c:if test="${sessionScope.user.cccdFront != null}">
@@ -1587,6 +1602,61 @@
                 document.getElementById('fullImage').src = imageSrc;
                 document.getElementById('imageTitle').textContent = title;
                 openModal('imageViewModal');
+            }
+            function validateProfileForm() {
+                clearErrors();
+
+                const fullName = document.getElementById('editFullName').value.trim();
+                const email = document.getElementById('editEmail').value.trim();
+                const phone = document.getElementById('editPhoneNumber').value.trim();
+                const cccdNumber = document.getElementById('editCccdNumber').value.trim();
+                const frontImage = document.getElementById('editCccdFrontImage').files[0];
+                const backImage = document.getElementById('editCccdBackImage').files[0];
+
+                let isValid = true;
+
+                // Basic validation
+                if (!fullName) {
+                    showError('fullNameError', 'Please enter your full name.');
+                    isValid = false;
+                }
+
+                if (!phone) {
+                    showError('phoneError', 'Please enter your phone number.');
+                    isValid = false;
+                } else if (!/^0\d{9}$/.test(phone)) {
+                    showError('phoneError', 'Phone number must have 10 digits and start with 0.');
+                    isValid = false;
+                }
+
+                // CCCD validation
+                if (cccdNumber && !/^\d{12}$/.test(cccdNumber)) {
+                    alert('CCCD number must be exactly 12 digits or leave empty');
+                    return false;
+                }
+
+                // File validation
+                if (frontImage || backImage) {
+                    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+
+                    if (frontImage && !allowedTypes.includes(frontImage.type)) {
+                        alert('CCCD front image must be JPG, JPEG, or PNG');
+                        return false;
+                    }
+
+                    if (backImage && !allowedTypes.includes(backImage.type)) {
+                        alert('CCCD back image must be JPG, JPEG, or PNG');
+                        return false;
+                    }
+
+                    const maxSize = 10 * 1024 * 1024; // 10MB
+                    if ((frontImage && frontImage.size > maxSize) || (backImage && backImage.size > maxSize)) {
+                        alert('File size must not exceed 10MB');
+                        return false;
+                    }
+                }
+
+                return isValid;
             }
 
             // ===== AVATAR UPLOAD FUNCTIONS =====
