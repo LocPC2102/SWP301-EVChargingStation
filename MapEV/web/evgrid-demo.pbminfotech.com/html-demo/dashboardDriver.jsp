@@ -854,8 +854,8 @@
                 <div class="container">
                     <!-- Page Header -->
                     <div class="page-header">
-                        <!--<h1>Dashboard EV Station</h1>-->
-                        <h1><c:out value="${activeSession.sessionId}"/></h1>
+                        <h1>Dashboard EV Station</h1>
+                        <!--<h1><c:out value="${activeSession.sessionId}"/></h1>-->
                         <p>Overview of your charging activities</p>
                     </div>
 
