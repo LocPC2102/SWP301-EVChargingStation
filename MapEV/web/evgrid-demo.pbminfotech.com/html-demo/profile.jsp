@@ -1,321 +1,406 @@
-<%-- Document : profile.jsp Created on : Oct 4, 2025, 6:46:00 PM Author : Dep Bo --%>
-
-<%@page contentType="text/html" pageEncoding="UTF-8" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <!DOCTYPE html>
 <html>
-
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
-              rel="stylesheet" />
-
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
         <title>User information</title>
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+        
+        <!-- Select2 for enhanced dropdowns -->
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        
         <style>
-            body {
-                font-family: "Segoe UI", sans-serif;
-                background: #f9f9f9;
+            /* Reset & Base */
+            * {
                 margin: 0;
                 padding: 0;
-                color: #333;
+                box-sizing: border-box;
             }
-
+            
+            body {
+                font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                background-color: #f8f9fa;
+                color: #1f2937;
+            }
+            
             .app-container {
                 display: flex;
                 min-height: 100vh;
+                width: 100%;
             }
-
-            /* Main Content */
+            
             .main-content {
                 flex: 1;
-                padding: 32px;
+                margin-left: 256px;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
             }
-
+            
             .content-wrapper {
-                max-width: 1152px;
+                padding: 32px;
+                max-width: 1400px;
+                width: 100%;
                 margin: 0 auto;
             }
-
+            
             /* Messages */
             .success-msg {
-                background: #d1fae5;
-                border: 1px solid #a7f3d0;
+                padding: 14px 18px;
+                border-radius: 10px;
+                margin-bottom: 20px;
+                font-size: 14px;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
                 color: #065f46;
-                padding: 12px 16px;
-                border-radius: 8px;
-                margin-bottom: 24px;
+                border-left: 4px solid #10b981;
             }
-
+            
             .error-msg {
-                background: #fee2e2;
-                border: 1px solid #fca5a5;
+                padding: 14px 18px;
+                border-radius: 10px;
+                margin-bottom: 20px;
+                font-size: 14px;
+                background: linear-gradient(135deg, #fee2e2, #fecaca);
                 color: #991b1b;
-                padding: 12px 16px;
-                border-radius: 8px;
-                margin-bottom: 24px;
+                border-left: 4px solid #ef4444;
             }
-
-            .error-text {
-                color: #dc2626;
-                font-size: 12px;
-                margin-top: 4px;
-            }
-
-            /* Profile Header Card */
+            
+            /* Profile Header */
             .profile-header {
                 background: white;
                 border-radius: 16px;
-                padding: 24px;
-                margin-bottom: 24px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                padding: 32px;
+                margin-bottom: 32px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                border: 1px solid #e5e7eb;
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
             }
-
+            
             .profile-info {
                 display: flex;
                 align-items: center;
-                gap: 20px;
+                gap: 24px;
             }
-
-            .avatar {
-                width: 80px;
-                height: 80px;
+            
+            .avatar-wrapper {
+                position: relative;
+                width: 88px;
+                height: 88px;
+                flex-shrink: 0;
+            }
+            
+            .avatar-wrapper img,
+            .avatar-wrapper svg {
+                width: 88px;
+                height: 88px;
                 border-radius: 50%;
                 object-fit: cover;
-                border: 3px solid #e5e7eb;
+                border: 4px solid #ecfdf5;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
             }
-
-            .user-details h2 {
-                margin: 0 0 4px 0;
-                font-size: 30px;
-                font-weight: 600;
-                color: #111827;
-            }
-
-            .user-role {
-                color: #6b7280;
-                font-size: 11px;
-                margin: 4px 0 8px 0;
-            }
-
-            .vip-badge {
-                background: linear-gradient(135deg, #f97316, #ea580c);
+            
+            .avatar-wrapper svg {
+                background: linear-gradient(135deg, #10b981, #059669);
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 color: white;
-                padding: 4px 12px;
-                border-radius: 16px;
-                font-size: 12px;
-                font-weight: 500;
-                display: inline-block;
-                margin-bottom: 8px;
+                padding: 20px;
             }
-
+            
+            .avatar-edit-btn {
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: #1f2937;
+                border: 3px solid white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(31, 41, 55, 0.3);
+            }
+            
+            .avatar-edit-btn:hover {
+                transform: scale(1.1);
+                background: #111827;
+                box-shadow: 0 4px 12px rgba(31, 41, 55, 0.5);
+            }
+            
+            .avatar-edit-btn i {
+                font-size: 14px;
+                color: white;
+            }
+            
+            .user-details h2 {
+                font-size: 26px;
+                font-weight: 700;
+                color: #1f2937;
+                margin-bottom: 6px;
+            }
+            
             .member-since {
                 display: flex;
                 align-items: center;
                 gap: 8px;
                 color: #6b7280;
                 font-size: 14px;
+                margin-top: 8px;
             }
-
+            
+            .member-since i {
+                flex-shrink: 0;
+                color: #10b981;
+            }
+            
             .edit-profile-btn {
-                background: #000;
-                color: white;
-                border: none;
-                padding: 12px 20px;
-                border-radius: 8px;
-                cursor: pointer;
-                font-size: 14px;
-                font-weight: 500;
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                transition: background 0.2s;
+                padding: 12px 24px;
+                background: #1f2937;
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
             }
-
+            
             .edit-profile-btn:hover {
-                background: #374151;
+                background: #111827;
+                box-shadow: 0 4px 12px rgba(31, 41, 55, 0.25);
+                transform: translateY(-2px);
             }
-
-            /* Stats Cards */
+            
+            .edit-profile-btn svg {
+                color: white;
+                stroke: white;
+            }
+            
+            /* Stats Grid */
             .stats-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
                 gap: 24px;
                 margin-bottom: 32px;
             }
-
+            
             .stat-card {
                 background: white;
                 border-radius: 16px;
-                padding: 24px;
+                padding: 28px;
                 text-align: center;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                border: 1px solid #e5e7eb;
+                transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             }
-
+            
+            .stat-card:hover {
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+                transform: translateY(-4px);
+            }
+            
             .stat-icon {
-                width: 48px;
-                height: 48px;
+                width: 56px;
+                height: 56px;
                 border-radius: 50%;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                margin: 0 auto 16px auto;
+                margin: 0 auto 16px;
                 font-size: 24px;
             }
-
-            .stat-icon.energy {
-                background: #fef3c7;
-                color: #d97706;
-            }
-
-            .stat-icon.sessions {
-                background: #dbeafe;
-                color: #2563eb;
-            }
-
+            
+            .stat-icon.energy,
+            .stat-icon.sessions,
             .stat-icon.time {
-                background: #e0e7ff;
-                color: #6366f1;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                color: #059669;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
             }
-
-            .stat-value {
-                font-size: 30px;
-                font-weight: 700;
-                color: #111827;
-                margin-bottom: 8px;
+            
+            .stat-icon svg {
+                color: inherit;
+                stroke: currentColor;
             }
-
+            
             .stat-label {
-                color: #6b7280;
                 font-size: 14px;
+                color: #6b7280;
+                font-weight: 500;
+                margin-bottom: 12px;
+                margin-top: 16px;
             }
-
+            
+            .stat-value {
+                font-size: 32px;
+                font-weight: 700;
+                color: #1f2937;
+                line-height: 1.2;
+            }
+            
             /* Vehicle Section */
             .vehicle-section {
                 background: white;
                 border-radius: 16px;
-                padding: 24px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                padding: 28px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                border: 1px solid #e5e7eb;
             }
-
+            
             .section-header {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 margin-bottom: 24px;
             }
-
+            
             .section-title {
                 font-size: 20px;
                 font-weight: 600;
-                color: #111827;
+                color: #1f2937;
                 margin: 0;
             }
-
+            
             .add-vehicle-btn {
-                background: #000;
-                border: 1px solid #d1d5db;
-                color: white;
-                padding: 8px 16px;
-                border-radius: 8px;
-                cursor: pointer;
-                font-size: 14px;
-                font-weight: 500;
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                transition: background 0.2s;
+                padding: 12px 24px;
+                background: #1f2937;
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
             }
-
+            
             .add-vehicle-btn:hover {
-                background: #374151;
+                background: #111827;
+                box-shadow: 0 4px 12px rgba(31, 41, 55, 0.25);
+                transform: translateY(-2px);
             }
-
-            /* Vehicle Cards */
+            
+            .add-vehicle-btn svg {
+                color: white;
+                stroke: white;
+            }
+            
             .vehicle-grid {
                 display: flex;
                 flex-direction: column;
                 gap: 16px;
             }
-
+            
             .vehicle-card {
-                border: 1px solid #e5e7eb;
-                border-radius: 12px;
-                padding: 20px;
                 display: flex;
                 align-items: center;
-                gap: 16px;
+                gap: 20px;
+                padding: 24px;
                 background: #f9fafb;
+                border: 1px solid #e5e7eb;
+                border-radius: 14px;
+                transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             }
-
+            
+            .vehicle-card:hover {
+                background: white;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+                transform: translateX(4px);
+            }
+            
             .vehicle-icon {
-                width: 56px;
-                height: 56px;
-                background: #e5e7eb;
-                border-radius: 8px;
+                width: 64px;
+                height: 64px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                border-radius: 12px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 24px;
-                color: #6b7280;
                 flex-shrink: 0;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
             }
-
+            
+            .vehicle-icon i {
+                font-size: 32px;
+                color: white;
+            }
+            
             .vehicle-info {
                 flex: 1;
             }
-
+            
             .vehicle-brand {
                 font-size: 18px;
-                font-weight: 600;
-                color: #111827;
+                font-weight: 700;
+                color: #1f2937;
                 margin: 0 0 4px 0;
             }
-
+            
             .vehicle-model {
                 font-size: 16px;
-                color: #111827;
-                margin: 0 0 8px 0;
+                color: #374151;
+                margin-bottom: 8px;
             }
-
+            
             .vehicle-details {
                 font-size: 14px;
                 color: #6b7280;
-                line-height: 1.4;
+                line-height: 1.6;
             }
-
+            
             .vehicle-actions {
                 display: flex;
                 align-items: center;
                 gap: 12px;
             }
-
+            
             .status-badge {
-                padding: 4px 12px;
-                border-radius: 16px;
+                padding: 6px 14px;
+                border-radius: 20px;
                 font-size: 12px;
-                font-weight: 500;
+                font-weight: 600;
+                letter-spacing: 0.3px;
             }
-
+            
             .status-badge.default {
-                background: #d1fae5;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
                 color: #065f46;
             }
-
+            
             .status-badge.non-default {
-                background: #fee2e2;
+                background: linear-gradient(135deg, #fee2e2, #fecaca);
                 color: #991b1b;
             }
+            
+            .status-badge.clickable-badge {
+                cursor: pointer;
+                transition: all 0.2s ease;
+                user-select: none;
+            }
 
+            .status-badge.clickable-badge:hover {
+                transform: scale(1.05);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            }
+            
             .action-btn {
                 width: 36px;
                 height: 36px;
@@ -327,226 +412,315 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                transition: all 0.2s;
+                transition: all 0.3s ease;
             }
-
+            
             .action-btn:hover {
-                background: #e5e7eb;
+                background: #f3f4f6;
+                color: #10b981;
             }
-
+            
+            .action-btn:hover svg {
+                color: #10b981;
+                stroke: #10b981;
+            }
+            
+            .action-btn svg {
+                color: #10b981;
+                stroke: #10b981;
+            }
+            
             .action-btn.delete:hover {
                 background: #fee2e2;
                 color: #dc2626;
             }
-
+            
+            .action-btn.delete:hover svg {
+                color: #dc2626;
+                stroke: #dc2626;
+            }
+            
+            .no-vehicles {
+                text-align: center;
+                font-style: italic;
+                color: #9ca3af;
+                padding: 60px 20px;
+                font-size: 16px;
+            }
+            
             /* Edit Form */
             .edit-vehicle-form {
                 display: none;
                 margin-top: 16px;
                 padding: 24px;
-                background: #f9fafb;
-                border-radius: 12px;
+                background: white;
                 border: 1px solid #e5e7eb;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             }
-
+            
             .form-grid {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
                 gap: 16px;
                 margin-bottom: 16px;
             }
-
+            
             .form-group {
                 display: flex;
                 flex-direction: column;
+                gap: 6px;
             }
-
+            
             .form-group label {
                 font-size: 14px;
                 font-weight: 500;
                 color: #374151;
-                margin-bottom: 8px;
             }
-
+            
             .form-group input,
             .form-group textarea {
-                padding: 12px;
+                padding: 10px 14px;
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
                 font-size: 14px;
-                transition: border-color 0.2s;
+                color: #1f2937;
+                transition: all 0.3s ease;
             }
-
+            
             .form-group input:focus,
             .form-group textarea:focus {
                 outline: none;
-                border-color: #3b82f6;
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
-
+            
             .form-actions {
                 display: flex;
                 gap: 12px;
+                margin-top: 16px;
             }
-
+            
             .btn-primary {
-                padding: 8px 16px;
-                background: #3b82f6;
+                padding: 10px 24px;
+                background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
                 border: none;
                 border-radius: 8px;
-                cursor: pointer;
                 font-size: 14px;
-                font-weight: 500;
-                transition: background 0.2s;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
             }
-
+            
             .btn-primary:hover {
-                background: #2563eb;
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
             }
-
+            
             .btn-secondary {
-                padding: 8px 16px;
-                background: #6b7280;
-                color: white;
-                border: none;
+                padding: 10px 24px;
+                background: white;
+                color: #6b7280;
+                border: 1px solid #d1d5db;
                 border-radius: 8px;
-                cursor: pointer;
                 font-size: 14px;
-                font-weight: 500;
-                transition: background 0.2s;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
             }
-
+            
             .btn-secondary:hover {
-                background: #4b5563;
+                background: #f9fafb;
+                color: #374151;
             }
-
-            /* Modal styles */
+            
+            /* Modal */
             .modal {
                 display: none;
                 position: fixed;
-                z-index: 1000;
+                z-index: 2000;
                 left: 0;
                 top: 0;
                 width: 100%;
                 height: 100%;
                 overflow: auto;
-                background-color: rgba(0, 0, 0, 0.6);
-                transition: opacity 0.3s ease;
+                background-color: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(4px);
             }
-
+            
             .modal-content {
                 background-color: white;
-                margin: 8% auto;
+                margin: 5% auto;
                 padding: 32px;
                 border-radius: 16px;
-                width: 448px;
-                max-width: 90%;
-                box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
-                position: relative;
+                width: 90%;
+                max-width: 500px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             }
-
+            
+            /* Wider modal for Add Vehicle */
+            #addVehicleModal .modal-content {
+                max-width: 700px;
+            }
+            
             .close-btn {
-                position: absolute;
-                top: 16px;
-                right: 24px;
-                font-size: 24px;
-                font-weight: bold;
                 color: #9ca3af;
+                float: right;
+                font-size: 28px;
+                font-weight: bold;
                 cursor: pointer;
-                transition: color 0.2s;
+                transition: color 0.3s ease;
+                line-height: 1;
             }
-
+            
             .close-btn:hover {
-                color: #6b7280;
+                color: #1f2937;
             }
-
+            
             .modal-content h3 {
-                margin: 0 0 20px 0;
-                font-size: 18px;
-                font-weight: 600;
+                font-size: 22px;
+                font-weight: 700;
+                color: #1f2937;
+                margin-bottom: 24px;
             }
-
+            
             .modal-form {
                 display: flex;
                 flex-direction: column;
                 gap: 16px;
             }
-
+            
+            /* Two column grid for Add Vehicle form */
+            #addVehicleForm {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+                column-gap: 20px;
+            }
+            
+            /* Full width items in Add Vehicle form - Supported Connectors & Vehicle Status */
+            #addVehicleForm > div:nth-child(9),
+            #addVehicleForm > div:nth-child(10),
+            #addVehicleForm > button {
+                grid-column: span 2;
+            }
+            
+            /* Form groups in Add Vehicle */
+            #addVehicleForm > div {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+            
+            /* Form inputs in Add Vehicle */
+            #addVehicleForm input,
+            #addVehicleForm select {
+                padding: 10px 14px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                font-size: 14px;
+                transition: all 0.3s ease;
+            }
+            
+            #addVehicleForm input:focus,
+            #addVehicleForm select:focus {
+                outline: none;
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+            
+            #addVehicleForm label {
+                font-size: 14px;
+                font-weight: 500;
+                color: #374151;
+            }
+            
+            /* Select2 styling in Add Vehicle form */
+            #addVehicleForm .select2-container {
+                width: 100% !important;
+            }
+            
+            #addVehicleForm .select2-container .select2-selection--multiple {
+                min-height: 42px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                padding: 4px 8px;
+            }
+            
+            #addVehicleForm .select2-container--focus .select2-selection--multiple {
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+            
             .modal-form label {
                 font-size: 14px;
                 font-weight: 500;
                 color: #374151;
-                margin-bottom: 8px;
-                display: block;
+                margin-bottom: 6px;
             }
-
+            
             .modal-form input,
             .modal-form textarea {
-                width: 100%;
-                padding: 12px;
+                padding: 10px 14px;
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
                 font-size: 14px;
-                box-sizing: border-box;
-                transition: border-color 0.2s;
+                transition: all 0.3s ease;
             }
-
+            
             .modal-form input:focus,
             .modal-form textarea:focus {
                 outline: none;
-                border-color: #3b82f6;
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
-
-            .modal-form input[disabled] {
-                background: #f3f4f6;
-            }
-
+            
             .modal-submit-btn {
                 width: 100%;
-                margin-top: 24px;
                 padding: 12px;
-                background: #000;
+                background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
                 border: none;
-                border-radius: 8px;
+                border-radius: 10px;
+                font-size: 15px;
+                font-weight: 600;
                 cursor: pointer;
-                font-weight: 500;
-                transition: background 0.2s;
+                transition: all 0.3s ease;
+                margin-top: 8px;
             }
-
+            
             .modal-submit-btn:hover {
-                background: #374151;
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+                transform: translateY(-2px);
             }
-
-            .no-vehicles {
-                text-align: center;
-                font-style: italic;
-                color: #6b7280;
-                padding: 40px 0;
-                font-size: 16px;
+            
+            .modal-submit-btn:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
             }
-
-            /* Clickable status badge */
-            .status-badge.clickable-badge {
-                cursor: pointer;
-                transition: all 0.2s ease;
-                user-select: none;
+            
+            .error-text {
+                color: #ef4444;
+                font-size: 12px;
+                display: none;
+                margin-top: 4px;
             }
-
-            .status-badge.clickable-badge:hover {
-                transform: scale(1.05);
-                box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            
+            /* Form sections */
+            .form-section {
+                margin-bottom: 24px;
             }
-
-            .status-badge.default:hover {
-                background: #a7f3d0;
+            
+            .form-section h4 {
+                margin: 0 0 12px 0;
+                color: #374151;
+                border-bottom: 1px solid #e5e7eb;
+                padding-bottom: 8px;
             }
-
-            .status-badge.non-default:hover {
-                background: #fca5a5;
-            }
-
-            /* Radio group styling */
+            
+            /* Radio group */
             .radio-group {
                 margin-top: 8px;
             }
@@ -570,39 +744,169 @@
                 width: 16px;
                 height: 16px;
             }
-
+            
+            /* CCCD preview */
+            #cccdEditPreview {
+                display: none;
+                margin-top: 16px;
+            }
+            
+            #frontPreviewContainer,
+            #backPreviewContainer {
+                display: none;
+                text-align: center;
+            }
+            
+            /* Avatar Upload Modal */
+            .avatar-preview-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 24px;
+            }
+            
+            .avatar-preview {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #10b981, #059669);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+            }
+            
+            .avatar-preview img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            
+            .avatar-preview svg {
+                color: white;
+            }
+            
+            .file-upload-label {
+                display: inline-flex;
+                cursor: pointer;
+            }
+            
+            .file-upload-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 20px;
+                background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+                color: #374151;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+            }
+            
+            .file-upload-btn:hover {
+                background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+                border-color: #10b981;
+            }
+            
+            .file-upload-btn svg {
+                width: 18px;
+                height: 18px;
+                color: #10b981;
+                stroke: #10b981;
+            }
+            
+            .spinner {
+                animation: spin 1s linear infinite;
+            }
+            
+            @keyframes spin {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            
+            /* Image view modal */
+            #imageViewModal .modal-content {
+                text-align: center;
+                width: auto;
+                max-width: 800px;
+            }
+            
+            #fullImage {
+                max-width: 100%;
+                max-height: 70vh;
+                border-radius: 8px;
+            }
+            
             /* Responsive */
+            @media (max-width: 1024px) {
+                .main-content {
+                    margin-left: 0;
+                }
+                
+                .form-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+            
             @media (max-width: 768px) {
-                .app-container {
-                    flex-direction: column;
+                .content-wrapper {
+                    padding: 20px;
                 }
-
-                .sidebar {
-                    width: 100%;
+                
+                .stats-grid {
+                    grid-template-columns: 1fr;
                 }
-
+                
                 .profile-header {
                     flex-direction: column;
                     text-align: center;
-                    gap: 16px;
+                    gap: 20px;
                 }
-
+                
                 .profile-info {
                     flex-direction: column;
                     text-align: center;
                 }
-
-                .stats-grid {
+                
+                .vehicle-card {
+                    flex-direction: column;
+                    text-align: center;
+                }
+                
+                .vehicle-actions {
+                    justify-content: center;
+                }
+                
+                /* Add Vehicle form mobile - back to 1 column */
+                #addVehicleForm {
                     grid-template-columns: 1fr;
+                }
+                
+                #addVehicleForm > div:nth-child(9),
+                #addVehicleForm > div:nth-child(10),
+                #addVehicleForm > button {
+                    grid-column: span 1;
+                }
+                
+                #addVehicleModal .modal-content {
+                    max-width: 90%;
                 }
             }
         </style>
     </head>
-
     <body>
         <div class="app-container">
+            <!-- Sidebar -->
+            <c:set var="activePage" value="profile" scope="request"/>
             <%@ include file="profile-manage-sidebar.jsp" %>
-
+            
             <div class="main-content">
                 <div class="content-wrapper">
 
@@ -615,73 +919,69 @@
 
                     <div class="profile-header">
                         <div class="profile-info">
-                            <c:choose>
-                                <c:when
-                                    test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
-                                    <c:choose>
-                                        <c:when
-                                            test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
-                                            <img src="${sessionScope.user.avatarUrl}"
-                                                 alt="User Avatar" class="avatar"
-                                                 onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png'" />
-                                        </c:when>
-                                        <c:otherwise>
-                                            <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}"
-                                                 alt="User Avatar" class="avatar"
-                                                 onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png'" />
-                                        </c:otherwise>
-                                    </c:choose>
-                                </c:when>
-                                <c:otherwise>
-                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png"
-                                         alt="User Avatar" class="avatar" />
-                                </c:otherwise>
-                            </c:choose>
+                            <div class="avatar-wrapper">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                        <c:choose>
+                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                <img id="headerAvatar" src="${sessionScope.user.avatarUrl}" 
+                                                     alt="User Avatar"
+                                                     onerror="this.style.display='none'" />
+                                            </c:when>
+                                            <c:otherwise>
+                                                <img id="headerAvatar" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                     alt="User Avatar"
+                                                     onerror="this.style.display='none'" />
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <!-- Default User Icon with Emerald Background -->
+                                        <svg id="headerAvatar" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                    </c:otherwise>
+                                </c:choose>
+                                <button type="button" class="avatar-edit-btn" id="avatarEditBtn">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
 
                             <div class="user-details">
-                                <h2>
+                                <h2 id="headerFullName">
                                     <c:choose>
                                         <c:when test="${not empty sessionScope.user.fullName}">
                                             ${sessionScope.user.fullName}
                                         </c:when>
                                         <c:otherwise>
-                                            User
+                                            Nguyễn Văn A
                                         </c:otherwise>
                                     </c:choose>
                                 </h2>
-                                ${sessionScope.user.email}
-                                <br>
-                                <c:if test="${not empty subscription}">
-                                    <span class="vip-badge">
-                                        👑 ${subscription.planName}
-                                    </span>
-                                </c:if>
+                                <div style="color: #6b7280; font-size: 16px;">
+                                    ${sessionScope.user.email}
+                                </div>
                                 <div class="member-since">
-                                    <svg width="16" height="16" fill="currentColor"
-                                         viewBox="0 0 24 24">
-                                    <path
-                                        d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
-                                    </svg>
-                                    Participate from:
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Participate from: 
                                     <c:choose>
                                         <c:when test="${not empty sessionScope.user.createdAt}">
-                                            <fmt:formatDate value="${sessionScope.user.createdAt}"
-                                                            pattern="dd/MM/yyyy" />
+                                            <fmt:formatDate value="${sessionScope.user.createdAt}" pattern="dd/MM/yyyy" />
                                         </c:when>
                                         <c:otherwise>
                                             15/03/2023
                                         </c:otherwise>
                                     </c:choose>
+                                    </span>
                                 </div>
                             </div>
                         </div>
 
-                        <button id="editProfileBtn" class="edit-profile-btn">
-                            <svg width="16" height="16" fill="none" stroke="currentColor"
-                                 viewBox="0 0 24 24">
-                            <path
-                                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                        <button type="button" id="editProfileBtn" class="edit-profile-btn">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                             </svg>
                             Edit profile
                         </button>
@@ -690,10 +990,11 @@
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-icon energy">
-                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M13 0L9 7h4v17l4-7h-4V0z" />
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                                 </svg>
                             </div>
+                            <div class="stat-label">Total Energy Consumed</div>
                             <div class="stat-value">
                                 <c:choose>
                                     <c:when test="${not empty sessionScope.totalKWhConsumed}">
@@ -704,16 +1005,16 @@
                                     </c:otherwise>
                                 </c:choose>
                             </div>
-                            <div class="stat-label">Total Energy Consumed</div>
                         </div>
 
                         <div class="stat-card">
                             <div class="stat-icon sessions">
-                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                                <polyline points="22,4 12,14.01 9,11.01" />
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
                                 </svg>
                             </div>
+                            <div class="stat-label">Completed Sessions</div>
                             <div class="stat-value">
                                 <c:choose>
                                     <c:when test="${not empty sessionScope.totalChargingSession}">
@@ -724,16 +1025,16 @@
                                     </c:otherwise>
                                 </c:choose>
                             </div>
-                            <div class="stat-label">Completed Sessions</div>
                         </div>
 
                         <div class="stat-card">
                             <div class="stat-icon time">
-                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="10" />
-                                <polyline points="12,6 12,12 16,14" />
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
                                 </svg>
                             </div>
+                            <div class="stat-label">Total Charging Time</div>
                             <div class="stat-value">
                                 <c:choose>
                                     <c:when test="${not empty sessionScope.totalChargingTime}">
@@ -744,18 +1045,16 @@
                                     </c:otherwise>
                                 </c:choose>
                             </div>
-                            <div class="stat-label">Total Charging Time</div>
                         </div>
                     </div>
 
                     <div class="vehicle-section">
                         <div class="section-header">
                             <h3 class="section-title">Vehicle Information</h3>
-                            <button id="addVehicleBtn" class="add-vehicle-btn">
-                                <svg width="16" height="16" fill="none" stroke="currentColor"
-                                     viewBox="0 0 24 24">
-                                <line x1="12" y1="5" x2="12" y2="19" />
-                                <line x1="5" y1="12" x2="19" y2="12" />
+                            <button type="button" id="addVehicleBtn" class="add-vehicle-btn">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
                                 </svg>
                                 Add Vehicle
                             </button>
@@ -766,22 +1065,19 @@
                                 <c:when test="${not empty requestScope.vehicles}">
                                     <c:forEach var="vehicle" items="${requestScope.vehicles}">
                                         <div class="vehicle-card">
-                                            <div class="vehicle-icon">🚗</div>
+                                            <div class="vehicle-icon">
+                                                <i class="fas fa-car"></i>
+                                            </div>
                                             <div class="vehicle-info">
                                                 <h4 class="vehicle-brand">${vehicle.brandName}</h4>
-                                                <div class="vehicle-model">${vehicle.modelName}
-                                                </div>
+                                                <div class="vehicle-model">${vehicle.modelName}</div>
                                                 <div class="vehicle-details">
                                                     License Plate: ${vehicle.licensePlate}<br>
                                                     Battery: ${vehicle.batteryCapacityKWH} kWh<br>
-                                                    Connector Type:
+                                                    Connector Type: 
                                                     <c:choose>
-                                                        <c:when
-                                                            test="${fn:startsWith(vehicle.supportedConnectors, '[') and fn:endsWith(vehicle.supportedConnectors, ']')}">
-                                                            ${fn:substring(vehicle.supportedConnectors,
-                                                              1,
-                                                              fn:length(vehicle.supportedConnectors) -
-                                                              1)}
+                                                        <c:when test="${fn:startsWith(vehicle.supportedConnectors, '[') and fn:endsWith(vehicle.supportedConnectors, ']')}">
+                                                            ${fn:substring(vehicle.supportedConnectors, 1, fn:length(vehicle.supportedConnectors) - 1)}
                                                         </c:when>
                                                         <c:otherwise>
                                                             ${vehicle.supportedConnectors}
@@ -791,102 +1087,70 @@
                                             </div>
                                             <div class="vehicle-actions">
                                                 <span class="status-badge ${vehicle.isDefault ? 'default' : 'non-default'} clickable-badge" 
-                                                      onclick="toggleVehicleDefault('${vehicle.vehicleId}', ${vehicle.isDefault})"
+                                                      onclick="toggleVehicleDefault('${vehicle.vehicleId}', '${vehicle.isDefault}')"
                                                       title="Click to change default status">
                                                     ${vehicle.isDefault ? 'Default' : 'Non-default'}
                                                 </span>
-                                                <button class="action-btn"
-                                                        onclick="showEditForm('${vehicle.vehicleId}')">
-                                                    <svg width="16" height="16" fill="none"
-                                                         stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path
-                                                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                                                    <path
-                                                        d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                                <button type="button" class="action-btn" onclick="showEditForm('${vehicle.vehicleId}')">
+                                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                                                     </svg>
                                                 </button>
-                                                <form
-                                                    action="${pageContext.request.contextPath}/MainController"
-                                                    method="post" style="display: inline;">
-                                                    <input type="hidden" name="action"
-                                                           value="deleteVehicle">
-                                                    <input type="hidden" name="vehicleId"
-                                                           value="${vehicle.vehicleId}">
-                                                    <input type="hidden" name="userId"
-                                                           value="${sessionScope.user.userId}">
-                                                    <button type="submit" class="action-btn delete"
-                                                            onclick="return confirm('Delete this vehicle?')">
-                                                        <svg width="16" height="16" fill="none"
-                                                             stroke="currentColor"
-                                                             viewBox="0 0 24 24">
-                                                        <path
-                                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6" />
+                                                <form action="${pageContext.request.contextPath}/MainController" method="post" style="display: inline;">
+                                                    <input type="hidden" name="action" value="deleteVehicle">
+                                                    <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
+                                                    <input type="hidden" name="userId" value="${sessionScope.user.userId}">
+                                                    <button type="submit" class="action-btn delete" onclick="return confirm('Delete this vehicle?')">
+                                                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"/>
                                                         </svg>
                                                     </button>
                                                 </form>
                                             </div>
                                         </div>
 
-                                        <div id="editForm_${vehicle.vehicleId}"
-                                             class="edit-vehicle-form">
-                                            <form
-                                                action="${pageContext.request.contextPath}/MainController"
-                                                method="post">
-                                                <input type="hidden" name="action"
-                                                       value="updateVehicle">
-                                                <input type="hidden" name="vehicleId"
-                                                       value="${vehicle.vehicleId}">
-                                                <input type="hidden" name="userId"
-                                                       value="${sessionScope.user.userId}">
+                                        <div id="editForm_${vehicle.vehicleId}" class="edit-vehicle-form">
+                                            <form action="${pageContext.request.contextPath}/MainController" method="post">
+                                                <input type="hidden" name="action" value="updateVehicle">
+                                                <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
+                                                <input type="hidden" name="userId" value="${sessionScope.user.userId}">
 
                                                 <div class="form-grid">
                                                     <div class="form-group">
                                                         <label>License Plate:</label>
-                                                        <input type="text" name="licensePlate"
-                                                               value="${vehicle.licensePlate}" required
+                                                        <input type="text" name="licensePlate" value="${vehicle.licensePlate}" required
                                                                pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
                                                                title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Brand:</label>
-                                                        <input type="text" name="brandName"
-                                                               value="${vehicle.brandName}" required>
+                                                        <input type="text" name="brandName" value="${vehicle.brandName}" required>
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Model:</label>
-                                                        <input type="text" name="modelName"
-                                                               value="${vehicle.modelName}" required>
+                                                        <input type="text" name="modelName" value="${vehicle.modelName}" required>
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Battery Capacity (kWh):</label>
-                                                        <input type="number" step="0.01"
-                                                               name="batteryCapacityKWH"
-                                                               value="${vehicle.batteryCapacityKWH}"
-                                                               required>
+                                                        <input type="number" step="0.01" name="batteryCapacityKWH" value="${vehicle.batteryCapacityKWH}" required>
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Max AC Charging Power (kW):</label>
-                                                        <input type="number" step="0.01"
-                                                               name="maxChargingPowerKW_AC"
-                                                               value="${vehicle.maxChargingPowerKW_AC}">
+                                                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" value="${vehicle.maxChargingPowerKW_AC}">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Max DC Charging Power (kW):</label>
-                                                        <input type="number" step="0.01"
-                                                               name="maxChargingPowerKW_DC"
-                                                               value="${vehicle.maxChargingPowerKW_DC}">
+                                                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" value="${vehicle.maxChargingPowerKW_DC}">
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
                                                     <label>Supported Connectors:</label>
-                                                    <textarea name="supportedConnectors"
-                                                              rows="2">${vehicle.supportedConnectors}</textarea>
+                                                    <textarea name="supportedConnectors" rows="2">${vehicle.supportedConnectors}</textarea>
                                                 </div>
                                                 <div class="form-actions">
-                                                    <button type="submit"
-                                                            class="btn-primary">Update</button>
-                                                    <button type="button" class="btn-secondary"
-                                                            onclick="hideEditForm('${vehicle.vehicleId}')">Cancel</button>
+                                                    <button type="submit" class="btn-primary">Update</button>
+                                                    <button type="button" class="btn-secondary" onclick="hideEditForm('${vehicle.vehicleId}')">Cancel</button>
                                                 </div>
                                             </form>
                                         </div>
@@ -958,6 +1222,7 @@
             </div>
         </div>
 
+        <!-- Edit Profile Modal -->
         <div id="editProfileModal" class="modal">
             <div class="modal-content" style="width: 600px; max-height: 90vh; overflow-y: auto;">
                 <span class="close-btn" onclick="closeModal('editProfileModal')">&times;</span>
@@ -966,27 +1231,27 @@
                       class="modal-form" enctype="multipart/form-data" onsubmit="return validateProfileForm()">
 
                     <div class="form-section">
-                        <h4 style="margin: 0 0 12px 0; color: #374151; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px;">Basic Information</h4>
+                        <h4>Basic Information</h4>
                         <div>
                             <label>Full Name:</label>
                             <input type="text" name="fullName" id="editFullName" value="${sessionScope.user.fullName}" required>
-                            <div id="fullNameError" class="error-text" style="display: none;"></div>
+                            <div id="fullNameError" class="error-text"></div>
                         </div>
                         <div>
                             <label>Phone Number:</label>
                             <input type="tel" name="phoneNumber" id="editPhoneNumber" value="${sessionScope.user.phoneNumber}" required>
-                            <div id="phoneError" class="error-text" style="display: none;"></div>
+                            <div id="phoneError" class="error-text"></div>
                         </div>
                         <div>
                             <label>Email:</label>
                             <input type="email" name="email" id="editEmail" value="${sessionScope.user.email}" readonly style="background-color: #f3f4f6; cursor: not-allowed;">
-                            <div id="emailError" class="error-text" style="display: none;"></div>
+                            <div id="emailError" class="error-text"></div>
                             <small style="color: #6b7280;">Email cannot be changed</small>
                         </div>
                     </div>
 
-                    <div class="form-section" style="margin-top: 24px;">
-                        <h4 style="margin: 0 0 12px 0; color: #374151; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px;">
+                    <div class="form-section">
+                        <h4>
                             CCCD Information
                             <span style="font-size: 12px; color: #6b7280; font-weight: normal;">(Required for identity verification)</span>
                         </h4>
@@ -1024,35 +1289,37 @@
                             <input type="file" name="cccdBackImage" id="editCccdBackImage" accept="image/jpeg,image/jpg,image/png">
                             <small style="color: #6b7280;">JPG, JPEG, PNG only. Max 10MB. Leave empty to keep current image.</small>
                         </div>
-                        <div id="cccdEditPreview" style="display: none; margin-top: 16px;">
+                        <div id="cccdEditPreview">
                             <p style="margin: 0 0 8px 0; font-weight: 500; color: #374151;">New Images Preview:</p>
                             <div style="display: flex; gap: 12px;">
-                                <div id="frontPreviewContainer" style="display: none; text-align: center;">
+                                <div id="frontPreviewContainer">
                                     <img id="editFrontPreview" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;">
                                     <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">New Front</p>
                                 </div>
-                                <div id="backPreviewContainer" style="display: none; text-align: center;">
+                                <div id="backPreviewContainer">
                                     <img id="editBackPreview" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;">
                                     <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">New Back</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <button type="submit" class="modal-submit-btn" style="margin-top: 24px;">
+                    <button type="submit" class="modal-submit-btn">
                         Save Changes
                     </button>
                 </form>
             </div>
         </div>
 
+        <!-- Add Vehicle Modal -->
         <div id="addVehicleModal" class="modal">
             <div class="modal-content">
                 <span class="close-btn" onclick="closeModal('addVehicleModal')">&times;</span>
                 <h3>Add New Vehicle</h3>
-                <form id="addVehicleForm" action="${pageContext.request.contextPath}/MainController"
-                      method="post" class="modal-form">
+                <form id="addVehicleForm" action="${pageContext.request.contextPath}/MainController" method="post">
                     <input type="hidden" name="action" value="addVehicle">
                     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
+                    
+                    <!-- Column 1 fields -->
                     <div>
                         <label>License Plate:</label>
                         <input type="text" name="licensePlate" required
@@ -1063,6 +1330,8 @@
                         <label>Brand:</label>
                         <input type="text" name="brandName" required>
                     </div>
+                    
+                    <!-- Column 2 fields -->
                     <div>
                         <label>Model:</label>
                         <input type="text" name="modelName" required>
@@ -1071,14 +1340,18 @@
                         <label>Battery Capacity (kWh):</label>
                         <input type="number" step="0.01" name="batteryCapacityKWH" required>
                     </div>
+                    
+                    <!-- Power fields -->
                     <div>
-                        <label>Maximum AC Charging Power (kW):</label>
-                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" placeholder="maximum the vehicle can charge on AC">
+                        <label>Max AC Power (kW):</label>
+                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" placeholder="AC charging power">
                     </div>
                     <div>
-                        <label>Maximum DC Charging Power (kW):</label>
-                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" placeholder="maximum the vehicle can charge on DC">
+                        <label>Max DC Power (kW):</label>
+                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" placeholder="DC charging power">
                     </div>
+                    
+                    <!-- Full width fields -->
                     <div>
                         <label>Supported Connectors:</label>
                         <input type="hidden" name="supportedConnectors" id="add_supportedConnectors" value="" />
@@ -1106,6 +1379,70 @@
             </div>
         </div>
 
+        <!-- Upload Avatar Modal -->
+        <div id="uploadAvatarModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('uploadAvatarModal')">&times;</span>
+                <h3>Change Profile Picture</h3>
+                <form id="uploadAvatarForm" class="modal-form">
+                    <div class="avatar-preview-container">
+                        <div class="avatar-preview" id="avatarPreview">
+                            <c:choose>
+                                <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                    <c:choose>
+                                        <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                            <img id="previewImage" src="${sessionScope.user.avatarUrl}" alt="Avatar Preview">
+                                        </c:when>
+                                        <c:otherwise>
+                                            <img id="previewImage" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar Preview">
+                                        </c:otherwise>
+                                    </c:choose>
+                                </c:when>
+                                <c:otherwise>
+                                    <svg id="previewImage" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                        <p style="color: #6b7280; font-size: 14px; margin-top: 12px;">Recommended: Square image, max 5MB</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="file-upload-label">
+                            <input type="file" name="avatar" id="avatarInput" accept="image/*" onchange="previewAvatar(event)" style="display: none;">
+                            <span class="file-upload-btn">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                Choose Image
+                            </span>
+                        </label>
+                        <span id="fileName" style="color: #6b7280; font-size: 14px; margin-left: 12px;">No file selected</span>
+                    </div>
+
+                    <div id="uploadError" style="color: #ef4444; font-size: 14px; display: none; margin-top: 8px;"></div>
+                    <div id="uploadSuccess" style="color: #10b981; font-size: 14px; display: none; margin-top: 8px;"></div>
+
+                    <button type="button" onclick="uploadAvatar()" class="modal-submit-btn" id="uploadBtn">
+                        <span id="uploadBtnText">Upload Avatar</span>
+                        <span id="uploadSpinner" style="display: none;">
+                            <svg class="spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10" stroke-width="3" stroke-dasharray="32" stroke-dashoffset="32">
+                                    <animate attributeName="stroke-dashoffset" dur="1s" from="32" to="0" repeatCount="indefinite"/>
+                                </circle>
+                            </svg>
+                            Uploading...
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Image View Modal -->
         <div id="imageViewModal" class="modal">
             <div class="modal-content" style="text-align: center; width: auto; max-width: 800px;">
                 <span class="close-btn" onclick="closeModal('imageViewModal')">&times;</span>
@@ -1115,29 +1452,30 @@
         </div>
 
         <script>
-            // --- MODAL & FORM FUNCTIONS ---
-
-            // Modal controls
+            // ===== MODAL FUNCTIONS =====
             function openModal(modalId) {
-                document.getElementById(modalId).style.display = 'block';
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'block';
+                }
             }
 
             function closeModal(modalId) {
-                document.getElementById(modalId).style.display = 'none';
-                clearErrors(); // Clear validation errors when closing a modal
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'none';
+                    clearErrors();
+                }
             }
 
-            // Show/hide vehicle edit forms
-            function showEditForm(vehicleId) {
-                document.getElementById('editForm_' + vehicleId).style.display = 'block';
+            // Close modal when clicking outside
+            window.onclick = function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.style.display = 'none';
+                }
             }
 
-            function hideEditForm(vehicleId) {
-                document.getElementById('editForm_' + vehicleId).style.display = 'none';
-            }
-
-            // --- VALIDATION FUNCTIONS (FIXED) ---
-
+            // ===== VALIDATION FUNCTIONS =====
             function showError(elementId, message) {
                 const errorElement = document.getElementById(elementId);
                 if (errorElement) {
@@ -1154,7 +1492,6 @@
                 });
             }
 
-            // 🛠️ FIXED: This function now works correctly with the onsubmit event.
             function validateProfileForm() {
                 clearErrors();
 
@@ -1190,64 +1527,20 @@
                     isValid = false;
                 }
 
-                return isValid; // Return true to submit, false to stop.
+                return isValid;
             }
 
-            // --- EVENT LISTENERS ---
+            // ===== VEHICLE FUNCTIONS =====
+            function showEditForm(vehicleId) {
+                document.getElementById('editForm_' + vehicleId).style.display = 'block';
+            }
 
-            document.addEventListener('DOMContentLoaded', function () {
-                // Main buttons
-                document.getElementById('addVehicleBtn').onclick = () => openModal('addVehicleModal');
-
-                // Real-time phone number formatting
-                const phoneInput = document.getElementById('editPhoneNumber');
-                if (phoneInput) {
-                    phoneInput.addEventListener('input', function (e) {
-                        let value = e.target.value.replace(/\D/g, ''); // Allow only digits
-                        if (value.length > 10) {
-                            value = value.substring(0, 10);
-                        }
-                        e.target.value = value;
-                    });
-                }
-
-                // --- SELECT2 INITIALIZATION FOR CONNECTORS ---
-                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
-                const $addSelect = $('#add_connectors_select');
-
-                if ($addSelect.length) {
-                    // Add default options
-                    commonConnectors.forEach(function (c) {
-                        if (!$addSelect.find('option[value="' + c + '"]').length) {
-                            $addSelect.append(new Option(c, c, false, false));
-                        }
-                    });
-
-                    // Initialize Select2
-                    $addSelect.select2({
-                        tags: true,
-                        tokenSeparators: [',', ';'],
-                        placeholder: 'Type or choose connectors'
-                    });
-                }
-
-                // Handle Add Vehicle form submission
-                const addForm = document.getElementById('addVehicleForm');
-                if (addForm) {
-                    addForm.addEventListener('submit', function (e) {
-                        const vals = $addSelect.val() || [];
-                        const hiddenInput = document.getElementById('add_supportedConnectors');
-                        if (hiddenInput) {
-                            hiddenInput.value = vals.join(', ');
-                        }
-                    });
-                }
-            });
-
-            // --- DYNAMIC FORM SUBMISSIONS ---
+            function hideEditForm(vehicleId) {
+                document.getElementById('editForm_' + vehicleId).style.display = 'none';
+            }
 
             function toggleVehicleDefault(vehicleId, currentIsDefault) {
-                const action = currentIsDefault ? 'remove default status from' : 'set as default';
+                const action = currentIsDefault === 'true' ? 'remove default status from' : 'set as default';
                 if (!confirm('Are you sure you want to ' + action + ' this vehicle?')) {
                     return;
                 }
@@ -1261,7 +1554,7 @@
                     action: 'toggleVehicleDefault',
                     vehicleId: vehicleId,
                     userId: '${sessionScope.user.userId}',
-                    newIsDefault: currentIsDefault ? '0' : '1'
+                    newIsDefault: currentIsDefault === 'true' ? '0' : '1'
                 };
 
                 for (const key in inputs) {
@@ -1275,52 +1568,15 @@
                 document.body.appendChild(form);
                 form.submit();
             }
-        </script>
 
-        <script>
-            // Update edit profile button click to pre-fill all data
-            document.getElementById('editProfileBtn').onclick = () => {
-                // Pre-fill user data
-                document.getElementById('editFullName').value = '${sessionScope.user.fullName}';
-                document.getElementById('editPhoneNumber').value = '${sessionScope.user.phoneNumber}';
-                document.getElementById('editEmail').value = '${sessionScope.user.email}';
-                document.getElementById('editCccdNumber').value = '${sessionScope.user.cccd || ""}';
-
-                // Reset file inputs and previews
-                document.getElementById('editCccdFrontImage').value = '';
-                document.getElementById('editCccdBackImage').value = '';
-                toggleEditPreviewVisibility();
-
-                openModal('editProfileModal');
-            };
-
-            // CCCD number validation (allow only 12 digits)
-            document.getElementById('editCccdNumber').addEventListener('input', function (e) {
-                let value = e.target.value.replace(/\D/g, '');
-                if (value.length > 12) {
-                    value = value.substring(0, 12);
-                }
-                e.target.value = value;
-            });
-
-            // File preview functionality for CCCD images
-            document.getElementById('editCccdFrontImage').addEventListener('change', function (e) {
-                previewEditImage(e.target, 'editFrontPreview', 'frontPreviewContainer');
-                toggleEditPreviewVisibility();
-            });
-
-            document.getElementById('editCccdBackImage').addEventListener('change', function (e) {
-                previewEditImage(e.target, 'editBackPreview', 'backPreviewContainer');
-                toggleEditPreviewVisibility();
-            });
-
+            // ===== CCCD PREVIEW FUNCTIONS =====
             function previewEditImage(input, previewId, containerId) {
                 const container = document.getElementById(containerId);
                 const preview = document.getElementById(previewId);
 
                 if (input.files && input.files[0]) {
                     const reader = new FileReader();
-                    reader.onload = function (e) {
+                    reader.onload = function(e) {
                         preview.src = e.target.result;
                         container.style.display = 'block';
                     };
@@ -1342,7 +1598,6 @@
                 }
             }
 
-            // Function to show the image modal
             function showImageModal(imageSrc, title) {
                 document.getElementById('fullImage').src = imageSrc;
                 document.getElementById('imageTitle').textContent = title;
@@ -1403,6 +1658,248 @@
 
                 return isValid;
             }
+
+            // ===== AVATAR UPLOAD FUNCTIONS =====
+            function previewAvatar(event) {
+                const file = event.target.files[0];
+                const fileName = document.getElementById('fileName');
+                const uploadError = document.getElementById('uploadError');
+                
+                uploadError.style.display = 'none';
+                
+                if (file) {
+                    // Validate file size (5MB)
+                    if (file.size > 5 * 1024 * 1024) {
+                        uploadError.textContent = 'File size must be less than 5MB';
+                        uploadError.style.display = 'block';
+                        event.target.value = '';
+                        fileName.textContent = 'No file selected';
+                        return;
+                    }
+                    
+                    // Validate file type
+                    if (!file.type.startsWith('image/')) {
+                        uploadError.textContent = 'Please select an image file';
+                        uploadError.style.display = 'block';
+                        event.target.value = '';
+                        fileName.textContent = 'No file selected';
+                        return;
+                    }
+                    
+                    fileName.textContent = file.name;
+                    
+                    // Preview image
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const preview = document.getElementById('avatarPreview');
+                        preview.innerHTML = '<img id="previewImage" src="' + e.target.result + '" alt="Avatar Preview">';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            function uploadAvatar() {
+                const fileInput = document.getElementById('avatarInput');
+                const file = fileInput.files[0];
+                const uploadError = document.getElementById('uploadError');
+                const uploadSuccess = document.getElementById('uploadSuccess');
+                
+                if (!file) {
+                    uploadError.textContent = 'Please select an image';
+                    uploadError.style.display = 'block';
+                    return;
+                }
+                
+                // Hide previous messages
+                uploadError.style.display = 'none';
+                uploadSuccess.style.display = 'none';
+                
+                // Show loading state
+                document.getElementById('uploadBtnText').style.display = 'none';
+                document.getElementById('uploadSpinner').style.display = 'inline-block';
+                document.getElementById('uploadBtn').disabled = true;
+                
+                // Create FormData for multipart upload
+                const formData = new FormData();
+                formData.append('avatarFile', file);
+                
+                // Upload to servlet
+                fetch('${pageContext.request.contextPath}/UpdateAvtController', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    // Check if redirect occurred (success/error)
+                    if (response.redirected) {
+                        const url = new URL(response.url);
+                        const success = url.searchParams.get('success');
+                        const error = url.searchParams.get('error');
+                        
+                        if (success) {
+                            // Success - update UI immediately with preview
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                // Update header avatar
+                                const headerAvatar = document.getElementById('headerAvatar');
+                                if (headerAvatar.tagName === 'IMG') {
+                                    headerAvatar.src = e.target.result;
+                                } else {
+                                    // Replace SVG with IMG
+                                    const img = document.createElement('img');
+                                    img.id = 'headerAvatar';
+                                    img.src = e.target.result;
+                                    img.alt = 'User Avatar';
+                                    img.style.cssText = 'width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 4px solid #ecfdf5; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);';
+                                    headerAvatar.parentNode.replaceChild(img, headerAvatar);
+                                }
+                            };
+                            reader.readAsDataURL(file);
+                            
+                            // Show success message
+                            uploadSuccess.textContent = 'Avatar updated successfully!';
+                            uploadSuccess.style.display = 'block';
+                            
+                            // Reset button state
+                            document.getElementById('uploadBtnText').style.display = 'inline-block';
+                            document.getElementById('uploadSpinner').style.display = 'none';
+                            document.getElementById('uploadBtn').disabled = false;
+                            
+                            // Close modal and reload after 1.5 seconds
+                            setTimeout(() => {
+                                closeModal('uploadAvatarModal');
+                                window.location.reload();
+                            }, 1500);
+                            
+                        } else if (error) {
+                            // Error handling
+                            let errorMsg = 'Upload failed. Please try again.';
+                            if (error === 'no_file') errorMsg = 'No file selected.';
+                            else if (error === 'invalid_file') errorMsg = 'Invalid file type. Please select JPG, PNG, or GIF.';
+                            else if (error === 'db_error') errorMsg = 'Database error. Please try again.';
+                            else if (error === 'system_error') errorMsg = 'System error. Please try again.';
+                            
+                            uploadError.textContent = errorMsg;
+                            uploadError.style.display = 'block';
+                            
+                            // Reset button state
+                            document.getElementById('uploadBtnText').style.display = 'inline-block';
+                            document.getElementById('uploadSpinner').style.display = 'none';
+                            document.getElementById('uploadBtn').disabled = false;
+                        }
+                    } else {
+                        throw new Error('Upload failed');
+                    }
+                })
+                .catch(error => {
+                    console.error('Upload error:', error);
+                    uploadError.textContent = 'Upload failed. Please check your connection and try again.';
+                    uploadError.style.display = 'block';
+                    
+                    // Reset button state
+                    document.getElementById('uploadBtnText').style.display = 'inline-block';
+                    document.getElementById('uploadSpinner').style.display = 'none';
+                    document.getElementById('uploadBtn').disabled = false;
+                });
+            }
+
+            // ===== DOM READY =====
+            document.addEventListener('DOMContentLoaded', function() {
+                // Button event listeners
+                const editProfileBtn = document.getElementById('editProfileBtn');
+                const addVehicleBtn = document.getElementById('addVehicleBtn');
+                const avatarEditBtn = document.getElementById('avatarEditBtn');
+                
+                if (editProfileBtn) {
+                    editProfileBtn.addEventListener('click', function() {
+                        openModal('editProfileModal');
+                    });
+                }
+                
+                if (addVehicleBtn) {
+                    addVehicleBtn.addEventListener('click', function() {
+                        openModal('addVehicleModal');
+                    });
+                }
+                
+                if (avatarEditBtn) {
+                    avatarEditBtn.addEventListener('click', function() {
+                        openModal('uploadAvatarModal');
+                    });
+                }
+
+                // Real-time phone number formatting
+                const phoneInput = document.getElementById('editPhoneNumber');
+                if (phoneInput) {
+                    phoneInput.addEventListener('input', function(e) {
+                        let value = e.target.value.replace(/\D/g, '');
+                        if (value.length > 10) {
+                            value = value.substring(0, 10);
+                        }
+                        e.target.value = value;
+                    });
+                }
+
+                // SELECT2 initialization for connectors
+                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+                const $addSelect = $('#add_connectors_select');
+
+                if ($addSelect.length) {
+                    // Add default options
+                    commonConnectors.forEach(function(c) {
+                        if (!$addSelect.find('option[value="' + c + '"]').length) {
+                            $addSelect.append(new Option(c, c, false, false));
+                        }
+                    });
+
+                    // Initialize Select2
+                    $addSelect.select2({
+                        tags: true,
+                        tokenSeparators: [',', ';'],
+                        placeholder: 'Type or choose connectors'
+                    });
+                }
+
+                // Handle Add Vehicle form submission
+                const addForm = document.getElementById('addVehicleForm');
+                if (addForm) {
+                    addForm.addEventListener('submit', function(e) {
+                        const vals = $addSelect.val() || [];
+                        const hiddenInput = document.getElementById('add_supportedConnectors');
+                        if (hiddenInput) {
+                            hiddenInput.value = vals.join(', ');
+                        }
+                    });
+                }
+
+                // CCCD number validation (allow only 12 digits)
+                const cccdInput = document.getElementById('editCccdNumber');
+                if (cccdInput) {
+                    cccdInput.addEventListener('input', function(e) {
+                        let value = e.target.value.replace(/\D/g, '');
+                        if (value.length > 12) {
+                            value = value.substring(0, 12);
+                        }
+                        e.target.value = value;
+                    });
+                }
+
+                // File preview functionality for CCCD images
+                const frontImageInput = document.getElementById('editCccdFrontImage');
+                if (frontImageInput) {
+                    frontImageInput.addEventListener('change', function(e) {
+                        previewEditImage(e.target, 'editFrontPreview', 'frontPreviewContainer');
+                        toggleEditPreviewVisibility();
+                    });
+                }
+
+                const backImageInput = document.getElementById('editCccdBackImage');
+                if (backImageInput) {
+                    backImageInput.addEventListener('change', function(e) {
+                        previewEditImage(e.target, 'editBackPreview', 'backPreviewContainer');
+                        toggleEditPreviewVisibility();
+                    });
+                }
+            });
         </script>
     </body>
 </html>
