@@ -33,10 +33,6 @@
                 overflow-x: hidden;
             }
 
-            /* Emerald Icon Colors */
-            svg:not(.sticky-logo-img svg) {
-                color: #10b981;
-            }
 
             i[class^="bx"],
             i[class*=" bx"] {

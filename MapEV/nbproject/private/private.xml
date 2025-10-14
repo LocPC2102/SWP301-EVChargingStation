@@ -3,34 +3,20 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/IncidentController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/ViewCCCD.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/StaffController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/VehicleController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/utils/DBUtils.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/UserAdminController.java</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/WEB-INF/web.xml</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/index.jsp</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/css/styleadmin.css</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/css/admin.css</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/admin-dashboard.jsp</file>
             <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/dto/Vehicle.java</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/users.jsp</file>
             <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/incident.jsp</file>
             <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/staff.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/AddStaffController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/ViewProfileController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/dto/User.java</file>
             <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/MainController.java</file>
             <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/admin-sidebar.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/UpdateAvtController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/dao/StaffDAO.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/dao/UserDAO.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/dao/VehicleDAO.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/UpdateController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/index.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/profile-manage-sidebar.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/ViewChargingController.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/controllers/VehicleApiServlet.java</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/admin-dashboard.jsp</file>
-            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/users.jsp</file>
             <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo-admin/assets/admin.jsp</file>
             <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/web/evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp</file>
+            <file>file:/D:/Git/source/Github/SWP301-EVChargingStation/MapEV/src/java/dao/VehicleDAO.java</file>
         </group>
     </open-files>
 </project-private>
