@@ -104,6 +104,111 @@
                     width:95%;
                 }
             }
+            .image-view-modal {
+                display: none;
+                position: fixed;
+                z-index: 10000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                overflow: auto;
+                background-color: rgba(0, 0, 0, 0.7);
+                backdrop-filter: blur(4px);
+            }
+            .image-view-modal .modal-content {
+                margin: 5% auto;
+                padding: 24px;
+                background-color: white;
+                border-radius: 16px;
+
+                width: fit-content;
+                max-width: 90%;
+
+                text-align: center;
+                position: relative;
+            }
+            .image-view-modal .close-btn {
+                position: absolute;
+                top: 16px;
+                right: 24px;
+                color: #9ca3af;
+                font-size: 28px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: color 0.3s ease;
+            }
+            .image-view-modal .close-btn:hover {
+                color: #1f2937;
+            }
+            #fullImage {
+                width: 600px;
+                height: 380px;
+                object-fit: contain;
+                border-radius: 8px;
+                margin-top: 16px;
+                border: 1px solid #e0e0e0; /* Thêm border để dễ nhìn */
+            }
+            #userDetailPanel .detail-section {
+                padding-bottom: 16px;
+                margin-bottom: 16px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            #userDetailPanel .detail-section:last-of-type {
+                border-bottom: none;
+            }
+            #userDetailPanel .detail-grid {
+                display: grid;
+                grid-template-columns: 120px 1fr; /* Cột label 120px, cột value chiếm phần còn lại */
+                gap: 16px;
+                align-items: center;
+            }
+            #userDetailPanel .detail-label {
+                font-weight: 500;
+                color: #6b7280;
+                font-size: 14px;
+            }
+            #userDetailPanel .detail-value input,
+            #userDetailPanel .detail-value select {
+                width: 90%;
+                padding: 8px 12px;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+                font-size: 14px;
+            }
+            #userDetailPanel .detail-value input:read-only {
+                background-color: #f9fafb;
+            }
+
+            /* Styling cho "Dropdown" (thẻ <details>) */
+            #userDetailPanel details {
+                border: none;
+            }
+            #userDetailPanel summary {
+                cursor: pointer;
+                font-size: 18px;
+                font-weight: 600;
+                color: #111827;
+                list-style: none; /* Bỏ dấu tam giác mặc định */
+                display: flex;
+                align-items: center;
+            }
+            #userDetailPanel summary::-webkit-details-marker {
+                display: none; /* Bỏ dấu tam giác cho Chrome/Safari */
+            }
+            #userDetailPanel summary:before {
+                content: '▶';
+                font-size: 12px;
+                margin-right: 10px;
+                transition: transform 0.2s;
+                color: #6b7280;
+            }
+            #userDetailPanel details[open] > summary:before {
+                transform: rotate(90deg);
+            }
+            #userDetailPanel details > div {
+                padding-top: 16px;
+            }
         </style>
     </head>
     <body>
@@ -133,72 +238,108 @@
         </div>
         <%-- Chỉ hiển thị panel này khi controller đã gửi dữ liệu detailedUser --%>
         <c:if test="${not empty detailedUser}">
-            <div id="userDetailModal" style="display: block;"> <%-- Mở sẵn panel --%>
-                <div id="userDetailPanel" class="open" aria-hidden="false"> <%-- Thêm class 'open' để panel trượt ra --%>
+            <div id="userDetailModal" style="display: block;">
+                <div id="userDetailPanel" class="open" aria-hidden="false">
 
-                    <%-- Nút đóng bây giờ là một link quay về trang danh sách --%>
                     <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers" id="detail_close_top" style="float:right; background:transparent; border:0; font-size:22px; line-height:1; text-decoration: none; color: #333; cursor: pointer;">&times;</a>
 
                     <h3>User Details</h3>
                     <form id="userDetailForm" method="post" action="${pageContext.request.contextPath}/UserAdminController">
+                        <input type="hidden" name="action" value="updateUser">
                         <input type="hidden" name="userId" value="${detailedUser.userId}" />
 
-                        <div style="display:flex; gap:12px; flex-direction:column;">
-                            <div>
-                                <label>Full name</label>
-                                <input type="text" name="fullName" value="${detailedUser.fullName}" style="width:100%" />
-                            </div>
-                            <div>
-                                <label>Email</label>
-                                <input type="email" name="email" value="${detailedUser.email}" style="width:100%" />
-                            </div>
-                            <div>
-                                <label>Phone</label>
-                                <input type="text" name="phone" value="${detailedUser.phoneNumber}" style="width:100%" />
-                            </div>
-                            <div>
-                                <label>Status</label>
-                                <select name="status" style="width:100%">
-                                    <option value="ACTIVE" ${detailedUser.status == 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
-                                    <option value="INACTIVE" ${detailedUser.status == 'INACTIVE' ? 'selected' : ''}>INACTIVE</option>
-                                    <option value="BANNED" ${detailedUser.status == 'BANNED' ? 'selected' : ''}>BANNED</option>
-                                </select>
-                            </div>
+                        <%-- SECTION 1: THÔNG TIN CƠ BẢN --%>
+                        <div class="detail-section">
+                            <div class="detail-grid">
+                                <label class="detail-label">Full name</label>
+                                <div class="detail-value"><input type="text" name="fullName" value="${detailedUser.fullName}" /></div>
 
-                            <hr />
-                            <h4 style="margin:8px 0 6px 0;">Vehicles</h4>
-                            <div id="vehicleList" style="border:1px solid #eee; padding:8px; max-height:200px; overflow:auto; background:#fafafa;">
+                                <label class="detail-label">Email</label>
+                                <div class="detail-value"><input type="email" name="email" value="${detailedUser.email}" /></div>
 
-                                <%-- HIỂN THỊ DANH SÁCH XE BẰNG JSTL --%>
-                                <c:choose>
-                                    <c:when test="${not empty userVehicles}">
-                                        <ul style="list-style:none;padding:0;margin:0;">
-                                            <c:forEach var="v" items="${userVehicles}">
-                                                <li style="padding:6px 4px;border-bottom:1px solid #eee;">
-                                                    ${v.licensePlate} — ${v.brandName} ${v.modelName}
-                                                </li>
-                                            </c:forEach>
-                                        </ul>
-                                    </c:when>
-                                    <c:otherwise>
-                                        <em>No vehicles found for this user.</em>
-                                    </c:otherwise>
-                                </c:choose>
+                                <label class="detail-label">Phone</label>
+                                <div class="detail-value"><input type="text" name="phone" value="${detailedUser.phoneNumber}" /></div>
 
+                                <label class="detail-label">Status</label>
+                                <div class="detail-value">
+                                    <select name="status">
+                                        <option value="PENDING" ${detailedUser.status == 'PENDING' ? 'selected' : ''}>PENDING</option>
+                                        <option value="ACTIVE" ${detailedUser.status == 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
+                                        <option value="REJECTED" ${detailedUser.status == 'REJECTED' ? 'selected' : ''}>REJECTED</option>
+                                        <option value="INACTIVE" ${detailedUser.status == 'INACTIVE' ? 'selected' : ''}>INACTIVE</option>
+                                        <option value="BANNED" ${detailedUser.status == 'BANNED' ? 'selected' : ''}>BANNED</option>
+                                    </select>
+                                </div>
                             </div>
-                            <%-- Xóa div vehicleDetail vì không cần nữa --%>
                         </div>
-                        <div class="panel-actions" style="margin-top:14px;">
+
+                        <%-- SECTION 2: CCCD (DROPDOWN) --%>
+                        <div class="detail-section">
+                            <details>
+                                <summary>CCCD Information</summary>
+                                <div style="display:flex; flex-direction:column; gap: 16px;">
+                                    <div>
+                                        <label class="detail-label">Số CCCD</label>
+                                        <div class="detail-value"><input type="text" value="${detailedUser.cccd}" readonly /></div>
+                                    </div>
+                                    <div style="display: flex; gap: 16px;">
+                                        <div>
+                                            <label class="detail-label">Mặt trước</label>
+                                            <br/>
+                                            <c:if test="${not empty cccdFrontBase64}">
+                                                <img src="data:image/jpeg;base64,${cccdFrontBase64}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer;" onclick="showImageModal('data:image/jpeg;base64,${cccdFrontBase64}', 'CCCD Mặt trước')">
+                                            </c:if>
+                                            <c:if test="${empty cccdFrontBase64}"><em>Chưa có ảnh</em></c:if>
+                                            </div>
+                                            <div>
+                                            <label class="detail-label">Mặt sau</label>
+                                            <br/>
+                                            <c:if test="${not empty cccdBackBase64}">
+                                                <img src="data:image/jpeg;base64,${cccdBackBase64}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer;" onclick="showImageModal('data:image/jpeg;base64,${cccdBackBase64}', 'CCCD Mặt sau')">
+                                            </c:if>
+                                            <c:if test="${empty cccdBackBase64}"><em>Chưa có ảnh</em></c:if>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+                        <%-- SECTION 3: VEHICLES (DROPDOWN) --%>
+                        <div class="detail-section">
+                            <details>
+                                <summary>Vehicle Information</summary>
+                                <div>
+                                    <c:choose>
+                                        <c:when test="${not empty userVehicles}">
+                                            <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap: 8px;">
+                                                <c:forEach var="v" items="${userVehicles}">
+                                                    <li style="padding: 8px; background: #f9fafb; border-radius: 6px;">${v.licensePlate} — ${v.brandName} ${v.modelName}</li>
+                                                    </c:forEach>
+                                            </ul>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <em>No vehicles found for this user.</em>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="panel-actions" style="margin-top:24px;">
                             <button type="submit" name="action" value="updateUser">Save changes</button>
-                            <%-- Nút cancel cũng là link quay về --%>
                             <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers">Cancel</a>
-                            <button type="submit" name="action" value="deleteUser" style="margin-left:auto; background:#c33; color:#fff;" onclick="return confirm('Are you sure you want to delete this user?')">Delete User</button>
+                            <button type="submit" name="action" value="deleteUser" style="background:#c33; color:#fff;" onclick="return confirm('Are you sure?')">Delete User</button>
                         </div>
                     </form>
                 </div>
             </div>
         </c:if>
-
+        <div id="imageViewModal" class="modal image-view-modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeImageModal()">&times;</span>
+                <h3 id="imageTitle" style="margin-bottom: 20px;">Image</h3>
+                <img id="fullImage" src="" alt="Full size image">
+            </div>
+        </div>
         <div id="staffDetailModal">
             <div id="staffDetailPanel" aria-hidden="true">
                 <button id="detail_close_top_staff" style="float:right; background:transparent; border:0; font-size:22px; line-height:1;">&times;</button>
@@ -393,6 +534,23 @@
                     const form = document.getElementById('incidentDetailForm');
                     form.querySelector('input[name="action"]').value = 'deleteIncident';
                     form.submit();
+                }
+            });
+            function showImageModal(imageSrc, title) {
+                document.getElementById('fullImage').src = imageSrc;
+                document.getElementById('imageTitle').textContent = title;
+                document.getElementById('imageViewModal').style.display = 'block';
+            }
+
+            function closeImageModal() {
+                document.getElementById('imageViewModal').style.display = 'none';
+            }
+
+            // Thêm sự kiện để đóng modal khi click ra ngoài
+            window.addEventListener('click', function (event) {
+                const modal = document.getElementById('imageViewModal');
+                if (event.target == modal) {
+                    closeImageModal();
                 }
             });
         </script>

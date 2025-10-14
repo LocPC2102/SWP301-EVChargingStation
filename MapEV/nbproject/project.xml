@@ -7,6 +7,7 @@
             <minimum-ant-version>1.6.5</minimum-ant-version>
             <web-module-libraries>
                 <library dirs="200">
+<<<<<<< HEAD
                     <file>${file.reference.gson-2.8.9.jar}</file>
                 </library>
                 <library dirs="200">
@@ -36,6 +37,8 @@
                     <path-in-war>WEB-INF/lib</path-in-war>
                 </library>
                 <library dirs="200">
+=======
+>>>>>>> origin/main
                     <file>${file.reference.gson-2.8.9.jar-2}</file>
                     <path-in-war>WEB-INF/lib</path-in-war>
                 </library>
