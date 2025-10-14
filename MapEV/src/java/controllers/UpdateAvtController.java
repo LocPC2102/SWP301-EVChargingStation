@@ -28,7 +28,7 @@ public class UpdateAvtController extends HttpServlet {
             User loginUser = (User) session.getAttribute("user");
 
             if (loginUser == null) {
-                response.sendRedirect("login.jsp");
+                response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
                 return;
             }
 
