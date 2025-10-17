@@ -209,6 +209,11 @@
             #userDetailPanel details > div {
                 padding-top: 16px;
             }
+            
+            h3, label {
+                color: #000;
+                font-weight: 500;
+            }
         </style>
     </head>
     <body>
@@ -239,7 +244,7 @@
         <%-- Chỉ hiển thị panel này khi controller đã gửi dữ liệu detailedUser --%>
         <c:if test="${not empty detailedUser}">
             <div id="userDetailModal" style="display: block;">
-                <div id="userDetailPanel" class="open" aria-hidden="false">
+                <div id="userDetailPanel" class="open detail-panel" aria-hidden="false">
 
                     <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers" id="detail_close_top" style="float:right; background:transparent; border:0; font-size:22px; line-height:1; text-decoration: none; color: #333; cursor: pointer;">&times;</a>
 
@@ -286,18 +291,30 @@
                                         <div>
                                             <label class="detail-label">Mặt trước</label>
                                             <br/>
-                                            <c:if test="${not empty cccdFrontBase64}">
-                                                <img src="data:image/jpeg;base64,${cccdFrontBase64}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer;" onclick="showImageModal('data:image/jpeg;base64,${cccdFrontBase64}', 'CCCD Mặt trước')">
-                                            </c:if>
-                                            <c:if test="${empty cccdFrontBase64}"><em>Chưa có ảnh</em></c:if>
+                                            <c:url var="frontImgUrl" value="/ViewCCCD">
+                                                <c:param name="userId" value="${detailedUser.userId}" />
+                                                <c:param name="type" value="front" />
+                                            </c:url>
+
+                                            <%-- 2. Dùng biến boolean 'hasCccdFront' từ Controller --%>
+                                            <c:if test="${hasCccdFront}">
+                                                <%-- 3. Trỏ src và onclick vào URL của servlet --%>
+                                                <img src="${frontImgUrl}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${frontImgUrl}', 'CCCD Mặt trước')">
+                                            </c:if>
+                                            <c:if test="${not hasCccdFront}"><em>Chưa có ảnh</em></c:if>
                                             </div>
                                             <div>
                                             <label class="detail-label">Mặt sau</label>
                                             <br/>
-                                            <c:if test="${not empty cccdBackBase64}">
-                                                <img src="data:image/jpeg;base64,${cccdBackBase64}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer;" onclick="showImageModal('data:image/jpeg;base64,${cccdBackBase64}', 'CCCD Mặt sau')">
-                                            </c:if>
-                                            <c:if test="${empty cccdBackBase64}"><em>Chưa có ảnh</em></c:if>
+                                            <c:url var="backImgUrl" value="/ViewCCCD">
+                                                <c:param name="userId" value="${detailedUser.userId}" />
+                                                <c:param name="type" value="back" />
+                                            </c:url>
+                                            <c:if test="${hasCccdBack}">
+                                                <%-- 3. Trỏ src và onclick vào URL của servlet --%>
+                                                <img src="${backImgUrl}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${backImgUrl}', 'CCCD Mặt sau')">
+                                            </c:if>
+                                            <c:if test="${not hasCccdBack}"><em>Chưa có ảnh</em></c:if>
                                             </div>
                                         </div>
                                     </div>
@@ -341,7 +358,7 @@
             </div>
         </div>
         <div id="staffDetailModal">
-            <div id="staffDetailPanel" aria-hidden="true">
+            <div id="staffDetailPanel" class="detail-panel" aria-hidden="true">
                 <button id="detail_close_top_staff" style="float:right; background:transparent; border:0; font-size:22px; line-height:1;">&times;</button>
                 <h3>Staff Details</h3>
                 <form id="staffDetailForm" method="post" action="${pageContext.request.contextPath}/StaffController">
@@ -384,7 +401,7 @@
         </div>
 
         <div id="incidentDetailModal">
-            <div id="incidentDetailPanel" aria-hidden="true">
+            <div id="incidentDetailPanel" class="detail-panel" aria-hidden="true">
                 <button id="detail_close_top_incident" style="float:right; background:transparent; border:0; font-size:22px; line-height:1;">&times;</button>
                 <h3>Incident Details</h3>
                 <form id="incidentDetailForm" method="post" action="${pageContext.request.contextPath}/MainController">
@@ -551,6 +568,36 @@
                 const modal = document.getElementById('imageViewModal');
                 if (event.target == modal) {
                     closeImageModal();
+                }
+            });
+            (function() {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                }
+            })();
+
+            // Gắn sự kiện sau khi toàn bộ trang đã tải xong
+            document.addEventListener('DOMContentLoaded', () => {
+                const toggle = document.getElementById('theme-toggle');
+
+                // Chỉ chạy code này nếu đang ở trang Settings (có nút toggle)
+                if (toggle) {
+                    // Đặt trạng thái của nút bấm cho đúng với theme đã lưu
+                    if (localStorage.getItem('theme') === 'dark') {
+                        toggle.checked = true;
+                    }
+
+                    // Lắng nghe sự kiện người dùng bấm vào nút
+                    toggle.addEventListener('change', () => {
+                        if (toggle.checked) {
+                            document.body.classList.add('dark-mode');
+                            localStorage.setItem('theme', 'dark'); // Lưu lựa chọn
+                        } else {
+                            document.body.classList.remove('dark-mode');
+                            localStorage.setItem('theme', 'light'); // Lưu lựa chọn
+                        }
+                    });
                 }
             });
         </script>
