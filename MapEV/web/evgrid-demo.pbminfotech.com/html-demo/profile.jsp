@@ -653,20 +653,94 @@
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
             
+            /* Select2 tag styling - Gray tags with X button */
+            .select2-container--default .select2-selection--multiple .select2-selection__choice {
+                background-color: #e5e7eb !important;
+                border: 1px solid #d1d5db !important;
+                border-radius: 6px !important;
+                padding: 4px 8px !important;
+                margin: 4px 4px 0 0 !important;
+                color: #374151 !important;
+                font-size: 14px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 6px !important;
+            }
+            
+            .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+                color: #6b7280 !important;
+                font-size: 16px !important;
+                font-weight: bold !important;
+                margin-right: 0 !important;
+                order: 2 !important;
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                transition: color 0.2s ease !important;
+            }
+            
+            .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+                color: #1f2937 !important;
+                background: transparent !important;
+            }
+            
+            /* Select2 input field styling */
+            .select2-container--default .select2-search--inline .select2-search__field {
+                margin-top: 4px !important;
+                padding: 4px !important;
+                font-size: 14px !important;
+                color: #9ca3af !important;
+            }
+            
+            .select2-container--default .select2-search--inline .select2-search__field::placeholder {
+                color: #9ca3af !important;
+            }
+            
+            /* Select2 styling for Edit Vehicle forms */
+            .edit-vehicle-form .select2-container {
+                width: 100% !important;
+            }
+            
+            .edit-vehicle-form .select2-container .select2-selection--multiple {
+                min-height: 42px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                padding: 4px 8px;
+            }
+            
+            .edit-vehicle-form .select2-container--focus .select2-selection--multiple {
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+            
+            /* Apply tag styling to edit forms too */
+            .edit-vehicle-form .select2-container--default .select2-selection--multiple .select2-selection__choice {
+                background-color: #e5e7eb !important;
+                border: 1px solid #d1d5db !important;
+                border-radius: 6px !important;
+                padding: 4px 8px !important;
+                margin: 4px 4px 0 0 !important;
+                color: #374151 !important;
+                font-size: 14px !important;
+            }
+            
             .modal-form label {
                 font-size: 14px;
                 font-weight: 500;
                 color: #374151;
                 margin-bottom: 6px;
+                display: block;
             }
             
             .modal-form input,
             .modal-form textarea {
+                width: 100%;
                 padding: 10px 14px;
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
                 font-size: 14px;
                 transition: all 0.3s ease;
+                box-sizing: border-box;
             }
             
             .modal-form input:focus,
@@ -674,6 +748,42 @@
                 outline: none;
                 border-color: #10b981;
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+            
+            /* Ensure all form groups have consistent spacing */
+            .form-section > div {
+                margin-bottom: 16px;
+            }
+            
+            .form-section > div:last-child {
+                margin-bottom: 0;
+            }
+            
+            /* Two-column layout for Edit Profile form */
+            #editProfileModal .modal-content {
+                width: 900px !important;
+                max-width: 95vw !important;
+            }
+            
+            .edit-profile-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            
+            .edit-profile-grid .form-section {
+                margin-bottom: 0;
+            }
+            
+            .edit-profile-grid .form-section h4 {
+                margin-bottom: 16px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            
+            .full-width-button {
+                grid-column: 1 / -1;
+                margin-top: 8px;
             }
             
             .modal-submit-btn {
@@ -844,6 +954,349 @@
                 border-radius: 8px;
             }
             
+            /* Toast Notification */
+            .toast-container {
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                z-index: 9999;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                pointer-events: none;
+            }
+            
+            .toast {
+                pointer-events: auto;
+                background: white;
+                border-radius: 12px;
+                padding: 16px 20px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 320px;
+                max-width: 400px;
+                animation: slideIn 0.3s ease-out;
+                border-left: 4px solid #10b981;
+            }
+            
+            .toast.toast-error {
+                border-left-color: #ef4444;
+            }
+            
+            .toast.toast-hiding {
+                animation: slideOut 0.3s ease-in forwards;
+            }
+            
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+            
+            .toast-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+            
+            .toast-icon.error {
+                background: linear-gradient(135deg, #fee2e2, #fecaca);
+            }
+            
+            .toast-icon svg {
+                width: 20px;
+                height: 20px;
+                color: #059669;
+            }
+            
+            .toast-icon.error svg {
+                color: #dc2626;
+            }
+            
+            .toast-content {
+                flex: 1;
+            }
+            
+            .toast-title {
+                font-size: 15px;
+                font-weight: 600;
+                color: #1f2937;
+                margin: 0 0 4px 0;
+            }
+            
+            .toast-message {
+                font-size: 13px;
+                color: #6b7280;
+                margin: 0;
+            }
+            
+            .toast-close {
+                width: 28px;
+                height: 28px;
+                border: none;
+                background: #f3f4f6;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+            }
+            
+            .toast-close:hover {
+                background: #e5e7eb;
+            }
+            
+            .toast-close svg {
+                width: 16px;
+                height: 16px;
+                color: #6b7280;
+            }
+            
+            .toast-progress {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 3px;
+                background: #10b981;
+                border-radius: 0 0 12px 12px;
+                animation: progress 5s linear forwards;
+            }
+            
+            .toast-progress.error {
+                background: #ef4444;
+            }
+            
+            @keyframes progress {
+                from {
+                    width: 100%;
+                }
+                to {
+                    width: 0%;
+                }
+            }
+            
+            /* Page Header */
+            .page-header {
+                background: white;
+                padding: 20px 32px;
+                border-bottom: 1px solid #e5e7eb;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+            
+            .page-header-left {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .page-breadcrumb {
+                font-size: 13px;
+                color: #9ca3af;
+                font-weight: 400;
+                margin: 0;
+            }
+            
+            .page-title-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            
+            .page-title-main {
+                font-size: 24px;
+                font-weight: 700;
+                color: #1f2937;
+                margin: 0;
+            }
+            
+            .verified-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 4px 12px;
+                background: #d1fae5;
+                color: #065f46;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 500;
+            }
+            
+            .verified-badge i {
+                color: #10b981;
+                font-size: 14px;
+            }
+            
+            .page-header-right {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+            
+            .find-station-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+            }
+            
+            .find-station-btn:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+                transform: translateY(-2px);
+            }
+            
+            .find-station-btn i {
+                font-size: 18px;
+            }
+            
+            .user-menu {
+                position: relative;
+            }
+            
+            .user-menu-trigger {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 12px;
+                border: none;
+                background: white;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            
+            .user-menu-trigger:hover {
+                background: #f9fafb;
+            }
+            
+            .user-menu-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid #ecfdf5;
+            }
+            
+            .user-menu-avatar.default {
+                background: linear-gradient(135deg, #10b981, #059669);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+            }
+            
+            .user-menu-name {
+                font-size: 14px;
+                font-weight: 500;
+                color: #1f2937;
+                max-width: 150px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            
+            .user-menu-dropdown {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                right: 0;
+                min-width: 200px;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+                border: 1px solid #e5e7eb;
+                overflow: hidden;
+                animation: dropdownFadeIn 0.2s ease;
+            }
+            
+            .user-menu-dropdown.show {
+                display: block;
+            }
+            
+            @keyframes dropdownFadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .user-menu-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                border: none;
+                background: white;
+                width: 100%;
+                text-align: left;
+                font-size: 14px;
+                color: #1f2937;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            
+            .user-menu-item:hover {
+                background: #f9fafb;
+            }
+            
+            .user-menu-item.logout {
+                color: #ef4444;
+                border-top: 1px solid #f3f4f6;
+            }
+            
+            .user-menu-item.logout:hover {
+                background: #fef2f2;
+            }
+            
+            .user-menu-item i {
+                font-size: 16px;
+                width: 20px;
+                text-align: center;
+            }
+            
             /* Responsive */
             @media (max-width: 1024px) {
                 .main-content {
@@ -898,24 +1351,124 @@
                 #addVehicleModal .modal-content {
                     max-width: 90%;
                 }
+                
+                /* Toast responsive */
+                .toast-container {
+                    top: 16px;
+                    right: 16px;
+                    left: 16px;
+                }
+                
+                .toast {
+                    min-width: auto;
+                    width: 100%;
+                }
+                
+                /* Edit Profile form responsive - back to 1 column on mobile */
+                .edit-profile-grid {
+                    grid-template-columns: 1fr;
+                    gap: 16px;
+                }
+                
+                #editProfileModal .modal-content {
+                    width: 90% !important;
+                }
+                
+                .page-header {
+                    padding: 16px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 12px;
+                }
+                
+                .page-header-right {
+                    width: 100%;
+                    justify-content: space-between;
+                }
+                
+                .find-station-btn span {
+                    display: none;
+                }
+                
+                .find-station-btn {
+                    padding: 10px 14px;
+                }
             }
         </style>
     </head>
     <body>
+        <!-- Toast Notification Container -->
+        <div class="toast-container" id="toastContainer"></div>
+        
         <div class="app-container">
             <!-- Sidebar -->
             <c:set var="activePage" value="profile" scope="request"/>
             <%@ include file="profile-manage-sidebar.jsp" %>
             
             <div class="main-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <p class="page-breadcrumb">Pages / User Profile</p>
+                        <div class="page-title-wrapper">
+                            <h1 class="page-title-main">User Profile</h1>
+                            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
+                                <span class="verified-badge">
+                                    <i class='bx bx-badge-check'></i>
+                                    Verified Account
+                                </span>
+                            </c:if>
+                        </div>
+                    </div>
+                    <div class="page-header-right">
+                        <button type="button" class="find-station-btn" onclick="window.location.href='StationController?action=list'">
+                            <i class='bx bx-map'></i>
+                            <span>Find Station</span>
+                        </button>
+                        <div class="user-menu">
+                            <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                        <c:choose>
+                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                <img class="user-menu-avatar" src="${sessionScope.user.avatarUrl}" alt="Avatar">
+                                            </c:when>
+                                            <c:otherwise>
+                                                <img class="user-menu-avatar" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar">
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <div class="user-menu-avatar default">
+                                            <i class='bx bx-user' style="font-size: 20px;"></i>
+                                        </div>
+                                    </c:otherwise>
+                                </c:choose>
+                                <span class="user-menu-name">
+                                    <c:choose>
+                                        <c:when test="${not empty sessionScope.user.fullName}">
+                                            ${sessionScope.user.fullName}
+                                        </c:when>
+                                        <c:otherwise>
+                                            User
+                                        </c:otherwise>
+                                    </c:choose>
+                                </span>
+                                <i class='bx bx-chevron-down'></i>
+                            </button>
+                            <div class="user-menu-dropdown" id="userMenuDropdown">
+                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                    <button type="submit" class="user-menu-item logout">
+                                        <i class='bx bx-log-out'></i>
+                                        <span>Logout</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
                 <div class="content-wrapper">
-
-                    <c:if test="${not empty error}">
-                        <div class="error-msg">${error}</div>
-                    </c:if>
-                    <c:if test="${not empty SUCCESS}">
-                        <div class="success-msg">${SUCCESS}</div>
-                    </c:if>
 
                     <div class="profile-header">
                         <div class="profile-info">
@@ -1146,7 +1699,9 @@
                                                 </div>
                                                 <div class="form-group">
                                                     <label>Supported Connectors:</label>
-                                                    <textarea name="supportedConnectors" rows="2">${vehicle.supportedConnectors}</textarea>
+                                                    <input type="hidden" name="supportedConnectors" id="edit_supportedConnectors_${vehicle.vehicleId}" value="${vehicle.supportedConnectors}" />
+                                                    <select id="edit_connectors_select_${vehicle.vehicleId}" class="connectors-select-edit" multiple="multiple" style="width:100%;" aria-label="Edit supported connectors" data-vehicle-id="${vehicle.vehicleId}"></select>
+                                                    <small style="color:#6b7280; display:block; margin-top:6px;">Type and press Enter to add, or select from the list.</small>
                                                 </div>
                                                 <div class="form-actions">
                                                     <button type="submit" class="btn-primary">Update</button>
@@ -1173,22 +1728,7 @@
                                     <div style="display: flex; align-items: center; gap: 20px; padding: 20px; background: #f9fafb; border-radius: 12px;">
                                         <div style="flex: 1;">
                                             <h4 style="margin: 0 0 8px 0; color: #111827;">CCCD Number: ${sessionScope.user.cccd}</h4>
-                                            <p style="margin: 0; color: #6b7280; font-size: 14px;">
-                                                <c:choose>
-                                                    <c:when test="${sessionScope.user.status == 'ACTIVE'}">
-                                                        CCCD has been verified
-                                                    </c:when>
-                                                    <c:when test="${sessionScope.user.status == 'REJECTED'}">
-                                                        CCCD has been rejected. You need to upload CCCD again.
-                                                    </c:when>
-                                                    <c:when test="${sessionScope.user.status == 'REJECTED'}">
-                                                        CCCD is being reviewed by admin.
-                                                    </c:when>
-                                                    <c:otherwise>
-                                                        Waiting for verification
-                                                    </c:otherwise>
-                                                </c:choose>
-                                            </p>
+                                            <p style="margin: 0; color: #6b7280; font-size: 14px;">Your identity has not been verified.</p>
                                         </div>
                                         <div style="display: flex; gap: 12px;">
                                             <c:if test="${sessionScope.user.cccdFront != null}">
@@ -1224,88 +1764,94 @@
 
         <!-- Edit Profile Modal -->
         <div id="editProfileModal" class="modal">
-            <div class="modal-content" style="width: 600px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
                 <span class="close-btn" onclick="closeModal('editProfileModal')">&times;</span>
                 <h3>Edit Personal Information</h3>
                 <form action="${pageContext.request.contextPath}/UpdateController" method="post" 
                       class="modal-form" enctype="multipart/form-data" onsubmit="return validateProfileForm()">
 
-                    <div class="form-section">
-                        <h4>Basic Information</h4>
-                        <div>
-                            <label>Full Name:</label>
-                            <input type="text" name="fullName" id="editFullName" value="${sessionScope.user.fullName}" required>
-                            <div id="fullNameError" class="error-text"></div>
+                    <div class="edit-profile-grid">
+                        <!-- Left Column: Basic Information -->
+                        <div class="form-section">
+                            <h4>Basic Information</h4>
+                            <div>
+                                <label>Full Name:</label>
+                                <input type="text" name="fullName" id="editFullName" value="${sessionScope.user.fullName}" required>
+                                <div id="fullNameError" class="error-text"></div>
+                            </div>
+                            <div>
+                                <label>Phone Number:</label>
+                                <input type="tel" name="phoneNumber" id="editPhoneNumber" value="${sessionScope.user.phoneNumber}" required>
+                                <div id="phoneError" class="error-text"></div>
+                            </div>
+                            <div>
+                                <label>Email:</label>
+                                <input type="email" name="email" id="editEmail" value="${sessionScope.user.email}" readonly style="background-color: #f3f4f6; cursor: not-allowed;">
+                                <div id="emailError" class="error-text"></div>
+                                <small style="color: #6b7280;">Email cannot be changed</small>
+                            </div>
                         </div>
-                        <div>
-                            <label>Phone Number:</label>
-                            <input type="tel" name="phoneNumber" id="editPhoneNumber" value="${sessionScope.user.phoneNumber}" required>
-                            <div id="phoneError" class="error-text"></div>
-                        </div>
-                        <div>
-                            <label>Email:</label>
-                            <input type="email" name="email" id="editEmail" value="${sessionScope.user.email}" readonly style="background-color: #f3f4f6; cursor: not-allowed;">
-                            <div id="emailError" class="error-text"></div>
-                            <small style="color: #6b7280;">Email cannot be changed</small>
-                        </div>
-                    </div>
 
-                    <div class="form-section">
-                        <h4>
-                            CCCD Information
-                            <span style="font-size: 12px; color: #6b7280; font-weight: normal;">(Required for identity verification)</span>
-                        </h4>
-                        <div>
-                            <label>CCCD Number:</label>
-                            <input type="text" name="cccdNumber" id="editCccdNumber" value="${sessionScope.user.cccd}" placeholder="Enter 12-digit CCCD number" maxlength="12">
-                            <small style="color: #6b7280;">Must be exactly 12 digits (leave empty to remove).</small>
-                        </div>
-                        <c:if test="${not empty sessionScope.user.cccd}">
-                            <div style="margin: 12px 0;">
-                                <p style="margin: 0 0 8px 0; font-weight: 500; color: #374151;">Current CCCD Images:</p>
+                        <!-- Right Column: CCCD Information -->
+                        <div class="form-section">
+                            <h4>
+                                CCCD Information
+                                <span style="font-size: 12px; color: #6b7280; font-weight: normal;">(Required for verification)</span>
+                            </h4>
+                            <div>
+                                <label>CCCD Number:</label>
+                                <input type="text" name="cccdNumber" id="editCccdNumber" value="${sessionScope.user.cccd}" placeholder="Enter 12-digit CCCD number" maxlength="12">
+                                <small style="color: #6b7280;">Must be exactly 12 digits (leave empty to remove).</small>
+                            </div>
+                            <c:if test="${not empty sessionScope.user.cccd}">
+                                <div style="margin: 12px 0;">
+                                    <p style="margin: 0 0 8px 0; font-weight: 500; color: #374151;">Current CCCD Images:</p>
+                                    <div style="display: flex; gap: 12px;">
+                                        <c:if test="${sessionScope.user.cccdFront != null}">
+                                            <div style="text-align: center;">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front" alt="Current CCCD Front" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front', 'Current CCCD Front')">
+                                                <p style="margin: 4px 0 0 0; font-size: 11px; color: #6b7280;">Front</p>
+                                            </div>
+                                        </c:if>
+                                        <c:if test="${sessionScope.user.cccdBack != null}">
+                                            <div style="text-align: center;">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back" alt="Current CCCD Back" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back', 'Current CCCD Back')">
+                                                <p style="margin: 4px 0 0 0; font-size: 11px; color: #6b7280;">Back</p>
+                                            </div>
+                                        </c:if>
+                                    </div>
+                                </div>
+                            </c:if>
+                            <div>
+                                <label>CCCD Front Image:</label>
+                                <input type="file" name="cccdFrontImage" id="editCccdFrontImage" accept="image/jpeg,image/jpg,image/png">
+                                <small style="color: #6b7280;">Max 10MB. Leave empty to keep current.</small>
+                            </div>
+                            <div>
+                                <label>CCCD Back Image:</label>
+                                <input type="file" name="cccdBackImage" id="editCccdBackImage" accept="image/jpeg,image/jpg,image/png">
+                                <small style="color: #6b7280;">Max 10MB. Leave empty to keep current.</small>
+                            </div>
+                            <div id="cccdEditPreview">
+                                <p style="margin: 0 0 8px 0; font-weight: 500; color: #374151;">New Images Preview:</p>
                                 <div style="display: flex; gap: 12px;">
-                                    <c:if test="${sessionScope.user.cccdFront != null}">
-                                        <div style="text-align: center;">
-                                            <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front" alt="Current CCCD Front" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front', 'Current CCCD Front')">
-                                            <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">Front</p>
-                                        </div>
-                                    </c:if>
-                                    <c:if test="${sessionScope.user.cccdBack != null}">
-                                        <div style="text-align: center;">
-                                            <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back" alt="Current CCCD Back" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back', 'Current CCCD Back')">
-                                            <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">Back</p>
-                                        </div>
-                                    </c:if>
-                                </div>
-                            </div>
-                        </c:if>
-                        <div>
-                            <label>CCCD Front Image:</label>
-                            <input type="file" name="cccdFrontImage" id="editCccdFrontImage" accept="image/jpeg,image/jpg,image/png">
-                            <small style="color: #6b7280;">JPG, JPEG, PNG only. Max 10MB. Leave empty to keep current image.</small>
-                        </div>
-                        <div>
-                            <label>CCCD Back Image:</label>
-                            <input type="file" name="cccdBackImage" id="editCccdBackImage" accept="image/jpeg,image/jpg,image/png">
-                            <small style="color: #6b7280;">JPG, JPEG, PNG only. Max 10MB. Leave empty to keep current image.</small>
-                        </div>
-                        <div id="cccdEditPreview">
-                            <p style="margin: 0 0 8px 0; font-weight: 500; color: #374151;">New Images Preview:</p>
-                            <div style="display: flex; gap: 12px;">
-                                <div id="frontPreviewContainer">
-                                    <img id="editFrontPreview" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;">
-                                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">New Front</p>
-                                </div>
-                                <div id="backPreviewContainer">
-                                    <img id="editBackPreview" style="width: 120px; height: 75px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;">
-                                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">New Back</p>
+                                    <div id="frontPreviewContainer">
+                                        <img id="editFrontPreview" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;">
+                                        <p style="margin: 4px 0 0 0; font-size: 11px; color: #6b7280;">New Front</p>
+                                    </div>
+                                    <div id="backPreviewContainer">
+                                        <img id="editBackPreview" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;">
+                                        <p style="margin: 4px 0 0 0; font-size: 11px; color: #6b7280;">New Back</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                        
+                        <!-- Full-width Submit Button -->
+                        <button type="submit" class="modal-submit-btn full-width-button">
+                            Save Changes
+                        </button>
                     </div>
-                    <button type="submit" class="modal-submit-btn">
-                        Save Changes
-                    </button>
                 </form>
             </div>
         </div>
@@ -1452,6 +1998,54 @@
         </div>
 
         <script>
+            // ===== TOAST NOTIFICATION FUNCTIONS =====
+            function showToast(title, message, type = 'success') {
+                const container = document.getElementById('toastContainer');
+                const toastId = 'toast-' + Date.now();
+                
+                const toast = document.createElement('div');
+                toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
+                toast.id = toastId;
+                toast.style.position = 'relative';
+                
+                const iconSvg = type === 'success' 
+                    ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                    : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+                
+                toast.innerHTML = `
+                    <div class="toast-icon \${type === 'error' ? 'error' : ''}">
+                        ${iconSvg}
+                    </div>
+                    <div class="toast-content">
+                        <p class="toast-title">${title}</p>
+                        ${message ? '<p class="toast-message">' + message + '</p>' : ''}
+                    </div>
+                    <button type="button" class="toast-close" onclick="hideToast('${toastId}')">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                    <div class="toast-progress \${type === 'error' ? 'error' : ''}"></div>
+                `;
+                
+                container.appendChild(toast);
+                
+                // Auto hide after 5 seconds
+                setTimeout(() => {
+                    hideToast(toastId);
+                }, 5000);
+            }
+            
+            function hideToast(toastId) {
+                const toast = document.getElementById(toastId);
+                if (toast) {
+                    toast.classList.add('toast-hiding');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }
+            }
+            
             // ===== MODAL FUNCTIONS =====
             function openModal(modalId) {
                 const modal = document.getElementById(modalId);
@@ -1532,7 +2126,51 @@
 
             // ===== VEHICLE FUNCTIONS =====
             function showEditForm(vehicleId) {
-                document.getElementById('editForm_' + vehicleId).style.display = 'block';
+                const editForm = document.getElementById('editForm_' + vehicleId);
+                editForm.style.display = 'block';
+                
+                // Refresh Select2 when form is shown
+                const $editSelect = $('#edit_connectors_select_' + vehicleId);
+                if ($editSelect.length && $editSelect.hasClass('select2-hidden-accessible')) {
+                    $editSelect.select2('destroy');
+                    
+                    // Re-initialize with current values
+                    const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+                    const hiddenInput = document.getElementById('edit_supportedConnectors_' + vehicleId);
+                    
+                    // Clear and re-add options
+                    $editSelect.empty();
+                    commonConnectors.forEach(function(c) {
+                        $editSelect.append(new Option(c, c, false, false));
+                    });
+                    
+                    // Get current values
+                    let currentValues = [];
+                    if (hiddenInput && hiddenInput.value) {
+                        let rawValue = hiddenInput.value.trim();
+                        if (rawValue.startsWith('[') && rawValue.endsWith(']')) {
+                            rawValue = rawValue.substring(1, rawValue.length - 1);
+                        }
+                        currentValues = rawValue.split(',').map(v => v.trim()).filter(v => v);
+                        
+                        // Add current values as options
+                        currentValues.forEach(function(val) {
+                            if (!$editSelect.find('option[value="' + val + '"]').length) {
+                                $editSelect.append(new Option(val, val, false, false));
+                            }
+                        });
+                    }
+                    
+                    // Re-initialize Select2
+                    $editSelect.select2({
+                        tags: true,
+                        tokenSeparators: [',', ';'],
+                        placeholder: 'Type or choose connectors'
+                    });
+                    
+                    // Set values
+                    $editSelect.val(currentValues).trigger('change');
+                }
             }
 
             function hideEditForm(vehicleId) {
@@ -1602,61 +2240,6 @@
                 document.getElementById('fullImage').src = imageSrc;
                 document.getElementById('imageTitle').textContent = title;
                 openModal('imageViewModal');
-            }
-            function validateProfileForm() {
-                clearErrors();
-
-                const fullName = document.getElementById('editFullName').value.trim();
-                const email = document.getElementById('editEmail').value.trim();
-                const phone = document.getElementById('editPhoneNumber').value.trim();
-                const cccdNumber = document.getElementById('editCccdNumber').value.trim();
-                const frontImage = document.getElementById('editCccdFrontImage').files[0];
-                const backImage = document.getElementById('editCccdBackImage').files[0];
-
-                let isValid = true;
-
-                // Basic validation
-                if (!fullName) {
-                    showError('fullNameError', 'Please enter your full name.');
-                    isValid = false;
-                }
-
-                if (!phone) {
-                    showError('phoneError', 'Please enter your phone number.');
-                    isValid = false;
-                } else if (!/^0\d{9}$/.test(phone)) {
-                    showError('phoneError', 'Phone number must have 10 digits and start with 0.');
-                    isValid = false;
-                }
-
-                // CCCD validation
-                if (cccdNumber && !/^\d{12}$/.test(cccdNumber)) {
-                    alert('CCCD number must be exactly 12 digits or leave empty');
-                    return false;
-                }
-
-                // File validation
-                if (frontImage || backImage) {
-                    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
-
-                    if (frontImage && !allowedTypes.includes(frontImage.type)) {
-                        alert('CCCD front image must be JPG, JPEG, or PNG');
-                        return false;
-                    }
-
-                    if (backImage && !allowedTypes.includes(backImage.type)) {
-                        alert('CCCD back image must be JPG, JPEG, or PNG');
-                        return false;
-                    }
-
-                    const maxSize = 10 * 1024 * 1024; // 10MB
-                    if ((frontImage && frontImage.size > maxSize) || (backImage && backImage.size > maxSize)) {
-                        alert('File size must not exceed 10MB');
-                        return false;
-                    }
-                }
-
-                return isValid;
             }
 
             // ===== AVATAR UPLOAD FUNCTIONS =====
@@ -1804,6 +2387,44 @@
 
             // ===== DOM READY =====
             document.addEventListener('DOMContentLoaded', function() {
+                // Check for success/error messages from server
+                <c:if test="${not empty SUCCESS}">
+                    showToast('Success', '${SUCCESS}', 'success');
+                </c:if>
+                <c:if test="${not empty error}">
+                    showToast('Error', '${error}', 'error');
+                </c:if>
+                
+                // Check URL parameters for success/error from redirects
+                const urlParams = new URLSearchParams(window.location.search);
+                const success = urlParams.get('success');
+                const error = urlParams.get('error');
+                
+                if (success) {
+                    let message = 'Operation completed successfully!';
+                    if (success === 'avatar_updated') message = 'Avatar updated successfully!';
+                    else if (success === 'profile_updated') message = 'Profile updated successfully!';
+                    else if (success === 'vehicle_added') message = 'Vehicle added successfully!';
+                    else if (success === 'vehicle_updated') message = 'Vehicle updated successfully!';
+                    else if (success === 'vehicle_deleted') message = 'Vehicle deleted successfully!';
+                    showToast('Success', message, 'success');
+                    
+                    // Clean URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+                
+                if (error) {
+                    let message = 'An error occurred. Please try again.';
+                    if (error === 'no_file') message = 'No file selected.';
+                    else if (error === 'invalid_file') message = 'Invalid file type.';
+                    else if (error === 'db_error') message = 'Database error occurred.';
+                    else if (error === 'system_error') message = 'System error occurred.';
+                    showToast('Error', message, 'error');
+                    
+                    // Clean URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+                
                 // Button event listeners
                 const editProfileBtn = document.getElementById('editProfileBtn');
                 const addVehicleBtn = document.getElementById('addVehicleBtn');
@@ -1857,6 +2478,9 @@
                         tokenSeparators: [',', ';'],
                         placeholder: 'Type or choose connectors'
                     });
+                    
+                    // Pre-select CCS2 and CHAdeMO by default
+                    $addSelect.val(['CCS2', 'CHAdeMO']).trigger('change');
                 }
 
                 // Handle Add Vehicle form submission
@@ -1870,6 +2494,62 @@
                         }
                     });
                 }
+
+                // SELECT2 initialization for Edit Vehicle forms
+                $('.connectors-select-edit').each(function() {
+                    const $editSelect = $(this);
+                    const vehicleId = $editSelect.data('vehicle-id');
+                    const hiddenInput = document.getElementById('edit_supportedConnectors_' + vehicleId);
+                    
+                    // Add default options
+                    commonConnectors.forEach(function(c) {
+                        if (!$editSelect.find('option[value="' + c + '"]').length) {
+                            $editSelect.append(new Option(c, c, false, false));
+                        }
+                    });
+                    
+                    // Get current values from hidden input
+                    let currentValues = [];
+                    if (hiddenInput && hiddenInput.value) {
+                        // Parse current connectors (handle both comma-separated and bracket format)
+                        let rawValue = hiddenInput.value.trim();
+                        if (rawValue.startsWith('[') && rawValue.endsWith(']')) {
+                            rawValue = rawValue.substring(1, rawValue.length - 1);
+                        }
+                        currentValues = rawValue.split(',').map(v => v.trim()).filter(v => v);
+                        
+                        // Add current values as options if not exist
+                        currentValues.forEach(function(val) {
+                            if (!$editSelect.find('option[value="' + val + '"]').length) {
+                                $editSelect.append(new Option(val, val, false, false));
+                            }
+                        });
+                    }
+                    
+                    // Initialize Select2
+                    $editSelect.select2({
+                        tags: true,
+                        tokenSeparators: [',', ';'],
+                        placeholder: 'Type or choose connectors'
+                    });
+                    
+                    // Set current values
+                    $editSelect.val(currentValues).trigger('change');
+                    
+                    // Handle form submission for this edit form
+                    const editForm = document.getElementById('editForm_' + vehicleId);
+                    if (editForm) {
+                        const form = editForm.querySelector('form');
+                        if (form) {
+                            form.addEventListener('submit', function(e) {
+                                const vals = $editSelect.val() || [];
+                                if (hiddenInput) {
+                                    hiddenInput.value = vals.join(', ');
+                                }
+                            });
+                        }
+                    }
+                });
 
                 // CCCD number validation (allow only 12 digits)
                 const cccdInput = document.getElementById('editCccdNumber');
@@ -1898,6 +2578,22 @@
                         previewEditImage(e.target, 'editBackPreview', 'backPreviewContainer');
                         toggleEditPreviewVisibility();
                     });
+                }
+            });
+            
+            // ===== USER MENU TOGGLE =====
+            function toggleUserMenu() {
+                const dropdown = document.getElementById('userMenuDropdown');
+                dropdown.classList.toggle('show');
+            }
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                const userMenu = document.querySelector('.user-menu');
+                const dropdown = document.getElementById('userMenuDropdown');
+                
+                if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
                 }
             });
         </script>
