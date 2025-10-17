@@ -1,7 +1,8 @@
 package controllers;
 
+import dao.BookingDAO;
 import dao.ChargingSessionDAO;
-import dto.ChargingSessionDTO;
+import dto.BookingDTO;
 import dto.User;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
@@ -28,60 +29,202 @@ public class ChargingSessionController extends HttpServlet {
         System.out.println("Action: " + action);
 
         if (loginUser == null) {
-            System.out.println("[DEBUG] User not logged in, redirect to login.jsp");
-            response.sendRedirect("login.jsp");
+            System.out.println("[DEBUG] User not logged in");
+            showErrorAndRedirect(response, "Please login to continue", "http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
             return;
         }
 
         System.out.println("[DEBUG] Logged-in UserId: " + loginUser.getUserId());
 
         if ("startQRSession".equals(action)) {
-            // New action for QR-based session start
-            String stationId = request.getParameter("stationId");
-            String poleId = request.getParameter("poleId");
-            String connectorId = request.getParameter("connectorId");
-
-            System.out.println("[DEBUG] Starting QR-based charging session...");
-            System.out.println("[DEBUG] StationId: " + stationId + ", PoleId: " + poleId + ", ConnectorId: " + connectorId);
-
-            // SET CONTENT TYPE FOR JSON RESPONSE
-            response.setContentType("application/json");
-            response.setCharacterEncoding("UTF-8");
-
-            if (stationId != null && poleId != null && connectorId != null) {
-                boolean success = sessionDAO.startQRChargingSession(loginUser.getUserId(), stationId, poleId, connectorId);
-                System.out.println("[DEBUG] startQRChargingSession returned: " + success);
-
-                if (success) {
-                    response.setContentType("application/json");
-                    response.setCharacterEncoding("UTF-8");
-                    System.out.println("{\"success\": true, \"message\": \"Charging session started successfully!\"}");
-                    request.getRequestDispatcher("ViewChargingController").forward(request, response);
-                } else {
-                    response.setContentType("application/json");
-                    response.setCharacterEncoding("UTF-8");
-                    System.out.println("{\"success\": false, \"message\": \"Failed to start charging session. Please try again.\"}");
-                    request.getRequestDispatcher("ViewChargingController").forward(request, response);
-                }
-            } else {
-                System.out.println("[DEBUG] Missing QR parameters");
-                response.getWriter().write("{\"success\": false, \"message\": \"Invalid QR code data.\"}");
-            }
-
+            handleStartQRSession(request, response, loginUser);
         } else if ("stopSession".equals(action)) {
-            String sessionId = request.getParameter("sessionId");
-            System.out.println("[DEBUG] Stopping sessionId: " + sessionId);
-            System.out.println("sessionId received from form: " + sessionId);
-
-            if (sessionId != null && !sessionId.isEmpty()) {
-                boolean success = sessionDAO.stopChargingSession(sessionId);
-                System.out.println("[DEBUG] stopChargingSession returned: " + success);
-                request.getRequestDispatcher("ViewChargingController").forward(request, response);
-
-            } else {
-                System.out.println("[DEBUG] Invalid sessionId");
-                request.getRequestDispatcher("ViewChargingController").forward(request, response);
-            }
+            handleStopSession(request, response, loginUser);
+        } else {
+            showErrorAndRedirect(response, "Invalid action", "map.jsp");
         }
+    }
+
+    /**
+     * ✅ Handle Start QR Charging Session
+     */
+    private void handleStartQRSession(HttpServletRequest request, HttpServletResponse response, User loginUser) 
+            throws IOException {
+        
+        String stationId = request.getParameter("stationId");
+        String poleId = request.getParameter("poleId");
+        String connectorId = request.getParameter("connectorId");
+
+        System.out.println("[DEBUG] QR Session - Station: " + stationId + ", Pole: " + poleId + ", Connector: " + connectorId);
+
+        // Validate parameters
+        if (stationId == null || poleId == null || connectorId == null) {
+            showErrorAndRedirect(response, 
+                "Invalid QR Code", 
+                "The QR code you scanned is invalid or corrupted. Please try scanning again.", 
+                "map.jsp");
+            return;
+        }
+
+        try {
+            boolean success = sessionDAO.startQRChargingSession(loginUser.getUserId(), stationId, poleId, connectorId);
+            System.out.println("[DEBUG] Session start result: " + success);
+
+            if (success) {
+                // ✅ SUCCESS - Redirect with success message
+                System.out.println("[INFO] ✓ Session started - redirecting to ViewChargingController");
+                HttpSession session = request.getSession();
+                session.setAttribute("SUCCESS", "Charging session started successfully!");
+                response.sendRedirect("ViewChargingController");
+            } else {
+                // ❌ FAILED - Determine specific error
+                handleStartSessionError(response, loginUser.getUserId(), connectorId);
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Exception in startQRSession: " + e.getMessage());
+            e.printStackTrace();
+            showErrorAndRedirect(response, 
+                "System Error", 
+                "An unexpected error occurred while starting your charging session. Please try again or contact support.", 
+                "map.jsp");
+        }
+    }
+
+    /**
+     * ✅ Handle Start Session Errors
+     */
+    private void handleStartSessionError(HttpServletResponse response, String userId, String connectorId) 
+            throws IOException {
+        
+        BookingDAO bookingDAO = new BookingDAO();
+        String errorTitle = "Cannot Start Charging";
+        String errorMessage = "Failed to start charging session.";
+        
+        try {
+            // Check if connector is booked by another user
+            if (bookingDAO.isConnectorBookedByOtherUser(connectorId, userId)) {
+                errorTitle = "Connector Reserved";
+                errorMessage = "This connector is currently reserved by another user. Please choose another connector or wait until it becomes available.";
+            } 
+            // Check if user has valid booking
+            else {
+                BookingDTO validBooking = bookingDAO.getValidBookingForConnector(userId, connectorId);
+                if (validBooking == null) {
+                    errorTitle = "No Valid Booking";
+                    errorMessage = "You don't have a valid booking for this connector. Please book this connector first from the map page.";
+                } else {
+                    // Check if connector is in use
+                    errorTitle = "Connector Unavailable";
+                    errorMessage = "This connector is currently in use or unavailable. Please try another connector.";
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error checking booking: " + e.getMessage());
+            errorMessage = "Unable to verify booking status. Please try again.";
+        }
+        
+        showErrorAndRedirect(response, errorTitle, errorMessage, "map.jsp");
+    }
+
+    /**
+     * ✅ Handle Stop Charging Session
+     */
+    private void handleStopSession(HttpServletRequest request, HttpServletResponse response, User loginUser) 
+            throws IOException {
+        
+        String sessionId = request.getParameter("sessionId");
+        System.out.println("[DEBUG] Stopping sessionId: " + sessionId);
+
+        if (sessionId == null || sessionId.isEmpty()) {
+            showErrorAndRedirect(response, 
+                "Invalid Session", 
+                "Unable to identify the charging session. Please try again.", 
+                "ViewChargingController");
+            return;
+        }
+
+        try {
+            boolean success = sessionDAO.stopChargingSession(sessionId);
+            System.out.println("[DEBUG] Stop session result: " + success);
+            
+            if (success) {
+                // ✅ SUCCESS - Redirect with success message
+                HttpSession session = request.getSession();
+                session.setAttribute("SUCCESS", "Charging session stopped successfully!");
+                response.sendRedirect("ViewChargingController");
+            } else {
+                // ❌ FAILED
+                showErrorAndRedirect(response, 
+                    "Cannot Stop Charging", 
+                    "Unable to stop the charging session. The session may have already ended or does not exist.", 
+                    "ViewChargingController");
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Exception in stopSession: " + e.getMessage());
+            e.printStackTrace();
+            showErrorAndRedirect(response, 
+                "System Error", 
+                "An unexpected error occurred while stopping your charging session. Please try again.", 
+                "ViewChargingController");
+        }
+    }
+
+    /**
+     * ✅ Show Error Modal and Redirect (with title + message)
+     */
+    private void showErrorAndRedirect(HttpServletResponse response, String title, String message, String redirectUrl) 
+            throws IOException {
+        
+        response.setContentType("text/html; charset=UTF-8");
+        response.getWriter().write(
+            "<!DOCTYPE html>" +
+            "<html>" +
+            "<head>" +
+            "  <meta charset='UTF-8'>" +
+            "  <style>" +
+            "    * { margin: 0; padding: 0; box-sizing: border-box; }" +
+            "    body { font-family: 'Segoe UI', sans-serif; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; min-height: 100vh; }" +
+            "    .modal { background: white; border-radius: 16px; padding: 32px; max-width: 450px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }" +
+            "    .icon { font-size: 64px; text-align: center; margin-bottom: 20px; }" +
+            "    .title { font-size: 24px; font-weight: 700; color: #111827; text-align: center; margin-bottom: 12px; }" +
+            "    .message { font-size: 16px; color: #6b7280; text-align: center; line-height: 1.6; margin-bottom: 24px; }" +
+            "    .btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 14px 32px; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; transition: transform 0.2s; }" +
+            "    .btn:hover { transform: scale(1.02); }" +
+            "  </style>" +
+            "</head>" +
+            "<body>" +
+            "  <div class='modal'>" +
+            "    <div class='icon'>⚠️</div>" +
+            "    <h2 class='title'>" + escapeHtml(title) + "</h2>" +
+            "    <p class='message'>" + escapeHtml(message) + "</p>" +
+            "    <button class='btn' onclick='redirect()'>OK</button>" +
+            "  </div>" +
+            "  <script>" +
+            "    function redirect() { window.location.href='" + redirectUrl + "'; }" +
+            "    setTimeout(redirect, 5000);" + // Auto-redirect after 5s
+            "  </script>" +
+            "</body>" +
+            "</html>"
+        );
+    }
+
+    /**
+     * ✅ Show Error Modal and Redirect (simple version)
+     */
+    private void showErrorAndRedirect(HttpServletResponse response, String message, String redirectUrl) 
+            throws IOException {
+        showErrorAndRedirect(response, "Error", message, redirectUrl);
+    }
+
+    /**
+     * ✅ Escape HTML to prevent XSS
+     */
+    private String escapeHtml(String text) {
+        if (text == null) return "";
+        return text.replace("&", "&amp;")
+                   .replace("<", "&lt;")
+                   .replace(">", "&gt;")
+                   .replace("\"", "&quot;")
+                   .replace("'", "&#x27;");
     }
 }

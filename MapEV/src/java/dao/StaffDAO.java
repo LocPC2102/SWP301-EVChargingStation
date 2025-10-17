@@ -12,6 +12,7 @@ import java.util.List;
 
 public class StaffDAO {
 
+
     public List<StaffDTO> getAllStaff() throws Exception {
         String sql = "SELECT s.StaffId, s.UserId, s.StationId, s.Salary, s.CashHandledToday, s.Status, u.FullName "
                 + "FROM dbo.Staff s LEFT JOIN dbo.Users u ON s.UserId = u.UserId";

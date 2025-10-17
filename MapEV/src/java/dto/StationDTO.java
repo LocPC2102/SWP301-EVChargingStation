@@ -106,7 +106,7 @@ public class StationDTO {
                 + ", address='" + address + '\''
                 + ", latitude=" + latitude
                 + ", longitude=" + longitude
-                + ", serviceHours" + serviceHours + '\''
+        + ", serviceHours='" + serviceHours + '\''
                 + ", status='" + status + '\''
                 + ", connectorSummary='" + connectorSummary + '\''
                 + ", connectors=" + connectors

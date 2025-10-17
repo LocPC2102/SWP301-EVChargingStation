@@ -1,7 +1,6 @@
 package dto;
 
 public class ConnectorDTO {
-
     private String connectorId;
     private String poleId;
     private String chargingType;

@@ -117,12 +117,22 @@
                 Profile
             </a>    
 
-            <a href="${pageContext.request.contextPath}/ViewTransactionController" class="nav-item ${activePage == 'history' ? 'active' : ''}">
+            <a href="${pageContext.request.contextPath}/TransactionController?action=view" class="nav-item ${activePage == 'history' ? 'active' : ''}">
                 <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path d="M3 3v5h5M3.05 13a9 9 0 1 0 1.5-5.2l-2 2H3"/>
                 </svg>
                 Transaction-History
             </a>
+
+
+            <a href="${pageContext.request.contextPath}/ViewBookingHistoryController" class="nav-item ${activePage == 'bookings' ? 'active' : ''}">
+                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                Bookings
+            </a>
+
+
         </nav>
     </div>
 </div>
