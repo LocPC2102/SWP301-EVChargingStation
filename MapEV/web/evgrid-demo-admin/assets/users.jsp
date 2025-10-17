@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
+<link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
 <h2>Danh sách Users</h2>
 <table>
     <tr><th>UserId</th>
@@ -26,7 +26,10 @@
                         <input type="hidden" name="userId" value="${u.userId}" />
                         <button type="submit">Delete</button>
                     </form>
-                    <a href="${pageContext.request.contextPath}/UserAdminController?action=viewUserDetail&userId=${u.userId}">Detail</a>
+                    <button type="button" class="btn btn-secondary" 
+                            onclick="window.location.href='${pageContext.request.contextPath}/UserAdminController?action=viewUserDetail&userId=${u.userId}'">
+                        Detail
+                    </button>
                 </td>
             </tr>
         </c:if>

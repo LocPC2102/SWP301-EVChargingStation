@@ -49,16 +49,10 @@ public class UserAdminController extends HttpServlet {
 
                     // --- PHẦN ĐÃ SỬA: XỬ LÝ ẢNH CCCD ---
                     if (detailedUser != null) {
-                        // Chuyển đổi ảnh mặt trước (nếu có) sang Base64
-                        if (detailedUser.getCccdFront() != null && detailedUser.getCccdFront().length > 0) {
-                            String cccdFrontBase64 = Base64.getEncoder().encodeToString(detailedUser.getCccdFront());
-                            request.setAttribute("cccdFrontBase64", cccdFrontBase64);
-                        }
-                        // Chuyển đổi ảnh mặt sau (nếu có) sang Base64
-                        if (detailedUser.getCccdBack() != null && detailedUser.getCccdBack().length > 0) {
-                            String cccdBackBase64 = Base64.getEncoder().encodeToString(detailedUser.getCccdBack());
-                            request.setAttribute("cccdBackBase64", cccdBackBase64);
-                        }
+                        boolean hasFront = (detailedUser.getCccdFront() != null && detailedUser.getCccdFront().length > 0);
+                        boolean hasBack = (detailedUser.getCccdBack() != null && detailedUser.getCccdBack().length > 0);
+                        request.setAttribute("hasCccdFront", hasFront);
+                        request.setAttribute("hasCccdBack", hasBack);
                     }
                     // --- KẾT THÚC PHẦN SỬA ---
                 }
