@@ -114,4 +114,25 @@ public class StationDAO {
         }
         return stations;
     }
+    
+    public String getStationIdByName(String stationName) throws Exception {
+        String sql = "SELECT StationId FROM ChargingStations WHERE StationName = ?";
+        String stationId = null;
+        
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            ps.setNString(1, stationName); // Dùng setNString cho NVARCHAR
+            
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    stationId = rs.getString("StationId");
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new Exception("Lỗi khi tra cứu ID trạm sạc: " + e.getMessage());
+        }
+        return stationId;
+    }
 }
