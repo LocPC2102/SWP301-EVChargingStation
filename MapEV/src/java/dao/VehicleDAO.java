@@ -12,7 +12,6 @@ public class VehicleDAO {
         Vehicle vehicle = new Vehicle();
         vehicle.setVehicleId(rs.getString("VehicleId"));
         vehicle.setUserId(rs.getString("UserId"));
-        vehicle.setCompanyId(rs.getString("CompanyId"));
         vehicle.setLicensePlate(rs.getString("LicensePlate"));
         vehicle.setBrandName(rs.getNString("BrandName"));
         vehicle.setModelName(rs.getNString("ModelName"));

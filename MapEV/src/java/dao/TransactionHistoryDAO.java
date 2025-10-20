@@ -87,7 +87,6 @@ public class TransactionHistoryDAO {
 
                 // Invoice info
                 dto.setUserInvoiceId(rs.getString("UserInvoiceId"));
-                dto.setCompanyInvoiceId(rs.getString("CompanyInvoiceId"));
                 dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
 
                 // Billing period info
@@ -232,7 +231,6 @@ public class TransactionHistoryDAO {
                 dto.setCreatedAt(rs.getTimestamp("CreatedAt"));
                 dto.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
                 dto.setUserInvoiceId(rs.getString("UserInvoiceId"));
-                dto.setCompanyInvoiceId(rs.getString("CompanyInvoiceId"));
                 dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
                 dto.setBillingPeriodStartDate(rs.getTimestamp("BillingPeriodStartDate"));
                 dto.setBillingPeriodEndDate(rs.getTimestamp("BillingPeriodEndDate"));
@@ -440,7 +438,6 @@ public class TransactionHistoryDAO {
 
                 // Invoice info
                 dto.setUserInvoiceId(null); // Company transaction không có UserInvoiceId
-                dto.setCompanyInvoiceId(rs.getString("CompanyInvoiceId"));
                 dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
 
                 // Billing period info

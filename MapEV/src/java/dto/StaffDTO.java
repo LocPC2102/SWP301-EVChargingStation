@@ -4,14 +4,21 @@ public class StaffDTO {
     private String staffId;
     private String userId;
     private String stationId;
-
+    private String stationName;
     private String fullName;
-    private Double salary;
     private Double cashHandledToday;
     private String status;
-
+    private String notes;
     public StaffDTO() {}
 
+    
+    public String getStationName() {
+        return stationName;
+    }
+
+    public void setStationName(String stationName) {
+        this.stationName = stationName;
+    }
     public String getStaffId() { return staffId; }
     public void setStaffId(String staffId) { this.staffId = staffId; }
 
@@ -24,12 +31,16 @@ public class StaffDTO {
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
 
-    public Double getSalary() { return salary; }
-    public void setSalary(Double salary) { this.salary = salary; }
-
     public Double getCashHandledToday() { return cashHandledToday; }
     public void setCashHandledToday(Double cashHandledToday) { this.cashHandledToday = cashHandledToday; }
 
+    public String getNotes() {
+        return notes;
+    }
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+    
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 }

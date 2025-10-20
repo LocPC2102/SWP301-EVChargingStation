@@ -1,6 +1,7 @@
 package controllers;
 
 import dao.StaffDAO;
+import dao.UserDAO;
 import dto.StaffDTO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,41 +20,130 @@ public class StaffController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         try {
-            List<StaffDTO> staffs = dao.getAllStaff();
-            request.setAttribute("staffs", staffs);
+            String statusFilter = request.getParameter("statusFilter");
+            String cashFilter = request.getParameter("cashFilter");
+            String searchName = request.getParameter("searchName");
+
+            // 2. Gọi phương thức DAO mới với các tham số lọc
+            // List<StaffDTO> staffs = dao.getAllStaff(); // CŨ
+            List<StaffDTO> staffs = dao.getFilteredStaff(statusFilter, cashFilter, searchName); // MỚI
+            
+            request.setAttribute("staffs", staffs); // Use "staffs" to match JSP ${staffs}
+
+            // 3. Đặt các giá trị lọc hiện tại làm thuộc tính để JSP có thể hiển thị lại
+            request.setAttribute("currentStatusFilter", statusFilter);
+            request.setAttribute("currentCashFilter", cashFilter);
+            request.setAttribute("currentSearchName", searchName);
 
             request.setAttribute("view", "/evgrid-demo-admin/assets/staff.jsp");
             request.setAttribute("activePage", "staff");
 
             request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp").forward(request, response);
         } catch (Exception e) {
-            throw new ServletException(e);
+            log("Error getting staff list: " + e.getMessage(), e); // Log the error
+            throw new ServletException("Error retrieving staff list.", e);
         }
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String action = request.getParameter("action");
+        String redirectUrl = request.getContextPath() + "/MainController?action=manageStaff"; // Default redirect
+        boolean errorOccurred = false;
+
         try {
-            String action = request.getParameter("action");
             if ("deleteStaff".equalsIgnoreCase(action)) {
                 String staffId = request.getParameter("staffId");
-                if (staffId != null) {
-                    dao.deleteStaff(staffId);
+                // IMPORTANT: Get the UserId associated with this StaffId to delete the User record
+                String userIdToDelete = null; 
+                try {
+                    StaffDTO staffToDelete = dao.getByStaffId(staffId);
+                    if (staffToDelete != null) {
+                        userIdToDelete = staffToDelete.getUserId();
+                    } else {
+                         throw new Exception("Staff record not found for StaffId: " + staffId);
+                    }
+                } catch (Exception e) {
+                     log("Error finding user ID for staff deletion: " + e.getMessage(), e);
+                     request.getSession().setAttribute("message", "Lỗi: Không tìm thấy nhân viên để xóa.");
+                     request.getSession().setAttribute("messageType", "error");
+                     errorOccurred = true;
+                     // Skip deletion if user ID couldn't be found
                 }
+                
+                // Proceed only if we found the userIdToDelete
+                if (userIdToDelete != null && !errorOccurred) {
+                    try {
+                        // Assuming ON DELETE CASCADE is set on the Staff table's UserId foreign key.
+                        // If so, deleting the User automatically deletes the Staff record.
+                        UserDAO userDAO = new UserDAO();
+                        boolean userDeleted = userDAO.deleteUserById(userIdToDelete);
+
+                        if (userDeleted) {
+                            request.getSession().setAttribute("message", "Đã xóa thành công nhân viên và tài khoản.");
+                            request.getSession().setAttribute("messageType", "success");
+                        } else {
+                             request.getSession().setAttribute("message", "Lỗi: Không thể xóa tài khoản User (ID: " + userIdToDelete + ").");
+                            request.getSession().setAttribute("messageType", "error");
+                             errorOccurred = true;
+                        }
+                    } catch (Exception ex) {
+                        log("Lỗi khi xóa user (cascade staff): " + ex.getMessage(), ex);
+                        request.getSession().setAttribute("message", "Lỗi hệ thống khi xóa nhân viên.");
+                        request.getSession().setAttribute("messageType", "error");
+                        errorOccurred = true;
+                    }
+                } else if (!errorOccurred) { // Only show this if no previous error occurred
+                    request.getSession().setAttribute("message", "Thiếu thông tin StaffId hoặc không tìm thấy UserId liên kết.");
+                    request.getSession().setAttribute("messageType", "error");
+                    errorOccurred = true;
+                }
+
             } else if ("updateStaff".equalsIgnoreCase(action)) {
                 String staffId = request.getParameter("staffId");
-                String stationId = request.getParameter("stationId");
-                String salaryStr = request.getParameter("salary");
+                String stationId = request.getParameter("stationId"); // ID sent from hidden input
                 String status = request.getParameter("status");
-                Double salary = null;
-                if (salaryStr != null && !salaryStr.trim().isEmpty()) {
-                    salary = Double.parseDouble(salaryStr);
+                String notes = request.getParameter("notes"); 
+
+                // Ensure status has a default value if null
+                String finalStatus = (status == null || status.trim().isEmpty()) ? "Active" : status.trim();
+
+                try {
+                    // Call updateStaff WITH notes
+                    boolean updated = dao.updateStaff(staffId, stationId, finalStatus, notes);
+
+                    if (updated) {
+                         request.getSession().setAttribute("message", "Cập nhật thông tin nhân viên thành công.");
+                         request.getSession().setAttribute("messageType", "success");
+                    } else {
+                         request.getSession().setAttribute("message", "Lỗi: Không thể cập nhật thông tin nhân viên.");
+                         request.getSession().setAttribute("messageType", "error");
+                         errorOccurred = true;
+                    }
+                } catch (Exception ex) {
+                     log("Lỗi khi cập nhật staff: " + ex.getMessage(), ex);
+                     request.getSession().setAttribute("message", "Lỗi hệ thống khi cập nhật nhân viên.");
+                     request.getSession().setAttribute("messageType", "error");
+                     errorOccurred = true;
                 }
-                dao.updateStaff(staffId, stationId, salary, status == null ? "Active" : status);
+            } else {
+                // Unknown action - redirect without message or set an error message
+                 request.getSession().setAttribute("message", "Hành động không hợp lệ.");
+                 request.getSession().setAttribute("messageType", "error");
+                 errorOccurred = true;
             }
-            doGet(request, response);
+
         } catch (Exception e) {
-            throw new ServletException(e);
+            log("Unhandled error in StaffController doPost: " + e.getMessage(), e);
+             request.getSession().setAttribute("message", "Đã xảy ra lỗi không mong muốn.");
+             request.getSession().setAttribute("messageType", "error");
+             errorOccurred = true;
+             // Consider redirecting to an error page or the dashboard
+             // For simplicity, we still redirect back to manageStaff
+        } finally {
+             // Redirect back to the manageStaff page (handled by MainController)
+             // Using Session attributes for messages because redirect loses request attributes.
+            response.sendRedirect(redirectUrl);
         }
     }
 }
