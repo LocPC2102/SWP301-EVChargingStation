@@ -8,10 +8,8 @@ public class SubscriptionDTO {
 
     private UUID subscriptionId;
     private UUID userId;        // Cho B2C
-    private UUID companyId;     // Cho B2B
 
     private String planName;
-    private String planType;    // B2C hoặc B2B
     private BigDecimal monthlyFee;
 
     private BigDecimal monthlyFreeKWH;
@@ -33,15 +31,13 @@ public class SubscriptionDTO {
     }
 
     // Constructor đầy đủ
-    public SubscriptionDTO(UUID subscriptionId, UUID userId, UUID companyId, String planName, String planType,
+    public SubscriptionDTO(UUID subscriptionId, UUID userId, String planName,
             BigDecimal monthlyFee, BigDecimal monthlyFreeKWH, BigDecimal priceDiscountPercent,
             Date startDate, Date endDate, String status, BigDecimal usedFreeKWH,
             Date freeKWhResetDate, String description, Date createdAt, Date updatedAt) {
         this.subscriptionId = subscriptionId;
         this.userId = userId;
-        this.companyId = companyId;
         this.planName = planName;
-        this.planType = planType;
         this.monthlyFee = monthlyFee;
         this.monthlyFreeKWH = monthlyFreeKWH;
         this.priceDiscountPercent = priceDiscountPercent;
@@ -72,28 +68,12 @@ public class SubscriptionDTO {
         this.userId = userId;
     }
 
-    public UUID getCompanyId() {
-        return companyId;
-    }
-
-    public void setCompanyId(UUID companyId) {
-        this.companyId = companyId;
-    }
-
     public String getPlanName() {
         return planName;
     }
 
     public void setPlanName(String planName) {
         this.planName = planName;
-    }
-
-    public String getPlanType() {
-        return planType;
-    }
-
-    public void setPlanType(String planType) {
-        this.planType = planType;
     }
 
     public BigDecimal getMonthlyFee() {

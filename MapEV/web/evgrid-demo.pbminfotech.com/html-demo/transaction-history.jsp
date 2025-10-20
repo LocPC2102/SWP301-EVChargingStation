@@ -9,7 +9,7 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>EV Power-Transaction History</title>
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-        
+
         <style>
             /* Reset & Base */
             * {
@@ -17,19 +17,19 @@
                 padding: 0;
                 box-sizing: border-box;
             }
-            
+
             body {
                 font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
                 background-color: #f8f9fa;
                 color: #1f2937;
             }
-            
+
             .app-container {
                 display: flex;
                 min-height: 100vh;
                 width: 100%;
             }
-            
+
             .main-content {
                 flex: 1;
                 margin-left: 256px;
@@ -37,14 +37,14 @@
                 flex-direction: column;
                 min-height: 100vh;
             }
-            
+
             .content-wrapper {
                 padding: 32px;
                 max-width: 1400px;
                 width: 100%;
                 margin: 0 auto;
             }
-            
+
             /* Messages */
             .success-msg {
                 padding: 14px 18px;
@@ -55,7 +55,7 @@
                 color: #065f46;
                 border-left: 4px solid #10b981;
             }
-            
+
             .error-msg {
                 padding: 14px 18px;
                 border-radius: 10px;
@@ -270,29 +270,29 @@
                 justify-content: space-between;
                 align-items: center;
             }
-            
+
             .page-title {
                 font-size: 28px;
                 font-weight: 700;
                 color: #1f2937;
             }
-            
+
             .balance-info {
                 text-align: right;
             }
-            
+
             .balance-label {
                 font-size: 14px;
                 color: #6b7280;
                 margin-bottom: 4px;
             }
-            
+
             .balance-amount {
                 font-size: 24px;
                 font-weight: 700;
                 color: #10b981;
             }
-            
+
             /* Filter Section */
             .filter-section {
                 background: white;
@@ -302,14 +302,14 @@
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
                 border: 1px solid #e5e7eb;
             }
-            
+
             .filter-tabs {
                 display: flex;
                 gap: 12px;
                 margin-bottom: 20px;
                 flex-wrap: wrap;
             }
-            
+
             .filter-tab {
                 padding: 8px 18px;
                 border: 1px solid #d1d5db;
@@ -321,26 +321,26 @@
                 cursor: pointer;
                 transition: all 0.3s ease;
             }
-            
+
             .filter-tab:hover {
                 background: #f9fafb;
                 color: #374151;
             }
-            
+
             .filter-tab.active {
                 background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
                 border-color: #10b981;
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
             }
-            
+
             .date-filters {
                 display: flex;
                 align-items: center;
                 gap: 12px;
                 flex-wrap: wrap;
             }
-            
+
             .date-range {
                 display: flex;
                 align-items: center;
@@ -348,12 +348,12 @@
                 font-size: 14px;
                 color: #6b7280;
             }
-            
+
             .date-range svg {
                 color: #10b981;
                 fill: #10b981;
             }
-            
+
             .date-input {
                 padding: 8px 12px;
                 border: 1px solid #d1d5db;
@@ -362,13 +362,13 @@
                 color: #374151;
                 transition: all 0.3s ease;
             }
-            
+
             .date-input:focus {
                 outline: none;
                 border-color: #10b981;
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
-            
+
             /* Transaction Table */
             .transaction-section {
                 background: white;
@@ -377,16 +377,16 @@
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
                 border: 1px solid #e5e7eb;
             }
-            
+
             .table-container {
                 overflow-x: auto;
             }
-            
+
             .transaction-table {
                 width: 100%;
                 border-collapse: collapse;
             }
-            
+
             .transaction-table th {
                 background: #f9fafb;
                 padding: 14px 16px;
@@ -398,22 +398,22 @@
                 letter-spacing: 0.5px;
                 border-bottom: 2px solid #e5e7eb;
             }
-            
+
             .transaction-table td {
                 padding: 16px;
                 border-bottom: 1px solid #f3f4f6;
                 font-size: 14px;
                 color: #1f2937;
             }
-            
+
             .transaction-row {
                 transition: background-color 0.2s ease;
             }
-            
+
             .transaction-row:hover {
                 background-color: #f9fafb;
             }
-            
+
             .status-badge {
                 padding: 5px 12px;
                 border-radius: 20px;
@@ -421,32 +421,32 @@
                 font-weight: 600;
                 display: inline-block;
             }
-            
+
             .status-badge.completed {
                 background: linear-gradient(135deg, #d1fae5, #a7f3d0);
                 color: #065f46;
             }
-            
+
             .status-badge.pending {
                 background: linear-gradient(135deg, #fef3c7, #fde68a);
                 color: #92400e;
             }
-            
+
             .status-badge.failed {
                 background: linear-gradient(135deg, #fee2e2, #fecaca);
                 color: #991b1b;
             }
-            
+
             .status-badge.cancelled {
                 background: linear-gradient(135deg, #e5e7eb, #d1d5db);
                 color: #374151;
             }
-            
+
             .payment-badge {
                 font-size: 13px;
                 color: #6b7280;
             }
-            
+
             .detail-btn {
                 padding: 8px 16px;
                 background: linear-gradient(135deg, #10b981, #059669);
@@ -458,30 +458,30 @@
                 cursor: pointer;
                 transition: all 0.3s ease;
             }
-            
+
             .detail-btn:hover {
                 background: linear-gradient(135deg, #059669, #047857);
                 box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
                 transform: translateY(-2px);
             }
-            
+
             .empty-state {
                 text-align: center;
                 padding: 60px 20px;
                 color: #9ca3af;
             }
-            
+
             .empty-state p {
                 font-size: 16px;
                 font-weight: 500;
                 margin-bottom: 8px;
             }
-            
+
             .empty-state small {
                 font-size: 14px;
                 color: #d1d5db;
             }
-            
+
             /* Modal */
             .modal {
                 display: none;
@@ -495,7 +495,7 @@
                 background-color: rgba(0, 0, 0, 0.5);
                 backdrop-filter: blur(4px);
             }
-            
+
             .modal-content {
                 background-color: white;
                 margin: 5% auto;
@@ -505,7 +505,7 @@
                 max-width: 600px;
                 box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             }
-            
+
             .close-btn {
                 position: absolute;
                 top: 20px;
@@ -526,7 +526,7 @@
                 z-index: 10;
                 box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             }
-            
+
             .close-btn:hover {
                 background: #808080;
                 color: white;
@@ -558,25 +558,25 @@
                 border-radius: 1px;
                 transform: rotate(-45deg);
             }
-            
+
             .modal-header {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 margin-bottom: 24px;
             }
-            
+
             .modal-title {
                 font-size: 20px;
                 font-weight: 700;
                 color: #1f2937;
             }
-            
+
             .switch-container {
                 display: flex;
                 align-items: center;
             }
-            
+
             .switch-toggle {
                 position: relative;
                 background: #f3f4f6;
@@ -585,7 +585,7 @@
                 display: flex;
                 gap: 4px;
             }
-            
+
             .switch-slider {
                 position: absolute;
                 width: calc(50% - 4px);
@@ -597,11 +597,11 @@
                 left: 4px;
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
             }
-            
+
             .switch-slider.bill {
                 left: calc(50% + 0px);
             }
-            
+
             .switch-option {
                 padding: 8px 20px;
                 background: transparent;
@@ -615,22 +615,22 @@
                 position: relative;
                 z-index: 1;
             }
-            
+
             .switch-option.active {
                 color: white;
             }
-            
+
             .detail-content,
             .bill-content {
                 display: none;
             }
-            
+
             .detail-content.active,
             .bill-content.active {
                 display: block;
                 animation: fadeIn 0.3s ease;
             }
-            
+
             @keyframes fadeIn {
                 from {
                     opacity: 0;
@@ -639,31 +639,31 @@
                     opacity: 1;
                 }
             }
-            
+
             .info-grid {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
                 gap: 16px;
             }
-            
+
             .info-item {
                 display: flex;
                 flex-direction: column;
                 gap: 6px;
             }
-            
+
             .info-label {
                 font-size: 13px;
                 color: #6b7280;
                 font-weight: 500;
             }
-            
+
             .info-value {
                 font-size: 15px;
                 color: #1f2937;
                 font-weight: 500;
             }
-            
+
             .transaction-id {
                 font-family: 'Courier New', monospace;
                 font-size: 13px;
@@ -672,19 +672,19 @@
                 padding: 4px 8px;
                 border-radius: 6px;
             }
-            
+
             .amount-highlight {
                 font-size: 18px;
                 font-weight: 700;
                 color: #10b981;
             }
-            
+
             .bill-summary {
                 display: flex;
                 flex-direction: column;
                 gap: 16px;
             }
-            
+
             .bill-row {
                 display: flex;
                 justify-content: space-between;
@@ -692,19 +692,59 @@
                 padding-bottom: 16px;
                 border-bottom: 1px solid #f3f4f6;
             }
-            
+
             .bill-label {
                 font-size: 14px;
                 color: #6b7280;
                 font-weight: 500;
             }
-            
+
             .bill-value {
                 font-size: 15px;
                 color: #1f2937;
                 font-weight: 600;
             }
-            
+
+            /* Responsive */
+            @media (max-width: 1024px) {
+                .main-content {
+                    margin-left: 0;
+                }
+
+                .info-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .content-wrapper {
+                    padding: 20px;
+                }
+
+                .page-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 16px;
+                }
+
+                .transaction-table {
+                    font-size: 12px;
+                }
+
+                .transaction-table th,
+                .transaction-table td {
+                    padding: 10px 8px;
+                }
+
+                .filter-tabs {
+                    gap: 8px;
+                }
+
+                .filter-tab {
+                    font-size: 13px;
+                    padding: 6px 14px;
+                }
+            }
             .transaction-row.has-sessions {
                 cursor: pointer;
                 position: relative;
@@ -945,14 +985,7 @@
                         <div class="balance-info">
                             <p class="balance-label">Account balance</p>
                             <p class="balance-amount">
-                                <c:choose>
-                                    <c:when test="${not empty sessionScope.accountBalance}">
-                                        <fmt:formatNumber value="${sessionScope.accountBalance}" type="currency" currencyCode="VND"/>
-                                    </c:when>
-                                    <c:otherwise>
-                                        1,250,000 VND
-                                    </c:otherwise>
-                                </c:choose>
+                                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
                             </p>
                         </div>
                     </div>
@@ -992,11 +1025,11 @@
                                 <thead>
                                     <tr>
                                         <th>Transaction Date</th>
-                                        <th>Total Amount</th>
-                                        <th>Wallet Balance After</th>
-                                        <th>Payment Method</th>
-                                        <th>Transaction Type</th>
+                                        <th>Station</th>
+                                        <th>KWh</th>
+                                        <th>Total amount</th>
                                         <th>Status</th>
+                                        <th>Payment method</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>

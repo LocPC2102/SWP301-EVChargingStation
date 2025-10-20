@@ -1,3 +1,10 @@
+<%-- 
+    Document   : about-us
+    Created on : Oct 16, 2025, 8:01:44 PM
+    Author     : Dep Bo
+--%>
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!doctype html>
 <html class="no-js" lang="en">
 

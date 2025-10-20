@@ -41,9 +41,10 @@ public class ViewProfileController extends HttpServlet {
         }
         String userId = loginUser.getUserId();
 
+        
         // Load subscription data
         SubscriptionDAO subDAO = new SubscriptionDAO();
-        SubscriptionDTO subscription = subDAO.getActiveB2CSubscriptionByUser(userId);
+        SubscriptionDTO subscription = subDAO.getActiveSubscriptionByUser(userId);
 
         System.out.println("[DEBUG] ProfileController  User: - ViewProfileController.java:48" + loginUser.getUserId());
         System.out.println("[DEBUG] ProfileController  Subscription: - ViewProfileController.java:49" + (subscription != null ? subscription.getPlanName() : "null"));

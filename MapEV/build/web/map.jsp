@@ -398,8 +398,8 @@
             /* locate */
             .locate-btn {
                 position:fixed;
-                bottom:92px;
-                right:20px;
+                bottom:110px;
+                right:25px;
                 width:44px;
                 height:44px;
                 border-radius:50%;
@@ -614,9 +614,6 @@
 
         <!-- Locate -->
         <button id="locateBtn" class="locate-btn">⊙</button>
-
-        <!-- Profile -->
-        <a href="profile.jsp" class="profile-btn" title="Profile">👤</a>
 
         <!-- Booking Confirmation Modal -->
         <div id="bookingModal" class="booking-modal">
@@ -953,7 +950,7 @@
                 switch(status) {
                     case 'Available': return '#198754';
                     case 'Booking': return '#fd7e14';
-                    case 'Inuse': return '#dc3545';
+                    case 'Charging': return '#dc3545';
                     case 'Unavailable': return '#6c757d';
                     case 'Maintenance': return '#6f42c1';
                     default: return '#198754';

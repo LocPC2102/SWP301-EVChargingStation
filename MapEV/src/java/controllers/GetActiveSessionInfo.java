@@ -35,28 +35,31 @@ public class GetActiveSessionInfo extends HttpServlet {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         PrintWriter out = response.getWriter();
-        
+
         if (activeSession != null) {
             double soc = activeSession.getCurrentSOC();
             String timeRemaining = activeSession.getEstimatedTimeRemaining();
             String stationName = activeSession.getStationName();
-            
+            String sessionId = activeSession.getSessionId();
+
             System.out.println("[GetActiveSessionInfo] Returning SOC: " + soc + ", Time: " + timeRemaining);
-            
+
             out.print("{"
-                + "\"SOC\":" + soc + ","
-                + "\"estimatedTimeRemaining\":\"" + timeRemaining + "\","
-                + "\"stationName\":\"" + stationName + "\","
-                + "\"hasActiveSession\":true"
-                + "}");
+                    + "\"sessionId\":\"" + sessionId + "\","
+                    + "\"SOC\":" + soc + ","
+                    + "\"estimatedTimeRemaining\":\"" + timeRemaining + "\","
+                    + "\"stationName\":\"" + stationName + "\","
+                    + "\"hasActiveSession\":true"
+                    + "}");
         } else {
             System.out.println("[GetActiveSessionInfo] No active session");
             out.print("{"
-                + "\"SOC\":null,"
-                + "\"estimatedTimeRemaining\":\"Not connected to the charging station\","
-                + "\"stationName\":null,"
-                + "\"hasActiveSession\":false"
-                + "}");
+                    + "\"sessionId\":null,"
+                    + "\"SOC\":null,"
+                    + "\"estimatedTimeRemaining\":\"Not connected to the charging station\","
+                    + "\"stationName\":null,"
+                    + "\"hasActiveSession\":false"
+                    + "}");
         }
         out.flush();
     }
