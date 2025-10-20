@@ -177,8 +177,7 @@ public class TransactionHistoryDAO {
                 + "LEFT JOIN Companies comp ON ci.CompanyId = comp.CompanyId "
                 + "LEFT JOIN (SELECT DISTINCT UserId, UserInvoiceId FROM ChargingSessions) csu ON csu.UserInvoiceId = ui.UserInvoiceId "
                 + "LEFT JOIN (SELECT DISTINCT CompanyId, CompanyInvoiceId FROM ChargingSessions) csc ON csc.CompanyInvoiceId = ci.CompanyInvoiceId "
-                + "WHERE t.UserId = ? OR ui.UserId = ? "
-                + "ORDER BY t.CreatedAt DESC";
+                + "WHERE (t.UserId = ? OR ui.UserId = ?) ";
         // Chỉ thêm điều kiện filter ngày nếu có input
         if (fromDate != null && !fromDate.isEmpty() && toDate != null && !toDate.isEmpty()) {
             sql += " AND CAST(t.CreatedAt AS DATE) BETWEEN ? AND ?";
@@ -341,155 +340,70 @@ public class TransactionHistoryDAO {
         return sessions;
     }
 
-    // Method để lấy transaction cho company
-    public List<TransactionHistoryDTO> getTransactionsByCompanyId(String companyId) {
-        List<TransactionHistoryDTO> list = new ArrayList<>();
-        String sql = "SELECT \n"
-                + "    t.TransactionId,\n"
-                + "    t.TransactionType,\n"
-                + "    t.Amount,\n"
-                + "    t.PaymentDetails,\n"
-                + "    t.WalletBalanceAfter,\n"
-                + "    t.Status,\n"
-                + "    t.ProcessedByStaffId,\n"
-                + "    t.CreatedAt,\n"
-                + "    t.UpdatedAt,\n"
-                + "    t.UserId AS DirectUserId,\n"
-                + "    t.CompanyId AS DirectCompanyId,\n"
-                + "    \n"
-                + "    -- Invoice information\n"
-                + "    t.CompanyInvoiceId,\n"
-                + "    ci.InvoiceNumber,\n"
-                + "    ci.BillingPeriodStartDate,\n" // Thêm field này
-                + "    ci.BillingPeriodEndDate,\n" // Thêm field này
-                + "    \n"
-                + "    -- Company information\n"
-                + "    COALESCE(cs.CompanyId, t.CompanyId) AS CompanyId,\n"
-                + "    comp.CompanyName,\n"
-                + "    COALESCE(cs.UserId, t.UserId) AS UserId,\n"
-                + "    u.FullName AS UserFullName,\n"
-                + "    \n"
-                + "    -- Session information\n"
-                + "    cs.SessionId,\n"
-                + "    cs.EnergyDeliveredKWH,\n"
-                + "    \n"
-                + "    -- Vehicle information\n"
-                + "    v.LicensePlate,\n"
-                + "    v.BrandName AS VehicleBrand,\n"
-                + "    v.ModelName AS VehicleModel,\n"
-                + "    \n"
-                + "    -- Connector and station information\n"
-                + "    conn.ChargingType,\n"
-                + "    cp.PoleName,\n"
-                + "    cs_station.StationName,\n"
-                + "    cs_station.Address AS StationAddress\n"
-                + "    \n"
-                + "FROM Transactions t\n"
-                + "LEFT JOIN CompanyInvoices ci ON t.CompanyInvoiceId = ci.CompanyInvoiceId\n"
-                + "LEFT JOIN ChargingSessions cs ON cs.CompanyInvoiceId = ci.CompanyInvoiceId\n"
-                + "LEFT JOIN Companies comp ON COALESCE(ci.CompanyId, t.CompanyId) = comp.CompanyId\n" // Sửa JOIN
-                + "LEFT JOIN Users u ON COALESCE(cs.UserId, t.UserId) = u.UserId\n" // Sửa JOIN
-                + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId\n"
-                + "LEFT JOIN Connectors conn ON cs.ConnectorId = conn.ConnectorId\n"
-                + "LEFT JOIN ChargingPoles cp ON conn.PoleId = cp.PoleId\n"
-                + "LEFT JOIN ChargingStations cs_station ON cp.StationId = cs_station.StationId\n"
-                + "WHERE t.CompanyId = ? OR ci.CompanyId = ? "
-                + "ORDER BY t.CreatedAt DESC";
+public boolean processChargingPayment(String userId, String sessionId, double amount, double currentWalletBalance) {
+    String insertTransactionSQL = "INSERT INTO Transactions " +
+                                 "(TransactionId, UserId, SessionId, TransactionType, Amount, " +
+                                 "PaymentMethod, WalletBalanceBefore, WalletBalanceAfter, " +
+                                 "Status, Description, CreatedAt, UpdatedAt) " +
+                                 "VALUES (?, ?, ?, 'CHARGE_PAYMENT', ?, 'WALLET', ?, ?, 'Completed', ?, GETDATE(), GETDATE())";
 
-        System.out.println("[DAO DEBUG] SQL (Company): " + sql);
-        System.out.println("[DAO DEBUG] companyId = " + companyId);
+    String updateWalletSQL = "UPDATE Users SET WalletBalance = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
 
-        try ( Connection conn = DBUtils.getConnection()) {
-            if (conn == null) {
-                System.out.println("[DAO DEBUG] Không thể kết nối DB!");
-                return list;
+    try (Connection conn = DBUtils.getConnection()) {
+        conn.setAutoCommit(false);
+
+        String transactionId = java.util.UUID.randomUUID().toString();
+        double newWalletBalance = currentWalletBalance - amount;
+        String description = "Payment for charging session " + sessionId;
+
+        // Insert transaction record
+        try (PreparedStatement ps = conn.prepareStatement(insertTransactionSQL)) {
+            ps.setString(1, transactionId);
+            ps.setString(2, userId);
+            ps.setString(3, sessionId);
+            ps.setDouble(4, amount);
+            ps.setDouble(5, currentWalletBalance);
+            ps.setDouble(6, newWalletBalance);
+            ps.setString(7, description);
+
+            int result = ps.executeUpdate();
+            if (result <= 0) {
+                conn.rollback();
+                System.out.println("[ERROR] Failed to insert transaction record");
+                return false;
             }
-
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, companyId);
-            ps.setString(2, companyId);
-
-            ResultSet rs = ps.executeQuery();
-
-            while (rs.next()) {
-                TransactionHistoryDTO dto = new TransactionHistoryDTO();
-
-                // Transaction info
-                dto.setTransactionId(rs.getString("TransactionId"));
-                dto.setTransactionType(rs.getString("TransactionType"));
-                dto.setAmount(rs.getDouble("Amount"));
-                dto.setPaymentDetails(rs.getString("PaymentDetails"));
-                dto.setStatus(rs.getString("Status"));
-                dto.setProcessedByStaffId(rs.getString("ProcessedByStaffId"));
-                dto.setCreatedAt(rs.getTimestamp("CreatedAt"));
-                dto.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
-
-                // Handle wallet balance after
-                double walletBalanceAfterVal = rs.getDouble("WalletBalanceAfter");
-                dto.setWalletBalanceAfter(rs.wasNull() ? null : walletBalanceAfterVal);
-
-                // Calculate wallet balance before
-                if (!rs.wasNull()) {
-                    double amount = rs.getDouble("Amount");
-                    String transactionType = rs.getString("TransactionType");
-                    Double walletBalanceBefore = calculateWalletBalanceBefore(walletBalanceAfterVal, amount, transactionType);
-                    dto.setWalletBalanceBefore(walletBalanceBefore);
-                } else {
-                    dto.setWalletBalanceBefore(null);
-                }
-
-                // Invoice info
-                dto.setUserInvoiceId(null); // Company transaction không có UserInvoiceId
-                dto.setCompanyInvoiceId(rs.getString("CompanyInvoiceId"));
-                dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
-
-                // Billing period info
-                dto.setBillingPeriodStartDate(rs.getTimestamp("BillingPeriodStartDate"));
-                dto.setBillingPeriodEndDate(rs.getTimestamp("BillingPeriodEndDate"));
-
-                // Company/User info - sử dụng kết quả từ COALESCE
-                dto.setUserId(rs.getString("UserId"));
-                dto.setCompanyId(rs.getString("CompanyId"));
-                dto.setUserFullName(rs.getString("UserFullName"));
-                dto.setCompanyName(rs.getString("CompanyName"));
-
-                // Session info (có thể null cho WALLET_TOPUP/REFUND)
-                dto.setSessionId(rs.getString("SessionId"));
-
-                // Energy info
-                double energyVal = rs.getDouble("EnergyDeliveredKWH");
-                dto.setEnergyDeliveredKWH(rs.wasNull() ? null : energyVal);
-
-                // Vehicle info
-                dto.setLicensePlate(rs.getString("LicensePlate"));
-                dto.setVehicleBrand(rs.getString("VehicleBrand"));
-                dto.setVehicleModel(rs.getString("VehicleModel"));
-
-                // Station/Connector info
-                dto.setChargingType(rs.getString("ChargingType"));
-                dto.setPoleName(rs.getString("PoleName"));
-                dto.setStationName(rs.getString("StationName"));
-                dto.setStationAddress(rs.getString("StationAddress"));
-
-                list.add(dto);
-
-                System.out.println("[DAO DEBUG] Company Transaction loaded: ID=" + dto.getTransactionId()
-                        + ", Type=" + dto.getTransactionType()
-                        + ", Amount=" + dto.getAmount()
-                        + ", Company=" + dto.getCompanyName()
-                        + ", User=" + dto.getUserFullName()
-                        + ", Invoice=" + dto.getInvoiceNumber()
-                        + ", Status=" + dto.getStatus());
-            }
-
-            System.out.println("[DAO DEBUG] Tổng giao dịch company load được: " + list.size());
-
-        } catch (Exception e) {
-            System.out.println("[DAO ERROR] getTransactionsByCompanyId: " + e.getMessage());
-            e.printStackTrace();
+            
+            System.out.println("[DEBUG] Transaction record inserted: " + transactionId);
         }
 
-        return list;
+        // Update user wallet balance
+        try (PreparedStatement ps = conn.prepareStatement(updateWalletSQL)) {
+            ps.setDouble(1, newWalletBalance);
+            ps.setString(2, userId);
+
+            int result = ps.executeUpdate();
+            if (result <= 0) {
+                conn.rollback();
+                System.out.println("[ERROR] Failed to update wallet balance");
+                return false;
+            }
+            
+            System.out.println("[DEBUG] Wallet balance updated: " + newWalletBalance);
+        }
+
+        conn.commit();
+        System.out.println("[DEBUG] Charging payment processed successfully");
+        System.out.println("[DEBUG] Transaction ID: " + transactionId);
+        System.out.println("[DEBUG] Amount: " + amount);
+        System.out.println("[DEBUG] New wallet balance: " + newWalletBalance);
+        
+        return true;
+
+    } catch (Exception e) {
+        System.out.println("[ERROR] Error processing charging payment: " + e.getMessage());
+        e.printStackTrace();
+        return false;
     }
+}
 
 }
