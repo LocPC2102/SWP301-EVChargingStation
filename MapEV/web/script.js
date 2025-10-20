@@ -716,23 +716,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (contentType.includes('application/json')) {
                     const data = await res.json();
                     if (data.success) {
-                        toast.success('Đăng ký thành công!', 'Chuyển đến trang đăng nhập...');
+                        toast.success('Register Success!', 'Move to Login Page');
                         setTimeout(() => switchToLogin(), 1500);
                     } else {
-                        toast.error('Đăng ký thất bại', data.message || 'Vui lòng thử lại');
+                        toast.error('Register Failed', data.message || 'Please try again');
                     }
                 } else {
                     const text = await res.text();
                     if (res.ok && /Registration successful|Đăng ký thành công|success/i.test(text)) {
-                        toast.success('Đăng ký thành công!', 'Chuyển đến trang đăng nhập...');
+                        toast.success('Register Success!', 'Move to Login Page');
                         setTimeout(() => switchToLogin(), 1500);
                     } else {
-                        toast.error('Đăng ký thất bại', text || 'Vui lòng thử lại');
+                        toast.error('Register Failed', data.message || 'Please try again');
                     }
                 }
             } catch (err) {
                 console.error('Register submit error:', err);
-                toast.error('Lỗi hệ thống', 'Vui lòng thử lại sau');
+                toast.error('System Failed', 'Please try again later');
             } finally {
                 if (registerSubmitButton) {
                     registerSubmitButton.disabled = false;
