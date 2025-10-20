@@ -1,58 +1,232 @@
-/*
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
-*/
-/* 
-    Created on : Oct 11, 2025, 7:09:23 AM
-    Author     : ACER
-*/
+/* File: /evgrid-demo-admin/assets/styleadmin.css (PHIÊN BẢN TRANSPARENT DARK MODE) */
 
-table {
-    width:100%;
-    border-collapse:collapse;
-    margin-top:12px;
+/* --- Cài đặt màu nhấn chính cho Dark Mode --- */
+:root {
+    --dark-accent-color: #3b82f6; /* Màu xanh dương */
 }
-th,td{
-    border:1px solid #ddd;
-    padding:8px;
-    vertical-align: middle;
+
+/* --- Base & Layout --- */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f8f9fa;
+    color: #374151;
+    font-size: 14px;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
 }
-th{
-    background:#f4f4f4;
-    text-align:left;
+.app-container { display: flex; min-height: 100vh; }
+.main-content { flex: 1; padding: 32px; overflow-x: hidden; }
+.content-wrapper { max-width: 1400px; margin: 0 auto; }
+.content-card {
+    background: white; border-radius: 16px; padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); border: 1px solid #e5e7eb;
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
-.actions-inline form, .actions-inline button {
-    display:inline-block;
-    margin:0 4px;
+.content-card h2 {
+    margin-top: 0; font-size: 22px; font-weight: 600; color: #111827;
+    border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 24px;
+    transition: color 0.3s, border-color 0.3s;
 }
-.actions-inline button {
-    padding:4px 8px;
-    border-radius:4px;
-    border:1px solid #ccc;
-    background: #fff;
+
+/* --- Sidebar --- */
+.sidebar { background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: background-color 0.3s; }
+.nav-item a { color: #374151; transition: background-color 0.2s, color 0.2s; }
+.nav-item a:hover { background: #f3f4f6; }
+.nav-item.active a { background: #111827; color: white; }
+
+/* --- Table & Badges --- */
+.table-responsive { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #e5e7eb; padding: 12px 16px; vertical-align: middle; white-space: nowrap; transition: border-color 0.3s; }
+thead th { background: #f9fafb; font-weight: 600; text-align: left; color: #4b5563; border-top: 1px solid #e5e7eb; transition: all 0.3s; }
+tbody tr { transition: background-color 0.3s; }
+tbody tr:nth-child(even) { background-color: #f9fafb; }
+tbody tr:hover { background-color: #f0f0f0; }
+.status-badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.status-active, .status-resolved { background-color: #d1fae5; color: #065f46; }
+.status-pending, .status-new, .status-in.progress { background-color: #fef3c7; color: #92400e; }
+.status-rejected, .status-banned { background-color: #fee2e2; color: #991b1b; }
+.status-inactive, .status-onleave, .status-resigned, .status-suspended { background-color: #e5e7eb; color: #4b5563; }
+
+/* --- NÚT BẬT/TẮT THEME --- */
+.theme-switch { position: relative; display: inline-block; width: 60px; height: 34px; }
+.theme-switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; inset: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+    gap: 15px;       /* Spacing between filter elements */
+    align-items: center; /* Vertically align items */
+    padding: 15px 20px;
+    background-color: #f8f9fa; /* Light background matching table header */
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 25px; /* Space below the form */
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Space between label and input/select */
+}
+
+.filter-form label {
+    font-weight: 500;
+    color: #4b5563; /* Match table header text color */
+    white-space: nowrap; /* Prevent label wrapping */
+     transition: color 0.3s;
+}
+
+/* Style inputs and selects within the form */
+.filter-form select,
+.filter-form input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #d1d5db; /* Standard border */
+    border-radius: 6px;
+    font-size: 14px;
+    min-width: 150px; /* Give select/input some minimum width */
+     transition: background-color 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.2s;
+}
+/* Focus styles for better accessibility */
+.filter-form select:focus,
+.filter-form input[type="text"]:focus {
+    border-color: var(--dark-accent-color); /* Use accent color for focus */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); /* Subtle glow */
+    outline: none; /* Remove default outline */
+}
+
+
+/* Style buttons within the form */
+.filter-form .btn { /* General button style */
+    padding: 8px 18px;
+    border-radius: 6px;
     cursor: pointer;
+    text-decoration: none; /* For the 'Clear' link */
+    font-weight: 500;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, filter 0.2s;
 }
-.actions-inline button:hover {
-    background:#f3f4f6;
+.filter-form .btn-primary { /* Filter button */
+    background-color: #111827; /* Dark button for primary action */
+    color: white;
+    border: 1px solid #111827;
 }
-@media (max-width:720px) {
-    table, thead, tbody, th, td, tr {
-        display:block;
-    }
-    tr {
-        margin-bottom:12px;
-    }
-    th {
-        display:none;
-    }
-    td {
-        border:none;
-        padding:6px 0;
-    }
-    td:before {
-        content: attr(data-label);
-        font-weight:600;
-        display:block;
-        margin-bottom:6px;
-    }
+.filter-form .btn-primary:hover {
+     background-color: #374151;
+     border-color: #374151;
+}
+.filter-form .btn-secondary { /* Clear button */
+    background-color: #e5e7eb;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+.filter-form .btn-secondary:hover {
+     background-color: #d1d5db;
+     border-color: #adb5bd;
+}
+
+/* =================================================== */
+/* ### DARK MODE STYLES (TRANSPARENT / GLASS THEME) ### */
+/* =================================================== */
+
+input:checked + .slider { background-color: var(--dark-accent-color); }
+input:checked + .slider:before { transform: translateX(26px); }
+
+body.dark-mode  {
+    background-color: #0D1117; 
+    color: #c9d1d9;
+}
+body.dark-mode .content-card,
+body.dark-mode .sidebar {
+    background-color: rgba(31, 41, 55, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    backdrop-filter: blur(8px);
+}
+body.dark-mode h2, body.dark-mode h4, body.dark-mode summary {
+    color: #f0f6fc;
+}
+body.dark-mode table, body.dark-mode th, body.dark-mode td {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+/* SỬA ĐÂY: Nền trong suốt cho header bảng */
+body.dark-mode thead th {
+    background-color: transparent; 
+    color: #8b949e;
+}
+body.dark-mode tbody tr,
+body.dark-mode tbody tr:nth-child(even) {
+    background-color: transparent;
+}
+body.dark-mode tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+body.dark-mode .nav-item a { color: #c9d1d9; }
+body.dark-mode .nav-item a:hover { background: rgba(255, 255, 255, 0.07); }
+body.dark-mode .nav-item.active a { background: var(--dark-accent-color); color: white; }
+
+
+/* --- Nút bấm trong Dark Mode --- */
+body.dark-mode .btn-primary { background-color: var(--dark-accent-color); border-color: var(--dark-accent-color); }
+body.dark-mode .btn-primary:hover { filter: brightness(1.1); }
+/* SỬA ĐÂY: Nút phụ trong suốt */
+body.dark-mode .btn,
+body.dark-mode .btn-secondary,
+body.dark-mode table button {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #c9d1d9;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+body.dark-mode .btn:hover,
+body.dark-mode .btn-secondary:hover,
+body.dark-mode table button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+body.dark-mode .filter-form {
+    background-color: rgba(31, 41, 55, 0.2); /* Use the transparent background */
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .filter-form label {
+    color: #8b949e; /* Lighter label text */
+}
+
+/* Use the existing dark mode input styles */
+body.dark-mode .filter-form select,
+body.dark-mode .filter-form input[type="text"] {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #c9d1d9;
+}
+
+/* Use existing dark mode focus styles */
+body.dark-mode .filter-form select:focus,
+body.dark-mode .filter-form input[type="text"]:focus {
+    border-color: var(--dark-accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* Dark mode button styles */
+body.dark-mode .filter-form .btn-primary {
+    background-color: var(--dark-accent-color);
+    border-color: var(--dark-accent-color);
+    color: white;
+}
+body.dark-mode .filter-form .btn-primary:hover {
+    filter: brightness(1.15); /* Slightly brighter blue on hover */
+}
+body.dark-mode .filter-form .btn-secondary {
+    /* Use the standard dark mode transparent button style */
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #c9d1d9;
+}
+body.dark-mode .filter-form .btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
 }

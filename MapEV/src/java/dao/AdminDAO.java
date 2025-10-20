@@ -3,6 +3,8 @@ package dao;
 import dto.User;
 import utils.DBUtils;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class AdminDAO {
 
@@ -87,32 +89,90 @@ public class AdminDAO {
         }
     }
 
-    public User getUserById(String userId) throws Exception {
-        String sql = "SELECT UserId, FullName, Email, PhoneNumber, Status FROM Users WHERE UserId = ?";
+    
+    public List<User> getFilteredUsers(String statusFilter, String searchTerm) throws Exception {
+        List<User> userList = new ArrayList<>();
+        String baseSql = "SELECT UserId, FullName, Email, PhoneNumber, Role, Status FROM Users WHERE Role = 'DRIVER'";
+        StringBuilder sqlBuilder = new StringBuilder(baseSql);
+        List<Object> params = new ArrayList<>();
 
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        // Append Status Filter
+        if (statusFilter != null && !statusFilter.isEmpty() && !statusFilter.equalsIgnoreCase("ALL")) {
+            sqlBuilder.append(" AND Status = ?");
+            params.add(statusFilter);
+        }
 
-            ps.setString(1, userId);
+        // Append Search Term Filter
+        if (searchTerm != null && !searchTerm.trim().isEmpty()) {
+            sqlBuilder.append(" AND (FullName LIKE ? OR Email LIKE ?)");
+            String likeTerm = "%" + searchTerm.trim() + "%";
+            params.add(likeTerm);
+            params.add(likeTerm);
+        }
 
-            try ( ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
+        sqlBuilder.append(" ORDER BY CreatedAt DESC"); // Optional ordering
+
+        String finalSql = sqlBuilder.toString();
+        System.out.println("Executing SQL (AdminDAO): " + finalSql); // Debugging
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(finalSql)) {
+
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+                System.out.println("Param " + (i + 1) + ": " + params.get(i)); // Debugging
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
                     User user = new User();
                     user.setUserId(rs.getString("UserId"));
                     user.setFullName(rs.getString("FullName"));
                     user.setEmail(rs.getString("Email"));
                     user.setPhoneNumber(rs.getString("PhoneNumber"));
+                    user.setRole(rs.getString("Role"));
                     user.setStatus(rs.getString("Status"));
+                    userList.add(user);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("AdminDAO Error in getFilteredUsers: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error retrieving filtered users", e);
+        }
+        return userList;
+    }
 
-                    System.out.println("AdminDAO: Retrieved user: " + userId);
+    // IMPORTANT: Make sure this getUserById ALSO fetches CCCD data if UserAdminController uses it
+     public User getUserById(String userId) throws Exception {
+        User user = null;
+        // Ensure you select CccdFront and CccdBack if needed by the detail view
+        String sql = "SELECT UserId, FullName, Email, PhoneNumber, Role, Status, CCCD, CccdFront, CccdBack FROM Users WHERE UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, userId);
+            try ( ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    user = new User();
+                    user.setUserId(rs.getString("UserId"));
+                    user.setFullName(rs.getString("FullName"));
+                    user.setEmail(rs.getString("Email"));
+                    user.setPhoneNumber(rs.getString("PhoneNumber"));
+                    user.setRole(rs.getString("Role")); // You might want Role too
+                    user.setStatus(rs.getString("Status"));
+                    user.setCccd(rs.getString("CCCD")); // Add if needed
+                    user.setCccdFront(rs.getBytes("CccdFront")); // Add if needed
+                    user.setCccdBack(rs.getBytes("CccdBack"));   // Add if needed
+
+                    System.out.println("AdminDAO: Retrieved user details for: " + userId);
                     return user;
                 }
             }
-
         } catch (SQLException e) {
-            System.err.println("AdminDAO Error getting user: " + e.getMessage());
-            throw new Exception("Error retrieving user", e);
+            System.err.println("AdminDAO Error getting user by ID: " + e.getMessage());
+            throw new Exception("Error retrieving user details", e);
         }
-
-        return null;
+        return null; // Return null if user not found
     }
+    
 }

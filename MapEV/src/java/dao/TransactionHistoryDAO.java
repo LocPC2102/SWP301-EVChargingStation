@@ -87,7 +87,6 @@ public class TransactionHistoryDAO {
 
                 // Invoice info
                 dto.setUserInvoiceId(rs.getString("UserInvoiceId"));
-                dto.setCompanyInvoiceId(rs.getString("CompanyInvoiceId"));
                 dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
 
                 // Billing period info
@@ -231,7 +230,6 @@ public class TransactionHistoryDAO {
                 dto.setCreatedAt(rs.getTimestamp("CreatedAt"));
                 dto.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
                 dto.setUserInvoiceId(rs.getString("UserInvoiceId"));
-                dto.setCompanyInvoiceId(rs.getString("CompanyInvoiceId"));
                 dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
                 dto.setBillingPeriodStartDate(rs.getTimestamp("BillingPeriodStartDate"));
                 dto.setBillingPeriodEndDate(rs.getTimestamp("BillingPeriodEndDate"));
@@ -340,70 +338,149 @@ public class TransactionHistoryDAO {
         return sessions;
     }
 
-public boolean processChargingPayment(String userId, String sessionId, double amount, double currentWalletBalance) {
-    String insertTransactionSQL = "INSERT INTO Transactions " +
-                                 "(TransactionId, UserId, SessionId, TransactionType, Amount, " +
-                                 "PaymentMethod, WalletBalanceBefore, WalletBalanceAfter, " +
-                                 "Status, Description, CreatedAt, UpdatedAt) " +
-                                 "VALUES (?, ?, ?, 'CHARGE_PAYMENT', ?, 'WALLET', ?, ?, 'Completed', ?, GETDATE(), GETDATE())";
-
-    String updateWalletSQL = "UPDATE Users SET WalletBalance = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
-
-    try (Connection conn = DBUtils.getConnection()) {
-        conn.setAutoCommit(false);
-
-        String transactionId = java.util.UUID.randomUUID().toString();
-        double newWalletBalance = currentWalletBalance - amount;
-        String description = "Payment for charging session " + sessionId;
-
-        // Insert transaction record
-        try (PreparedStatement ps = conn.prepareStatement(insertTransactionSQL)) {
-            ps.setString(1, transactionId);
-            ps.setString(2, userId);
-            ps.setString(3, sessionId);
-            ps.setDouble(4, amount);
-            ps.setDouble(5, currentWalletBalance);
-            ps.setDouble(6, newWalletBalance);
-            ps.setString(7, description);
-
-            int result = ps.executeUpdate();
-            if (result <= 0) {
-                conn.rollback();
-                System.out.println("[ERROR] Failed to insert transaction record");
-                return false;
-            }
-            
-            System.out.println("[DEBUG] Transaction record inserted: " + transactionId);
-        }
-
-        // Update user wallet balance
-        try (PreparedStatement ps = conn.prepareStatement(updateWalletSQL)) {
-            ps.setDouble(1, newWalletBalance);
-            ps.setString(2, userId);
-
-            int result = ps.executeUpdate();
-            if (result <= 0) {
-                conn.rollback();
-                System.out.println("[ERROR] Failed to update wallet balance");
-                return false;
-            }
-            
-            System.out.println("[DEBUG] Wallet balance updated: " + newWalletBalance);
-        }
-
-        conn.commit();
-        System.out.println("[DEBUG] Charging payment processed successfully");
-        System.out.println("[DEBUG] Transaction ID: " + transactionId);
-        System.out.println("[DEBUG] Amount: " + amount);
-        System.out.println("[DEBUG] New wallet balance: " + newWalletBalance);
-        
-        return true;
-
-    } catch (Exception e) {
-        System.out.println("[ERROR] Error processing charging payment: " + e.getMessage());
-        e.printStackTrace();
-        return false;
-    }
-}
+//public boolean processChargingPayment(String userId, String sessionId, double amount, double currentWalletBalance) {
+//    String insertTransactionSQL = "INSERT INTO Transactions " +
+//                                 "(TransactionId, UserId, SessionId, TransactionType, Amount, " +
+//                                 "PaymentMethod, WalletBalanceBefore, WalletBalanceAfter, " +
+//                                 "Status, Description, CreatedAt, UpdatedAt) " +
+//                                 "VALUES (?, ?, ?, 'CHARGE_PAYMENT', ?, 'WALLET', ?, ?, 'Completed', ?, GETDATE(), GETDATE())";
+//
+//    String updateWalletSQL = "UPDATE Users SET WalletBalance = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
+//
+//    try (Connection conn = DBUtils.getConnection()) {
+//        conn.setAutoCommit(false);
+//
+//        String transactionId = java.util.UUID.randomUUID().toString();
+//        double newWalletBalance = currentWalletBalance - amount;
+//        String description = "Payment for charging session " + sessionId;
+//
+//        // Insert transaction record
+//        try (PreparedStatement ps = conn.prepareStatement(insertTransactionSQL)) {
+//            ps.setString(1, transactionId);
+//            ps.setString(2, userId);
+//            ps.setString(3, sessionId);
+//            ps.setDouble(4, amount);
+//            ps.setDouble(5, currentWalletBalance);
+//            ps.setDouble(6, newWalletBalance);
+//            ps.setString(7, description);
+//
+//            int result = ps.executeUpdate();
+//            if (result <= 0) {
+//                conn.rollback();
+//                System.out.println("[ERROR] Failed to insert transaction record");
+//                return false;
+//            }
+//            PreparedStatement ps = conn.prepareStatement(sql);
+//            ps.setString(1, companyId);
+//            ps.setString(2, companyId);
+//
+//            ResultSet rs = ps.executeQuery();
+//
+//            while (rs.next()) {
+//                TransactionHistoryDTO dto = new TransactionHistoryDTO();
+//
+//                // Transaction info
+//                dto.setTransactionId(rs.getString("TransactionId"));
+//                dto.setTransactionType(rs.getString("TransactionType"));
+//                dto.setAmount(rs.getDouble("Amount"));
+//                dto.setPaymentDetails(rs.getString("PaymentDetails"));
+//                dto.setStatus(rs.getString("Status"));
+//                dto.setProcessedByStaffId(rs.getString("ProcessedByStaffId"));
+//                dto.setCreatedAt(rs.getTimestamp("CreatedAt"));
+//                dto.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+//
+//                // Handle wallet balance after
+//                double walletBalanceAfterVal = rs.getDouble("WalletBalanceAfter");
+//                dto.setWalletBalanceAfter(rs.wasNull() ? null : walletBalanceAfterVal);
+//
+//                // Calculate wallet balance before
+//                if (!rs.wasNull()) {
+//                    double amount = rs.getDouble("Amount");
+//                    String transactionType = rs.getString("TransactionType");
+//                    Double walletBalanceBefore = calculateWalletBalanceBefore(walletBalanceAfterVal, amount, transactionType);
+//                    dto.setWalletBalanceBefore(walletBalanceBefore);
+//                } else {
+//                    dto.setWalletBalanceBefore(null);
+//                }
+//
+//                // Invoice info
+//                dto.setUserInvoiceId(null); // Company transaction không có UserInvoiceId
+//                dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
+//
+//                // Billing period info
+//                dto.setBillingPeriodStartDate(rs.getTimestamp("BillingPeriodStartDate"));
+//                dto.setBillingPeriodEndDate(rs.getTimestamp("BillingPeriodEndDate"));
+//
+//                // Company/User info - sử dụng kết quả từ COALESCE
+//                dto.setUserId(rs.getString("UserId"));
+//                dto.setCompanyId(rs.getString("CompanyId"));
+//                dto.setUserFullName(rs.getString("UserFullName"));
+//                dto.setCompanyName(rs.getString("CompanyName"));
+//
+//                // Session info (có thể null cho WALLET_TOPUP/REFUND)
+//                dto.setSessionId(rs.getString("SessionId"));
+//
+//                // Energy info
+//                double energyVal = rs.getDouble("EnergyDeliveredKWH");
+//                dto.setEnergyDeliveredKWH(rs.wasNull() ? null : energyVal);
+//
+//                // Vehicle info
+//                dto.setLicensePlate(rs.getString("LicensePlate"));
+//                dto.setVehicleBrand(rs.getString("VehicleBrand"));
+//                dto.setVehicleModel(rs.getString("VehicleModel"));
+//
+//                // Station/Connector info
+//                dto.setChargingType(rs.getString("ChargingType"));
+//                dto.setPoleName(rs.getString("PoleName"));
+//                dto.setStationName(rs.getString("StationName"));
+//                dto.setStationAddress(rs.getString("StationAddress"));
+//
+//                list.add(dto);
+//
+//                System.out.println("[DAO DEBUG] Company Transaction loaded: ID=" + dto.getTransactionId()
+//                        + ", Type=" + dto.getTransactionType()
+//                        + ", Amount=" + dto.getAmount()
+//                        + ", Company=" + dto.getCompanyName()
+//                        + ", User=" + dto.getUserFullName()
+//                        + ", Invoice=" + dto.getInvoiceNumber()
+//                        + ", Status=" + dto.getStatus());
+//            }
+//
+//            System.out.println("[DAO DEBUG] Tổng giao dịch company load được: " + list.size());
+//
+//        } catch (Exception e) {
+//            System.out.println("[DAO ERROR] getTransactionsByCompanyId: " + e.getMessage());
+//            e.printStackTrace();
+//        }
+//
+//        // Update user wallet balance
+//        try (PreparedStatement ps = conn.prepareStatement(updateWalletSQL)) {
+//            ps.setDouble(1, newWalletBalance);
+//            ps.setString(2, userId);
+//
+//            int result = ps.executeUpdate();
+//            if (result <= 0) {
+//                conn.rollback();
+//                System.out.println("[ERROR] Failed to update wallet balance");
+//                return false;
+//            }
+//            
+//            System.out.println("[DEBUG] Wallet balance updated: " + newWalletBalance);
+//        }
+//
+//        conn.commit();
+//        System.out.println("[DEBUG] Charging payment processed successfully");
+//        System.out.println("[DEBUG] Transaction ID: " + transactionId);
+//        System.out.println("[DEBUG] Amount: " + amount);
+//        System.out.println("[DEBUG] New wallet balance: " + newWalletBalance);
+//        
+//        return true;
+//
+//    } catch (Exception e) {
+//        System.out.println("[ERROR] Error processing charging payment: " + e.getMessage());
+//        e.printStackTrace();
+//        return false;
+//    }
+//}
 
 }
