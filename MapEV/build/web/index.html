@@ -9,6 +9,9 @@
         <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     </head>
     <body>
+        <!-- Toast Notification Container -->
+        <div id="toastContainer" class="toast-container"></div>
+
         <div class="container">
             <div class="wrapper">
                 <!--Left Side - Forms--> 
@@ -66,7 +69,6 @@
                 <div class="form-box register">
                     <h2>Sign Up</h2>
 
-                    <!--<form action="${pageContext.request.contextPath}/MainController?action=register" method="post">-->
                     <form id="registerUserForm" action="MainController?action=register" method="post">
                         <div class="input-box">
                             <input type="text" name="fullName" required>
@@ -97,7 +99,7 @@
                             <label>Confirm Password</label>
                         </div>
 
-                        <div >
+                        <div>
                             <input type="checkbox" class="form-check-input" id="terms" required>
                             <label class="form-check-label" for="terms">
                                 I agree to the <a href="https://i.pinimg.com/736x/1f/53/db/1f53dba6be00d382fa2183034bd5d6fb.jpg">terms of use</a>                  
@@ -171,7 +173,7 @@
             <div class="image-container">
 
                 <img src="evgrid-demo.pbminfotech.com/html-demo/images/EV charge.jpg" alt="Login background"/>
-                Title overlay - Login 
+                <!-- Title overlay - Login -->
                 <div class="welcome-title welcome-title-login">
                     <div class="welcome-content">
                         <h2>Welcome Back!</h2>

@@ -44,7 +44,7 @@ public class Vehicle {
     public void setUserId(String userId) {
         this.userId = userId;
     }
-
+    
     public String getLicensePlate() {
         return licensePlate;
     }
