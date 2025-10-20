@@ -1,8 +1,10 @@
 package controllers;
 
 import dao.ChargingSessionDAO;
+import dao.VehicleDAO;
 import dto.ChargingSessionDTO;
 import dto.User;
+import dto.Vehicle;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
@@ -72,11 +74,30 @@ public class ViewChargingController extends HttpServlet {
 
             int todayChargingCount = sessionDAO.getTodayChargingCount(loginUser.getUserId());
             double thisMonthTotalCost = sessionDAO.getThisMonthTotalCost(loginUser.getUserId());
+            double todayTotalCost = sessionDAO.getTodayTotalCost(loginUser.getUserId());
+            double totalChargingCost = sessionDAO.getTotalChargingCost(loginUser.getUserId());
             System.out.println("[DEBUG 9] TodayChargingCount: " + todayChargingCount);
             System.out.println("[DEBUG 10] ThisMonthTotalCost: " + thisMonthTotalCost);
+            System.out.println("[DEBUG 10.1] TodayTotalCost: " + todayTotalCost);
+            System.out.println("[DEBUG 10.2] TotalChargingCost: " + totalChargingCost);
 
-            NumberFormat currencyFormat = NumberFormat.getInstance(new Locale("vi", "VN"));
-            String formattedMonthCost = currencyFormat.format(thisMonthTotalCost);
+//            NumberFormat currencyFormat = NumberFormat.getInstance(new Locale("vi", "VN"));
+//            String formattedMonthCost = currencyFormat.format(thisMonthTotalCost);
+            // Lay thong tin xe default 
+            VehicleDAO vehicleDAO = new VehicleDAO();
+            Vehicle defaultVehicle = vehicleDAO.getDefaultVehicleByUserId(loginUser.getUserId());
+            List<Vehicle> vehicles = vehicleDAO.getVehiclesByUserId(loginUser.getUserId());
+
+            if (defaultVehicle != null) {
+                session.setAttribute("defaultVehicle", defaultVehicle);
+                System.out.println("[DEBUG VEHICLE] Default vehicle loaded: " + defaultVehicle.getLicensePlate());
+                double totalKwhConsumed = vehicleDAO.getTotalEnergyByVehicle(defaultVehicle.getVehicleId());
+                session.setAttribute("vehicleTotalKwh", totalKwhConsumed);
+                System.out.println("[DEBUG VEHICLE] Total KWH consumed: " + totalKwhConsumed);
+            } else {
+                session.removeAttribute("defaultVehicle");
+                System.out.println("[DEBUG VEHICLE] No default vehicle found for user");
+            }
 
             // === GỬI DỮ LIỆU QUA JSP ===
             session.setAttribute("activeSessions", activeSessions);
@@ -84,7 +105,11 @@ public class ViewChargingController extends HttpServlet {
             session.setAttribute("hasActiveSession", hasActiveSession);
             session.setAttribute("activeSession", activeSession);
             session.setAttribute("todayChargingCount", todayChargingCount);
-            session.setAttribute("thisMonthTotalCost", formattedMonthCost);
+            session.setAttribute("thisMonthTotalCost", thisMonthTotalCost);
+            session.setAttribute("todayTotalCost", todayTotalCost);
+            session.setAttribute("totalChargingCost", totalChargingCost);
+            session.setAttribute("vehicles", vehicles);
+
             System.out.println("[DEBUG 11] Attributes set to session");
 
             request.setAttribute("activePage", "charging");

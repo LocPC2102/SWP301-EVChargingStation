@@ -47,7 +47,7 @@ public class StationDAO {
             if (status.equalsIgnoreCase("available")) {
                 sql.append(" AND c.Status IN ('Available') AND c.ConnectorId IS NOT NULL");
             } else if (status.equalsIgnoreCase("charging")) {
-                sql.append(" AND c.Status IN ('Inuse','Charging') AND c.ConnectorId IS NOT NULL");
+                sql.append(" AND c.Status IN ('Charging','Charging') AND c.ConnectorId IS NOT NULL");
             } else if (status.equalsIgnoreCase("outoforder")) {
                 sql.append(" AND c.Status IN ('Unavailable','OutOfOrder','Maintenance') AND c.ConnectorId IS NOT NULL");
             }
@@ -98,7 +98,7 @@ public class StationDAO {
                 List<ConnectorDTO> connectors = connectorDao.getConnectorsByStation(stationId);
 
         long chargingCount = connectors.stream()
-            .filter(cn -> "Charging".equalsIgnoreCase(cn.getStatus()) || "Inuse".equalsIgnoreCase(cn.getStatus()))
+            .filter(cn -> "Charging".equalsIgnoreCase(cn.getStatus()))
             .count();
 
                 String summary = chargingCount + "/" + connectors.size();

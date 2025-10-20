@@ -1,4 +1,3 @@
-
 package dao;
 
 import dto.SubscriptionDTO;
@@ -14,11 +13,13 @@ import utils.DBUtils;
  */
 public class SubscriptionDAO {
 
-    public SubscriptionDTO getActiveB2CSubscriptionByUser(String userId) throws SQLException, Exception {
-        String sql = "SELECT TOP 1 * FROM Subscriptions WHERE UserId=? AND PlanType='B2C' AND Status='Active' ORDER BY StartDate DESC";
+    public SubscriptionDTO getActiveSubscriptionByUser(String userId) throws SQLException, Exception {
+        String sql = "SELECT TOP 1 * FROM Subscriptions WHERE UserId=? AND Status='Active' ORDER BY StartDate DESC";
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setString(1, userId);
             ResultSet rs = ps.executeQuery();
+
             if (rs.next()) {
                 SubscriptionDTO s = new SubscriptionDTO();
                 s.setPlanName(rs.getString("PlanName"));
@@ -28,6 +29,8 @@ public class SubscriptionDAO {
                 s.setStartDate(rs.getDate("StartDate"));
                 s.setEndDate(rs.getDate("EndDate"));
                 s.setUsedFreeKWH(rs.getBigDecimal("UsedFreeKWH"));
+                s.setStatus(rs.getString("Status"));
+                s.setDescription(rs.getString("Description"));
                 return s;
             }
         }
