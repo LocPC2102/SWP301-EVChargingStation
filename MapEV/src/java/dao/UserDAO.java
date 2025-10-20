@@ -196,92 +196,6 @@ public class UserDAO {
         }
     }
 
-//    public User findOrCreateSocialUser(String socialId, String email, String fullName, String avatarUrl) throws Exception {
-//        System.out.println("👤 Processing social login for user: " + fullName);
-//        System.out.println("[DEBUG] SocialId: " + socialId + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
-//
-//        // SQL check user by GoogleId
-//        String checkBySocialSql = "SELECT * FROM Users WHERE GoogleId = ?";
-//        // SQL check user by Email
-//        String checkByEmailSql = "SELECT * FROM Users WHERE Email = ?";
-//        // SQL insert new user
-//        String insertSql = "INSERT INTO Users (FullName, Email, PhoneNumber, GoogleId, AvatarUrl) VALUES (?, ?, ?, ?, ?)";
-//
-//        try ( Connection conn = DBUtils.getConnection();  PreparedStatement checkBySocialPs = conn.prepareStatement(checkBySocialSql);  PreparedStatement checkByEmailPs = conn.prepareStatement(checkByEmailSql);  PreparedStatement insertPs = conn.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
-//
-//            checkBySocialPs.setString(1, socialId);
-//            ResultSet rs = checkBySocialPs.executeQuery();
-//            if (rs.next()) {
-//                if (avatarUrl != null && !avatarUrl.equals(rs.getString("AvatarUrl"))) {
-//                    updateUserAvatar(rs.getString("UserId"), avatarUrl);
-//                }
-//                return mapResultSetToUser(rs);
-//            }
-//
-//            // 2️⃣ Check by Email
-//            if (email != null) {
-//                checkByEmailPs.setString(1, email);
-//                rs = checkByEmailPs.executeQuery();
-//                if (rs.next()) {
-//                    User existingUser = mapResultSetToUser(rs);
-//
-//                    // Nếu tài khoản đã có GoogleId khác
-//                    if (existingUser.getGoogleId() != null) {
-//                        throw new Exception("This email is already linked to another Google account");
-//                    }
-//
-//                    // Cập nhật GoogleId và AvatarUrl
-//                    String updateSql = "UPDATE Users SET GoogleId = ?, AvatarUrl = COALESCE(?, AvatarUrl), UpdatedAt = GETDATE() WHERE Email = ?";
-//                    try ( PreparedStatement updatePs = conn.prepareStatement(updateSql)) {
-//                        updatePs.setString(1, socialId);
-//                        updatePs.setString(2, avatarUrl);
-//                        updatePs.setString(3, email);
-//                        updatePs.executeUpdate();
-//                        return getUserByEmail(email);
-//                    }
-//                }
-//            }
-//
-//            // 3️⃣ Insert new user
-//            insertPs.setNString(1, fullName); // FullName
-//            insertPs.setString(2, email);     // Email
-//            String tempPhone = "SOCIAL" + System.currentTimeMillis();
-//            insertPs.setString(3, tempPhone); // PhoneNumber
-//            insertPs.setString(4, socialId);  // GoogleId
-//            insertPs.setNString(5, avatarUrl); // AvatarUrl
-//
-//            int result = insertPs.executeUpdate();
-//            if (result > 0) {
-//                ResultSet generatedKeys = insertPs.getGeneratedKeys();
-//                if (generatedKeys.next()) {
-//                    User insertedUser = getUserById(generatedKeys.getString(1));
-//                    if (insertedUser != null) {
-//                        System.out.println("[SUCCESS] Inserted user: " + insertedUser.getFullName());
-//                        return insertedUser;
-//                    } else {
-//                        User fallbackUser = getUserByEmail(email);
-//                        if (fallbackUser != null) {
-//                            System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
-//                        }
-//                        return fallbackUser;
-//                    }
-//                } else {
-//                    User fallbackUser = getUserByEmail(email);
-//                    if (fallbackUser != null) {
-//                        System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
-//                    }
-//                    return fallbackUser;
-//                }
-//            } else {
-//                System.out.println("[ERROR] Failed to insert social user. FullName: " + fullName + ", Email: " + email + ", SocialId: " + socialId);
-//                return null;
-//            }
-//
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//            throw new Exception("Error finding or creating social user: " + e.getMessage(), e);
-//        }
-//    }
     public boolean updateUserAvatar(String userId, String avatarUrl) throws Exception {
         String sql = "UPDATE Users SET AvatarUrl = ? , UpdatedAt = GETDATE() WHERE UserId = ?";
 
@@ -342,8 +256,6 @@ public class UserDAO {
         user.setPasswordHash(rs.getString("PasswordHash"));
         user.setRole(rs.getString("Role"));
         user.setStatus(rs.getString("Status"));
-
-        user.setCompanyId(rs.getString("CompanyId"));
 
         user.setTotalKWhConsumed(rs.getDouble("TotalKWhConsumed"));
         user.setLifetimeSpending(rs.getDouble("LifetimeSpending"));
@@ -448,74 +360,99 @@ public class UserDAO {
         }
     }
 
-    public String createStaff(User user, BigDecimal salary, String stationId) throws Exception {
-        String insertUserSql = "INSERT INTO dbo.Users (UserId, FullName, Email, PhoneNumber, PasswordHash, Role, Status, CreatedAt, UpdatedAt) "
-                + "VALUES (?, ?, ?, ?, ?, 'STAFF', 'Active', GETDATE(), GETDATE())";
-        String insertStaffSql = "INSERT INTO dbo.Staff (UserId, StationId, Salary, Status, Notes, CreatedAt, UpdatedAt) "
-                + "VALUES (?, ?, ?, 'Active', ?, GETDATE(), GETDATE())";
+    public String createStaff(User user, String stationId, String note) throws Exception { // Tham số giờ là 'note'
+        Connection conn = null;
+        PreparedStatement ptmUser = null;
+        PreparedStatement ptmStaff = null;
+        ResultSet rs = null;
+        String createdUserId = null;
 
-        String newUserId = UUID.randomUUID().toString();
+        String sqlInsertUser = "INSERT INTO Users (FullName, Email, PhoneNumber, PasswordHash, Role, Status) "
+                             + "OUTPUT INSERTED.UserId "
+                             + "VALUES (?, ?, ?, ?, 'STAFF', 'Active');";
 
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement userPs = conn.prepareStatement(insertUserSql);  PreparedStatement staffPs = conn.prepareStatement(insertStaffSql)) {
+        String sqlInsertStaff = "INSERT INTO Staff (UserId, StationId, Status, Notes) VALUES (?, ?, 'Active', ?);"; // Thêm cột Notes
 
-            conn.setAutoCommit(false); // start transaction
-
-            // Hash password
-            String hashed = hashPassword(user.getPasswordHash());
-            if (hashed == null) {
-                throw new Exception("Error hashing password");
+        try {
+            conn = DBUtils.getConnection();
+            if (conn == null) {
+                throw new Exception("Không thể kết nối đến cơ sở dữ liệu.");
             }
 
-            // Insert Users
-            userPs.setString(1, newUserId);
-            userPs.setNString(2, user.getFullName());
-            userPs.setString(3, user.getEmail());
-            userPs.setString(4, user.getPhoneNumber());
-            userPs.setString(5, hashed);
+            // Bắt đầu transaction
+            conn.setAutoCommit(false);
 
-            int r1 = userPs.executeUpdate();
-            if (r1 == 0) {
-                conn.rollback();
-                throw new Exception("Failed to insert user");
+            ptmUser = conn.prepareStatement(sqlInsertUser);
+            ptmUser.setNString(1, user.getFullName()); // Dùng setNString cho NVARCHAR
+            ptmUser.setString(2, user.getEmail());
+            ptmUser.setString(3, user.getPhoneNumber());
+
+            String rawPassword = user.getPasswordHash(); // Giả định getPasswordHash() trả về mật khẩu thô
+            String hashedPassword = hashPassword(rawPassword); // Gọi hàm hash của bạn
+
+            if (hashedPassword == null) {
+                throw new Exception("Lỗi: Không thể hash mật khẩu.");
             }
 
-            // Insert Staff
-            staffPs.setString(1, newUserId);
+            ptmUser.setString(4, hashedPassword); // Lưu mật khẩu ĐÃ HASH
 
-            // Kiểm tra stationId theo cách tương thích Java 8
+            rs = ptmUser.executeQuery();
+            if (rs.next()) {
+                createdUserId = rs.getString(1); // Lấy UserId (UUID)
+            } else {
+                throw new SQLException("Tạo User thất bại, không nhận được UserId.");
+            }
+
+            ptmStaff = conn.prepareStatement(sqlInsertStaff);
+            ptmStaff.setString(1, createdUserId);
+
             if (stationId == null || stationId.trim().isEmpty()) {
-                staffPs.setNull(2, Types.VARCHAR);
+                ptmStaff.setNull(2, Types.VARCHAR); // Hoặc Types.UNIQUEIDENTIFIER nếu CSDL dùng kiểu đó
             } else {
-                staffPs.setString(2, stationId.trim());
+                ptmStaff.setString(2, stationId.trim());
             }
 
-            if (salary != null) {
-                staffPs.setBigDecimal(3, salary);
+            if (note == null || note.trim().isEmpty()) {
+                 ptmStaff.setNull(3, Types.NVARCHAR); // Dùng kiểu NVARCHAR cho Notes
             } else {
-                staffPs.setNull(3, Types.DECIMAL);
+                 ptmStaff.setNString(3, note.trim()); // Dùng setNString
+            }
+            // =====================================
+
+            int staffRowsAffected = ptmStaff.executeUpdate();
+            if (staffRowsAffected == 0) {
+                throw new SQLException("Tạo Staff thất bại, không có hàng nào được chèn.");
             }
 
-            staffPs.setNString(4, ""); // Notes, leave empty
-
-            int r2 = staffPs.executeUpdate();
-            if (r2 == 0) {
-                conn.rollback();
-                throw new Exception("Failed to insert staff row");
-            }
-
+            // --- Commit Transaction ---
             conn.commit();
-            return newUserId;
-        } catch (SQLException e) {
-            // try to give helpful messages on unique constraint
-            String msg = e.getMessage();
-            if (msg != null && msg.toLowerCase().contains("duplicate")) {
-                if (msg.toLowerCase().contains("email")) {
-                    throw new Exception("Email đã được sử dụng", e);
-                } else if (msg.toLowerCase().contains("phonenumber") || msg.toLowerCase().contains("phone")) {
-                    throw new Exception("Số điện thoại đã được sử dụng", e);
+            return createdUserId;
+
+        } catch (Exception e) {
+            // Rollback nếu có lỗi
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                } catch (SQLException ex) {
+                    System.err.println("LỖI NGHIÊM TRỌNG: Không thể rollback giao dịch.");
+                    ex.printStackTrace();
                 }
             }
-            throw new Exception("Error creating staff: " + e.getMessage(), e);
+            // Ghi log và ném lỗi ra ngoài
+            System.err.println("Lỗi tại createStaff:");
+            e.printStackTrace();
+            throw new Exception("Không thể tạo staff: " + e.getMessage()); // Ném lỗi để controller xử lý
+        } finally {
+            // Đóng tài nguyên
+            if (rs != null) try { rs.close(); } catch (SQLException e) { /* Bỏ qua */ }
+            if (ptmUser != null) try { ptmUser.close(); } catch (SQLException e) { /* Bỏ qua */ }
+            if (ptmStaff != null) try { ptmStaff.close(); } catch (SQLException e) { /* Bỏ qua */ }
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(true); // Trả lại trạng thái auto-commit mặc định
+                    conn.close();
+                } catch (SQLException e) { /* Bỏ qua */ }
+            }
         }
     }
 

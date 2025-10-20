@@ -45,7 +45,6 @@ public class TransactionController extends HttpServlet {
 
             request.setAttribute("userId", loginUser.getUserId());
             request.setAttribute("role", loginUser.getRole());
-            request.setAttribute("companyId", loginUser.getCompanyId());
 
             String action = request.getParameter("action");
             if (action == null) {

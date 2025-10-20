@@ -12,8 +12,6 @@ public class User {
     private String role;
     private String status;
 
-    private String companyId;
-
     private double totalKWhConsumed;
     private double lifetimeSpending;
     private double walletBalance;
@@ -31,7 +29,7 @@ public class User {
     public User() {
     }
 
-    public User(String userId, String fullName, String email, String phoneNumber, String passwordHash, String role, String status, String companyId, double totalKWhConsumed, double lifetimeSpending, double walletBalance, String googleId, String avatarUrl, String cccd, byte[] cccdFront, byte[] cccdBack, Date createdAt, Date updatedAt) {
+    public User(String userId, String fullName, String email, String phoneNumber, String passwordHash, String role, String status, double totalKWhConsumed, double lifetimeSpending, double walletBalance, String googleId, String avatarUrl, String cccd, byte[] cccdFront, byte[] cccdBack, Date createdAt, Date updatedAt) {
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
@@ -39,7 +37,6 @@ public class User {
         this.passwordHash = passwordHash;
         this.role = role;
         this.status = status;
-        this.companyId = companyId;
         this.totalKWhConsumed = totalKWhConsumed;
         this.lifetimeSpending = lifetimeSpending;
         this.walletBalance = walletBalance;
@@ -117,14 +114,6 @@ public class User {
 
     public void setStatus(String status) {
         this.status = status;
-    }
-
-    public String getCompanyId() {
-        return companyId;
-    }
-
-    public void setCompanyId(String companyId) {
-        this.companyId = companyId;
     }
 
     public double getTotalKWhConsumed() {
