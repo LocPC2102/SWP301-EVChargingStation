@@ -1,3 +1,99 @@
+// ========== TOAST NOTIFICATION SYSTEM ==========
+class ToastManager {
+    constructor() {
+        this.container = document.getElementById('toastContainer');
+        this.toasts = [];
+    }
+
+    show(options) {
+        const {
+            type = 'success', // 'success' or 'error'
+            title = '',
+            message = '',
+            duration = 5000,
+            closable = true
+        } = options;
+
+        // Create toast element
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        
+        const iconClass = type === 'success' ? 'bx-check-circle' : 'bx-x-circle';
+        
+        toast.innerHTML = `
+            <div class="toast-icon">
+                <i class='bx ${iconClass}'></i>
+            </div>
+            <div class="toast-content">
+                ${title ? `<div class="toast-title">${title}</div>` : ''}
+                ${message ? `<div class="toast-message">${message}</div>` : ''}
+            </div>
+            ${closable ? '<button class="toast-close" type="button"><i class="bx bx-x"></i></button>' : ''}
+        `;
+
+        // Add to container
+        this.container.appendChild(toast);
+        this.toasts.push(toast);
+
+        // Close button event
+        if (closable) {
+            const closeBtn = toast.querySelector('.toast-close');
+            closeBtn.addEventListener('click', () => {
+                this.remove(toast);
+            });
+        }
+
+        // Auto remove after duration
+        if (duration > 0) {
+            setTimeout(() => {
+                this.remove(toast);
+            }, duration);
+        }
+
+        return toast;
+    }
+
+    remove(toast) {
+        if (!toast || !toast.parentElement) return;
+        
+        toast.classList.add('removing');
+        setTimeout(() => {
+            if (toast.parentElement) {
+                toast.parentElement.removeChild(toast);
+            }
+            const index = this.toasts.indexOf(toast);
+            if (index > -1) {
+                this.toasts.splice(index, 1);
+            }
+        }, 300);
+    }
+
+    success(title, message = '', duration = 5000) {
+        return this.show({
+            type: 'success',
+            title,
+            message,
+            duration
+        });
+    }
+
+    error(title, message = '', duration = 5000) {
+        return this.show({
+            type: 'error',
+            title,
+            message,
+            duration
+        });
+    }
+
+    clearAll() {
+        this.toasts.forEach(toast => this.remove(toast));
+    }
+}
+
+// Initialize Toast Manager
+const toast = new ToastManager();
+
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🚀 DOM loaded - Initializing login/register system');
@@ -37,10 +133,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const otpInputs = document.querySelectorAll('.otp-input');
     const resendCodeBtn = document.querySelector('.resend-code');
     
-    // Log important elements for debugging
-    console.log('📧 Forgot Password Link:', forgotPasswordLink);
-    console.log('📝 Forgot Password Form:', forgotPasswordForm);
-    
     // ========== STATE VARIABLES ==========
     let isRegister = false;
     let isForgotPassword = false;
@@ -48,31 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let resendTimer = null;
     let resendSeconds = 60;
     let registerCaptchaVerified = false;
-
-    // Inline message helpers for Register form
-    function getOrCreateRegisterMessageEl() {
-        let el = document.getElementById('registerMessage');
-        if (!el && registerSubmitForm) {
-            el = document.createElement('div');
-            el.id = 'registerMessage';
-            el.style.margin = '8px 0 12px';
-            el.style.fontSize = '0.95rem';
-            el.style.lineHeight = '1.4';
-            registerSubmitForm.insertBefore(el, registerSubmitForm.firstChild);
-        }
-        return el;
-    }
-    function showRegisterMessage(type, message) {
-        const el = getOrCreateRegisterMessageEl();
-        if (!el) return;
-        el.textContent = message || '';
-        el.style.display = message ? 'block' : 'none';
-        el.style.padding = '10px 12px';
-        el.style.borderRadius = '8px';
-        el.style.background = type === 'success' ? '#ecfdf5' : '#fef2f2';
-        el.style.color = type === 'success' ? '#065f46' : '#991b1b';
-        el.style.border = `1px solid ${type === 'success' ? '#a7f3d0' : '#fecaca'}`;
-    }
     
     // ========== FORM SWITCHING FUNCTIONS ==========
     
@@ -191,8 +258,6 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log('🔐 Forgot Password link clicked!');
             switchToForgotPassword();
         });
-    } else {
-        console.error('❌ Forgot Password link not found!');
     }
     
     if (backToLoginLink) {
@@ -240,18 +305,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 const email = resetEmailInput.value.trim();
                 
                 if (!isValidEmail(email)) {
-                    alert('⚠️ Please enter a valid email address');
+                    toast.error('Invalid Email', 'Please enter a valid email address');
                     return;
                 }
                 
                 console.log('📧 Sending reset code to:', email);
                 
                 // Show OTP section with animation
-                // Show OTP section with animation
                 emailSubmitted = true;
                 otpSection.style.display = 'block';
                 setTimeout(() => {
-                otpSection.classList.add('show');
+                    otpSection.classList.add('show');
                 }, 10);
                 
                 // Disable email input
@@ -272,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Mock: Generate random 6-digit code
                 const mockCode = Math.floor(100000 + Math.random() * 900000);
                 console.log('🔢 Mock OTP Code:', mockCode);
-                alert(`✅ OTP Code sent to ${email}\n\n🔢 Mock Code: ${mockCode}\n\n(In production, this would be sent via email)`);
+                toast.success('OTP Sent', `Code sent to ${email}. Mock code: ${mockCode}`);
                 
             } else {
                 // Step 2: Verify OTP
@@ -280,12 +344,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 if (otpCode.length === 6) {
                     console.log('✅ Verifying OTP:', otpCode);
-                    alert(`✅ OTP Verified Successfully!\n\nCode: ${otpCode}\n\n🔄 Password reset functionality would be implemented here.\n\nReturning to login...`);
+                    toast.success('OTP Verified', 'Password reset successful! Returning to login...');
                     
                     // Reset form and go back to login
-                    resetForgotPasswordForm();
+                    setTimeout(() => {
+                        resetForgotPasswordForm();
+                    }, 1500);
                 } else {
-                    alert('⚠️ Please enter all 6 digits of the OTP code');
+                    toast.error('Incomplete OTP', 'Please enter all 6 digits of the OTP code');
                 }
             }
         });
@@ -363,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Mock: Generate new random code
                 const mockCode = Math.floor(100000 + Math.random() * 900000);
                 console.log('🔢 New Mock OTP Code:', mockCode);
-                alert(`✅ New OTP Code sent to ${email}\n\n🔢 Mock Code: ${mockCode}`);
+                toast.success('Code Resent', `New code sent to ${email}. Mock code: ${mockCode}`);
                 
                 // Clear OTP inputs
                 otpInputs.forEach(input => {
@@ -410,9 +476,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (otpSection) {
             otpSection.classList.remove('show');
             setTimeout(() => {
-            otpSection.style.display = 'none';
+                otpSection.style.display = 'none';
             }, 500);
         }
+        
         if (sendCodeBtn) {
             sendCodeBtn.textContent = 'Send Reset Code';
         }
@@ -449,9 +516,6 @@ document.addEventListener('DOMContentLoaded', () => {
             input.parentElement.classList.add('focused');
         }
     });
-    
-    // ========== SOCIAL LOGIN PLACEHOLDERS ========== 
-    // Remove JS blocking social login links so they redirect to OAuth endpoints
     
     // ========== KEYBOARD NAVIGATION ==========
     
@@ -537,30 +601,19 @@ document.addEventListener('DOMContentLoaded', () => {
         loginCaptchaVerified = false;
         if (loginSubmitButton) {
             loginSubmitButton.disabled = true;
-        function showRegisterMessage(type, message) {
-            const el = getOrCreateRegisterMessageEl();
-            if (!el) return;
-            el.textContent = message || '';
-            el.style.display = message ? 'block' : 'none';
-            el.style.padding = '10px 12px';
-            el.style.borderRadius = '8px';
-            el.style.background = type === 'success' ? '#ecfdf5' : '#fef2f2';
-            el.style.color = type === 'success' ? '#065f46' : '#991b1b';
-            el.style.border = `1px solid ${type === 'success' ? '#a7f3d0' : '#fecaca'}`;
-        }
         }
         if (loginCaptchaNotice) {
             loginCaptchaNotice.classList.remove('verified');
             loginCaptchaNotice.innerHTML = '<i class="bx bx-shield-alt"></i> Please verify reCAPTCHA to continue';
         }
-        alert('reCAPTCHA expired. Please verify again!');
+        toast.error('reCAPTCHA Expired', 'Please verify again to continue');
     };
 
     if (loginSubmitForm) {
         loginSubmitForm.addEventListener('submit', (e) => {
             if (!loginCaptchaVerified) {
                 e.preventDefault();
-                alert('Please complete reCAPTCHA verification before logging in!');
+                toast.error('Verification Required', 'Please complete reCAPTCHA verification before logging in');
                 return;
             }
 
@@ -569,7 +622,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!email || !password) {
                 e.preventDefault();
-                alert('Please enter both email and password!');
+                toast.error('Missing Fields', 'Please enter both email and password');
             }
         });
     }
@@ -596,12 +649,11 @@ document.addEventListener('DOMContentLoaded', () => {
             registerCaptchaNotice.classList.remove('verified');
             registerCaptchaNotice.innerHTML = '<i class="bx bx-shield-alt"></i> Please verify reCAPTCHA to continue';
         }
-        alert('reCAPTCHA expired. Please verify again!');
+        toast.error('reCAPTCHA Expired', 'Please verify again to continue');
     };
 
-    // AJAX submission for register form to display server-side errors inline
+    // AJAX submission for register form with toast notifications
     if (registerSubmitForm) {
-        // Replace default submit with AJAX to capture server errors
         registerSubmitForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -611,32 +663,33 @@ document.addEventListener('DOMContentLoaded', () => {
             const password = registerSubmitForm.querySelector('input[name="password"]').value;
             const confirm = registerSubmitForm.querySelector('input[name="confirmPassword"]').value;
 
+            // Validation with toast notifications
             if (!registerCaptchaVerified) {
-                showRegisterMessage('error', 'Please verify reCAPTCHA to continue');
+                toast.error('Verification Required', 'Please verify reCAPTCHA to continue');
                 return;
             }
             if (!fullName || !email || !phone || !password || !confirm) {
-                showRegisterMessage('error', 'Please fill in all required fields!');
+                toast.error('Missing Fields', 'Please fill in all required fields');
                 return;
             }
             if (!/^[\p{L}\s]+$/u.test(fullName)) {
-                showRegisterMessage('error', 'Full name may only contain letters and spaces!');
+                toast.error('Invalid Name', 'Full name may only contain letters and spaces');
                 return;
             }
             if (!/^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
-                showRegisterMessage('error', 'Invalid email format!');
+                toast.error('Invalid Email', 'Please enter a valid email address');
                 return;
             }
             if (!/^(\+84|0)[0-9]{9,10}$/.test(phone)) {
-                showRegisterMessage('error', 'Invalid phone number! (e.g., 0987654321 or +84987654321)');
+                toast.error('Invalid Phone', 'Invalid phone number format (e.g., 0987654321)');
                 return;
             }
             if (!/^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{6,}$/.test(password)) {
-                showRegisterMessage('error', 'Password must be at least 6 characters and include uppercase, lowercase, number, and special character!');
+                toast.error('Weak Password', 'Password must include uppercase, lowercase, number, and special character');
                 return;
             }
             if (password !== confirm) {
-                showRegisterMessage('error', 'Confirm password does not match!');
+                toast.error('Password Mismatch', 'Confirm password does not match');
                 return;
             }
 
@@ -645,10 +698,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 registerSubmitButton.disabled = true;
                 registerSubmitButton.textContent = 'Processing...';
             }
-            showRegisterMessage('success', 'Processing registration...');
 
             try {
-                // Send as application/x-www-form-urlencoded so Servlet getParameter can read values
                 const urlEncoded = new URLSearchParams(new FormData(registerSubmitForm));
                 const res = await fetch(registerSubmitForm.action, {
                     method: 'POST',
@@ -665,23 +716,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (contentType.includes('application/json')) {
                     const data = await res.json();
                     if (data.success) {
-                        showRegisterMessage('success', data.message || 'Registration successful! Please log in.');
-                        setTimeout(() => switchToLogin(), 900);
+                        toast.success('Register Success!', 'Move to Login Page');
+                        setTimeout(() => switchToLogin(), 1500);
                     } else {
-                        showRegisterMessage('error', data.message || 'Registration failed! Please try again.');
+                        toast.error('Register Failed', data.message || 'Please try again');
                     }
                 } else {
                     const text = await res.text();
                     if (res.ok && /Registration successful|Đăng ký thành công|success/i.test(text)) {
-                        showRegisterMessage('success', 'Registration successful! Please log in.');
-                        setTimeout(() => switchToLogin(), 900);
+                        toast.success('Register Success!', 'Move to Login Page');
+                        setTimeout(() => switchToLogin(), 1500);
                     } else {
-                        showRegisterMessage('error', text || 'Registration failed! Please try again.');
+                        toast.error('Register Failed', data.message || 'Please try again');
                     }
                 }
             } catch (err) {
                 console.error('Register submit error:', err);
-                showRegisterMessage('error', 'System error during registration! Please try again later.');
+                toast.error('System Failed', 'Please try again later');
             } finally {
                 if (registerSubmitButton) {
                     registerSubmitButton.disabled = false;
@@ -710,5 +761,5 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('loaded');
     }, 100);
     
-        console.log('✅ Login/Register system initialized successfully!');
-    });
+    console.log('✅ Login/Register system initialized successfully!');
+});

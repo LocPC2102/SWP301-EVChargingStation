@@ -1,7 +1,7 @@
-<!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\build\web\evgrid-demo.pbminfotech.com\html-demo\dashboardDriver.jsp -->
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <%@page import="java.util.List"%>
 <%@page import="dto.ChargingSessionDTO, dto.User"%>
@@ -26,22 +26,214 @@
                 box-sizing: border-box;
             }
             
+            html {
+                margin: 0;
+                padding: 0;
+            }
+            
             body {
                 font-family: "Segoe UI", sans-serif;
                 background: #f9f9f9;
                 color: #111827;
                 line-height: 1.6;
+                margin: 0;
             }
 
             .app-container {
                 display: flex;
                 min-height: 100vh;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .page-header-top {
+                background: white;
+                padding: 20px 32px;
+                border-bottom: 1px solid #e5e7eb;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: fixed;
+                top: 0;
+                left: 256px;
+                right: 0;
+                z-index: 100;
+                margin: 0;
+                box-sizing: border-box;
+            }
+
+            .page-header-left {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .page-breadcrumb {
+                font-size: 13px;
+                color: #9ca3af;
+                font-weight: 400;
+                margin: 0;
+            }
+            
+            .page-title-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .page-title-main {
+                font-size: 20px;
+                font-weight: 600;
+                color: #1f2937;
+                margin: 0;
+            }
+
+            .page-header-right {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .find-station-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+            }
+
+            .find-station-btn:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+                transform: translateY(-2px);
+            }
+
+            .find-station-btn i {
+                font-size: 18px;
+            }
+
+            .user-menu {
+                position: relative;
+            }
+
+            .user-menu-trigger {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 12px;
+                border: none;
+                background: white;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .user-menu-trigger:hover {
+                background: #f9fafb;
+            }
+
+            .user-menu-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid #ecfdf5;
+            }
+
+            .user-menu-avatar.default {
+                background: linear-gradient(135deg, #10b981, #059669);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+            }
+
+            .user-menu-name {
+                font-size: 14px;
+                font-weight: 500;
+                color: #1f2937;
+                max-width: 150px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .user-menu-dropdown {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                right: 0;
+                min-width: 200px;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+                border: 1px solid #e5e7eb;
+                overflow: hidden;
+                animation: dropdownFadeIn 0.2s ease;
+            }
+
+            .user-menu-dropdown.show {
+                display: block;
+            }
+
+            @keyframes dropdownFadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .user-menu-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                border: none;
+                background: white;
+                width: 100%;
+                text-align: left;
+                font-size: 14px;
+                color: #1f2937;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+            .user-menu-item:hover {
+                background: #f9fafb;
+            }
+
+            .user-menu-item.logout {
+                color: #ef4444;
+                border-top: 1px solid #f3f4f6;
+            }
+
+            .user-menu-item.logout:hover {
+                background: #fef2f2;
+            }
+
+            .user-menu-item i {
+                font-size: 16px;
+                width: 20px;
+                text-align: center;
             }
 
             /* ===== MAIN CONTENT ===== */
             .main-content {
                 flex: 1;
-                margin-left: 256px; /* Width of sidebar */
+                margin-left: 256px;
+                margin-top: 80px;
                 padding: 32px;
                 background: #f9f9f9;
             }
@@ -466,6 +658,7 @@
                 .main-content {
                     margin-left: 0;
                     padding: 20px;
+                    margin-top: 140px;
                 }
                 
                 .dashboard-content {
@@ -486,6 +679,29 @@
                 .session-percentage {
                     text-align: center;
                 }
+                .page-header-top {
+                    left: 0;
+                    padding: 16px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 12px;
+                }
+
+                .page-header-right {
+                    width: 100%;
+                    justify-content: space-between;
+                }
+
+                .find-station-btn span {
+                    display: none;
+                }
+
+                .find-station-btn {
+                    padding: 10px 14px;
+                }
+            }
+            .sidebar {
+                margin-top: 0;
             }
         </style>
     </head>
@@ -494,6 +710,61 @@
             <!-- Sidebar -->
             <c:set var="activePage" value="charging" scope="request"/>
             <%@ include file="profile-manage-sidebar.jsp" %>
+
+            <div class="page-header-top">
+                <div class="page-header-left">
+                    <p class="page-breadcrumb">Pages / Dashboard</p>
+                    <div class="page-title-wrapper">
+                        <h1 class="page-title-main">Dashboard</h1>
+                    </div>
+                </div>
+                <div class="page-header-right">
+                    <button type="button" class="find-station-btn" onclick="window.location.href='StationController?action=list'">
+                        <i class='bx bx-map'></i>
+                        <span>Find Station</span>
+                    </button>
+                    <div class="user-menu">
+                        <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
+                            <c:choose>
+                                <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                    <c:choose>
+                                        <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                            <img class="user-menu-avatar" src="${sessionScope.user.avatarUrl}" alt="Avatar">
+                                        </c:when>
+                                        <c:otherwise>
+                                            <img class="user-menu-avatar" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar">
+                                        </c:otherwise>
+                                    </c:choose>
+                                </c:when>
+                                <c:otherwise>
+                                    <div class="user-menu-avatar default">
+                                        <i class='bx bx-user' style="font-size: 20px;"></i>
+                                    </div>
+                                </c:otherwise>
+                            </c:choose>
+                            <span class="user-menu-name">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.user.fullName}">
+                                        ${sessionScope.user.fullName}
+                                    </c:when>
+                                    <c:otherwise>
+                                        User
+                                    </c:otherwise>
+                                </c:choose>
+                            </span>
+                            <i class='bx bx-chevron-down'></i>
+                        </button>
+                        <div class="user-menu-dropdown" id="userMenuDropdown">
+                            <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                <button type="submit" class="user-menu-item logout">
+                                    <i class='bx bx-log-out'></i>
+                                    <span>Logout</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Main Content -->
             <div class="main-content">
@@ -775,6 +1046,21 @@
 
             updateBatteryAndSessionInfo();
             setInterval(updateBatteryAndSessionInfo, 3000);
+            
+            function toggleUserMenu() {
+                const dropdown = document.getElementById('userMenuDropdown');
+                dropdown.classList.toggle('show');
+            }
+
+            // Close dropdown when clicking outside
+            window.addEventListener('click', function(e) {
+                if (!e.target.matches('.user-menu-trigger') && !e.target.closest('.user-menu-trigger')) {
+                    const dropdown = document.getElementById('userMenuDropdown');
+                    if (dropdown && dropdown.classList.contains('show')) {
+                        dropdown.classList.remove('show');
+                    }
+                }
+            });
         </script>
     </body>
 </html>
