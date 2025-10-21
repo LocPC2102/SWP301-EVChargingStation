@@ -196,92 +196,6 @@ public class UserDAO {
         }
     }
 
-//    public User findOrCreateSocialUser(String socialId, String email, String fullName, String avatarUrl) throws Exception {
-//        System.out.println("👤 Processing social login for user: " + fullName);
-//        System.out.println("[DEBUG] SocialId: " + socialId + ", Email: " + email + ", AvatarUrl: " + avatarUrl);
-//
-//        // SQL check user by GoogleId
-//        String checkBySocialSql = "SELECT * FROM Users WHERE GoogleId = ?";
-//        // SQL check user by Email
-//        String checkByEmailSql = "SELECT * FROM Users WHERE Email = ?";
-//        // SQL insert new user
-//        String insertSql = "INSERT INTO Users (FullName, Email, PhoneNumber, GoogleId, AvatarUrl) VALUES (?, ?, ?, ?, ?)";
-//
-//        try ( Connection conn = DBUtils.getConnection();  PreparedStatement checkBySocialPs = conn.prepareStatement(checkBySocialSql);  PreparedStatement checkByEmailPs = conn.prepareStatement(checkByEmailSql);  PreparedStatement insertPs = conn.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
-//
-//            checkBySocialPs.setString(1, socialId);
-//            ResultSet rs = checkBySocialPs.executeQuery();
-//            if (rs.next()) {
-//                if (avatarUrl != null && !avatarUrl.equals(rs.getString("AvatarUrl"))) {
-//                    updateUserAvatar(rs.getString("UserId"), avatarUrl);
-//                }
-//                return mapResultSetToUser(rs);
-//            }
-//
-//            // 2️⃣ Check by Email
-//            if (email != null) {
-//                checkByEmailPs.setString(1, email);
-//                rs = checkByEmailPs.executeQuery();
-//                if (rs.next()) {
-//                    User existingUser = mapResultSetToUser(rs);
-//
-//                    // Nếu tài khoản đã có GoogleId khác
-//                    if (existingUser.getGoogleId() != null) {
-//                        throw new Exception("This email is already linked to another Google account");
-//                    }
-//
-//                    // Cập nhật GoogleId và AvatarUrl
-//                    String updateSql = "UPDATE Users SET GoogleId = ?, AvatarUrl = COALESCE(?, AvatarUrl), UpdatedAt = GETDATE() WHERE Email = ?";
-//                    try ( PreparedStatement updatePs = conn.prepareStatement(updateSql)) {
-//                        updatePs.setString(1, socialId);
-//                        updatePs.setString(2, avatarUrl);
-//                        updatePs.setString(3, email);
-//                        updatePs.executeUpdate();
-//                        return getUserByEmail(email);
-//                    }
-//                }
-//            }
-//
-//            // 3️⃣ Insert new user
-//            insertPs.setNString(1, fullName); // FullName
-//            insertPs.setString(2, email);     // Email
-//            String tempPhone = "SOCIAL" + System.currentTimeMillis();
-//            insertPs.setString(3, tempPhone); // PhoneNumber
-//            insertPs.setString(4, socialId);  // GoogleId
-//            insertPs.setNString(5, avatarUrl); // AvatarUrl
-//
-//            int result = insertPs.executeUpdate();
-//            if (result > 0) {
-//                ResultSet generatedKeys = insertPs.getGeneratedKeys();
-//                if (generatedKeys.next()) {
-//                    User insertedUser = getUserById(generatedKeys.getString(1));
-//                    if (insertedUser != null) {
-//                        System.out.println("[SUCCESS] Inserted user: " + insertedUser.getFullName());
-//                        return insertedUser;
-//                    } else {
-//                        User fallbackUser = getUserByEmail(email);
-//                        if (fallbackUser != null) {
-//                            System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
-//                        }
-//                        return fallbackUser;
-//                    }
-//                } else {
-//                    User fallbackUser = getUserByEmail(email);
-//                    if (fallbackUser != null) {
-//                        System.out.println("[FALLBACK] Found user by email: " + fallbackUser.getFullName());
-//                    }
-//                    return fallbackUser;
-//                }
-//            } else {
-//                System.out.println("[ERROR] Failed to insert social user. FullName: " + fullName + ", Email: " + email + ", SocialId: " + socialId);
-//                return null;
-//            }
-//
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//            throw new Exception("Error finding or creating social user: " + e.getMessage(), e);
-//        }
-//    }
     public boolean updateUserAvatar(String userId, String avatarUrl) throws Exception {
         String sql = "UPDATE Users SET AvatarUrl = ? , UpdatedAt = GETDATE() WHERE UserId = ?";
 
@@ -318,20 +232,57 @@ public class UserDAO {
     }
 
     public User getUserById(String userId) throws Exception {
-        String sql = "SELECT * FROM Users WHERE UserId = ?";
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, userId);
-            ResultSet rs = ps.executeQuery();
+    String sql = "SELECT UserId, Email, FullName, PhoneNumber, WalletBalance, CCCD, " +
+                 "CccdFront, CccdBack, Role, Status, AvatarUrl, CreatedAt, UpdatedAt " +
+                 "FROM Users WHERE UserId = ?";
+    
+    try (Connection conn = DBUtils.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        
+        ps.setString(1, userId);
+        
+        try (ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
-                return mapResultSetToUser(rs);
+                User user = new User();
+                user.setUserId(rs.getString("UserId"));
+                user.setEmail(rs.getString("Email"));
+                user.setFullName(rs.getString("FullName"));
+                user.setPhoneNumber(rs.getString("PhoneNumber"));
+                user.setWalletBalance(rs.getDouble("WalletBalance"));
+                user.setCccd(rs.getString("CCCD"));
+                user.setRole(rs.getString("Role"));
+                user.setStatus(rs.getString("Status"));
+                user.setAvatarUrl(rs.getString("AvatarUrl"));
+                user.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                user.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+                
+                // 🔥 LOAD CCCD IMAGES
+                byte[] cccdFront = rs.getBytes("CccdFront");
+                byte[] cccdBack = rs.getBytes("CccdBack");
+                
+                if (cccdFront != null && cccdFront.length > 0) {
+                    user.setCccdFront(cccdFront);
+                    user.setBase64CccdFront(java.util.Base64.getEncoder().encodeToString(cccdFront));
+                    System.out.println("✅ CCCD Front loaded: " + cccdFront.length + " bytes");
+                }
+                
+                if (cccdBack != null && cccdBack.length > 0) {
+                    user.setCccdBack(cccdBack);
+                    user.setBase64CccdBack(java.util.Base64.getEncoder().encodeToString(cccdBack));
+                    System.out.println("✅ CCCD Back loaded: " + cccdBack.length + " bytes");
+                }
+                
+                return user;
             }
-            return null;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            throw new Exception("Error retrieving user by ID", e);
         }
+        
+    } catch (SQLException e) {
+        System.err.println("❌ Error getting user by ID: " + e.getMessage());
+        throw new Exception("Error getting user by ID", e);
     }
+    
+    return null;
+}
 
     private User mapResultSetToUser(ResultSet rs) throws SQLException {
         User user = new User();
@@ -342,8 +293,6 @@ public class UserDAO {
         user.setPasswordHash(rs.getString("PasswordHash"));
         user.setRole(rs.getString("Role"));
         user.setStatus(rs.getString("Status"));
-
-        user.setCompanyId(rs.getString("CompanyId"));
 
         user.setTotalKWhConsumed(rs.getDouble("TotalKWhConsumed"));
         user.setLifetimeSpending(rs.getDouble("LifetimeSpending"));

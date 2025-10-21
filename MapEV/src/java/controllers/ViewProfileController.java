@@ -41,13 +41,27 @@ public class ViewProfileController extends HttpServlet {
         }
         String userId = loginUser.getUserId();
 
+        UserDAO userDAO = new UserDAO();
+        User updatedUser = userDAO.getUserById(userId);
+        
+        if (updatedUser != null) {
+            // Cập nhật session với user data mới nhất
+            session.setAttribute("user", updatedUser);
+            loginUser = updatedUser;
+            System.out.println("✅ User data reloaded from database");
+            System.out.println("   - CCCD Front: " + (updatedUser.getCccdFront() != null ? updatedUser.getCccdFront().length + " bytes" : "null"));
+            System.out.println("   - CCCD Back: " + (updatedUser.getCccdBack() != null ? updatedUser.getCccdBack().length + " bytes" : "null"));
+            System.out.println("   - Base64 Front: " + (updatedUser.getBase64CccdFront() != null ? updatedUser.getBase64CccdFront().length() + " chars" : "null"));
+            System.out.println("   - Base64 Back: " + (updatedUser.getBase64CccdBack() != null ? updatedUser.getBase64CccdBack().length() + " chars" : "null"));
+        }
+
         // Load subscription data
         SubscriptionDAO subDAO = new SubscriptionDAO();
         SubscriptionDTO subscription = subDAO.getActiveB2CSubscriptionByUser(userId);
 
-        System.out.println("[DEBUG] ProfileController  User: - ViewProfileController.java:48" + loginUser.getUserId());
-        System.out.println("[DEBUG] ProfileController  Subscription: - ViewProfileController.java:49" + (subscription != null ? subscription.getPlanName() : "null"));
-        System.out.println("DEBUG avatarUrl: - ViewProfileController.java:50" + loginUser.getAvatarUrl());
+        System.out.println("[DEBUG] User: " + loginUser.getUserId());
+        System.out.println("[DEBUG] Subscription: " + (subscription != null ? subscription.getPlanName() : "null"));
+        System.out.println("[DEBUG] avatarUrl: " + loginUser.getAvatarUrl());
 
         session.setAttribute("subscription", subscription);
 
@@ -69,7 +83,7 @@ public class ViewProfileController extends HttpServlet {
         String totalChargingTime = sessionDAO.getTotalChargingTimeByUser(userId);
         session.setAttribute("totalChargingTime", totalChargingTime);
 
-        // Forward to profile page - FIXED PATH
+        // Forward to profile page
         request.setAttribute("activePage", "profile");
         request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
         

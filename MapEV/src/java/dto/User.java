@@ -12,8 +12,6 @@ public class User {
     private String role;
     private String status;
 
-    private String companyId;
-
     private double totalKWhConsumed;
     private double lifetimeSpending;
     private double walletBalance;
@@ -24,6 +22,8 @@ public class User {
     private String cccd;
     private byte[] cccdFront;
     private byte[] cccdBack;
+    private String base64CccdFront;
+    private String base64CccdBack;
 
     private Date createdAt;
     private Date updatedAt;
@@ -31,7 +31,7 @@ public class User {
     public User() {
     }
 
-    public User(String userId, String fullName, String email, String phoneNumber, String passwordHash, String role, String status, String companyId, double totalKWhConsumed, double lifetimeSpending, double walletBalance, String googleId, String avatarUrl, String cccd, byte[] cccdFront, byte[] cccdBack, Date createdAt, Date updatedAt) {
+    public User(String userId, String fullName, String email, String phoneNumber, String passwordHash, String role, String status, double totalKWhConsumed, double lifetimeSpending, double walletBalance, String googleId, String avatarUrl, String cccd, byte[] cccdFront, byte[] cccdBack, Date createdAt, Date updatedAt) {
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
@@ -39,7 +39,6 @@ public class User {
         this.passwordHash = passwordHash;
         this.role = role;
         this.status = status;
-        this.companyId = companyId;
         this.totalKWhConsumed = totalKWhConsumed;
         this.lifetimeSpending = lifetimeSpending;
         this.walletBalance = walletBalance;
@@ -51,8 +50,6 @@ public class User {
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
-
-    
 
     public User(String email, String passwordHash, String fullName, String phoneNumber) {
         this.email = email;
@@ -117,14 +114,6 @@ public class User {
 
     public void setStatus(String status) {
         this.status = status;
-    }
-
-    public String getCompanyId() {
-        return companyId;
-    }
-
-    public void setCompanyId(String companyId) {
-        this.companyId = companyId;
     }
 
     public double getTotalKWhConsumed() {
@@ -193,6 +182,30 @@ public class User {
 
     public void setCccdBack(byte[] cccdBack) {
         this.cccdBack = cccdBack;
+    }
+
+    public String getBase64CccdFront() {
+        // Auto convert nếu chưa có base64 nhưng có bytes
+        if (base64CccdFront == null && cccdFront != null && cccdFront.length > 0) {
+            base64CccdFront = java.util.Base64.getEncoder().encodeToString(cccdFront);
+        }
+        return base64CccdFront;
+    }
+
+    public void setBase64CccdFront(String base64CccdFront) {
+        this.base64CccdFront = base64CccdFront;
+    }
+
+    public String getBase64CccdBack() {
+        // Auto convert nếu chưa có base64 nhưng có bytes
+        if (base64CccdBack == null && cccdBack != null && cccdBack.length > 0) {
+            base64CccdBack = java.util.Base64.getEncoder().encodeToString(cccdBack);
+        }
+        return base64CccdBack;
+    }
+
+    public void setBase64CccdBack(String base64CccdBack) {
+        this.base64CccdBack = base64CccdBack;
     }
 
     public Date getCreatedAt() {

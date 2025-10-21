@@ -291,7 +291,7 @@
                                         <div>
                                             <label class="detail-label">Mặt trước</label>
                                             <br/>
-                                            <c:url var="frontImgUrl" value="/ViewCCCD">
+                                            <c:url var="frontImgUrl" value="/ViewCCCDController">
                                                 <c:param name="userId" value="${detailedUser.userId}" />
                                                 <c:param name="type" value="front" />
                                             </c:url>
@@ -306,7 +306,7 @@
                                             <div>
                                             <label class="detail-label">Mặt sau</label>
                                             <br/>
-                                            <c:url var="backImgUrl" value="/ViewCCCD">
+                                            <c:url var="backImgUrl" value="/ViewCCCDController">
                                                 <c:param name="userId" value="${detailedUser.userId}" />
                                                 <c:param name="type" value="back" />
                                             </c:url>
