@@ -17,7 +17,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Dashboard - EV Station</title>
         <!-- Boxicons CSS -->
-        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
         <style>
@@ -42,7 +42,7 @@
 
             .app-container {
                 display: flex;
-                min-height: 100vh;
+                min-height: 10vh; /* Giảm chiều cao tối thiểu cho app-container */
                 margin: 0;
                 padding: 0;
             }
@@ -269,7 +269,7 @@
             .main-content {
                 flex: 1;
                 margin-left: 256px;
-                margin-top: 80px;
+                margin-top: 80px; /* Điều chỉnh margin-top do bỏ header page-header */
                 padding: 32px;
                 background: #f9f9f9;
             }
@@ -281,34 +281,12 @@
             }
 
             /* ===== PAGE HEADER ===== */
-            .page-header {
-                background: white;
-                border-radius: 16px;
-                padding: 24px;
-                margin-bottom: 24px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-                text-align: center;
-            }
-
-            .page-header h1 {
-                margin: 0 0 8px 0;
-                font-size: 30px;
-                font-weight: 600;
-                color: #111827;
-            }
-
-            .page-header p {
-                margin: 0;
-                font-size: 14px;
-                color: #6b7280;
-            }
+            /* Đã bỏ section .page-header */
 
             /* ===== DASHBOARD CARDS ===== */
             .dashboard-content {
                 display: grid;
-                /*grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));*/
-                grid-template-columns: repeat(4, 1fr);
-
+                grid-template-columns: repeat(3, 1fr); /* 3 cột cho các card đầu tiên */
                 gap: 12px;
                 margin-bottom: 32px;
             }
@@ -753,7 +731,7 @@
                         }*/
 
             /*            .vehicle-card input[type="radio"] {
-                             ẨN RADIO BUTTON 
+                             ẨN RADIO BUTTON
                             position: absolute;
                             opacity: 0;
                             cursor: pointer;
@@ -1007,56 +985,101 @@
                 }
             }
             /* Card vehicles*/
+            /* ĐIỀU CHỈNH CSS CHO .vehicles-card */
             .vehicles-card {
-                display: flex;
-                flex-direction: column;
                 padding: 0;
                 overflow: hidden;
-                align-items: stretch;       /* override: không căn giữa nội dung */
-                justify-content: flex-start;/* override: đẩy nội dung sát lên trên */
-                text-align: left;
+                align-items: flex-start; /* Căn chỉnh nội dung lên đầu */
+                justify-content: flex-start;
+                text-align: center;
+                position: relative; /* Thêm để định vị icon */
+                margin: 0 auto ;
+            }
+
+            /* Container mới để chứa icon và tên xe */
+            .vehicle-header-info {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 24px 24px 0px 24px; /* Điều chỉnh padding */
+                width: 100%;
+                justify-content: space-between; /* Đẩy mã số xe sang phải */
+            }
+
+            .vehicle-header-info .icon-and-name {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            /* Đã xóa .vehicle-icon-large */
+
+            .vehicle-name-card {
+                font-size: 16px; /* Thu nhỏ tên xe */
+                font-weight: 600; /* Giảm độ đậm */
+                color: #111827;
+                margin: 0; /* Đảm bảo không có margin thừa */
+            }
+
+            .vehicle-id-card {
+                font-size: 12px; /* Kích thước mã ID */
+                color: #9ca3af;
+                font-weight: 400;
             }
 
             .vehicle-image {
                 width: 100%;
-                height: 140px; /* Chiếm khoảng 1/3 chiều cao */
-                /*background: #f3f4f6;*/
+                height: 120px; /* Thu nhỏ chiều cao của ảnh xe */
+                background: #f3f4f6;
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                overflow: hidden; /* Đảm bảo ảnh không tràn ra ngoài */
+                padding: 10px; /* Thêm padding để ảnh không chạm viền */
             }
 
             .vehicle-image img {
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
+                object-fit: contain; /* Sử dụng contain để ảnh vừa vặn mà không bị cắt */
+                object-position: center; /* Căn giữa ảnh */
             }
 
-            .vehicle-info {
-                padding: 20px 24px;
+            .vehicle-info-content {
+                padding: 16px 24px 24px 24px; /* Điều chỉnh padding */
                 text-align: left;
                 width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 12px; /* Khoảng cách giữa các nhóm thông tin */
             }
 
-            .vehicle-name {
-                font-size: 18px;
-                font-weight: 700;
-                color: #111827;
-                margin-bottom: 4px;
-            }
-
-            .vehicle-plate {
-                font-size: 14px;
-                color: #6b7280;
-                margin-bottom: 12px;
-            }
-
-            .vehicle-details p {
-                margin: 4px 0;
-                font-size: 13px;
+            .vehicle-detail-row {
+                display: flex;
+                align-items: center;
+                gap: 10px; /* Khoảng cách giữa icon và text */
+                font-size: 13px; /* Kích thước chữ nhỏ hơn */
                 color: #374151;
-                line-height: 1.5;
             }
+
+            .vehicle-detail-row i {
+                font-size: 16px; /* Kích thước icon chi tiết */
+                color: #10b981; /* Màu icon xanh lá */
+            }
+
+            .vehicle-detail-row span strong {
+                font-weight: 600;
+                color: #111827;
+            }
+
+            /* Loại bỏ các style không cần thiết từ .vehicle-info cũ */
+            .vehicles-card .vehicle-name,
+            .vehicles-card .vehicle-plate,
+            .vehicles-card .vehicle-details p {
+                margin: 0;
+                padding: 0;
+            }
+
             /* ===== ANIMATIONS ===== */
             @keyframes fadeInUp {
                 from {
@@ -1168,11 +1191,63 @@
                 .find-station-btn {
                     padding: 10px 14px;
                 }
+                .two-column-layout {
+                    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+                }
             }
             .sidebar {
                 margin-top: 0;
             }
 
+            .quick-amount-btn {
+                padding: 10px 16px;
+                border: 2px solid #e5e7eb;
+                background: white;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 600;
+                color: #374151;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .quick-amount-btn:hover {
+                border-color: #10b981;
+                background: #f0fdf4;
+                color: #10b981;
+            }
+
+            .quick-amount-btn.active {
+                border-color: #10b981;
+                background: #10b981;
+                color: white;
+            }
+
+            #topupAmount:focus {
+                border-color: #10b981;
+            }
+            /* New CSS for two-column layout */
+            .two-column-layout {
+                display: grid;
+                grid-template-columns: 1fr 2fr; /* Vehicle card takes 1/3, Charging sessions takes 2/3 */
+                gap: 24px; /* Space between columns */
+                margin-top: 32px;
+            }
+
+            .two-column-layout .charging-sessions {
+                margin-top: 0; /* Remove top margin as it's now part of the grid */
+            }
+
+            .two-column-layout .vehicles-card-wrapper {
+                margin-top: 0; /* Remove top margin */
+            }
+
+            .vehicles-card-wrapper .card {
+                min-height: auto; /* Allow vehicle card to adjust height based on content */
+                height: 100%; /* Make it fill the available height in the grid */
+                padding: 0; /* Reset padding as content has its own padding */
+                align-items: stretch; /* Stretch content vertically */
+            }
         </style>
     </head>
     <body>
@@ -1194,7 +1269,7 @@
                         <span>Find Station</span>
                     </button>
                     <!-- Wallet Balance -->
-                    <div class="wallet-balance">
+                    <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
                         <i class='bx bx-wallet'></i>
                         <span>
                             <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
@@ -1246,12 +1321,7 @@
             <!-- Main Content -->
             <div class="main-content">
                 <div class="container">
-                    <!-- Page Header -->
-                    <div class="page-header">
-                        <h1>Dashboard - EV Station</h1>
-                        <!--<h1>${activeSession.sessionId}</h1>-->
-                        <p>Overview of your charging activities</p>
-                    </div>
+                    <!-- Đã xóa Page Header -->
 
                     <!-- Dashboard Cards -->
                     <div class="dashboard-content">
@@ -1323,102 +1393,125 @@
                                 <i class='bx bxs-wallet'></i>
                             </div>
                             <div class="card-title">Expenses</div>
-                            <div class="card-value">    
-                                <fmt:formatNumber 
-                                    value="${sessionScope.totalChargingCost}" 
-                                    type="number" 
-                                    groupingUsed="true" 
-                                    maxFractionDigits="0" 
+                            <div class="card-value">
+                                <fmt:formatNumber
+                                    value="${sessionScope.totalChargingCost}"
+                                    type="number"
+                                    groupingUsed="true"
+                                    maxFractionDigits="0"
                                     /> ₫
                             </div>
 
                             <div class="card-subtitle">
                                 This Month:
-                                <fmt:formatNumber 
-                                    value="${sessionScope.thisMonthTotalCost}" 
-                                    type="number" 
-                                    groupingUsed="true" 
-                                    maxFractionDigits="0" 
+                                <fmt:formatNumber
+                                    value="${sessionScope.thisMonthTotalCost}"
+                                    type="number"
+                                    groupingUsed="true"
+                                    maxFractionDigits="0"
                                     /> ₫ |
                                 Today:
-                                <fmt:formatNumber 
-                                    value="${sessionScope.todayTotalCost}" 
-                                    type="number" 
-                                    groupingUsed="true" 
-                                    maxFractionDigits="0" 
+                                <fmt:formatNumber
+                                    value="${sessionScope.todayTotalCost}"
+                                    type="number"
+                                    groupingUsed="true"
+                                    maxFractionDigits="0"
                                     /> ₫
                             </div>
                         </div>
-
-                        <!-- Vehicles used -->
-                        <c:if test="${not empty sessionScope.defaultVehicle}">
-                            <div class="card vehicles-card">
-                                <!-- Hình ảnh xe -->
-                                <div class="vehicle-image">
-                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/EVCar1-removebg-preview.png" alt="Vehicles">
-                                </div>
-                                <!-- Thông tin xe -->
-                                <div class="vehicle-info">
-                                    <div class="vehicle-name">
-                                        ${sessionScope.defaultVehicle.brandName} ${sessionScope.defaultVehicle.modelName}
-                                    </div>
-                                    <div class="vehicle-plate">
-                                        ${sessionScope.defaultVehicle.licensePlate}
-                                    </div>
-                                    <div class="vehicle-details">
-                                        <p>Battery capacity: ${sessionScope.defaultVehicle.batteryCapacityKWH} kWh</p>
-                                        <p>Consumed: ${sessionScope.vehicleTotalKwh} kWh</p>
-                                        <p>Max AC: ${sessionScope.defaultVehicle.maxChargingPowerKW_AC} kW</p>
-                                        <p>Max DC: ${sessionScope.defaultVehicle.maxChargingPowerKW_DC} kW</p>
-                                        <p>Connectors: ${sessionScope.defaultVehicle.supportedConnectors}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </c:if>
-
-                        <c:if test="${empty sessionScope.defaultVehicle}">
-                            <div class="card vehicles-card">
-                                <div class="card-title">No default vehicle found</div>
-                            </div>
-                        </c:if>
-
                     </div>
 
-                    <!-- Charging Sessions Today -->
-                    <div class="charging-sessions">
-                        <c:choose>
-                            <c:when test="${not empty todaySessions}">
-                                <div class="charging-sessions-header">
-                                    <h2>Today's Charging Sessions</h2>
-                                </div>
-
-                                <c:forEach var="todaySession" items="${todaySessions}">
-                                    <div class="session-item">
-                                        <div class="session-info">
-                                            <div class="station-name">${todaySession.stationName}</div>
-                                            <div class="session-status">${todaySession.status}</div>
-                                        </div>
-
-                                        <div class="progress-container">
-                                            <div class="progress-bar"
-                                                 style="width: ${todaySession.currentSOC}%">
+                    <!-- New Two-Column Layout for Charging Sessions and Vehicle Card -->
+                    <div class="two-column-layout">
+                        <!-- Vehicles used (moved to the left column) -->
+                        <div class="vehicles-card-wrapper">
+                            <c:if test="${not empty sessionScope.defaultVehicle}">
+                                <div class="card vehicles-card">
+                                    <!-- Thêm phần header mới với icon và tên xe -->
+                                    <div class="vehicle-header-info">
+                                        <div class="icon-and-name">
+                                            <!-- Đã bỏ .vehicle-icon-large -->
+                                            <div class="vehicle-name-card">
+                                                ${sessionScope.defaultVehicle.brandName} ${sessionScope.defaultVehicle.modelName}
                                             </div>
                                         </div>
-
-                                        <div class="session-percentage">
-                                            <fmt:formatNumber value="${todaySession.currentSOC}" type="number" maxFractionDigits="0" />%
+                                        <div class="vehicle-id-card">
+                                            ${sessionScope.defaultVehicle.licensePlate} <!-- Mã số xe -->
                                         </div>
                                     </div>
-                                </c:forEach>
-                            </c:when>
-                            <c:otherwise>
-                                <div class="empty-state">
-                                    <p>No charging sessions today</p>
-                                    <small>Start your first charging session!</small>
+                                    <!-- Hình ảnh xe -->
+                                    <div class="vehicle-image">
+                                        <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/EVCar1-removebg-preview.png" alt="Vehicles">
+                                    </div>
+                                    <!-- Thông tin chi tiết -->
+                                    <div class="vehicle-info-content">
+                                        <div class="vehicle-detail-row">
+                                            <i class='bx bx-battery'></i>
+                                            <span>Battery Capacity: <strong>${sessionScope.defaultVehicle.batteryCapacityKWH} kWh</strong></span>
+                                        </div>
+                                        <div class="vehicle-detail-row">
+                                            <i class='bx bx-cloud-download'></i>
+                                            <span>Consumed: <strong>${sessionScope.vehicleTotalKwh} kWh</strong></span>
+                                        </div>
+                                        <div class="vehicle-detail-row">
+                                            <i class='bx bx-bolt-circle'></i>
+                                            <span>Max AC: <strong>${sessionScope.defaultVehicle.maxChargingPowerKW_AC} kW</strong></span>
+                                        </div>
+                                        <div class="vehicle-detail-row">
+                                            <i class='bx bx-bolt-circle'></i> <!-- Icon mới cho Max DC -->
+                                            <span>Max DC: <strong>${sessionScope.defaultVehicle.maxChargingPowerKW_DC} kW</strong></span>
+                                        </div>
+                                        <div class="vehicle-detail-row">
+                                            <i class='bx bx-plug'></i>
+                                            <span>Connectors: <strong>${sessionScope.defaultVehicle.supportedConnectors}</strong></span>
+                                        </div>
+                                    </div>
                                 </div>
-                            </c:otherwise>
-                        </c:choose>
-                    </div>
+                            </c:if>
+
+                            <c:if test="${empty sessionScope.defaultVehicle}">
+                                <div class="card vehicles-card">
+                                    <div class="card-title">No default vehicle found</div>
+                                </div>
+                            </c:if>
+                        </div>
+
+                        <!-- Charging Sessions Today -->
+                        <div class="charging-sessions">
+                            <c:choose>
+                                <c:when test="${not empty todaySessions}">
+                                    <div class="charging-sessions-header">
+                                        <h2>Today's Charging Sessions</h2>
+                                    </div>
+
+                                    <c:forEach var="todaySession" items="${todaySessions}">
+                                        <div class="session-item">
+                                            <div class="session-info">
+                                                <div class="station-name">${todaySession.stationName}</div>
+                                                <div class="session-status">${todaySession.status}</div>
+                                            </div>
+
+                                            <div class="progress-container">
+                                                <div class="progress-bar"
+                                                     style="width: ${todaySession.currentSOC}%">
+                                                </div>
+                                            </div>
+
+                                            <div class="session-percentage">
+                                                <fmt:formatNumber value="${todaySession.currentSOC}" type="number" maxFractionDigits="0" />%
+                                            </div>
+                                        </div>
+                                    </c:forEach>
+                                </c:when>
+                                <c:otherwise>
+                                    <div class="empty-state">
+                                        <p>No charging sessions today</p>
+                                        <small>Start your first charging session!</small>
+                                    </div>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                    </div> <!-- End two-column-layout -->
                 </div>
             </div>
         </div>
@@ -1448,7 +1541,7 @@
                                     <c:when test="${not empty sessionScope.vehicles}">
                                         <c:forEach var="vehicle" items="${sessionScope.vehicles}">
                                             <label class="vehicle-card selectable">
-                                                <input type="radio" name="selectedVehicle" value="${vehicle.vehicleId}" 
+                                                <input type="radio" name="selectedVehicle" value="${vehicle.vehicleId}"
                                                        ${vehicle.isDefault ? 'checked' : ''}
                                                        onchange="handleVehicleSelection()">
 
@@ -1545,14 +1638,14 @@
                         <div class="summary-row">
                             <span class="summary-label">Start Time</span>
                             <span class="summary-value">
-                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" 
+                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}"
                                                 pattern="dd/MM/yyyy HH:mm:ss" />
                             </span>
                         </div>
                         <div class="summary-row">
                             <span class="summary-label">End Time</span>
                             <span class="summary-value">
-                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}" 
+                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}"
                                                 pattern="dd/MM/yyyy HH:mm:ss" />
                             </span>
                         </div>
@@ -1563,7 +1656,7 @@
                         <div class="summary-row">
                             <span class="summary-label">Energy Consumed</span>
                             <span class="summary-value">
-                                <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.energyDeliveredKWH}" 
+                                <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.energyDeliveredKWH}"
                                                   type="number" maxFractionDigits="2" /> kWh
                             </span>
                         </div>
@@ -1576,7 +1669,7 @@
                         <div class="summary-row">
                             <span class="summary-label">Total Cost</span>
                             <span class="summary-value">
-                                <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.totalCost}" 
+                                <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.totalCost}"
                                                   type="number" groupingUsed="true" maxFractionDigits="0"/> ₫
                             </span>
                         </div>
@@ -1586,7 +1679,7 @@
                     <button class="summary-btn primary" onclick="closeSessionSummaryModal()">
                         Continue
                     </button>
-                    <a href="ChargingSessionController?action=history" 
+                    <a href="ChargingSessionController?action=history"
                        class="summary-btn secondary">
                         View History
                     </a>
@@ -1597,6 +1690,79 @@
         <div id="errorPopup" class="popup-message">
             <span id="errorText"></span>
             <button onclick="closeErrorPopup()">OK</button>
+        </div>
+        <!-- Wallet Topup Modal -->
+        <div id="topupModal" class="modal">
+            <div class="modal-content" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h3>Add Funds to Wallet</h3>
+                    <button class="close-btn" onclick="closeTopupModal()">&times;</button>
+                </div>
+
+                <div style="padding: 32px;">
+                    <form action="${pageContext.request.contextPath}/vnpay-payment" method="POST" id="topupForm">
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+                                Current Balance
+                            </label>
+                            <div style="padding: 12px 16px; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 700; color: #10b981;">
+                                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 24px;">
+                            <label for="topupAmount" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+                                Top-up Amount <span style="color: #ef4444;">*</span>
+                            </label>
+                            <input type="number" 
+                                   id="topupAmount" 
+                                   name="amount" 
+                                   min="10000" 
+                                   step="1000"
+                                   placeholder="Enter amount (minimum 10,000 ₫)"
+                                   required
+                                   style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;">
+                            <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">
+                                Minimum amount: 10,000 ₫    
+                            </small>
+                        </div>
+
+                        <!-- Quick Amount Buttons -->
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+                                Quick Select
+                            </label>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1,000,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2,000,000 ₫</button>
+                            </div>
+                        </div>
+
+                        <div style="border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 20px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                                <img src="https://sandbox.vnpayment.vn/paymentv2/Images/brands/logo.svg" 
+                                     alt="VNPay" 
+                                     style="height: 24px;">
+                                <span style="font-size: 12px; color: #6b7280;">Payment via VNPay</span>
+                            </div>
+
+                            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                                <button type="button" class="summary-btn secondary" onclick="closeTopupModal()">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="summary-btn primary">
+                                    <i class='bx bx-credit-card' style="margin-right: 4px;"></i>
+                                    Top Up
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
         <script>
             // Simplified JavaScript - chỉ show/hide modal
@@ -1987,6 +2153,65 @@
                     }
                 }
             });
+        </script>
+
+        <script>
+            function openTopupModal() {
+                document.getElementById('topupModal').style.display = 'flex';
+                document.getElementById('topupAmount').value = '';
+            }
+
+            function closeTopupModal() {
+                document.getElementById('topupModal').style.display = 'none';
+            }
+
+            function setAmount(amount) {
+                document.getElementById('topupAmount').value = amount;
+
+                // Update active state for buttons
+                document.querySelectorAll('.quick-amount-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+
+            // Validate form before submit
+            document.getElementById('topupForm').addEventListener('submit', function (e) {
+                const amount = parseInt(document.getElementById('topupAmount').value);
+
+                if (isNaN(amount) || amount < 10000) {
+                    e.preventDefault();
+                    alert('Số tiền nạp tối thiểu là 10,000 VND');
+                    return false;
+                }
+
+                if (amount > 50000000) {
+                    e.preventDefault();
+                    alert('Số tiền nạp tối đa là 50,000,000 VND');
+                    return false;
+                }
+
+                return true;
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function (e) {
+                const modal = document.getElementById('topupModal');
+                if (e.target === modal) {
+                    closeTopupModal();
+                }
+            });
+
+            // Show success/error messages from session
+            <c:if test="${not empty sessionScope.SUCCESS}">
+            alert("${sessionScope.SUCCESS}");
+                <c:remove var="SUCCESS" scope="session" />
+            </c:if>
+
+            <c:if test="${not empty sessionScope.error}">
+            alert("${sessionScope.error}");
+                <c:remove var="error" scope="session" />
+            </c:if>
         </script>
     </body>
 </html>

@@ -89,9 +89,9 @@
                             <form method="post" action="${pageContext.request.contextPath}/UserAdminController" style="display:inline" onsubmit="return confirm('${confirmUserDeleteMsg}');">
                                 <input type="hidden" name="action" value="deleteUser" />
                                 <input type="hidden" name="userId" value="${u.userId}" />
-                                <button type="submit" class="btn btn-danger btn-sm"><fmt:message key="button.delete" /></button>
+                                <button type="submit" class="btn btn-danger btn-sm btn-delete"><fmt:message key="button.delete" /></button>
                             </form>
-                            <button type="button" class="btn btn-secondary btn-sm"
+                            <button type="button" class="btn btn-secondary btn-sm btn-detail-user"
                                     onclick="window.location.href = '${pageContext.request.contextPath}/UserAdminController?action=viewUserDetail&userId=${u.userId}'">
                                 <fmt:message key="button.detail" />
                             </button>
@@ -108,6 +108,26 @@
     </table>
 </div>
 
+            <style>   
+    .btn-delete {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .btn-detail-user {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+        margin-left: 5px;
+    }
+</style>
+            
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const toggleIcons = document.querySelectorAll('.toggle-balance-visibility');

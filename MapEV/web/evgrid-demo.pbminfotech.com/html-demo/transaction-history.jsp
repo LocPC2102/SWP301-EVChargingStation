@@ -958,7 +958,7 @@
                         </div>
                     </div>
                     <div class="page-header-right">
-                        <button type="button" class="find-station-btn" onclick="window.location.href = 'StationController?action=list'">
+                        <button type="button" class="find-station-btn" onclick="window.location.href='map.jsp'">
                             <i class='bx bx-map'></i>
                             <span>Find Station</span>
                         </button>

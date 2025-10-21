@@ -21,14 +21,34 @@ public class IncidentController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String forwardUrl = "/evgrid-demo-admin/assets/admin-dashboard.jsp";
+
         try {
-            List<Incident> incidents = dao.getAllIncidents();
+            // 1. Lấy các tham số lọc từ request
+            String statusFilter = request.getParameter("statusFilter");
+            String severityFilter = request.getParameter("severityFilter");
+            String searchStation = request.getParameter("searchStation");
+            String searchStaff = request.getParameter("searchStaff");
+
+            // 2. Gọi hàm DAO mới với các tham số lọc
+            List<Incident> incidents = dao.getFilteredIncidents(statusFilter, severityFilter, searchStation, searchStaff);
             request.setAttribute("incidents", incidents);
+
+            // 3. Gửi lại các giá trị lọc về JSP để hiển thị lại trên form
+            request.setAttribute("currentStatusFilter", statusFilter);
+            request.setAttribute("currentSeverityFilter", severityFilter);
+            request.setAttribute("currentSearchStation", searchStation);
+            request.setAttribute("currentSearchStaff", searchStaff);
+
+            // 4. Thiết lập view và active page (như cũ)
             request.setAttribute("view", "/evgrid-demo-admin/assets/incident.jsp");
             request.setAttribute("activePage", "incidents");
+
         } catch (Exception e) {
-            request.setAttribute("view", "/evgrid-demo-admin/assets/incident.jsp"); 
+            log("Lỗi khi tải danh sách sự cố (doGet): " + e.getMessage(), e); // Log lỗi rõ hơn
+            request.setAttribute("view", "/evgrid-demo-admin/assets/incident.jsp");
             request.setAttribute("activePage", "incidents");
+            request.setAttribute("message", "Lỗi tải sự cố: " + e.getMessage()); // Gửi message lỗi về JSP
+            request.setAttribute("messageType", "error"); // Đặt type là error
         } finally {
             request.getRequestDispatcher(forwardUrl).forward(request, response);
         }

@@ -5,6 +5,7 @@ import dto.TransactionDTO;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import utils.DBUtils;
@@ -50,7 +51,6 @@ public class TransactionDAO {
                 + "LEFT JOIN ChargingStations st ON cp.StationId = st.StationId "
                 + "WHERE t.UserId = ? OR ui.UserId = ? "
                 + "ORDER BY t.CreatedAt DESC";
-
         try ( Connection conn = DBUtils.getConnection()) {
             if (conn == null) {
                 System.out.println("[DAO DEBUG] Không thể kết nối DB!");
@@ -184,7 +184,6 @@ public List<TransactionDTO> getTransactionsByDateRange(String userId, String fro
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 TransactionDTO dto = new TransactionDTO();
-
                 dto.setTransactionId(rs.getString("TransactionId"));
                 dto.setTransactionType(rs.getString("TransactionType"));
                 dto.setAmount(rs.getDouble("Amount"));
@@ -226,7 +225,6 @@ public List<TransactionDTO> getTransactionsByDateRange(String userId, String fro
 
     public List<ChargingSessionDTO> getChargingSessionsByTransactionId(String transactionId) {
         List<ChargingSessionDTO> sessions = new ArrayList<>();
-
         String sql = "SELECT DISTINCT "
                 + "cs.SessionId, "
                 + "cs.StartTime, "

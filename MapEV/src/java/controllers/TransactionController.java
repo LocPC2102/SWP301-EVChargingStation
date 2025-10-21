@@ -1,7 +1,6 @@
 package controllers;
 
 import dao.TransactionDAO;
-import dto.ChargingSessionDTO;
 import dto.TransactionDTO;
 import dto.User;
 import jakarta.servlet.ServletException;

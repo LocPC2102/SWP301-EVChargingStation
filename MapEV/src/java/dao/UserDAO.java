@@ -232,20 +232,57 @@ public class UserDAO {
     }
 
     public User getUserById(String userId) throws Exception {
-        String sql = "SELECT * FROM Users WHERE UserId = ?";
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, userId);
-            ResultSet rs = ps.executeQuery();
+    String sql = "SELECT UserId, Email, FullName, PhoneNumber, WalletBalance, CCCD, " +
+                 "CccdFront, CccdBack, Role, Status, AvatarUrl, CreatedAt, UpdatedAt " +
+                 "FROM Users WHERE UserId = ?";
+    
+    try (Connection conn = DBUtils.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        
+        ps.setString(1, userId);
+        
+        try (ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
-                return mapResultSetToUser(rs);
+                User user = new User();
+                user.setUserId(rs.getString("UserId"));
+                user.setEmail(rs.getString("Email"));
+                user.setFullName(rs.getString("FullName"));
+                user.setPhoneNumber(rs.getString("PhoneNumber"));
+                user.setWalletBalance(rs.getDouble("WalletBalance"));
+                user.setCccd(rs.getString("CCCD"));
+                user.setRole(rs.getString("Role"));
+                user.setStatus(rs.getString("Status"));
+                user.setAvatarUrl(rs.getString("AvatarUrl"));
+                user.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                user.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+                
+                // 🔥 LOAD CCCD IMAGES
+                byte[] cccdFront = rs.getBytes("CccdFront");
+                byte[] cccdBack = rs.getBytes("CccdBack");
+                
+                if (cccdFront != null && cccdFront.length > 0) {
+                    user.setCccdFront(cccdFront);
+                    user.setBase64CccdFront(java.util.Base64.getEncoder().encodeToString(cccdFront));
+                    System.out.println("✅ CCCD Front loaded: " + cccdFront.length + " bytes");
+                }
+                
+                if (cccdBack != null && cccdBack.length > 0) {
+                    user.setCccdBack(cccdBack);
+                    user.setBase64CccdBack(java.util.Base64.getEncoder().encodeToString(cccdBack));
+                    System.out.println("✅ CCCD Back loaded: " + cccdBack.length + " bytes");
+                }
+                
+                return user;
             }
-            return null;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            throw new Exception("Error retrieving user by ID", e);
         }
+        
+    } catch (SQLException e) {
+        System.err.println("❌ Error getting user by ID: " + e.getMessage());
+        throw new Exception("Error getting user by ID", e);
     }
+    
+    return null;
+}
 
     private User mapResultSetToUser(ResultSet rs) throws SQLException {
         User user = new User();
@@ -606,4 +643,66 @@ public class UserDAO {
 
         return "";
     }
+    
+    public boolean updateWalletBalance(String userId, double amount, boolean isTopup) throws Exception {
+        String sql = "UPDATE Users SET WalletBalance = WalletBalance + ?, UpdatedAt = GETDATE() WHERE UserId = ?";
+        
+        System.out.println("[DAO DEBUG] Updating wallet balance: UserId=" + userId 
+                + ", Amount=" + amount 
+                + ", IsTopup=" + isTopup);
+        
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            // If isTopup = true, add amount. If false, subtract amount
+            double adjustedAmount = isTopup ? amount : -amount;
+            
+            ps.setDouble(1, adjustedAmount);
+            ps.setString(2, userId);
+            
+            int result = ps.executeUpdate();
+            
+            if (result > 0) {
+                System.out.println("[DAO DEBUG] Wallet balance updated successfully");
+                return true;
+            }
+            
+            System.out.println("[DAO DEBUG] Failed to update wallet balance - no rows affected");
+            return false;
+            
+        } catch (SQLException e) {
+            System.err.println("[DAO ERROR] updateWalletBalance: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error updating wallet balance: " + e.getMessage(), e);
+        }
+    }
+    
+    /**
+     * Get current wallet balance
+     * @param userId User ID
+     * @return Current wallet balance or 0 if not found
+     */
+    public double getWalletBalance(String userId) throws Exception {
+        String sql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
+        
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            ps.setString(1, userId);
+            
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getDouble("WalletBalance");
+                }
+            }
+            
+            return 0.0;
+            
+        } catch (SQLException e) {
+            System.err.println("[DAO ERROR] getWalletBalance: " + e.getMessage());
+            throw new Exception("Error getting wallet balance", e);
+        }
+    }
+
+
 }
