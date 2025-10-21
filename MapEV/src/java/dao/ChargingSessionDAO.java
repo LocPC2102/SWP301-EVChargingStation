@@ -217,12 +217,18 @@ public class ChargingSessionDAO {
                 + "cs.EnergyDeliveredKWH = CASE "
                 + "    WHEN DATEDIFF(SECOND, cs.StartTime, GETDATE()) <= 0 THEN 0 "
                 + "    ELSE CAST(DATEDIFF(SECOND, cs.StartTime, GETDATE()) AS FLOAT) / 3600.0 * "
-                + "         LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_AC, c.MaxPowerKW), ISNULL(v.MaxChargingPowerKW_DC, c.MaxPowerKW)) "
+                + "         CASE "
+                + "             WHEN c.ChargingLevel = 'DC' THEN LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_DC, c.MaxPowerKW)) "
+                + "             ELSE LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_AC, c.MaxPowerKW)) "
+                + "         END "
                 + "END, "
                 + "cs.TotalCost = (CASE "
                 + "    WHEN DATEDIFF(SECOND, cs.StartTime, GETDATE()) <= 0 THEN 0 "
                 + "    ELSE CAST(DATEDIFF(SECOND, cs.StartTime, GETDATE()) AS FLOAT) / 3600.0 * "
-                + "         LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_AC, c.MaxPowerKW), ISNULL(v.MaxChargingPowerKW_DC, c.MaxPowerKW)) "
+                + "         CASE "
+                + "             WHEN c.ChargingLevel = 'DC' THEN LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_DC, c.MaxPowerKW)) "
+                + "             ELSE LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_AC, c.MaxPowerKW)) "
+                + "         END "
                 + "END) * cs.AppliedPricePerKWH "
                 + "FROM ChargingSessions cs "
                 + "INNER JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
@@ -235,11 +241,21 @@ public class ChargingSessionDAO {
                 + "    WHERE SessionId = ?"
                 + ")";
 
+        String deductWalletSQL = "UPDATE Users SET "
+                + "WalletBalance = WalletBalance - ?, "
+                + "LifetimeSpending = LifetimeSpending + ?, "
+                + "TotalKWhConsumed = TotalKWhConsumed + ? "
+                + "WHERE UserId = ?";
+
         try ( Connection conn = DBUtils.getConnection()) {
             conn.setAutoCommit(false);
 
             try {
-                // Update session with correct energy calculation
+                double totalCost = 0;
+                double energyDelivered = 0;
+                String userId = null;
+
+                // STEP 1: Update session and get cost + energy
                 try ( PreparedStatement stmt = conn.prepareStatement(updateSessionSQL)) {
                     stmt.setString(1, sessionId);
                     int result = stmt.executeUpdate();
@@ -252,7 +268,52 @@ public class ChargingSessionDAO {
 
                 }
 
-                // Update connector status
+                // STEP 2: Get session info (cost, energy, userId)
+                String getSessionSQL = "SELECT TotalCost, EnergyDeliveredKWH, UserId FROM ChargingSessions WHERE SessionId = ?";
+                try ( PreparedStatement stmt = conn.prepareStatement(getSessionSQL)) {
+                    stmt.setString(1, sessionId);
+                    ResultSet rs = stmt.executeQuery();
+                    if (rs.next()) {
+                        totalCost = rs.getDouble("TotalCost");
+                        energyDelivered = rs.getDouble("EnergyDeliveredKWH");
+                        userId = rs.getString("UserId");
+                        System.out.println("[DEBUG] Session cost: " + totalCost + ", Energy: " + energyDelivered + ", UserId: " + userId);
+                    }
+                }
+
+                // STEP 3: Check if user has enough balance
+                String checkBalanceSQL = "SELECT WalletBalance FROM Users WHERE UserId = ?";
+                try ( PreparedStatement stmt = conn.prepareStatement(checkBalanceSQL)) {
+                    stmt.setString(1, userId);
+                    ResultSet rs = stmt.executeQuery();
+                    if (rs.next()) {
+                        double currentBalance = rs.getDouble("WalletBalance");
+                        if (currentBalance < totalCost) {
+                            conn.rollback();
+                            System.out.println("[ERROR] Insufficient wallet balance. Required: " + totalCost + ", Available: " + currentBalance);
+                            return false;
+                        }
+                    }
+                }
+
+                // STEP 4: Deduct wallet balance
+                try ( PreparedStatement stmt = conn.prepareStatement(deductWalletSQL)) {
+                    stmt.setDouble(1, totalCost); // Deduct from wallet
+                    stmt.setDouble(2, totalCost); // Add to lifetime spending
+                    stmt.setDouble(3, energyDelivered); // Add to total kWh consumed
+                    stmt.setString(4, userId);
+
+                    int updated = stmt.executeUpdate();
+                    if (updated > 0) {
+                        System.out.println("[DEBUG] Wallet deducted: " + totalCost + " VND for user: " + userId);
+                    } else {
+                        conn.rollback();
+                        System.out.println("[ERROR] Failed to deduct wallet balance");
+                        return false;
+                    }
+                }
+
+                // STEP 5: Update connector status
                 try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
                     stmt.setString(1, sessionId);
                     stmt.executeUpdate();
@@ -260,18 +321,18 @@ public class ChargingSessionDAO {
                 }
 
                 conn.commit();
-                System.out.println("Stopped charging session: - ChargingSessionDAO.java:258" + sessionId);
+                System.out.println("[SUCCESS] Stopped charging session: " + sessionId);
                 return true;
 
             } catch (SQLException e) {
                 conn.rollback();
-                System.out.println("Error stopping charging session: - ChargingSessionDAO.java:263" + e.getMessage());
+                System.out.println("[ERROR] Error stopping charging session: " + e.getMessage());
                 e.printStackTrace();
                 return false;
             }
 
         } catch (Exception e) {
-            System.out.println("Database connection error: - ChargingSessionDAO.java:269" + e.getMessage());
+            System.out.println("[ERROR] Database connection error: " + e.getMessage());
             e.printStackTrace();
             return false;
         }
@@ -585,12 +646,13 @@ public class ChargingSessionDAO {
                 + "             WHEN c.ChargingLevel = 'DC' THEN LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_DC, c.MaxPowerKW)) "
                 + "             ELSE LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_AC, c.MaxPowerKW)) "
                 + "         END "
-                + "END "
+                + "END, "
+                + "cs.TotalCost = cs.EnergyDeliveredKWH * cs.AppliedPricePerKWH "
                 + "FROM ChargingSessions cs "
                 + "INNER JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
                 + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
                 + "WHERE cs.Status = 'Active'";
-        
+
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(updateSQL)) {
 
             int updated = stmt.executeUpdate();
@@ -603,28 +665,27 @@ public class ChargingSessionDAO {
         }
     }
 
-    public void updateSessionEnergyAndCost(String sessionId, double energyDelivered) {
-        String sql = "UPDATE ChargingSessions SET "
-                + "EnergyDeliveredKWH = ?, "
-                + "TotalCost = ? * AppliedPricePerKWH "
-                + "WHERE SessionId = ? AND Status = 'Active'";
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setDouble(1, energyDelivered);
-            stmt.setDouble(2, energyDelivered);
-            stmt.setString(3, sessionId);
-
-            int result = stmt.executeUpdate();
-            if (result > 0) {
-                System.out.println("[DEBUG] Updated session " + sessionId + " with energy: " + energyDelivered + " kWh");
-            }
-        } catch (Exception e) {
-            System.out.println("[ERROR] Error updating session energy and cost: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-
+//    public void updateSessionEnergyAndCost(String sessionId, double energyDelivered) {
+//        String sql = "UPDATE ChargingSessions SET "
+//                + "EnergyDeliveredKWH = ?, "
+//                + "TotalCost = ? * AppliedPricePerKWH "
+//                + "WHERE SessionId = ? AND Status = 'Active'";
+//
+//        try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql)) {
+//
+//            stmt.setDouble(1, energyDelivered);
+//            stmt.setDouble(2, energyDelivered);
+//            stmt.setString(3, sessionId);
+//
+//            int result = stmt.executeUpdate();
+//            if (result > 0) {
+//                System.out.println("[DEBUG] Updated session " + sessionId + " with energy: " + energyDelivered + " kWh");
+//            }
+//        } catch (Exception e) {
+//            System.out.println("[ERROR] Error updating session energy and cost: " + e.getMessage());
+//            e.printStackTrace();
+//        }
+//    }
     public boolean startQRChargingSession(String userId, String stationId, String poleId, String connectorId) {
         BookingDAO bookingDAO = new BookingDAO();
         String bookingIdToUse = null;
