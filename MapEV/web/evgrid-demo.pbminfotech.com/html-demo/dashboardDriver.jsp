@@ -991,8 +991,9 @@
                 overflow: hidden;
                 align-items: flex-start; /* Căn chỉnh nội dung lên đầu */
                 justify-content: flex-start;
-                text-align: left;
+                text-align: center;
                 position: relative; /* Thêm để định vị icon */
+                margin: 0 auto ;
             }
 
             /* Container mới để chứa icon và tên xe */
@@ -1713,27 +1714,16 @@
                             <label for="topupAmount" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
                                 Top-up Amount <span style="color: #ef4444;">*</span>
                             </label>
-<<<<<<< HEAD
-                            <input type="number"
-                                   id="topupAmount"
-                                   name="amount"
-                                   min="10000"
-=======
                             <input type="number" 
                                    id="topupAmount" 
                                    name="amount" 
                                    min="10000" 
->>>>>>> origin/main
                                    step="1000"
                                    placeholder="Enter amount (minimum 10,000 ₫)"
                                    required
                                    style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;">
                             <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">
-<<<<<<< HEAD
-                                Minimum amount: 10,000 ₫
-=======
                                 Minimum amount: 10,000 ₫    
->>>>>>> origin/main
                             </small>
                         </div>
 
@@ -1754,13 +1744,8 @@
 
                         <div style="border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 20px;">
                             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
-<<<<<<< HEAD
-                                <img src="https://sandbox.vnpayment.vn/paymentv2/Images/brands/logo.svg"
-                                     alt="VNPay"
-=======
                                 <img src="https://sandbox.vnpayment.vn/paymentv2/Images/brands/logo.svg" 
                                      alt="VNPay" 
->>>>>>> origin/main
                                      style="height: 24px;">
                                 <span style="font-size: 12px; color: #6b7280;">Payment via VNPay</span>
                             </div>

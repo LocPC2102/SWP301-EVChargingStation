@@ -1,3 +1,5 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+
 <!doctype html>
 <html class="no-js" lang="en">
 
@@ -7,7 +9,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Blog Classic – Evgrid Demo1 HTML Template</title>
+        <title>Blog Classic â Evgrid Demo1 HTML Template</title>
         <meta name="robots" content="noindex, follow">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -293,7 +295,7 @@
                                                         <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">Minh béo</h4>
+                                                        <h4 class="pbmit-user-name">Minh bÃ©o</h4>
                                                         <p class="pbmit-user-email">user@example.com</p>
                                                     </div>
                                                 </div>
@@ -424,7 +426,7 @@
                                                 <div class="pbmit-firstletter-blog">
                                                     <p>Makes sense: The average American has spent their life driving around
                                                         in gas-powered car, filling up at one of the hundreds of thousands
-                                                        of gas stations as the gauge creeps…</p>
+                                                        of gas stations as the gauge creepsâ¦</p>
                                                 </div>
                                                 <a class="pbmit-btn " href="blog-single-details.html">
                                                     <span class="pbmit-button-text">Read More</span>
@@ -476,7 +478,7 @@
                                                 <div class="pbmit-firstletter-blog">
                                                     <p>Makes sense: The average American has spent their life driving around
                                                         in gas-powered car, filling up at one of the hundreds of thousands
-                                                        of gas stations as the gauge creeps…</p>
+                                                        of gas stations as the gauge creepsâ¦</p>
                                                 </div>
                                                 <a class="pbmit-btn " href="blog-single-details.html">
                                                     <span class="pbmit-button-text">Read More</span>
@@ -528,7 +530,7 @@
                                                 <div class="pbmit-firstletter-blog">
                                                     <p>Makes sense: The average American has spent their life driving around
                                                         in gas-powered car, filling up at one of the hundreds of thousands
-                                                        of gas stations as the gauge creeps…</p>
+                                                        of gas stations as the gauge creepsâ¦</p>
                                                 </div>
                                                 <a class="pbmit-btn " href="blog-single-details.html">
                                                     <span class="pbmit-button-text">Read More</span>
@@ -580,7 +582,7 @@
                                                 <div class="pbmit-firstletter-blog">
                                                     <p>Makes sense: The average American has spent their life driving around
                                                         in gas-powered car, filling up at one of the hundreds of thousands
-                                                        of gas stations as the gauge creeps…</p>
+                                                        of gas stations as the gauge creepsâ¦</p>
                                                 </div>
                                                 <a class="pbmit-btn " href="blog-single-details.html">
                                                     <span class="pbmit-button-text">Read More</span>
@@ -632,7 +634,7 @@
                                                 <div class="pbmit-firstletter-blog">
                                                     <p>Makes sense: The average American has spent their life driving around
                                                         in gas-powered car, filling up at one of the hundreds of thousands
-                                                        of gas stations as the gauge creeps…</p>
+                                                        of gas stations as the gauge creepsâ¦</p>
                                                 </div>
                                                 <a class="pbmit-btn" href="blog-single-details.html">
                                                     <span class="pbmit-button-text">Read More</span>
@@ -676,14 +678,14 @@
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">Vehicle Motor Controllers: A Beginner’s
+                                                <a href="blog-single-details.html">Vehicle Motor Controllers: A Beginnerâs
                                                     Guide</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
                                                 <div class="pbmit-firstletter-blog">
                                                     <p>Makes sense: The average American has spent their life driving around
                                                         in gas-powered car, filling up at one of the hundreds of thousands
-                                                        of gas stations as the gauge creeps…</p>
+                                                        of gas stations as the gauge creepsâ¦</p>
                                                 </div>
                                                 <a class="pbmit-btn " href="blog-single-details.html">
                                                     <span class="pbmit-button-text">Read More</span>
@@ -734,7 +736,7 @@
                                                 <div class="pbmit-firstletter-blog">
                                                     <p>Makes sense: The average American has spent their life driving around
                                                         in gas-powered car, filling up at one of the hundreds of thousands
-                                                        of gas stations as the gauge creeps…</p>
+                                                        of gas stations as the gauge creepsâ¦</p>
                                                 </div>
                                                 <a class="pbmit-btn " href="blog-single-details.html">
                                                     <span class="pbmit-button-text">Read More</span>
@@ -785,7 +787,7 @@
                                                 <div class="pbmit-firstletter-blog">
                                                     <p>Makes sense: The average American has spent their life driving around
                                                         in gas-powered car, filling up at one of the hundreds of thousands
-                                                        of gas stations as the gauge creeps…</p>
+                                                        of gas stations as the gauge creepsâ¦</p>
                                                 </div>
                                                 <a class="pbmit-btn" href="blog-single-details.html">
                                                     <span class="pbmit-button-text">Read More</span>
@@ -836,7 +838,7 @@
                                                 <div class="pbmit-firstletter-blog">
                                                     <p>Makes sense: The average American has spent their life driving around
                                                         in gas-powered car, filling up at one of the hundreds of thousands
-                                                        of gas stations as the gauge creeps…</p>
+                                                        of gas stations as the gauge creepsâ¦</p>
                                                 </div>
                                                 <a class="pbmit-btn " href="blog-single-details.html">
                                                     <span class="pbmit-button-text">Read More</span>
@@ -856,7 +858,7 @@
                                     <aside class="widget widget-search">
                                         <h2 class="widget-title">Search</h2>
                                         <form class="search-form">
-                                            <input type="search" class="search-field" placeholder="Search …" value="">
+                                            <input type="search" class="search-field" placeholder="Search â¦" value="">
                                             <button type="submit" class="search-submit"></button>
                                         </form>
                                     </aside>
@@ -1014,7 +1016,7 @@
             </div>
             <div class="pbmit-search-outer">
                 <form class="pbmit-site-searchform">
-                    <input type="search" class="form-control field searchform-s" name="s" placeholder="Search …">
+                    <input type="search" class="form-control field searchform-s" name="s" placeholder="Search â¦">
                     <button type="submit"></button>
                 </form>
             </div>
@@ -1098,7 +1100,7 @@
 
                             var titleEl = document.querySelector('.pbmit-tbar-title');
                             if (titleEl)
-                                titleEl.textContent = 'Blog – ' + decodeURIComponent(tagParam);
+                                titleEl.textContent = 'Blog â ' + decodeURIComponent(tagParam);
 
                             if (!anyMatch && wrapper) {
                                 var msg = document.createElement('p');
@@ -1254,23 +1256,23 @@
                                     const itemText = this.querySelector('span').textContent;
 
                                     switch (itemText) {
-                                        case 'Xem thông tin tài khoản':
+                                        case 'Xem thÃ´ng tin tÃ i khoáº£n':
                                             console.log('Navigate to account info');
                                             // window.location.href = 'account-info.html';
                                             break;
-                                        case 'Hồ sơ driver':
+                                        case 'Há» sÆ¡ driver':
                                             console.log('Navigate to driver profile');
                                             // window.location.href = 'driver-profile.html';
                                             break;
-                                        case 'Cài đặt':
+                                        case 'CÃ i Äáº·t':
                                             console.log('Navigate to settings');
                                             // window.location.href = 'settings.html';
                                             break;
-                                        case 'Trợ giúp':
+                                        case 'Trá»£ giÃºp':
                                             console.log('Navigate to help');
                                             // window.location.href = 'help.html';
                                             break;
-                                        case 'Đăng xuất':
+                                        case 'ÄÄng xuáº¥t':
                                             console.log('Logout user');
                                             // Add logout logic here
                                             // window.location.href = 'logout.html';

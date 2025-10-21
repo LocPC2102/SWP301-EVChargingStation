@@ -1805,15 +1805,17 @@
                                         </div>
                                         <div class="image-gallery">
                                             <c:if test="${sessionScope.user.cccdFront != null}">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front" 
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front" 
                                                      alt="CCCD Front" 
-                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front', 'CCCD Front')"
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front', 'CCCD Front')"
                                                      title="Click to view full size">
                                             </c:if>
                                             <c:if test="${sessionScope.user.cccdBack != null}">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back" 
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back" 
                                                      alt="CCCD Back" 
-                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back', 'CCCD Back')"
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back', 'CCCD Back')"
                                                      title="Click to view full size">
                                             </c:if>
                                         </div>
@@ -1886,13 +1888,13 @@
                                     <div style="display: flex; gap: 12px;">
                                         <c:if test="${sessionScope.user.cccdFront != null}">
                                             <div style="text-align: center;">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front" alt="Current CCCD Front" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front', 'Current CCCD Front')">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front" alt="Current CCCD Front" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front', 'Current CCCD Front')">
                                                 <p style="margin: 4px 0 0 0; font-size: 11px; color: #6b7280;">Front</p>
                                             </div>
                                         </c:if>
                                         <c:if test="${sessionScope.user.cccdBack != null}">
                                             <div style="text-align: center;">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back" alt="Current CCCD Back" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back', 'Current CCCD Back')">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back" alt="Current CCCD Back" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back', 'Current CCCD Back')">
                                                 <p style="margin: 4px 0 0 0; font-size: 11px; color: #6b7280;">Back</p>
                                             </div>
                                         </c:if>

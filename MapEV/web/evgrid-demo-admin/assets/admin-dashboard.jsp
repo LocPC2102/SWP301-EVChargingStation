@@ -172,8 +172,8 @@
             }
 
             #userDetailPanel .detail-label,
-            #staffDetailPanel .detail-label, 
-            #incidentDetailPanel .detail-label{ 
+            #staffDetailPanel .detail-label,
+            #incidentDetailPanel .detail-label{
                 font-weight: 500;
                 color: #6b7280;
                 font-size: 14px;
@@ -181,7 +181,7 @@
 
             #userDetailPanel .detail-value input,
             #userDetailPanel .detail-value select,
-            #staffDetailPanel .detail-value input, 
+            #staffDetailPanel .detail-value input,
             #staffDetailPanel .detail-value select,
             #incidentDetailPanel .detail-value input,
             #incidentDetailPanel .detail-value select{
@@ -309,30 +309,30 @@
                                         <div>
                                             <label class="detail-label">Mặt trước</label>
                                             <br/>
-                                            <c:url var="frontImgUrl" value="/ViewCCCD">
-                                                                                                <c:param name="userId" value="${detailedUser.userId}" />
-                                                                                                <c:param name="type" value="front" />
-                                                                                            </c:url>
+                                            <c:url var="frontImgUrl" value="/ViewCCCDController">
+                                            <c:param name="userId" value="${detailedUser.userId}" />
+                                            <c:param name="type" value="front" />
+                                            </c:url>
 
-                                                                                            <%-- 2. Dùng biến boolean 'hasCccdFront' từ Controller --%>
-                                                                                        <c:if test="${hasCccdFront}">
-                                                                                                <%-- 3. Trỏ src và onclick vào URL của servlet --%>
-                                                                                                <img src="${frontImgUrl}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${frontImgUrl}', 'CCCD Mặt trước')">
-                                                                                            </c:if>
-                                                                                        <c:if test="${not hasCccdFront}"><em>Chưa có ảnh</em></c:if>
+                                             <%-- 2. Dùng biến boolean 'hasCccdFront' từ Controller --%>
+                                            <c:if test="${hasCccdFront}">
+                                            <%-- 3. Trỏ src và onclick vào URL của servlet --%>
+                                            <img src="${frontImgUrl}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${frontImgUrl}', 'CCCD Mặt trước')">
+                                            </c:if>
+                                            <c:if test="${not hasCccdFront}"><em>Chưa có ảnh</em></c:if>
                                             </div>
                                             <div>
                                                 <label class="detail-label">Mặt sau</label>
                                                 <br/>
-                                            <c:url var="backImgUrl" value="/ViewCCCD">
-                                                                                                <c:param name="userId" value="${detailedUser.userId}" />
-                                                                                                <c:param name="type" value="back" />
-                                                                                            </c:url>
-                                                                                        <c:if test="${hasCccdBack}">
-                                                                                                <%-- 3. Trỏ src và onclick vào URL của servlet --%>
-                                                                                                <img src="${backImgUrl}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${backImgUrl}', 'CCCD Mặt sau')">
-                                                                                            </c:if>
-                                                                                        <c:if test="${not hasCccdBack}"><em>Chưa có ảnh</em></c:if>
+                                            <c:url var="backImgUrl" value="/ViewCCCDController">
+                                            <c:param name="userId" value="${detailedUser.userId}" />
+                                            <c:param name="type" value="back" />
+                                            </c:url>
+                                            <c:if test="${hasCccdBack}">
+                                            <%-- 3. Trỏ src và onclick vào URL của servlet --%>
+                                            <img src="${backImgUrl}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${backImgUrl}', 'CCCD Mặt sau')">
+                                            </c:if>
+                                            <c:if test="${not hasCccdBack}"><em>Chưa có ảnh</em></c:if>
                                             </div>
                                         </div>
                                     </div>
