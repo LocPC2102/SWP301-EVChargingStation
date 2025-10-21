@@ -5,7 +5,6 @@ import java.sql.DriverManager;
 
 public class DBUtils {
     public static Connection getConnection() throws Exception {
-
     String url = "jdbc:sqlserver://localhost:1433;databaseName=EVPower_16;encrypt=true;trustServerCertificate=true;sendStringParametersAsUnicode=true";
 
         String user = "sa";
