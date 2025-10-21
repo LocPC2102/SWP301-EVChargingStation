@@ -188,7 +188,7 @@
                 font-size: 16px;
                 color: #111; /* chữ đen */
             }
-            
+
             .user-menu {
                 position: relative;
             }
@@ -958,7 +958,7 @@
                         </div>
                     </div>
                     <div class="page-header-right">
-                        <button type="button" class="find-station-btn" onclick="window.location.href='map.jsp'">
+                        <button type="button" class="find-station-btn" onclick="window.location.href = 'map.jsp'">
                             <i class='bx bx-map'></i>
                             <span>Find Station</span>
                         </button>
@@ -1094,7 +1094,7 @@
 
                                                     <!-- Total Amount -->
                                                     <td>
-                                                        <fmt:formatNumber value="${t.amount}" type="currency" currencySymbol="₫"/>
+                                                        <fmt:formatNumber value="${t.amount}" pattern="#,### ₫"/>
                                                     </td>
 
                                                     <!-- Status -->
@@ -1180,7 +1180,7 @@
                     <button class="close-btn" onclick="closeModal()"></button>
 
                     <div class="modal-header">
-                        <h3 class="modal-title">Chi tiết giao dịch</h3>
+                        <h3 class="modal-title">Transaction Details</h3>
 
                         <!-- Switch Toggle -->
                         <div class="switch-container">
@@ -1192,71 +1192,71 @@
                         </div>
                     </div>
 
-                    <!--Detail Content-->
+                    <!-- Detail Content -->
                     <div id="detailContent" class="detail-content active">
                         <div class="info-grid">
                             <div class="info-item">
-                                <span class="info-label">Mã giao dịch</span>
+                                <span class="info-label">Transaction ID</span>
                                 <span class="info-value transaction-id" id="modalTransactionId">-</span>
                             </div>
                             <div class="info-item" id="modalInvoiceP">
-                                <span class="info-label">Mã hóa đơn</span>
+                                <span class="info-label">Invoice Number</span>
                                 <span class="info-value transaction-id" id="modalInvoiceNumber">-</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">Thời gian giao dịch</span>
+                                <span class="info-label">Transaction Time</span>
                                 <span class="info-value" id="modalCreatedAt">-</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">Loại giao dịch</span>
+                                <span class="info-label">Transaction Type</span>
                                 <span class="info-value" id="modalTransactionType">-</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">Trạng thái</span>
+                                <span class="info-label">Status</span>
                                 <span class="info-value" id="modalStatus">-</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">Tổng tiền</span>
+                                <span class="info-label">Total Amount</span>
                                 <span class="info-value amount-highlight" id="modalAmount">-</span>
                             </div>
                             <div class="info-item" id="modalWalletBeforeP">
-                                <span class="info-label">Số dư ví trước GD</span>
+                                <span class="info-label">Wallet Balance Before</span>
                                 <span class="info-value" id="modalWalletBefore">-</span>
                             </div>
                             <div class="info-item" id="modalWalletAfterP">
-                                <span class="info-label">Số dư ví sau GD</span>
+                                <span class="info-label">Wallet Balance After</span>
                                 <span class="info-value" id="modalWalletAfter">-</span>
                             </div>
                             <div class="info-item" id="modalPaymentDetailsP">
-                                <span class="info-label">Chi tiết thanh toán</span>
+                                <span class="info-label">Payment Details</span>
                                 <span class="info-value" id="modalPaymentDetails">-</span>
                             </div>
                             <div class="info-item" id="modalUserP">
-                                <span class="info-label">Khách hàng</span>
+                                <span class="info-label">Customer</span>
                                 <span class="info-value" id="modalUserFullName">-</span>
                             </div>
                             <div class="info-item" id="modalStationP">
-                                <span class="info-label">Trạm sạc</span>
+                                <span class="info-label">Charging Station</span>
                                 <span class="info-value" id="modalStationName">-</span>
                             </div>
                             <div class="info-item" id="modalStationAddressP">
-                                <span class="info-label">Địa chỉ trạm</span>
+                                <span class="info-label">Station Address</span>
                                 <span class="info-value" id="modalStationAddress">-</span>
                             </div>
                             <div class="info-item" id="modalPoleP">
-                                <span class="info-label">Trụ sạc / Loại sạc</span>
+                                <span class="info-label">Charging Pole / Type</span>
                                 <span class="info-value" id="modalPoleChargingType">-</span>
                             </div>
                             <div class="info-item" id="modalLicenseP">
-                                <span class="info-label">Biển số xe</span>
+                                <span class="info-label">License Plate</span>
                                 <span class="info-value" id="modalLicensePlate">-</span>
                             </div>
                             <div class="info-item" id="modalVehicleP">
-                                <span class="info-label">Xe</span>
+                                <span class="info-label">Vehicle</span>
                                 <span class="info-value" id="modalVehicleInfo">-</span>
                             </div>
                             <div class="info-item" id="modalKwhP">
-                                <span class="info-label">Điện năng tiêu thụ</span>
+                                <span class="info-label">Energy Delivered (kWh)</span>
                                 <span class="info-value" id="modalEnergyDeliveredKWH">-</span>
                             </div>
                         </div>
@@ -1266,27 +1266,27 @@
                     <div id="billContent" class="bill-content">
                         <div class="bill-summary">
                             <div class="bill-row">
-                                <span class="bill-label">Mã giao dịch</span>
+                                <span class="bill-label">Transaction ID</span>
                                 <span class="bill-value transaction-id" id="billTransactionId">-</span>
                             </div>
                             <div class="bill-row">
-                                <span class="bill-label">Mã hóa đơn</span>
+                                <span class="bill-label">Invoice Number</span>
                                 <span class="bill-value transaction-id" id="billInvoiceNumber">-</span>
                             </div>
                             <div class="bill-row">
-                                <span class="bill-label">Thời gian</span>
+                                <span class="bill-label">Time</span>
                                 <span class="bill-value" id="billCreatedAt">-</span>
                             </div>
                             <div class="bill-row">
-                                <span class="bill-label">Phương thức thanh toán</span>
+                                <span class="bill-label">Payment Method</span>
                                 <span class="bill-value" id="billTransactionType">-</span>
                             </div>
                             <div class="bill-row">
-                                <span class="bill-label">Trạng thái</span>
+                                <span class="bill-label">Status</span>
                                 <span class="bill-value" id="billStatus">-</span>
                             </div>
                             <div class="bill-row">
-                                <span class="bill-label">Tổng tiền</span>
+                                <span class="bill-label">Total Amount</span>
                                 <span class="bill-value amount-highlight" id="billAmount">-</span>
                             </div>
                         </div>

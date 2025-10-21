@@ -15,7 +15,7 @@ public class TransactionDAO {
     public List<TransactionDTO> getTransactionsByUserId(String userId) {
         List<TransactionDTO> list = new ArrayList<>();
 
-                String sql = "SELECT "
+        String sql = "SELECT "
                 + "t.TransactionId, "
                 + "t.TransactionType, "
                 + "t.Amount, "
@@ -135,7 +135,7 @@ public class TransactionDAO {
         }
     }
 
-public List<TransactionDTO> getTransactionsByDateRange(String userId, String fromDate, String toDate) {
+    public List<TransactionDTO> getTransactionsByDateRange(String userId, String fromDate, String toDate) {
         List<TransactionDTO> list = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(
@@ -166,7 +166,7 @@ public List<TransactionDTO> getTransactionsByDateRange(String userId, String fro
 
         sql.append(" ORDER BY t.CreatedAt DESC");
 
-        try (Connection conn = DBUtils.getConnection()) {
+        try ( Connection conn = DBUtils.getConnection()) {
             if (conn == null) {
                 System.out.println("[DAO DEBUG] Không thể kết nối DB!");
                 return list;
@@ -372,4 +372,58 @@ public List<TransactionDTO> getTransactionsByDateRange(String userId, String fro
         }
     }
 
+    public boolean createTransaction(TransactionDTO transaction) {
+        String sql = "INSERT INTO Transactions "
+                + "(TransactionId, UserId, TransactionType, Amount, PaymentDetails, Status, "
+                + "WalletBalanceBefore, WalletBalanceAfter, CreatedAt, UpdatedAt) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, GETDATE(), GETDATE())";
+
+        System.out.println("[DAO DEBUG] Creating transaction: Type=" + transaction.getTransactionType()
+                + ", Amount=" + transaction.getAmount()
+                + ", Status=" + transaction.getStatus()
+                + ", UserId=" + transaction.getUserId());
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            // Generate unique TransactionId
+            String transactionId = java.util.UUID.randomUUID().toString();
+
+            ps.setString(1, transactionId);
+            ps.setString(2, transaction.getUserId());
+            ps.setString(3, transaction.getTransactionType());
+            ps.setDouble(4, transaction.getAmount());
+            ps.setString(5, transaction.getPaymentDetails());
+            ps.setString(6, transaction.getStatus());
+
+            // Handle wallet balance before
+            if (transaction.getWalletBalanceBefore() != null) {
+                ps.setDouble(7, transaction.getWalletBalanceBefore());
+            } else {
+                ps.setNull(7, java.sql.Types.DECIMAL);
+            }
+
+            // Handle wallet balance after
+            if (transaction.getWalletBalanceAfter() != null) {
+                ps.setDouble(8, transaction.getWalletBalanceAfter());
+            } else {
+                ps.setNull(8, java.sql.Types.DECIMAL);
+            }
+
+            int result = ps.executeUpdate();
+
+            if (result > 0) {
+                transaction.setTransactionId(transactionId);
+                System.out.println("[DAO DEBUG] Transaction created successfully with ID: " + transactionId);
+                return true;
+            }
+
+            System.out.println("[DAO DEBUG] Failed to create transaction");
+            return false;
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] createTransaction: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

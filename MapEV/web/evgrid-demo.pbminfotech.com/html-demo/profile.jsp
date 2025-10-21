@@ -1235,6 +1235,41 @@
                 font-size: 18px;
             }
             
+            /*wallet*/
+            .wallet-balance {
+                display: flex;
+                align-items: center;
+                gap: 8px; /* thay margin-right cho icon */
+                padding: 6px 12px;
+                background-color: #fff; /* nền trắng */
+                color: #111; /* chữ đen đậm */
+                font-weight: 600;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                border-radius: 12px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+                cursor: default;
+            }
+
+            .wallet-balance i {
+                font-size: 20px;
+                color: #28a745; /* xanh lá nổi bật */
+                transition: transform 0.3s ease;
+            }
+
+            .wallet-balance:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            .wallet-balance:hover i {
+                transform: scale(1.2);
+            }
+
+            .wallet-balance span {
+                font-size: 16px;
+                color: #111; /* chữ đen */
+            }
+            
             .user-menu {
                 position: relative;
             }
@@ -1492,6 +1527,13 @@
                             <i class='bx bx-map'></i>
                             <span>Find Station</span>
                         </button>
+                                            <!-- Wallet Balance -->
+                    <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
+                        <i class='bx bx-wallet'></i>
+                        <span>
+                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
+                        </span>
+                    </div>
                         <div class="user-menu">
                             <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
                                 <c:choose>
