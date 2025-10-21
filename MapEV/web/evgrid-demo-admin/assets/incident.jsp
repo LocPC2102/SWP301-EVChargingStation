@@ -57,7 +57,7 @@
                     <form method="post" action="${pageContext.request.contextPath}/MainController" style="display:inline">
                         <input type="hidden" name="action" value="deleteIncident" />
                         <input type="hidden" name="incidentId" value="${i.incidentId}" />
-                        <button type="submit"><fmt:message key="button.delete" /></button>
+                        <button type="submit" class="btn-delete"><fmt:message key="button.delete" /></button>
                     </form>
                     <button type="button" class="btn-detail-incident"><fmt:message key="button.detail" /></button>
                 </td>
@@ -65,3 +65,23 @@
         </c:forEach>
     </tbody>
 </table>
+        
+<style>   
+    .btn-delete {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .btn-detail-incident {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+        margin-left: 5px;
+    }
+</style>
