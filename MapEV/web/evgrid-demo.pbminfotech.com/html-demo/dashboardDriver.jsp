@@ -1,7 +1,8 @@
-<!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\build\web\evgrid-demo.pbminfotech.com\html-demo\dashboardDriver.jsp -->
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <%@page import="java.util.List"%>
 <%@page import="dto.ChargingSessionDTO, dto.User"%>
@@ -15,33 +16,260 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Dashboard - EV Station</title>
-
         <!-- Boxicons CSS -->
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
-        
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
         <style>
             * {
                 margin: 0;
                 padding: 0;
                 box-sizing: border-box;
             }
-            
+
+            html {
+                margin: 0;
+                padding: 0;
+            }
+
             body {
                 font-family: "Segoe UI", sans-serif;
                 background: #f9f9f9;
                 color: #111827;
                 line-height: 1.6;
+                margin: 0;
             }
 
             .app-container {
                 display: flex;
                 min-height: 100vh;
+                margin: 0;
+                padding: 0;
+            }
+
+            .page-header-top {
+                background: white;
+                padding: 20px 32px;
+                border-bottom: 1px solid #e5e7eb;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: fixed;
+                top: 0;
+                left: 256px;
+                right: 0;
+                z-index: 100;
+                margin: 0;
+                box-sizing: border-box;
+            }
+
+            .page-header-left {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .page-breadcrumb {
+                font-size: 13px;
+                color: #9ca3af;
+                font-weight: 400;
+                margin: 0;
+            }
+
+            .page-title-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .page-title-main {
+                font-size: 20px;
+                font-weight: 600;
+                color: #1f2937;
+                margin: 0;
+            }
+
+            .page-header-right {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .find-station-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+            }
+
+            .find-station-btn:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+                transform: translateY(-2px);
+            }
+
+            .find-station-btn i {
+                font-size: 18px;
+            }
+
+            /*wallet*/
+            .wallet-balance {
+                display: flex;
+                align-items: center;
+                gap: 8px; /* thay margin-right cho icon */
+                padding: 6px 12px;
+                background-color: #fff; /* nền trắng */
+                color: #111; /* chữ đen đậm */
+                font-weight: 600;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                border-radius: 12px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+                cursor: default;
+            }
+
+            .wallet-balance i {
+                font-size: 20px;
+                color: #28a745; /* xanh lá nổi bật */
+                transition: transform 0.3s ease;
+            }
+
+            .wallet-balance:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            .wallet-balance:hover i {
+                transform: scale(1.2);
+            }
+
+            .wallet-balance span {
+                font-size: 16px;
+                color: #111; /* chữ đen */
+            }
+
+            .user-menu {
+                position: relative;
+            }
+
+            .user-menu-trigger {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 12px;
+                border: none;
+                background: white;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .user-menu-trigger:hover {
+                background: #f9fafb;
+            }
+
+            .user-menu-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid #ecfdf5;
+            }
+
+            .user-menu-avatar.default {
+                background: linear-gradient(135deg, #10b981, #059669);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+            }
+
+            .user-menu-name {
+                font-size: 14px;
+                font-weight: 500;
+                color: #1f2937;
+                max-width: 150px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .user-menu-dropdown {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                right: 0;
+                min-width: 200px;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+                border: 1px solid #e5e7eb;
+                overflow: hidden;
+                animation: dropdownFadeIn 0.2s ease;
+            }
+
+            .user-menu-dropdown.show {
+                display: block;
+            }
+
+            @keyframes dropdownFadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .user-menu-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                border: none;
+                background: white;
+                width: 100%;
+                text-align: left;
+                font-size: 14px;
+                color: #1f2937;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+            .user-menu-item:hover {
+                background: #f9fafb;
+            }
+
+            .user-menu-item.logout {
+                color: #ef4444;
+                border-top: 1px solid #f3f4f6;
+            }
+
+            .user-menu-item.logout:hover {
+                background: #fef2f2;
+            }
+
+            .user-menu-item i {
+                font-size: 16px;
+                width: 20px;
+                text-align: center;
             }
 
             /* ===== MAIN CONTENT ===== */
             .main-content {
                 flex: 1;
-                margin-left: 256px; /* Width of sidebar */
+                margin-left: 256px;
+                margin-top: 80px;
                 padding: 32px;
                 background: #f9f9f9;
             }
@@ -78,8 +306,10 @@
             /* ===== DASHBOARD CARDS ===== */
             .dashboard-content {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-                gap: 24px;
+                /*grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));*/
+                grid-template-columns: repeat(4, 1fr);
+
+                gap: 12px;
                 margin-bottom: 32px;
             }
 
@@ -147,7 +377,7 @@
             }
 
             .card-subtitle {
-                font-size: 12px;
+                font-size: 14px;
                 color: #10b981;
                 margin-top: 12px;
                 font-weight: 500;
@@ -368,7 +598,7 @@
                 color: #6b7280;
             }
 
-            /* ===== MODAL ===== */
+            /* ===== COMBINED MODAL (QR + VEHICLE SELECTION) ===== */
             .modal {
                 display: none;
                 position: fixed;
@@ -381,45 +611,452 @@
                 justify-content: center;
                 align-items: center;
             }
-            
+
             .modal-content {
                 background: white;
-                padding: 32px;
                 border-radius: 16px;
-                text-align: center;
                 box-shadow: 0 20px 60px rgba(0,0,0,0.3);
                 animation: fadeIn 0.3s ease;
                 width: 90%;
-                max-width: 600px;
+                max-width: 1200px;
+                max-height: 90vh;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
             }
-            
-            .modal-content h3 {
+
+            .modal-header {
+                padding: 24px 32px;
+                border-bottom: 1px solid #e5e7eb;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .modal-header h3 {
                 font-size: 24px;
                 font-weight: 600;
                 color: #111827;
-                margin-bottom: 24px;
+                margin: 0;
             }
-            
-            #reader {
-                width: 100% !important;
-                height: 400px !important;
-                margin: 20px auto;
-            }
-            
+
             .close-btn {
-                float: right;
                 font-size: 28px;
                 font-weight: bold;
                 color: #6b7280;
                 cursor: pointer;
                 line-height: 1;
                 transition: color 0.2s;
+                background: none;
+                border: none;
             }
-            
+
             .close-btn:hover {
                 color: #111827;
             }
 
+            .modal-body {
+                display: flex;
+                flex: 1;
+                overflow: hidden;
+            }
+
+            .qr-section {
+                flex: 0.65;
+                padding: 32px;
+                border-right: 1px solid #e5e7eb;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .qr-section h4 {
+                font-size: 18px;
+                font-weight: 600;
+                color: #111827;
+                margin-bottom: 16px;
+            }
+
+            /*khung camera*/
+            #reader {
+                width: 100% !important;
+                max-width: 600px !important;
+                height: 500px !important;
+                margin: 0 auto;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            }
+            #reader video {
+                transform: scaleX(-1); /* lật ngang */
+            }
+            .vehicle-section {
+                flex: 0.35;
+                padding: 32px;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                min-height: 0;
+            }
+
+            .vehicle-section h4 {
+                font-size: 18px;
+                font-weight: 600;
+                color: #111827;
+                margin-bottom: 16px;
+            }
+
+            #vehicleList {
+                flex: 1;
+                overflow-y: auto;
+                padding-right: 8px;
+                margin-bottom: 16px;
+                max-height: calc(90vh - 300px)
+            }
+
+            #vehicleList::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            #vehicleList::-webkit-scrollbar-thumb {
+                background-color: #ccc;
+                border-radius: 3px;
+            }
+
+            .vehicle-card {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                border: 2px solid #e5e7eb;
+                border-radius: 10px;
+                padding: 8px;
+                margin-bottom: 10px;
+                background: #fff;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+            .vehicle-card:hover {
+                border-color: #10b981;
+                background: #f0fdf4;
+            }
+
+            .vehicle-card.selected {
+                border-color: #10b981;
+                background: #f0fdf4;
+            }
+
+            /*            .vehicle-card input[type="radio"] {
+                            margin-right: 12px;
+                            accent-color: #10b981;
+                            transform: scale(1.2);
+                            cursor: pointer;
+                        }*/
+
+            /*            .vehicle-card input[type="radio"] {
+                             ẨN RADIO BUTTON 
+                            position: absolute;
+                            opacity: 0;
+                            cursor: pointer;
+                            height: 0;
+                            width: 0;
+                        }*/
+
+            .vehicle-card input[type="radio"] {
+                display: none;
+            }
+
+            .vehicle-details-flex {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex: 1;
+            }
+
+            .vehicle-icon {
+                width: 48px;
+                height: 48px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+            }
+
+            .vehicle-icon i {
+                font-size: 24px;
+                color: white;
+            }
+
+            .vehicle-info h4 {
+                margin: 0 0 4px 0;
+                font-size: 15px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 6px;
+            }
+            .vehicle-info h4 strong {
+                font-weight: 600;
+                color: #111827;
+            }
+
+            .vehicle-info .modal-vehicle-plate {
+                font-weight: 400;
+                color: #6b7280;
+            }
+            .vehicle-info .vehicle-model {
+                font-size: 12px;
+                color: #6b7280;
+                line-height: 1.6;
+            }
+
+            .modal-footer {
+                padding: 20px 32px;
+                border-top: 1px solid #e5e7eb;
+                display: flex;
+                justify-content: flex-end;
+                gap: 12px;
+            }
+
+            .summary-btn {
+                padding: 12px 24px;
+                border-radius: 10px;
+                border: none;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 14px;
+                transition: all 0.3s ease;
+            }
+
+            .summary-btn.primary {
+                background: linear-gradient(135deg, #10b981, #34d399);
+                color: white;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            }
+
+            .summary-btn.primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+            }
+
+            .summary-btn.secondary {
+                background: #f3f4f6;
+                color: #374151;
+                border: 1px solid #d1d5db;
+            }
+
+            .summary-btn.secondary:hover {
+                background: #e5e7eb;
+            }
+
+            .no-vehicles {
+                text-align: center;
+                padding: 40px;
+                color: #6b7280;
+            }
+
+            /* Loading state */
+            .qr-loading {
+                text-align: center;
+                color: #6b7280;
+                padding: 20px;
+            }
+            /* ===== SESSION SUMMARY MODAL ===== */
+            .session-summary-modal {
+                display: none;
+                position: fixed;
+                z-index: 9999;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.6);
+                justify-content: center;
+                align-items: center;
+            }
+
+            .session-summary-content {
+                background: white;
+                padding: 32px;
+                border-radius: 20px;
+                text-align: left;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                animation: fadeInScale 0.3s ease;
+                width: 90%;
+                max-width: 500px;
+                position: relative;
+            }
+
+            .session-summary-header {
+                text-align: center;
+                margin-bottom: 24px;
+                padding-bottom: 16px;
+                border-bottom: 2px solid #f3f4f6;
+            }
+
+            .session-summary-header h3 {
+                font-size: 24px;
+                font-weight: 700;
+                color: #111827;
+                margin-bottom: 8px;
+            }
+
+            .session-summary-header .status {
+                display: inline-block;
+                background: linear-gradient(135deg, #10b981, #34d399);
+                color: white;
+                padding: 6px 16px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 0;
+                border-bottom: 1px solid #f3f4f6;
+            }
+
+            .summary-row:last-child {
+                border-bottom: none;
+                font-weight: 700;
+                font-size: 18px;
+                color: #10b981;
+                padding-top: 16px;
+                margin-top: 8px;
+                border-top: 2px solid #f3f4f6;
+            }
+
+            .summary-label {
+                font-size: 14px;
+                color: #6b7280;
+                font-weight: 500;
+            }
+
+            .summary-value {
+                font-size: 14px;
+                color: #111827;
+                font-weight: 600;
+            }
+
+            .summary-close-btn {
+                position: absolute;
+                top: 16px;
+                right: 20px;
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: #9ca3af;
+                cursor: pointer;
+                transition: color 0.2s;
+            }
+
+            .summary-close-btn:hover {
+                color: #374151;
+            }
+
+            .summary-actions {
+                margin-top: 24px;
+                display: flex;
+                gap: 12px;
+                justify-content: center;
+            }
+
+            .summary-btn {
+                padding: 12px 24px;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+            .summary-btn.primary {
+                background: linear-gradient(135deg, #10b981, #34d399);
+                color: white;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            }
+
+            .summary-btn.secondary {
+                background: #f3f4f6;
+                color: #374151;
+                border: 1px solid #d1d5db;
+            }
+
+            .summary-btn:hover {
+                transform: translateY(-2px);
+            }
+
+            @keyframes fadeInScale {
+                from {
+                    opacity: 0;
+                    transform: scale(0.9) translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1) translateY(0);
+                }
+            }
+            /* Card vehicles*/
+            .vehicles-card {
+                display: flex;
+                flex-direction: column;
+                padding: 0;
+                overflow: hidden;
+                align-items: stretch;       /* override: không căn giữa nội dung */
+                justify-content: flex-start;/* override: đẩy nội dung sát lên trên */
+                text-align: left;
+            }
+
+            .vehicle-image {
+                width: 100%;
+                height: 140px; /* Chiếm khoảng 1/3 chiều cao */
+                /*background: #f3f4f6;*/
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .vehicle-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .vehicle-info {
+                padding: 20px 24px;
+                text-align: left;
+                width: 100%;
+            }
+
+            .vehicle-name {
+                font-size: 18px;
+                font-weight: 700;
+                color: #111827;
+                margin-bottom: 4px;
+            }
+
+            .vehicle-plate {
+                font-size: 14px;
+                color: #6b7280;
+                margin-bottom: 12px;
+            }
+
+            .vehicle-details p {
+                margin: 4px 0;
+                font-size: 13px;
+                color: #374151;
+                line-height: 1.5;
+            }
             /* ===== ANIMATIONS ===== */
             @keyframes fadeInUp {
                 from {
@@ -461,31 +1098,107 @@
                 }
             }
 
+            .popup-message {
+                display: none; /* ẩn mặc định */
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background-color: #f44336; /* đỏ báo lỗi */
+                color: white;
+                padding: 20px;
+                border-radius: 8px;
+                z-index: 1001;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+                text-align: center;
+            }
+
+            .popup-message button {
+                margin-top: 10px;
+                padding: 5px 15px;
+                background-color: white;
+                color: #f44336;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
             /* ===== RESPONSIVE ===== */
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
                     padding: 20px;
+                    margin-top: 140px;
                 }
-                
+
                 .dashboard-content {
                     grid-template-columns: 1fr;
                 }
-                
+
                 .session-item {
                     flex-direction: column;
                     align-items: stretch;
                     gap: 16px;
                 }
-                
+
                 .progress-container {
                     margin: 0;
                 }
-                
+
                 .session-info,
                 .session-percentage {
                     text-align: center;
                 }
+                .page-header-top {
+                    left: 0;
+                    padding: 16px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 12px;
+                }
+
+                .page-header-right {
+                    width: 100%;
+                    justify-content: space-between;
+                }
+
+                .find-station-btn span {
+                    display: none;
+                }
+
+                .find-station-btn {
+                    padding: 10px 14px;
+                }
+            }
+            .sidebar {
+                margin-top: 0;
+            }
+
+            .quick-amount-btn {
+                padding: 10px 16px;
+                border: 2px solid #e5e7eb;
+                background: white;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 600;
+                color: #374151;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .quick-amount-btn:hover {
+                border-color: #10b981;
+                background: #f0fdf4;
+                color: #10b981;
+            }
+
+            .quick-amount-btn.active {
+                border-color: #10b981;
+                background: #10b981;
+                color: white;
+            }
+
+            #topupAmount:focus {
+                border-color: #10b981;
             }
         </style>
     </head>
@@ -495,21 +1208,75 @@
             <c:set var="activePage" value="charging" scope="request"/>
             <%@ include file="profile-manage-sidebar.jsp" %>
 
+            <div class="page-header-top">
+                <div class="page-header-left">
+                    <p class="page-breadcrumb">Pages / Dashboard</p>
+                    <div class="page-title-wrapper">
+                        <h1 class="page-title-main">Dashboard</h1>
+                    </div>
+                </div>
+                <div class="page-header-right">
+                    <button type="button" class="find-station-btn" onclick="window.location.href = 'map.jsp'">
+                        <i class='bx bx-map'></i>
+                        <span>Find Station</span>
+                    </button>
+                    <!-- Wallet Balance -->
+                    <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
+                        <i class='bx bx-wallet'></i>
+                        <span>
+                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
+                        </span>
+                    </div>
+                    <div class="user-menu">
+                        <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
+                            <c:choose>
+                                <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                    <c:choose>
+                                        <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                            <img class="user-menu-avatar" src="${sessionScope.user.avatarUrl}" alt="Avatar">
+                                        </c:when>
+                                        <c:otherwise>
+                                            <img class="user-menu-avatar" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar">
+                                        </c:otherwise>
+                                    </c:choose>
+                                </c:when>
+                                <c:otherwise>
+                                    <div class="user-menu-avatar default">
+                                        <i class='bx bx-user' style="font-size: 20px;"></i>
+                                    </div>
+                                </c:otherwise>
+                            </c:choose>
+                            <span class="user-menu-name">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.user.fullName}">
+                                        ${sessionScope.user.fullName}
+                                    </c:when>
+                                    <c:otherwise>
+                                        User
+                                    </c:otherwise>
+                                </c:choose>
+                            </span>
+                            <i class='bx bx-chevron-down'></i>
+                        </button>
+                        <div class="user-menu-dropdown" id="userMenuDropdown">
+                            <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                <button type="submit" class="user-menu-item logout">
+                                    <i class='bx bx-log-out'></i>
+                                    <span>Logout</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Main Content -->
             <div class="main-content">
                 <div class="container">
                     <!-- Page Header -->
                     <div class="page-header">
-                        <h1>
-                            <c:choose>
-                                <c:when test="${not empty activeSession.sessionId}">
-                                    ${activeSession.sessionId}
-                                </c:when>
-                                <c:otherwise>
-                                    Dashboard - EV Station
-                                </c:otherwise>
-                            </c:choose>
-                        </h1>
+                        <h1>Dashboard - EV Station</h1>
+                        <!--<h1>${activeSession.sessionId}</h1>-->
                         <p>Overview of your charging activities</p>
                     </div>
 
@@ -546,11 +1313,9 @@
                             <div class="controls">
                                 <c:choose>
                                     <c:when test="${hasActiveSession}">
-                                        <form action="ChargingSessionController" method="post" style="display:inline;">
-                                            <input type="hidden" name="action" value="stopSession">
-                                            <input type="hidden" name="sessionId" value="${activeSession.sessionId}">
-                                            <button type="submit" class="btn">Stop Charging</button>
-                                        </form>
+                                        <button type="button" class="btn" onclick="confirmStopCharging('${activeSession.sessionId}')">
+                                            Stop Charging
+                                        </button>
                                     </c:when>
                                     <c:otherwise>
                                         <c:choose>
@@ -584,12 +1349,66 @@
                             <div class="card-icon cost">
                                 <i class='bx bxs-wallet'></i>
                             </div>
-                            <div class="card-title">Expenses for this month</div>
-                            <div class="card-value">${thisMonthTotalCost} ₫</div>
+                            <div class="card-title">Expenses</div>
+                            <div class="card-value">    
+                                <fmt:formatNumber 
+                                    value="${sessionScope.totalChargingCost}" 
+                                    type="number" 
+                                    groupingUsed="true" 
+                                    maxFractionDigits="0" 
+                                    /> ₫
+                            </div>
+
                             <div class="card-subtitle">
-                                Invoice sent at month end
+                                This Month:
+                                <fmt:formatNumber 
+                                    value="${sessionScope.thisMonthTotalCost}" 
+                                    type="number" 
+                                    groupingUsed="true" 
+                                    maxFractionDigits="0" 
+                                    /> ₫ |
+                                Today:
+                                <fmt:formatNumber 
+                                    value="${sessionScope.todayTotalCost}" 
+                                    type="number" 
+                                    groupingUsed="true" 
+                                    maxFractionDigits="0" 
+                                    /> ₫
                             </div>
                         </div>
+
+                        <!-- Vehicles used -->
+                        <c:if test="${not empty sessionScope.defaultVehicle}">
+                            <div class="card vehicles-card">
+                                <!-- Hình ảnh xe -->
+                                <div class="vehicle-image">
+                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/EVCar1-removebg-preview.png" alt="Vehicles">
+                                </div>
+                                <!-- Thông tin xe -->
+                                <div class="vehicle-info">
+                                    <div class="vehicle-name">
+                                        ${sessionScope.defaultVehicle.brandName} ${sessionScope.defaultVehicle.modelName}
+                                    </div>
+                                    <div class="vehicle-plate">
+                                        ${sessionScope.defaultVehicle.licensePlate}
+                                    </div>
+                                    <div class="vehicle-details">
+                                        <p>Battery capacity: ${sessionScope.defaultVehicle.batteryCapacityKWH} kWh</p>
+                                        <p>Consumed: ${sessionScope.vehicleTotalKwh} kWh</p>
+                                        <p>Max AC: ${sessionScope.defaultVehicle.maxChargingPowerKW_AC} kW</p>
+                                        <p>Max DC: ${sessionScope.defaultVehicle.maxChargingPowerKW_DC} kW</p>
+                                        <p>Connectors: ${sessionScope.defaultVehicle.supportedConnectors}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </c:if>
+
+                        <c:if test="${empty sessionScope.defaultVehicle}">
+                            <div class="card vehicles-card">
+                                <div class="card-title">No default vehicle found</div>
+                            </div>
+                        </c:if>
+
                     </div>
 
                     <!-- Charging Sessions Today -->
@@ -632,22 +1451,352 @@
         </div>
 
         <!-- QR Scanner Modal -->
-        <div id="qrModal" class="modal">
+        <div id="combinedModal" class="modal">
             <div class="modal-content">
-                <span id="closeModal" class="close-btn">&times;</span>
-                <h3>Scan QR Code</h3>
-                <div id="reader"></div>
+                <div class="modal-header">
+                    <h3>Start Charging Session</h3>
+                    <button class="close-btn" onclick="closeCombinedModal()">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- Left: QR Scanner -->
+                    <div class="qr-section">
+                        <h4>Scan QR Code</h4>
+                        <div id="reader"></div>
+                        <p class="qr-loading" id="qrStatus">Point camera at QR code</p>
+                    </div>
+
+                    <!-- Right: Vehicle Selection -->
+                    <div class="vehicle-section">
+                        <h4>Select Your Vehicle</h4>
+                        <form id="vehicleForm">
+                            <div id="vehicleList">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.vehicles}">
+                                        <c:forEach var="vehicle" items="${sessionScope.vehicles}">
+                                            <label class="vehicle-card selectable">
+                                                <input type="radio" name="selectedVehicle" value="${vehicle.vehicleId}" 
+                                                       ${vehicle.isDefault ? 'checked' : ''}
+                                                       onchange="handleVehicleSelection()">
+
+                                                <div class="vehicle-details-flex">
+                                                    <div class="vehicle-icon"><i class="fas fa-car"></i></div>
+                                                    <div class="vehicle-info">
+                                                        <h4>
+                                                            <strong>${vehicle.brandName} ${vehicle.modelName}</strong>
+                                                            <span class="modal-vehicle-plate"> ${vehicle.licensePlate}</span>
+                                                        </h4>
+                                                        <div class="vehicle-model">
+                                                            Battery: ${vehicle.batteryCapacityKWH} kWh<br>
+                                                            Connector Type:
+                                                            <c:choose>
+                                                                <c:when test="${fn:startsWith(vehicle.supportedConnectors, '[') and fn:endsWith(vehicle.supportedConnectors, ']')}">
+                                                                    ${fn:substring(vehicle.supportedConnectors, 1, fn:length(vehicle.supportedConnectors) - 1)}
+                                                                </c:when>
+                                                                <c:otherwise>
+                                                                    ${vehicle.supportedConnectors}
+                                                                </c:otherwise>
+                                                            </c:choose>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </c:forEach>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <div class="no-vehicles">
+                                            <i class="fas fa-car" style="font-size: 48px; color: #d1d5db; margin-bottom: 16px;"></i>
+                                            <p>No vehicles registered yet.</p>
+                                            <a href="ViewProfileController" class="summary-btn primary" style="margin-top: 16px; display: inline-block;">
+                                                Add Vehicle
+                                            </a>
+                                        </div>
+                                    </c:otherwise>
+                                </c:choose>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="summary-btn secondary" onclick="closeCombinedModal()">Cancel</button>
+                </div>
             </div>
         </div>
 
+        <!-- Session Summary Modal -->
+        <div id="sessionSummaryModal" class="session-summary-modal">
+            <div class="session-summary-content">
+                <button class="summary-close-btn" onclick="closeSessionSummaryModal()">&times;</button>
+
+                <div class="session-summary-header">
+                    <h3>Charging Complete</h3>
+                    <span class="status">Session Ended</span>
+                </div>
+
+                <c:if test="${not empty sessionScope.stoppedSessionInfo}">
+                    <div id="sessionSummaryDetails">
+                        <div class="summary-row">
+                            <span class="summary-label">Vehicle</span>
+                            <span class="summary-value">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.stoppedSessionInfo.vehicleName}">
+                                        ${sessionScope.stoppedSessionInfo.vehicleName}
+                                    </c:when>
+                                    <c:otherwise>Unknown Vehicle</c:otherwise>
+                                </c:choose>
+                            </span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">License Plate</span>
+                            <span class="summary-value">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.stoppedSessionInfo.licensePlate}">
+                                        ${sessionScope.stoppedSessionInfo.licensePlate}
+                                    </c:when>
+                                    <c:otherwise>N/A</c:otherwise>
+                                </c:choose>
+                            </span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Station</span>
+                            <span class="summary-value">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.stoppedSessionInfo.stationName}">
+                                        ${sessionScope.stoppedSessionInfo.stationName}
+                                    </c:when>
+                                    <c:otherwise>Unknown Station</c:otherwise>
+                                </c:choose>
+                            </span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Start Time</span>
+                            <span class="summary-value">
+                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" 
+                                                pattern="dd/MM/yyyy HH:mm:ss" />
+                            </span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">End Time</span>
+                            <span class="summary-value">
+                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}" 
+                                                pattern="dd/MM/yyyy HH:mm:ss" />
+                            </span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Duration</span>
+                            <span class="summary-value">${sessionScope.stoppedSessionInfo.chargingDuration}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Energy Consumed</span>
+                            <span class="summary-value">
+                                <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.energyDeliveredKWH}" 
+                                                  type="number" maxFractionDigits="2" /> kWh
+                            </span>
+                        </div>
+                        <div class="summary-row highlight-row">
+                            <span class="summary-label">Battery</span>
+                            <span class="summary-value battery-level">
+                                ${sessionScope.stoppedSessionInfo.SOCSummary}
+                            </span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Total Cost</span>
+                            <span class="summary-value">
+                                <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.totalCost}" 
+                                                  type="number" groupingUsed="true" maxFractionDigits="0"/> ₫
+                            </span>
+                        </div>
+                    </div>
+                </c:if>
+                <div class="summary-actions">
+                    <button class="summary-btn primary" onclick="closeSessionSummaryModal()">
+                        Continue
+                    </button>
+                    <a href="ChargingSessionController?action=history" 
+                       class="summary-btn secondary">
+                        View History
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorPopup" class="popup-message">
+            <span id="errorText"></span>
+            <button onclick="closeErrorPopup()">OK</button>
+        </div>
+        <!-- Wallet Topup Modal -->
+        <div id="topupModal" class="modal">
+            <div class="modal-content" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h3>Add Funds to Wallet</h3>
+                    <button class="close-btn" onclick="closeTopupModal()">&times;</button>
+                </div>
+
+                <div style="padding: 32px;">
+                    <form action="${pageContext.request.contextPath}/vnpay-payment" method="POST" id="topupForm">
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+                                Current Balance
+                            </label>
+                            <div style="padding: 12px 16px; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 700; color: #10b981;">
+                                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 24px;">
+                            <label for="topupAmount" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+                                Top-up Amount <span style="color: #ef4444;">*</span>
+                            </label>
+                            <input type="number" 
+                                   id="topupAmount" 
+                                   name="amount" 
+                                   min="10000" 
+                                   step="1000"
+                                   placeholder="Enter amount (minimum 10,000 ₫)"
+                                   required
+                                   style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;">
+                            <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">
+                                Minimum amount: 10,000 ₫    
+                            </small>
+                        </div>
+
+                        <!-- Quick Amount Buttons -->
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+                                Quick Select
+                            </label>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1,000,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2,000,000 ₫</button>
+                            </div>
+                        </div>
+
+                        <div style="border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 20px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                                <img src="https://sandbox.vnpayment.vn/paymentv2/Images/brands/logo.svg" 
+                                     alt="VNPay" 
+                                     style="height: 24px;">
+                                <span style="font-size: 12px; color: #6b7280;">Payment via VNPay</span>
+                            </div>
+
+                            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                                <button type="button" class="summary-btn secondary" onclick="closeTopupModal()">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="summary-btn primary">
+                                    <i class='bx bx-credit-card' style="margin-right: 4px;"></i>
+                                    Top Up
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <script>
+            // Simplified JavaScript - chỉ show/hide modal
+            <c:if test="${not empty sessionScope.stoppedSessionInfo}">
+            document.addEventListener('DOMContentLoaded', function () {
+                document.getElementById('sessionSummaryModal').style.display = 'flex';
+            });
+                <c:remove var="stoppedSessionInfo" scope="session" />
+            </c:if>
+
+            function closeSessionSummaryModal() {
+                document.getElementById('sessionSummaryModal').style.display = 'none';
+                window.location.reload();
+            }
+        </script>
         <script src="https://unpkg.com/html5-qrcode"></script>
         <script>
+            // Function to confirm and stop charging
+            function confirmStopCharging(sessionId) {
+                if (confirm('Are you sure you want to stop charging?')) {
+                    stopChargingSession(sessionId);
+                }
+            }
+
+            // Function to stop charging session
+            function stopChargingSession(sessionId) {
+                const form = document.createElement("form");
+                form.method = "POST";
+                form.action = "ChargingSessionController";
+
+                const actionInput = document.createElement("input");
+                actionInput.type = "hidden";
+                actionInput.name = "action";
+                actionInput.value = "stopSession";
+                form.appendChild(actionInput);
+
+                const sessionIdInput = document.createElement("input");
+                sessionIdInput.type = "hidden";
+                sessionIdInput.name = "sessionId";
+                sessionIdInput.value = sessionId;
+                form.appendChild(sessionIdInput);
+
+                document.body.appendChild(form);
+                form.submit();
+            }
+
+            // Utility functions
+            function formatDateTime(dateTimeString) {
+                if (!dateTimeString)
+                    return 'N/A';
+                try {
+                    const date = new Date(dateTimeString);
+                    return date.toLocaleString('vi-VN', {
+                        year: 'numeric',
+                        month: '2-digit',
+                        day: '2-digit',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                } catch (e) {
+                    return dateTimeString; // Return original if parsing fails
+                }
+            }
+
+            // Function to close session summary modal
+            function closeSessionSummaryModal() {
+                document.getElementById('sessionSummaryModal').style.display = 'none';
+            }
+
+            // Set battery and progress bar widths from data attributes
+            document.addEventListener('DOMContentLoaded', function () {
+                // Set battery fill width
+                const batteryFills = document.querySelectorAll('.battery-fill[data-width]');
+                batteryFills.forEach(function (fill) {
+                    const width = fill.getAttribute('data-width');
+                    if (width && !isNaN(width)) {
+                        fill.style.width = width + '%';
+                    }
+                });
+
+                // Set progress bar width
+                const progressBars = document.querySelectorAll('.progress-bar[data-width]');
+                progressBars.forEach(function (bar) {
+                    const width = bar.getAttribute('data-width');
+                    if (width && !isNaN(width)) {
+                        bar.style.width = width + '%';
+                    }
+                });
+            });
+        </script>
+        <script>
             let html5QrCode = null;
+            let scannedQrData = null;
+            let selectedVehicleId = null;
 
             function parseQrDataCompact(qrText) {
                 const parts = qrText.trim().split("|");
                 if (parts.length < 3) {
-                    throw new Error("Invalid QR code format");
+                    throw new Error("Invalid QR code");
                 }
                 return {
                     stationId: parts[0].trim(),
@@ -656,28 +1805,100 @@
                 };
             }
 
-            function onScanSuccess(decodedText) {
-                console.log("QR data:", decodedText);
-                try {
-                    const data = parseQrDataCompact(decodedText);
-                    const {stationId, poleId, connectorId} = data;
-                    
-                    if (html5QrCode) {
-                        html5QrCode.stop().then(() => {
-                            document.getElementById("qrModal").style.display = "none";
-                            document.getElementById("reader").innerHTML = "";
-                            startQRChargingSession(stationId, poleId, connectorId);
-                        }).catch(err => {
-                            console.error("Cannot stop scanner:", err);
-                            document.getElementById("qrModal").style.display = "none";
-                        });
+            // Handle vehicle selection
+            function handleVehicleSelection() {
+                const selectedInput = document.querySelector('input[name="selectedVehicle"]:checked');
+                if (selectedInput) {
+                    selectedVehicleId = selectedInput.value;
+
+                    // Update visual selection
+                    document.querySelectorAll(".vehicle-card").forEach(card => {
+                        card.classList.remove("selected");
+                    });
+                    selectedInput.closest(".vehicle-card").classList.add("selected");
+
+                    console.log("Vehicle selected:", selectedVehicleId);
+
+                    // If QR already scanned, auto-start
+                    if (scannedQrData) {
+                        console.log("Both QR and vehicle ready, auto-starting...");
+                        setTimeout(() => {
+                            startChargingWithData();
+                        }, 500);
                     }
-                } catch (e) {
-                    alert("Invalid QR code format:\\n" + e.message);
                 }
             }
 
-            function startQRChargingSession(stationId, poleId, connectorId) {
+            // QR scan success handler
+            function onScanSuccess(decodedText) {
+                console.log("QR data:", decodedText);
+
+                // Dừng scanner ngay lập tức để tránh scan nhiều lần
+                if (html5QrCode) {
+                    html5QrCode.stop().then(() => {
+                        console.log("Scanner stopped successfully");
+                    }).catch(err => {
+                        console.error("Error stopping scanner:", err);
+                    });
+                }
+
+                try {
+                    scannedQrData = parseQrDataCompact(decodedText);
+                    const {stationId, poleId, connectorId} = scannedQrData;
+
+                    console.log("Parsed QR:", stationId, poleId, connectorId);
+
+                    // Update UI
+                    document.getElementById("qrStatus").innerHTML =
+                            '<i class="fas fa-check-circle" style="color: #10b981; font-size: 24px;"></i><br>QR Code Scanned Successfully!';
+
+                    // Check if vehicle is selected
+                    const selectedInput = document.querySelector('input[name="selectedVehicle"]:checked');
+                    if (selectedInput) {
+                        selectedVehicleId = selectedInput.value;
+                        console.log("Both QR and vehicle ready, starting session...");
+
+                        // Wait a moment to show success message, then start
+                        setTimeout(() => {
+                            startChargingWithData();
+                        }, 1000);
+                    } else {
+                        // Prompt user to select vehicle
+                        document.getElementById("qrStatus").innerHTML =
+                                '<i class="fas fa-check-circle" style="color: #10b981; font-size: 24px;"></i><br>QR Code Scanned! Please select a vehicle.';
+                    }
+
+                } catch (e) {
+                    alert("Invalid QR code format: " + e.message);
+                    document.getElementById("qrStatus").textContent = "Invalid QR code. Please try again.";
+                }
+            }
+
+            function startChargingWithData() {
+                if (!scannedQrData || !selectedVehicleId) {
+                    alert("Please scan QR code and select a vehicle.");
+                    return;
+                }
+
+                const {stationId, poleId, connectorId} = scannedQrData;
+
+                console.log("Starting charging session...");
+                console.log("Station:", stationId, "Pole:", poleId, "Connector:", connectorId, "Vehicle:", selectedVehicleId);
+
+                // Close modal
+                document.getElementById("combinedModal").style.display = "none";
+
+                // Clear variables
+                scannedQrData = null;
+
+                // Submit form
+                startQRChargingSession(stationId, poleId, connectorId, selectedVehicleId);
+            }
+
+            // Submit charging session form
+            function startQRChargingSession(stationId, poleId, connectorId, vehicleId) {
+                console.log("Submitting form to start charging session...");
+
                 const form = document.createElement("form");
                 form.method = "POST";
                 form.action = "ChargingSessionController";
@@ -686,7 +1907,8 @@
                     action: 'startQRSession',
                     stationId: stationId,
                     poleId: poleId,
-                    connectorId: connectorId
+                    connectorId: connectorId,
+                    vehicleId: vehicleId
                 };
 
                 for (const key in params) {
@@ -702,79 +1924,228 @@
             }
 
             function onScanError(errorMessage) {
-                // Ignore minor errors
+                // Bỏ qua lỗi nhỏ
             }
 
-            // Open QR scanner
-            document.getElementById("startBtn")?.addEventListener("click", () => {
-                document.getElementById("qrModal").style.display = "flex";
+            // Open combined modal
+            const startBtn = document.getElementById("startBtn");
+            if (startBtn) {
+                startBtn.addEventListener("click", () => {
+                    console.log("Opening combined modal...");
 
-                if (!html5QrCode) {
-                    html5QrCode = new Html5Qrcode("reader");
-                }
+                    // Reset state
+                    scannedQrData = null;
+                    selectedVehicleId = null;
 
-                html5QrCode.start(
-                    {facingMode: "environment"},
-                    {
-                        fps: 10,
-                        qrbox: {width: 300, height: 300}
-                    },
-                    onScanSuccess,
-                    onScanError
-                ).catch(err => {
-                    console.error("Camera error:", err);
-                    alert("Cannot access camera. Please check permissions.");
+                    // Get default selected vehicle if any
+                    const defaultSelected = document.querySelector('input[name="selectedVehicle"]:checked');
+                    if (defaultSelected) {
+                        selectedVehicleId = defaultSelected.value;
+                        defaultSelected.closest(".vehicle-card").classList.add("selected");
+                    }
+
+                    // Show modal
+                    document.getElementById("combinedModal").style.display = "flex";
+                    document.getElementById("qrStatus").textContent = "Point camera at QR code";
+
+                    // Start QR scanner
+                    if (!html5QrCode) {
+                        html5QrCode = new Html5Qrcode("reader");
+                    }
+
+                    html5QrCode.start(
+                            {facingMode: "environment"},
+                            {fps: 10, qrbox: {width: 400, height: 400}},
+                            onScanSuccess,
+                            onScanError
+                            ).catch(err => {
+                        console.error("Camera error:", err);
+                        document.getElementById("qrStatus").innerHTML =
+                                '<i class="fas fa-exclamation-circle" style="color: #ef4444;"></i><br>Cannot access camera. Please check permissions.';
+                    });
                 });
-            });
+            }
 
-            // Close modal
-            document.getElementById("closeModal").addEventListener("click", () => {
+            // Close combined modal
+            function closeCombinedModal() {
+                // Đóng modal ngay lập tức
+                document.getElementById("combinedModal").style.display = "none";
+
+                // Clear reader element
+                document.getElementById("reader").innerHTML = "";
+
+                // Reset variables
+                scannedQrData = null;
+                selectedVehicleId = null;
+
+                // Chỉ dừng scanner nếu nó đang chạy
                 if (html5QrCode) {
                     html5QrCode.stop().then(() => {
-                        document.getElementById("reader").innerHTML = "";
-                        document.getElementById("qrModal").style.display = "none";
+                        console.log("Scanner stopped in closeCombinedModal");
+                    }).catch(err => {
+                        // Bỏ qua lỗi nếu scanner đã dừng rồi
+                        console.log("Scanner already stopped or not running");
                     });
-                } else {
-                    document.getElementById("qrModal").style.display = "none";
                 }
-            });
-
-            // Auto-update battery info every 3 seconds
+            }
+        </script>
+        <script>
             function updateBatteryAndSessionInfo() {
-                fetch('getActiveSessionInfo')
-                    .then(res => res.json())
-                    .then(data => {
-                        const batteryIcon = document.querySelector('.battery-card .battery-icon');
-                        const batteryFill = document.querySelector('.battery-card .battery-fill');
-                        const batteryTip = document.querySelector('.battery-card .battery-tip');
-                        const batteryValue = document.querySelector('.battery-card .card-value');
-                        const timeInfo = document.querySelector('.time-info');
+                console.log('Fetching session info update...');
+                fetch('${pageContext.request.contextPath}/getActiveSessionInfo')
+                        .then(res => {
+                            console.log('Response status:', res.status);
+                            if (!res.ok)
+                                throw new Error('Network response was not ok');
+                            return res.json();
+                        })
+                        .then(data => {
+                            console.log('Session data received:', data);
 
-                        if (data.hasActiveSession && data.SOC !== null) {
-                            batteryFill?.classList.remove('disconnected');
-                            batteryIcon?.classList.remove('disconnected');
-                            batteryTip?.classList.remove('disconnected');
-                            batteryValue?.classList.remove('disconnected');
+                            // Get all battery elements
+                            const batteryIcon = document.querySelector('.battery-card .battery-icon');
+                            const batteryFill = document.querySelector('.battery-card .battery-fill');
+                            const batteryTip = document.querySelector('.battery-card .battery-tip');
+                            const batteryValue = document.querySelector('.battery-card .card-value');
+                            const timeInfo = document.querySelector('.time-info');
 
-                            if (batteryFill) batteryFill.style.width = data.SOC + '%';
-                            if (batteryValue) batteryValue.textContent = Math.round(data.SOC) + '%';
-                            if (timeInfo) timeInfo.textContent = 'Estimated time remaining: ' + data.estimatedTimeRemaining;
-                        } else {
-                            batteryFill?.classList.add('disconnected');
-                            batteryIcon?.classList.add('disconnected');
-                            batteryTip?.classList.add('disconnected');
-                            batteryValue?.classList.add('disconnected');
+                            if (data.hasActiveSession && data.SOC !== null) {
+                                const currentSOC = parseFloat(data.SOC);
+                                console.log('Parsed SOC:', currentSOC);
+                                // Has active session - update all elements
+                                if (batteryFill && batteryValue && batteryIcon && batteryTip) {
+                                    // Remove disconnected classes
+                                    batteryFill.classList.remove('disconnected');
+                                    batteryIcon.classList.remove('disconnected');
+                                    batteryTip.classList.remove('disconnected');
+                                    batteryValue.classList.remove('disconnected');
 
-                            if (batteryFill) batteryFill.style.width = '0%';
-                            if (batteryValue) batteryValue.textContent = '--';
-                            if (timeInfo) timeInfo.textContent = data.estimatedTimeRemaining || 'Not connected to charging station';
-                        }
-                    })
-                    .catch(err => console.error('Error fetching session info:', err));
+                                    // Update values
+                                    batteryFill.style.width = data.SOC + '%';
+                                    batteryValue.textContent = Math.floor(currentSOC) + '%';
+                                }
+
+                                // Update estimated time remaining
+                                if (timeInfo) {
+                                    timeInfo.textContent = 'Estimated remaining time: ' + data.estimatedTimeRemaining;
+                                    console.log('Time remaining updated to:', data.estimatedTimeRemaining);
+                                }
+
+                                // === AUTO STOP LOGIC ===
+                                if (currentSOC >= 100 && data.sessionId && !window.isStoppingSession) {
+                                    console.log("SOC reached 100%, auto-stopping session:", data.sessionId);
+                                    window.isStoppingSession = true; // Prevent multiple stop attempts
+
+                                    // Call stop function with confirmation
+                                    stopChargingSession(data.sessionId);
+
+                                    // Reset flag after 5 seconds to allow retry if needed
+                                    setTimeout(() => {
+                                        window.isStoppingSession = false;
+                                    }, 5000);
+                                }
+                            } else {
+                                // No active session
+                                if (batteryFill && batteryValue && batteryIcon && batteryTip) {
+                                    // Add disconnected classes
+                                    batteryFill.classList.add('disconnected');
+                                    batteryIcon.classList.add('disconnected');
+                                    batteryTip.classList.add('disconnected');
+                                    batteryValue.classList.add('disconnected');
+
+                                    batteryFill.style.width = '0%';
+                                    batteryValue.textContent = '--';
+                                }
+
+                                // Update time info
+                                if (timeInfo) {
+                                    timeInfo.textContent = data.estimatedTimeRemaining;
+                                }
+
+                                console.log('No active session - set to disconnected');
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error fetching session info:', err);
+                        });
             }
 
             updateBatteryAndSessionInfo();
-            setInterval(updateBatteryAndSessionInfo, 3000);
+            setInterval(updateBatteryAndSessionInfo, 1000);
+
+            function toggleUserMenu() {
+                const dropdown = document.getElementById('userMenuDropdown');
+                dropdown.classList.toggle('show');
+            }
+
+            // Close dropdown when clicking outside
+            window.addEventListener('click', function (e) {
+                if (!e.target.matches('.user-menu-trigger') && !e.target.closest('.user-menu-trigger')) {
+                    const dropdown = document.getElementById('userMenuDropdown');
+                    if (dropdown && dropdown.classList.contains('show')) {
+                        dropdown.classList.remove('show');
+                    }
+                }
+            });
+        </script>
+
+        <script>
+            function openTopupModal() {
+                document.getElementById('topupModal').style.display = 'flex';
+                document.getElementById('topupAmount').value = '';
+            }
+
+            function closeTopupModal() {
+                document.getElementById('topupModal').style.display = 'none';
+            }
+
+            function setAmount(amount) {
+                document.getElementById('topupAmount').value = amount;
+
+                // Update active state for buttons
+                document.querySelectorAll('.quick-amount-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+
+            // Validate form before submit
+            document.getElementById('topupForm').addEventListener('submit', function (e) {
+                const amount = parseInt(document.getElementById('topupAmount').value);
+
+                if (isNaN(amount) || amount < 10000) {
+                    e.preventDefault();
+                    alert('Số tiền nạp tối thiểu là 10,000 VND');
+                    return false;
+                }
+
+                if (amount > 50000000) {
+                    e.preventDefault();
+                    alert('Số tiền nạp tối đa là 50,000,000 VND');
+                    return false;
+                }
+
+                return true;
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function (e) {
+                const modal = document.getElementById('topupModal');
+                if (e.target === modal) {
+                    closeTopupModal();
+                }
+            });
+
+            // Show success/error messages from session
+            <c:if test="${not empty sessionScope.SUCCESS}">
+            alert("${sessionScope.SUCCESS}");
+                <c:remove var="SUCCESS" scope="session" />
+            </c:if>
+
+            <c:if test="${not empty sessionScope.error}">
+            alert("${sessionScope.error}");
+                <c:remove var="error" scope="session" />
+            </c:if>
         </script>
     </body>
 </html>

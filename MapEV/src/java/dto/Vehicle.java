@@ -5,7 +5,6 @@ import java.sql.Timestamp;
 public class Vehicle {
     private String vehicleId;  // UNIQUEIDENTIFIER
     private String userId;     // UNIQUEIDENTIFIER
-    private String companyId;  // UNIQUEIDENTIFIER
     private String licensePlate;
     private String brandName;
     private String modelName;
@@ -45,15 +44,7 @@ public class Vehicle {
     public void setUserId(String userId) {
         this.userId = userId;
     }
-
-    public String getCompanyId() {
-        return companyId;
-    }
-
-    public void setCompanyId(String companyId) {
-        this.companyId = companyId;
-    }
-
+    
     public String getLicensePlate() {
         return licensePlate;
     }

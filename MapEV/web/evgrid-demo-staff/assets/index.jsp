@@ -220,7 +220,7 @@
             </a>
 
             <!-- Incident Reports -->
-            <a href="<%= request.getContextPath() %>/MainController?action=showReportForm" class="feature-card">
+            <a href="/MapEV/evgrid-demo-staff/assets/staff.jsp" class="feature-card">
                 <div class="feature-icon incident">
                     <i class="bi bi-exclamation-triangle"></i>
                 </div>

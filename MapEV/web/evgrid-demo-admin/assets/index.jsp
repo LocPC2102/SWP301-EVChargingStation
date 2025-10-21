@@ -3,7 +3,7 @@
     Created on : Oct 16, 2025, 2:50:00 PM
     Author     : Gemini
 --%>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="vi">

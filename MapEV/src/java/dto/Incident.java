@@ -17,7 +17,28 @@ public class Incident {
     private Date updatedAt;
     private String statusHistory;
 
-// getters and setters (omitted here for brevity) - add all standard getters/setters
+    // --- TRƯỜNG MỚI ---
+    private String staffName;
+    private String stationName;
+    
+    // --- GETTERS/SETTERS MỚI ---
+    public String getStaffName() {
+        return staffName;
+    }
+
+    public void setStaffName(String staffName) {
+        this.staffName = staffName;
+    }
+
+    public String getStationName() {
+        return stationName;
+    }
+
+    public void setStationName(String stationName) {
+        this.stationName = stationName;
+    }
+    
+    // --- Getters and setters cũ (giữ nguyên) ---
     public String getIncidentId() {
         return incidentId;
     }

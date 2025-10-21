@@ -75,7 +75,8 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute("userId", user.getUserId());
             session.setAttribute("userEmail", user.getEmail());
             session.setAttribute("userRole", user.getRole());
-            
+            System.out.println("💰 WalletBalance: " + user.getWalletBalance());
+
             // Redirect to dashboard (fix: giữ context path)
             String redirectURL = request.getContextPath() + "/dashboard.jsp";
             System.out.println("➡️ Redirecting to: " + redirectURL);

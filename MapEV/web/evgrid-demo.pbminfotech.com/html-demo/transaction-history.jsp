@@ -9,7 +9,7 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>EV Power-Transaction History</title>
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-        
+
         <style>
             /* Reset & Base */
             * {
@@ -17,19 +17,19 @@
                 padding: 0;
                 box-sizing: border-box;
             }
-            
+
             body {
                 font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
                 background-color: #f8f9fa;
                 color: #1f2937;
             }
-            
+
             .app-container {
                 display: flex;
                 min-height: 100vh;
                 width: 100%;
             }
-            
+
             .main-content {
                 flex: 1;
                 margin-left: 256px;
@@ -37,14 +37,14 @@
                 flex-direction: column;
                 min-height: 100vh;
             }
-            
+
             .content-wrapper {
                 padding: 32px;
                 max-width: 1400px;
                 width: 100%;
                 margin: 0 auto;
             }
-            
+
             /* Messages */
             .success-msg {
                 padding: 14px 18px;
@@ -55,7 +55,7 @@
                 color: #065f46;
                 border-left: 4px solid #10b981;
             }
-            
+
             .error-msg {
                 padding: 14px 18px;
                 border-radius: 10px;
@@ -66,6 +66,203 @@
                 border-left: 4px solid #ef4444;
             }
             
+            /* Top Page Header (New) */
+            .page-header-top {
+                background: white;
+                padding: 20px 32px;
+                border-bottom: 1px solid #e5e7eb;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+            
+            .page-header-left {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .page-breadcrumb {
+                font-size: 13px;
+                color: #9ca3af;
+                font-weight: 400;
+                margin: 0;
+            }
+            
+            .page-title-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            
+            .page-title-main {
+                font-size: 24px;
+                font-weight: 700;
+                color: #1f2937;
+                margin: 0;
+            }
+            
+            .verified-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 4px 12px;
+                background: #d1fae5;
+                color: #065f46;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 500;
+            }
+            
+            .verified-badge i {
+                color: #10b981;
+                font-size: 14px;
+            }
+            
+            .page-header-right {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+            
+            .find-station-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+            }
+            
+            .find-station-btn:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+                transform: translateY(-2px);
+            }
+            
+            .find-station-btn i {
+                font-size: 18px;
+            }
+            
+            .user-menu {
+                position: relative;
+            }
+            
+            .user-menu-trigger {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 12px;
+                border: none;
+                background: white;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            
+            .user-menu-trigger:hover {
+                background: #f9fafb;
+            }
+            
+            .user-menu-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid #ecfdf5;
+            }
+            
+            .user-menu-avatar.default {
+                background: linear-gradient(135deg, #10b981, #059669);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+            }
+            
+            .user-menu-name {
+                font-size: 14px;
+                font-weight: 500;
+                color: #1f2937;
+                max-width: 150px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            
+            .user-menu-dropdown {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                right: 0;
+                min-width: 200px;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+                border: 1px solid #e5e7eb;
+                overflow: hidden;
+                animation: dropdownFadeIn 0.2s ease;
+            }
+            
+            .user-menu-dropdown.show {
+                display: block;
+            }
+            
+            @keyframes dropdownFadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .user-menu-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                border: none;
+                background: white;
+                width: 100%;
+                text-align: left;
+                font-size: 14px;
+                color: #1f2937;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            
+            .user-menu-item:hover {
+                background: #f9fafb;
+            }
+            
+            .user-menu-item.logout {
+                color: #ef4444;
+                border-top: 1px solid #f3f4f6;
+            }
+            
+            .user-menu-item.logout:hover {
+                background: #fef2f2;
+            }
+            
+            .user-menu-item i {
+                font-size: 16px;
+                width: 20px;
+                text-align: center;
+            }
+            
             /* Page Header */
             .page-header {
                 margin-bottom: 32px;
@@ -73,29 +270,29 @@
                 justify-content: space-between;
                 align-items: center;
             }
-            
+
             .page-title {
                 font-size: 28px;
                 font-weight: 700;
                 color: #1f2937;
             }
-            
+
             .balance-info {
                 text-align: right;
             }
-            
+
             .balance-label {
                 font-size: 14px;
                 color: #6b7280;
                 margin-bottom: 4px;
             }
-            
+
             .balance-amount {
                 font-size: 24px;
                 font-weight: 700;
                 color: #10b981;
             }
-            
+
             /* Filter Section */
             .filter-section {
                 background: white;
@@ -105,14 +302,14 @@
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
                 border: 1px solid #e5e7eb;
             }
-            
+
             .filter-tabs {
                 display: flex;
                 gap: 12px;
                 margin-bottom: 20px;
                 flex-wrap: wrap;
             }
-            
+
             .filter-tab {
                 padding: 8px 18px;
                 border: 1px solid #d1d5db;
@@ -124,26 +321,26 @@
                 cursor: pointer;
                 transition: all 0.3s ease;
             }
-            
+
             .filter-tab:hover {
                 background: #f9fafb;
                 color: #374151;
             }
-            
+
             .filter-tab.active {
                 background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
                 border-color: #10b981;
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
             }
-            
+
             .date-filters {
                 display: flex;
                 align-items: center;
                 gap: 12px;
                 flex-wrap: wrap;
             }
-            
+
             .date-range {
                 display: flex;
                 align-items: center;
@@ -151,12 +348,12 @@
                 font-size: 14px;
                 color: #6b7280;
             }
-            
+
             .date-range svg {
                 color: #10b981;
                 fill: #10b981;
             }
-            
+
             .date-input {
                 padding: 8px 12px;
                 border: 1px solid #d1d5db;
@@ -165,13 +362,13 @@
                 color: #374151;
                 transition: all 0.3s ease;
             }
-            
+
             .date-input:focus {
                 outline: none;
                 border-color: #10b981;
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
-            
+
             /* Transaction Table */
             .transaction-section {
                 background: white;
@@ -180,16 +377,16 @@
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
                 border: 1px solid #e5e7eb;
             }
-            
+
             .table-container {
                 overflow-x: auto;
             }
-            
+
             .transaction-table {
                 width: 100%;
                 border-collapse: collapse;
             }
-            
+
             .transaction-table th {
                 background: #f9fafb;
                 padding: 14px 16px;
@@ -201,22 +398,22 @@
                 letter-spacing: 0.5px;
                 border-bottom: 2px solid #e5e7eb;
             }
-            
+
             .transaction-table td {
                 padding: 16px;
                 border-bottom: 1px solid #f3f4f6;
                 font-size: 14px;
                 color: #1f2937;
             }
-            
+
             .transaction-row {
                 transition: background-color 0.2s ease;
             }
-            
+
             .transaction-row:hover {
                 background-color: #f9fafb;
             }
-            
+
             .status-badge {
                 padding: 5px 12px;
                 border-radius: 20px;
@@ -224,32 +421,32 @@
                 font-weight: 600;
                 display: inline-block;
             }
-            
+
             .status-badge.completed {
                 background: linear-gradient(135deg, #d1fae5, #a7f3d0);
                 color: #065f46;
             }
-            
+
             .status-badge.pending {
                 background: linear-gradient(135deg, #fef3c7, #fde68a);
                 color: #92400e;
             }
-            
+
             .status-badge.failed {
                 background: linear-gradient(135deg, #fee2e2, #fecaca);
                 color: #991b1b;
             }
-            
+
             .status-badge.cancelled {
                 background: linear-gradient(135deg, #e5e7eb, #d1d5db);
                 color: #374151;
             }
-            
+
             .payment-badge {
                 font-size: 13px;
                 color: #6b7280;
             }
-            
+
             .detail-btn {
                 padding: 8px 16px;
                 background: linear-gradient(135deg, #10b981, #059669);
@@ -261,30 +458,30 @@
                 cursor: pointer;
                 transition: all 0.3s ease;
             }
-            
+
             .detail-btn:hover {
                 background: linear-gradient(135deg, #059669, #047857);
                 box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
                 transform: translateY(-2px);
             }
-            
+
             .empty-state {
                 text-align: center;
                 padding: 60px 20px;
                 color: #9ca3af;
             }
-            
+
             .empty-state p {
                 font-size: 16px;
                 font-weight: 500;
                 margin-bottom: 8px;
             }
-            
+
             .empty-state small {
                 font-size: 14px;
                 color: #d1d5db;
             }
-            
+
             /* Modal */
             .modal {
                 display: none;
@@ -298,7 +495,7 @@
                 background-color: rgba(0, 0, 0, 0.5);
                 backdrop-filter: blur(4px);
             }
-            
+
             .modal-content {
                 background-color: white;
                 margin: 5% auto;
@@ -308,7 +505,7 @@
                 max-width: 600px;
                 box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             }
-            
+
             .close-btn {
                 position: absolute;
                 top: 20px;
@@ -329,7 +526,7 @@
                 z-index: 10;
                 box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             }
-            
+
             .close-btn:hover {
                 background: #808080;
                 color: white;
@@ -361,25 +558,25 @@
                 border-radius: 1px;
                 transform: rotate(-45deg);
             }
-            
+
             .modal-header {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 margin-bottom: 24px;
             }
-            
+
             .modal-title {
                 font-size: 20px;
                 font-weight: 700;
                 color: #1f2937;
             }
-            
+
             .switch-container {
                 display: flex;
                 align-items: center;
             }
-            
+
             .switch-toggle {
                 position: relative;
                 background: #f3f4f6;
@@ -388,7 +585,7 @@
                 display: flex;
                 gap: 4px;
             }
-            
+
             .switch-slider {
                 position: absolute;
                 width: calc(50% - 4px);
@@ -400,11 +597,11 @@
                 left: 4px;
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
             }
-            
+
             .switch-slider.bill {
                 left: calc(50% + 0px);
             }
-            
+
             .switch-option {
                 padding: 8px 20px;
                 background: transparent;
@@ -418,22 +615,22 @@
                 position: relative;
                 z-index: 1;
             }
-            
+
             .switch-option.active {
                 color: white;
             }
-            
+
             .detail-content,
             .bill-content {
                 display: none;
             }
-            
+
             .detail-content.active,
             .bill-content.active {
                 display: block;
                 animation: fadeIn 0.3s ease;
             }
-            
+
             @keyframes fadeIn {
                 from {
                     opacity: 0;
@@ -442,31 +639,31 @@
                     opacity: 1;
                 }
             }
-            
+
             .info-grid {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
                 gap: 16px;
             }
-            
+
             .info-item {
                 display: flex;
                 flex-direction: column;
                 gap: 6px;
             }
-            
+
             .info-label {
                 font-size: 13px;
                 color: #6b7280;
                 font-weight: 500;
             }
-            
+
             .info-value {
                 font-size: 15px;
                 color: #1f2937;
                 font-weight: 500;
             }
-            
+
             .transaction-id {
                 font-family: 'Courier New', monospace;
                 font-size: 13px;
@@ -475,19 +672,19 @@
                 padding: 4px 8px;
                 border-radius: 6px;
             }
-            
+
             .amount-highlight {
                 font-size: 18px;
                 font-weight: 700;
                 color: #10b981;
             }
-            
+
             .bill-summary {
                 display: flex;
                 flex-direction: column;
                 gap: 16px;
             }
-            
+
             .bill-row {
                 display: flex;
                 justify-content: space-between;
@@ -495,54 +692,54 @@
                 padding-bottom: 16px;
                 border-bottom: 1px solid #f3f4f6;
             }
-            
+
             .bill-label {
                 font-size: 14px;
                 color: #6b7280;
                 font-weight: 500;
             }
-            
+
             .bill-value {
                 font-size: 15px;
                 color: #1f2937;
                 font-weight: 600;
             }
-            
+
             /* Responsive */
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
                 }
-                
+
                 .info-grid {
                     grid-template-columns: 1fr;
                 }
             }
-            
+
             @media (max-width: 768px) {
                 .content-wrapper {
                     padding: 20px;
                 }
-                
+
                 .page-header {
                     flex-direction: column;
                     align-items: flex-start;
                     gap: 16px;
                 }
-                
+
                 .transaction-table {
                     font-size: 12px;
                 }
-                
+
                 .transaction-table th,
                 .transaction-table td {
                     padding: 10px 8px;
                 }
-                
+
                 .filter-tabs {
                     gap: 8px;
                 }
-                
+
                 .filter-tab {
                     font-size: 13px;
                     padding: 6px 14px;
@@ -641,7 +838,67 @@
             .session-content tr:hover {
                 background: #f9fafb;
             }
-
+            
+            /* Responsive */
+            @media (max-width: 1024px) {
+                .main-content {
+                    margin-left: 0;
+                }
+                
+                .info-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+            
+            @media (max-width: 768px) {
+                .content-wrapper {
+                    padding: 20px;
+                }
+                
+                .page-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 16px;
+                }
+                
+                .transaction-table {
+                    font-size: 12px;
+                }
+                
+                .transaction-table th,
+                .transaction-table td {
+                    padding: 10px 8px;
+                }
+                
+                .filter-tabs {
+                    gap: 8px;
+                }
+                
+                .filter-tab {
+                    font-size: 13px;
+                    padding: 6px 14px;
+                }
+                
+                .page-header-top {
+                    padding: 16px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 12px;
+                }
+                
+                .page-header-right {
+                    width: 100%;
+                    justify-content: space-between;
+                }
+                
+                .find-station-btn span {
+                    display: none;
+                }
+                
+                .find-station-btn {
+                    padding: 10px 14px;
+                }
+            }
         </style>
     </head>
     <body>
@@ -651,6 +908,68 @@
             <%@ include file="profile-manage-sidebar.jsp" %>
 
             <div class="main-content">
+                <!-- Page Header Top -->
+                <div class="page-header-top">
+                    <div class="page-header-left">
+                        <p class="page-breadcrumb">Pages / Transaction History</p>
+                        <div class="page-title-wrapper">
+                            <h1 class="page-title-main">Transaction History</h1>
+                            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
+                                <span class="verified-badge">
+                                    <i class='bx bx-badge-check'></i>
+                                    Verified Account
+                                </span>
+                            </c:if>
+                        </div>
+                    </div>
+                    <div class="page-header-right">
+                        <button type="button" class="find-station-btn" onclick="window.location.href='StationController?action=list'">
+                            <i class='bx bx-map'></i>
+                            <span>Find Station</span>
+                        </button>
+                        <div class="user-menu">
+                            <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                        <c:choose>
+                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                <img class="user-menu-avatar" src="${sessionScope.user.avatarUrl}" alt="Avatar">
+                                            </c:when>
+                                            <c:otherwise>
+                                                <img class="user-menu-avatar" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar">
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <div class="user-menu-avatar default">
+                                            <i class='bx bx-user' style="font-size: 20px;"></i>
+                                        </div>
+                                    </c:otherwise>
+                                </c:choose>
+                                <span class="user-menu-name">
+                                    <c:choose>
+                                        <c:when test="${not empty sessionScope.user.fullName}">
+                                            ${sessionScope.user.fullName}
+                                        </c:when>
+                                        <c:otherwise>
+                                            User
+                                        </c:otherwise>
+                                    </c:choose>
+                                </span>
+                                <i class='bx bx-chevron-down'></i>
+                            </button>
+                            <div class="user-menu-dropdown" id="userMenuDropdown">
+                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                    <button type="submit" class="user-menu-item logout">
+                                        <i class='bx bx-log-out'></i>
+                                        <span>Logout</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
                 <div class="content-wrapper">
                     <!-- Success/Error Messages -->
                     <c:if test="${not empty error}">
@@ -666,14 +985,7 @@
                         <div class="balance-info">
                             <p class="balance-label">Account balance</p>
                             <p class="balance-amount">
-                                <c:choose>
-                                    <c:when test="${not empty sessionScope.accountBalance}">
-                                        <fmt:formatNumber value="${sessionScope.accountBalance}" type="currency" currencyCode="VND"/>
-                                    </c:when>
-                                    <c:otherwise>
-                                        1,250,000 VND
-                                    </c:otherwise>
-                                </c:choose>
+                                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
                             </p>
                         </div>
                     </div>
@@ -707,18 +1019,17 @@
                     </div>
 
                     <!-- Transaction Table -->
-                    <!-- Transaction Table -->
                     <div class="transaction-section">
                         <div class="table-container">
                             <table class="transaction-table">
                                 <thead>
                                     <tr>
                                         <th>Transaction Date</th>
-                                        <th>Total Amount</th>
-                                        <th>Wallet Balance After</th>
-                                        <th>Payment Method</th>
-                                        <th>Transaction Type</th>
+                                        <th>Station</th>
+                                        <th>KWh</th>
+                                        <th>Total amount</th>
                                         <th>Status</th>
+                                        <th>Payment method</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -1046,7 +1357,7 @@
                     sessionTr.style.display = 'none';
                     content.classList.remove('open');
                     transactionRow.classList.remove('expanded');
-                            setTimeout(() => sessionTr.style.display = 'none', 300);
+                    setTimeout(() => sessionTr.style.display = 'none', 300);
 
                 } else {
                     sessionTr.style.display = 'table-row';
@@ -1087,8 +1398,8 @@
 
             // Open modal
             function openModal(button) {
-                    console.log('Invoice Number:', button.dataset.invoiceNumber); // Debug
-    console.log('All dataset:', button.dataset);
+                console.log('Invoice Number:', button.dataset.invoiceNumber); // Debug
+                console.log('All dataset:', button.dataset);
                 document.getElementById("transactionModal").style.display = "block";
                 switchToDetail();
 
@@ -1146,7 +1457,7 @@
                     parent.style.display = "flex";
                 } else {
                     parent.style.display = "none";
-            }
+                }
             }
 
             function setInnerText(id, value) {
@@ -1185,10 +1496,22 @@
                     closeModal();
                 }
             }
-
-            function setInnerText(id, value) {
-                document.getElementById(id).innerText = (value || '-').trim();
+            
+            // ===== USER MENU TOGGLE =====
+            function toggleUserMenu() {
+                const dropdown = document.getElementById('userMenuDropdown');
+                dropdown.classList.toggle('show');
             }
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                const userMenu = document.querySelector('.user-menu');
+                const dropdown = document.getElementById('userMenuDropdown');
+                
+                if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
+                }
+            });
         </script>
     </body>
 </html>

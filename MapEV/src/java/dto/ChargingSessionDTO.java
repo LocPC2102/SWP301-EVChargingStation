@@ -4,6 +4,7 @@ import java.sql.Timestamp;
 import java.util.Random;
 
 public class ChargingSessionDTO {
+
     // Core fields
     private String sessionId;
     private String userId;
@@ -11,24 +12,24 @@ public class ChargingSessionDTO {
     private String vehicleId;
     private String connectorId;
     private String bookingId;
-    
+
     // Pricing fields
     private double basePricePerKWH;
     private double appliedPricePerKWH;
     private String subscriptionId;
-    
+
     // Session data
     private Timestamp startTime;
     private Timestamp endTime;
     private double energyDeliveredKWH;
     private double totalCost;
     private String status;
-    
+
     // Invoice fields
     private String userInvoiceId;
     private String companyInvoiceId;
     private Timestamp createdAt;
-    
+
     // Display fields (for UI)
     private String stationName;
     private String poleName;
@@ -42,14 +43,13 @@ public class ChargingSessionDTO {
     private static final Random random = new Random();
 
     // ===== CONSTRUCTORS =====
-    
     public ChargingSessionDTO() {
     }
 
     // Constructor with core fields (updated to use double)
     public ChargingSessionDTO(String sessionId, String userId, String companyId, String vehicleId,
-            String connectorId, double basePricePerKWH, double appliedPricePerKWH, 
-            String subscriptionId, Timestamp startTime, Timestamp endTime, 
+            String connectorId, double basePricePerKWH, double appliedPricePerKWH,
+            String subscriptionId, Timestamp startTime, Timestamp endTime,
             double energyDeliveredKWH, double totalCost, String status, Timestamp createdAt) {
         this.sessionId = sessionId;
         this.userId = userId;
@@ -68,9 +68,9 @@ public class ChargingSessionDTO {
     }
 
     // ===== BUSINESS LOGIC METHODS =====
-    
     /**
-     * Calculate charged percentage based on energy delivered vs battery capacity
+     * Calculate charged percentage based on energy delivered vs battery
+     * capacity
      */
     public double getChargedPercentage() {
         if (batteryCapacityKWH <= 0 || energyDeliveredKWH <= 0) {
@@ -87,8 +87,8 @@ public class ChargingSessionDTO {
     }
 
     /**
-     * Calculate current State of Charge (SOC)
-     * SOC = Initial SOC + Charged Percentage
+     * Calculate current State of Charge (SOC) SOC = Initial SOC + Charged
+     * Percentage
      */
     public double getCurrentSOC() {
         if (batteryCapacityKWH <= 0) {
@@ -108,19 +108,27 @@ public class ChargingSessionDTO {
     }
 
     /**
-     * Get consistent initial SOC for each session (15-35%)
-     * Uses sessionId hash to ensure same initial SOC for same session
+     * Get consistent initial SOC for each session (15-35%) Uses sessionId hash
+     * to ensure same initial SOC for same session
      */
+//    private double getInitialSOCForSession() {
+//        if (sessionId == null) {
+//            return 20.0; // Default initial SOC
+//        }
+//
+//        // Use hash of sessionId to generate consistent initial SOC (15-35%)
+//        int hash = Math.abs(sessionId.hashCode());
+//        return 15.0 + (hash % 21); // Range: 15-35%
+//    }
     private double getInitialSOCForSession() {
-        if (sessionId == null) {
-            return 20.0; // Default initial SOC
-        }
-
-        // Use hash of sessionId to generate consistent initial SOC (15-35%)
-        int hash = Math.abs(sessionId.hashCode());
-        return 15.0 + (hash % 21); // Range: 15-35%
+//        if (sessionId == null) {
+//            return 20.0; // Default initial SOC
+//        }
+//
+//        // Use hash of sessionId to generate consistent initial SOC (15-35%)
+//        int hash = Math.abs(sessionId.hashCode());
+        return 50;
     }
-
     /**
      * Calculate estimated time remaining to full charge
      */
@@ -130,26 +138,52 @@ public class ChargingSessionDTO {
         }
 
         double currentSOC = getCurrentSOC();
-        if (currentSOC >= 100.0) {
-            return "Completed";
-        }
-        
+//        if (currentSOC >= 100.0) {
+//            return "Completed";
+//        }
+
         // Calculate remaining battery capacity to charge
         double remainingCapacity = batteryCapacityKWH * (100 - currentSOC) / 100;
-        
+
         // Calculate remaining time based on charging power
         double hoursRemaining = remainingCapacity / maxChargingPowerKW;
-        int minutesRemaining = (int) (hoursRemaining * 60);
+        double minutesRemainingExact = hoursRemaining * 60;
 
-        if (minutesRemaining <= 0) {
+        int minutesDisplay = (int) minutesRemainingExact;
+        // ===== DEBUG LOG =====
+        System.out.println("=== DEBUG ESTIMATED TIME REMAINING ===");
+        System.out.println("Session ID: " + sessionId);
+        System.out.println("Battery Capacity: " + batteryCapacityKWH + " kWh");
+        System.out.println("Max Charging Power: " + maxChargingPowerKW + " kW");
+        System.out.println("Energy Delivered: " + energyDeliveredKWH + " kWh");
+        System.out.println("Initial SOC: " + getInitialSOCForSession() + " %");
+        System.out.println("Current SOC: " + currentSOC + " %");
+        System.out.println("Remaining Capacity: " + remainingCapacity + " kWh");
+        System.out.println("Hours Remaining: " + hoursRemaining);
+        System.out.println("Minutes Remaining: " + minutesRemainingExact + ", " + minutesDisplay);
+        System.out.println("=======================================");
+        if (minutesRemainingExact <= 0) {
             return "Completed";
-        } else if (minutesRemaining < 60) {
-            return minutesRemaining + " minutes";
+        } else if (minutesDisplay == 0) {
+            return "<1 minute";
+        } else if (minutesDisplay < 60) {
+            return minutesDisplay + " minutes";
         } else {
-            int hours = minutesRemaining / 60;
-            int minutes = minutesRemaining % 60;
+            int hours = minutesDisplay / 60;
+            int minutes = minutesDisplay % 60;
             return hours + "h " + minutes + "m";
         }
+    }
+
+    public String getSOCSummary() {
+        double initialSOC = getInitialSOCForSession();
+        double finalSOC = getCurrentSOC();
+
+        // Làm tròn gọn gàng
+        int start = (int) Math.round(initialSOC);
+        int end = (int) Math.round(finalSOC);
+
+        return start + "% → " + end + "%";
     }
 
     /**
@@ -174,7 +208,6 @@ public class ChargingSessionDTO {
     }
 
     // ===== GETTERS & SETTERS =====
-    
     public String getSessionId() {
         return sessionId;
     }
@@ -270,12 +303,12 @@ public class ChargingSessionDTO {
     public void setEnergyDeliveredKWH(double energyDeliveredKWH) {
         this.energyDeliveredKWH = energyDeliveredKWH;
     }
-    
+
     // ✅ Backward compatibility (old naming convention)
     public double getEnergyDeliveredkWh() {
         return energyDeliveredKWH;
     }
-    
+
     public void setEnergyDeliveredkWh(double energyDeliveredkWh) {
         this.energyDeliveredKWH = energyDeliveredkWh;
     }

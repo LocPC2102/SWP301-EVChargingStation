@@ -111,10 +111,11 @@ public class MainController extends HttpServlet {
                      "createStaff".equalsIgnoreCase(action) ||
                      "manageStaff".equalsIgnoreCase(action) ||
                      "manageUsers".equalsIgnoreCase(action) ||
-                     "showReportForm".equalsIgnoreCase(action) ||
-                     "submitIncident".equalsIgnoreCase(action) ||
-                     "listIncidents".equalsIgnoreCase(action) ||
-                     "updateIncidentStatus".equalsIgnoreCase(action) ||
+                     "showReportForm".equalsIgnoreCase(action) || // STAFF
+                     "submitIncident".equalsIgnoreCase(action) || // STAFF
+                     "listIncidents".equalsIgnoreCase(action) || // ADMIN
+                     "updateIncidentStatus".equalsIgnoreCase(action) || // ADMIN
+                     "deleteIncident".equalsIgnoreCase(action) || // ADMIN
                      "viewSettings".equalsIgnoreCase(action)) {
 
                 // *** BỘ LỌC BẢO MẬT CHO ADMIN/STAFF ***
@@ -123,7 +124,7 @@ public class MainController extends HttpServlet {
 
                 if (loginUser == null) {
                     // 1. Chưa đăng nhập
-                    log("SECURITY (Admin): User not logged in. Redirecting to login page.");
+                    log("SECURITY (Admin/Staff): User not logged in. Redirecting to login page.");
                     response.sendRedirect(LOGIN_PAGE);
                     isRedirected = true;
                 } else {
@@ -133,34 +134,42 @@ public class MainController extends HttpServlet {
 
                     if (!isAdmin && !isStaff) {
                         // 3. Sai vai trò (ví dụ: DRIVER cố vào)
-                        log("SECURITY (Admin): User '" + loginUser.getEmail() + "' with role '" + loginUser.getRole() + "' attempted unauthorized access to action '" + action + "'.");
+                        log("SECURITY (Admin/Staff): User '" + loginUser.getEmail() + "' with role '" + loginUser.getRole() + "' attempted unauthorized access to action '" + action + "'.");
                         response.sendRedirect(WELCOME_PAGE); // Đá về trang chủ của user
                         isRedirected = true;
                     } else {
                         // 4. Đã đăng nhập + Đúng vai trò -> Phân luồng
-                        
-                        // Kiểm tra chi tiết hơn: Chỉ ADMIN được quản lý staff/users/settings
+                       
+                        // --- KIỂM TRA QUYỀN ADMIN ---
                         if (("showAddStaff".equalsIgnoreCase(action) ||
                              "createStaff".equalsIgnoreCase(action) ||
                              "manageStaff".equalsIgnoreCase(action) ||
                              "manageUsers".equalsIgnoreCase(action) ||
+                             "listIncidents".equalsIgnoreCase(action) ||
+                             "updateIncidentStatus".equalsIgnoreCase(action) ||
+                             "deleteIncident".equalsIgnoreCase(action) ||
                              "viewSettings".equalsIgnoreCase(action)) && !isAdmin) {
-                            
+                           
+                            // Là STAFF nhưng cố vào trang ADMIN
                             log("SECURITY (Admin): Staff '" + loginUser.getEmail() + "' attempted ADMIN-ONLY action '" + action + "'.");
-                            response.sendRedirect(WELCOME_PAGE); // Hoặc trang chủ staff
+                            // Trả về trang chủ Staff (Giả sử là /staff-home.jsp)
+                            response.sendRedirect(request.getContextPath() + "/staff-home.jsp"); 
                             isRedirected = true;
-                        
-                        // Kiểm tra chi tiết hơn: Chỉ STAFF được báo cáo (ví dụ)
+                       
+                        // --- KIỂM TRA QUYỀN STAFF ---
                         } else if (("showReportForm".equalsIgnoreCase(action) ||
                                     "submitIncident".equalsIgnoreCase(action)) && !isStaff) {
-                            
+                           
+                            // Là ADMIN nhưng cố vào trang STAFF
                             log("SECURITY (Staff): Admin '" + loginUser.getEmail() + "' attempted STAFF-ONLY action '" + action + "'.");
-                            response.sendRedirect(WELCOME_PAGE); // Hoặc trang chủ admin
+                            // Trả về trang chủ Admin
+                            response.sendRedirect(request.getContextPath() + "/MainController?action=listIncidents"); 
                             isRedirected = true;
-                        
+                       
                         } else {
-                            // --- OK, TẤT CẢ CHECK ĐÃ QUA ---
-                            // Điều hướng bình thường
+                            // --- OK, TẤT CẢ CHECK ĐÃ QUA (Đúng vai trò) ---
+                            
+                            // --- Xử lý ADMIN actions ---
                             if ("showAddStaff".equalsIgnoreCase(action)) {
                                 request.setAttribute("view", "/evgrid-demo-admin/assets/admin.jsp");
                                 request.setAttribute("activePage", "addStaff");
@@ -171,20 +180,28 @@ public class MainController extends HttpServlet {
                                 url = "StaffController";
                             } else if ("manageUsers".equalsIgnoreCase(action)) {
                                 url = "UserAdminController";
-                            } else if ("showReportForm".equalsIgnoreCase(action)) {
-                                url = "/evgrid-demo-staff/assets/staff.jsp";
-                            } else if ("submitIncident".equalsIgnoreCase(action)) {
-                                url = "IncidentController";
                             } else if ("listIncidents".equalsIgnoreCase(action)) {
-                                // Cả Admin và Staff đều có thể xem list
                                 url = "IncidentController";
                             } else if ("updateIncidentStatus".equalsIgnoreCase(action)) {
-                                // Cả Admin và Staff đều có thể update
+                                url = "IncidentController";
+                            } else if ("deleteIncident".equalsIgnoreCase(action)) {
                                 url = "IncidentController";
                             } else if ("viewSettings".equalsIgnoreCase(action)) {
                                 request.setAttribute("view", "/evgrid-demo-admin/assets/setting.jsp");
                                 request.setAttribute("activePage", "settings");
                                 url = "/evgrid-demo-admin/assets/admin-dashboard.jsp";
+                            }
+                            
+                            // --- Xử lý STAFF actions ---
+                            else if ("showReportForm".equalsIgnoreCase(action)) {
+                                // Kiểm tra xem có thông báo thành công không
+                                String success = request.getParameter("success");
+                                if ("true".equals(success)) {
+                                    request.setAttribute("msg", "Báo cáo sự cố đã được gửi thành công!");
+                                }
+                                url = "/evgrid-demo-staff/assets/staff.jsp";
+                            } else if ("submitIncident".equalsIgnoreCase(action)) {
+                                url = "IncidentController";
                             }
                         }
                     }

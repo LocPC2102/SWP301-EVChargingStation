@@ -48,7 +48,7 @@ public class ViewProfileController extends HttpServlet {
             // Cập nhật session với user data mới nhất
             session.setAttribute("user", updatedUser);
             loginUser = updatedUser;
-            System.out.println("✅ User data reloaded from database");
+            System.out.println("User data reloaded from database");
             System.out.println("   - CCCD Front: " + (updatedUser.getCccdFront() != null ? updatedUser.getCccdFront().length + " bytes" : "null"));
             System.out.println("   - CCCD Back: " + (updatedUser.getCccdBack() != null ? updatedUser.getCccdBack().length + " bytes" : "null"));
             System.out.println("   - Base64 Front: " + (updatedUser.getBase64CccdFront() != null ? updatedUser.getBase64CccdFront().length() + " chars" : "null"));
@@ -57,7 +57,7 @@ public class ViewProfileController extends HttpServlet {
 
         // Load subscription data
         SubscriptionDAO subDAO = new SubscriptionDAO();
-        SubscriptionDTO subscription = subDAO.getActiveB2CSubscriptionByUser(userId);
+        SubscriptionDTO subscription = subDAO.getActiveSubscriptionByUser(userId);
 
         System.out.println("[DEBUG] User: " + loginUser.getUserId());
         System.out.println("[DEBUG] Subscription: " + (subscription != null ? subscription.getPlanName() : "null"));

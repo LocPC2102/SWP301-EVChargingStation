@@ -1,3 +1,4 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!doctype html>
 <html class="no-js" lang="en">
 
@@ -7,7 +8,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Top EV Charging Station Companies in 2024 – Evgrid Demo1HTML Template</title>
+        <title>Top EV Charging Station Companies in 2024 â Evgrid Demo1HTML Template</title>
         <meta name="robots" content="noindex, follow">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -292,7 +293,7 @@
                                                         <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">Minh béo</h4>
+                                                        <h4 class="pbmit-user-name">Minh bÃ©o</h4>
                                                         <p class="pbmit-user-email">user@example.com</p>
                                                     </div>
                                                 </div>
@@ -438,8 +439,8 @@
                                                             Makes sense: The average American has spent their life driving
                                                             around in gas-powered car, filling up at one of the hundreds of
                                                             thousands of gas stations as the gauge creeps towards empty.
-                                                            Charging one’s EV take a little more planning, but with the So
-                                                            whether you’re the owner of an EV or looking to add a <span
+                                                            Charging oneâs EV take a little more planning, but with the So
+                                                            whether youâre the owner of an EV or looking to add a <span
                                                                 class="pbmit-global-color"> public EV charging
                                                                 station</span> to your commercial property, here are just aa
                                                             few things you should know about how an EV charger works. Both
@@ -449,12 +450,12 @@
                                                             stations are becoming a common sight.
                                                         </p>
                                                         <blockquote>
-                                                            <p>“Pellentesque consequat dictum tellus ac pharetra eu risus
+                                                            <p>âPellentesque consequat dictum tellus ac pharetra eu risus
                                                                 venenatis, biben dum leo vitae, venenatis ligula Ut auctor
-                                                                quis libero eu pellentesque.”<cite>Monika Valdom</cite></p>
+                                                                quis libero eu pellentesque.â<cite>Monika Valdom</cite></p>
                                                         </blockquote>
-                                                        <p>Adaptors do exist and can be purchased online, but it’s
-                                                            importants for drivers to note what type of chargers they’re
+                                                        <p>Adaptors do exist and can be purchased online, but itâs
+                                                            importants for drivers to note what type of chargers theyâre
                                                             parking in front of Additionally, commercial entitie that want
                                                             to <span class="pbmit-global-color">provide EV charging</span>on
                                                             their property or parking lots should take into consideration
@@ -476,9 +477,9 @@
                                                         </div>
                                                         <h3 class="mb-3">How EVcharge is the solution</h3>
                                                         <p>If you are parking in front of an EV charging station, there are
-                                                            a few things you’ll need to determine For organizations looking
+                                                            a few things youâll need to determine For organizations looking
                                                             to add public EV charging stations to their property,
-                                                            EvoCharge’s <span class="pbmit-global-color"> commercial
+                                                            EvoChargeâs <span class="pbmit-global-color"> commercial
                                                                 charging solutions</span>give you options when it comes to
                                                             others will use your charger. There are different charging
                                                             station features that allow you to control output, charging
@@ -503,7 +504,7 @@
                                                             </li>
                                                         </ul>
                                                         <p class="mt-3">Once you start to notice public EV charging station,
-                                                            you’ll begin to incorporate them into your schedule, such as
+                                                            youâll begin to incorporate them into your schedule, such as
                                                             planning on running an errand last so you can utilize the
                                                             chargers in their parking lot. charger cannot be used on a Tesla
                                                             vehicle without an adaptor.</p>
@@ -562,8 +563,8 @@
                                             </div>
                                         </article>
                                         <div class="comments-area">
-                                            <h2 class="comments-title">3 Replies to “Top EV Charging Station Companies in
-                                                2024”</h2>
+                                            <h2 class="comments-title">3 Replies to âTop EV Charging Station Companies in
+                                                2024â</h2>
                                             <ul class="comment-list">
                                                 <li class="comment depth-1">
                                                     <div class="pbmit-comment">
@@ -689,7 +690,7 @@
                                     <aside class="widget widget-search">
                                         <h2 class="widget-title">Search</h2>
                                         <form class="search-form">
-                                            <input type="search" class="search-field" placeholder="Search …" value="">
+                                            <input type="search" class="search-field" placeholder="Search â¦" value="">
                                             <button type="submit" class="search-submit"></button>
                                         </form>
                                     </aside>
@@ -847,7 +848,7 @@
             </div>
             <div class="pbmit-search-outer">
                 <form class="pbmit-site-searchform">
-                    <input type="search" class="form-control field searchform-s" name="s" placeholder="Search …">
+                    <input type="search" class="form-control field searchform-s" name="s" placeholder="Search â¦">
                     <button type="submit"></button>
                 </form>
             </div>
@@ -1019,23 +1020,23 @@
                                     const itemText = this.querySelector('span').textContent;
 
                                     switch (itemText) {
-                                        case 'Xem thông tin tài khoản':
+                                        case 'Xem thÃ´ng tin tÃ i khoáº£n':
                                             console.log('Navigate to account info');
                                             // window.location.href = 'account-info.html';
                                             break;
-                                        case 'Hồ sơ driver':
+                                        case 'Há» sÆ¡ driver':
                                             console.log('Navigate to driver profile');
                                             // window.location.href = 'driver-profile.html';
                                             break;
-                                        case 'Cài đặt':
+                                        case 'CÃ i Äáº·t':
                                             console.log('Navigate to settings');
                                             // window.location.href = 'settings.html';
                                             break;
-                                        case 'Trợ giúp':
+                                        case 'Trá»£ giÃºp':
                                             console.log('Navigate to help');
                                             // window.location.href = 'help.html';
                                             break;
-                                        case 'Đăng xuất':
+                                        case 'ÄÄng xuáº¥t':
                                             console.log('Logout user');
                                             // Add logout logic here
                                             // window.location.href = 'logout.html';

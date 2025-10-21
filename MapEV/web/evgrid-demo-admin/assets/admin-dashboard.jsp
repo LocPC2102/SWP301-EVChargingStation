@@ -1,8 +1,13 @@
 <%-- File: /evgrid-demo-admin/assets/admin-dashboard.jsp --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<fmt:setLocale value="${sessionScope.currentLocale}" />
+<fmt:setBundle basename="i18n.messages" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="${sessionScope.currentLocale.language}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -130,7 +135,7 @@
             }
             .image-view-modal .close-btn {
                 position: absolute;
-                top: 16px;
+                top: 20px;
                 right: 24px;
                 color: #9ca3af;
                 font-size: 28px;
@@ -157,26 +162,39 @@
             #userDetailPanel .detail-section:last-of-type {
                 border-bottom: none;
             }
-            #userDetailPanel .detail-grid {
+            #userDetailPanel .detail-grid,
+            #staffDetailPanel .detail-grid,
+            #incidentDetailPanel .detail-grid{
                 display: grid;
-                grid-template-columns: 120px 1fr; /* Cột label 120px, cột value chiếm phần còn lại */
+                grid-template-columns: 120px 1fr;
                 gap: 16px;
                 align-items: center;
             }
-            #userDetailPanel .detail-label {
+
+            #userDetailPanel .detail-label,
+            #staffDetailPanel .detail-label,
+            #incidentDetailPanel .detail-label{
                 font-weight: 500;
                 color: #6b7280;
                 font-size: 14px;
             }
+
             #userDetailPanel .detail-value input,
-            #userDetailPanel .detail-value select {
+            #userDetailPanel .detail-value select,
+            #staffDetailPanel .detail-value input,
+            #staffDetailPanel .detail-value select,
+            #incidentDetailPanel .detail-value input,
+            #incidentDetailPanel .detail-value select{
                 width: 90%;
                 padding: 8px 12px;
                 border: 1px solid #d1d5db;
                 border-radius: 6px;
                 font-size: 14px;
             }
-            #userDetailPanel .detail-value input:read-only {
+
+            #userDetailPanel .detail-value input:read-only,
+            #staffDetailPanel .detail-value input:read-only,
+            #incidentDetailPanel .detail-value input:read-only {
                 background-color: #f9fafb;
             }
 
@@ -209,8 +227,8 @@
             #userDetailPanel details > div {
                 padding-top: 16px;
             }
-            
-            h3, label {
+
+            h3 {
                 color: #000;
                 font-weight: 500;
             }
@@ -292,29 +310,29 @@
                                             <label class="detail-label">Mặt trước</label>
                                             <br/>
                                             <c:url var="frontImgUrl" value="/ViewCCCDController">
-                                                <c:param name="userId" value="${detailedUser.userId}" />
-                                                <c:param name="type" value="front" />
-                                            </c:url>
+                                            <c:param name="userId" value="${detailedUser.userId}" />
+                                            <c:param name="type" value="front" />
+                                            </c:url>
 
-                                            <%-- 2. Dùng biến boolean 'hasCccdFront' từ Controller --%>
-                                            <c:if test="${hasCccdFront}">
-                                                <%-- 3. Trỏ src và onclick vào URL của servlet --%>
-                                                <img src="${frontImgUrl}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${frontImgUrl}', 'CCCD Mặt trước')">
-                                            </c:if>
-                                            <c:if test="${not hasCccdFront}"><em>Chưa có ảnh</em></c:if>
+                                             <%-- 2. Dùng biến boolean 'hasCccdFront' từ Controller --%>
+                                            <c:if test="${hasCccdFront}">
+                                            <%-- 3. Trỏ src và onclick vào URL của servlet --%>
+                                            <img src="${frontImgUrl}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${frontImgUrl}', 'CCCD Mặt trước')">
+                                            </c:if>
+                                            <c:if test="${not hasCccdFront}"><em>Chưa có ảnh</em></c:if>
                                             </div>
                                             <div>
-                                            <label class="detail-label">Mặt sau</label>
-                                            <br/>
+                                                <label class="detail-label">Mặt sau</label>
+                                                <br/>
                                             <c:url var="backImgUrl" value="/ViewCCCDController">
-                                                <c:param name="userId" value="${detailedUser.userId}" />
-                                                <c:param name="type" value="back" />
-                                            </c:url>
-                                            <c:if test="${hasCccdBack}">
-                                                <%-- 3. Trỏ src và onclick vào URL của servlet --%>
-                                                <img src="${backImgUrl}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${backImgUrl}', 'CCCD Mặt sau')">
-                                            </c:if>
-                                            <c:if test="${not hasCccdBack}"><em>Chưa có ảnh</em></c:if>
+                                            <c:param name="userId" value="${detailedUser.userId}" />
+                                            <c:param name="type" value="back" />
+                                            </c:url>
+                                            <c:if test="${hasCccdBack}">
+                                            <%-- 3. Trỏ src và onclick vào URL của servlet --%>
+                                            <img src="${backImgUrl}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${backImgUrl}', 'CCCD Mặt sau')">
+                                            </c:if>
+                                            <c:if test="${not hasCccdBack}"><em>Chưa có ảnh</em></c:if>
                                             </div>
                                         </div>
                                     </div>
@@ -330,8 +348,11 @@
                                         <c:when test="${not empty userVehicles}">
                                             <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap: 8px;">
                                                 <c:forEach var="v" items="${userVehicles}">
-                                                    <li style="padding: 8px; background: #f9fafb; border-radius: 6px;">${v.licensePlate} — ${v.brandName} ${v.modelName}</li>
-                                                    </c:forEach>
+                                                    <div class="vehicle-icon">
+                                                        <i class="fas fa-car"></i>
+                                                        <li style="padding: 8px; background: #f9fafb; border-radius: 6px;">${v.licensePlate} — ${v.brandName} ${v.modelName}</li>
+                                                    </div>
+                                                </c:forEach>
                                             </ul>
                                         </c:when>
                                         <c:otherwise>
@@ -363,32 +384,42 @@
                 <h3>Staff Details</h3>
                 <form id="staffDetailForm" method="post" action="${pageContext.request.contextPath}/StaffController">
                     <input type="hidden" name="staffId" id="detail_staffId" />
-                    <div style="display:flex; gap:12px; flex-direction:column;">
-                        <div>
-                            <label>Full name</label>
-                            <input type="text" id="detail_fullName_staff" style="width:100%" readonly />
+
+                    <%-- THÊM: Input ẩn để gửi StationId --%>
+                    <input type="hidden" name="stationId" id="detail_stationId" />
+
+                    <div class="detail-grid">
+
+                        <label class="detail-label">Full name</label>
+                        <div class="detail-value">
+                            <input type="text" id="detail_fullName_staff" readonly />
                         </div>
-                        <div>
-                            <label>Station ID</label>
-                            <input type="text" name="stationId" id="detail_stationId" style="width:100%" />
+
+                        <label class="detail-label">Station Name</label>
+                        <div class="detail-value">
+                            <input type="text" id="detail_stationName_staff" readonly />
                         </div>
-                        <div>
-                            <label>Salary</label>
-                            <input type="number" step="0.01" name="salary" id="detail_salary" style="width:100%" />
+
+                        <label class="detail-label">Cash Handled Today</label>
+                        <div class="detail-value">
+                            <input type="text" id="detail_cashHandledToday" readonly />
                         </div>
-                        <div>
-                            <label>Cash Handled Today</label>
-                            <input type="text" id="detail_cashHandledToday" style="width:100%" readonly />
-                        </div>
-                        <div>
-                            <label>Status</label>
-                            <select name="status" id="detail_status_staff" style="width:100%">
+
+                        <label class="detail-label">Status</label>
+                        <div class="detail-value">
+                            <select name="status" id="detail_status_staff">
                                 <option value="Active">Active</option>
                                 <option value="OnLeave">OnLeave</option>
                                 <option value="Resigned">Resigned</option>
                                 <option value="Suspended">Suspended</option>
                             </select>
                         </div>
+
+                        <label class="detail-label" style="align-self: start; padding-top: 8px;">Notes</label>
+                        <div class="detail-value">
+                            <textarea name="notes" id="detail_notes_staff" rows="4" style="width: 90%;"></textarea>
+                        </div>
+
                     </div>
                     <div class="panel-actions" style="margin-top:14px;">
                         <button type="button" id="detail_save_staff">Save changes</button>
@@ -406,37 +437,37 @@
                 <h3>Incident Details</h3>
                 <form id="incidentDetailForm" method="post" action="${pageContext.request.contextPath}/MainController">
                     <input type="hidden" name="incidentId" id="detail_incidentId" />
-                    <div style="display:flex; gap:12px; flex-direction:column;">
-                        <div>
-                            <label>Connector ID</label>
+                    <div class="detail-grid">
+                        <label class="detail-label">Connector ID</label>
+                        <div class="detail-value">
                             <input type="text" id="detail_connectorId" style="width:100%" readonly />
                         </div>
-                        <div>
-                            <label>Pole ID</label>
+                        <label>Pole ID</label>
+                        <div class="detail-value">
                             <input type="text" id="detail_poleId" style="width:100%" readonly />
                         </div>
-                        <div>
-                            <label>Type</label>
+                        <label class="detail-label">Type</label>
+                        <div class="detail-value">
                             <input type="text" id="detail_type" style="width:100%" readonly />
                         </div>
-                        <div>
-                            <label>Severity</label>
+                        <label class="detail-label">Severity</label>
+                        <div class="detail-value">
                             <input type="text" id="detail_severity" style="width:100%" readonly />
                         </div>
-                        <div>
-                            <label>Description</label>
+                        <label class="detail-label">Description</label>
+                        <div class="detail-value">
                             <textarea id="detail_description" style="width:100%" rows="3" readonly></textarea>
                         </div>
-                        <div>
-                            <label>Reported By</label>
+                        <label class="detail-label">Reported By</label>
+                        <div class="detail-value">
                             <input type="text" id="detail_reportedBy" style="width:100%" readonly />
                         </div>
-                        <div>
-                            <label>Created At</label>
+                        <label class="detail-label">Created At</label>
+                        <div class="detail-value">
                             <input type="text" id="detail_createdAt" style="width:100%" readonly />
                         </div>
-                        <div>
-                            <label>Status</label>
+                        <label class="detail-label">Status</label>
+                        <div class="detail-value">
                             <select name="newStatus" id="detail_status_incident" style="width:100%">
                                 <option value="In Progress">In Progress</option>
                                 <option value="Resolved">Resolved</option>
@@ -488,11 +519,12 @@
                     const form = document.getElementById('staffDetailForm');
                     form.querySelector('#detail_staffId').value = tr.dataset.staffid || '';
                     form.querySelector('#detail_fullName_staff').value = tr.dataset.fullname || '';
-                    form.querySelector('#detail_stationId').value = tr.dataset.stationid || '';
-                    form.querySelector('#detail_salary').value = tr.dataset.salary || '';
+                    form.querySelector('input[name="stationId"]').value = tr.dataset.stationid || '';
+                    form.querySelector('#detail_stationName_staff').value = tr.dataset.stationname || '(Not Assigned)';
                     form.querySelector('#detail_cashHandledToday').value = tr.dataset.cashhandledtoday || '';
                     if (tr.dataset.status)
                         form.querySelector('#detail_status_staff').value = tr.dataset.status;
+                    form.querySelector('#detail_notes_staff').value = tr.dataset.notes || '';
                     openSlidingPanel('staffDetailModal');
                 });
             });
@@ -570,7 +602,7 @@
                     closeImageModal();
                 }
             });
-            (function() {
+            (function () {
                 const savedTheme = localStorage.getItem('theme');
                 if (savedTheme === 'dark') {
                     document.body.classList.add('dark-mode');
