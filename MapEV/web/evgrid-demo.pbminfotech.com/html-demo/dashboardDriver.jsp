@@ -991,8 +991,9 @@
                 overflow: hidden;
                 align-items: flex-start; /* Căn chỉnh nội dung lên đầu */
                 justify-content: flex-start;
-                text-align: left;
+                text-align: center;
                 position: relative; /* Thêm để định vị icon */
+                margin: 0 auto ;
             }
 
             /* Container mới để chứa icon và tên xe */
