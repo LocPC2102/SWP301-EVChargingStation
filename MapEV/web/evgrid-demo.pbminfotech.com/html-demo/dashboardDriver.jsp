@@ -280,9 +280,6 @@
                 animation: fadeInUp 0.8s ease-out;
             }
 
-            /* ===== PAGE HEADER ===== */
-            /* Đã bỏ section .page-header */
-
             /* ===== DASHBOARD CARDS ===== */
             .dashboard-content {
                 display: grid;
@@ -461,56 +458,98 @@
             /* ===== CHARGING SESSIONS ===== */
             .charging-sessions {
                 margin-top: 32px;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                /*overflow-y: auto;*/
+                overflow: hidden;
+            }
+
+            /* Scroll chỉ bên trong nội dung session */
+            .charging-sessions-content {
+                background-color: white;
+                border-radius: 16px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                border: 1px solid #e5e7eb;
+                flex: 1;
+                overflow-y: auto;
+                padding: 20px;
+                scrollbar-width: thin;
+                scrollbar-color: #10b981 #f3f4f6;
+            }
+
+            /* Tùy chọn: làm đẹp thanh cuộn cho Chrome */
+            .charging-sessions-content::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .charging-sessions-content::-webkit-scrollbar-thumb {
+                background-color: #10b981;
+                border-radius: 4px;
+            }
+
+            .charging-sessions-content::-webkit-scrollbar-track {
+                background-color: #f3f4f6;
+                border-radius: 4px;
             }
 
             .charging-sessions-header {
-                background: white;
-                border-radius: 16px;
-                padding: 24px;
-                margin-bottom: 24px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                background: transparent;
+                border-radius: 0;
+                padding: 0 0 16px 0;
+                margin-bottom: 20px;
+                box-shadow: none;
+                border-bottom: 2px solid #f3f4f6;
+                flex-shrink: 0;
             }
 
             .charging-sessions-header h2 {
                 margin: 0;
-                font-size: 24px;
+                font-size: 20px;
                 font-weight: 600;
                 color: #111827;
             }
 
             .session-item {
-                background: white;
-                border-radius: 16px;
-                margin-bottom: 20px;
-                padding: 24px;
+                background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+                border-radius: 12px;
+                margin-bottom: 16px;
+                padding: 20px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
                 border-left: 4px solid #10b981;
                 transition: all 0.3s ease;
+
             }
 
             .session-item:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                box-shadow: 0 4px 16px rgba(16, 185, 129, 0.15);
+                background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+            }
+
+            .session-item:last-child {
+                margin-bottom: 0;
             }
 
             .session-info {
                 display: flex;
                 flex-direction: column;
                 align-items: flex-start;
+                gap: 4px;
             }
 
             .station-name {
-                font-size: 18px;
+                font-size: 16px;
                 font-weight: 600;
                 color: #111827;
-                margin-bottom: 4px;
+                margin-bottom: 0px;
             }
 
             .session-status {
-                font-size: 12px;
+                font-size: 11px;
                 color: #6b7280;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
@@ -519,21 +558,23 @@
 
             .progress-container {
                 flex: 1;
-                margin: 0 32px;
-                height: 28px;
+                margin: 0 24px;
+                height: 24px;
                 background: #f3f4f6;
-                border-radius: 14px;
+                border-radius: 12px;
                 overflow: hidden;
                 position: relative;
+                box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
             }
 
             .progress-bar {
                 height: 100%;
                 background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7);
-                border-radius: 14px;
+                border-radius: 12px;
                 transition: width 0.8s ease;
                 position: relative;
                 overflow: hidden;
+                box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
             }
 
             .progress-bar::before {
@@ -548,31 +589,32 @@
             }
 
             .session-percentage {
-                font-size: 28px;
+                font-size: 24px;
                 font-weight: 700;
                 color: #111827;
-                min-width: 100px;
+                min-width: 90px;
                 text-align: right;
             }
 
             /* ===== EMPTY STATE ===== */
             .empty-state {
-                background: white;
-                border-radius: 16px;
-                padding: 60px 40px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+                border-radius: 12px;
+                padding: 48px 32px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
                 text-align: center;
+                border: 2px dashed #e5e7eb;
             }
 
             .empty-state p {
                 margin: 0 0 8px 0;
-                font-size: 18px;
+                font-size: 16px;
                 color: #111827;
                 font-weight: 600;
             }
 
             .empty-state small {
-                font-size: 14px;
+                font-size: 13px;
                 color: #6b7280;
             }
 
@@ -984,87 +1026,99 @@
                     transform: scale(1) translateY(0);
                 }
             }
+
             /* Card vehicles*/
-            /* ĐIỀU CHỈNH CSS CHO .vehicles-card */
             .vehicles-card {
                 padding: 0;
                 overflow: hidden;
-                align-items: flex-start; /* Căn chỉnh nội dung lên đầu */
+                align-items: flex-start;
                 justify-content: flex-start;
                 text-align: center;
-                position: relative; /* Thêm để định vị icon */
-                margin: 0 auto ;
-            }
-
-            /* Container mới để chứa icon và tên xe */
-            .vehicle-header-info {
+                position: relative;
+                margin: 0 auto;
+                height: 100%;
                 display: flex;
-                align-items: center;
-                gap: 8px;
-                padding: 24px 24px 0px 24px; /* Điều chỉnh padding */
-                width: 100%;
-                justify-content: space-between; /* Đẩy mã số xe sang phải */
-            }
-
-            .vehicle-header-info .icon-and-name {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-            }
-
-            /* Đã xóa .vehicle-icon-large */
-
-            .vehicle-name-card {
-                font-size: 16px; /* Thu nhỏ tên xe */
-                font-weight: 600; /* Giảm độ đậm */
-                color: #111827;
-                margin: 0; /* Đảm bảo không có margin thừa */
-            }
-
-            .vehicle-id-card {
-                font-size: 12px; /* Kích thước mã ID */
-                color: #9ca3af;
-                font-weight: 400;
+                flex-direction: column;
             }
 
             .vehicle-image {
                 width: 100%;
-                height: 120px; /* Thu nhỏ chiều cao của ảnh xe */
-                background: #f3f4f6;
+                height: 180px; /* Tăng chiều cao để chứa cả text */
+                position: relative; /* Quan trọng để đè text */
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                overflow: hidden; /* Đảm bảo ảnh không tràn ra ngoài */
-                padding: 10px; /* Thêm padding để ảnh không chạm viền */
+                overflow: hidden;
+                flex-shrink: 0;
+                /*background: linear-gradient(to bottom, #f9fafb 0%, #f3f4f6 100%);  Nền gradient nhẹ */
             }
 
             .vehicle-image img {
                 width: 100%;
                 height: 100%;
-                object-fit: contain; /* Sử dụng contain để ảnh vừa vặn mà không bị cắt */
-                object-position: center; /* Căn giữa ảnh */
+                object-fit: contain;
+                object-position: center;
+            }
+
+            /* Overlay text đè lên ảnh */
+            .vehicle-header-info {
+                position: absolute; /* Đè lên ảnh */
+                top: 20px; /* Khoảng cách từ trên xuống */
+                left: 0;
+                right: 0;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 24px;
+                z-index: 2; /* Đảm bảo text nằm trên ảnh */
+            }
+
+            .vehicle-name-card {
+                font-size: 16px;
+                font-weight: 600;
+                color: #111827;
+                text-align: left;
+                text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8); /* Đổ bóng nhẹ để dễ đọc */
+                /*background: rgba(255, 255, 255, 0.7);  Nền mờ để text dễ đọc hơn */
+                padding: 6px 12px;
+                border-radius: 6px;
+                /*backdrop-filter: blur(4px);  Hiệu ứng làm mờ nền */
+            }
+
+            .vehicle-id-card {
+                font-size: 16px;
+                color: #6b7280;
+                font-weight: 500;
+                text-align: right;
+                /*background: rgba(255, 255, 255, 0.7);*/
+                padding: 6px 12px;
+                border-radius: 6px;
+                /*backdrop-filter: blur(4px);*/
+                /*text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);*/
+                margin-right: -15px;
             }
 
             .vehicle-info-content {
-                padding: 16px 24px 24px 24px; /* Điều chỉnh padding */
+                padding: 16px 24px 24px 24px;
                 text-align: left;
                 width: 100%;
                 display: flex;
                 flex-direction: column;
-                gap: 12px; /* Khoảng cách giữa các nhóm thông tin */
+                gap: 12px;
+                overflow-y: auto;
             }
 
             .vehicle-detail-row {
                 display: flex;
                 align-items: center;
-                gap: 10px; /* Khoảng cách giữa icon và text */
-                font-size: 13px; /* Kích thước chữ nhỏ hơn */
+                gap: 10px;
+                font-size: 13px;
                 color: #374151;
             }
 
             .vehicle-detail-row i {
-                font-size: 16px; /* Kích thước icon chi tiết */
-                color: #10b981; /* Màu icon xanh lá */
+                font-size: 16px;
+                color: #10b981;
             }
 
             .vehicle-detail-row span strong {
@@ -1080,6 +1134,87 @@
                 padding: 0;
             }
 
+            /* No default vehicle found styling */
+            .card-title-not-found-vehicle {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                /*padding: 60px 32px;*/
+                text-align: center;
+                color: #6b7280;
+                height: 100%;
+            }
+
+            .card-title-not-found-vehicle::before {
+                content: '\f1b9'; /* Boxicons car icon code */
+                font-family: 'boxicons';
+                font-size: 64px;
+                color: #d1d5db;
+                margin-bottom: 20px;
+                display: block;
+            }
+
+            .card-title-not-found-vehicle::after {
+                content: 'Please add a vehicle to get started';
+                display: block;
+                font-size: 13px;
+                color: #9ca3af;
+                margin-top: 12px;
+                font-weight: 400;
+            }
+
+            /* Alternative: Nếu muốn có nút "Add Vehicle" */
+            .no-default-vehicle-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                /*padding: 60px 32px;*/
+                text-align: center;
+                height: 100%;
+            }
+
+            .no-default-vehicle-container i {
+                font-size: 32px;
+                color: #d1d5db;
+                /*margin-bottom: 20px;*/
+            }
+
+            .no-default-vehicle-container h4 {
+                font-size: 16px;
+                font-weight: 600;
+                color: #6b7280;
+                margin: 0 0 8px 0;
+            }
+
+            .no-default-vehicle-container p {
+                font-size: 13px;
+                color: #9ca3af;
+                margin: 0 0 24px 0;
+            }
+
+            .add-vehicle-btn {
+                padding: 10px 12px;
+                background: linear-gradient(135deg, #10b981, #34d399);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .add-vehicle-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+            }
             /* ===== ANIMATIONS ===== */
             @keyframes fadeInUp {
                 from {
@@ -1232,14 +1367,23 @@
                 grid-template-columns: 1fr 2fr; /* Vehicle card takes 1/3, Charging sessions takes 2/3 */
                 gap: 24px; /* Space between columns */
                 margin-top: 32px;
+                margin-bottom: 32px; /* Thêm khoảng cách đáy */
+                height: calc(100vh - 650px); /* Điều chỉnh chiều cao dựa trên viewport */
+                min-height: 400px; /* Đảm bảo chiều cao tối thiểu */
             }
 
             .two-column-layout .charging-sessions {
                 margin-top: 0; /* Remove top margin as it's now part of the grid */
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden; /* Ẩn overflow của container chính */
             }
 
             .two-column-layout .vehicles-card-wrapper {
                 margin-top: 0; /* Remove top margin */
+                height: 100%; /* Chiếm full chiều cao */
+
             }
 
             .vehicles-card-wrapper .card {
@@ -1247,6 +1391,50 @@
                 height: 100%; /* Make it fill the available height in the grid */
                 padding: 0; /* Reset padding as content has its own padding */
                 align-items: stretch; /* Stretch content vertically */
+                /*overflow: hidden;*/
+                overflow-y: auto;
+                background: white;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            }
+            /* ===== RESPONSIVE ===== */
+            @media (max-width: 1024px) {
+                .two-column-layout {
+                    grid-template-columns: 1fr;
+                    height: auto;
+                    min-height: auto;
+                    gap: 20px;
+                }
+
+                .two-column-layout .charging-sessions {
+                    min-height: 400px;
+                }
+
+                .two-column-layout .vehicles-card-wrapper {
+                    height: auto;
+                    min-height: 350px;
+                }
+
+                .session-item {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 12px;
+                    padding: 16px;
+                }
+
+                .progress-container {
+                    margin: 0;
+                    height: 20px;
+                }
+
+                .session-info,
+                .session-percentage {
+                    text-align: center;
+                }
+
+                .session-percentage {
+                    font-size: 20px;
+                    min-width: auto;
+                }
             }
         </style>
     </head>
@@ -1321,8 +1509,6 @@
             <!-- Main Content -->
             <div class="main-content">
                 <div class="container">
-                    <!-- Đã xóa Page Header -->
-
                     <!-- Dashboard Cards -->
                     <div class="dashboard-content">
                         <!-- Number of charges today -->
@@ -1427,21 +1613,18 @@
                         <div class="vehicles-card-wrapper">
                             <c:if test="${not empty sessionScope.defaultVehicle}">
                                 <div class="card vehicles-card">
-                                    <!-- Thêm phần header mới với icon và tên xe -->
-                                    <div class="vehicle-header-info">
-                                        <div class="icon-and-name">
-                                            <!-- Đã bỏ .vehicle-icon-large -->
+                                    <div class="vehicle-image">
+                                        <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/EVCar1-removebg-preview.png" alt="Vehicles">
+
+                                        <!-- Overlay text đè lên ảnh -->
+                                        <div class="vehicle-header-info">
                                             <div class="vehicle-name-card">
                                                 ${sessionScope.defaultVehicle.brandName} ${sessionScope.defaultVehicle.modelName}
                                             </div>
+                                            <div class="vehicle-id-card">
+                                                ${sessionScope.defaultVehicle.licensePlate}
+                                            </div>
                                         </div>
-                                        <div class="vehicle-id-card">
-                                            ${sessionScope.defaultVehicle.licensePlate} <!-- Mã số xe -->
-                                        </div>
-                                    </div>
-                                    <!-- Hình ảnh xe -->
-                                    <div class="vehicle-image">
-                                        <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/EVCar1-removebg-preview.png" alt="Vehicles">
                                     </div>
                                     <!-- Thông tin chi tiết -->
                                     <div class="vehicle-info-content">
@@ -1471,45 +1654,55 @@
 
                             <c:if test="${empty sessionScope.defaultVehicle}">
                                 <div class="card vehicles-card">
-                                    <div class="card-title">No default vehicle found</div>
+                                    <div class="no-default-vehicle-container">
+                                        <i class='bx bxs-car'></i>
+                                        <h4>No Default Vehicle Found</h4>
+                                        <p>Add your first vehicle to start charging</p>
+                                        <a href="ViewProfileController" class="add-vehicle-btn">
+                                            <i class='bx  bx-plus'  ></i> 
+                                            <span>Add Vehicle</span>
+                                        </a>
+                                    </div>
                                 </div>
                             </c:if>
                         </div>
 
                         <!-- Charging Sessions Today -->
                         <div class="charging-sessions">
-                            <c:choose>
-                                <c:when test="${not empty todaySessions}">
-                                    <div class="charging-sessions-header">
-                                        <h2>Today's Charging Sessions</h2>
-                                    </div>
+                            <div class="charging-sessions-content">
+                                <c:choose>
+                                    <c:when test="${not empty todaySessions}">
+                                        <div class="charging-sessions-header">
+                                            <h2>Today's Charging Sessions</h2>
+                                        </div>
 
-                                    <c:forEach var="todaySession" items="${todaySessions}">
-                                        <div class="session-item">
-                                            <div class="session-info">
-                                                <div class="station-name">${todaySession.stationName}</div>
-                                                <div class="session-status">${todaySession.status}</div>
-                                            </div>
+                                        <c:forEach var="todaySession" items="${todaySessions}">
+                                            <div class="session-item">
+                                                <div class="session-info">
+                                                    <div class="station-name">${todaySession.stationName}</div>
+                                                    <div class="session-status">${todaySession.status}</div>
+                                                </div>
 
-                                            <div class="progress-container">
-                                                <div class="progress-bar"
-                                                     style="width: ${todaySession.currentSOC}%">
+                                                <div class="progress-container">
+                                                    <div class="progress-bar"
+                                                         style="width: ${todaySession.currentSOC}%">
+                                                    </div>
+                                                </div>
+
+                                                <div class="session-percentage">
+                                                    <fmt:formatNumber value="${todaySession.currentSOC}" type="number" maxFractionDigits="0" />%
                                                 </div>
                                             </div>
-
-                                            <div class="session-percentage">
-                                                <fmt:formatNumber value="${todaySession.currentSOC}" type="number" maxFractionDigits="0" />%
-                                            </div>
+                                        </c:forEach>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <div class="empty-state">
+                                            <p>No charging sessions today</p>
+                                            <small>Start your first charging session!</small>
                                         </div>
-                                    </c:forEach>
-                                </c:when>
-                                <c:otherwise>
-                                    <div class="empty-state">
-                                        <p>No charging sessions today</p>
-                                        <small>Start your first charging session!</small>
-                                    </div>
-                                </c:otherwise>
-                            </c:choose>
+                                    </c:otherwise>
+                                </c:choose>
+                            </div>
                         </div>
                     </div> <!-- End two-column-layout -->
                 </div>
@@ -2137,7 +2330,7 @@
             }
 
             updateBatteryAndSessionInfo();
-            setInterval(updateBatteryAndSessionInfo, 1000);
+//            setInterval(updateBatteryAndSessionInfo, 1000);
 
             function toggleUserMenu() {
                 const dropdown = document.getElementById('userMenuDropdown');
@@ -2202,16 +2395,16 @@
                 }
             });
 
-            // Show success/error messages from session
-            <c:if test="${not empty sessionScope.SUCCESS}">
-            alert("${sessionScope.SUCCESS}");
-                <c:remove var="SUCCESS" scope="session" />
-            </c:if>
-
-            <c:if test="${not empty sessionScope.error}">
-            alert("${sessionScope.error}");
-                <c:remove var="error" scope="session" />
-            </c:if>
+//            // Show success/error messages from session
+//            <c:if test="${not empty sessionScope.SUCCESS}">
+//            alert("${sessionScope.SUCCESS}");
+//                <c:remove var="SUCCESS" scope="session" />
+//            </c:if>
+//
+//            <c:if test="${not empty sessionScope.error}">
+//            alert("${sessionScope.error}");
+//                <c:remove var="error" scope="session" />
+//            </c:if>
         </script>
     </body>
 </html>
