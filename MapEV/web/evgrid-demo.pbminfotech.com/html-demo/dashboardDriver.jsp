@@ -26,12 +26,12 @@
                 padding: 0;
                 box-sizing: border-box;
             }
-            
+
             html {
                 margin: 0;
                 padding: 0;
             }
-            
+
             body {
                 font-family: "Segoe UI", sans-serif;
                 background: #f9f9f9;
@@ -46,7 +46,7 @@
                 margin: 0;
                 padding: 0;
             }
-            
+
             .page-header-top {
                 background: white;
                 padding: 20px 32px;
@@ -68,14 +68,14 @@
                 flex-direction: column;
                 gap: 4px;
             }
-            
+
             .page-breadcrumb {
                 font-size: 13px;
                 color: #9ca3af;
                 font-weight: 400;
                 margin: 0;
             }
-            
+
             .page-title-wrapper {
                 display: flex;
                 align-items: center;
@@ -119,6 +119,41 @@
 
             .find-station-btn i {
                 font-size: 18px;
+            }
+
+            /*wallet*/
+            .wallet-balance {
+                display: flex;
+                align-items: center;
+                gap: 8px; /* thay margin-right cho icon */
+                padding: 6px 12px;
+                background-color: #fff; /* nền trắng */
+                color: #111; /* chữ đen đậm */
+                font-weight: 600;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                border-radius: 12px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+                cursor: default;
+            }
+
+            .wallet-balance i {
+                font-size: 20px;
+                color: #28a745; /* xanh lá nổi bật */
+                transition: transform 0.3s ease;
+            }
+
+            .wallet-balance:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            .wallet-balance:hover i {
+                transform: scale(1.2);
+            }
+
+            .wallet-balance span {
+                font-size: 16px;
+                color: #111; /* chữ đen */
             }
 
             .user-menu {
@@ -643,13 +678,17 @@
                 margin-bottom: 16px;
             }
 
+            /*khung camera*/
             #reader {
                 width: 100% !important;
-                max-width: 500px !important;
-                height: 400px !important;
+                max-width: 600px !important;
+                height: 500px !important;
                 margin: 0 auto;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
             }
-
+            #reader video {
+                transform: scaleX(-1); /* lật ngang */
+            }
             .vehicle-section {
                 flex: 0.35;
                 padding: 32px;
@@ -1150,10 +1189,17 @@
                     </div>
                 </div>
                 <div class="page-header-right">
-                    <button type="button" class="find-station-btn" onclick="window.location.href='StationController?action=list'">
+                    <button type="button" class="find-station-btn" onclick="window.location.href = 'map.jsp'">
                         <i class='bx bx-map'></i>
                         <span>Find Station</span>
                     </button>
+                    <!-- Wallet Balance -->
+                    <div class="wallet-balance">
+                        <i class='bx bx-wallet'></i>
+                        <span>
+                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
+                        </span>
+                    </div>
                     <div class="user-menu">
                         <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
                             <c:choose>
@@ -1809,7 +1855,7 @@
 
                     html5QrCode.start(
                             {facingMode: "environment"},
-                            {fps: 10, qrbox: {width: 300, height: 300}},
+                            {fps: 10, qrbox: {width: 400, height: 400}},
                             onScanSuccess,
                             onScanError
                             ).catch(err => {
@@ -1925,15 +1971,15 @@
             }
 
             updateBatteryAndSessionInfo();
-            setInterval(updateBatteryAndSessionInfo, 3000);
-            
+            setInterval(updateBatteryAndSessionInfo, 1000);
+
             function toggleUserMenu() {
                 const dropdown = document.getElementById('userMenuDropdown');
                 dropdown.classList.toggle('show');
             }
 
             // Close dropdown when clicking outside
-            window.addEventListener('click', function(e) {
+            window.addEventListener('click', function (e) {
                 if (!e.target.matches('.user-menu-trigger') && !e.target.closest('.user-menu-trigger')) {
                     const dropdown = document.getElementById('userMenuDropdown');
                     if (dropdown && dropdown.classList.contains('show')) {
