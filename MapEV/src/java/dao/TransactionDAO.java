@@ -1,18 +1,19 @@
 package dao;
 
 import dto.ChargingSessionDTO;
-import dto.TransactionHistoryDTO;
+import dto.TransactionDTO;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import utils.DBUtils;
 
-public class TransactionHistoryDAO {
+public class TransactionDAO {
 
-    public List<TransactionHistoryDTO> getTransactionsByUserId(String userId) {
-        List<TransactionHistoryDTO> list = new ArrayList<>();
+    public List<TransactionDTO> getTransactionsByUserId(String userId) {
+        List<TransactionDTO> list = new ArrayList<>();
 
         String sql = "SELECT "
                 + "t.TransactionId, "
@@ -59,7 +60,7 @@ public class TransactionHistoryDAO {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                TransactionHistoryDTO dto = new TransactionHistoryDTO();
+                TransactionDTO dto = new TransactionDTO();
 
                 // Transaction info
                 dto.setTransactionId(rs.getString("TransactionId"));
@@ -155,8 +156,8 @@ public class TransactionHistoryDAO {
         }
     }
 
-    public List<TransactionHistoryDTO> getTransactionsByDateRange(String userId, String fromDate, String toDate) {
-        List<TransactionHistoryDTO> list = new ArrayList<>();
+    public List<TransactionDTO> getTransactionsByDateRange(String userId, String fromDate, String toDate) {
+        List<TransactionDTO> list = new ArrayList<>();
 
         String sql = "SELECT "
                 + "t.TransactionId, t.TransactionType, t.Amount, t.PaymentDetails, "
@@ -205,7 +206,7 @@ public class TransactionHistoryDAO {
 
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                TransactionHistoryDTO dto = new TransactionHistoryDTO();
+                TransactionDTO dto = new TransactionDTO();
                 dto.setTransactionId(rs.getString("TransactionId"));
                 dto.setTransactionType(rs.getString("TransactionType"));
                 dto.setAmount(rs.getDouble("Amount"));
@@ -402,5 +403,63 @@ public boolean processChargingPayment(String userId, String sessionId, double am
         return false;
     }
 }
+ /**
+     * Create a new transaction record for VNPay wallet topup
+     */
+   public boolean createTransaction(TransactionDTO transaction) {
+    String sql = "INSERT INTO Transactions "
+            + "(TransactionId, UserId, TransactionType, Amount, PaymentDetails, Status, "
+            + "WalletBalanceBefore, WalletBalanceAfter, CreatedAt, UpdatedAt) "
+            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, GETDATE(), GETDATE())";
 
+    System.out.println("[DAO DEBUG] Creating transaction: Type=" + transaction.getTransactionType()
+            + ", Amount=" + transaction.getAmount()
+            + ", Status=" + transaction.getStatus()
+            + ", UserId=" + transaction.getUserId());
+
+    try (Connection conn = DBUtils.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        // Generate unique TransactionId
+        String transactionId = java.util.UUID.randomUUID().toString();
+        
+        ps.setString(1, transactionId);
+        ps.setString(2, transaction.getUserId());
+        ps.setString(3, transaction.getTransactionType());
+        ps.setDouble(4, transaction.getAmount());
+        ps.setString(5, transaction.getPaymentDetails());
+        ps.setString(6, transaction.getStatus());
+
+        // Handle wallet balance before
+        if (transaction.getWalletBalanceBefore() != null) {
+            ps.setDouble(7, transaction.getWalletBalanceBefore());
+        } else {
+            ps.setNull(7, java.sql.Types.DECIMAL);
+        }
+
+        // Handle wallet balance after
+        if (transaction.getWalletBalanceAfter() != null) {
+            ps.setDouble(8, transaction.getWalletBalanceAfter());
+        } else {
+            ps.setNull(8, java.sql.Types.DECIMAL);
+        }
+
+        int result = ps.executeUpdate();
+
+        if (result > 0) {
+            transaction.setTransactionId(transactionId);
+            System.out.println("[DAO DEBUG] Transaction created successfully with ID: " + transactionId);
+            return true;
+        }
+
+        System.out.println("[DAO DEBUG] Failed to create transaction");
+        return false;
+
+    } catch (Exception e) {
+        System.out.println("[DAO ERROR] createTransaction: " + e.getMessage());
+        e.printStackTrace();
+        return false;
+    }
 }
+}
+    

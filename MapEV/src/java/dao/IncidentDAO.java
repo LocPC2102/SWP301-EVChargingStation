@@ -166,4 +166,72 @@ public class IncidentDAO {
             throw new SQLException("Database connection error", e); // Wrap non-SQL exception
         }
     }
+    
+    public List<Incident> getFilteredIncidents(String statusFilter, String severityFilter, String searchStation, String searchStaff) throws Exception {
+        
+        // Câu SQL gốc (giống getAllIncidents)
+        String baseSql = "SELECT "
+                + "    i.IncidentId, i.ConnectorId, i.PoleId, i.IncidentType, i.Description, "
+                + "    i.Severity, i.Status, i.AssignedToUserId, i.ReportedByStaffId, "
+                + "    i.CreatedAt, i.UpdatedAt, i.StatusHistory, "
+                + "    u.FullName AS StaffName, "
+                + "    cs.StationName "
+                + "FROM Incidents i "
+                + "LEFT JOIN Staff s ON i.ReportedByStaffId = s.StaffId "
+                + "LEFT JOIN Users u ON s.UserId = u.UserId "
+                + "LEFT JOIN ChargingStations cs ON i.StationId = cs.StationId "; // Đã sửa JOIN đúng
+
+        StringBuilder sql = new StringBuilder(baseSql);
+        sql.append(" WHERE 1=1 "); // Mẹo để dễ thêm AND
+
+        List<Object> params = new ArrayList<>();
+
+        // 1. Lọc theo Status
+        if (statusFilter != null && !statusFilter.trim().isEmpty()) {
+            sql.append(" AND i.Status = ? ");
+            params.add(statusFilter.trim());
+        }
+
+        // 2. Lọc theo Severity
+        if (severityFilter != null && !severityFilter.trim().isEmpty()) {
+            sql.append(" AND i.Severity = ? ");
+            params.add(severityFilter.trim());
+        }
+
+        // 3. Lọc theo Tên Trạm (StationName)
+        if (searchStation != null && !searchStation.trim().isEmpty()) {
+            sql.append(" AND cs.StationName LIKE ? ");
+            params.add("%" + searchStation.trim() + "%");
+        }
+
+        // 4. Lọc theo Tên Staff (StaffName)
+        if (searchStaff != null && !searchStaff.trim().isEmpty()) {
+            sql.append(" AND u.FullName LIKE ? ");
+            params.add("%" + searchStaff.trim() + "%");
+        }
+
+        // Sắp xếp (giữ nguyên)
+        sql.append(" ORDER BY i.CreatedAt DESC");
+
+        // --- Thực thi truy vấn ---
+        List<Incident> list = new ArrayList<>();
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            // Đặt tham số vào PreparedStatement
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Incident incident = map(rs); // Dùng lại hàm map cũ
+                list.add(incident);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error fetching filtered incidents: " + e.getMessage(), e);
+        }
+        return list;
+    }
 }

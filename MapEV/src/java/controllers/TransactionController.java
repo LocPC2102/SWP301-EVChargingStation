@@ -1,8 +1,7 @@
 package controllers;
 
-import dao.TransactionHistoryDAO;
-import dto.ChargingSessionDTO;
-import dto.TransactionHistoryDTO;
+import dao.TransactionDAO;
+import dto.TransactionDTO;
 import dto.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -87,8 +86,8 @@ public class TransactionController extends HttpServlet {
         String userId = (String) request.getAttribute("userId");
         String role = (String) request.getAttribute("role");
 
-        TransactionHistoryDAO dao = new TransactionHistoryDAO();
-        List<TransactionHistoryDTO> transactions;
+        TransactionDAO dao = new TransactionDAO();
+        List<TransactionDTO> transactions;
 
         transactions = dao.getTransactionsByUserId(userId);
 
@@ -101,7 +100,7 @@ public class TransactionController extends HttpServlet {
             System.out.println("[DEBUG] DAO trả về " + transactions.size() + " giao dịch.");
 
             // Load sessions cho mỗi transaction
-//        for (TransactionHistoryDTO transaction : transactions) {
+//        for (TransactionDTO transaction : transactions) {
 //            List<ChargingSessionDTO> sessions = dao.getChargingSessionsByTransactionId(transaction.getTransactionId());
 //            transaction.setChargingSessions(sessions); // Cần thêm field này vào DTO
 //        }
@@ -121,8 +120,8 @@ public class TransactionController extends HttpServlet {
         String fromDate = request.getParameter("fromDate");
         String toDate = request.getParameter("toDate");
 
-        TransactionHistoryDAO dao = new TransactionHistoryDAO();
-        List<TransactionHistoryDTO> list = dao.getTransactionsByDateRange(userId, fromDate, toDate);
+        TransactionDAO dao = new TransactionDAO();
+        List<TransactionDTO> list = dao.getTransactionsByDateRange(userId, fromDate, toDate);
 
         request.setAttribute("transactions", list);
         request.setAttribute("fromDate", fromDate);
@@ -136,8 +135,8 @@ public class TransactionController extends HttpServlet {
 //        String userId = (String) request.getAttribute("userId");
 //        String transactionType = request.getParameter("transactionType");
 //
-//        TransactionHistoryDAO dao = new TransactionHistoryDAO();
-//        List<TransactionHistoryDTO> list = dao.getTransactionsByType(userId, transactionType);
+//        TransactionDAO dao = new TransactionDAO();
+//        List<TransactionDTO> list = dao.getTransactionsByType(userId, transactionType);
 //
 //        request.setAttribute("transactions", list);
 //        request.setAttribute("selectedType", transactionType);
