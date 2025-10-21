@@ -181,6 +181,11 @@ body.dark-mode table button {
     padding: 8px 12px;
     border-radius: 6px;
 }
+
+body.dark-mode .btn-delete {
+    background-color: rgba(239, 68, 68, 0.2);
+}
+
 body.dark-mode .btn:hover,
 body.dark-mode .btn-secondary:hover,
 body.dark-mode table button:hover {
