@@ -77,6 +77,20 @@
         <servlet-name>VehicleController</servlet-name>
         <url-pattern>/VehicleController</url-pattern>
     </servlet-mapping>
+    <servlet>
+        <servlet-name>VNPayController</servlet-name>
+        <servlet-class>controllers.VNPayController</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>VNPayController</servlet-name>
+        <url-pattern>/vnpay-payment</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>VNPayController</servlet-name>
+        <url-pattern>/vnpay-return</url-pattern>
+    </servlet-mapping>
     <!-- Welcome File -->
     <!--    <welcome-file-list>
         <welcome-file>index.html</welcome-file>

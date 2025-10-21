@@ -1173,6 +1173,33 @@
                 margin-top: 0;
             }
 
+            .quick-amount-btn {
+                padding: 10px 16px;
+                border: 2px solid #e5e7eb;
+                background: white;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 600;
+                color: #374151;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .quick-amount-btn:hover {
+                border-color: #10b981;
+                background: #f0fdf4;
+                color: #10b981;
+            }
+
+            .quick-amount-btn.active {
+                border-color: #10b981;
+                background: #10b981;
+                color: white;
+            }
+
+            #topupAmount:focus {
+                border-color: #10b981;
+            }
         </style>
     </head>
     <body>
@@ -1194,7 +1221,7 @@
                         <span>Find Station</span>
                     </button>
                     <!-- Wallet Balance -->
-                    <div class="wallet-balance">
+                    <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
                         <i class='bx bx-wallet'></i>
                         <span>
                             <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
@@ -1598,6 +1625,79 @@
             <span id="errorText"></span>
             <button onclick="closeErrorPopup()">OK</button>
         </div>
+        <!-- Wallet Topup Modal -->
+        <div id="topupModal" class="modal">
+            <div class="modal-content" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h3>Add Funds to Wallet</h3>
+                    <button class="close-btn" onclick="closeTopupModal()">&times;</button>
+                </div>
+
+                <div style="padding: 32px;">
+                    <form action="${pageContext.request.contextPath}/vnpay-payment" method="POST" id="topupForm">
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+                                Current Balance
+                            </label>
+                            <div style="padding: 12px 16px; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 700; color: #10b981;">
+                                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 24px;">
+                            <label for="topupAmount" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+                                Top-up Amount <span style="color: #ef4444;">*</span>
+                            </label>
+                            <input type="number" 
+                                   id="topupAmount" 
+                                   name="amount" 
+                                   min="10000" 
+                                   step="1000"
+                                   placeholder="Enter amount (minimum 10,000 ₫)"
+                                   required
+                                   style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;">
+                            <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">
+                                Minimum amount: 10,000 ₫    
+                            </small>
+                        </div>
+
+                        <!-- Quick Amount Buttons -->
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+                                Quick Select
+                            </label>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1,000,000 ₫</button>
+                                <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2,000,000 ₫</button>
+                            </div>
+                        </div>
+
+                        <div style="border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 20px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                                <img src="https://sandbox.vnpayment.vn/paymentv2/Images/brands/logo.svg" 
+                                     alt="VNPay" 
+                                     style="height: 24px;">
+                                <span style="font-size: 12px; color: #6b7280;">Payment via VNPay</span>
+                            </div>
+
+                            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                                <button type="button" class="summary-btn secondary" onclick="closeTopupModal()">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="summary-btn primary">
+                                    <i class='bx bx-credit-card' style="margin-right: 4px;"></i>
+                                    Top Up
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
         <script>
             // Simplified JavaScript - chỉ show/hide modal
             <c:if test="${not empty sessionScope.stoppedSessionInfo}">
@@ -1987,6 +2087,65 @@
                     }
                 }
             });
+        </script>
+
+        <script>
+            function openTopupModal() {
+                document.getElementById('topupModal').style.display = 'flex';
+                document.getElementById('topupAmount').value = '';
+            }
+
+            function closeTopupModal() {
+                document.getElementById('topupModal').style.display = 'none';
+            }
+
+            function setAmount(amount) {
+                document.getElementById('topupAmount').value = amount;
+
+                // Update active state for buttons
+                document.querySelectorAll('.quick-amount-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+
+            // Validate form before submit
+            document.getElementById('topupForm').addEventListener('submit', function (e) {
+                const amount = parseInt(document.getElementById('topupAmount').value);
+
+                if (isNaN(amount) || amount < 10000) {
+                    e.preventDefault();
+                    alert('Số tiền nạp tối thiểu là 10,000 VND');
+                    return false;
+                }
+
+                if (amount > 50000000) {
+                    e.preventDefault();
+                    alert('Số tiền nạp tối đa là 50,000,000 VND');
+                    return false;
+                }
+
+                return true;
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function (e) {
+                const modal = document.getElementById('topupModal');
+                if (e.target === modal) {
+                    closeTopupModal();
+                }
+            });
+
+            // Show success/error messages from session
+            <c:if test="${not empty sessionScope.SUCCESS}">
+            alert("${sessionScope.SUCCESS}");
+                <c:remove var="SUCCESS" scope="session" />
+            </c:if>
+
+            <c:if test="${not empty sessionScope.error}">
+            alert("${sessionScope.error}");
+                <c:remove var="error" scope="session" />
+            </c:if>
         </script>
     </body>
 </html>
