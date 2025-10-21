@@ -3,7 +3,7 @@ package dto;
 import java.util.Date;
 import java.util.List;
 
-public class TransactionHistoryDTO {
+public class TransactionDTO {
 
     // Core transaction fields
     private String transactionId;
@@ -46,10 +46,10 @@ public class TransactionHistoryDTO {
     private Double walletBalanceBefore; // nullable
     private List<ChargingSessionDTO> chargingSessions;
 
-    public TransactionHistoryDTO() {
+    public TransactionDTO() {
     }
 
-    public TransactionHistoryDTO(String transactionId, String transactionType, double amount, String paymentDetails, Double walletBalanceAfter, String status, String processedByStaffId, Date createdAt, Date updatedAt, String userInvoiceId, String companyInvoiceId, String invoiceNumber, String userId, String companyId, String userFullName, String companyName, String sessionId, Double energyDeliveredKWH, String licensePlate, String chargingType, String poleName, String stationName, String stationAddress, String vehicleBrand, String vehicleModel, Date billingPeriodStartDate, Date billingPeriodEndDate, Double walletBalanceBefore) {
+    public TransactionDTO(String transactionId, String transactionType, double amount, String paymentDetails, Double walletBalanceAfter, String status, String processedByStaffId, Date createdAt, Date updatedAt, String userInvoiceId, String companyInvoiceId, String invoiceNumber, String userId, String companyId, String userFullName, String companyName, String sessionId, Double energyDeliveredKWH, String licensePlate, String chargingType, String poleName, String stationName, String stationAddress, String vehicleBrand, String vehicleModel, Date billingPeriodStartDate, Date billingPeriodEndDate, Double walletBalanceBefore) {
         this.transactionId = transactionId;
         this.transactionType = transactionType;
         this.amount = amount;

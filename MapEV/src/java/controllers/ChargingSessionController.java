@@ -2,7 +2,6 @@ package controllers;
 
 import dao.BookingDAO;
 import dao.ChargingSessionDAO;
-import dao.TransactionHistoryDAO;
 import dao.VehicleDAO;
 import dto.BookingDTO;
 import dto.ChargingSessionDTO;
@@ -34,35 +33,47 @@ public class ChargingSessionController extends HttpServlet {
     }
 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+        throws ServletException, IOException {
 
-        String action = request.getParameter("action");
-        HttpSession session = request.getSession();
-        User loginUser = (User) session.getAttribute("user");
+    String action = request.getParameter("action");
+    HttpSession session = request.getSession();
+    User loginUser = (User) session.getAttribute("user");
 
-        System.out.println("===== [DEBUG] ChargingSessionController.doPost START =====");
-        System.out.println("Action: " + action);
+    System.out.println("===== [DEBUG] ChargingSessionController START =====");
+    System.out.println("Action: " + action);
 
-        if (loginUser == null) {
-            System.out.println("[DEBUG] User not logged in");
-            showErrorAndRedirect(response, "Please login to continue", "http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
-            return;
-        }
-
-        System.out.println("[DEBUG] Logged-in UserId: " + loginUser.getUserId());
-
-        if ("startQRSession".equals(action)) {
-            handleStartQRSession(request, response, loginUser);
-        } else if ("stopSession".equals(action)) {
-            handleStopSession(request, response, loginUser);
-        } else if ("history".equals(action)) {
-            handleSessionHistory(request, response, loginUser);
-        } else if ("processPayment".equals(action)) {
-//            handleProcessPayment(request, response, loginUser);
-        } else {
-            showErrorAndRedirect(response, "Invalid action", "map.jsp");
-        }
+    if (loginUser == null) {
+        System.out.println("[DEBUG] User not logged in");
+        showErrorAndRedirect(response, "Please login to continue", "http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
+        return;
     }
+
+    System.out.println("[DEBUG] Logged-in UserId: " + loginUser.getUserId());
+
+    if ("startQRSession".equals(action)) {
+        handleStartQRSession(request, response, loginUser);
+    } else if ("stopSession".equals(action)) {
+        handleStopSession(request, response, loginUser);
+    } else if ("history".equals(action)) {
+        handleSessionHistory(request, response, loginUser);
+    } else if ("dashboard".equals(action)) {
+        // THÊM ACTION DASHBOARD
+        handleDashboard(request, response, loginUser);
+    } else {
+        showErrorAndRedirect(response, "Invalid action", "map.jsp");
+    }
+}
+
+// THÊM METHOD handleDashboard
+private void handleDashboard(HttpServletRequest request, HttpServletResponse response, User loginUser)
+        throws ServletException, IOException {
+    
+    System.out.println("[DEBUG] Redirecting to dashboard for user: " + loginUser.getUserId());
+    
+    // Forward đến trang dashboard
+    request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp")
+           .forward(request, response);
+}
 
     private void handleStartQRSession(HttpServletRequest request, HttpServletResponse response, User loginUser)
             throws IOException {
