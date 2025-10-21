@@ -1,6 +1,7 @@
 package controllers;
 
 import dao.ChargingSessionDAO;
+import dao.UserDAO;
 import dao.VehicleDAO;
 import dto.ChargingSessionDTO;
 import dto.User;
@@ -50,6 +51,22 @@ public class ViewChargingController extends HttpServlet {
                 return;
             }
             System.out.println("[DEBUG 4] Logged-in UserId: " + loginUser.getUserId());
+            System.out.println("[DEBUG 4.1] Current Wallet Balance in Session: " + loginUser.getWalletBalance());
+
+            // === QUAN TRỌNG: LẤY LẠI USER MỚI NHẤT TỪ DATABASE ===
+            UserDAO userDAO = new UserDAO();
+            User updatedUser = userDAO.getUserById(loginUser.getUserId());
+            
+            if (updatedUser != null) {
+                // Cập nhật user trong session với dữ liệu mới nhất từ DB
+                session.setAttribute("user", updatedUser);
+                loginUser = updatedUser; // Dùng updated user cho các xử lý tiếp theo
+                
+                System.out.println("[DEBUG 4.2] User refreshed from database");
+                System.out.println("[DEBUG 4.3] Updated Wallet Balance: " + updatedUser.getWalletBalance());
+            } else {
+                System.out.println("[WARNING] Failed to refresh user from database");
+            }
 
             // === LẤY DỮ LIỆU PHIÊN SẠC ===
             ChargingSessionDAO sessionDAO = new ChargingSessionDAO();
@@ -76,6 +93,7 @@ public class ViewChargingController extends HttpServlet {
             double thisMonthTotalCost = sessionDAO.getThisMonthTotalCost(loginUser.getUserId());
             double todayTotalCost = sessionDAO.getTodayTotalCost(loginUser.getUserId());
             double totalChargingCost = sessionDAO.getTotalChargingCost(loginUser.getUserId());
+            
             System.out.println("[DEBUG 9] TodayChargingCount: " + todayChargingCount);
             System.out.println("[DEBUG 10] ThisMonthTotalCost: " + thisMonthTotalCost);
             System.out.println("[DEBUG 10.1] TodayTotalCost: " + todayTotalCost);
@@ -111,6 +129,7 @@ public class ViewChargingController extends HttpServlet {
             session.setAttribute("vehicles", vehicles);
 
             System.out.println("[DEBUG 11] Attributes set to session");
+            System.out.println("[DEBUG 11.1] Final Wallet Balance in Session: " + loginUser.getWalletBalance());
 
             request.setAttribute("activePage", "charging");
 
