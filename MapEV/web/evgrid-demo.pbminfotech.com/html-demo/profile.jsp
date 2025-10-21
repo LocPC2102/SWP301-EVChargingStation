@@ -561,7 +561,8 @@
 
             /* Wider modal for Add Vehicle */
             #addVehicleModal .modal-content {
-                max-width: 700px;
+                max-width: 700px; /* Adjusted to match image */
+                width: 90%;
             }
 
             .close-btn {
@@ -600,9 +601,7 @@
             }
 
             /* Full width items in Add Vehicle form - Supported Connectors & Vehicle Status */
-            #addVehicleForm > div:nth-child(9),
-            #addVehicleForm > div:nth-child(10),
-            #addVehicleForm > button {
+            #addVehicleForm > div.full-width { /* Changed to use class for better specificity */
                 grid-column: span 2;
             }
 
@@ -690,6 +689,7 @@
                 padding: 4px !important;
                 font-size: 14px !important;
                 color: #9ca3af !important;
+                border: none !important; /* Remove border from search input within select2 */
             }
             
             .select2-container--default .select2-search--inline .select2-search__field::placeholder {
@@ -761,8 +761,10 @@
             
             /* Two-column layout for Edit Profile form */
             #editProfileModal .modal-content {
-                width: 900px !important;
+                width: 900px !important; /* Adjusted to match image */
                 max-width: 95vw !important;
+                max-height: 90vh; /* Added for scrollability */
+                overflow-y: auto; /* Added for scrollability */
             }
             
             .edit-profile-grid {
@@ -865,6 +867,51 @@
             #backPreviewContainer {
                 display: none;
                 text-align: center;
+            }
+            
+            /* CCCD Info on main page */
+            .cccd-info {
+                padding: 0;
+                border: none;
+            }
+            .cccd-info .info-block {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                padding: 20px;
+                background: #f9fafb;
+                border-radius: 12px;
+                border: 1px solid #e5e7eb; /* Added border */
+            }
+            .cccd-info .info-text {
+                flex: 1;
+            }
+            .cccd-info .info-text h4 {
+                margin: 0 0 8px 0;
+                color: #1f2937;
+                font-size: 18px; /* Slightly larger for main view */
+            }
+            .cccd-info .info-text p {
+                margin: 0;
+                color: #6b7280;
+                font-size: 14px;
+            }
+            .cccd-info .image-gallery {
+                display: flex;
+                gap: 12px;
+            }
+            .cccd-info .image-gallery img {
+                width: 100px; /* Wider images for main view */
+                height: 65px;
+                object-fit: cover;
+                border-radius: 8px;
+                border: 1px solid #d1d5db;
+                cursor: pointer;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .cccd-info .image-gallery img:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
             }
 
             /* Avatar Upload Modal */
@@ -1342,14 +1389,14 @@
                     grid-template-columns: 1fr;
                 }
 
-                #addVehicleForm > div:nth-child(9),
-                #addVehicleForm > div:nth-child(10),
-                #addVehicleForm > button {
+                #addVehicleForm > div.full-width, /* Changed to use class */
+                #addVehicleForm > button { /* Add Vehicle Button */
                     grid-column: span 1;
                 }
 
                 #addVehicleModal .modal-content {
                     max-width: 90%;
+                    width: 90%;
                 }
                 
                 /* Toast responsive */
@@ -1372,6 +1419,7 @@
                 
                 #editProfileModal .modal-content {
                     width: 90% !important;
+                    max-width: 90% !important;
                 }
                 
                 .page-header {
@@ -1440,7 +1488,7 @@
                         </div>
                     </div>
                     <div class="page-header-right">
-                        <button type="button" class="find-station-btn" onclick="window.location.href='StationController?action=list'">
+                        <button type="button" class="find-station-btn" onclick="window.location.href='map.jsp'">
                             <i class='bx bx-map'></i>
                             <span>Find Station</span>
                         </button>
@@ -1750,12 +1798,12 @@
                         <c:choose>
                             <c:when test="${not empty sessionScope.user.cccd}">
                                 <div class="cccd-info">
-                                    <div style="display: flex; align-items: center; gap: 20px; padding: 20px; background: #f9fafb; border-radius: 12px;">
-                                        <div style="flex: 1;">
-                                            <h4 style="margin: 0 0 8px 0; color: #111827;">CCCD Number: ${sessionScope.user.cccd}</h4>
-                                            <p style="margin: 0; color: #6b7280; font-size: 14px;">Your identity has not been verified.</p>
+                                    <div class="info-block">
+                                        <div class="info-text">
+                                            <h4>CCCD Number: ${sessionScope.user.cccd}</h4>
+                                            <p>Your identity has not been verified.</p>
                                         </div>
-                                        <div style="display: flex; gap: 12px;">
+                                        <div class="image-gallery">
                                             <c:if test="${sessionScope.user.cccdFront != null}">
                                                 <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front" 
                                                      alt="CCCD Front" 
@@ -1789,7 +1837,7 @@
 
         <!-- Edit Profile Modal -->
         <div id="editProfileModal" class="modal">
-            <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+            <div class="modal-content">
                 <span class="close-btn" onclick="closeModal('editProfileModal')">&times;</span>
                 <h3>Edit Personal Information</h3>
                 <form action="${pageContext.request.contextPath}/UpdateController" method="post" 
@@ -1811,29 +1859,17 @@
                             </div>
                             <div>
                                 <label>Email:</label>
-                                <input type="email" name="email" id="editEmail" value="${sessionScope.user.email}" readonly style="background-color: #f3f4f6; cursor: not-allowed;">
-                                <div id="emailError" class="error-text"></div>
+                                <input type="email" 
+                                       name="email" 
+                                       id="editEmail" 
+                                       value="${sessionScope.user.email}" 
+                                       readonly 
+                                       style="background-color: #f3f4f6; cursor: not-allowed;"
+                                       title="Email cannot be changed">
                                 <small style="color: #6b7280;">Email cannot be changed</small>
+                                <div id="emailError" class="error-text"></div>
                             </div>
                         </div>
-                        <div>
-                            <label>Phone Number:</label>
-                            <input type="tel" name="phoneNumber" id="editPhoneNumber" value="${sessionScope.user.phoneNumber}" required>
-                            <div id="phoneError" class="error-text"></div>
-                        </div>
-                        <div>
-                            <label>Email:</label>
-                            <input type="email" 
-                                   name="email" 
-                                   id="editEmail" 
-                                   value="${sessionScope.user.email}" 
-                                   readonly 
-                                   style="background-color: #f3f4f6; cursor: not-allowed;"
-                                   title="Email cannot be changed">
-                            <div id="emailError" class="error-text"></div>
-                            <!--<small style="color: #6b7280;">Email cannot be changed</small>-->
-                        </div>
-                    </div>
 
                         <!-- Right Column: CCCD Information -->
                         <div class="form-section">
@@ -1908,46 +1944,50 @@
                     <input type="hidden" name="action" value="addVehicle">
                     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
 
-                    <!-- Column 1 fields -->
+                    <!-- License Plate -->
                     <div>
                         <label>License Plate:</label>
                         <input type="text" name="licensePlate" required
                                pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
                                title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
                     </div>
+                    <!-- Brand -->
                     <div>
                         <label>Brand:</label>
                         <input type="text" name="brandName" required>
                     </div>
 
-                    <!-- Column 2 fields -->
+                    <!-- Model -->
                     <div>
                         <label>Model:</label>
                         <input type="text" name="modelName" required>
                     </div>
+                    <!-- Battery Capacity -->
                     <div>
                         <label>Battery Capacity (kWh):</label>
                         <input type="number" step="0.01" name="batteryCapacityKWH" required>
                     </div>
 
-                    <!-- Power fields -->
+                    <!-- Max AC Power -->
                     <div>
                         <label>Max AC Power (kW):</label>
                         <input type="number" step="0.01" name="maxChargingPowerKW_AC" placeholder="AC charging power">
                     </div>
+                    <!-- Max DC Power -->
                     <div>
                         <label>Max DC Power (kW):</label>
                         <input type="number" step="0.01" name="maxChargingPowerKW_DC" placeholder="DC charging power">
                     </div>
 
-                    <!-- Full width fields -->
-                    <div>
+                    <!-- Supported Connectors (Full width) -->
+                    <div class="full-width">
                         <label>Supported Connectors:</label>
                         <input type="hidden" name="supportedConnectors" id="add_supportedConnectors" value="" />
                         <select id="add_connectors_select" class="connectors-select" multiple="multiple" style="width:100%;" aria-label="Add supported connectors"></select>
                         <small style="color:#6b7280; display:block; margin-top:6px;">Type and press Enter to add, or select from the list.</small>
                     </div>
-                    <div>
+                    <!-- Vehicle Status (Full width) -->
+                    <div class="full-width">
                         <label>Vehicle Status:</label>
                         <div class="radio-group" style="display: flex; gap: 20px; margin-top: 8px;">
                             <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
@@ -1963,7 +2003,7 @@
                             Only one vehicle can be default. Setting a new default will change your current one.
                         </small>
                     </div>
-                    <button type="submit" class="modal-submit-btn">Add Vehicle</button>
+                    <button type="submit" class="modal-submit-btn full-width-button">Add Vehicle</button>
                 </form>
             </div>
         </div>
@@ -2133,7 +2173,6 @@
                 clearErrors();
 
                 const fullName = document.getElementById('editFullName').value.trim();
-                const email = document.getElementById('editEmail').value.trim();
                 const phone = document.getElementById('editPhoneNumber').value.trim();
 
                 let isValid = true;
@@ -2143,15 +2182,6 @@
                     isValid = false;
                 } else if (fullName.length < 2) {
                     showError('fullNameError', 'Full name must have at least 2 characters.');
-                    isValid = false;
-                }
-
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!email) {
-                    showError('emailError', 'Please enter your email.');
-                    isValid = false;
-                } else if (!emailRegex.test(email)) {
-                    showError('emailError', 'Invalid email format.');
                     isValid = false;
                 }
 
