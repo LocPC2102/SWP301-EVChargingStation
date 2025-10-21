@@ -65,7 +65,7 @@
                 color: #991b1b;
                 border-left: 4px solid #ef4444;
             }
-            
+
             /* Top Page Header (New) */
             .page-header-top {
                 background: white;
@@ -78,33 +78,33 @@
                 top: 0;
                 z-index: 100;
             }
-            
+
             .page-header-left {
                 display: flex;
                 flex-direction: column;
                 gap: 4px;
             }
-            
+
             .page-breadcrumb {
                 font-size: 13px;
                 color: #9ca3af;
                 font-weight: 400;
                 margin: 0;
             }
-            
+
             .page-title-wrapper {
                 display: flex;
                 align-items: center;
                 gap: 12px;
             }
-            
+
             .page-title-main {
                 font-size: 24px;
                 font-weight: 700;
                 color: #1f2937;
                 margin: 0;
             }
-            
+
             .verified-badge {
                 display: inline-flex;
                 align-items: center;
@@ -116,18 +116,18 @@
                 font-size: 12px;
                 font-weight: 500;
             }
-            
+
             .verified-badge i {
                 color: #10b981;
                 font-size: 14px;
             }
-            
+
             .page-header-right {
                 display: flex;
                 align-items: center;
                 gap: 16px;
             }
-            
+
             .find-station-btn {
                 display: inline-flex;
                 align-items: center;
@@ -143,21 +143,56 @@
                 transition: all 0.3s ease;
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
             }
-            
+
             .find-station-btn:hover {
                 background: linear-gradient(135deg, #059669, #047857);
                 box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
                 transform: translateY(-2px);
             }
-            
+
             .find-station-btn i {
                 font-size: 18px;
+            }
+
+            /*wallet*/
+            .wallet-balance {
+                display: flex;
+                align-items: center;
+                gap: 8px; /* thay margin-right cho icon */
+                padding: 6px 12px;
+                background-color: #fff; /* nền trắng */
+                color: #111; /* chữ đen đậm */
+                font-weight: 600;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                border-radius: 12px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+                cursor: default;
+            }
+
+            .wallet-balance i {
+                font-size: 20px;
+                color: #28a745; /* xanh lá nổi bật */
+                transition: transform 0.3s ease;
+            }
+
+            .wallet-balance:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            .wallet-balance:hover i {
+                transform: scale(1.2);
+            }
+
+            .wallet-balance span {
+                font-size: 16px;
+                color: #111; /* chữ đen */
             }
             
             .user-menu {
                 position: relative;
             }
-            
+
             .user-menu-trigger {
                 display: flex;
                 align-items: center;
@@ -169,11 +204,11 @@
                 cursor: pointer;
                 transition: all 0.3s ease;
             }
-            
+
             .user-menu-trigger:hover {
                 background: #f9fafb;
             }
-            
+
             .user-menu-avatar {
                 width: 40px;
                 height: 40px;
@@ -181,7 +216,7 @@
                 object-fit: cover;
                 border: 2px solid #ecfdf5;
             }
-            
+
             .user-menu-avatar.default {
                 background: linear-gradient(135deg, #10b981, #059669);
                 display: flex;
@@ -189,7 +224,7 @@
                 justify-content: center;
                 color: white;
             }
-            
+
             .user-menu-name {
                 font-size: 14px;
                 font-weight: 500;
@@ -199,7 +234,7 @@
                 text-overflow: ellipsis;
                 white-space: nowrap;
             }
-            
+
             .user-menu-dropdown {
                 display: none;
                 position: absolute;
@@ -213,11 +248,11 @@
                 overflow: hidden;
                 animation: dropdownFadeIn 0.2s ease;
             }
-            
+
             .user-menu-dropdown.show {
                 display: block;
             }
-            
+
             @keyframes dropdownFadeIn {
                 from {
                     opacity: 0;
@@ -228,7 +263,7 @@
                     transform: translateY(0);
                 }
             }
-            
+
             .user-menu-item {
                 display: flex;
                 align-items: center;
@@ -243,26 +278,26 @@
                 cursor: pointer;
                 transition: all 0.2s ease;
             }
-            
+
             .user-menu-item:hover {
                 background: #f9fafb;
             }
-            
+
             .user-menu-item.logout {
                 color: #ef4444;
                 border-top: 1px solid #f3f4f6;
             }
-            
+
             .user-menu-item.logout:hover {
                 background: #fef2f2;
             }
-            
+
             .user-menu-item i {
                 font-size: 16px;
                 width: 20px;
                 text-align: center;
             }
-            
+
             /* Page Header */
             .page-header {
                 margin-bottom: 32px;
@@ -838,63 +873,63 @@
             .session-content tr:hover {
                 background: #f9fafb;
             }
-            
+
             /* Responsive */
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
                 }
-                
+
                 .info-grid {
                     grid-template-columns: 1fr;
                 }
             }
-            
+
             @media (max-width: 768px) {
                 .content-wrapper {
                     padding: 20px;
                 }
-                
+
                 .page-header {
                     flex-direction: column;
                     align-items: flex-start;
                     gap: 16px;
                 }
-                
+
                 .transaction-table {
                     font-size: 12px;
                 }
-                
+
                 .transaction-table th,
                 .transaction-table td {
                     padding: 10px 8px;
                 }
-                
+
                 .filter-tabs {
                     gap: 8px;
                 }
-                
+
                 .filter-tab {
                     font-size: 13px;
                     padding: 6px 14px;
                 }
-                
+
                 .page-header-top {
                     padding: 16px;
                     flex-direction: column;
                     align-items: flex-start;
                     gap: 12px;
                 }
-                
+
                 .page-header-right {
                     width: 100%;
                     justify-content: space-between;
                 }
-                
+
                 .find-station-btn span {
                     display: none;
                 }
-                
+
                 .find-station-btn {
                     padding: 10px 14px;
                 }
@@ -923,10 +958,17 @@
                         </div>
                     </div>
                     <div class="page-header-right">
-                        <button type="button" class="find-station-btn" onclick="window.location.href='StationController?action=list'">
+                        <button type="button" class="find-station-btn" onclick="window.location.href = 'StationController?action=list'">
                             <i class='bx bx-map'></i>
                             <span>Find Station</span>
                         </button>
+                        <!-- Wallet Balance -->
+                        <div class="wallet-balance">
+                            <i class='bx bx-wallet'></i>
+                            <span>
+                                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
+                            </span>
+                        </div>
                         <div class="user-menu">
                             <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
                                 <c:choose>
@@ -969,7 +1011,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="content-wrapper">
                     <!-- Success/Error Messages -->
                     <c:if test="${not empty error}">
@@ -978,17 +1020,6 @@
                     <c:if test="${not empty SUCCESS}">
                         <div class="success-msg">${SUCCESS}</div>
                     </c:if>
-
-                    <!-- Page Header -->
-                    <div class="page-header">
-                        <h1 class="page-title">Transaction history</h1>
-                        <div class="balance-info">
-                            <p class="balance-label">Account balance</p>
-                            <p class="balance-amount">
-                                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
-                            </p>
-                        </div>
-                    </div>
 
                     <!-- Filters -->
                     <div class="filter-section">
@@ -1029,7 +1060,7 @@
                                         <th>KWh</th>
                                         <th>Total amount</th>
                                         <th>Status</th>
-                                        <th>Payment method</th>
+                                        <th>Transaction Type</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -1037,58 +1068,33 @@
                                     <c:choose>
                                         <c:when test="${not empty requestScope.transactions}">
                                             <c:forEach var="t" items="${requestScope.transactions}">
-                                                <tr class="transaction-row
-                                                    <c:if test='${t.transactionType == "CHARGE_PAYMENT" and not empty t.chargingSessions}'>has-sessions</c:if>" 
-                                                    data-status="${fn:toLowerCase(t.status)}" 
-                                                    <c:if test='${t.transactionType == "CHARGE_PAYMENT" and not empty t.chargingSessions}'>
-                                                        onclick="toggleSessions(this, 'sessions-${t.transactionId}')"
-                                                    </c:if>>
+                                                <tr class="transaction-row" data-status="${fn:toLowerCase(t.status)}">
                                                     <!-- Transaction Date -->
                                                     <td><fmt:formatDate value="${t.createdAt}" pattern="dd/MM/yyyy HH:mm" /></td>
 
-                                                    <!-- Total Amount -->
-                                                    <td>
-                                                        <fmt:formatNumber value="${t.amount}" type="currency" currencySymbol="₫"/>
-                                                    </td>
-
-                                                    <!-- Wallet Balance After -->
+                                                    <!-- Station -->
                                                     <td>
                                                         <c:choose>
-                                                            <c:when test="${not empty t.walletBalanceAfter}">
-                                                                <fmt:formatNumber value="${t.walletBalanceAfter}" type="currency" currencySymbol="₫"/>
+                                                            <c:when test="${not empty t.stationName}">
+                                                                ${t.stationName}
                                                             </c:when>
                                                             <c:otherwise>-</c:otherwise>
                                                         </c:choose>
                                                     </td>
 
-                                                    <!-- Payment Method -->
+                                                    <!-- KWh -->
                                                     <td>
-                                                        <span>
-                                                            <c:choose>
-                                                                <c:when test="${not empty t.paymentDetails}">
-                                                                    <c:choose>
-                                                                        <c:when test="${fn:contains(fn:toLowerCase(t.paymentDetails), 'wallet')}">Wallet</c:when>
-                                                                        <c:when test="${fn:contains(fn:toLowerCase(t.paymentDetails), 'bank')}">Bank Transfer</c:when>
-                                                                        <c:when test="${fn:contains(fn:toLowerCase(t.paymentDetails), 'momo')}">MoMo</c:when>
-                                                                        <c:when test="${fn:contains(fn:toLowerCase(t.paymentDetails), 'vnpay')}">VNPay</c:when>
-                                                                        <c:otherwise>Electronic</c:otherwise>
-                                                                    </c:choose>
-                                                                </c:when>
-                                                                <c:otherwise>-</c:otherwise>
-                                                            </c:choose>
-                                                        </span>
+                                                        <c:choose>
+                                                            <c:when test="${not empty t.energyDeliveredKWH}">
+                                                                <fmt:formatNumber value="${t.energyDeliveredKWH}" type="number" minFractionDigits="2" maxFractionDigits="2"/> kWh
+                                                            </c:when>
+                                                            <c:otherwise>-</c:otherwise>
+                                                        </c:choose>
                                                     </td>
 
-                                                    <!-- Transaction Type -->
+                                                    <!-- Total Amount -->
                                                     <td>
-                                                        <span class="payment-badge <c:if test='${t.transactionType == "CHARGE_PAYMENT"}'>charge-payment</c:if>">
-                                                            <c:choose>
-                                                                <c:when test="${t.transactionType == 'CHARGE_PAYMENT'}">Charge Payment</c:when>
-                                                                <c:when test="${t.transactionType == 'WALLET_TOPUP'}">Wallet Topup</c:when>
-                                                                <c:when test="${t.transactionType == 'REFUND'}">Refund</c:when>
-                                                                <c:otherwise>${t.transactionType}</c:otherwise>
-                                                            </c:choose>
-                                                        </span>
+                                                        <fmt:formatNumber value="${t.amount}" type="currency" currencySymbol="₫"/>
                                                     </td>
 
                                                     <!-- Status -->
@@ -1104,126 +1110,52 @@
                                                         </span>
                                                     </td>
 
+                                                    <!-- Transaction Type -->
+                                                    <td>
+                                                        <span class="payment-badge
+                                                              <c:if test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>charge-payment</c:if>'">
+                                                            <c:choose>
+                                                                <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                                <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                                <c:otherwise>${t.transactionType}</c:otherwise>
+                                                            </c:choose>
+                                                        </span>
+                                                    </td>
+
                                                     <!-- Action -->
                                                     <td>
                                                         <button type="button" class="detail-btn"
                                                                 data-id="${t.transactionId}"
-                                                                data-createdAt="<fmt:formatDate value='${t.createdAt}' pattern='dd/MM/yyyy HH:mm'/>"
+                                                                data-invoicenumber="${not empty t.invoiceNumber ? t.invoiceNumber : '-'}"
+                                                                data-createdat="<fmt:formatDate value='${t.createdAt}' pattern='dd/MM/yyyy HH:mm'/>"
                                                                 data-amount="<fmt:formatNumber value='${t.amount}' type='currency' currencySymbol='₫'/>"
-                                                                data-walletBalanceAfter="<c:choose><c:when test='${not empty t.walletBalanceAfter}'><fmt:formatNumber value='${t.walletBalanceAfter}' type='currency' currencySymbol='₫'/></c:when><c:otherwise>-</c:otherwise></c:choose>"
-                                                                data-walletBalanceBefore="<c:choose><c:when test='${not empty t.walletBalanceBefore}'><fmt:formatNumber value='${t.walletBalanceBefore}' type='currency' currencySymbol='₫'/></c:when><c:otherwise>-</c:otherwise></c:choose>"
-                                                                data-billingPeriodStartDate="<c:choose><c:when test='${not empty t.billingPeriodStartDate}'><fmt:formatDate value='${t.billingPeriodStartDate}' pattern='dd/MM/yyyy'/></c:when><c:otherwise>-</c:otherwise></c:choose>"
-                                                                data-billingPeriodEndDate="<c:choose><c:when test='${not empty t.billingPeriodEndDate}'><fmt:formatDate value='${t.billingPeriodEndDate}' pattern='dd/MM/yyyy'/></c:when><c:otherwise>-</c:otherwise></c:choose>"
-                                                                data-invoiceNumber="${not empty t.invoiceNumber ? t.invoiceNumber : '-'}"
-                                                                data-paymentMethod="<c:choose>
-                                                                    <c:when test='${not empty t.paymentDetails}'>
-                                                                        <c:choose>
-                                                                            <c:when test='${fn:contains(fn:toLowerCase(t.paymentDetails), "wallet")}'>Wallet</c:when>
-                                                                            <c:when test='${fn:contains(fn:toLowerCase(t.paymentDetails), "bank")}'>Bank Transfer</c:when>
-                                                                            <c:when test='${fn:contains(fn:toLowerCase(t.paymentDetails), "momo")}'>MoMo</c:when>
-                                                                            <c:when test='${fn:contains(fn:toLowerCase(t.paymentDetails), "vnpay")}'>VNPay</c:when>
-                                                                            <c:otherwise>Electronic</c:otherwise>
-                                                                        </c:choose>
-                                                                    </c:when>
-                                                                    <c:otherwise>-</c:otherwise>
-                                                                </c:choose>"
-                                                                data-transactionType="<c:choose>
-                                                                    <c:when test='${t.transactionType == "CHARGE_PAYMENT"}'>Charge Payment</c:when>
-                                                                    <c:when test='${t.transactionType == "WALLET_TOPUP"}'>Wallet Topup</c:when>
-                                                                    <c:when test='${t.transactionType == "REFUND"}'>Refund</c:when>
+                                                                data-walletbalancebefore="<c:choose><c:when test='${not empty t.walletBalanceBefore}'><fmt:formatNumber value='${t.walletBalanceBefore}' type='currency' currencySymbol='₫'/></c:when><c:otherwise>-</c:otherwise></c:choose>"
+                                                                data-walletbalanceafter="<c:choose><c:when test='${not empty t.walletBalanceAfter}'><fmt:formatNumber value='${t.walletBalanceAfter}' type='currency' currencySymbol='₫'/></c:when><c:otherwise>-</c:otherwise></c:choose>"
+                                                                data-paymentdetails="${fn:escapeXml(t.paymentDetails)}"
+                                                                data-transactiontype="<c:choose>
+                                                                    <c:when test='${fn:toUpperCase(t.transactionType) == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                                    <c:when test='${fn:toUpperCase(t.transactionType) == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
                                                                     <c:otherwise>${t.transactionType}</c:otherwise>
                                                                 </c:choose>"
                                                                 data-status="<c:choose>
                                                                     <c:when test='${fn:toLowerCase(t.status) == "completed"}'>Completed</c:when>
-                                                                    <c:when test='${fn:toLowerCase(t.status) == "pending"}'>Processing</c:when>
+                                                                    <c:when test='${fn:toLowerCase(t.status) == "pending"}'>Pending</c:when>
                                                                     <c:when test='${fn:toLowerCase(t.status) == "failed"}'>Failed</c:when>
                                                                     <c:when test='${fn:toLowerCase(t.status) == "cancelled"}'>Cancelled</c:when>
                                                                     <c:otherwise>${t.status}</c:otherwise>
                                                                 </c:choose>"
-                                                                data-stationName="${t.stationName}"
-                                                                data-stationAddress="${t.stationAddress}"
-                                                                data-poleChargingType="${t.poleName} / ${t.chargingType}"
-                                                                data-licensePlate="${t.licensePlate}"
-                                                                data-vehicleInfo="${t.vehicleBrand} ${t.vehicleModel}"
-                                                                data-energyDeliveredKWH="<fmt:formatNumber value='${t.energyDeliveredKWH}' type='number' minFractionDigits='2' maxFractionDigits='2'/>"
-                                                                data-userFullName="${t.userFullName}"
-                                                                data-companyName="${t.companyName}"
+                                                                data-stationname="${not empty t.stationName ? t.stationName : '-'}"
+                                                                data-stationaddress="${not empty t.stationAddress ? t.stationAddress : '-'}"
+                                                                data-polechargingtype="<c:if test='${not empty t.poleName and not empty t.chargingType}'>${t.poleName} / ${t.chargingType}</c:if>"
+                                                                data-licenseplate="${not empty t.licensePlate ? t.licensePlate : '-'}"
+                                                                data-vehicleinfo="<c:if test='${not empty t.vehicleBrand and not empty t.vehicleModel}'>${t.vehicleBrand} ${t.vehicleModel}</c:if>"
+                                                                data-energydeliveredkwh="<c:if test='${not empty t.energyDeliveredKWH}'><fmt:formatNumber value='${t.energyDeliveredKWH}' type='number' minFractionDigits='2' maxFractionDigits='2'/> kWh</c:if>"
+                                                                data-userfullname="${not empty t.userFullName ? t.userFullName : '-'}"
                                                                 onclick="openModal(this)">
                                                             Details & Bill
                                                         </button>
-                                                        <c:if test='${t.transactionType == "CHARGE_PAYMENT" and not empty t.chargingSessions}'>
-                                                            <small style="display: block; color: #6b7280; font-size: 11px; margin-top: 2px;">
-                                                                Click row for sessions
-                                                            </small>
-                                                        </c:if>
                                                     </td>
                                                 </tr>
-                                                <!-- Session rows - chỉ hiển thị cho CHARGE_PAYMENT -->
-                                                <c:if test='${t.transactionType == "CHARGE_PAYMENT"}'>
-                                                    <tr class="session-row">
-                                                        <td colspan="7">
-                                                            <div id="sessions-${t.transactionId}" class="session-content">
-                                                                <c:choose>
-                                                                    <c:when test="${not empty t.chargingSessions}">
-                                                                        <table>
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>Start Time</th>
-                                                                                    <th>End Time</th>
-                                                                                    <th>Station Name</th>
-                                                                                    <th>License Plate</th>
-                                                                                    <th>Energy Delivered (kWh)</th>
-                                                                                    <th>Total Cost</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                <c:forEach var="session" items="${t.chargingSessions}">
-                                                                                    <tr>
-                                                                                        <td>
-                                                                                            <c:choose>
-                                                                                                <c:when test="${not empty session.startTime}">
-                                                                                                    <fmt:formatDate value="${session.startTime}" pattern="dd/MM/yyyy HH:mm"/>
-                                                                                                </c:when>
-                                                                                                <c:otherwise>-</c:otherwise>
-                                                                                            </c:choose>
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            <c:choose>
-                                                                                                <c:when test="${not empty session.endTime}">
-                                                                                                    <fmt:formatDate value="${session.endTime}" pattern="dd/MM/yyyy HH:mm"/>
-                                                                                                </c:when>
-                                                                                                <c:otherwise>-</c:otherwise>
-                                                                                            </c:choose>
-                                                                                        </td>
-                                                                                        <td>${not empty session.stationName ? session.stationName : '-'}</td>
-                                                                                        <td>${not empty session.licensePlate ? session.licensePlate : '-'}</td>
-                                                                                        <td>
-                                                                                            <fmt:formatNumber value="${session.energyDeliveredkWh}" type="number" 
-                                                                                                              minFractionDigits="2" maxFractionDigits="2"/>
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            <c:choose>
-                                                                                                <c:when test="${session.totalCost > 0}">
-                                                                                                    <fmt:formatNumber value="${session.totalCost}" type="currency" currencySymbol="₫"/>
-                                                                                                </c:when>
-                                                                                                <c:otherwise>-</c:otherwise>
-                                                                                            </c:choose>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                </c:forEach>
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </c:when>
-                                                                    <c:otherwise>
-                                                                        <div style="text-align: center; padding: 20px; font-style: italic;">
-                                                                            No charging sessions found for this transaction.
-                                                                        </div>
-                                                                    </c:otherwise>
-                                                                </c:choose>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </c:if>
                                             </c:forEach>
                                         </c:when>
                                         <c:otherwise>
@@ -1269,43 +1201,63 @@
                             </div>
                             <div class="info-item" id="modalInvoiceP">
                                 <span class="info-label">Mã hóa đơn</span>
-                                <span class="info-value" id="modalInvoiceNumber">-</span>
+                                <span class="info-value transaction-id" id="modalInvoiceNumber">-</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">Thời gian thanh toán</span>
+                                <span class="info-label">Thời gian giao dịch</span>
                                 <span class="info-value" id="modalCreatedAt">-</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">Payment Method</span>
-                                <span class="info-value" id="modalPaymentMethod">-</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Billing Period Start</span>
-                                <span class="info-value" id="modalBillingStart">-</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Billing Period End</span>
-                                <span class="info-value" id="modalBillingEnd">-</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Tổng tiền</span>
-                                <span class="info-value amount-highlight" id="modalAmount">-</span>
+                                <span class="info-label">Loại giao dịch</span>
+                                <span class="info-value" id="modalTransactionType">-</span>
                             </div>
                             <div class="info-item">
                                 <span class="info-label">Trạng thái</span>
                                 <span class="info-value" id="modalStatus">-</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">Transaction Type</span>
-                                <span class="info-value" id="modalTransactionType">-</span>
+                                <span class="info-label">Tổng tiền</span>
+                                <span class="info-value amount-highlight" id="modalAmount">-</span>
                             </div>
-                            <div class="info-item">
-                                <span class="info-label">Wallet Balance Before</span>
+                            <div class="info-item" id="modalWalletBeforeP">
+                                <span class="info-label">Số dư ví trước GD</span>
                                 <span class="info-value" id="modalWalletBefore">-</span>
                             </div>
-                            <div class="info-item">
-                                <span class="info-label">Wallet Balance After</span>
+                            <div class="info-item" id="modalWalletAfterP">
+                                <span class="info-label">Số dư ví sau GD</span>
                                 <span class="info-value" id="modalWalletAfter">-</span>
+                            </div>
+                            <div class="info-item" id="modalPaymentDetailsP">
+                                <span class="info-label">Chi tiết thanh toán</span>
+                                <span class="info-value" id="modalPaymentDetails">-</span>
+                            </div>
+                            <div class="info-item" id="modalUserP">
+                                <span class="info-label">Khách hàng</span>
+                                <span class="info-value" id="modalUserFullName">-</span>
+                            </div>
+                            <div class="info-item" id="modalStationP">
+                                <span class="info-label">Trạm sạc</span>
+                                <span class="info-value" id="modalStationName">-</span>
+                            </div>
+                            <div class="info-item" id="modalStationAddressP">
+                                <span class="info-label">Địa chỉ trạm</span>
+                                <span class="info-value" id="modalStationAddress">-</span>
+                            </div>
+                            <div class="info-item" id="modalPoleP">
+                                <span class="info-label">Trụ sạc / Loại sạc</span>
+                                <span class="info-value" id="modalPoleChargingType">-</span>
+                            </div>
+                            <div class="info-item" id="modalLicenseP">
+                                <span class="info-label">Biển số xe</span>
+                                <span class="info-value" id="modalLicensePlate">-</span>
+                            </div>
+                            <div class="info-item" id="modalVehicleP">
+                                <span class="info-label">Xe</span>
+                                <span class="info-value" id="modalVehicleInfo">-</span>
+                            </div>
+                            <div class="info-item" id="modalKwhP">
+                                <span class="info-label">Điện năng tiêu thụ</span>
+                                <span class="info-value" id="modalEnergyDeliveredKWH">-</span>
                             </div>
                         </div>
                     </div>
@@ -1398,39 +1350,48 @@
 
             // Open modal
             function openModal(button) {
-                console.log('Invoice Number:', button.dataset.invoiceNumber); // Debug
-                console.log('All dataset:', button.dataset);
                 document.getElementById("transactionModal").style.display = "block";
                 switchToDetail();
 
-                // Basic transaction info (always show)
+                // Basic transaction info
                 setInnerText("modalTransactionId", button.dataset.id);
                 setInnerText("modalCreatedAt", button.dataset.createdat);
                 setInnerText("modalAmount", button.dataset.amount);
                 setInnerText("modalTransactionType", button.dataset.transactiontype);
                 setInnerText("modalStatus", button.dataset.status);
 
-                // Conditional fields - only show if data exists
+                // Invoice & User info
                 toggleField("modalInvoiceP", "modalInvoiceNumber", button.dataset.invoicenumber);
-                toggleFieldByValue("modalPaymentMethod", button.dataset.paymentmethod);
-                toggleFieldByValue("modalBillingStart", button.dataset.billingperiodstartdate);
-                toggleFieldByValue("modalBillingEnd", button.dataset.billingperiodenddate);
-                toggleFieldByValue("modalWalletBefore", button.dataset.walletbalancebefore);
-                toggleFieldByValue("modalWalletAfter", button.dataset.walletbalanceafter);
+                toggleField("modalUserP", "modalUserFullName", button.dataset.userfullname);
+
+                // Wallet balance
+                toggleField("modalWalletBeforeP", "modalWalletBefore", button.dataset.walletbalancebefore);
+                toggleField("modalWalletAfterP", "modalWalletAfter", button.dataset.walletbalanceafter);
+
+                // Payment details (chỉ hiện cho Wallet Topup)
+                const isTopup = (button.dataset.transactiontype || '').toLowerCase().includes('topup');
+                if (isTopup && button.dataset.paymentdetails && button.dataset.paymentdetails.trim() !== '') {
+                    document.getElementById("modalPaymentDetails").innerText = button.dataset.paymentdetails.trim();
+                    document.getElementById("modalPaymentDetailsP").style.display = "flex";
+                } else {
+                    document.getElementById("modalPaymentDetailsP").style.display = "none";
+                }
+
+                // Charging session info (chỉ hiện cho Charge Payment)
+                toggleField("modalStationP", "modalStationName", button.dataset.stationname);
+                toggleField("modalStationAddressP", "modalStationAddress", button.dataset.stationaddress);
+                toggleField("modalPoleP", "modalPoleChargingType", button.dataset.polechargingtype);
+                toggleField("modalLicenseP", "modalLicensePlate", button.dataset.licenseplate);
+                toggleField("modalVehicleP", "modalVehicleInfo", button.dataset.vehicleinfo);
+                toggleField("modalKwhP", "modalEnergyDeliveredKWH", button.dataset.energydeliveredkwh);
 
                 // Bill info
                 setInnerText("billTransactionId", button.dataset.id);
+                setInnerText("billInvoiceNumber", button.dataset.invoicenumber);
                 setInnerText("billCreatedAt", button.dataset.createdat);
                 setInnerText("billAmount", button.dataset.amount);
                 setInnerText("billStatus", button.dataset.status);
                 setInnerText("billTransactionType", button.dataset.transactiontype);
-                setInnerText("billInvoiceNumber", button.dataset.invoicenumber);
-
-                // Optional fields (only show if data exists)
-                toggleField("modalStationP", "modalStationName", button.dataset.stationname);
-                toggleField("modalPoleP", "modalPoleChargingType", button.dataset.polechargingtype, " / ");
-                toggleField("modalLicenseP", "modalLicensePlate", button.dataset.licenseplate);
-                toggleField("modalKwhP", "modalEnergyDeliveredKWH", button.dataset.energydeliveredkwh);
             }
 
             // Helper function to toggle field visibility based on data value
@@ -1447,11 +1408,11 @@
                 }
             }
 
-            function toggleField(parentId, valueId, data, excludeValue = null) {
+            function toggleField(parentId, valueId, data) {
                 const parent = document.getElementById(parentId);
                 const valueElement = document.getElementById(valueId);
 
-                if (data && data.trim() !== '' && data !== '-' && data !== 'null' && data !== 'undefined' && data !== excludeValue) {
+                if (data && data.trim() !== '' && data !== '-' && data !== 'null' && data !== 'undefined') {
                     const cleanData = data.replace(/\s+/g, ' ').trim();
                     valueElement.innerText = cleanData;
                     parent.style.display = "flex";
@@ -1496,18 +1457,18 @@
                     closeModal();
                 }
             }
-            
+
             // ===== USER MENU TOGGLE =====
             function toggleUserMenu() {
                 const dropdown = document.getElementById('userMenuDropdown');
                 dropdown.classList.toggle('show');
             }
-            
+
             // Close dropdown when clicking outside
-            document.addEventListener('click', function(event) {
+            document.addEventListener('click', function (event) {
                 const userMenu = document.querySelector('.user-menu');
                 const dropdown = document.getElementById('userMenuDropdown');
-                
+
                 if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
                     dropdown.classList.remove('show');
                 }

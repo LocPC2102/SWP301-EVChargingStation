@@ -247,6 +247,17 @@ public class ChargingSessionDAO {
                 + "TotalKWhConsumed = TotalKWhConsumed + ? "
                 + "WHERE UserId = ?";
 
+        String createInvoiceSQL = "INSERT INTO UserInvoices "
+                + "(UserInvoiceId, InvoiceNumber, UserId, SessionId, Amount, Status, IssueDate, PaidAt, PaymentMethod, Content) "
+                + "VALUES (?, ?, ?, ?, ?, 'Paid', GETDATE(), GETDATE(), 'Wallet', ?)";
+
+        String createTransactionSQL = "INSERT INTO Transactions "
+                + "(TransactionId, UserInvoiceId, UserId, TransactionType, Amount, PaymentDetails, "
+                + "WalletBalanceBefore, WalletBalanceAfter, Status, CreatedAt, UpdatedAt) "
+                + "VALUES (?, ?, ?, 'Charge Payment', ?, ?, ?, ?, 'Completed', GETDATE(), GETDATE())";
+
+        // Cập nhật ChargingSession với UserInvoiceId
+//        String updateSessionWithInvoiceSQL = "UPDATE ChargingSessions SET UserInvoiceId = ? WHERE SessionId = ?";
         try ( Connection conn = DBUtils.getConnection()) {
             conn.setAutoCommit(false);
 
@@ -254,6 +265,7 @@ public class ChargingSessionDAO {
                 double totalCost = 0;
                 double energyDelivered = 0;
                 String userId = null;
+                double walletBalanceBefore = 0;
 
                 // STEP 1: Update session and get cost + energy
                 try ( PreparedStatement stmt = conn.prepareStatement(updateSessionSQL)) {
@@ -313,7 +325,60 @@ public class ChargingSessionDAO {
                     }
                 }
 
-                // STEP 5: Update connector status
+                // STEP 5: Tạo UserInvoice
+                String userInvoiceId = UUID.randomUUID().toString();
+                String invoiceNumber = generateInvoiceNumber();
+                String content = "Charging session payment for " + energyDelivered + " kWh";
+
+                try ( PreparedStatement stmt = conn.prepareStatement(createInvoiceSQL)) {
+                    stmt.setString(1, userInvoiceId);
+                    stmt.setString(2, invoiceNumber);
+                    stmt.setString(3, userId);
+                    stmt.setString(4, sessionId);
+                    stmt.setDouble(5, totalCost);
+                    stmt.setString(6, content);
+
+                    int result = stmt.executeUpdate();
+                    if (result <= 0) {
+                        conn.rollback();
+                        System.out.println("[ERROR] Failed to create invoice");
+                        return false;
+                    }
+                    System.out.println("[DEBUG] Invoice created: " + invoiceNumber);
+                }
+
+                // STEP 6: Tạo Transaction
+                String transactionId = UUID.randomUUID().toString();
+                double walletBalanceAfter = walletBalanceBefore - totalCost;
+                String paymentDetails = "{\"method\": \"wallet\", \"provider\": \"system\", \"sessionId\": \"" + sessionId + "\"}";
+
+                try ( PreparedStatement stmt = conn.prepareStatement(createTransactionSQL)) {
+                    stmt.setString(1, transactionId);
+                    stmt.setString(2, userInvoiceId);
+                    stmt.setString(3, userId);
+                    stmt.setDouble(4, totalCost);
+                    stmt.setString(5, paymentDetails);
+                    stmt.setDouble(6, walletBalanceBefore);
+                    stmt.setDouble(7, walletBalanceAfter);
+
+                    int result = stmt.executeUpdate();
+                    if (result <= 0) {
+                        conn.rollback();
+                        System.out.println("[ERROR] Failed to create transaction");
+                        return false;
+                    }
+                    System.out.println("[DEBUG] Transaction created: " + transactionId);
+                }
+
+                // STEP 7: Cập nhật ChargingSession với UserInvoiceId
+//                try ( PreparedStatement stmt = conn.prepareStatement(updateSessionWithInvoiceSQL)) {
+//                    stmt.setString(1, userInvoiceId);
+//                    stmt.setString(2, sessionId);
+//                    stmt.executeUpdate();
+//                    System.out.println("[DEBUG] Session updated with invoice ID");
+//                }
+
+                // STEP 8: Update connector status
                 try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
                     stmt.setString(1, sessionId);
                     stmt.executeUpdate();
@@ -322,6 +387,7 @@ public class ChargingSessionDAO {
 
                 conn.commit();
                 System.out.println("[SUCCESS] Stopped charging session: " + sessionId);
+                System.out.println("[SUCCESS] Invoice: " + invoiceNumber + ", Transaction: " + transactionId);
                 return true;
 
             } catch (SQLException e) {
@@ -336,6 +402,10 @@ public class ChargingSessionDAO {
             e.printStackTrace();
             return false;
         }
+    }
+
+    private String generateInvoiceNumber() {
+        return "INV-" + System.currentTimeMillis() + "-" + (int) (Math.random() * 1000);
     }
 
     public List<ChargingSessionDTO> getActiveSessionsByUser(String userId) {

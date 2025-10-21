@@ -2,7 +2,7 @@ package controllers;
 
 import dao.BookingDAO;
 import dao.ChargingSessionDAO;
-import dao.TransactionHistoryDAO;
+import dao.TransactionDAO;
 import dao.VehicleDAO;
 import dto.BookingDTO;
 import dto.ChargingSessionDTO;

@@ -1,0 +1,377 @@
+package dao;
+
+import dto.ChargingSessionDTO;
+import dto.TransactionDTO;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+import utils.DBUtils;
+
+public class TransactionDAO {
+
+    public List<TransactionDTO> getTransactionsByUserId(String userId) {
+        List<TransactionDTO> list = new ArrayList<>();
+
+                String sql = "SELECT "
+                + "t.TransactionId, "
+                + "t.TransactionType, "
+                + "t.Amount, "
+                + "t.PaymentDetails, "
+                + "t.WalletBalanceBefore, "
+                + "t.WalletBalanceAfter, "
+                + "t.Status, "
+                + "t.CreatedAt, "
+                + "t.UpdatedAt, "
+                + "t.UserInvoiceId, "
+                + "ui.InvoiceNumber, "
+                + "ui.PaymentMethod, "
+                + "COALESCE(ui.UserId, t.UserId) AS UserId, "
+                + "u.FullName AS UserFullName, "
+                + "cs.SessionId, "
+                + "cs.EnergyDeliveredKWH, "
+                + "cs.StartTime AS SessionStartTime, "
+                + "cs.EndTime AS SessionEndTime, "
+                + "v.LicensePlate, "
+                + "v.BrandName AS VehicleBrand, "
+                + "v.ModelName AS VehicleModel, "
+                + "c.ChargingType, "
+                + "cp.PoleName, "
+                + "st.StationName, "
+                + "st.Address AS StationAddress "
+                + "FROM Transactions t "
+                + "LEFT JOIN UserInvoices ui ON t.UserInvoiceId = ui.UserInvoiceId "
+                + "LEFT JOIN Users u ON COALESCE(ui.UserId, t.UserId) = u.UserId "
+                + "LEFT JOIN ChargingSessions cs ON ui.SessionId = cs.SessionId "
+                + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
+                + "LEFT JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
+                + "LEFT JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
+                + "LEFT JOIN ChargingStations st ON cp.StationId = st.StationId "
+                + "WHERE t.UserId = ? OR ui.UserId = ? "
+                + "ORDER BY t.CreatedAt DESC";
+
+        try ( Connection conn = DBUtils.getConnection()) {
+            if (conn == null) {
+                System.out.println("[DAO DEBUG] Không thể kết nối DB!");
+                return list;
+            }
+
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setString(1, userId);
+            ps.setString(2, userId);
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                TransactionDTO dto = new TransactionDTO();
+
+                // Transaction info
+                dto.setTransactionId(rs.getString("TransactionId"));
+                dto.setTransactionType(rs.getString("TransactionType")); // 'Charge Payment' | 'CHARGE_PAYMENT' | 'Wallet Topup' | 'WALLET_TOPUP'
+                dto.setAmount(rs.getDouble("Amount"));
+                dto.setPaymentDetails(rs.getString("PaymentDetails"));
+                dto.setStatus(rs.getString("Status"));
+                dto.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                dto.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+
+                // Wallet balances (nullable)
+                double wbAfter = rs.getDouble("WalletBalanceAfter");
+                dto.setWalletBalanceAfter(rs.wasNull() ? null : wbAfter);
+
+                double wbBefore = rs.getDouble("WalletBalanceBefore");
+                dto.setWalletBalanceBefore(rs.wasNull() ? null : wbBefore);
+
+                // Invoice info
+                dto.setUserInvoiceId(rs.getString("UserInvoiceId"));
+                dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
+
+                // User info
+                dto.setUserId(rs.getString("UserId"));
+                dto.setUserFullName(rs.getString("UserFullName"));
+
+                // Session info (may be null for WALLET_TOPUP)
+                dto.setSessionId(rs.getString("SessionId"));
+                dto.setEnergyDeliveredKWH(rs.getObject("EnergyDeliveredKWH") != null ? rs.getDouble("EnergyDeliveredKWH") : null);
+                dto.setLicensePlate(rs.getString("LicensePlate"));
+                dto.setVehicleBrand(rs.getString("VehicleBrand"));
+                dto.setVehicleModel(rs.getString("VehicleModel"));
+                dto.setChargingType(rs.getString("ChargingType"));
+                dto.setPoleName(rs.getString("PoleName"));
+                dto.setStationName(rs.getString("StationName"));
+                dto.setStationAddress(rs.getString("StationAddress"));
+
+                list.add(dto);
+            }
+            System.out.println("[DAO DEBUG] Tổng giao dịch load được: " + list.size());
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] " + e.getMessage());
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+// Helper method to calculate wallet balance before transaction
+    private Double calculateWalletBalanceBefore(double walletBalanceAfter, double amount, String transactionType) {
+        if (transactionType == null) {
+            return null;
+        }
+
+        switch (transactionType.toUpperCase()) {
+            case "WALLET_TOPUP":
+                // Nạp tiền: Balance Before = Balance After - Amount
+                return walletBalanceAfter - amount;
+
+            case "CHARGE_PAYMENT":
+                // Thanh toán sạc: Balance Before = Balance After + Amount
+                return walletBalanceAfter + amount;
+
+            case "REFUND":
+                // Hoàn tiền: Balance Before = Balance After - Amount
+                return walletBalanceAfter - amount;
+
+            default:
+                // Không xác định được loại giao dịch
+                return null;
+        }
+    }
+
+public List<TransactionDTO> getTransactionsByDateRange(String userId, String fromDate, String toDate) {
+        List<TransactionDTO> list = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT "
+                + "t.TransactionId, t.TransactionType, t.Amount, t.PaymentDetails, "
+                + "t.WalletBalanceBefore, t.WalletBalanceAfter, t.Status, t.CreatedAt, t.UpdatedAt, "
+                + "t.UserInvoiceId, "
+                + "ui.InvoiceNumber, "
+                + "ui.PaymentMethod, "
+                + "COALESCE(ui.UserId, t.UserId) AS UserId, "
+                + "u.FullName AS UserFullName, "
+                + "cs.SessionId, cs.EnergyDeliveredKWH, cs.StartTime AS SessionStartTime, cs.EndTime AS SessionEndTime, "
+                + "v.LicensePlate, v.BrandName AS VehicleBrand, v.ModelName AS VehicleModel, "
+                + "c.ChargingType, cp.PoleName, st.StationName, st.Address AS StationAddress "
+                + "FROM Transactions t "
+                + "LEFT JOIN UserInvoices ui ON t.UserInvoiceId = ui.UserInvoiceId "
+                + "LEFT JOIN Users u ON COALESCE(ui.UserId, t.UserId) = u.UserId "
+                + "LEFT JOIN ChargingSessions cs ON ui.SessionId = cs.SessionId "
+                + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
+                + "LEFT JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
+                + "LEFT JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
+                + "LEFT JOIN ChargingStations st ON cp.StationId = st.StationId "
+                + "WHERE (t.UserId = ? OR ui.UserId = ?) ");
+
+        if (fromDate != null && !fromDate.isEmpty() && toDate != null && !toDate.isEmpty()) {
+            sql.append(" AND CAST(t.CreatedAt AS DATE) BETWEEN ? AND ? ");
+        }
+
+        sql.append(" ORDER BY t.CreatedAt DESC");
+
+        try (Connection conn = DBUtils.getConnection()) {
+            if (conn == null) {
+                System.out.println("[DAO DEBUG] Không thể kết nối DB!");
+                return list;
+            }
+
+            PreparedStatement ps = conn.prepareStatement(sql.toString());
+            ps.setString(1, userId);
+            ps.setString(2, userId);
+
+            if (fromDate != null && !fromDate.isEmpty() && toDate != null && !toDate.isEmpty()) {
+                ps.setString(3, fromDate);
+                ps.setString(4, toDate);
+            }
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                TransactionDTO dto = new TransactionDTO();
+
+                dto.setTransactionId(rs.getString("TransactionId"));
+                dto.setTransactionType(rs.getString("TransactionType"));
+                dto.setAmount(rs.getDouble("Amount"));
+                dto.setPaymentDetails(rs.getString("PaymentDetails"));
+
+                double wbAfter = rs.getDouble("WalletBalanceAfter");
+                dto.setWalletBalanceAfter(rs.wasNull() ? null : wbAfter);
+
+                double wbBefore = rs.getDouble("WalletBalanceBefore");
+                dto.setWalletBalanceBefore(rs.wasNull() ? null : wbBefore);
+
+                dto.setStatus(rs.getString("Status"));
+                dto.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                dto.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+                dto.setUserInvoiceId(rs.getString("UserInvoiceId"));
+                dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
+                dto.setUserId(rs.getString("UserId"));
+                dto.setUserFullName(rs.getString("UserFullName"));
+
+                dto.setSessionId(rs.getString("SessionId"));
+                dto.setEnergyDeliveredKWH(rs.getObject("EnergyDeliveredKWH") != null ? rs.getDouble("EnergyDeliveredKWH") : null);
+                dto.setLicensePlate(rs.getString("LicensePlate"));
+                dto.setVehicleBrand(rs.getString("VehicleBrand"));
+                dto.setVehicleModel(rs.getString("VehicleModel"));
+                dto.setChargingType(rs.getString("ChargingType"));
+                dto.setPoleName(rs.getString("PoleName"));
+                dto.setStationName(rs.getString("StationName"));
+                dto.setStationAddress(rs.getString("StationAddress"));
+
+                list.add(dto);
+            }
+            System.out.println("[DAO DEBUG] Tổng giao dịch (filter) load được: " + list.size());
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] " + e.getMessage());
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    public List<ChargingSessionDTO> getChargingSessionsByTransactionId(String transactionId) {
+        List<ChargingSessionDTO> sessions = new ArrayList<>();
+
+        String sql = "SELECT DISTINCT "
+                + "cs.SessionId, "
+                + "cs.StartTime, "
+                + "cs.EndTime, "
+                + "cs.EnergyDeliveredKWH, "
+                + "cs.TotalCost, "
+                + "cs.Status, "
+                + "cs.CreatedAt, "
+                + "st.StationName, "
+                + "v.LicensePlate, "
+                + "v.BrandName AS VehicleBrand, "
+                + "v.ModelName AS VehicleModel "
+                + "FROM Transactions t "
+                + "LEFT JOIN UserInvoices ui ON t.UserInvoiceId = ui.UserInvoiceId "
+                + "LEFT JOIN ChargingSessions cs ON cs.UserInvoiceId = ui.UserInvoiceId "
+                + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
+                + "LEFT JOIN Connectors conn ON cs.ConnectorId = conn.ConnectorId "
+                + "LEFT JOIN ChargingPoles cp ON conn.PoleId = cp.PoleId "
+                + "LEFT JOIN ChargingStations st ON cp.StationId = st.StationId "
+                + "WHERE t.TransactionId = ? "
+                + "AND cs.SessionId IS NOT NULL "
+                + "ORDER BY cs.StartTime DESC";
+
+        System.out.println("[DAO DEBUG] getChargingSessionsByTransactionId SQL: " + sql);
+        System.out.println("[DAO DEBUG] transactionId = " + transactionId);
+
+        try ( Connection conn = DBUtils.getConnection()) {
+            if (conn == null) {
+                System.out.println("[DAO DEBUG] Không thể kết nối DB!");
+                return sessions;
+            }
+
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setString(1, transactionId);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                ChargingSessionDTO session = new ChargingSessionDTO();
+
+                // Core session info
+                session.setSessionId(rs.getString("SessionId"));
+                session.setStartTime(rs.getTimestamp("StartTime"));
+                session.setEndTime(rs.getTimestamp("EndTime"));
+                session.setEnergyDeliveredkWh(rs.getFloat("EnergyDeliveredKWH"));
+                session.setTotalCost(rs.getFloat("TotalCost"));
+                session.setStatus(rs.getString("Status"));
+                session.setCreatedAt(rs.getTimestamp("CreatedAt"));
+
+                // Station info
+                session.setStationName(rs.getString("StationName"));
+
+                // Vehicle info
+                session.setLicensePlate(rs.getString("LicensePlate"));
+                String vehicleBrand = rs.getString("VehicleBrand");
+                String vehicleModel = rs.getString("VehicleModel");
+                if (vehicleBrand != null && vehicleModel != null) {
+                    session.setVehicleName(vehicleBrand + " " + vehicleModel);
+                } else if (vehicleBrand != null) {
+                    session.setVehicleName(vehicleBrand);
+                } else if (vehicleModel != null) {
+                    session.setVehicleName(vehicleModel);
+                }
+
+                sessions.add(session);
+
+                System.out.println("[DAO DEBUG] Session loaded: ID=" + session.getSessionId()
+                        + ", Station=" + session.getStationName()
+                        + ", Energy=" + session.getEnergyDeliveredkWh() + "kWh"
+                        + ", Cost=" + session.getTotalCost());
+            }
+
+            System.out.println("[DAO DEBUG] Total sessions loaded: " + sessions.size());
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] getChargingSessionsByTransactionId: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        return sessions;
+    }
+
+    public boolean processChargingPayment(String userId, String sessionId, double amount, double currentWalletBalance) {
+        String insertTransactionSQL = "INSERT INTO Transactions "
+                + "(TransactionId, UserId, SessionId, TransactionType, Amount, "
+                + "PaymentMethod, WalletBalanceBefore, WalletBalanceAfter, "
+                + "Status, Description, CreatedAt, UpdatedAt) "
+                + "VALUES (?, ?, ?, 'CHARGE_PAYMENT', ?, 'WALLET', ?, ?, 'Completed', ?, GETDATE(), GETDATE())";
+
+        String updateWalletSQL = "UPDATE Users SET WalletBalance = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection()) {
+            conn.setAutoCommit(false);
+
+            String transactionId = java.util.UUID.randomUUID().toString();
+            double newWalletBalance = currentWalletBalance - amount;
+            String description = "Payment for charging session " + sessionId;
+
+            // Insert transaction record
+            try ( PreparedStatement ps = conn.prepareStatement(insertTransactionSQL)) {
+                ps.setString(1, transactionId);
+                ps.setString(2, userId);
+                ps.setString(3, sessionId);
+                ps.setDouble(4, amount);
+                ps.setDouble(5, currentWalletBalance);
+                ps.setDouble(6, newWalletBalance);
+                ps.setString(7, description);
+
+                int result = ps.executeUpdate();
+                if (result <= 0) {
+                    conn.rollback();
+                    System.out.println("[ERROR] Failed to insert transaction record");
+                    return false;
+                }
+                System.out.println("[DEBUG] Transaction record inserted: " + transactionId);
+            }
+
+            // Update user wallet balance
+            try ( PreparedStatement ps = conn.prepareStatement(updateWalletSQL)) {
+                ps.setDouble(1, newWalletBalance);
+                ps.setString(2, userId);
+
+                int result = ps.executeUpdate();
+                if (result <= 0) {
+                    conn.rollback();
+                    System.out.println("[ERROR] Failed to update wallet balance");
+                    return false;
+                }
+
+                System.out.println("[DEBUG] Wallet balance updated: " + newWalletBalance);
+            }
+
+            conn.commit();
+            System.out.println("[DEBUG] Charging payment processed successfully");
+            System.out.println("[DEBUG] Transaction ID: " + transactionId);
+            System.out.println("[DEBUG] Amount: " + amount);
+            System.out.println("[DEBUG] New wallet balance: " + newWalletBalance);
+
+            return true;
+
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error processing charging payment: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+}

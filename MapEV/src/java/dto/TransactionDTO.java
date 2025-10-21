@@ -3,7 +3,7 @@ package dto;
 import java.util.Date;
 import java.util.List;
 
-public class TransactionHistoryDTO {
+public class TransactionDTO {
 
     // Core transaction fields
     private String transactionId;
@@ -16,16 +16,13 @@ public class TransactionHistoryDTO {
     private Date createdAt;
     private Date updatedAt;
 
-    // Invoice fields (either UserInvoice or CompanyInvoice)
+    // Invoice fields
     private String userInvoiceId;
-    private String companyInvoiceId;
     private String invoiceNumber;
 
-    // User/Company fields
+    // User fields
     private String userId;
-    private String companyId;
     private String userFullName;
-    private String companyName;
 
     // Session related fields (for CHARGE_PAYMENT transactions)
     private String sessionId;
@@ -40,16 +37,13 @@ public class TransactionHistoryDTO {
     private String vehicleBrand;
     private String vehicleModel;
 
-    // Thêm các fields cho billing period và wallet balance before
-    private Date billingPeriodStartDate;
-    private Date billingPeriodEndDate;
     private Double walletBalanceBefore; // nullable
     private List<ChargingSessionDTO> chargingSessions;
 
-    public TransactionHistoryDTO() {
+    public TransactionDTO() {
     }
 
-    public TransactionHistoryDTO(String transactionId, String transactionType, double amount, String paymentDetails, Double walletBalanceAfter, String status, String processedByStaffId, Date createdAt, Date updatedAt, String userInvoiceId, String companyInvoiceId, String invoiceNumber, String userId, String companyId, String userFullName, String companyName, String sessionId, Double energyDeliveredKWH, String licensePlate, String chargingType, String poleName, String stationName, String stationAddress, String vehicleBrand, String vehicleModel, Date billingPeriodStartDate, Date billingPeriodEndDate, Double walletBalanceBefore) {
+    public TransactionDTO(String transactionId, String transactionType, double amount, String paymentDetails, Double walletBalanceAfter, String status, String processedByStaffId, Date createdAt, Date updatedAt, String userInvoiceId, String invoiceNumber, String userId, String userFullName, String sessionId, Double energyDeliveredKWH, String licensePlate, String chargingType, String poleName, String stationName, String stationAddress, String vehicleBrand, String vehicleModel, Date billingPeriodStartDate, Date billingPeriodEndDate, Double walletBalanceBefore) {
         this.transactionId = transactionId;
         this.transactionType = transactionType;
         this.amount = amount;
@@ -60,12 +54,9 @@ public class TransactionHistoryDTO {
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.userInvoiceId = userInvoiceId;
-        this.companyInvoiceId = companyInvoiceId;
         this.invoiceNumber = invoiceNumber;
         this.userId = userId;
-        this.companyId = companyId;
         this.userFullName = userFullName;
-        this.companyName = companyName;
         this.sessionId = sessionId;
         this.energyDeliveredKWH = energyDeliveredKWH;
         this.licensePlate = licensePlate;
@@ -75,12 +66,8 @@ public class TransactionHistoryDTO {
         this.stationAddress = stationAddress;
         this.vehicleBrand = vehicleBrand;
         this.vehicleModel = vehicleModel;
-        this.billingPeriodStartDate = billingPeriodStartDate;
-        this.billingPeriodEndDate = billingPeriodEndDate;
         this.walletBalanceBefore = walletBalanceBefore;
     }
-
-    
 
     // Getters and Setters
     public String getTransactionId() {
@@ -163,14 +150,6 @@ public class TransactionHistoryDTO {
         this.userInvoiceId = userInvoiceId;
     }
 
-    public String getCompanyInvoiceId() {
-        return companyInvoiceId;
-    }
-
-    public void setCompanyInvoiceId(String companyInvoiceId) {
-        this.companyInvoiceId = companyInvoiceId;
-    }
-
     public String getInvoiceNumber() {
         return invoiceNumber;
     }
@@ -187,28 +166,12 @@ public class TransactionHistoryDTO {
         this.userId = userId;
     }
 
-    public String getCompanyId() {
-        return companyId;
-    }
-
-    public void setCompanyId(String companyId) {
-        this.companyId = companyId;
-    }
-
     public String getUserFullName() {
         return userFullName;
     }
 
     public void setUserFullName(String userFullName) {
         this.userFullName = userFullName;
-    }
-
-    public String getCompanyName() {
-        return companyName;
-    }
-
-    public void setCompanyName(String companyName) {
-        this.companyName = companyName;
     }
 
     public String getSessionId() {
@@ -300,26 +263,6 @@ public class TransactionHistoryDTO {
         return this.userInvoiceId != null;
     }
 
-    public boolean isCompanyTransaction() {
-        return this.companyInvoiceId != null;
-    }
-
-    public Date getBillingPeriodStartDate() {
-        return billingPeriodStartDate;
-    }
-
-    public void setBillingPeriodStartDate(Date billingPeriodStartDate) {
-        this.billingPeriodStartDate = billingPeriodStartDate;
-    }
-
-    public Date getBillingPeriodEndDate() {
-        return billingPeriodEndDate;
-    }
-
-    public void setBillingPeriodEndDate(Date billingPeriodEndDate) {
-        this.billingPeriodEndDate = billingPeriodEndDate;
-    }
-
     public Double getWalletBalanceBefore() {
         return walletBalanceBefore;
     }
@@ -327,12 +270,13 @@ public class TransactionHistoryDTO {
     public void setWalletBalanceBefore(Double walletBalanceBefore) {
         this.walletBalanceBefore = walletBalanceBefore;
     }
-        public List<ChargingSessionDTO> getChargingSessions() {
+
+    public List<ChargingSessionDTO> getChargingSessions() {
         return chargingSessions;
     }
 
     public void setChargingSessions(List<ChargingSessionDTO> chargingSessions) {
         this.chargingSessions = chargingSessions;
     }
-    
+
 }
