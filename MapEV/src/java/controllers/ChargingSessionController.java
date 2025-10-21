@@ -181,6 +181,21 @@ public class ChargingSessionController extends HttpServlet {
                     System.out.println("[DEBUG] SOC Summary: " + updatedSessionInfo.getSOCSummary());
                     System.out.println("[DEBUG] Energy Delivered: " + updatedSessionInfo.getEnergyDeliveredKWH() + " kWh");
                     System.out.println("[DEBUG] Battery Capacity: " + updatedSessionInfo.getBatteryCapacityKWH() + " kWh");
+                    System.out.println("[DEBUG] Total Cost: " + updatedSessionInfo.getTotalCost() + " VND");
+
+                }
+
+                // NEW: Refresh user wallet balance in session
+                try {
+                    dao.UserDAO userDAO = new dao.UserDAO();
+                    User refreshedUser = userDAO.getUserById(loginUser.getUserId());
+                    if (refreshedUser != null) {
+                        HttpSession session = request.getSession();
+                        session.setAttribute("user", refreshedUser);
+                        System.out.println("[DEBUG] User wallet balance refreshed: " + refreshedUser.getWalletBalance());
+                    }
+                } catch (Exception e) {
+                    System.out.println("[WARN] Failed to refresh user wallet balance: " + e.getMessage());
                 }
 
                 HttpSession session = request.getSession();

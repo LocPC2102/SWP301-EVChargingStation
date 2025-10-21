@@ -41,25 +41,28 @@ public class GetActiveSessionInfo extends HttpServlet {
             String timeRemaining = activeSession.getEstimatedTimeRemaining();
             String stationName = activeSession.getStationName();
             String sessionId = activeSession.getSessionId();
-
-            System.out.println("[GetActiveSessionInfo] Returning SOC: " + soc + ", Time: " + timeRemaining);
+            double totalCost = activeSession.getTotalCost();
+            
+    System.out.println("[GetActiveSessionInfo] Returning SOC: " + soc + ", Time: " + timeRemaining + ", Cost: " + totalCost);
 
             out.print("{"
-                    + "\"sessionId\":\"" + sessionId + "\","
-                    + "\"SOC\":" + soc + ","
-                    + "\"estimatedTimeRemaining\":\"" + timeRemaining + "\","
-                    + "\"stationName\":\"" + stationName + "\","
-                    + "\"hasActiveSession\":true"
-                    + "}");
+            + "\"sessionId\":\"" + sessionId + "\","
+            + "\"SOC\":" + soc + ","
+            + "\"estimatedTimeRemaining\":\"" + timeRemaining + "\","
+            + "\"stationName\":\"" + stationName + "\","
+            + "\"totalCost\":" + totalCost + "," // Trả về TotalCost
+            + "\"hasActiveSession\":true"
+            + "}");
         } else {
             System.out.println("[GetActiveSessionInfo] No active session");
-            out.print("{"
-                    + "\"sessionId\":null,"
-                    + "\"SOC\":null,"
-                    + "\"estimatedTimeRemaining\":\"Not connected to the charging station\","
-                    + "\"stationName\":null,"
-                    + "\"hasActiveSession\":false"
-                    + "}");
+              out.print("{"
+            + "\"sessionId\":null,"
+            + "\"SOC\":null,"
+            + "\"estimatedTimeRemaining\":\"Not connected to the charging station\","
+            + "\"stationName\":null,"
+            + "\"totalCost\":0," // Nếu không có phiên sạc, TotalCost là 0
+            + "\"hasActiveSession\":false"
+            + "}");
         }
         out.flush();
     }
