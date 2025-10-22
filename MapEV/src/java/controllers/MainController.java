@@ -115,7 +115,8 @@ public class MainController extends HttpServlet {
                      "submitIncident".equalsIgnoreCase(action) || // STAFF
                      "listIncidents".equalsIgnoreCase(action) || // ADMIN
                      "updateIncidentStatus".equalsIgnoreCase(action) || // ADMIN
-                     "deleteIncident".equalsIgnoreCase(action) || // ADMIN
+                     "deleteIncident".equalsIgnoreCase(action) ||
+                     "manageStations".equalsIgnoreCase(action) ||// ADMIN
                      "viewSettings".equalsIgnoreCase(action)) {
 
                 // *** BỘ LỌC BẢO MẬT CHO ADMIN/STAFF ***
@@ -148,6 +149,7 @@ public class MainController extends HttpServlet {
                              "listIncidents".equalsIgnoreCase(action) ||
                              "updateIncidentStatus".equalsIgnoreCase(action) ||
                              "deleteIncident".equalsIgnoreCase(action) ||
+                             "manageStations".equalsIgnoreCase(action) ||
                              "viewSettings".equalsIgnoreCase(action)) && !isAdmin) {
                            
                             // Là STAFF nhưng cố vào trang ADMIN
@@ -186,6 +188,8 @@ public class MainController extends HttpServlet {
                                 url = "IncidentController";
                             } else if ("deleteIncident".equalsIgnoreCase(action)) {
                                 url = "IncidentController";
+                            } else if ("manageStations".equalsIgnoreCase(action)) {     
+                                url = "/ManageStationController";
                             } else if ("viewSettings".equalsIgnoreCase(action)) {
                                 request.setAttribute("view", "/evgrid-demo-admin/assets/setting.jsp");
                                 request.setAttribute("activePage", "settings");
