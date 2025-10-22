@@ -128,19 +128,4 @@ public class TransactionController extends HttpServlet {
         request.setAttribute("toDate", toDate);
         request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp").forward(request, response);
     }
-
-//    private void filterByType(HttpServletRequest request, HttpServletResponse response)
-//            throws ServletException, IOException {
-//
-//        String userId = (String) request.getAttribute("userId");
-//        String transactionType = request.getParameter("transactionType");
-//
-//        TransactionDAO dao = new TransactionDAO();
-//        List<TransactionDTO> list = dao.getTransactionsByType(userId, transactionType);
-//
-//        request.setAttribute("transactions", list);
-//        request.setAttribute("selectedType", transactionType);
-//        request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp")
-//                .forward(request, response);
-//    }
 }
