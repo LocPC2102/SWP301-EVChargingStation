@@ -232,7 +232,7 @@ public class UserDAO {
     }
 
     public User getUserById(String userId) throws Exception {
-    String sql = "SELECT UserId, Email, FullName, PhoneNumber, WalletBalance, CCCD, " +
+    String sql = "SELECT UserId, Email, FullName, PhoneNumber, WalletBalance,DailyBookingLimit, CCCD, " +
                  "CccdFront, CccdBack, Role, Status, AvatarUrl, CreatedAt, UpdatedAt " +
                  "FROM Users WHERE UserId = ?";
     
@@ -249,6 +249,7 @@ public class UserDAO {
                 user.setFullName(rs.getString("FullName"));
                 user.setPhoneNumber(rs.getString("PhoneNumber"));
                 user.setWalletBalance(rs.getDouble("WalletBalance"));
+                user.setDailyBookingLimit(rs.getInt("DailyBookingLimit"));
                 user.setCccd(rs.getString("CCCD"));
                 user.setRole(rs.getString("Role"));
                 user.setStatus(rs.getString("Status"));
