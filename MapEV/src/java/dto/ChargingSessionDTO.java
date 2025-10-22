@@ -8,7 +8,6 @@ public class ChargingSessionDTO {
     // Core fields
     private String sessionId;
     private String userId;
-    private String companyId;
     private String vehicleId;
     private String connectorId;
     private String bookingId;
@@ -27,7 +26,6 @@ public class ChargingSessionDTO {
 
     // Invoice fields
     private String userInvoiceId;
-    private String companyInvoiceId;
     private Timestamp createdAt;
 
     // Display fields (for UI)
@@ -47,13 +45,12 @@ public class ChargingSessionDTO {
     }
 
     // Constructor with core fields (updated to use double)
-    public ChargingSessionDTO(String sessionId, String userId, String companyId, String vehicleId,
+    public ChargingSessionDTO(String sessionId, String userId, String vehicleId,
             String connectorId, double basePricePerKWH, double appliedPricePerKWH,
             String subscriptionId, Timestamp startTime, Timestamp endTime,
             double energyDeliveredKWH, double totalCost, String status, Timestamp createdAt) {
         this.sessionId = sessionId;
         this.userId = userId;
-        this.companyId = companyId;
         this.vehicleId = vehicleId;
         this.connectorId = connectorId;
         this.basePricePerKWH = basePricePerKWH;
@@ -223,15 +220,7 @@ public class ChargingSessionDTO {
     public void setUserId(String userId) {
         this.userId = userId;
     }
-
-    public String getCompanyId() {
-        return companyId;
-    }
-
-    public void setCompanyId(String companyId) {
-        this.companyId = companyId;
-    }
-
+    
     public String getVehicleId() {
         return vehicleId;
     }
@@ -335,14 +324,6 @@ public class ChargingSessionDTO {
 
     public void setUserInvoiceId(String userInvoiceId) {
         this.userInvoiceId = userInvoiceId;
-    }
-
-    public String getCompanyInvoiceId() {
-        return companyInvoiceId;
-    }
-
-    public void setCompanyInvoiceId(String companyInvoiceId) {
-        this.companyInvoiceId = companyInvoiceId;
     }
 
     public Timestamp getCreatedAt() {

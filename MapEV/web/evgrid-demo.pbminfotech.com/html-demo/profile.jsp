@@ -1235,6 +1235,41 @@
                 font-size: 18px;
             }
             
+            /*wallet*/
+            .wallet-balance {
+                display: flex;
+                align-items: center;
+                gap: 8px; /* thay margin-right cho icon */
+                padding: 6px 12px;
+                background-color: #fff; /* nền trắng */
+                color: #111; /* chữ đen đậm */
+                font-weight: 600;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                border-radius: 12px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+                cursor: default;
+            }
+
+            .wallet-balance i {
+                font-size: 20px;
+                color: #28a745; /* xanh lá nổi bật */
+                transition: transform 0.3s ease;
+            }
+
+            .wallet-balance:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            .wallet-balance:hover i {
+                transform: scale(1.2);
+            }
+
+            .wallet-balance span {
+                font-size: 16px;
+                color: #111; /* chữ đen */
+            }
+            
             .user-menu {
                 position: relative;
             }
@@ -1492,6 +1527,13 @@
                             <i class='bx bx-map'></i>
                             <span>Find Station</span>
                         </button>
+                                            <!-- Wallet Balance -->
+                    <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
+                        <i class='bx bx-wallet'></i>
+                        <span>
+                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
+                        </span>
+                    </div>
                         <div class="user-menu">
                             <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
                                 <c:choose>
@@ -1805,15 +1847,17 @@
                                         </div>
                                         <div class="image-gallery">
                                             <c:if test="${sessionScope.user.cccdFront != null}">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front" 
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front" 
                                                      alt="CCCD Front" 
-                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front', 'CCCD Front')"
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front', 'CCCD Front')"
                                                      title="Click to view full size">
                                             </c:if>
                                             <c:if test="${sessionScope.user.cccdBack != null}">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back" 
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back" 
                                                      alt="CCCD Back" 
-                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back', 'CCCD Back')"
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back', 'CCCD Back')"
                                                      title="Click to view full size">
                                             </c:if>
                                         </div>
@@ -1886,13 +1930,13 @@
                                     <div style="display: flex; gap: 12px;">
                                         <c:if test="${sessionScope.user.cccdFront != null}">
                                             <div style="text-align: center;">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front" alt="Current CCCD Front" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=front', 'Current CCCD Front')">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front" alt="Current CCCD Front" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front', 'Current CCCD Front')">
                                                 <p style="margin: 4px 0 0 0; font-size: 11px; color: #6b7280;">Front</p>
                                             </div>
                                         </c:if>
                                         <c:if test="${sessionScope.user.cccdBack != null}">
                                             <div style="text-align: center;">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back" alt="Current CCCD Back" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCD?userId=${sessionScope.user.userId}&type=back', 'Current CCCD Back')">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back" alt="Current CCCD Back" style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;" onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back', 'Current CCCD Back')">
                                                 <p style="margin: 4px 0 0 0; font-size: 11px; color: #6b7280;">Back</p>
                                             </div>
                                         </c:if>
