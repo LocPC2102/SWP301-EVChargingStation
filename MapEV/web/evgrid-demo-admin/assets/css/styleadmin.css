@@ -236,3 +236,62 @@ body.dark-mode .filter-form .btn-secondary:hover {
     border-color: rgba(255, 255, 255, 0.3);
 }
 
+
+
+
+.stat-container {
+    display: flex;
+    flex-wrap: wrap; /* Cho phép xuống hàng trên màn hình nhỏ */
+    gap: 32px;
+    margin: 40px 0;
+}
+
+.stat-card {
+    flex-grow: 1; /* Các thẻ tự động co giãn */
+    flex-basis: 160px; /* Chiều rộng cơ bản tối thiểu */
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6c757d; /* Màu xám */
+    text-transform: uppercase;
+    margin: 0 0 10px 0;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: 700;
+    color: #343a40; /* Màu đen đậm */
+    margin: 0;
+}
+body.dark-mode .stat-card {
+    background-color: rgba(31, 41, 55, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    backdrop-filter: blur(8px);
+}
+
+body.dark-mode .stat-card:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    box-shadow: none; /* Tắt bóng đổ của light-mode */
+}
+
+body.dark-mode .stat-card h4 {
+    color: #8b949e;
+}
+
+body.dark-mode .stat-card p {
+    color: #f0f6fc;
+}

@@ -90,89 +90,119 @@ public class AdminDAO {
     }
 
     
-    public List<User> getFilteredUsers(String statusFilter, String searchTerm) throws Exception {
+    public List<User> getFilteredUsers(String statusFilter, String searchName, String searchEmail, String searchPhone) throws Exception {
+        
         List<User> userList = new ArrayList<>();
-        String baseSql = "SELECT UserId, FullName, Email, PhoneNumber, Role, Status FROM Users WHERE Role = 'DRIVER'";
-        StringBuilder sqlBuilder = new StringBuilder(baseSql);
-        List<Object> params = new ArrayList<>();
+        // Chỉ lấy user DRIVER
+        String baseSql = "SELECT * FROM Users WHERE Role = 'DRIVER' ";
+        
+        StringBuilder sql = new StringBuilder(baseSql);
+        List<Object> params = new ArrayList<>(); // Dùng để chứa các tham số an toàn
 
-        // Append Status Filter
-        if (statusFilter != null && !statusFilter.isEmpty() && !statusFilter.equalsIgnoreCase("ALL")) {
-            sqlBuilder.append(" AND Status = ?");
-            params.add(statusFilter);
+        // 1. Lọc theo Status
+        if (statusFilter != null && !statusFilter.trim().isEmpty()) {
+            sql.append(" AND Status = ? ");
+            params.add(statusFilter.trim());
         }
 
-        // Append Search Term Filter
-        if (searchTerm != null && !searchTerm.trim().isEmpty()) {
-            sqlBuilder.append(" AND (FullName LIKE ? OR Email LIKE ?)");
-            String likeTerm = "%" + searchTerm.trim() + "%";
-            params.add(likeTerm);
-            params.add(likeTerm);
+        // 2. Lọc theo Tên (FullName)
+        if (searchName != null && !searchName.trim().isEmpty()) {
+            sql.append(" AND FullName LIKE ? ");
+            params.add("%" + searchName.trim() + "%");
+        }
+        
+        // 3. Lọc theo Email
+        if (searchEmail != null && !searchEmail.trim().isEmpty()) {
+            sql.append(" AND Email LIKE ? ");
+            params.add("%" + searchEmail.trim() + "%");
+        }
+        
+        // 4. Lọc theo SĐT (PhoneNumber)
+        if (searchPhone != null && !searchPhone.trim().isEmpty()) {
+            sql.append(" AND PhoneNumber LIKE ? ");
+            params.add("%" + searchPhone.trim() + "%");
         }
 
-        sqlBuilder.append(" ORDER BY CreatedAt DESC"); // Optional ordering
+        // Sắp xếp
+        sql.append(" ORDER BY CreatedAt DESC");
 
-        String finalSql = sqlBuilder.toString();
-        System.out.println("Executing SQL (AdminDAO): " + finalSql); // Debugging
-
+        // --- Thực thi truy vấn ---
         try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(finalSql)) {
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
 
+            // Đặt tham số vào PreparedStatement
             for (int i = 0; i < params.size(); i++) {
                 ps.setObject(i + 1, params.get(i));
-                System.out.println("Param " + (i + 1) + ": " + params.get(i)); // Debugging
             }
+            
+            System.out.println("Executing SQL (AdminDAO): " + ps.toString()); // Debugging
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    User user = new User();
-                    user.setUserId(rs.getString("UserId"));
-                    user.setFullName(rs.getString("FullName"));
-                    user.setEmail(rs.getString("Email"));
-                    user.setPhoneNumber(rs.getString("PhoneNumber"));
-                    user.setRole(rs.getString("Role"));
-                    user.setStatus(rs.getString("Status"));
-                    userList.add(user);
+                    // Gọi hàm helper để map data
+                    userList.add(mapResultSetToUser(rs)); 
                 }
             }
         } catch (SQLException e) {
-            System.err.println("AdminDAO Error in getFilteredUsers: " + e.getMessage());
             e.printStackTrace();
-            throw new Exception("Error retrieving filtered users", e);
+            throw new Exception("Error fetching filtered users: " + e.getMessage(), e);
         }
+        
         return userList;
     }
 
-    // IMPORTANT: Make sure this getUserById ALSO fetches CCCD data if UserAdminController uses it
-     public User getUserById(String userId) throws Exception {
+
+    public User getUserById(String userId) throws Exception {
         User user = null;
-        // Ensure you select CccdFront and CccdBack if needed by the detail view
-        String sql = "SELECT UserId, FullName, Email, PhoneNumber, Role, Status, CCCD, CccdFront, CccdBack FROM Users WHERE UserId = ?";
+        // Lấy tất cả các cột cần thiết cho trang chi tiết
+        String sql = "SELECT * FROM Users WHERE UserId = ?";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, userId);
             try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    user = new User();
-                    user.setUserId(rs.getString("UserId"));
-                    user.setFullName(rs.getString("FullName"));
-                    user.setEmail(rs.getString("Email"));
-                    user.setPhoneNumber(rs.getString("PhoneNumber"));
-                    user.setRole(rs.getString("Role")); // You might want Role too
-                    user.setStatus(rs.getString("Status"));
-                    user.setCccd(rs.getString("CCCD")); // Add if needed
-                    user.setCccdFront(rs.getBytes("CccdFront")); // Add if needed
-                    user.setCccdBack(rs.getBytes("CccdBack"));   // Add if needed
-
+                    // Dùng hàm map helper
+                    user = mapResultSetToUser(rs);
                     System.out.println("AdminDAO: Retrieved user details for: " + userId);
-                    return user;
                 }
             }
         } catch (SQLException e) {
             System.err.println("AdminDAO Error getting user by ID: " + e.getMessage());
             throw new Exception("Error retrieving user details", e);
         }
-        return null; // Return null if user not found
+        return user; // Return user (hoặc null nếu không tìm thấy)
+    }
+    
+    
+    /**
+     * === MỚI: HÀM HELPER ===
+     * (Đã sao chép từ UserDAO.java của bạn để dùng chung)
+     */
+    private User mapResultSetToUser(ResultSet rs) throws SQLException {
+        User user = new User();
+        user.setUserId(rs.getString("UserId"));
+        user.setFullName(rs.getNString("FullName"));
+        user.setEmail(rs.getString("Email"));
+        user.setPhoneNumber(rs.getString("PhoneNumber"));
+        user.setPasswordHash(rs.getString("PasswordHash"));
+        user.setRole(rs.getString("Role"));
+        user.setStatus(rs.getString("Status"));
+
+        user.setTotalKWhConsumed(rs.getDouble("TotalKWhConsumed"));
+        user.setLifetimeSpending(rs.getDouble("LifetimeSpending"));
+        user.setWalletBalance(rs.getDouble("WalletBalance"));
+
+        user.setGoogleId(rs.getString("GoogleId"));
+        user.setAvatarUrl(rs.getNString("AvatarUrl"));
+
+        user.setCccd(rs.getString("CCCD"));
+        user.setCccdFront(rs.getBytes("CccdFront"));
+        user.setCccdBack(rs.getBytes("CccdBack"));
+
+        user.setCreatedAt(rs.getTimestamp("CreatedAt"));
+        user.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+
+        return user;
     }
     
 }
