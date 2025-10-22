@@ -10,7 +10,9 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public class IncidentDAO {
@@ -233,5 +235,40 @@ public class IncidentDAO {
             throw new Exception("Error fetching filtered incidents: " + e.getMessage(), e);
         }
         return list;
+    }
+    public Map<String, Integer> getIncidentStatistics() throws Exception {
+        Map<String, Integer> stats = new HashMap<>();
+        
+        // Khởi tạo giá trị mặc định
+        stats.put("totalIncident", 0);
+        stats.put("newIncident", 0);
+        stats.put("resolvedIncident", 0);
+        stats.put("todayIncident", 0);
+
+        // Câu SQL này tính toán tất cả 4 giá trị trong 1 lần chạy
+        String sql = "SELECT "
+                   + "    COUNT(*) AS TotalCount, "
+                   + "    SUM(CASE WHEN Status = 'New' THEN 1 ELSE 0 END) AS NewCount, "
+                   + "    SUM(CASE WHEN Status = 'Resolved' THEN 1 ELSE 0 END) AS ResolvedCount, "
+                   + "    SUM(CASE WHEN CONVERT(date, CreatedAt) = CONVERT(date, GETDATE()) THEN 1 ELSE 0 END) AS TodayCount "
+                   + "FROM Incidents";
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                stats.put("totalIncident", rs.getInt("TotalCount"));
+                stats.put("newIncident", rs.getInt("NewCount"));
+                stats.put("resolvedIncident", rs.getInt("ResolvedCount"));
+                stats.put("todayIncident", rs.getInt("TodayCount"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error fetching incident statistics: " + e.getMessage(), e);
+        }
+        
+        return stats;
     }
 }

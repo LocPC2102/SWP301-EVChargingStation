@@ -9,7 +9,9 @@ import java.sql.*;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class UserDAO {
 
@@ -704,6 +706,41 @@ public class UserDAO {
             throw new Exception("Error getting wallet balance", e);
         }
     }
+    public Map<String, Integer> getUserStatistics() throws Exception {
+        Map<String, Integer> stats = new HashMap<>();
+        
+        // Khởi tạo giá trị mặc định
+        stats.put("totalDrivers", 0);
+        stats.put("pendingDrivers", 0);
+        stats.put("activeDrivers", 0);
+        stats.put("todaySignups", 0);
 
+        // Câu SQL này tính toán tất cả 4 giá trị cho user có Role = 'DRIVER'
+        String sql = "SELECT "
+                   + "    COUNT(*) AS TotalCount, "
+                   + "    SUM(CASE WHEN Status = 'PENDING' THEN 1 ELSE 0 END) AS PendingCount, "
+                   + "    SUM(CASE WHEN Status = 'ACTIVE' THEN 1 ELSE 0 END) AS ActiveCount, "
+                   + "    SUM(CASE WHEN CONVERT(date, CreatedAt) = CONVERT(date, GETDATE()) THEN 1 ELSE 0 END) AS TodayCount "
+                   + "FROM Users "
+                   + "WHERE Role = 'DRIVER'"; // Chỉ đếm DRIVER
+
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                stats.put("totalDrivers", rs.getInt("TotalCount"));
+                stats.put("pendingDrivers", rs.getInt("PendingCount"));
+                stats.put("activeDrivers", rs.getInt("ActiveCount"));
+                stats.put("todaySignups", rs.getInt("TodayCount"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error fetching user statistics: " + e.getMessage(), e);
+        }
+        
+        return stats;
+    }
 
 }

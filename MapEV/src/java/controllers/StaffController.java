@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 @WebServlet("/StaffController")
 public class StaffController extends HttpServlet {
@@ -20,28 +21,58 @@ public class StaffController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         try {
+            // --- ĐỌC CÁC THAM SỐ FILTER VÀ SEARCH MỚI ---
             String statusFilter = request.getParameter("statusFilter");
             String cashFilter = request.getParameter("cashFilter");
-            String searchName = request.getParameter("searchName");
+            String searchStaffName = request.getParameter("searchStaffName");   // Mới
+            String searchStationName = request.getParameter("searchStationName"); // Mới
 
-            // 2. Gọi phương thức DAO mới với các tham số lọc
-            // List<StaffDTO> staffs = dao.getAllStaff(); // CŨ
-            List<StaffDTO> staffs = dao.getFilteredStaff(statusFilter, cashFilter, searchName); // MỚI
-            
-            request.setAttribute("staffs", staffs); // Use "staffs" to match JSP ${staffs}
+            // Đảm bảo không null
+            if (statusFilter == null) statusFilter = "";
+            if (cashFilter == null) cashFilter = "";
+            if (searchStaffName == null) searchStaffName = "";
+            if (searchStationName == null) searchStationName = "";
+            // --- KẾT THÚC ĐỌC THAM SỐ ---
 
-            // 3. Đặt các giá trị lọc hiện tại làm thuộc tính để JSP có thể hiển thị lại
+            // --- GỌI DAO VỚI THAM SỐ MỚI ---
+            List<StaffDTO> staffs = dao.getFilteredStaff(statusFilter, cashFilter, searchStaffName, searchStationName); 
+            request.setAttribute("staffs", staffs); 
+            // --- KẾT THÚC GỌI DAO ---
+
+            // --- GỬI LẠI TẤT CẢ FILTER/SEARCH VỀ JSP ---
             request.setAttribute("currentStatusFilter", statusFilter);
             request.setAttribute("currentCashFilter", cashFilter);
-            request.setAttribute("currentSearchName", searchName);
+            request.setAttribute("currentSearchStaffName", searchStaffName);     // Mới
+            request.setAttribute("currentSearchStationName", searchStationName); // Mới
+            // --- KẾT THÚC GỬI LẠI ---
 
+            // --- LẤY THỐNG KÊ (Giữ nguyên) ---
+            try {
+                Map<String, Object> stats = dao.getStaffStatistics();
+                request.setAttribute("totalStaff", stats.get("totalStaff"));
+                request.setAttribute("activeStaff", stats.get("activeStaff"));
+                request.setAttribute("totalCashHandledToday", stats.get("totalCashHandledToday"));
+                request.setAttribute("todayStaffAdded", stats.get("todayStaffAdded"));
+            } catch (Exception e) {
+                log("Lỗi khi tải thống kê nhân viên: " + e.getMessage(), e);
+                request.setAttribute("totalStaff", 0);
+                request.setAttribute("activeStaff", 0);
+                request.setAttribute("totalCashHandledToday", java.math.BigDecimal.ZERO);
+                request.setAttribute("todayStaffAdded", 0);
+            }
+            // --- KẾT THÚC LẤY THỐNG KÊ ---
+
+            // --- Thiết lập view (Giữ nguyên) ---
             request.setAttribute("view", "/evgrid-demo-admin/assets/staff.jsp");
             request.setAttribute("activePage", "staff");
-
             request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp").forward(request, response);
+
         } catch (Exception e) {
-            log("Error getting staff list: " + e.getMessage(), e); // Log the error
-            throw new ServletException("Error retrieving staff list.", e);
+            log("Error getting staff list: " + e.getMessage(), e); 
+             request.setAttribute("errorMessage", "Lỗi tải danh sách nhân viên: " + e.getMessage());
+             request.setAttribute("view", "/evgrid-demo-admin/assets/staff.jsp"); 
+             request.setAttribute("activePage", "staff");
+             request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp").forward(request, response);
         }
     }
 
