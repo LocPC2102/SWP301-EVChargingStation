@@ -394,13 +394,18 @@
                         <div class="detail-value">
                             <input type="text" id="detail_fullName_staff" readonly />
                         </div>
-
+                        
+                        <label class="detail-label">Email</label>
+                        <div class="detail-value">
+                            <input type="email" id="detail_email_staff" readonly />
+                        </div>
+                        
                         <label class="detail-label">Station Name</label>
                         <div class="detail-value">
                             <input type="text" id="detail_stationName_staff" readonly />
                         </div>
 
-                        <label class="detail-label">Cash Handled Today</label>
+                        <label class="detail-label">Cash Today</label>
                         <div class="detail-value">
                             <input type="text" id="detail_cashHandledToday" readonly />
                         </div>
@@ -520,6 +525,7 @@
                     form.querySelector('#detail_staffId').value = tr.dataset.staffid || '';
                     form.querySelector('#detail_fullName_staff').value = tr.dataset.fullname || '';
                     form.querySelector('input[name="stationId"]').value = tr.dataset.stationid || '';
+                    form.querySelector('#detail_email_staff').value = tr.dataset.email || '';
                     form.querySelector('#detail_stationName_staff').value = tr.dataset.stationname || '(Not Assigned)';
                     form.querySelector('#detail_cashHandledToday').value = tr.dataset.cashhandledtoday || '';
                     if (tr.dataset.status)

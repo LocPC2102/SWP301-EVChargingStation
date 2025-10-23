@@ -15,7 +15,7 @@ public class User {
     private double totalKWhConsumed;
     private double lifetimeSpending;
     private double walletBalance;
-    private int dailyBookingLimit = 2; // Giới hạn booking mỗi ngày
+    private int dailyBookingLimit = 2; 
     private String googleId;
     private String avatarUrl;
 
