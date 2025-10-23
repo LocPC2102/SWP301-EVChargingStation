@@ -1,9 +1,203 @@
-/*
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
-*/
-/* 
-    Created on : Oct 11, 2025, 7:09:36 AM
-    Author     : ACER
-*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
+:root{
+  --primary: #007bff;
+  --primary-dark: #0062d6;
+  --muted: #6c757d;
+  --bg: #f6f8fb;
+  --card-bg: #ffffff;
+  --glass: rgba(255,255,255,0.6);
+  --radius: 12px;
+  --shadow-soft: 0 6px 18px rgba(14,30,37,0.08);
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size:14px;
+  color:#222;
+  background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* Navbar */
+.navbar{
+  background: linear-gradient(90deg, rgba(255,255,255,0.92), rgba(255,255,255,0.85));
+  border-bottom: 1px solid #e9eef6;
+  box-shadow: 0 2px 8px rgba(19,45,63,0.03);
+}
+.nav-container{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0.6rem 1rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.brand-logo{
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  background: linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  box-shadow: var(--shadow-soft);
+  margin-right:0.6rem;
+}
+.brand-name{
+  font-weight:600;
+  color:#0f1724;
+}
+.user-info{
+  color:var(--muted);
+  font-size:0.95rem;
+}
+
+/* Main container */
+.main-container{
+  max-width:1180px;
+  margin:0 auto;
+  padding: 1rem;
+}
+
+/* Cards / Panels */
+.card-panel{
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+  border: none;
+}
+.card-title{
+  font-size:1.06rem;
+  font-weight:600;
+  color:#12263a;
+  margin-bottom:0.8rem;
+}
+
+/* Buttons */
+.btn-primary{
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: none;
+  border-radius: 10px;
+  padding: 0.475rem 0.85rem;
+  font-weight:600;
+  transition: all 0.18s ease;
+}
+.btn-primary:hover{
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+.btn-outline{
+  background: transparent;
+  border: 1px solid #e6eefc;
+  color: var(--primary);
+  border-radius:8px;
+  padding:0.4rem 0.65rem;
+}
+
+/* Form controls */
+.form-control{
+  border-radius: 8px;
+  border: 1px solid #e6eefc;
+  padding: 0.5rem 0.6rem;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+}
+.input-group .form-control:focus{
+  border-color: var(--primary);
+  box-shadow: 0 6px 24px rgba(0,123,255,0.08);
+  outline: none;
+}
+
+/* Table */
+.table{
+  width:100%;
+  border-collapse: collapse;
+}
+.table thead th{
+  background: linear-gradient(180deg,#fff,#fbfdff);
+  border-bottom: 1px solid #eef4ff;
+  color:#233041;
+  font-weight:600;
+  padding:0.9rem 0.75rem;
+  text-align:left;
+}
+.table tbody td{
+  padding:0.85rem 0.75rem;
+  border-bottom: 1px dashed #f1f6ff;
+  vertical-align: middle;
+  color:#333;
+}
+.table tbody tr:hover{
+  background: linear-gradient(90deg, rgba(0,123,255,0.02), rgba(255,255,255,0.02));
+}
+
+/* Small helper cards */
+.stats-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap:1rem;
+}
+.stat-card{
+  padding:1rem;
+  border-radius:12px;
+  background:linear-gradient(180deg,#fff,#fcfeff);
+  box-shadow: var(--shadow-soft);
+  display:flex;
+  align-items:center;
+  gap:0.9rem;
+}
+.stat-icon{
+  width:48px;height:48px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background: linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;font-weight:700;
+}
+
+/* Badges & status */
+.badge-status{
+  padding:0.35rem 0.6rem;
+  border-radius:8px;
+  font-weight:600;
+  font-size:0.85rem;
+}
+.badge-success{ background:#e9fbf0; color:#0f8a4b;}
+.badge-warning{ background:#fff8e6; color:#b06b00;}
+.badge-danger{ background:#fff1f1; color:#b02a1b;}
+
+/* Modals (if project uses) */
+.modal-content{
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow: 0 20px 60px rgba(7,21,37,0.12);
+}
+
+/* Footer */
+.site-footer{
+  color:var(--muted);
+  background: transparent;
+  border-top: 1px solid #e9eef6;
+  margin-top: 2.25rem;
+}
+
+/* Responsive */
+@media (max-width: 768px){
+  .nav-container{padding:0.6rem}
+  .brand-name{display:none}
+  .main-container{padding:0.8rem}
+  .stat-card{padding:0.8rem}
+}
+
+/* Utilities */
+.text-muted { color: var(--muted); }
+.mr-1 { margin-right: .25rem; }
+.mb-1 { margin-bottom: .5rem; }
+.p-2 { padding: .5rem; }
+.rounded-sm { border-radius: 8px; }

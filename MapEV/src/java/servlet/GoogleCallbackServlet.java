@@ -77,7 +77,7 @@ public class GoogleCallbackServlet extends HttpServlet {
                     session.setAttribute("loginProvider", "Google");
 
                     System.out.println("✅ Google login successful");
-                    response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
+                    response.sendRedirect("dashboard.jsp");
                 } else {
                     response.sendRedirect("index.html?oauth=google&status=error&message=" +
                             URLEncoder.encode("Failed to save user", "UTF-8"));
