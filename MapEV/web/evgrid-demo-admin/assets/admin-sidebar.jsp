@@ -1,13 +1,8 @@
 <%-- File: /evgrid-demo-admin/assets/admin-sidebar.jsp --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
 <style>
-    .sidebar {
-        width: 256px;
-        background: white;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        flex-shrink: 0; /* Prevent sidebar from shrinking */
-    }
     .sidebar-content {
         padding: 24px;
     }
@@ -17,21 +12,7 @@
     .nav-menu {
         display: flex; flex-direction: column; gap: 4px; padding: 0; list-style: none; margin: 0;
     }
-    .nav-item a {
-        display: flex; align-items: center; gap: 12px;
-        padding: 12px; border-radius: 8px;
-        background: transparent; color: #374151;
-        cursor: pointer; text-decoration: none;
-        font-size: 14px; font-weight: 500;
-        transition: all 0.2s;
-    }
-    .nav-item a:hover {
-        background: #f3f4f6; /* Light gray on hover */
-    }
-    .nav-item.active a {
-        background: #111827; /* Dark background when active */
-        color: white;
-    }
+
     .nav-icon {
         width: 20px; height: 20px; flex-shrink: 0;
     }
