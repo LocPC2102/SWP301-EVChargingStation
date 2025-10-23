@@ -174,53 +174,72 @@ public boolean createBooking(String userId, String connectorId, Date startTime, 
         return bookings;
     }
 
+
     /**
-     * Get active bookings for staff management
-     */
-    public List<BookingDTO> getActiveBookingsForStation(String stationId) throws Exception {
-        List<BookingDTO> bookings = new ArrayList<>();
+ * ✅ UPDATED: Get ALL bookings for station (including cancelled, expired, completed)
+ */
+public List<BookingDTO> getActiveBookingsForStation(String stationId) throws Exception {
+    List<BookingDTO> bookings = new ArrayList<>();
 
-        String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, b.Status, b.CreatedAt, "
-                + "s.StationName, p.PoleName, c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH, "
-                + "u.FullName, u.CCCD, u.PhoneNumber "
-                + "FROM Bookings b "
-                + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
-                + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
-                + "INNER JOIN ChargingStations s ON p.StationId = s.StationId "
-                + "INNER JOIN Users u ON b.UserId = u.UserId "
-                + "WHERE s.StationId = ? AND b.Status = 'Active' "
-                + "ORDER BY b.StartTime ASC";
+    String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, b.Status, b.CreatedAt, b.BookingFee, " +
+                 "cs.StationName, cs.Address as StationAddress, " +
+                 "p.PoleName, " +
+                 "c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH, " +
+                 "u.FullName, u.CCCD, u.PhoneNumber, u.Email " + 
+                 "FROM Bookings b " +
+                 "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId " +
+                 "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId " +
+                 "INNER JOIN ChargingStations cs ON p.StationId = cs.StationId " +
+                 "INNER JOIN Users u ON b.UserId = u.UserId " +
+                 "WHERE cs.StationId = ? " +
+                 "ORDER BY b.CreatedAt DESC";
 
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+    try (Connection conn = DBUtils.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, stationId);
-            ResultSet rs = ps.executeQuery();
+        ps.setString(1, stationId);
+        ResultSet rs = ps.executeQuery();
 
-            while (rs.next()) {
-                BookingDTO booking = new BookingDTO();
-                booking.setBookingId(rs.getString("BookingId"));
-                booking.setUserId(rs.getString("UserId"));
-                booking.setConnectorId(rs.getString("ConnectorId"));
-                booking.setStartTime(rs.getTimestamp("StartTime"));
-                booking.setEndTime(rs.getTimestamp("EndTime"));
-                booking.setStatus(rs.getString("Status"));
-                booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
-                booking.setStationName(rs.getString("StationName"));
-                booking.setPoleName(rs.getString("PoleName"));
-                booking.setConnectorType(rs.getString("ChargingType"));
-                booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
-                booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
-                booking.setUserFullName(rs.getString("FullName"));
-                booking.setUserCCCD(rs.getString("CCCD"));
-                booking.setUserPhone(rs.getString("PhoneNumber"));
-                booking.setBookingFee(BOOKING_FEE);
+        while (rs.next()) {
+            BookingDTO booking = new BookingDTO();
+            
+            // Core fields
+            booking.setBookingId(rs.getString("BookingId"));
+            booking.setUserId(rs.getString("UserId"));
+            booking.setConnectorId(rs.getString("ConnectorId"));
+            booking.setStartTime(rs.getTimestamp("StartTime"));
+            booking.setEndTime(rs.getTimestamp("EndTime"));
+            booking.setStatus(rs.getString("Status"));
+            booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
+            booking.setBookingFee(rs.getDouble("BookingFee"));
+            
+            // Station info
+            booking.setStationName(rs.getString("StationName"));
+            booking.setStationAddress(rs.getString("StationAddress"));
+            booking.setPoleName(rs.getString("PoleName"));
+            
+            // Connector info
+            booking.setConnectorType(rs.getString("ChargingType"));
+            booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
+            booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
+            
+            // ✅ User info
+            booking.setUserFullName(rs.getString("FullName"));
+            booking.setUserCCCD(rs.getString("CCCD"));
+            booking.setUserPhone(rs.getString("PhoneNumber"));
+            
+            // ✅ Customer info (same as user info for now)
+            booking.setCustomerName(rs.getString("FullName"));
+            booking.setCustomerEmail(rs.getString("Email"));
 
-                bookings.add(booking);
-            }
+            bookings.add(booking);
         }
-
-        return bookings;
+        
+        System.out.println("[DEBUG] Found " + bookings.size() + " bookings for station " + stationId);
     }
+
+    return bookings;
+}
 
     /**
      * Check if user has an active booking for a specific connector

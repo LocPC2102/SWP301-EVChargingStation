@@ -91,6 +91,14 @@
         <servlet-name>VNPayController</servlet-name>
         <url-pattern>/vnpay-return</url-pattern>
     </servlet-mapping>
+<!--    <servlet>
+    <servlet-name>BookingController</servlet-name>
+    <servlet-class>controllers.BookingController</servlet-class>
+</servlet>
+<servlet-mapping>
+    <servlet-name>BookingController</servlet-name>
+    <url-pattern>/BookingController</url-pattern>
+</servlet-mapping>-->
     <!-- Welcome File -->
     <!--    <welcome-file-list>
         <welcome-file>index.html</welcome-file>

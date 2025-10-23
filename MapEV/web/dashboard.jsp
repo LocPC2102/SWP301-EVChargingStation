@@ -15,7 +15,7 @@
     if ("ADMIN".equalsIgnoreCase(role)) {
         response.sendRedirect("/MapEV/evgrid-demo-admin/assets/index.jsp");
     } else if ("STAFF".equalsIgnoreCase(role)) {
-        response.sendRedirect("/MapEV/evgrid-demo-staff/assets/index.jsp");
+        response.sendRedirect("/MapEV/evgrid-demo-staff/assets/staff-dashboard.jsp");
     } else if ("USER".equalsIgnoreCase(role) || "DRIVER".equalsIgnoreCase(role)) {
         response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
     } else {

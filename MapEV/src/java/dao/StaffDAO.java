@@ -18,12 +18,12 @@ public class StaffDAO {
 
     public List<StaffDTO> getAllStaff() throws Exception {
         String sql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes, u.Email "
-                   + "FROM dbo.Staff s "
-                   + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
-                   + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId";
+                + "FROM dbo.Staff s "
+                + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
+                + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId";
 
         List<StaffDTO> list = new ArrayList<>();
-        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 StaffDTO sd = new StaffDTO();
@@ -33,7 +33,9 @@ public class StaffDAO {
                 sd.setStationName(rs.getNString("StationName"));
 
                 double cash = rs.getDouble("CashHandledToday");
-                if (!rs.wasNull()) sd.setCashHandledToday(cash);
+                if (!rs.wasNull()) {
+                    sd.setCashHandledToday(cash);
+                }
 
                 sd.setStatus(rs.getString("Status"));
                 sd.setFullName(rs.getNString("FullName"));
@@ -51,13 +53,13 @@ public class StaffDAO {
 
     // Corrected getByStaffId
     public StaffDTO getByStaffId(String staffId) throws Exception {
-        String sql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes, u.Email " // Email included
-                   + "FROM dbo.Staff s "
-                   + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
-                   + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId "
-                   + "WHERE s.StaffId = ?";
+        String sql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes, u.Email "
+                + "FROM dbo.Staff s "
+                + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
+                + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId "
+                + "WHERE s.StaffId = ?";
 
-        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, staffId);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
@@ -68,27 +70,30 @@ public class StaffDAO {
                 sd.setStationName(rs.getNString("StationName"));
 
                 double cash = rs.getDouble("CashHandledToday");
-                if (!rs.wasNull()) sd.setCashHandledToday(cash);
+                if (!rs.wasNull()) {
+                    sd.setCashHandledToday(cash);
+                }
 
                 sd.setStatus(rs.getString("Status"));
                 sd.setFullName(rs.getNString("FullName"));
                 sd.setNotes(rs.getNString("Notes"));
-                sd.setEmail(rs.getString("Email")); // <-- *** FIXED: Added missing mapping ***
+                sd.setEmail(rs.getString("Email"));
                 return sd;
             }
-            return null;
         } catch (Exception e) {
-             System.err.println("Error in getByStaffId: " + e.getMessage());
-             e.printStackTrace();
-             throw new Exception("Error getting staff by ID: " + e.getMessage(), e);
+            System.err.println("Error in getByStaffId: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error getting staff by ID: " + e.getMessage(), e);
         }
-    }
 
+        System.out.println("[WARN] No staff found with StaffId: " + staffId);
+        return null;
+    }
 
     public boolean updateStaff(String staffId, String stationId, String status, String notes) throws Exception {
         String sql = "UPDATE dbo.Staff SET StationId = ?, Status = ?, Notes = ?, UpdatedAt = GETDATE() WHERE StaffId = ?";
 
-        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
             if (stationId == null || stationId.trim().isEmpty() || stationId.equalsIgnoreCase("null")) { // Added "null" check
                 ps.setNull(1, Types.VARCHAR);
@@ -115,12 +120,11 @@ public class StaffDAO {
 
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-             System.err.println("Error in updateStaff: " + e.getMessage());
-             e.printStackTrace();
-             throw new Exception("Error updating staff: " + e.getMessage(), e);
+            System.err.println("Error in updateStaff: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error updating staff: " + e.getMessage(), e);
         }
     }
-
 
     public boolean deleteStaff(String staffId) throws Exception {
         // This method should ideally be handled within a transaction,
@@ -128,22 +132,22 @@ public class StaffDAO {
         // or explicitly deleting the User record.
         // For now, just deleting the staff record.
         String sql = "DELETE FROM dbo.Staff WHERE StaffId = ?";
-        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, staffId);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-             System.err.println("Error in deleteStaff: " + e.getMessage());
-             e.printStackTrace();
-             throw new Exception("Error deleting staff: " + e.getMessage(), e);
+            System.err.println("Error in deleteStaff: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error deleting staff: " + e.getMessage(), e);
         }
     }
 
     // Corrected getFilteredStaff
     public List<StaffDTO> getFilteredStaff(String status, String cashOption, String searchStaffName, String searchStationName) throws Exception {
         String baseSql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes, u.Email " // Email included
-                       + "FROM dbo.Staff s "
-                       + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
-                       + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId ";
+                + "FROM dbo.Staff s "
+                + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
+                + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId ";
 
         StringBuilder sql = new StringBuilder(baseSql);
         sql.append(" WHERE 1=1 ");
@@ -175,15 +179,13 @@ public class StaffDAO {
         sql.append(" ORDER BY u.FullName ");
 
         List<StaffDTO> list = new ArrayList<>();
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
 
             for (int i = 0; i < params.size(); i++) {
                 ps.setObject(i + 1, params.get(i));
             }
 
             // System.out.println("Executing SQL (StaffDAO - Filtered): " + ps.toString()); // Uncomment for deep debugging if needed
-
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 StaffDTO sd = new StaffDTO();
@@ -193,7 +195,9 @@ public class StaffDAO {
                 sd.setStationName(rs.getNString("StationName"));
 
                 double cash = rs.getDouble("CashHandledToday");
-                if (!rs.wasNull()) sd.setCashHandledToday(cash);
+                if (!rs.wasNull()) {
+                    sd.setCashHandledToday(cash);
+                }
 
                 sd.setStatus(rs.getString("Status"));
                 sd.setFullName(rs.getNString("FullName"));
@@ -203,28 +207,32 @@ public class StaffDAO {
             }
             return list;
         } catch (SQLException e) {
-             System.err.println("StaffDAO Error in getFilteredStaff: " + e.getMessage());
-             e.printStackTrace();
-             throw new Exception("Error retrieving filtered staff", e);
+            System.err.println("StaffDAO Error in getFilteredStaff: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error retrieving filtered staff", e);
         }
     }
 
-
     public String getStaffIdByUserId(String userId) throws Exception {
         String sql = "SELECT StaffId FROM dbo.Staff WHERE UserId = ?";
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, userId);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getString("StaffId");
-                }
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                String staffId = rs.getString("StaffId");
+                System.out.println("[DEBUG] Found StaffId: " + staffId + " for UserId: " + userId);
+                return staffId;
             }
-            return null; // Not found
+
+            System.out.println("[WARN] No staff found for UserId: " + userId);
+            return null;
         } catch (Exception e) {
+            System.err.println("Error in getStaffIdByUserId: " + e.getMessage());
             e.printStackTrace();
-            throw new Exception("Error looking up StaffId from UserId: " + e.getMessage());
+            throw new Exception("Error looking up StaffId from UserId: " + e.getMessage(), e);
         }
     }
 
@@ -237,14 +245,13 @@ public class StaffDAO {
         stats.put("todayStaffAdded", 0);
 
         String sql = "SELECT "
-                   + "    COUNT(*) AS TotalCount, "
-                   + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveCount, "
-                   + "    SUM(ISNULL(CashHandledToday, 0)) AS TotalCash, "
-                   + "    SUM(CASE WHEN CONVERT(date, CreatedAt) = CONVERT(date, GETDATE()) THEN 1 ELSE 0 END) AS TodayCount "
-                   + "FROM Staff";
+                + "    COUNT(*) AS TotalCount, "
+                + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveCount, "
+                + "    SUM(ISNULL(CashHandledToday, 0)) AS TotalCash, "
+                + "    SUM(CASE WHEN CONVERT(date, CreatedAt) = CONVERT(date, GETDATE()) THEN 1 ELSE 0 END) AS TodayCount "
+                + "FROM Staff";
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ResultSet rs = ps.executeQuery();
 
@@ -258,8 +265,8 @@ public class StaffDAO {
             e.printStackTrace();
             throw new Exception("Error fetching staff statistics: " + e.getMessage(), e);
         } catch (Exception e) {
-             e.printStackTrace();
-             throw new Exception("Error fetching staff statistics: " + e.getMessage(), e);
+            e.printStackTrace();
+            throw new Exception("Error fetching staff statistics: " + e.getMessage(), e);
         }
 
         return stats;
