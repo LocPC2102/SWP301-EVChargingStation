@@ -140,7 +140,7 @@
             <c:set var="count" value="${count + 1}" scope="page"/>
             <tr data-staffid="${s.staffId}" data-stationid="${s.stationId}" data-userid="${s.userId}"
                 data-fullname="${s.fullName}" data-cashhandledtoday="${s.cashHandledToday}"
-                data-status="${s.status}" data-stationname="${s.stationName}" data-notes="${s.notes}">
+                data-status="${s.status}" data-stationname="${s.stationName}" data-notes="${s.notes}" data-email="${s.email}">
 
                 <td>${count}</td>
                 <td>
