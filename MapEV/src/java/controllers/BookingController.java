@@ -2,7 +2,9 @@ package controllers;
 
 import com.google.gson.Gson;
 import dao.BookingDAO;
+import dao.StaffDAO;
 import dto.BookingDTO;
+import dto.StaffDTO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -80,6 +82,9 @@ protected void doGet(HttpServletRequest request, HttpServletResponse response)
     
     try {
         switch (action) {
+            case "getStationBookingsForStaff": // ✅ NEW
+                handleGetStationBookingsForStaff(request, response, userId);
+                break;
             case "getUserBookings":
                 handleGetUserBookings(request, response, userId);
                 break;
@@ -273,4 +278,30 @@ private void handleGetRemainingBookings(HttpServletRequest request, HttpServletR
         List<BookingDTO> bookings = bookingDAO.getExpiredBookings(userId);
         response.getWriter().write(gson.toJson(bookings));
     }
+    
+    private void handleGetStationBookingsForStaff(HttpServletRequest request, HttpServletResponse response, String userId) 
+        throws Exception, IOException {
+    
+    // Lấy StaffId từ UserId
+    StaffDAO staffDAO = new StaffDAO();
+    String staffId = staffDAO.getStaffIdByUserId(userId);
+    
+    if (staffId == null) {
+        writeErrorResponse(response, "Staff not found for this user");
+        return;
+    }
+    
+    // Lấy StationId từ StaffId
+    StaffDTO staff = staffDAO.getByStaffId(staffId);
+    String stationId = staff.getStationId();
+    
+    if (stationId == null || stationId.trim().isEmpty()) {
+        writeErrorResponse(response, "Staff is not assigned to any station");
+        return;
+    }
+    
+    // Lấy danh sách booking của trạm
+    List<BookingDTO> bookings = bookingDAO.getActiveBookingsForStation(stationId);
+    response.getWriter().write(gson.toJson(bookings));
+}
 }

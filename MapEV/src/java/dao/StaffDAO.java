@@ -45,34 +45,40 @@ public class StaffDAO {
         }
     }
 
-    public StaffDTO getByStaffId(String staffId) throws Exception {
-        String sql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes " // <-- Thêm s.Notes
-                   + "FROM dbo.Staff s "
-                   + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
-                   + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId "
-                   + "WHERE s.StaffId = ?";
-                   
-        try (Connection conn = DBUtils.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, staffId);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                StaffDTO sd = new StaffDTO();
-                sd.setStaffId(rs.getString("StaffId"));
-                sd.setUserId(rs.getString("UserId"));
-                sd.setStationId(rs.getString("StationId"));
-                sd.setStationName(rs.getNString("StationName"));
-
-                double cash = rs.getDouble("CashHandledToday");
-                if (!rs.wasNull()) sd.setCashHandledToday(cash);
-                
-                sd.setStatus(rs.getString("Status"));
-                sd.setFullName(rs.getNString("FullName"));
-                sd.setNotes(rs.getNString("Notes")); // <-- THÊM DÒNG NÀY
-                return sd;
-            }
-            return null;
+public StaffDTO getByStaffId(String staffId) throws Exception {
+    String sql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, s.Notes, " +
+                 "u.FullName, cs.StationName " +
+                 "FROM Staff s " +
+                 "INNER JOIN Users u ON s.UserId = u.UserId " +
+                 "LEFT JOIN ChargingStations cs ON s.StationId = cs.StationId " +
+                 "WHERE s.StaffId = ?";
+    
+    try (Connection conn = DBUtils.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        
+        ps.setString(1, staffId);
+        ResultSet rs = ps.executeQuery();
+        
+        if (rs.next()) {
+            StaffDTO staff = new StaffDTO();
+            staff.setStaffId(rs.getString("StaffId"));
+            staff.setUserId(rs.getString("UserId"));
+            staff.setStationId(rs.getString("StationId"));
+            staff.setCashHandledToday(rs.getDouble("CashHandledToday"));
+            staff.setStatus(rs.getString("Status"));
+            staff.setNotes(rs.getString("Notes"));
+            staff.setFullName(rs.getString("FullName"));
+            staff.setStationName(rs.getString("StationName"));
+            
+            System.out.println("[DEBUG] Staff found: " + staff.getFullName() + 
+                             " at station: " + staff.getStationName());
+            return staff;
         }
+        
+        System.out.println("[WARN] No staff found with StaffId: " + staffId);
+        return null;
     }
+}
 
     public boolean updateStaff(String staffId, String stationId, String status, String notes) throws Exception {
         String sql = "UPDATE dbo.Staff SET StationId = ?, Status = ?, Notes = ?, UpdatedAt = GETDATE() WHERE StaffId = ?";
@@ -193,22 +199,24 @@ public class StaffDAO {
         }
     }
     public String getStaffIdByUserId(String userId) throws Exception {
-        String sql = "SELECT StaffId FROM dbo.Staff WHERE UserId = ?";
-        try (Connection conn = DBUtils.getConnection(); 
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            
-            ps.setString(1, userId);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getString("StaffId");
-                }
-            }
-            return null; // Không tìm thấy
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new Exception("Lỗi khi tra cứu StaffId từ UserId: " + e.getMessage());
+    String sql = "SELECT StaffId FROM Staff WHERE UserId = ?";
+    
+    try (Connection conn = DBUtils.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        
+        ps.setString(1, userId);
+        ResultSet rs = ps.executeQuery();
+        
+        if (rs.next()) {
+            String staffId = rs.getString("StaffId");
+            System.out.println("[DEBUG] Found StaffId: " + staffId + " for UserId: " + userId);
+            return staffId;
         }
+        
+        System.out.println("[WARN] No staff found for UserId: " + userId);
+        return null;
     }
+}
     public Map<String, Object> getStaffStatistics() throws Exception {
         Map<String, Object> stats = new HashMap<>();
         
