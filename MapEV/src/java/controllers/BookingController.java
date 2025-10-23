@@ -62,44 +62,67 @@ public class BookingController extends HttpServlet {
         }
     }
 
-    @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
-        
-        String action = request.getParameter("action");
-        HttpSession session = request.getSession();
-        String userId = (String) session.getAttribute("userId");
-        
-        if (userId == null) {
-            writeErrorResponse(response, "User not logged in");
-            return;
-        }
-        
-        try {
-            switch (action) {
-                case "getUserBookings":
-                    handleGetUserBookings(request, response, userId);
-                    break;
-                case "getStationBookings":
-                    handleGetStationBookings(request, response, userId);
-                    break;
-                case "checkUserBooking":
-                    handleCheckUserBooking(request, response, userId);
-                    break;
-                case "getExpiredBookings":  // ✅ NEW: Get expired bookings
-                    handleGetExpiredBookings(request, response, userId);
-                    break;
-                default:
-                    writeErrorResponse(response, "Invalid action");
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            writeErrorResponse(response, e.getMessage());
-        }
+@Override
+protected void doGet(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
+    
+    response.setContentType("application/json");
+    response.setCharacterEncoding("UTF-8");
+    
+    String action = request.getParameter("action");
+    HttpSession session = request.getSession();
+    String userId = (String) session.getAttribute("userId");
+    
+    if (userId == null) {
+        writeErrorResponse(response, "User not logged in");
+        return;
     }
+    
+    try {
+        switch (action) {
+            case "getUserBookings":
+                handleGetUserBookings(request, response, userId);
+                break;
+            case "getStationBookings":
+                handleGetStationBookings(request, response, userId);
+                break;
+            case "checkUserBooking":
+                handleCheckUserBooking(request, response, userId);
+                break;
+            case "getExpiredBookings":
+                handleGetExpiredBookings(request, response, userId);
+                break;
+            case "getRemainingBookings": // ✅ NEW
+                handleGetRemainingBookings(request, response, userId);
+                break;
+            default:
+                writeErrorResponse(response, "Invalid action");
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+        writeErrorResponse(response, e.getMessage());
+    }
+}
+
+/**
+ * ✅ NEW: Lấy số lần booking còn lại trong ngày
+ */
+private void handleGetRemainingBookings(HttpServletRequest request, HttpServletResponse response, String userId) 
+        throws Exception, IOException {
+    
+    int remaining = bookingDAO.getRemainingBookingsToday(userId);
+    int limit = bookingDAO.getUserDailyBookingLimit(userId);
+    int used = bookingDAO.getTodayBookingCount(userId);
+    
+    String json = "{" +
+                  "\"success\": true, " +
+                  "\"remaining\": " + remaining + ", " +
+                  "\"limit\": " + limit + ", " +
+                  "\"used\": " + used +
+                  "}";
+    
+    response.getWriter().write(json);
+}
 
     private void handleCreateBooking(HttpServletRequest request, HttpServletResponse response, String userId) 
             throws Exception, IOException {

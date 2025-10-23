@@ -293,7 +293,7 @@
                 background: #146c43;
                 transform: scale(1.02);
             }
-            
+
             .cancel-btn {
                 background: #dc3545;
                 color: #fff;
@@ -515,6 +515,150 @@
                     font-size: 14px;
                 }
             }
+            /* Booking limit indicator - Now as a clickable button */
+            .booking-limit-indicator {
+                position: fixed;
+                top: 16px;
+                left: 530px;
+                background: #198754;
+                color: #fff;
+                padding: 10px 16px;
+                border-radius: 10px;
+                box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+                z-index: 1004;
+                font-weight: 600;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: all 0.3s ease;
+                border: none; /* Remove default button border */
+                cursor: pointer; /* Show it's clickable */
+            }
+
+            .booking-limit-indicator:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+                background: #146c43;
+            }
+
+            .booking-limit-indicator:active {
+                transform: translateY(0);
+                box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            }
+
+            .booking-limit-indicator.low {
+                background: #fd7e14;
+            }
+
+            .booking-limit-indicator.low:hover {
+                background: #e36e0f;
+            }
+
+            .booking-limit-indicator.zero {
+                background: #dc3545;
+                animation: pulseBooking 2s infinite;
+            }
+
+            .booking-limit-indicator.zero:hover {
+                background: #bb2d3b;
+            }
+
+            .booking-limit-badge {
+                background: rgba(255,255,255,0.25);
+                padding: 4px 10px;
+                border-radius: 20px;
+                font-size: 13px;
+                font-weight: 700;
+                border: 1px solid rgba(255,255,255,0.3);
+            }
+
+            /* Add arrow icon to indicate it's clickable */
+            .booking-limit-indicator::after {
+                content: '→';
+                font-size: 16px;
+                margin-left: 4px;
+                opacity: 0.8;
+                transition: transform 0.2s ease;
+            }
+
+            .booking-limit-indicator:hover::after {
+                transform: translateX(3px);
+                opacity: 1;
+            }
+
+            @keyframes pulseBooking {
+                0%, 100% {
+                    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+                }
+                50% {
+                    box-shadow: 0 8px 32px rgba(220, 53, 69, 0.4);
+                }
+            }
+
+            /* Responsive adjustments */
+            @media (max-width: 900px) {
+                .booking-limit-indicator {
+                    left: 400px;
+                    padding: 8px 14px;
+                    font-size: 13px;
+                }
+
+                .booking-limit-badge {
+                    padding: 3px 8px;
+                    font-size: 12px;
+                }
+
+                .booking-limit-indicator::after {
+                    font-size: 14px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .booking-limit-indicator {
+                    top: 64px;
+                    left: 15px;
+                    right: auto;
+                    padding: 8px 12px;
+                    font-size: 12px;
+                }
+
+                .booking-limit-badge {
+                    padding: 2px 8px;
+                    font-size: 11px;
+                }
+            }
+
+            @media (max-width: 600px) {
+                .booking-limit-indicator {
+                    top: 64px;
+                    left: 10px;
+                    right: auto;
+                    padding: 6px 10px;
+                    font-size: 11px;
+                    gap: 6px;
+                }
+
+                .booking-limit-indicator span:first-child {
+                    display: none;
+                }
+
+                .booking-limit-badge {
+                    padding: 3px 10px;
+                    font-size: 12px;
+                }
+
+                .booking-limit-indicator::after {
+                    font-size: 12px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .booking-limit-indicator {
+                    top: 60px;
+                    left: 8px;
+                }
+            }
         </style>
     </head>
     <body>
@@ -597,6 +741,11 @@
             </div>
         </div>
 
+        <!-- Booking Limit Indicator -->
+        <button id="bookingLimitIndicator" class="booking-limit-indicator" onclick="goToBookingHistory()" title="Click to view booking history">
+            <span>📅 Today's Bookings:</span>
+            <span class="booking-limit-badge" id="bookingLimitBadge">-/-</span>
+        </button>
         <!-- Map container -->
         <div id="map"></div>
 
@@ -634,137 +783,141 @@
 
         <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
         <script>
-            let map, markers = [], userMarker = null;
-            let currentBookingData = null; // Store current booking data for confirmation
+                        let map, markers = [], userMarker = null;
+                        let currentBookingData = null; // Store current booking data for confirmation
+                        let userBookingLimit = {remaining: 2, limit: 2, used: 0}; // ✅ Track booking limit
 
-            function initMap() {
-                // disable default zoomControl and add at bottomright so we can style/move it
-                map = L.map('map', {zoomControl: false}).setView([10.8231, 106.6297], 11);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap contributors'}).addTo(map);
-                L.control.zoom({position: 'bottomright'}).addTo(map);
+                        function initMap() {
+                            // disable default zoomControl and add at bottomright so we can style/move it
+                            map = L.map('map', {zoomControl: false}).setView([10.8231, 106.6297], 11);
+                            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap contributors'}).addTo(map);
+                            L.control.zoom({position: 'bottomright'}).addTo(map);
 
-                loadStations();
-
-                // clicking on map closes info panel
-                map.on('click', function (e) {
-                    if (!e.originalEvent.target.closest('.leaflet-marker-icon')) {
-                        hideInfoPanel();
-                    }
-                });
-            }
-
-            function loadStations(searchParams = '') {
-                clearMarkers();
-                fetch('StationController' + searchParams)
-                        .then(r => r.json())
-                        .then(data => {
-                            data.forEach((s, i) => {
-                                const lat = s.latitude || s.Latitude;
-                                const lng = s.longitude || s.Longitude;
-                                if (lat && lng && !isNaN(lat) && !isNaN(lng))
-                                    addMarker(s, i);
+                            loadStations();
+                            loadUserBookingLimit(); // ✅ Load booking limit on init
+                            // clicking on map closes info panel
+                            map.on('click', function (e) {
+                                if (!e.originalEvent.target.closest('.leaflet-marker-icon')) {
+                                    hideInfoPanel();
+                                }
                             });
-                        }).catch(err => console.error(err));
-            }
-
-            function clearMarkers() {
-                markers.forEach(m => map.removeLayer(m));
-                markers = [];
-            }
-
-            function addMarker(station, index) {
-                const stationData = {
-                    stationId: station.stationId || station.StationId || '',
-                    name: station.name || station.Name || ('Station ' + (index + 1)), 
-                    address: station.address || station.Address || 'N/A', 
-                    status: station.status || 'Unknown', 
-                    serviceHours: station.serviceHours || '24/7', 
-                    latitude: station.latitude || station.Latitude, 
-                    longitude: station.longitude || station.Longitude, 
-                    connectorSummary: station.connectorSummary || '0/0', 
-                    connectors: station.connectors || [], 
-                    image: station.imageUrl || station.image || ''
-                };
-                let marker;
-                try {
-                    const customIcon = L.icon({iconUrl: 'images/iconevmap.png', iconSize: [32, 32], iconAnchor: [16, 32]});
-                    marker = L.marker([stationData.latitude, stationData.longitude], {icon: customIcon});
-                } catch (e) {
-                    marker = L.marker([stationData.latitude, stationData.longitude]);
-                }
-                marker.stationData = stationData;
-                marker.on('click', function () {
-                    showStationInfo(this.stationData);
-                });
-                marker.addTo(map);
-                markers.push(marker);
-            }
-
-            function showStationInfo(station) {
-                // set image (if available) - otherwise keep placeholder
-                const img = document.getElementById('stationImage');
-                if (station.image)
-                    img.src = station.image;
-                else
-                    img.src = 'https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg';
-
-                const summaryParts = (station.connectorSummary || '0/0').split('/');
-                const chargingCount = summaryParts[0] || '0';
-                const totalCount = summaryParts[1] || '0';
-
-                let connectorsHtml = '';
-                if (station.connectors && station.connectors.length > 0) {
-                    station.connectors.forEach(conn => {
-
-                        const power = conn.maxPowerKW ? (' (' + conn.maxPowerKW + 'kW)') : '';
-                        const price = conn.basePricePerKWH ? (conn.basePricePerKWH + ' VND/kWh') : 'N/A';
-                        const level = conn.chargingLevel ? (' - ' + conn.chargingLevel) : '';
-                        
-                        // Determine button based on connector status and user session
-                        let actionButton = '';
-                        const isAvailable = conn.status === 'Available';
-                        const isBooked = conn.status === 'Booking';
-                        
-                        if (isAvailable) {
-                            actionButton = '<button class="book-btn" onclick="showBookingConfirmation(\'' + conn.connectorId + '\', \'' + station.name + '\', \'' + (conn.poleName || 'N/A') + '\', \'' + conn.chargingType + '\', ' + conn.maxPowerKW + ', ' + conn.basePricePerKWH + ')">Book Now</button>';
-                        } else if (isBooked) {
-                            // For booked connectors, we'll check ownership and show appropriate button
-                            actionButton = '<button class="cancel-btn" id="btn-' + conn.connectorId + '" onclick="checkAndCancelBooking(\'' + conn.connectorId + '\')" style="display:none;">Cancel Booking</button>' +
-                                          '<button class="book-btn disabled" disabled style="opacity:0.5;cursor:not-allowed;">Booked</button>';
-                            // Check ownership asynchronously and update button visibility
-                            setTimeout(() => checkBookingOwnership(conn.connectorId), 100);
                         }
-                        
-                        connectorsHtml += '<div style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;">' +
-                            '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">' + 
-                            (conn.chargingType || 'Unknown') + level + power + 
-                            '<span style="font-size:12px;padding:4px 8px;border-radius:9px;background:' + getStatusColor(conn.status) + ';color:#fff;">' + 
 
-                            (conn.status || 'Available') + '</span></div>' +
-                            '<div style="color:#666;margin-top:6px;">' + (conn.typeDescription || 'No description') + '</div>' +
-                            '<div style="color:#666;margin-top:6px;">Price: ' + price + '</div>' +
-                            (conn.position ? '<div style="color:#888;font-size:12px;margin-top:4px;">Position: ' + conn.position + '</div>' : '') +
+                        function loadStations(searchParams = '') {
+                            clearMarkers();
+                            fetch('StationController' + searchParams)
+                                    .then(r => r.json())
+                                    .then(data => {
+                                        data.forEach((s, i) => {
+                                            const lat = s.latitude || s.Latitude;
+                                            const lng = s.longitude || s.Longitude;
+                                            if (lat && lng && !isNaN(lat) && !isNaN(lng))
+                                                addMarker(s, i);
+                                        });
+                                    }).catch(err => console.error(err));
+                        }
 
-                            '<div style="margin-top:8px;">' + actionButton + '</div>' +
-                            '</div>';
-                    });
-                } else
-                    connectorsHtml = '<div style="color:#999;padding:18px;text-align:center;">No connector info</div>';
+                        function clearMarkers() {
+                            markers.forEach(m => map.removeLayer(m));
+                            markers = [];
+                        }
 
-                const html = '<div style="font-size:18px;font-weight:800;margin-bottom:8px;">⚡ ' + station.name + '</div>' +
-                        '<div class="info-item"><div class="info-label">Address</div><div class="info-value">' + station.address + '</div></div>' +
-                        '<div class="info-item" style="margin-top:10px;"><div class="info-label">Service Hours</div><div class="info-value">' + station.serviceHours + '</div></div>' +
-                        '<div class="info-item" style="margin-top:10px;"><div class="info-label">Status</div><div class="info-value">' + station.status + '</div></div>' +
-                        '<div class="info-item" style="margin-top:10px;"><div class="info-label">Charging Status</div><div class="info-value">' + chargingCount + '/' + totalCount + ' Currently Charging</div></div>' +
-                        '<div style="margin-top:12px;"><div class="info-label">Available Connectors</div>' + connectorsHtml + '</div>' +
-                        '<button class="directions-btn" onclick="getDirections(' + station.latitude + ',' + station.longitude + ')">Get Directions</button>';
+                        function addMarker(station, index) {
+                            const stationData = {
+                                stationId: station.stationId || station.StationId || '',
+                                name: station.name || station.Name || ('Station ' + (index + 1)),
+                                address: station.address || station.Address || 'N/A',
+                                status: station.status || 'Unknown',
+                                serviceHours: station.serviceHours || '24/7',
+                                latitude: station.latitude || station.Latitude,
+                                longitude: station.longitude || station.Longitude,
+                                connectorSummary: station.connectorSummary || '0/0',
+                                connectors: station.connectors || [],
+                                image: station.imageUrl || station.image || ''
+                            };
+                            let marker;
+                            try {
+                                const customIcon = L.icon({iconUrl: 'images/iconevmap.png', iconSize: [32, 32], iconAnchor: [16, 32]});
+                                marker = L.marker([stationData.latitude, stationData.longitude], {icon: customIcon});
+                            } catch (e) {
+                                marker = L.marker([stationData.latitude, stationData.longitude]);
+                            }
+                            marker.stationData = stationData;
+                            marker.on('click', function () {
+                                showStationInfo(this.stationData);
+                            });
+                            marker.addTo(map);
+                            markers.push(marker);
+                        }
 
-                document.getElementById('infoContent').innerHTML = html;
-                document.getElementById('infoPanel').classList.add('show');
-                document.getElementById('infoPanel').setAttribute('aria-hidden', 'false');
-                document.body.classList.add('info-open');
-            }
-            
+
+                        /**
+                         * ✅ Show station info with data attributes for easy updates
+                         */
+                        function showStationInfo(station) {
+                            // set image (if available) - otherwise keep placeholder
+                            const img = document.getElementById('stationImage');
+                            if (station.image)
+                                img.src = station.image;
+                            else
+                                img.src = 'https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg';
+
+                            const summaryParts = (station.connectorSummary || '0/0').split('/');
+                            const chargingCount = summaryParts[0] || '0';
+                            const totalCount = summaryParts[1] || '0';
+
+                            let connectorsHtml = '';
+                            if (station.connectors && station.connectors.length > 0) {
+                                station.connectors.forEach(conn => {
+
+                                    const power = conn.maxPowerKW ? (' (' + conn.maxPowerKW + 'kW)') : '';
+                                    const price = conn.basePricePerKWH ? (conn.basePricePerKWH + ' VND/kWh') : 'N/A';
+                                    const level = conn.chargingLevel ? (' - ' + conn.chargingLevel) : '';
+
+                                    // Determine button based on connector status and user session
+                                    let actionButton = '';
+                                    const isAvailable = conn.status === 'Available';
+                                    const isBooked = conn.status === 'Booking';
+
+                                    if (isAvailable) {
+                                        actionButton = '<button class="book-btn" onclick="showBookingConfirmation(\'' + conn.connectorId + '\', \'' + station.name + '\', \'' + (conn.poleName || 'N/A') + '\', \'' + conn.chargingType + '\', ' + conn.maxPowerKW + ', ' + conn.basePricePerKWH + ')">Book Now</button>';
+                                    } else if (isBooked) {
+                                        // For booked connectors, we'll check ownership and show appropriate button
+                                        actionButton = '<button class="cancel-btn" id="btn-' + conn.connectorId + '" onclick="checkAndCancelBooking(\'' + conn.connectorId + '\')" style="display:none;">Cancel Booking</button>' +
+                                                '<button class="book-btn disabled" disabled style="opacity:0.5;cursor:not-allowed;">Booked</button>';
+                                        // Check ownership asynchronously and update button visibility
+                                        setTimeout(() => checkBookingOwnership(conn.connectorId), 100);
+                                    }
+
+                                    // ✅ ADD data-connector-id attribute for easy targeting
+                                    connectorsHtml += '<div data-connector-id="' + conn.connectorId + '" style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;">' +
+                                            '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">' +
+                                            (conn.chargingType || 'Unknown') + level + power +
+                                            '<span class="status-badge" style="font-size:12px;padding:4px 8px;border-radius:9px;background:' + getStatusColor(conn.status) + ';color:#fff;">' +
+                                            (conn.status || 'Available') + '</span></div>' +
+                                            '<div style="color:#666;margin-top:6px;">' + (conn.typeDescription || 'No description') + '</div>' +
+                                            '<div style="color:#666;margin-top:6px;">Price: ' + price + '</div>' +
+                                            (conn.position ? '<div style="color:#888;font-size:12px;margin-top:4px;">Position: ' + conn.position + '</div>' : '') +
+                                            '<div style="margin-top:8px;">' + actionButton + '</div>' +
+                                            '</div>';
+                                });
+                            } else
+                                connectorsHtml = '<div style="color:#999;padding:18px;text-align:center;">No connector info</div>';
+
+                            const html = '<div style="font-size:18px;font-weight:800;margin-bottom:8px;">⚡ ' + station.name + '</div>' +
+                                    '<div class="info-item"><div class="info-label">Address</div><div class="info-value">' + station.address + '</div></div>' +
+                                    '<div class="info-item" style="margin-top:10px;"><div class="info-label">Service Hours</div><div class="info-value">' + station.serviceHours + '</div></div>' +
+                                    '<div class="info-item" style="margin-top:10px;"><div class="info-label">Status</div><div class="info-value">' + station.status + '</div></div>' +
+                                    '<div class="info-item" style="margin-top:10px;"><div class="info-label">Charging Status</div><div class="info-value">' + chargingCount + '/' + totalCount + ' Currently Charging</div></div>' +
+                                    '<div style="margin-top:12px;"><div class="info-label">Available Connectors</div>' + connectorsHtml + '</div>' +
+                                    '<button class="directions-btn" onclick="getDirections(' + station.latitude + ',' + station.longitude + ')">Get Directions</button>';
+
+                            document.getElementById('infoContent').innerHTML = html;
+                            document.getElementById('infoPanel').classList.add('show');
+                            document.getElementById('infoPanel').setAttribute('aria-hidden', 'false');
+                            document.body.classList.add('info-open');
+                        }
+
 //            function selectStation(stationId, poleId, connectorId) {
 //
 //                const selectedStation = { stationId, poleId, connectorId };
@@ -773,332 +926,507 @@
 //                console.log('Selected Station:', selectedStation);
 //            }
 //            
-            function hideInfoPanel() {
-                document.getElementById('infoPanel').classList.remove('show');
-                document.getElementById('infoPanel').setAttribute('aria-hidden', 'true');
-                document.body.classList.remove('info-open');
-            }
-
-            function getDirections(lat, lng) {
-                window.open('https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng, '_blank');
-            }
-
-            function locateUser() {
-                if (navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(function (pos) {
-                        const lat = pos.coords.latitude, lng = pos.coords.longitude;
-                        if (userMarker)
-                            map.removeLayer(userMarker);
-                        userMarker = L.circleMarker([lat, lng], {radius: 9, fillColor: varColor('--bs-green'), color: '#fff', weight: 3, fillOpacity: 1}).addTo(map).bindPopup('You are here');
-                        map.setView([lat, lng], 15);
-                    }, function (err) {
-                        console.warn(err);
-                    });
-                }
-            }
-
-            // helper because CSS variable not directly usable in JS easily
-            function varColor(name) {
-                return getComputedStyle(document.documentElement).getPropertyValue(name) || '#198754';
-            }
-
-            // dropdown position logic: place panel right under search bar and align left with menu button + small offset
-            function positionDropdown() {
-                const bar = document.getElementById('topSearchBar');
-                const panel = document.getElementById('dropdownPanel');
-                if (!bar || !panel)
-                    return;
-                const rect = bar.getBoundingClientRect();
-                // we want dropdown to sit under search, aligned to the left edge of menuBtn + small offset
-                const desiredLeft = rect.left - 60; // shift so panel sits roughly under menu button area on left
-                const left = Math.max(10, desiredLeft);
-                panel.style.left = left + 'px';
-                // set top to just below the search bar
-                panel.style.top = (rect.bottom + 8) + 'px';
-                // set width to var panel width but ensure not off-screen
-                const vw = window.innerWidth;
-                const computedWidth = Math.min(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--panel-width')) || 360, vw - left - 20);
-                panel.style.width = computedWidth + 'px';
-            }
-
-            function toggleDropdown(show) {
-                const panel = document.getElementById('dropdownPanel');
-                const btn = document.getElementById('menuBtn');
-                if (typeof show === 'undefined')
-                    show = !panel.classList.contains('show');
-                if (show) {
-                    positionDropdown();
-                    panel.classList.add('show');
-                    panel.setAttribute('aria-hidden', 'false');
-                    btn.textContent = '✕';
-                    btn.setAttribute('aria-expanded', 'true');
-                } else {
-                    panel.classList.remove('show');
-                    panel.setAttribute('aria-hidden', 'true');
-                    btn.textContent = '☰';
-                    btn.setAttribute('aria-expanded', 'false');
-                }
-            }
-
-            document.addEventListener('DOMContentLoaded', function () {
-                initMap();
-                positionDropdown();
-                window.addEventListener('resize', positionDropdown);
-
-                document.getElementById('menuBtn').addEventListener('click', function () {
-                    toggleDropdown();
-                });
-                document.getElementById('dropdownClose').addEventListener('click', function () {
-                    toggleDropdown(false);
-                });
-
-                document.getElementById('applyFiltersBtn').addEventListener('click', function () {
-                    applyFiltersAndClose();
-                });
-                document.getElementById('clearFiltersBtn').addEventListener('click', function () {
-                    clearFilters();
-                });
-
-                document.getElementById('topSearch').addEventListener('input', function () {
-                    document.getElementById('clearSearch').style.display = this.value ? 'block' : 'none';
-                    document.getElementById('searchText').value = this.value;
-                });
-                document.getElementById('topSearch').addEventListener('keypress', function (e) {
-                    if (e.key === 'Enter')
-                        applyFiltersAndClose();
-                });
-                document.getElementById('clearSearch').addEventListener('click', function () {
-                    document.getElementById('topSearch').value = '';
-                    document.getElementById('searchText').value = '';
-                    this.style.display = 'none';
-                    clearFilters();
-                });
-
-                document.getElementById('closeInfo').addEventListener('click', function () {
-                    hideInfoPanel();
-                });
-                document.getElementById('locateBtn').addEventListener('click', locateUser);
-
-                // Back Button Event Listener - ADD THIS
-                document.getElementById('backBtn').addEventListener('click', function () {
-                    goBack();
-                });
-
-                // close dropdown on escape
-                document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape')
-                        toggleDropdown(false);
-                });
-
-                // initial locate (non-blocking)
-                try {
-                    locateUser();
-                } catch (e) {
-                }
-            });
-
-            // Back Button Function
-            function goBack() {
-                console.log('Back button clicked'); // Debug log
-                // Check if there's history to go back to
-                if (window.history.length > 1) {
-                    window.history.back();
-                } else {
-                    // Fallback if no history (e.g., direct access to map)
-                    window.location.href = '${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp';
-                }
-            }
-
-            function applyFiltersAndClose() {
-                const searchText = document.getElementById('searchText').value;
-                const connectorType = document.getElementById('connectorType').value;
-                const status = document.getElementById('statusFilter').value;
-                const chargingSpeed = document.getElementById('chargingSpeed').value;
-                const minPrice = document.getElementById('minPrice').value;
-                const maxPrice = document.getElementById('maxPrice').value;
-                let params = [];
-                if (searchText)
-                    params.push('search=' + encodeURIComponent(searchText));
-                if (connectorType !== 'all')
-                    params.push('connectorType=' + encodeURIComponent(connectorType));
-                if (status !== 'all')
-                    params.push('status=' + encodeURIComponent(status));
-                if (chargingSpeed !== 'all')
-                    params.push('chargingSpeed=' + encodeURIComponent(chargingSpeed));
-                if (minPrice)
-                    params.push('minPrice=' + encodeURIComponent(minPrice));
-                if (maxPrice)
-                    params.push('maxPrice=' + encodeURIComponent(maxPrice));
-                const qs = params.length > 0 ? '?' + params.join('&') : '';
-                loadStations(qs);
-                toggleDropdown(false);
-            }
-
-            function clearFilters() {
-                document.getElementById('searchText').value = '';
-                document.getElementById('topSearch').value = '';
-                document.getElementById('connectorType').value = 'all';
-                document.getElementById('statusFilter').value = 'all';
-                document.getElementById('chargingSpeed').value = 'all';
-                document.getElementById('minPrice').value = '';
-                document.getElementById('maxPrice').value = '';
-                loadStations();
-            }
-
-            // Booking functions
-            function getStatusColor(status) {
-                switch(status) {
-                    case 'Available': return '#198754';
-                    case 'Booking': return '#fd7e14';
-                    case 'Charging': return '#dc3545';
-                    case 'Unavailable': return '#6c757d';
-                    case 'Maintenance': return '#6f42c1';
-                    default: return '#198754';
-                }
-            }
-
-            function showBookingConfirmation(connectorId, stationName, poleName, connectorType, maxPowerKW, pricePerKWH) {
-                const now = new Date();
-                const endTime = new Date(now.getTime() + 30 * 60000); // 30 minutes later
-                
-                currentBookingData = {
-                    connectorId: connectorId,
-                    stationName: stationName,
-                    poleName: poleName,
-                    connectorType: connectorType,
-                    maxPowerKW: maxPowerKW,
-                    pricePerKWH: pricePerKWH
-                };
-                
-                const detailsHtml = 
-                    '<div class="booking-detail"><span class="booking-detail-label">Station:</span><span class="booking-detail-value">' + stationName + '</span></div>' +
-                    '<div class="booking-detail"><span class="booking-detail-label">Pole:</span><span class="booking-detail-value">' + poleName + '</span></div>' +
-                    '<div class="booking-detail"><span class="booking-detail-label">Connector:</span><span class="booking-detail-value">' + connectorType + '</span></div>' +
-                    '<div class="booking-detail"><span class="booking-detail-label">Power:</span><span class="booking-detail-value">' + maxPowerKW + ' kW</span></div>' +
-                    '<div class="booking-detail"><span class="booking-detail-label">Price:</span><span class="booking-detail-value">' + pricePerKWH + ' VND/kWh</span></div>' +
-                    '<div class="booking-detail"><span class="booking-detail-label">Booking Time:</span><span class="booking-detail-value">' + formatTime(now) + ' - ' + formatTime(endTime) + '</span></div>';
-                
-                document.getElementById('bookingDetails').innerHTML = detailsHtml;
-                document.getElementById('bookingModal').classList.add('show');
-            }
-
-            function closeBookingModal() {
-                document.getElementById('bookingModal').classList.remove('show');
-                currentBookingData = null;
-            }
-
-            function confirmBooking() {
-                if (!currentBookingData) return;
-                
-                fetch('BookingController', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: 'action=create&connectorId=' + encodeURIComponent(currentBookingData.connectorId)
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('Booking confirmed successfully! Booking fee of 15,000 VND has been deducted from your wallet.');
-                        closeBookingModal();
-                        loadStations(); // Refresh station data
-                    } else {
-                        alert('Booking failed: ' + data.message);
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    alert('An error occurred while processing your booking.');
-                });
-            }
-
-            function checkAndCancelBooking(connectorId) {
-                fetch('BookingController?action=checkUserBooking&connectorId=' + encodeURIComponent(connectorId))
-                .then(response => response.json())
-                .then(booking => {
-                    if (booking && booking.bookingId) {
-                        const confirmCancel = confirm('You have an active booking for this connector. Do you want to cancel it? Your booking fee will be lost.');
-                        if (confirmCancel) {
-                            cancelBooking(booking.bookingId);
+                        function hideInfoPanel() {
+                            document.getElementById('infoPanel').classList.remove('show');
+                            document.getElementById('infoPanel').setAttribute('aria-hidden', 'true');
+                            document.body.classList.remove('info-open');
                         }
-                    } else {
-                        alert('This connector is booked by another user.');
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    alert('An error occurred while checking your booking.');
-                });
-            }
 
-            function cancelBooking(bookingId) {
-                fetch('BookingController', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: 'action=cancel&bookingId=' + encodeURIComponent(bookingId)
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('Booking cancelled successfully!');
-                        loadStations(); // Refresh station data
-                    } else {
-                        alert('Cancellation failed: ' + data.message);
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    alert('An error occurred while cancelling your booking.');
-                });
-            }
+                        function getDirections(lat, lng) {
+                            window.open('https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng, '_blank');
+                        }
 
-            function checkBookingOwnership(connectorId) {
-                fetch('BookingController?action=checkUserBooking&connectorId=' + encodeURIComponent(connectorId))
-                .then(response => response.json())
-                .then(booking => {
-                    const cancelBtn = document.getElementById('btn-' + connectorId);
-                    const bookedBtn = cancelBtn ? cancelBtn.nextElementSibling : null;
-                    
-                    if (booking && booking.bookingId) {
-                        // User owns this booking - show cancel button
-                        if (cancelBtn) {
-                            cancelBtn.style.display = 'inline-block';
-                            cancelBtn.textContent = 'Cancel Booking';
+                        function locateUser() {
+                            if (navigator.geolocation) {
+                                navigator.geolocation.getCurrentPosition(function (pos) {
+                                    const lat = pos.coords.latitude, lng = pos.coords.longitude;
+                                    if (userMarker)
+                                        map.removeLayer(userMarker);
+                                    userMarker = L.circleMarker([lat, lng], {radius: 9, fillColor: varColor('--bs-green'), color: '#fff', weight: 3, fillOpacity: 1}).addTo(map).bindPopup('You are here');
+                                    map.setView([lat, lng], 15);
+                                }, function (err) {
+                                    console.warn(err);
+                                });
+                            }
                         }
-                        if (bookedBtn) {
-                            bookedBtn.style.display = 'none';
-                        }
-                    } else {
-                        // User doesn't own this booking - show disabled booked button
-                        if (cancelBtn) {
-                            cancelBtn.style.display = 'none';
-                        }
-                        if (bookedBtn) {
-                            bookedBtn.style.display = 'inline-block';
-                            bookedBtn.textContent = 'Booked by Another User';
-                        }
-                    }
-                })
-                .catch(error => {
-                    console.error('Error checking booking ownership:', error);
-                    // On error, hide cancel button and show disabled booked button
-                    const cancelBtn = document.getElementById('btn-' + connectorId);
-                    const bookedBtn = cancelBtn ? cancelBtn.nextElementSibling : null;
-                    if (cancelBtn) cancelBtn.style.display = 'none';
-                    if (bookedBtn) bookedBtn.style.display = 'inline-block';
-                });
-            }
 
-            function formatTime(date) {
-                return date.toLocaleTimeString('en-US', { 
-                    hour: '2-digit', 
-                    minute: '2-digit', 
-                    hour12: false 
-                });
-            }
+                        // helper because CSS variable not directly usable in JS easily
+                        function varColor(name) {
+                            return getComputedStyle(document.documentElement).getPropertyValue(name) || '#198754';
+                        }
+
+                        // dropdown position logic: place panel right under search bar and align left with menu button + small offset
+                        function positionDropdown() {
+                            const bar = document.getElementById('topSearchBar');
+                            const panel = document.getElementById('dropdownPanel');
+                            if (!bar || !panel)
+                                return;
+                            const rect = bar.getBoundingClientRect();
+                            // we want dropdown to sit under search, aligned to the left edge of menuBtn + small offset
+                            const desiredLeft = rect.left - 60; // shift so panel sits roughly under menu button area on left
+                            const left = Math.max(10, desiredLeft);
+                            panel.style.left = left + 'px';
+                            // set top to just below the search bar
+                            panel.style.top = (rect.bottom + 8) + 'px';
+                            // set width to var panel width but ensure not off-screen
+                            const vw = window.innerWidth;
+                            const computedWidth = Math.min(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--panel-width')) || 360, vw - left - 20);
+                            panel.style.width = computedWidth + 'px';
+                        }
+
+                        function toggleDropdown(show) {
+                            const panel = document.getElementById('dropdownPanel');
+                            const btn = document.getElementById('menuBtn');
+                            if (typeof show === 'undefined')
+                                show = !panel.classList.contains('show');
+                            if (show) {
+                                positionDropdown();
+                                panel.classList.add('show');
+                                panel.setAttribute('aria-hidden', 'false');
+                                btn.textContent = '✕';
+                                btn.setAttribute('aria-expanded', 'true');
+                            } else {
+                                panel.classList.remove('show');
+                                panel.setAttribute('aria-hidden', 'true');
+                                btn.textContent = '☰';
+                                btn.setAttribute('aria-expanded', 'false');
+                            }
+                        }
+
+                        document.addEventListener('DOMContentLoaded', function () {
+                            initMap();
+                            positionDropdown();
+                            window.addEventListener('resize', positionDropdown);
+
+                            document.getElementById('menuBtn').addEventListener('click', function () {
+                                toggleDropdown();
+                            });
+                            document.getElementById('dropdownClose').addEventListener('click', function () {
+                                toggleDropdown(false);
+                            });
+
+                            document.getElementById('applyFiltersBtn').addEventListener('click', function () {
+                                applyFiltersAndClose();
+                            });
+                            document.getElementById('clearFiltersBtn').addEventListener('click', function () {
+                                clearFilters();
+                            });
+
+                            document.getElementById('topSearch').addEventListener('input', function () {
+                                document.getElementById('clearSearch').style.display = this.value ? 'block' : 'none';
+                                document.getElementById('searchText').value = this.value;
+                            });
+                            document.getElementById('topSearch').addEventListener('keypress', function (e) {
+                                if (e.key === 'Enter')
+                                    applyFiltersAndClose();
+                            });
+                            document.getElementById('clearSearch').addEventListener('click', function () {
+                                document.getElementById('topSearch').value = '';
+                                document.getElementById('searchText').value = '';
+                                this.style.display = 'none';
+                                clearFilters();
+                            });
+
+                            document.getElementById('closeInfo').addEventListener('click', function () {
+                                hideInfoPanel();
+                            });
+                            document.getElementById('locateBtn').addEventListener('click', locateUser);
+
+                            // Back Button Event Listener - ADD THIS
+                            document.getElementById('backBtn').addEventListener('click', function () {
+                                goBack();
+                            });
+
+                            // close dropdown on escape
+                            document.addEventListener('keydown', function (e) {
+                                if (e.key === 'Escape')
+                                    toggleDropdown(false);
+                            });
+
+                            // initial locate (non-blocking)
+                            try {
+                                locateUser();
+                            } catch (e) {
+                            }
+                        });
+
+                        // Back Button Function
+                        function goBack() {
+                            console.log('Back button clicked'); // Debug log
+                            // Check if there's history to go back to
+                            if (window.history.length > 1) {
+                                window.history.back();
+                            } else {
+                                // Fallback if no history (e.g., direct access to map)
+                                window.location.href = '${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp';
+                            }
+                        }
+
+                        function applyFiltersAndClose() {
+                            const searchText = document.getElementById('searchText').value;
+                            const connectorType = document.getElementById('connectorType').value;
+                            const status = document.getElementById('statusFilter').value;
+                            const chargingSpeed = document.getElementById('chargingSpeed').value;
+                            const minPrice = document.getElementById('minPrice').value;
+                            const maxPrice = document.getElementById('maxPrice').value;
+                            let params = [];
+                            if (searchText)
+                                params.push('search=' + encodeURIComponent(searchText));
+                            if (connectorType !== 'all')
+                                params.push('connectorType=' + encodeURIComponent(connectorType));
+                            if (status !== 'all')
+                                params.push('status=' + encodeURIComponent(status));
+                            if (chargingSpeed !== 'all')
+                                params.push('chargingSpeed=' + encodeURIComponent(chargingSpeed));
+                            if (minPrice)
+                                params.push('minPrice=' + encodeURIComponent(minPrice));
+                            if (maxPrice)
+                                params.push('maxPrice=' + encodeURIComponent(maxPrice));
+                            const qs = params.length > 0 ? '?' + params.join('&') : '';
+                            loadStations(qs);
+                            toggleDropdown(false);
+                        }
+
+                        function clearFilters() {
+                            document.getElementById('searchText').value = '';
+                            document.getElementById('topSearch').value = '';
+                            document.getElementById('connectorType').value = 'all';
+                            document.getElementById('statusFilter').value = 'all';
+                            document.getElementById('chargingSpeed').value = 'all';
+                            document.getElementById('minPrice').value = '';
+                            document.getElementById('maxPrice').value = '';
+                            loadStations();
+                        }
+
+                        // Booking functions
+                        function getStatusColor(status) {
+                            switch (status) {
+                                case 'Available':
+                                    return '#198754';
+                                case 'Booking':
+                                    return '#fd7e14';
+                                case 'Charging':
+                                    return '#dc3545';
+                                case 'Unavailable':
+                                    return '#6c757d';
+                                case 'Maintenance':
+                                    return '#6f42c1';
+                                default:
+                                    return '#198754';
+                            }
+                        }
+
+                        function showBookingConfirmation(connectorId, stationName, poleName, connectorType, maxPowerKW, pricePerKWH) {
+                            // ✅ CHECK BOOKING LIMIT BEFORE SHOWING MODAL
+                            if (userBookingLimit.remaining <= 0) {
+                                alert('❌ You have reached your daily booking limit\n\n' +
+                                        'Limit: ' + userBookingLimit.limit + ' times per day\n' +
+                                        'Used: ' + userBookingLimit.used + ' times\n\n' +
+                                        'Please try again tomorrow.');
+                                return;
+                            }
+                            const now = new Date();
+                            const endTime = new Date(now.getTime() + 30 * 60000); // 30 minutes later
+
+                            currentBookingData = {
+                                connectorId: connectorId,
+                                stationName: stationName,
+                                poleName: poleName,
+                                connectorType: connectorType,
+                                maxPowerKW: maxPowerKW,
+                                pricePerKWH: pricePerKWH
+                            };
+
+                            const detailsHtml =
+                                    '<div class="booking-detail"><span class="booking-detail-label">Station:</span><span class="booking-detail-value">' + stationName + '</span></div>' +
+                                    '<div class="booking-detail"><span class="booking-detail-label">Pole:</span><span class="booking-detail-value">' + poleName + '</span></div>' +
+                                    '<div class="booking-detail"><span class="booking-detail-label">Connector:</span><span class="booking-detail-value">' + connectorType + '</span></div>' +
+                                    '<div class="booking-detail"><span class="booking-detail-label">Power:</span><span class="booking-detail-value">' + maxPowerKW + ' kW</span></div>' +
+                                    '<div class="booking-detail"><span class="booking-detail-label">Price:</span><span class="booking-detail-value">' + pricePerKWH + ' VND/kWh</span></div>' +
+                                    '<div class="booking-detail"><span class="booking-detail-label">Booking Time:</span><span class="booking-detail-value">' + formatTime(now) + ' - ' + formatTime(endTime) + '</span></div>';
+
+                            document.getElementById('bookingDetails').innerHTML = detailsHtml;
+                            document.getElementById('bookingModal').classList.add('show');
+                        }
+
+                        function closeBookingModal() {
+                            document.getElementById('bookingModal').classList.remove('show');
+                            currentBookingData = null;
+                        }
+
+                        function confirmBooking() {
+                            if (!currentBookingData)
+                                return;
+                            const connectorId = currentBookingData.connectorId;
+                            fetch('BookingController', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded',
+                                },
+                                body: 'action=create&connectorId=' + encodeURIComponent(currentBookingData.connectorId)
+                            })
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            alert('Booking confirmed successfully! Booking fee of 15,000 VND has been deducted from your wallet. \n' +
+                                                    'Remaining Bookings: ' + (userBookingLimit.remaining - 1) + '/' + userBookingLimit.limit);
+                                            closeBookingModal();
+                                            // ✅ Update booking limit immediately
+                                            loadUserBookingLimit();
+
+                                            // ✅ Update UI for the specific connector immediately
+                                            updateConnectorUIAfterBooking(connectorId);
+
+                                            // ✅ Refresh all markers to get latest data from server
+                                            loadStations();
+                                        } else {
+                                            alert('Booking failed: ' + data.message);
+                                        }
+                                    })
+                                    .catch(error => {
+                                        console.error('Error:', error);
+                                        alert('An error occurred while processing your booking.');
+                                    });
+                        }
+
+
+                        /**
+                         * ✅ Update connector UI immediately after successful booking
+                         */
+                        function updateConnectorUIAfterBooking(connectorId) {
+                            // ✅ VALIDATE connectorId
+                            if (!connectorId) {
+                                console.error('[ERROR] connectorId is null or undefined in updateConnectorUIAfterBooking');
+                                return;
+                            }
+                            // Find the connector in the info panel
+                            const connectorElements = document.querySelectorAll('[data-connector-id]');
+
+                            connectorElements.forEach(element => {
+                                if (element.getAttribute('data-connector-id') === connectorId) {
+                                    // Update status badge
+                                    const statusBadge = element.querySelector('.status-badge');
+                                    if (statusBadge) {
+                                        statusBadge.textContent = 'Booking';
+                                        statusBadge.style.background = '#fd7e14'; // Orange for booking
+                                    }
+
+                                    // Replace "Book Now" button with "Cancel Booking" button
+                                    const bookButton = element.querySelector('.book-btn');
+                                    if (bookButton) {
+                                        bookButton.outerHTML = '<button class="cancel-btn" onclick="checkAndCancelBooking(\'' + connectorId + '\')">Cancel Booking</button>';
+                                    }
+                                }
+                            });
+
+                            console.log('[DEBUG] Connector UI updated for:', connectorId);
+                        }
+
+
+                        /**
+                         * ✅ Check and cancel booking with connector ID passed
+                         */
+                        function checkAndCancelBooking(connectorId) {
+                            fetch('BookingController?action=checkUserBooking&connectorId=' + encodeURIComponent(connectorId))
+                                    .then(response => response.json())
+                                    .then(booking => {
+                                        if (booking && booking.bookingId) {
+                                            const confirmCancel = confirm('You have an active booking for this connector.\n\nDo you want to cancel it?\n\n⚠️ Your booking fee (15,000 VND) will NOT be refunded.');
+                                            if (confirmCancel) {
+                                                cancelBooking(booking.bookingId, connectorId); // ✅ Pass connectorId
+                                            }
+                                        } else {
+                                            alert('This connector is booked by another user.');
+                                        }
+                                    })
+                                    .catch(error => {
+                                        console.error('Error:', error);
+                                        alert('An error occurred while checking your booking.');
+                                    });
+                        }
+
+
+                        /**
+                         * ✅ Cancel booking and update UI immediately
+                         */
+                        function cancelBooking(bookingId, connectorId) {
+                            // ✅ VALIDATE parameters
+                            if (!bookingId || !connectorId) {
+                                console.error('[ERROR] Missing bookingId or connectorId in cancelBooking');
+                                alert('❌ Invalid booking data.');
+                                return;
+                            }
+                            fetch('BookingController', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded',
+                                },
+                                body: 'action=cancel&bookingId=' + encodeURIComponent(bookingId)
+                            })
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            alert('Booking cancelled successfully!\n\nNote: Booking fee is non-refundable.');
+
+                                            // ✅ Update booking limit immediately
+                                            loadUserBookingLimit();
+
+                                            // ✅ Update UI for the specific connector immediately
+                                            updateConnectorUIAfterCancellation(connectorId);
+
+                                            // ✅ Refresh all markers to get latest data from server
+                                            loadStations();
+                                        } else {
+                                            alert('❌ Cancellation failed: ' + data.message);
+                                        }
+                                    })
+                                    .catch(error => {
+                                        console.error('Error:', error);
+                                        alert('An error occurred while cancelling your booking.');
+                                    });
+                        }
+
+
+                        /**
+                         * ✅ Update connector UI immediately after cancellation
+                         */
+                        function updateConnectorUIAfterCancellation(connectorId) {
+                            // ✅ VALIDATE connectorId
+                            if (!connectorId) {
+                                console.error('[ERROR] connectorId is null or undefined in updateConnectorUIAfterCancellation');
+                                return;
+                            }
+                            // Find the connector in the info panel
+                            const connectorElements = document.querySelectorAll('[data-connector-id]');
+
+                            connectorElements.forEach(element => {
+                                if (element.getAttribute('data-connector-id') === connectorId) {
+                                    // Update status badge
+                                    const statusBadge = element.querySelector('.status-badge');
+                                    if (statusBadge) {
+                                        statusBadge.textContent = 'Available';
+                                        statusBadge.style.background = '#198754'; // Green for available
+                                    }
+
+                                    // Replace "Cancel Booking" button with "Book Now" button
+                                    const cancelButton = element.querySelector('.cancel-btn');
+                                    if (cancelButton) {
+                                        const stationName = currentBookingData ? currentBookingData.stationName : 'Station';
+                                        const poleName = currentBookingData ? currentBookingData.poleName : 'N/A';
+                                        const connectorType = currentBookingData ? currentBookingData.connectorType : 'Unknown';
+                                        const maxPowerKW = currentBookingData ? currentBookingData.maxPowerKW : 0;
+                                        const pricePerKWH = currentBookingData ? currentBookingData.pricePerKWH : 0;
+
+                                        cancelButton.outerHTML = '<button class="book-btn" onclick="showBookingConfirmation(\'' + connectorId + '\', \'' + stationName + '\', \'' + poleName + '\', \'' + connectorType + '\', ' + maxPowerKW + ', ' + pricePerKWH + ')">Book Now</button>';
+                                    }
+                                }
+                            });
+
+                            console.log('[DEBUG] Connector UI updated after cancellation for:', connectorId);
+                        }
+                        function checkBookingOwnership(connectorId) {
+                            fetch('BookingController?action=checkUserBooking&connectorId=' + encodeURIComponent(connectorId))
+                                    .then(response => response.json())
+                                    .then(booking => {
+                                        const cancelBtn = document.getElementById('btn-' + connectorId);
+                                        const bookedBtn = cancelBtn ? cancelBtn.nextElementSibling : null;
+
+                                        if (booking && booking.bookingId) {
+                                            // User owns this booking - show cancel button
+                                            if (cancelBtn) {
+                                                cancelBtn.style.display = 'inline-block';
+                                                cancelBtn.textContent = 'Cancel Booking';
+                                            }
+                                            if (bookedBtn) {
+                                                bookedBtn.style.display = 'none';
+                                            }
+                                        } else {
+                                            // User doesn't own this booking - show disabled booked button
+                                            if (cancelBtn) {
+                                                cancelBtn.style.display = 'none';
+                                            }
+                                            if (bookedBtn) {
+                                                bookedBtn.style.display = 'inline-block';
+                                                bookedBtn.textContent = 'Booked by Another User';
+                                            }
+                                        }
+                                    })
+                                    .catch(error => {
+                                        console.error('Error checking booking ownership:', error);
+                                        // On error, hide cancel button and show disabled booked button
+                                        const cancelBtn = document.getElementById('btn-' + connectorId);
+                                        const bookedBtn = cancelBtn ? cancelBtn.nextElementSibling : null;
+                                        if (cancelBtn)
+                                            cancelBtn.style.display = 'none';
+                                        if (bookedBtn)
+                                            bookedBtn.style.display = 'inline-block';
+                                    });
+                        }
+
+                        function formatTime(date) {
+                            return date.toLocaleTimeString('en-US', {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                hour12: false
+                            });
+                        }
+                        /**
+                         * ✅ Load user's remaining bookings
+                         */
+                        function loadUserBookingLimit() {
+                            fetch('BookingController?action=getRemainingBookings')
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            userBookingLimit = {
+                                                remaining: data.remaining,
+                                                limit: data.limit,
+                                                used: data.used
+                                            };
+                                            updateBookingLimitDisplay();
+
+                                            console.log('[DEBUG] Booking limit loaded:', userBookingLimit);
+                                        } else {
+                                            console.error('Failed to load booking limit:', data.message);
+                                        }
+                                    })
+                                    .catch(error => {
+                                        console.error('Error loading booking limit:', error);
+                                    });
+                        }
+                        function goToBookingHistory() {
+                            console.log('[DEBUG] Navigating to booking history...');
+                            window.location.href = '${pageContext.request.contextPath}/ViewBookingHistoryController';
+                        }
+
+                        /**
+                         * ✅ Update booking limit display
+                         */
+                        function updateBookingLimitDisplay() {
+                            const indicator = document.getElementById('bookingLimitIndicator');
+                            const badge = document.getElementById('bookingLimitBadge');
+
+                            if (!indicator || !badge)
+                                return;
+
+                            const remaining = userBookingLimit.remaining;
+                            const limit = userBookingLimit.limit;
+                            const used = userBookingLimit.used;
+
+                            badge.textContent = remaining + '/' + limit;
+
+                            // Update title with more info
+                            indicator.title = `You have ${remaining} booking(s) remaining today. Used: ${used}/${limit}. Click to view history.`;
+
+                            // Change color based on remaining bookings
+                            indicator.classList.remove('low', 'zero');
+                            if (remaining === 0) {
+                                indicator.classList.add('zero');
+                            } else if (remaining === 1) {
+                                indicator.classList.add('low');
+                            }
+                        }
+
 
         </script>
     </body>
