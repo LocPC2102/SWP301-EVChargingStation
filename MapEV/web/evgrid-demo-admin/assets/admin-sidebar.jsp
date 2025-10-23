@@ -1,13 +1,8 @@
 <%-- File: /evgrid-demo-admin/assets/admin-sidebar.jsp --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
 <style>
-    .sidebar {
-        width: 256px;
-        background: white;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        flex-shrink: 0; /* Prevent sidebar from shrinking */
-    }
     .sidebar-content {
         padding: 24px;
     }
@@ -17,24 +12,11 @@
     .nav-menu {
         display: flex; flex-direction: column; gap: 4px; padding: 0; list-style: none; margin: 0;
     }
-    .nav-item a {
-        display: flex; align-items: center; gap: 12px;
-        padding: 12px; border-radius: 8px;
-        background: transparent; color: #374151;
-        cursor: pointer; text-decoration: none;
-        font-size: 14px; font-weight: 500;
-        transition: all 0.2s;
-    }
-    .nav-item a:hover {
-        background: #f3f4f6; /* Light gray on hover */
-    }
-    .nav-item.active a {
-        background: #111827; /* Dark background when active */
-        color: white;
-    }
+
     .nav-icon {
         width: 20px; height: 20px; flex-shrink: 0;
     }
+    
 </style>
 
 <div class="sidebar">
@@ -50,18 +32,26 @@
                     <fmt:message key="sidebar.dashboard" />
                 </a>
             </li>
-            <li class="nav-item ${activePage == 'users' ? 'active' : ''}">
-                <a href="${pageContext.request.contextPath}/MainController?action=manageUsers">
-                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    <fmt:message key="sidebar.manageUsers" />
-                </a>
-            </li>
             <li class="nav-item ${activePage == 'addStaff' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/MainController?action=showAddStaff">
                      <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
                     <fmt:message key="sidebar.addStaff" />
                 </a>
             </li>
+            <li class="nav-item ${activePage == 'stations' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/MainController?action=manageStations">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <fmt:message key="sidebar.station" />
+                </a>
+            </li>
+
+            <li class="nav-item ${activePage == 'users' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/MainController?action=manageUsers">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <fmt:message key="sidebar.manageUsers" />
+                </a>
+            </li>
+            
             <li class="nav-item ${activePage == 'staff' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/MainController?action=manageStaff">
                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -74,10 +64,6 @@
                     <fmt:message key="sidebar.manageIncidents" />
                 </a>
             </li>
-            
-            
-            
-            
             <li class="nav-item ${activePage == 'settings' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/MainController?action=viewSettings">
                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>

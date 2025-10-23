@@ -1,7 +1,7 @@
 package controllers;
 
-import dao.AdminDAO; // Import AdminDAO
-// import dao.UserDAO; // You might not need UserDAO here anymore for filtering/details
+import dao.AdminDAO;
+import dao.UserDAO; // Cần để lấy Statistics
 import dao.VehicleDAO;
 import dto.User;
 import dto.Vehicle;
@@ -13,14 +13,14 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.util.ArrayList;
-// import java.util.Base64; // Keep if you use it elsewhere, otherwise remove
 import java.util.List;
+import java.util.Map; // Cần để lấy Statistics
 
 @WebServlet("/UserAdminController")
 public class UserAdminController extends HttpServlet {
 
-    // private UserDAO userDAO = new UserDAO(); // Remove or comment out if not needed
-    private AdminDAO adminDAO = new AdminDAO(); // Use AdminDAO
+    private UserDAO userDAO = new UserDAO(); // Dùng cho statistics
+    private AdminDAO adminDAO = new AdminDAO(); // Dùng cho data chính
     private VehicleDAO vehicleDAO = new VehicleDAO();
 
     @Override
@@ -30,34 +30,58 @@ public class UserAdminController extends HttpServlet {
             action = "manageUsers";
         }
 
+        // --- ĐỌC CÁC THAM SỐ FILTER MỚI ---
         String statusFilter = request.getParameter("statusFilter");
-        String searchTerm = request.getParameter("searchTerm");
+        String searchName = request.getParameter("searchName");
+        String searchEmail = request.getParameter("searchEmail");
+        String searchPhone = request.getParameter("searchPhone");
+
+        // Đảm bảo giá trị không bị null
         if (statusFilter == null) statusFilter = "";
-        if (searchTerm == null) searchTerm = "";
+        if (searchName == null) searchName = "";
+        if (searchEmail == null) searchEmail = "";
+        if (searchPhone == null) searchPhone = "";
+        // --- KẾT THÚC ĐỌC THAM SỐ ---
 
         try {
-            // --- MODIFIED: Use adminDAO for filtering ---
-            List<User> filteredUsers = adminDAO.getFilteredUsers(statusFilter, searchTerm);
+            // --- MODIFIED: Gọi hàm DAO mới với các tham số chi tiết ---
+            List<User> filteredUsers = adminDAO.getFilteredUsers(statusFilter, searchName, searchEmail, searchPhone);
             request.setAttribute("users", filteredUsers);
             // --- End MODIFIED ---
 
+            // --- GỬI TRẢ LẠI TẤT CẢ FILTER VỀ JSP ---
             request.setAttribute("currentStatusFilter", statusFilter);
-            request.setAttribute("currentSearchTerm", searchTerm);
+            request.setAttribute("currentSearchName", searchName);
+            request.setAttribute("currentSearchEmail", searchEmail);
+            request.setAttribute("currentSearchPhone", searchPhone);
+            // --- KẾT THÚC GỬI TRẢ ---
+
+            // --- LẤY THỐNG KÊ (Giữ nguyên) ---
+            try {
+                Map<String, Integer> stats = userDAO.getUserStatistics();
+                request.setAttribute("totalDrivers", stats.get("totalDrivers"));
+                request.setAttribute("pendingDrivers", stats.get("pendingDrivers"));
+                request.setAttribute("activeDrivers", stats.get("activeDrivers"));
+                request.setAttribute("todaySignups", stats.get("todaySignups"));
+            } catch (Exception e) {
+                log("Lỗi khi tải thống kê user: " + e.getMessage(), e);
+                request.setAttribute("totalDrivers", 0);
+                request.setAttribute("pendingDrivers", 0);
+                request.setAttribute("activeDrivers", 0);
+                request.setAttribute("todaySignups", 0);
+            }
+            // --- KẾT THÚC LẤY THỐNG KÊ ---
 
             if ("viewUserDetail".equalsIgnoreCase(action)) {
                 String userId = request.getParameter("userId");
                 if (userId != null && !userId.isEmpty()) {
-                    // --- MODIFIED: Use adminDAO for getting details ---
-                    User detailedUser = adminDAO.getUserById(userId); // Use AdminDAO here too
-                    // --- End MODIFIED ---
-
+                    User detailedUser = adminDAO.getUserById(userId); 
                     List<Vehicle> userVehicles = vehicleDAO.getVehiclesByUserId(userId);
 
                     request.setAttribute("detailedUser", detailedUser);
                     request.setAttribute("userVehicles", userVehicles);
 
                     if (detailedUser != null) {
-                        // Ensure adminDAO.getUserById fetches CccdFront/Back
                         boolean hasFront = (detailedUser.getCccdFront() != null && detailedUser.getCccdFront().length > 0);
                         boolean hasBack = (detailedUser.getCccdBack() != null && detailedUser.getCccdBack().length > 0);
                         request.setAttribute("hasCccdFront", hasFront);
@@ -85,17 +109,22 @@ public class UserAdminController extends HttpServlet {
         String action = request.getParameter("action");
         System.out.println("UserAdminController POST - Action: " + action);
 
+        // --- ĐỌC LẠI FILTER KHI POST ---
         String statusFilter = request.getParameter("statusFilter");
-        String searchTerm = request.getParameter("searchTerm");
+        String searchName = request.getParameter("searchName");
+        String searchEmail = request.getParameter("searchEmail");
+        String searchPhone = request.getParameter("searchPhone");
         if (statusFilter == null) statusFilter = "";
-        if (searchTerm == null) searchTerm = "";
+        if (searchName == null) searchName = "";
+        if (searchEmail == null) searchEmail = "";
+        if (searchPhone == null) searchPhone = "";
+        // --- KẾT THÚC ĐỌC FILTER ---
 
         try {
             boolean success = false;
             String successMessage = "";
             String errorMessage = "";
 
-            // AdminDAO is already used for update/delete, no change needed here
             if ("updateUser".equals(action)) {
                 String userId = request.getParameter("userId");
                 String fullName = request.getParameter("fullName");
@@ -114,17 +143,18 @@ public class UserAdminController extends HttpServlet {
                  else errorMessage = "Failed to delete user.";
             }
 
-            // --- REFRESH AFTER POST using AdminDAO ---
             if (!successMessage.isEmpty()) request.setAttribute("SUCCESS", successMessage);
             if (!errorMessage.isEmpty()) request.setAttribute("error", errorMessage);
 
-            // --- MODIFIED: Reload using adminDAO ---
-            List<User> users = adminDAO.getFilteredUsers(statusFilter, searchTerm);
+            // --- MODIFIED: Tải lại danh sách dùng hàm DAO mới ---
+            List<User> users = adminDAO.getFilteredUsers(statusFilter, searchName, searchEmail, searchPhone);
             request.setAttribute("users", users);
             // --- End MODIFIED ---
 
             request.setAttribute("currentStatusFilter", statusFilter);
-            request.setAttribute("currentSearchTerm", searchTerm);
+            request.setAttribute("currentSearchName", searchName);
+            request.setAttribute("currentSearchEmail", searchEmail);
+            request.setAttribute("currentSearchPhone", searchPhone);
 
             request.setAttribute("view", "/evgrid-demo-admin/assets/users.jsp");
             request.setAttribute("activePage", "users");
@@ -135,10 +165,9 @@ public class UserAdminController extends HttpServlet {
             e.printStackTrace();
             request.setAttribute("error", "Error processing request: " + e.getMessage());
             try {
-                // --- MODIFIED: Fallback using adminDAO ---
-                List<User> users = adminDAO.getFilteredUsers("", ""); // Fallback on error
+                // --- MODIFIED: Fallback ---
+                List<User> users = adminDAO.getFilteredUsers("", "", "", ""); // Fallback
                 request.setAttribute("users", users);
-                 // --- End MODIFIED ---
             } catch (Exception ex) {
                 log("Error loading users after POST error: " + ex.getMessage());
             }

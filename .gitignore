@@ -1,5 +1,10 @@
 /MapEV/nbproject/private/
 /MapEV/build/
 /MapEV/dist/
-/MapEV_1/nbproject/private/
-/MapEV_1/build/
+/MapEV/nbproject/genfiles.properties
+/MapEV/nbproject/build-impl.xml
+nbproject/genfiles.properties
+nbproject/build-impl.xml
+nbproject/private/
+build/
+dist/
