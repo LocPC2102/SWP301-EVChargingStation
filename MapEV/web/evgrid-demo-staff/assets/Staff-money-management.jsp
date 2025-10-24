@@ -12,7 +12,6 @@
 %>
 <!DOCTYPE html>
 <html>
-<<<<<<< HEAD
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,7 +51,7 @@
         .page-header-top {
             background: transparent;
             padding: 0;
-            margin-bottom: 24px;
+            margin-bottom: 16px; /* Giảm margin-bottom để nhất quán */
         }
         
         .page-header-left {
@@ -394,24 +393,19 @@
 </head>
 <body>
     <div class="app-container">
-        <!-- Sidebar -->
         <jsp:include page="staff-sidebar.jsp" />
         
-        <!-- Main Content -->
         <div class="main-content">
             <div class="money-container">
-                <!-- Page Header with Breadcrumb -->
                 <div class="page-header-top">
                     <div class="page-header-left">
-                        <p class="page-breadcrumb">Pages / Money Management</p>
+                        <p class="page-breadcrumb">Staff / Cash Topup</p>
                         <h1 class="page-title-main">Cash Topup Management</h1>
                     </div>
                 </div>
                 
-                <!-- Page Separator -->
                 <div class="page-separator"></div>
 
-                <!-- Success/Error Messages -->
                 <c:if test="${not empty sessionScope.successMessage}">
                     <div class="alert alert-success">${sessionScope.successMessage}</div>
                     <c:remove var="successMessage" scope="session"/>
@@ -428,186 +422,177 @@
                 </c:if>
 
 
-                    <!-- Statistics -->
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-label">Number of Top-ups Today</div>
-                            <div class="stat-value">${todayTopupCount != null ? todayTopupCount : 0}</div>
-                        </div>
-
-                        <div class="stat-card">
-                            <div class="stat-label">Today’s Total Top-ups</div>
-                            <div class="stat-value">
-                                <fmt:formatNumber value="${todayTotalAmount != null ? todayTotalAmount : 0}" 
-                                                  pattern="#,##0" /> VND
-                            </div>
-                        </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Number of Top-ups Today</div>
+                        <div class="stat-value">${todayTopupCount != null ? todayTopupCount : 0}</div>
                     </div>
 
-                    <!-- Topup Form -->
-                    <div class="topup-section">
-                        <h2 class="section-title">Cash Top-up</h2>
-
-                        <!-- Find User Form -->
-                        <form action="${pageContext.request.contextPath}/CashTopupController" method="POST">
-                            <input type="hidden" name="action" value="findUser">
-
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label class="form-label">CCCD Number<span style="color: red;">*</span></label>
-                                    <div style="display: flex; gap: 12px;">
-                                        <input type="text" name="cccd" class="form-input" 
-                                               placeholder="Enter CCCD number" required 
-                                               value="${sessionScope.foundUser != null ? sessionScope.foundUser.cccd : ''}">
-                                        <button type="submit" class="btn btn-secondary">Search</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-
-                        <!-- User Info & Topup Form (shown when user is found) -->
-                        <c:if test="${not empty sessionScope.foundUser}">
-                            <div class="user-info-card">
-                                <h3 style="margin-bottom: 16px; font-size: 16px; font-weight: 600;">User Details</h3>
-                                <div class="user-info-grid">
-                                    <div class="info-item">
-                                        <span class="info-label">Full Name</span>
-                                        <span class="info-value">${sessionScope.foundUser.fullName}</span>
-                                    </div>
-                                    <div class="info-item">
-                                        <span class="info-label">Email</span>
-                                        <span class="info-value">${sessionScope.foundUser.email}</span>
-                                    </div>
-                                    <div class="info-item">
-                                        <span class="info-label">Phone Number</span>
-                                        <span class="info-value">${sessionScope.foundUser.phoneNumber}</span>
-                                    </div>
-                                    <div class="info-item">
-                                        <span class="info-label">Current Balance</span>
-                                        <span class="info-value" style="color: #10B981;">
-                                            <fmt:formatNumber value="${sessionScope.foundUser.walletBalance}" pattern="#,##0" /> VND
-                                        </span>
-                                    </div>
-                                    <div class="info-item">
-                                        <span class="info-label">Account Status</span>
-                                        <span class="info-value">
-                                            <c:choose>
-                                                <c:when test="${sessionScope.foundUser.status == 'Active'}">
-                                                    <span class="status-badge status-active">Active</span>
-                                                </c:when>
-                                                <c:when test="${sessionScope.foundUser.status == 'Pending'}">
-                                                    <span class="status-badge status-pending">Pending</span>
-                                                </c:when>
-                                                <c:otherwise>
-                                                    <span class="status-badge status-inactive">${sessionScope.foundUser.status}</span>
-                                                </c:otherwise>
-                                            </c:choose>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Check if user status is Pending -->
-                            <c:choose>
-                                <c:when test="${sessionScope.foundUser.status == 'Pending'}">
-                                    <!-- Pending Notice -->
-                                    <div class="pending-notice">
-                                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                                        </svg>
-                                        <div class="pending-notice-text">
-                                            <div class="pending-notice-title">The account is currently in a Pending status</div>
-                                            <div class="pending-notice-desc">
-                                                You cannot top up an account with a "Pending" status. 
-                                                Please contact the administrator to activate your account.
-                                            </div>
-                                        </div>
-                                    </div>
-                                </c:when>
-                                <c:when test="${sessionScope.foundUser.status != 'Active'}">
-                                    <!-- Inactive Notice -->
-                                    <div class="alert alert-error">
-                                        <strong>Inactive Account</strong><br>
-                                        You cannot top up an account with an "${sessionScope.foundUser.status}" status .
-                                    </div>
-                                </c:when>
-                                <c:otherwise>
-                                    <!-- Topup Form (Only show if Active) -->
-                                    <form action="${pageContext.request.contextPath}/CashTopupController" method="POST" 
-                                          onsubmit="return confirm('Confirm top-up for ${sessionScope.foundUser.fullName}?');">
-                                        <input type="hidden" name="action" value="processTopup">
-                                        <input type="hidden" name="userId" value="${sessionScope.foundUser.userId}">
-
-                                        <div class="form-grid">
-                                            <div class="form-group">
-                                                <label class="form-label">Top-up Amount (VND) <span style="color: red;">*</span></label>
-                                                <input type="number" name="amount" class="form-input" 
-                                                       placeholder="Enter Amount" min="1000" step="1000" required>
-                                            </div>
-
-                                            <div class="form-group">
-                                                <label class="form-label">Ghi chú</label>
-                                                <textarea name="note" class="form-input" rows="3" 
-                                                          placeholder="Additional Note (optional)"></textarea>
-                                            </div>
-                                        </div>
-
-                                        <div style="display: flex; gap: 12px; margin-top: 20px;">
-                                            <button type="submit" class="btn btn-primary"> Confirm Top-up</button>
-                                            <a href="${pageContext.request.contextPath}/CashTopupController" class="btn btn-secondary">Hủy</a>
-                                        </div>
-                                    </form>
-                                </c:otherwise>
-                            </c:choose>
-                        </c:if>
+                    <div class="stat-card">
+                        <div class="stat-label">Today’s Total Top-ups</div>
+                        <div class="stat-value">
+                            <fmt:formatNumber value="${todayTotalAmount != null ? todayTotalAmount : 0}" 
+                                              pattern="#,##0" /> VND
+                        </div>
                     </div>
+                </div>
 
-                    <!-- History -->
-                    <div class="topup-section">
-                        <h2 class="section-title">Today's Top-up History</h2>
+                <div class="topup-section">
+                    <h2 class="section-title">Cash Top-up</h2>
+
+                    <form action="${pageContext.request.contextPath}/CashTopupController" method="POST">
+                        <input type="hidden" name="action" value="findUser">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">CCCD Number<span style="color: red;">*</span></label>
+                                <div style="display: flex; gap: 12px;">
+                                    <input type="text" name="cccd" class="form-input" 
+                                           placeholder="Enter CCCD number" required 
+                                           value="${sessionScope.foundUser != null ? sessionScope.foundUser.cccd : ''}">
+                                    <button type="submit" class="btn btn-secondary">Search</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <c:if test="${not empty sessionScope.foundUser}">
+                        <div class="user-info-card">
+                            <h3 style="margin-bottom: 16px; font-size: 16px; font-weight: 600;">User Details</h3>
+                            <div class="user-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Full Name</span>
+                                    <span class="info-value">${sessionScope.foundUser.fullName}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Email</span>
+                                    <span class="info-value">${sessionScope.foundUser.email}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Phone Number</span>
+                                    <span class="info-value">${sessionScope.foundUser.phoneNumber}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Current Balance</span>
+                                    <span class="info-value" style="color: #10B981;">
+                                        <fmt:formatNumber value="${sessionScope.foundUser.walletBalance}" pattern="#,##0" /> VND
+                                    </span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Account Status</span>
+                                    <span class="info-value">
+                                        <c:choose>
+                                            <c:when test="${sessionScope.foundUser.status == 'Active'}">
+                                                <span class="status-badge status-active">Active</span>
+                                            </c:when>
+                                            <c:when test="${sessionScope.foundUser.status == 'Pending'}">
+                                                <span class="status-badge status-pending">Pending</span>
+                                            </c:when>
+                                            <c:otherwise>
+                                                <span class="status-badge status-inactive">${sessionScope.foundUser.status}</span>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
 
                         <c:choose>
-                            <c:when test="${empty topupHistory}">
-                                <p style="text-align: center; color: #6B7280; padding: 40px;">
-                                    No top-up transactions today
-                                </p>
+                            <c:when test="${sessionScope.foundUser.status == 'Pending'}">
+                                <div class="pending-notice">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                    </svg>
+                                    <div class="pending-notice-text">
+                                        <div class="pending-notice-title">The account is currently in a Pending status</div>
+                                        <div class="pending-notice-desc">
+                                            You cannot top up an account with a "Pending" status. 
+                                            Please contact the administrator to activate your account.
+                                        </div>
+                                    </div>
+                                </div>
+                            </c:when>
+                            <c:when test="${sessionScope.foundUser.status != 'Active'}">
+                                <div class="alert alert-error">
+                                    <strong>Inactive Account</strong><br>
+                                    You cannot top up an account with an "${sessionScope.foundUser.status}" status .
+                                </div>
                             </c:when>
                             <c:otherwise>
-                                <table class="history-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Time</th>
-                                            <th>Full Name</th>
-                                            <th>CCCD Number</th>
-                                            <th>Amount</th>
-                                            <th>Balance Before</th>
-                                            <th>Balance After</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <c:forEach items="${topupHistory}" var="record">
-                                            <tr>
-                                                <td>
-                                                    <fmt:formatDate value="${record.createdAt}" pattern="HH:mm:ss dd/MM/yyyy"/>
-                                                </td>
-                                                <td>${record.userFullName}</td>
-                                                <td>${record.userCCCD}</td>
-                                                <td style="color: #10B981; font-weight: 600;">
-                                                    +<fmt:formatNumber value="${record.amount}" pattern="#,##0"/> VND
-                                                </td>
-                                                <td><fmt:formatNumber value="${record.balanceBefore}" pattern="#,##0"/> VND</td>
-                                                <td style="font-weight: 600;">
-                                                    <fmt:formatNumber value="${record.balanceAfter}" pattern="#,##0"/> VND
-                                                </td>
-                                            </tr>
-                                        </c:forEach>
-                                    </tbody>
-                                </table>
+                                <form action="${pageContext.request.contextPath}/CashTopupController" method="POST" 
+                                      onsubmit="return confirm('Confirm top-up for ${sessionScope.foundUser.fullName}?');">
+                                    <input type="hidden" name="action" value="processTopup">
+                                    <input type="hidden" name="userId" value="${sessionScope.foundUser.userId}">
+
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label class="form-label">Top-up Amount (VND) <span style="color: red;">*</span></label>
+                                            <input type="number" name="amount" class="form-input" 
+                                                   placeholder="Enter Amount" min="1000" step="1000" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Ghi chú</label>
+                                            <textarea name="note" class="form-input" rows="3" 
+                                                      placeholder="Additional Note (optional)"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div style="display: flex; gap: 12px; margin-top: 20px;">
+                                        <button type="submit" class="btn btn-primary"> Confirm Top-up</button>
+                                        <a href="${pageContext.request.contextPath}/CashTopupController" class="btn btn-secondary">Hủy</a>
+                                    </div>
+                                </form>
                             </c:otherwise>
                         </c:choose>
-                    </div>
+                    </c:if>
+                </div>
+
+                <div class="topup-section">
+                    <h2 class="section-title">Today's Top-up History</h2>
+
+                    <c:choose>
+                        <c:when test="${empty topupHistory}">
+                            <p style="text-align: center; color: #6B7280; padding: 40px;">
+                                No top-up transactions today
+                            </p>
+                        </c:when>
+                        <c:otherwise>
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Full Name</th>
+                                        <th>CCCD Number</th>
+                                        <th>Amount</th>
+                                        <th>Balance Before</th>
+                                        <th>Balance After</th>
+                                    </tr>
+                                <thead>
+                                <tbody>
+                                    <c:forEach items="${topupHistory}" var="record">
+                                        <tr>
+                                            <td>
+                                                <fmt:formatDate value="${record.createdAt}" pattern="HH:mm:ss dd/MM/yyyy"/>
+                                            </td>
+                                            <td>${record.userFullName}</td>
+                                            <td>${record.userCCCD}</td>
+                                            <td style="color: #10B981; font-weight: 600;">
+                                                +<fmt:formatNumber value="${record.amount}" pattern="#,##0"/> VND
+                                            </td>
+                                            <td><fmt:formatNumber value="${record.balanceBefore}" pattern="#,##0"/> VND</td>
+                                            <td style="font-weight: 600;">
+                                                <fmt:formatNumber value="${record.balanceAfter}" pattern="#,##0"/> VND
+                                            </td>
+                                        </tr>
+                                    </c:forEach>
+                                </tbody>
+                            </table>
+                        </c:otherwise>
+                    </c:choose>
                 </div>
             </div>
         </div>
-    </body>
+    </div>
+</body>
 </html>

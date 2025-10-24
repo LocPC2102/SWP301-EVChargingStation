@@ -27,7 +27,6 @@
 %>
 <!DOCTYPE html>
 <html>
-<<<<<<< HEAD
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -67,7 +66,7 @@
         .page-header-top {
             background: transparent;
             padding: 0;
-            margin-bottom: 16px;
+            margin-bottom: 20px; /* THAY ĐỔI: Tăng từ 16px lên 20px */
         }
         
         .page-header-left {
@@ -337,133 +336,125 @@
 </head>
 <body>
     <div class="app-container">
-        <!-- Sidebar -->
         <jsp:include page="staff-sidebar.jsp" />
         
-        <!-- Main Content -->
         <div class="main-content">
             <div class="dashboard-container">
-                <!-- Page Header with Breadcrumb -->
                 <div class="page-header-top">
                     <div class="page-header-left">
-                        <p class="page-breadcrumb">Pages / Dashboard</p>
+                        <p class="page-breadcrumb">Staff / Dashboard</p>
                         <h1 class="page-title-main">Dashboard</h1>
                     </div>
                 </div>
                 
-                <!-- Page Separator -->
                 <div class="page-separator"></div>
-                
-                    <!-- Staff Information Cards -->
-                    <div class="info-grid">
-                        <!-- Profile Info -->
-                        <div class="info-card">
-                            <div class="info-card-header">
-                                <div class="info-icon profile">
-                                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                                    </svg>
-                                </div>
-                                <h3 class="info-card-title">Profile Information</h3>
-                            </div>
-                            <div class="info-card-value"><%= user.getFullName() %></div>
-                            <div style="margin-top: 16px;">
-                                <div class="info-detail">
-                                    <span class="info-label">Email</span>
-                                    <span class="info-value"><%= user.getEmail() != null ? user.getEmail() : "N/A" %></span>
-                                </div>
-                                <div class="info-detail">
-                                    <span class="info-label">Phone</span>
-                                    <span class="info-value"><%= user.getPhoneNumber() != null ? user.getPhoneNumber() : "N/A" %></span>
-                                </div>
-                                <div class="info-detail">
-                                    <span class="info-label">Role</span>
-                                    <span class="info-value">Staff Member</span>
-                                </div>
-                            </div>
-                        </div>
 
-                        <!-- Station Info -->
-                        <div class="info-card">
-                            <div class="info-card-header">
-                                <div class="info-icon station">
-                                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    </svg>
-                                </div>
-                                <h3 class="info-card-title">Assigned Station</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <div class="info-icon profile">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                </svg>
                             </div>
-                            <div class="info-card-value">
-                                <%= staff != null && staff.getStationName() != null ? staff.getStationName() : "Not Assigned" %>
-                            </div>
-                            <div style="margin-top: 16px;">
-                                <div class="info-detail">
-                                    <span class="info-label">Station ID</span>
-                                    <span class="info-value">
-                                        <%= staff != null && staff.getStationId() != null ? staff.getStationId().substring(0, 8) + "..." : "N/A" %>
-                                    </span>
-                                </div>
-                                <div class="info-detail">
-                                    <span class="info-label">Cash Handled Today</span>
-                                    <span class="info-value">
-                                        <%= staff != null && staff.getCashHandledToday() != null ? 
-                                        String.format("%,.0f VND", staff.getCashHandledToday()) : "0 VND" %>
-                                    </span>
-                                </div>
-                            </div>
+                            <h3 class="info-card-title">Profile Information</h3>
                         </div>
-
-                        <!-- Status Info -->
-                        <div class="info-card">
-                            <div class="info-card-header">
-                                <div class="info-icon status">
-                                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                </div>
-                                <h3 class="info-card-title">Work Status</h3>
+                        <div class="info-card-value"><%= user.getFullName() %></div>
+                        <div style="margin-top: 16px;">
+                            <div class="info-detail">
+                                <span class="info-label">Email</span>
+                                <span class="info-value"><%= user.getEmail() != null ? user.getEmail() : "N/A" %></span>
                             </div>
-                            <div class="info-card-value">
-                                <% if (staff != null && staff.getStatus() != null) { %>
-                                <span class="status-badge <%= staff.getStatus().equals("Active") ? "status-active" : "status-inactive" %>">
-                                    <%= staff.getStatus() %>
-                                </span>
-                                <% } else { %>
-                                <span class="status-badge status-inactive">Unknown</span>
-                                <% } %>
+                            <div class="info-detail">
+                                <span class="info-label">Phone</span>
+                                <span class="info-value"><%= user.getPhoneNumber() != null ? user.getPhoneNumber() : "N/A" %></span>
                             </div>
-                            <div style="margin-top: 16px;">
-                                <div class="info-detail">
-                                    <span class="info-label">Staff ID</span>
-                                    <span class="info-value">
-                                        <%= staff != null && staff.getStaffId() != null ? staff.getStaffId().substring(0, 8) + "..." : "N/A" %>
-                                    </span>
-                                </div>
-                                <div class="info-detail">
-                                    <span class="info-label">Notes</span>
-                                    <span class="info-value">
-                                        <%= staff != null && staff.getNotes() != null && !staff.getNotes().isEmpty() ? 
-                                        (staff.getNotes().length() > 20 ? staff.getNotes().substring(0, 20) + "..." : staff.getNotes()) : "No notes" %>
-                                    </span>
-                                </div>
+                            <div class="info-detail">
+                                <span class="info-label">Role</span>
+                                <span class="info-value">Staff Member</span>
                             </div>
                         </div>
                     </div>
 
-                                    
-                </div>
-            </div>
-        </div>
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <div class="info-icon station">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="info-card-title">Assigned Station</h3>
+                        </div>
+                        <div class="info-card-value">
+                            <%= staff != null && staff.getStationName() != null ? staff.getStationName() : "Not Assigned" %>
+                        </div>
+                        <div style="margin-top: 16px;">
+                            <div class="info-detail">
+                                <span class="info-label">Station ID</span>
+                                <span class="info-value">
+                                    <%= staff != null && staff.getStationId() != null ? staff.getStationId().substring(0, 8) + "..." : "N/A" %>
+                                </span>
+                            </div>
+                            <div class="info-detail">
+                                <span class="info-label">Cash Handled Today</span>
+                                <span class="info-value">
+                                    <%= staff != null && staff.getCashHandledToday() != null ? 
+                                    String.format("%,.0f VND", staff.getCashHandledToday()) : "0 VND" %>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
 
-    <script>
-        function loadDashboardStats() {
-            // Initialize all counters
-            document.getElementById('totalBookings').textContent = '0';
-            document.getElementById('activeBookings').textContent = '0';
-            document.getElementById('completedToday').textContent = '0';
-            document.getElementById('cashTopups').textContent = '0';
-            
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <div class="info-icon status">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="info-card-title">Work Status</h3>
+                        </div>
+                        <div class="info-card-value">
+                            <% if (staff != null && staff.getStatus() != null) { %>
+                            <span class="status-badge <%= staff.getStatus().equals("Active") ? "status-active" : "status-inactive" %>">
+                                <%= staff.getStatus() %>
+                            </span>
+                            <% } else { %>
+                            <span class="status-badge status-inactive">Unknown</span>
+                            <% } %>
+                        </div>
+                        <div style="margin-top: 16px;">
+                            <div class="info-detail">
+                                <span class="info-label">Staff ID</span>
+                                <span class="info-value">
+                                    <%= staff != null && staff.getStaffId() != null ? staff.getStaffId().substring(0, 8) + "..." : "N/A" %>
+                                </span>
+                            </div>
+                            <div class="info-detail">
+                                <span class="info-label">Notes</span>
+                                <span class="info-value">
+                                    <%= staff != null && staff.getNotes() != null && !staff.getNotes().isEmpty() ? 
+                                    (staff.getNotes().length() > 20 ? staff.getNotes().substring(0, 20) + "..." : staff.getNotes()) : "No notes" %>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div> </div> </div> <script>
+        // Placeholder IDs used in the original script, assuming they exist elsewhere
+        // or need to be added if these stats are desired on the dashboard itself.
+        // For now, these lines will cause errors if elements with these IDs don't exist.
+        /* function loadDashboardStats() {
+            // Initialize all counters - Assuming these IDs exist in the HTML
+            // document.getElementById('totalBookings').textContent = '0'; 
+            // document.getElementById('activeBookings').textContent = '0';
+            // document.getElementById('completedToday').textContent = '0';
+            // document.getElementById('cashTopups').textContent = '0'; 
+            // document.getElementById('headerActiveBookings').textContent = '0'; 
+            // document.getElementById('headerActiveChargers').textContent = '0'; 
+
             // Fetch booking statistics
             fetch('<%= request.getContextPath() %>/BookingController?action=getStationBookingsForStaff')
                 .then(response => {
@@ -480,32 +471,36 @@
                                 activeCount++;
                             }
                             if (booking.status === 'Completed') {
+                                // Consider checking if completion date is today
                                 completedCount++;
                             }
                         });
                         
-                        document.getElementById('totalBookings').textContent = data.length;
-                        document.getElementById('activeBookings').textContent = activeCount;
-                        document.getElementById('completedToday').textContent = completedCount;
-                        document.getElementById('headerActiveBookings').textContent = activeCount;
+                        // Update relevant elements if they exist
+                        // if(document.getElementById('totalBookings')) document.getElementById('totalBookings').textContent = data.length;
+                        // if(document.getElementById('activeBookings')) document.getElementById('activeBookings').textContent = activeCount;
+                        // if(document.getElementById('completedToday')) document.getElementById('completedToday').textContent = completedCount;
+                        // if(document.getElementById('headerActiveBookings')) document.getElementById('headerActiveBookings').textContent = activeCount;
                     }
                 })
                 .catch(error => {
-                    console.log('Could not load booking statistics:', error);
+                    console.error('Could not load booking statistics:', error);
                 });
             
-            // Simulate charger stats (replace with actual API call if available)
-            // This would typically come from a ChargerController endpoint
-            setTimeout(() => {
-                document.getElementById('headerActiveChargers').textContent = Math.floor(Math.random() * 5 + 3); // Mock: 3-7 chargers
-            }, 500);
+            // Simulate charger stats 
+            // setTimeout(() => {
+            //     if(document.getElementById('headerActiveChargers')) document.getElementById('headerActiveChargers').textContent = Math.floor(Math.random() * 5 + 3); 
+            // }, 500);
+
+             // Add fetch logic for cash topups if needed
+             // fetch('.../CashTopupController?action=getTodayStats') ...
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            loadDashboardStats();
-            // Refresh stats every 30 seconds
-            setInterval(loadDashboardStats, 30000);
+            // loadDashboardStats(); 
+            // setInterval(loadDashboardStats, 30000); // Auto-refresh
         });
+        */
     </script>
 </body>
 </html>
