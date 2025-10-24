@@ -1,4 +1,3 @@
-<!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo-staff\assets\staff-dashboard.jsp -->
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
@@ -32,6 +31,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Dashboard - EVGrid</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -40,8 +40,9 @@
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #f3f4f6;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #1f2937;
         }
         
         .app-container {
@@ -51,6 +52,7 @@
         
         .main-content {
             flex: 1;
+            margin-left: 256px;
             overflow-x: hidden;
             padding: 24px;
         }
@@ -60,14 +62,13 @@
             margin: 0 auto;
         }
         
-        /* Welcome Section */
         .welcome-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
             padding: 40px;
             border-radius: 16px;
             margin-bottom: 32px;
-            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
         }
         
         .welcome-title {
@@ -78,10 +79,9 @@
         
         .welcome-subtitle {
             font-size: 18px;
-            opacity: 0.9;
+            opacity: 0.95;
         }
         
-        /* Info Cards Grid */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -91,10 +91,16 @@
         
         .info-card {
             background: white;
-            border-radius: 12px;
+            border-radius: 16px;
             padding: 24px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
             border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .info-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
         }
         
         .info-card-header {
@@ -112,18 +118,16 @@
             align-items: center;
             justify-content: center;
             color: white;
-        }
-        
-        .info-icon.profile {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
         }
         
         .info-icon.station {
-            background: linear-gradient(135deg, #f093fb, #f5576c);
+            background: linear-gradient(135deg, #059669, #047857);
         }
         
         .info-icon.status {
-            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            background: linear-gradient(135deg, #34d399, #10b981);
         }
         
         .info-card-title {
@@ -137,7 +141,7 @@
         .info-card-value {
             font-size: 24px;
             font-weight: 700;
-            color: #111827;
+            color: #1f2937;
             margin-top: 8px;
         }
         
@@ -160,34 +164,34 @@
         
         .info-value {
             font-weight: 600;
-            color: #111827;
+            color: #1f2937;
             font-size: 14px;
         }
         
         .status-badge {
             padding: 4px 12px;
-            border-radius: 12px;
+            border-radius: 20px;
             font-size: 12px;
             font-weight: 600;
             display: inline-block;
         }
         
         .status-active {
-            background: #D1FAE5;
-            color: #065F46;
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
         }
         
         .status-inactive {
-            background: #FEE2E2;
-            color: #991B1B;
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
         }
         
-        /* Statistics Cards */
         .stats-section {
             background: white;
             padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e5e7eb;
             margin-bottom: 32px;
         }
         
@@ -195,7 +199,7 @@
             font-size: 20px;
             font-weight: 600;
             margin-bottom: 24px;
-            color: #111827;
+            color: #1f2937;
         }
         
         .stats-grid {
@@ -207,23 +211,30 @@
         .stat-card {
             background: #f9fafb;
             padding: 20px;
-            border-radius: 8px;
+            border-radius: 12px;
             text-align: center;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
         }
         
         .stat-card h4 {
             font-size: 14px;
             color: #6b7280;
             margin-bottom: 8px;
+            font-weight: 500;
         }
         
         .stat-card p {
             font-size: 28px;
             font-weight: 700;
-            color: #111827;
+            color: #1f2937;
         }
         
-        /* Quick Actions */
         .quick-actions {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -233,7 +244,7 @@
         .action-button {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 16px;
             padding: 20px;
             background: white;
             border: 2px solid #e5e7eb;
@@ -241,14 +252,14 @@
             text-decoration: none;
             color: #374151;
             font-weight: 600;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
         }
         
         .action-button:hover {
-            border-color: #667eea;
-            background: #f8f9fa;
+            border-color: #10b981;
+            background: #ecfdf5;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
         }
         
         .action-icon {
@@ -263,15 +274,15 @@
         }
         
         .action-icon.booking {
-            background: linear-gradient(135deg, #198754, #28a745);
+            background: linear-gradient(135deg, #10b981, #059669);
         }
         
         .action-icon.incident {
-            background: linear-gradient(135deg, #ffc107, #fd7e14);
+            background: linear-gradient(135deg, #ef4444, #dc2626);
         }
         
         .action-icon.money {
-            background: linear-gradient(135deg, #10B981, #059669);
+            background: linear-gradient(135deg, #10b981, #059669);
         }
         
         .action-content {
@@ -281,12 +292,38 @@
         .action-title {
             font-size: 16px;
             margin-bottom: 4px;
+            color: #1f2937;
         }
         
         .action-desc {
-            font-size: 12px;
+            font-size: 13px;
             color: #6b7280;
             font-weight: 400;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .welcome-title {
+                font-size: 24px;
+            }
+            .welcome-subtitle {
+                font-size: 16px;
+            }
+            .welcome-section {
+                padding: 24px;
+            }
+            .info-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -470,15 +507,12 @@
     </div>
 
     <script>
-        // Load dashboard statistics
         function loadDashboardStats() {
-            // Set default values
             document.getElementById('totalBookings').textContent = '0';
             document.getElementById('activeBookings').textContent = '0';
             document.getElementById('completedToday').textContent = '0';
             document.getElementById('cashTopups').textContent = '0';
             
-            // Try to load booking statistics
             fetch('<%= request.getContextPath() %>/BookingController?action=getStationBookingsForStaff')
                 .then(response => {
                     if (!response.ok) throw new Error('Network response was not ok');
@@ -508,7 +542,6 @@
                 });
         }
 
-        // Load stats when page loads
         document.addEventListener('DOMContentLoaded', function() {
             loadDashboardStats();
         });
