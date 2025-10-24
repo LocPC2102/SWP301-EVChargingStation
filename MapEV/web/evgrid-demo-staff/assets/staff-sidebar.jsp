@@ -80,16 +80,7 @@
                 </a>
             </li>
             
-            <li class="nav-item ${activePage == 'incidents' ? 'active' : ''}">
-                <a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff.jsp">
-                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                        <line x1="12" y1="9" x2="12" y2="13"/>
-                        <line x1="12" y1="17" x2="12.01" y2="17"/>
-                    </svg>
-                    Report Incident
-                </a>
-            </li>
+
             
             <li class="nav-item ${activePage == 'money' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/CashTopupController">
@@ -97,6 +88,15 @@
                         <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                     Cash topup
+                </a>
+            </li>
+            
+            <li class="nav-item ${activePage == 'poles' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/PoleConnectorController">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    Poles & Connectors
                 </a>
             </li>
             
