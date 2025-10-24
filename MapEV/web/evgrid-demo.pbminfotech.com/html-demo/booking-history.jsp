@@ -34,10 +34,11 @@
         /* ===== MAIN CONTENT - ADD LEFT MARGIN FOR SIDEBAR ===== */
         .main-content {
             flex: 1;
-            margin-left: 256px; /* ✅ Match sidebar width */
+            margin-left: 256px; /* Match sidebar width */
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            margin-top: 80px;
         }
         
         .content-wrapper {
@@ -537,7 +538,8 @@
         <!-- Sidebar -->
         <c:set var="activePage" value="bookings" scope="request"/>
         <%@ include file="profile-manage-sidebar.jsp" %>
-
+            <c:set var="pageTitle" value="Booking History" scope="request"/>
+            <%@ include file="profile-manage-header.jsp" %>
         <!-- Main Content -->
         <div class="main-content">
             <!-- Page Header Top (Sticky) -->

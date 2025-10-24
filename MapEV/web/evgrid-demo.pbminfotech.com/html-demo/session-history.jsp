@@ -35,6 +35,7 @@
                 margin-left: 256px;
                 padding: 32px;
                 background: #f9f9f9;
+                margin-top: 80px;
             }
 
             .container {
@@ -315,16 +316,11 @@
             <!-- Sidebar -->
             <c:set var="activePage" value="sessions" scope="request"/>
             <%@ include file="profile-manage-sidebar.jsp" %>
-
+            <c:set var="pageTitle" value="Session History" scope="request"/>
+            <%@ include file="profile-manage-header.jsp" %>
             <!-- Main Content -->
             <div class="main-content">
                 <div class="container">
-                    <!-- Page Header -->
-                    <div class="page-header">
-                        <h1><i class='bx bx-history'></i> Charging History</h1>
-                        <p>View all your past charging sessions</p>
-                    </div>
-
                     <!-- Date Filter -->
                     <div class="date-filter">
                         <div class="filter-header">
@@ -370,7 +366,7 @@
                         </div>
                         <div class="stat-card">
                             <div class="stat-value">
-                                <fmt:formatNumber value="${totalAmountSpent}" pattern="#,##0" /> ₫
+                                <fmt:formatNumber value="${totalAmountSpent}" pattern="#,##0" /> VND
                             </div>
                             <div class="stat-label">Total Cost</div>
                         </div>

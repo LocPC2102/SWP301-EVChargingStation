@@ -108,6 +108,15 @@ public class ChargingSessionDTO {
      * Get consistent initial SOC for each session (15-35%) Uses sessionId hash
      * to ensure same initial SOC for same session
      */
+    private double getInitialSOCForSession() {
+        if (sessionId == null) {
+            return 20.0; // Default initial SOC
+        }
+
+        // Use hash of sessionId to generate consistent initial SOC (15-35%)
+        int hash = Math.abs(sessionId.hashCode());
+        return 15.0 + (hash % 21); // Range: 15-35%
+    }
 //    private double getInitialSOCForSession() {
 //        if (sessionId == null) {
 //            return 20.0; // Default initial SOC
@@ -115,17 +124,8 @@ public class ChargingSessionDTO {
 //
 //        // Use hash of sessionId to generate consistent initial SOC (15-35%)
 //        int hash = Math.abs(sessionId.hashCode());
-//        return 15.0 + (hash % 21); // Range: 15-35%
+//        return 50;
 //    }
-    private double getInitialSOCForSession() {
-//        if (sessionId == null) {
-//            return 20.0; // Default initial SOC
-//        }
-//
-//        // Use hash of sessionId to generate consistent initial SOC (15-35%)
-//        int hash = Math.abs(sessionId.hashCode());
-        return 50;
-    }
     /**
      * Calculate estimated time remaining to full charge
      */

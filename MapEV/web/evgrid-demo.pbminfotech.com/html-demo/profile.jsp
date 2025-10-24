@@ -39,6 +39,7 @@
             .main-content {
                 flex: 1;
                 margin-left: 256px;
+                margin-top: 80px;
                 display: flex;
                 flex-direction: column;
                 min-height: 100vh;
@@ -230,7 +231,8 @@
 
             .stat-icon.energy,
             .stat-icon.sessions,
-            .stat-icon.time {
+            .stat-icon.time,
+            .stat-icon.cost{
                 background: linear-gradient(135deg, #d1fae5, #a7f3d0);
                 color: #059669;
                 box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
@@ -252,7 +254,7 @@
             .stat-value {
                 font-size: 32px;
                 font-weight: 700;
-                color: #1f2937;
+                color: #10b981;
                 line-height: 1.2;
             }
 
@@ -655,7 +657,7 @@
                 border-color: #10b981;
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
-            
+
             /* Select2 tag styling - Gray tags with X button */
             .select2-container--default .select2-selection--multiple .select2-selection__choice {
                 background-color: #e5e7eb !important;
@@ -669,7 +671,7 @@
                 align-items: center !important;
                 gap: 6px !important;
             }
-            
+
             .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
                 color: #6b7280 !important;
                 font-size: 16px !important;
@@ -681,12 +683,12 @@
                 padding: 0 !important;
                 transition: color 0.2s ease !important;
             }
-            
+
             .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
                 color: #1f2937 !important;
                 background: transparent !important;
             }
-            
+
             /* Select2 input field styling */
             .select2-container--default .select2-search--inline .select2-search__field {
                 margin-top: 4px !important;
@@ -695,28 +697,28 @@
                 color: #9ca3af !important;
                 border: none !important; /* Remove border from search input within select2 */
             }
-            
+
             .select2-container--default .select2-search--inline .select2-search__field::placeholder {
                 color: #9ca3af !important;
             }
-            
+
             /* Select2 styling for Edit Vehicle forms */
             .edit-vehicle-form .select2-container {
                 width: 100% !important;
             }
-            
+
             .edit-vehicle-form .select2-container .select2-selection--multiple {
                 min-height: 42px;
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
                 padding: 4px 8px;
             }
-            
+
             .edit-vehicle-form .select2-container--focus .select2-selection--multiple {
                 border-color: #10b981;
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
-            
+
             /* Apply tag styling to edit forms too */
             .edit-vehicle-form .select2-container--default .select2-selection--multiple .select2-selection__choice {
                 background-color: #e5e7eb !important;
@@ -753,16 +755,16 @@
                 border-color: #10b981;
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
-            
+
             /* Ensure all form groups have consistent spacing */
             .form-section > div {
                 margin-bottom: 16px;
             }
-            
+
             .form-section > div:last-child {
                 margin-bottom: 0;
             }
-            
+
             /* Two-column layout for Edit Profile form */
             #editProfileModal .modal-content {
                 width: 900px !important; /* Adjusted to match image */
@@ -770,28 +772,28 @@
                 max-height: 90vh; /* Added for scrollability */
                 overflow-y: auto; /* Added for scrollability */
             }
-            
+
             .edit-profile-grid {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
                 gap: 24px;
             }
-            
+
             .edit-profile-grid .form-section {
                 margin-bottom: 0;
             }
-            
+
             .edit-profile-grid .form-section h4 {
                 margin-bottom: 16px;
                 padding-bottom: 10px;
                 border-bottom: 1px solid #e5e7eb;
             }
-            
+
             .full-width-button {
                 grid-column: 1 / -1;
                 margin-top: 8px;
             }
-           
+
             .modal-submit-btn {
                 width: 100%;
                 padding: 12px;
@@ -872,7 +874,7 @@
                 display: none;
                 text-align: center;
             }
-            
+
             /* CCCD Info on main page */
             .cccd-info {
                 padding: 0;
@@ -1004,7 +1006,7 @@
                 max-height: 70vh;
                 border-radius: 8px;
             }
-            
+
             /* Toast Notification */
             .toast-container {
                 position: fixed;
@@ -1016,7 +1018,7 @@
                 gap: 12px;
                 pointer-events: none;
             }
-            
+
             .toast {
                 pointer-events: auto;
                 background: white;
@@ -1031,15 +1033,15 @@
                 animation: slideIn 0.3s ease-out;
                 border-left: 4px solid #10b981;
             }
-            
+
             .toast.toast-error {
                 border-left-color: #ef4444;
             }
-            
+
             .toast.toast-hiding {
                 animation: slideOut 0.3s ease-in forwards;
             }
-            
+
             @keyframes slideIn {
                 from {
                     transform: translateX(400px);
@@ -1050,7 +1052,7 @@
                     opacity: 1;
                 }
             }
-            
+
             @keyframes slideOut {
                 from {
                     transform: translateX(0);
@@ -1061,7 +1063,7 @@
                     opacity: 0;
                 }
             }
-            
+
             .toast-icon {
                 width: 40px;
                 height: 40px;
@@ -1072,38 +1074,38 @@
                 justify-content: center;
                 flex-shrink: 0;
             }
-            
+
             .toast-icon.error {
                 background: linear-gradient(135deg, #fee2e2, #fecaca);
             }
-            
+
             .toast-icon svg {
                 width: 20px;
                 height: 20px;
                 color: #059669;
             }
-            
+
             .toast-icon.error svg {
                 color: #dc2626;
             }
-            
+
             .toast-content {
                 flex: 1;
             }
-            
+
             .toast-title {
                 font-size: 15px;
                 font-weight: 600;
                 color: #1f2937;
                 margin: 0 0 4px 0;
             }
-            
+
             .toast-message {
                 font-size: 13px;
                 color: #6b7280;
                 margin: 0;
             }
-            
+
             .toast-close {
                 width: 28px;
                 height: 28px;
@@ -1117,17 +1119,17 @@
                 transition: all 0.2s ease;
                 flex-shrink: 0;
             }
-            
+
             .toast-close:hover {
                 background: #e5e7eb;
             }
-            
+
             .toast-close svg {
                 width: 16px;
                 height: 16px;
                 color: #6b7280;
             }
-            
+
             .toast-progress {
                 position: absolute;
                 bottom: 0;
@@ -1137,11 +1139,11 @@
                 border-radius: 0 0 12px 12px;
                 animation: progress 5s linear forwards;
             }
-            
+
             .toast-progress.error {
                 background: #ef4444;
             }
-            
+
             @keyframes progress {
                 from {
                     width: 100%;
@@ -1150,7 +1152,7 @@
                     width: 0%;
                 }
             }
-            
+
             /* Page Header */
             .page-header {
                 background: white;
@@ -1163,33 +1165,7 @@
                 top: 0;
                 z-index: 100;
             }
-            
-            .page-header-left {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-            }
-            
-            .page-breadcrumb {
-                font-size: 13px;
-                color: #9ca3af;
-                font-weight: 400;
-                margin: 0;
-            }
-            
-            .page-title-wrapper {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-            }
-            
-            .page-title-main {
-                font-size: 24px;
-                font-weight: 700;
-                color: #1f2937;
-                margin: 0;
-            }
-            
+
             .verified-badge {
                 display: inline-flex;
                 align-items: center;
@@ -1201,192 +1177,17 @@
                 font-size: 12px;
                 font-weight: 500;
             }
-            
+
             .verified-badge i {
                 color: #10b981;
                 font-size: 14px;
             }
-            
-            .page-header-right {
-                display: flex;
-                align-items: center;
-                gap: 16px;
-            }
-            
-            .find-station-btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                padding: 10px 20px;
-                background: linear-gradient(135deg, #10b981, #059669);
-                color: white;
-                border: none;
-                border-radius: 10px;
-                font-size: 14px;
-                font-weight: 500;
-                cursor: pointer;
-                transition: all 0.3s ease;
-                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
-            }
-            
-            .find-station-btn:hover {
-                background: linear-gradient(135deg, #059669, #047857);
-                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
-                transform: translateY(-2px);
-            }
-            
-            .find-station-btn i {
-                font-size: 18px;
-            }
-            
-            /*wallet*/
-            .wallet-balance {
-                display: flex;
-                align-items: center;
-                gap: 8px; /* thay margin-right cho icon */
-                padding: 6px 12px;
-                background-color: #fff; /* nền trắng */
-                color: #111; /* chữ đen đậm */
-                font-weight: 600;
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                border-radius: 12px;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-                transition: all 0.3s ease;
-                cursor: default;
-            }
 
-            .wallet-balance i {
-                font-size: 20px;
-                color: #28a745; /* xanh lá nổi bật */
-                transition: transform 0.3s ease;
-            }
-
-            .wallet-balance:hover {
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            }
-
-            .wallet-balance:hover i {
-                transform: scale(1.2);
-            }
-
-            .wallet-balance span {
-                font-size: 16px;
-                color: #111; /* chữ đen */
-            }
-            
-            .user-menu {
-                position: relative;
-            }
-            
-            .user-menu-trigger {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 8px 12px;
-                border: none;
-                background: white;
-                border-radius: 10px;
-                cursor: pointer;
-                transition: all 0.3s ease;
-            }
-            
-            .user-menu-trigger:hover {
-                background: #f9fafb;
-            }
-            
-            .user-menu-avatar {
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                object-fit: cover;
-                border: 2px solid #ecfdf5;
-            }
-            
-            .user-menu-avatar.default {
-                background: linear-gradient(135deg, #10b981, #059669);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-            }
-            
-            .user-menu-name {
-                font-size: 14px;
-                font-weight: 500;
-                color: #1f2937;
-                max-width: 150px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-            
-            .user-menu-dropdown {
-                display: none;
-                position: absolute;
-                top: calc(100% + 8px);
-                right: 0;
-                min-width: 200px;
-                background: white;
-                border-radius: 12px;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-                border: 1px solid #e5e7eb;
-                overflow: hidden;
-                animation: dropdownFadeIn 0.2s ease;
-            }
-            
-            .user-menu-dropdown.show {
-                display: block;
-            }
-            
-            @keyframes dropdownFadeIn {
-                from {
-                    opacity: 0;
-                    transform: translateY(-10px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-            
-            .user-menu-item {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 12px 16px;
-                border: none;
-                background: white;
-                width: 100%;
-                text-align: left;
-                font-size: 14px;
-                color: #1f2937;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            }
-            
-            .user-menu-item:hover {
-                background: #f9fafb;
-            }
-            
-            .user-menu-item.logout {
-                color: #ef4444;
-                border-top: 1px solid #f3f4f6;
-            }
-            
-            .user-menu-item.logout:hover {
-                background: #fef2f2;
-            }
-            
-            .user-menu-item i {
-                font-size: 16px;
-                width: 20px;
-                text-align: center;
-            }
-            
             /* Responsive */
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
+                    margin-top: 100px;
                 }
 
                 .form-grid {
@@ -1437,49 +1238,37 @@
                     max-width: 90%;
                     width: 90%;
                 }
-                
+
                 /* Toast responsive */
                 .toast-container {
                     top: 16px;
                     right: 16px;
                     left: 16px;
                 }
-                
+
                 .toast {
                     min-width: auto;
                     width: 100%;
                 }
-                
+
                 /* Edit Profile form responsive - back to 1 column on mobile */
                 .edit-profile-grid {
                     grid-template-columns: 1fr;
                     gap: 16px;
                 }
-                
+
                 #editProfileModal .modal-content {
                     width: 90% !important;
                     max-width: 90% !important;
                 }
-                
+
                 .page-header {
                     padding: 16px;
                     flex-direction: column;
                     align-items: flex-start;
                     gap: 12px;
                 }
-                
-                .page-header-right {
-                    width: 100%;
-                    justify-content: space-between;
-                }
-                
-                .find-station-btn span {
-                    display: none;
-                }
-                
-                .find-station-btn {
-                    padding: 10px 14px;
-                }
+
             }
 
             /*subscription*/
@@ -1505,84 +1294,16 @@
     <body>
         <!-- Toast Notification Container -->
         <div class="toast-container" id="toastContainer"></div>
-        
+
         <div class="app-container">
             <!-- Sidebar -->
             <c:set var="activePage" value="profile" scope="request"/>
             <%@ include file="profile-manage-sidebar.jsp" %>
+            <c:set var="pageTitle" value="Profile" scope="request"/>
+            <%@ include file="profile-manage-header.jsp" %>
 
             <div class="main-content">
-                <!-- Page Header -->
-                <div class="page-header">
-                    <div class="page-header-left">
-                        <p class="page-breadcrumb">Pages / User Profile</p>
-                        <div class="page-title-wrapper">
-                            <h1 class="page-title-main">User Profile</h1>
-                            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
-                                <span class="verified-badge">
-                                    <i class='bx bx-badge-check'></i>
-                                    Verified Account
-                                </span>
-                            </c:if>
-                        </div>
-                    </div>
-                    <div class="page-header-right">
-                        <button type="button" class="find-station-btn" onclick="window.location.href='map.jsp'">
-                            <i class='bx bx-map'></i>
-                            <span>Find Station</span>
-                        </button>
-                                            <!-- Wallet Balance -->
-                    <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
-                        <i class='bx bx-wallet'></i>
-                        <span>
-                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
-                        </span>
-                    </div>
-                        <div class="user-menu">
-                            <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
-                                <c:choose>
-                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
-                                        <c:choose>
-                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
-                                                <img class="user-menu-avatar" src="${sessionScope.user.avatarUrl}" alt="Avatar">
-                                            </c:when>
-                                            <c:otherwise>
-                                                <img class="user-menu-avatar" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar">
-                                            </c:otherwise>
-                                        </c:choose>
-                                    </c:when>
-                                    <c:otherwise>
-                                        <div class="user-menu-avatar default">
-                                            <i class='bx bx-user' style="font-size: 20px;"></i>
-                                        </div>
-                                    </c:otherwise>
-                                </c:choose>
-                                <span class="user-menu-name">
-                                    <c:choose>
-                                        <c:when test="${not empty sessionScope.user.fullName}">
-                                            ${sessionScope.user.fullName}
-                                        </c:when>
-                                        <c:otherwise>
-                                            User
-                                        </c:otherwise>
-                                    </c:choose>
-                                </span>
-                                <i class='bx bx-chevron-down'></i>
-                            </button>
-                            <div class="user-menu-dropdown" id="userMenuDropdown">
-                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
-                                    <button type="submit" class="user-menu-item logout">
-                                        <i class='bx bx-log-out'></i>
-                                        <span>Logout</span>
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
                 <div class="content-wrapper">
-
                     <div class="profile-header">
                         <div class="profile-info">
                             <div class="avatar-wrapper">
@@ -1673,7 +1394,7 @@
                                         ${sessionScope.totalKWhConsumed} kWh
                                     </c:when>
                                     <c:otherwise>
-                                        1,245 kWh
+                                        --
                                     </c:otherwise>
                                 </c:choose>
                             </div>
@@ -1686,14 +1407,14 @@
                                 <polyline points="22 4 12 14.01 9 11.01"/>
                                 </svg>
                             </div>
-                            <div class="stat-label">Completed Sessions</div>
+                            <div class="stat-label">Total Completed Sessions</div>
                             <div class="stat-value">
                                 <c:choose>
                                     <c:when test="${not empty sessionScope.totalChargingSession}">
                                         ${sessionScope.totalChargingSession}
                                     </c:when>
                                     <c:otherwise>
-                                        127
+                                        --
                                     </c:otherwise>
                                 </c:choose>
                             </div>
@@ -1713,7 +1434,26 @@
                                         ${sessionScope.totalChargingTime}
                                     </c:when>
                                     <c:otherwise>
-                                        89h 32m
+                                        --
+                                    </c:otherwise>
+                                </c:choose>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon cost">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
+                            </div>
+                            <div class="stat-label">Total Cost</div>
+                            <div class="stat-value">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.totalCost}">
+                                        <fmt:formatNumber value="${sessionScope.totalCost}" pattern="#,### VND"/>
+                                    </c:when>
+                                    <c:otherwise>
+                                        --
                                     </c:otherwise>
                                 </c:choose>
                             </div>
@@ -1971,7 +1711,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!-- Full-width Submit Button -->
                         <button type="submit" class="modal-submit-btn full-width-button">
                             Save Changes
@@ -2131,40 +1871,36 @@
             function showToast(title, message, type = 'success') {
                 const container = document.getElementById('toastContainer');
                 const toastId = 'toast-' + Date.now();
-                
+
                 const toast = document.createElement('div');
                 toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
                 toast.id = toastId;
                 toast.style.position = 'relative';
-                
-                const iconSvg = type === 'success' 
+                const iconSvg = type === 'success'
                     ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
                     : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
-                
-                toast.innerHTML = `
-                    <div class="toast-icon \${type === 'error' ? 'error' : ''}">
-                        ${iconSvg}
-                    </div>
-                    <div class="toast-content">
-                        <p class="toast-title">${title}</p>
-                        ${message ? '<p class="toast-message">' + message + '</p>' : ''}
-                    </div>
-                    <button type="button" class="toast-close" onclick="hideToast('${toastId}')">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                    <div class="toast-progress \${type === 'error' ? 'error' : ''}"></div>
-                `;
-                
+                toast.innerHTML = 
+                    '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                        iconSvg +
+                    '</div>' +
+                    '<div class="toast-content">' +
+                        '<p class="toast-title">' + title + '</p>' +
+                        (message ? '<p class="toast-message">' + message + '</p>' : '') +
+                    '</div>' +
+                    '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                        '</svg>' +
+                    '</button>' +
+                    '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
                 container.appendChild(toast);
-                
+
                 // Auto hide after 5 seconds
-                setTimeout(() => {
+                setTimeout(function() {
                     hideToast(toastId);
                 }, 5000);
             }
-            
+
             function hideToast(toastId) {
                 const toast = document.getElementById(toastId);
                 if (toast) {
@@ -2174,7 +1910,7 @@
                     }, 300);
                 }
             }
-            
+
             // ===== MODAL FUNCTIONS =====
             function openModal(modalId) {
                 const modal = document.getElementById(modalId);
@@ -2247,22 +1983,22 @@
             function showEditForm(vehicleId) {
                 const editForm = document.getElementById('editForm_' + vehicleId);
                 editForm.style.display = 'block';
-                
+
                 // Refresh Select2 when form is shown
                 const $editSelect = $('#edit_connectors_select_' + vehicleId);
                 if ($editSelect.length && $editSelect.hasClass('select2-hidden-accessible')) {
                     $editSelect.select2('destroy');
-                    
+
                     // Re-initialize with current values
                     const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
                     const hiddenInput = document.getElementById('edit_supportedConnectors_' + vehicleId);
-                    
+
                     // Clear and re-add options
                     $editSelect.empty();
-                    commonConnectors.forEach(function(c) {
+                    commonConnectors.forEach(function (c) {
                         $editSelect.append(new Option(c, c, false, false));
                     });
-                    
+
                     // Get current values
                     let currentValues = [];
                     if (hiddenInput && hiddenInput.value) {
@@ -2271,22 +2007,22 @@
                             rawValue = rawValue.substring(1, rawValue.length - 1);
                         }
                         currentValues = rawValue.split(',').map(v => v.trim()).filter(v => v);
-                        
+
                         // Add current values as options
-                        currentValues.forEach(function(val) {
+                        currentValues.forEach(function (val) {
                             if (!$editSelect.find('option[value="' + val + '"]').length) {
                                 $editSelect.append(new Option(val, val, false, false));
                             }
                         });
                     }
-                    
+
                     // Re-initialize Select2
                     $editSelect.select2({
                         tags: true,
                         tokenSeparators: [',', ';'],
                         placeholder: 'Type or choose connectors'
                     });
-                    
+
                     // Set values
                     $editSelect.val(currentValues).trigger('change');
                 }
@@ -2509,45 +2245,54 @@
             }
 
             // ===== DOM READY =====
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 // Check for success/error messages from server
-                <c:if test="${not empty SUCCESS}">
-                    showToast('Success', '${SUCCESS}', 'success');
-                </c:if>
-                <c:if test="${not empty error}">
-                    showToast('Error', '${error}', 'error');
-                </c:if>
-                
+            <c:if test="${not empty SUCCESS}">
+                showToast('Success', '${SUCCESS}', 'success');
+            </c:if>
+            <c:if test="${not empty error}">
+                showToast('Error', '${error}', 'error');
+            </c:if>
+
                 // Check URL parameters for success/error from redirects
                 const urlParams = new URLSearchParams(window.location.search);
                 const success = urlParams.get('success');
                 const error = urlParams.get('error');
-                
+
                 if (success) {
                     let message = 'Operation completed successfully!';
-                    if (success === 'avatar_updated') message = 'Avatar updated successfully!';
-                    else if (success === 'profile_updated') message = 'Profile updated successfully!';
-                    else if (success === 'vehicle_added') message = 'Vehicle added successfully!';
-                    else if (success === 'vehicle_updated') message = 'Vehicle updated successfully!';
-                    else if (success === 'vehicle_deleted') message = 'Vehicle deleted successfully!';
+                    if (success === 'avatar_updated')
+                        message = 'Avatar updated successfully!';
+                    else if (success === 'profile_updated')
+                        message = 'Profile updated successfully!';
+                    else if (success === 'vehicle_added')
+                        message = 'Vehicle added successfully!';
+                    else if (success === 'vehicle_updated')
+                        message = 'Vehicle updated successfully!';
+                    else if (success === 'vehicle_deleted')
+                        message = 'Vehicle deleted successfully!';
                     showToast('Success', message, 'success');
-                    
+
                     // Clean URL
                     window.history.replaceState({}, document.title, window.location.pathname);
                 }
-                
+
                 if (error) {
                     let message = 'An error occurred. Please try again.';
-                    if (error === 'no_file') message = 'No file selected.';
-                    else if (error === 'invalid_file') message = 'Invalid file type.';
-                    else if (error === 'db_error') message = 'Database error occurred.';
-                    else if (error === 'system_error') message = 'System error occurred.';
+                    if (error === 'no_file')
+                        message = 'No file selected.';
+                    else if (error === 'invalid_file')
+                        message = 'Invalid file type.';
+                    else if (error === 'db_error')
+                        message = 'Database error occurred.';
+                    else if (error === 'system_error')
+                        message = 'System error occurred.';
                     showToast('Error', message, 'error');
-                    
+
                     // Clean URL
                     window.history.replaceState({}, document.title, window.location.pathname);
                 }
-                
+
                 // Button event listeners
                 const editProfileBtn = document.getElementById('editProfileBtn');
                 const addVehicleBtn = document.getElementById('addVehicleBtn');
@@ -2601,7 +2346,7 @@
                         tokenSeparators: [',', ';'],
                         placeholder: 'Type or choose connectors'
                     });
-                    
+
                     // Pre-select CCS2 and CHAdeMO by default
                     $addSelect.val(['CCS2', 'CHAdeMO']).trigger('change');
                 }
@@ -2619,18 +2364,18 @@
                 }
 
                 // SELECT2 initialization for Edit Vehicle forms
-                $('.connectors-select-edit').each(function() {
+                $('.connectors-select-edit').each(function () {
                     const $editSelect = $(this);
                     const vehicleId = $editSelect.data('vehicle-id');
                     const hiddenInput = document.getElementById('edit_supportedConnectors_' + vehicleId);
-                    
+
                     // Add default options
-                    commonConnectors.forEach(function(c) {
+                    commonConnectors.forEach(function (c) {
                         if (!$editSelect.find('option[value="' + c + '"]').length) {
                             $editSelect.append(new Option(c, c, false, false));
                         }
                     });
-                    
+
                     // Get current values from hidden input
                     let currentValues = [];
                     if (hiddenInput && hiddenInput.value) {
@@ -2640,31 +2385,31 @@
                             rawValue = rawValue.substring(1, rawValue.length - 1);
                         }
                         currentValues = rawValue.split(',').map(v => v.trim()).filter(v => v);
-                        
+
                         // Add current values as options if not exist
-                        currentValues.forEach(function(val) {
+                        currentValues.forEach(function (val) {
                             if (!$editSelect.find('option[value="' + val + '"]').length) {
                                 $editSelect.append(new Option(val, val, false, false));
                             }
                         });
                     }
-                    
+
                     // Initialize Select2
                     $editSelect.select2({
                         tags: true,
                         tokenSeparators: [',', ';'],
                         placeholder: 'Type or choose connectors'
                     });
-                    
+
                     // Set current values
                     $editSelect.val(currentValues).trigger('change');
-                    
+
                     // Handle form submission for this edit form
                     const editForm = document.getElementById('editForm_' + vehicleId);
                     if (editForm) {
                         const form = editForm.querySelector('form');
                         if (form) {
-                            form.addEventListener('submit', function(e) {
+                            form.addEventListener('submit', function (e) {
                                 const vals = $editSelect.val() || [];
                                 if (hiddenInput) {
                                     hiddenInput.value = vals.join(', ');
@@ -2701,22 +2446,6 @@
                         previewEditImage(e.target, 'editBackPreview', 'backPreviewContainer');
                         toggleEditPreviewVisibility();
                     });
-                }
-            });
-            
-            // ===== USER MENU TOGGLE =====
-            function toggleUserMenu() {
-                const dropdown = document.getElementById('userMenuDropdown');
-                dropdown.classList.toggle('show');
-            }
-            
-            // Close dropdown when clicking outside
-            document.addEventListener('click', function(event) {
-                const userMenu = document.querySelector('.user-menu');
-                const dropdown = document.getElementById('userMenuDropdown');
-                
-                if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
-                    dropdown.classList.remove('show');
                 }
             });
         </script>
