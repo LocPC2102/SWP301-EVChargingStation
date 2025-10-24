@@ -84,17 +84,56 @@
 <div>
     <h2><fmt:message key="sidebar.station" /> (${stationList.size()})</h2>
 
-    <%-- Statistics Card Block (Unchanged) --%>
     <div class="stat-container">
+
+        <%-- Card 1: Total Stations (Mô phỏng Tăng) --%>
         <div class="stat-card">
-            <h4><fmt:message key="station.stats.total" /></h4> <p>${totalStations}</p>
+            <h4><fmt:message key="station.stats.total" /></h4>
+            <div class="stat-content">
+                <div class="stat-main">
+                    <p>${totalStations}</p>
+                    <span class="stat-from">from 2024</span>
+                </div>
+
+                <span class="stat-change increase">
+                    <i class="fas fa-arrow-up"></i>
+                    5.0%
+                </span>
+            </div>
         </div>
+
+        <%-- Card 2: Active Stations (Mô phỏng không đổi) --%>
         <div class="stat-card">
-            <h4><fmt:message key="station.stats.active" /></h4> <p>${activeStations}</p>
+            <h4><fmt:message key="station.stats.active" /></h4>
+            <div class="stat-content">
+                <div class="stat-main">
+                    <p>${activeStations}</p>
+                    <span class="stat-from">from 2024</span>
+                </div>
+
+                <span class="stat-change no-change">
+                    0.0%
+                </span>
+            </div>
         </div>
+
+        <%-- Card 3: Inactive Stations (Mô phỏng Giảm) --%>
         <div class="stat-card">
-            <h4><fmt:message key="station.stats.inactive" /></h4> <p>${inactiveStations}</p>
+            <h4><fmt:message key="station.stats.inactive" /></h4>
+            <div class="stat-content">
+                <div class="stat-main">
+                    <p>${inactiveStations}</p>
+                    <span class="stat-from">from 2024</span>
+                </div>
+
+                <span class="stat-change decrease">
+                    <i class="fas fa-arrow-down"></i>
+                    20.0%
+                </span>
+            </div>
         </div>
+
+        <%-- Card 4: View Map Link (Đã căn chỉnh) --%>
         <div class="stat-card stat-card-link">
             <h4><fmt:message key="station.stats.viewMap" /></h4>
             <p style="font-size: 2rem; text-align: center; margin-top: 10px;">
@@ -104,7 +143,6 @@
             </p>
         </div>
     </div>
-
     <%-- ============================================= --%>
     <%-- NEW FILTER BAR --%>
     <%-- ============================================= --%>

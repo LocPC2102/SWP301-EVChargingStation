@@ -13,21 +13,67 @@
 
 <%-- Khối Thống kê (Giữ nguyên) --%>
 <div class="stat-container">
+
+    <%-- Card 1: Total Drivers --%>
     <div class="stat-card">
         <h4><fmt:message key="user.stats.total" /></h4>
-        <p>${totalDrivers}</p>
+        <%-- Wrapper mới cho nội dung --%>
+        <div class="stat-content">
+            <%-- Wrapper cho số liệu bên trái --%>
+            <div class="stat-main">
+                <p>${totalDrivers}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            
+            <span class="stat-change increase">
+                <i class="fas fa-arrow-up"></i>
+                5.0%
+            </span>
+        </div>
     </div>
+
+    <%-- Card 2: Pending Drivers --%>
     <div class="stat-card">
         <h4><fmt:message key="user.stats.pending" /></h4>
-        <p>${pendingDrivers}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${pendingDrivers}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            <span class="stat-change increase">
+                <i class="fas fa-arrow-up"></i>
+                1.2%
+            </span>
+        </div>
     </div>
+
+    <%-- Card 3: Active Drivers --%>
     <div class="stat-card">
         <h4><fmt:message key="user.stats.active" /></h4>
-        <p>${activeDrivers}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${activeDrivers}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            <span class="stat-change decrease">
+                <i class="fas fa-arrow-down"></i>
+                2.8%
+            </span>
+        </div>
     </div>
+
+    <%-- Card 4: Today's Signups --%>
     <div class="stat-card">
         <h4><fmt:message key="user.stats.today" /></h4>
-        <p>${todaySignups}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${todaySignups}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            <span class="stat-change no-change">
+                0.0%
+            </span>
+        </div>
     </div>
 </div>
 

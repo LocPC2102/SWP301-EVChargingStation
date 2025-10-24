@@ -186,11 +186,62 @@ tbody tr:hover { background-color: #f3f4f6; } /* Slightly different hover */
 .stat-card { flex-grow: 1; flex-basis: 200px; /* Adjusted basis */ background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; /* Smoother radius */ padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); transition: all 0.2s ease-in-out; }
 .stat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
 .stat-card h4 { font-size: 13px; font-weight: 600; color: #6c757d; text-transform: uppercase; margin: 0 0 10px 0; }
-.stat-card p { font-size: 28px; /* Slightly smaller */ font-weight: 700; color: #343a40; margin: 0; line-height: 1.2;}
-/* Specific for Map Link Card */
-.stat-card-link { /* Optional styling */ }
-.stat-card-link a { text-decoration: none; color: var(--dark-accent-color, #3b82f6); transition: opacity 0.2s; display: block; }
-.stat-card-link a:hover { opacity: 0.8; }
+.stat-content {
+    display: flex;
+    justify-content: space-between; /* Đẩy 2 item con ra 2 bên */
+    align-items: flex-start; /* Căn lề trên cùng */
+    gap: 8px;
+}
+
+/* --- MỚI: Wrapper cho Số liệu + chữ 'from' --- */
+.stat-main {
+    line-height: 1.2;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #343a40;
+    margin: 0;
+    line-height: 1.2;
+    display: inline; /* Hiển thị trên cùng 1 hàng */
+    margin-right: 8px; /* Khoảng cách với chữ 'from' */
+}
+
+.stat-from {
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+    display: inline; /* Hiển thị trên cùng 1 hàng */
+}
+
+/* --- SỬA: CSS cho thẻ % --- */
+.stat-change {
+    display: inline-flex; /* Dùng inline-flex để căn icon */
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    flex-shrink: 0; /* Ngăn thẻ bị co lại */
+    /* align-self: flex-start; <-- XÓA DÒNG NÀY */
+}
+.stat-change i {
+    margin-right: 4px;
+    font-size: 11px;
+}
+.stat-change.increase {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+.stat-change.decrease {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+.stat-change.no-change {
+    background-color: #e5e7eb;
+    color: #4b5563;
+}
 
 /* --- NÚT BẬT/TẮT THEME --- */
 .theme-switch { position: relative; display: inline-block; width: 60px; height: 34px; }
@@ -276,11 +327,40 @@ body.dark-mode .btn-clear-filter { color: #8b949e; }
 body.dark-mode .btn-clear-filter:hover { background-color: rgba(255, 255, 255, 0.1); color: #f0f6fc; }
 
 /* Dark Mode Stats Cards */
-body.dark-mode .stat-card { background-color: rgba(31, 41, 55, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: none; backdrop-filter: blur(8px); }
-body.dark-mode .stat-card:hover { background-color: rgba(255, 255, 255, 0.07); box-shadow: none; }
-body.dark-mode .stat-card h4 { color: #8b949e; }
-body.dark-mode .stat-card p { color: #f0f6fc; }
-body.dark-mode .stat-card-link a { color: #60a5fa; }
+body.dark-mode .stat-card {
+    background-color: rgba(31, 41, 55, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    backdrop-filter: blur(8px);
+}
+body.dark-mode .stat-card:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    box-shadow: none;
+}
+body.dark-mode .stat-card h4 {
+    color: #8b949e;
+}
+body.dark-mode .stat-card p {
+    color: #f0f6fc;
+}
+body.dark-mode .stat-from {
+    color: #8b949e;
+}
+body.dark-mode .stat-change.increase {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+}
+body.dark-mode .stat-change.decrease {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+body.dark-mode .stat-change.no-change {
+    background-color: rgba(107, 114, 128, 0.2);
+    color: #9ca3af;
+}
+body.dark-mode .stat-card-link a {
+    color: #60a5fa;
+}
 
 /* Dark Mode Detail Panels */
 body.dark-mode #userDetailPanel, body.dark-mode #staffDetailPanel, body.dark-mode #incidentDetailPanel {
