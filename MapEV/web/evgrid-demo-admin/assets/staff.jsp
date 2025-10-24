@@ -12,26 +12,71 @@
 
 <h2><fmt:message key="staffList.title" /></h2>
 
-<%-- Khối Thống kê (Giữ nguyên) --%>
 <div class="stat-container">
+    <%-- Card 1: Total Staff (Mô phỏng Tăng) --%>
     <div class="stat-card">
         <h4><fmt:message key="staff.stats.total" /></h4>
-        <p>${totalStaff}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${totalStaff}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            
+            <span class="stat-change increase">
+                <i class="fas fa-arrow-up"></i>
+                7.1%
+            </span>
+        </div>
     </div>
+
+    <%-- Card 2: Active Staff (Mô phỏng không đổi) --%>
     <div class="stat-card">
         <h4><fmt:message key="staff.stats.active" /></h4>
-        <p>${activeStaff}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${activeStaff}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            
+            <span class="stat-change no-change">
+                0.0%
+            </span>
+        </div>
     </div>
+
+    <%-- Card 3: Total Cash Handled (Mô phỏng Tăng) --%>
     <div class="stat-card">
         <h4><fmt:message key="staff.stats.totalCash" /></h4>
-        <p><fmt:formatNumber value="${totalCashHandledToday}" type="currency" currencyCode="VND" maxFractionDigits="0"/></p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <%-- Thay thế thẻ formatNumber bằng text cứng --%>
+                <p><fmt:formatNumber value="${totalCashHandledToday}" type="currency" currencyCode="VND" maxFractionDigits="0"/></p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            
+            <span class="stat-change increase">
+                <i class="fas fa-arrow-up"></i>
+                5.9%
+            </span>
+        </div>
     </div>
+
+    <%-- Card 4: Today Staff Added (Mô phỏng Giảm) --%>
     <div class="stat-card">
         <h4><fmt:message key="staff.stats.todayAdded" /></h4>
-        <p>${todayStaffAdded}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${todayStaffAdded}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            
+            <span class="stat-change decrease">
+                <i class="fas fa-arrow-down"></i>
+                66.7%
+            </span>
+        </div>
     </div>
 </div>
-
 <%-- ============================================= --%>
 <%-- THANH FILTER MỚI --%>
 <%-- ============================================= --%>
@@ -297,17 +342,7 @@
             form.addEventListener('submit', updateHiddenFields);
         }
 
-        // --- THÊM JS CHO NÚT DETAIL (NẾU CẦN MỞ MODAL) ---
-        // const detailButtons = document.querySelectorAll('.btn-detail-staff');
-        // detailButtons.forEach(button => {
-        //     button.addEventListener('click', function() {
-        //         const row = this.closest('tr');
-        //         const staffId = row.dataset.staffid;
-        //         // Lấy các data khác từ row.dataset nếu cần
-        //         console.log("Detail clicked for staff:", staffId);
-        //         // Code mở modal và điền dữ liệu vào đây...
-        //     });
-        // });
+
 
     });
 </script>
