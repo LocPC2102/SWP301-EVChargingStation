@@ -442,65 +442,8 @@
                     </div>
                 </div>
 
-                </div> </div> </div> <script>
-        // Placeholder IDs used in the original script, assuming they exist elsewhere
-        // or need to be added if these stats are desired on the dashboard itself.
-        // For now, these lines will cause errors if elements with these IDs don't exist.
-        /* function loadDashboardStats() {
-            // Initialize all counters - Assuming these IDs exist in the HTML
-            // document.getElementById('totalBookings').textContent = '0'; 
-            // document.getElementById('activeBookings').textContent = '0';
-            // document.getElementById('completedToday').textContent = '0';
-            // document.getElementById('cashTopups').textContent = '0'; 
-            // document.getElementById('headerActiveBookings').textContent = '0'; 
-            // document.getElementById('headerActiveChargers').textContent = '0'; 
-
-            // Fetch booking statistics
-            fetch('<%= request.getContextPath() %>/BookingController?action=getStationBookingsForStaff')
-                .then(response => {
-                    if (!response.ok) throw new Error('Network response was not ok');
-                    return response.json();
-                })
-                .then(data => {
-                    if (data && Array.isArray(data)) {
-                        let activeCount = 0;
-                        let completedCount = 0;
-                        
-                        data.forEach(booking => {
-                            if (booking.status === 'Active' || booking.status === 'Booking') {
-                                activeCount++;
-                            }
-                            if (booking.status === 'Completed') {
-                                // Consider checking if completion date is today
-                                completedCount++;
-                            }
-                        });
-                        
-                        // Update relevant elements if they exist
-                        // if(document.getElementById('totalBookings')) document.getElementById('totalBookings').textContent = data.length;
-                        // if(document.getElementById('activeBookings')) document.getElementById('activeBookings').textContent = activeCount;
-                        // if(document.getElementById('completedToday')) document.getElementById('completedToday').textContent = completedCount;
-                        // if(document.getElementById('headerActiveBookings')) document.getElementById('headerActiveBookings').textContent = activeCount;
-                    }
-                })
-                .catch(error => {
-                    console.error('Could not load booking statistics:', error);
-                });
-            
-            // Simulate charger stats 
-            // setTimeout(() => {
-            //     if(document.getElementById('headerActiveChargers')) document.getElementById('headerActiveChargers').textContent = Math.floor(Math.random() * 5 + 3); 
-            // }, 500);
-
-             // Add fetch logic for cash topups if needed
-             // fetch('.../CashTopupController?action=getTodayStats') ...
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            // loadDashboardStats(); 
-            // setInterval(loadDashboardStats, 30000); // Auto-refresh
-        });
-        */
-    </script>
+                </div> 
+        </div> 
+    </div>
 </body>
 </html>
