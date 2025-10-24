@@ -25,6 +25,7 @@ public class ViewSubscriptionPlansController extends HttpServlet {
             // Load all subscription plans
             SubscriptionPlanDAO planDAO = new SubscriptionPlanDAO();
             List<SubscriptionPlanDTO> plans = planDAO.getAllActivePlans();
+            System.out.println("Total active plans: " + plans.size());
             
             // Check if user is logged in
             HttpSession session = request.getSession(false);
@@ -36,21 +37,23 @@ public class ViewSubscriptionPlansController extends HttpServlet {
                 SubscriptionDTO activeSubscription = subscriptionDAO.getActiveSubscriptionByUser(user.getUserId().toString());
                 
                 if (activeSubscription != null) {
-                    request.setAttribute("activeSubscription", activeSubscription);
-                    System.out.println("User has active subscription: " + activeSubscription.getPlanName());
+                    // ✅ SET VÀO SESSION (không phải request)
+                    session.setAttribute("activeSubscription", activeSubscription);
+                    
+                    System.out.println(">>> Active subscription found:");
+                    System.out.println("    Plan Name: " + activeSubscription.getPlanName());
+                    System.out.println("    End Date: " + activeSubscription.getEndDate());
+                    System.out.println("    Monthly Fee: " + activeSubscription.getMonthlyFee());
+                } else {
+                    session.removeAttribute("activeSubscription");
+                    System.out.println(">>> No active subscription found");
                 }
             }
             
             request.setAttribute("plans", plans);
             
-            // Store in session to use after redirect
-            request.getSession().setAttribute("plans", plans);
-            if (request.getAttribute("activeSubscription") != null) {
-                request.getSession().setAttribute("activeSubscription", request.getAttribute("activeSubscription"));
-            }
-            
-            // Redirect to keep URL clean
-            response.sendRedirect(request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/our-plans.jsp");
+            request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/our-plans.jsp")
+               .forward(request, response);
             
         } catch (Exception e) {
             e.printStackTrace();

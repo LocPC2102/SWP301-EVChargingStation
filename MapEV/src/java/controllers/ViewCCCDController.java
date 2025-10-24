@@ -118,7 +118,7 @@ public class ViewCCCDController extends HttpServlet {
         boolean needsWatermark = isOwner && !isAdmin;
         if (needsWatermark) {
             processedImage = addWatermark(processedImage, "EV POWER - SECURITY INFORMATION");
-            System.out.println("✅ Watermark applied for user: " + loginUser.getFullName());
+            System.out.println(" Watermark applied for user: " + loginUser.getFullName());
         }
         
         // Convert to bytes
