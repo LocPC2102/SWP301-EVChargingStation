@@ -1209,4 +1209,41 @@ public class ChargingSessionDAO {
 
         return bookings;
     }
+
+    public boolean isConnectorInUse(String connectorId) {
+        String sql = "SELECT COUNT(*) AS InUseCount FROM ChargingSessions "
+                + "WHERE ConnectorId = ? AND Status = 'Active'";
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, connectorId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("InUseCount") > 0; // Nếu có phiên sạc đang active, trả về true
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error checking connector usage: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return false; // Mặc định trả về false nếu có lỗi
+    }
+    
+    public boolean isConnectorExist(String stationId, String poleId, String connectorId) {
+    String sql = "SELECT COUNT(*) AS Count FROM Connectors c "
+               + "INNER JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
+               + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
+               + "WHERE cs.StationId = ? AND cp.PoleId = ? AND c.ConnectorId = ?";
+    try (Connection conn = DBUtils.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setString(1, stationId);
+        stmt.setString(2, poleId);
+        stmt.setString(3, connectorId);
+        ResultSet rs = stmt.executeQuery();
+        if (rs.next()) {
+            return rs.getInt("Count") > 0; // Nếu tồn tại, trả về true
+        }
+    } catch (Exception e) {
+        System.out.println("[ERROR] Error checking connector validity: " + e.getMessage());
+        e.printStackTrace();
+    }
+    return false; // Mặc định trả về false nếu có lỗi
+}
 }

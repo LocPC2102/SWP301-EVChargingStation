@@ -1860,12 +1860,11 @@
                     }
 
                 } catch (e) {
+                    console.error("Invalid QR code format:", e.message);
                     document.getElementById("qrStatus").textContent = "Invalid QR code. Please try again.";
-                    // Encode the error message to pass it as a query parameter
                     const errorMessage = encodeURIComponent("Invalid QR code format: " + e.message);
-
-                    // Redirect to ViewChargingController with the error message
-                    window.location.href = `ViewChargingController?error=${errorMessage}`;
+                    // Hiển thị lỗi trong toast
+                    showToast('Error', 'Invalid QR Code. Please try again', 'error');
                 }
             }
 
