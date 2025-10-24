@@ -31,55 +31,7 @@
     body.dark-mode .status-active { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
     body.dark-mode .status-inactive, body.dark-mode .status-maintenance { background-color: rgba(107, 114, 128, 0.2); color: #9ca3af; }
 
-    /* ============================================= */
-    /* ### CSS CHO THANH FILTER/SEARCH MỚI ### */
-    /* (Tái sử dụng từ các trang khác) */
-    /* ============================================= */
-    .filter-bar { background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); transition: all 0.3s; }
-    .new-filter-form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    /* --- A. Nhóm Search (Trái) --- */
-    .search-input-wrapper { /* Chỉ cần input wrapper, không cần select type */
-        position: relative;
-        display: flex;
-        align-items: center;
-        border: 1px solid #d1d5db;
-        border-radius: 6px;
-        overflow: hidden;
-        transition: all 0.3s;
-        flex-grow: 1; /* Cho phép co giãn */
-        min-width: 300px;
-    }
-    .search-input-wrapper:focus-within {
-        border-color: var(--dark-accent-color);
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-    }
-    .search-input-wrapper .search-icon { position: absolute; left: 10px; width: 20px; height: 20px; color: #9ca3af; }
-    .search-input-wrapper .search-icon svg { width: 100%; height: 100%; }
-    .search-input-main { width: 100%; padding: 10px 12px 10px 38px; border: none; font-size: 14px; transition: all 0.3s; background: transparent; /* Make input background transparent */ }
-    .search-input-main:focus { outline: none; }
-    /* --- B. Nhóm Actions (Phải) --- */
-    .filter-actions-wrapper { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .filter-select-dropdown { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; background-color: #ffffff; transition: all 0.3s; min-width: 140px; }
-    .filter-select-dropdown:focus { border-color: var(--dark-accent-color); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); outline: none; }
-    .btn-filter { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 6px; cursor: pointer; text-decoration: none; font-weight: 500; background-color: #111827; color: white; border: 1px solid #111827; transition: all 0.2s; }
-    .btn-filter:hover { background-color: #374151; }
-    .btn-filter svg { width: 16px; height: 16px; }
-    .btn-clear-filter { padding: 8px 12px; color: #4b5563; font-weight: 500; text-decoration: none; border-radius: 6px; transition: all 0.2s; }
-    .btn-clear-filter:hover { background-color: #f3f4f6; color: #111827; }
-    /* --- Dark Mode cho Filter Mới --- */
-    body.dark-mode .filter-bar { background-color: rgba(31, 41, 55, 0.3); border-color: rgba(255, 255, 255, 0.1); box-shadow: none; backdrop-filter: blur(8px); }
-    body.dark-mode .search-input-wrapper { background-color: transparent; border-color: rgba(255, 255, 255, 0.2); }
-    body.dark-mode .search-input-wrapper:focus-within { border-color: var(--dark-accent-color); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); }
-    body.dark-mode .search-input-wrapper .search-icon { color: #8b949e; }
-    body.dark-mode .search-input-main { color: #c9d1d9; }
-    body.dark-mode .search-input-main::placeholder { color: #8b949e; }
-    body.dark-mode .filter-select-dropdown { background-color: transparent; border-color: rgba(255, 255, 255, 0.2); color: #c9d1d9; }
-    body.dark-mode .filter-select-dropdown option { background-color: #0D1117; color: #c9d1d9; }
-    body.dark-mode .btn-filter { background-color: var(--dark-accent-color); border-color: var(--dark-accent-color); color: white; }
-    body.dark-mode .btn-filter:hover { filter: brightness(1.15); }
-    body.dark-mode .btn-clear-filter { color: #8b949e; }
-    body.dark-mode .btn-clear-filter:hover { background-color: rgba(255, 255, 255, 0.1); color: #f0f6fc; }
-
+ 
 </style>
 <div>
     <h2><fmt:message key="sidebar.station" /> (${stationList.size()})</h2>

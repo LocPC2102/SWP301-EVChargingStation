@@ -152,7 +152,6 @@ tbody tr:hover { background-color: #f3f4f6; } /* Slightly different hover */
 
 .filter-bar {
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
     border-radius: 8px;
     padding: 12px 16px;
     margin-bottom: 25px;
@@ -182,9 +181,9 @@ tbody tr:hover { background-color: #f3f4f6; } /* Slightly different hover */
 .btn-clear-filter:hover { background-color: #f3f4f6; color: #111827; }
 
 /* --- Stats Cards --- */
-.stat-container { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 25px; /* Consistent margin */}
-.stat-card { flex-grow: 1; flex-basis: 200px; /* Adjusted basis */ background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; /* Smoother radius */ padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); transition: all 0.2s ease-in-out; }
-.stat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
+.stat-container { display: flex; flex-wrap: wrap; gap: 24px; margin: 120px 0 60px 0; /* Consistent margin */}
+.stat-card { flex-grow: 1; flex-basis: 200px; /* Adjusted basis */ background-color: #ffffff; border-radius: 12px; /* Smoother radius */ padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07); transition: all 0.2s ease-in-out; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09); }
 .stat-card h4 { font-size: 13px; font-weight: 600; color: #6c757d; text-transform: uppercase; margin: 0 0 10px 0; }
 .stat-content {
     display: flex;
