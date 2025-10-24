@@ -221,15 +221,7 @@ public class ChargingSessionDAO {
                 + "             WHEN c.ChargingLevel = 'DC' THEN LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_DC, c.MaxPowerKW)) "
                 + "             ELSE LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_AC, c.MaxPowerKW)) "
                 + "         END "
-                + "END, "
-                + "cs.TotalCost = (CASE "
-                + "    WHEN DATEDIFF(SECOND, cs.StartTime, GETDATE()) <= 0 THEN 0 "
-                + "    ELSE CAST(DATEDIFF(SECOND, cs.StartTime, GETDATE()) AS FLOAT) / 3600.0 * "
-                + "         CASE "
-                + "             WHEN c.ChargingLevel = 'DC' THEN LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_DC, c.MaxPowerKW)) "
-                + "             ELSE LEAST(c.MaxPowerKW, ISNULL(v.MaxChargingPowerKW_AC, c.MaxPowerKW)) "
-                + "         END "
-                + "END) * cs.AppliedPricePerKWH "
+                + "END "
                 + "FROM ChargingSessions cs "
                 + "INNER JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
                 + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
@@ -237,8 +229,7 @@ public class ChargingSessionDAO {
 
         String updateConnectorSQL = "UPDATE Connectors SET Status = 'Available' "
                 + "WHERE ConnectorId IN ("
-                + "    SELECT ConnectorId FROM ChargingSessions "
-                + "    WHERE SessionId = ?"
+                + "    SELECT ConnectorId FROM ChargingSessions WHERE SessionId = ?"
                 + ")";
 
         String deductWalletSQL = "UPDATE Users SET "
@@ -256,9 +247,11 @@ public class ChargingSessionDAO {
                 + "WalletBalanceBefore, WalletBalanceAfter, Status, CreatedAt, UpdatedAt) "
                 + "VALUES (?, ?, ?, 'Charge Payment', ?, ?, ?, ?, 'Completed', GETDATE(), GETDATE())";
 
-        // Cập nhật ChargingSession với UserInvoiceId
-//        String updateSessionWithInvoiceSQL = "UPDATE ChargingSessions SET UserInvoiceId = ? WHERE SessionId = ?";
-        try ( Connection conn = DBUtils.getConnection()) {
+        // ✅ NEW: Update subscription UsedFreeKWH
+        String updateSubscriptionUsedKWhSQL = "UPDATE UserSubscriptions SET UsedFreeKWH = UsedFreeKWH + ? "
+                + "WHERE UserId = ? AND Status = 'Active' AND EndDate > GETDATE()";
+
+        try (Connection conn = DBUtils.getConnection()) {
             conn.setAutoCommit(false);
 
             try {
@@ -266,71 +259,172 @@ public class ChargingSessionDAO {
                 double energyDelivered = 0;
                 String userId = null;
                 double walletBalanceBefore = 0;
+                double appliedPricePerKWH = 0;
 
-                // STEP 1: Update session and get cost + energy
-                try ( PreparedStatement stmt = conn.prepareStatement(updateSessionSQL)) {
+                // ✅ Subscription info
+                String planName = "No Plan";
+                double freeKWhRemaining = 0;
+                double discountPercent = 0;
+                double freeKWhUsedInSession = 0;
+
+                // STEP 1: Update session energy (không tính cost ở đây)
+                try (PreparedStatement stmt = conn.prepareStatement(updateSessionSQL)) {
                     stmt.setString(1, sessionId);
                     int result = stmt.executeUpdate();
                     if (result <= 0) {
                         conn.rollback();
-                        System.out.println("No active session found with ID: " + sessionId);
+                        System.out.println("❌ No active session found with ID: " + sessionId);
                         return false;
                     }
-                    System.out.println("Updated " + result + " charging session record");
-
+                    System.out.println("✅ Updated " + result + " charging session record");
                 }
 
-                // STEP 2: Get session info (cost, energy, userId)
-                String getSessionSQL = "SELECT TotalCost, EnergyDeliveredKWH, UserId FROM ChargingSessions WHERE SessionId = ?";
-                try ( PreparedStatement stmt = conn.prepareStatement(getSessionSQL)) {
+                // STEP 2: Get session info
+                String getSessionSQL = "SELECT cs.EnergyDeliveredKWH, cs.UserId, cs.BasePricePerKWH, cs.AppliedPricePerKWH "
+                        + "FROM ChargingSessions WHERE SessionId = ?";
+                try (PreparedStatement stmt = conn.prepareStatement(getSessionSQL)) {
                     stmt.setString(1, sessionId);
                     ResultSet rs = stmt.executeQuery();
                     if (rs.next()) {
-                        totalCost = rs.getDouble("TotalCost");
                         energyDelivered = rs.getDouble("EnergyDeliveredKWH");
                         userId = rs.getString("UserId");
-                        System.out.println("[DEBUG] Session cost: " + totalCost + ", Energy: " + energyDelivered + ", UserId: " + userId);
+                        appliedPricePerKWH = rs.getDouble("AppliedPricePerKWH");
+                        System.out.println("📊 Session info - Energy: " + energyDelivered + " kWh, UserId: " + userId);
                     }
                 }
 
-                // STEP 3: Check if user has enough balance
+                // ✅ STEP 3: CHECK ACTIVE SUBSCRIPTION
+                String getSubscriptionSQL = "SELECT us.UserSubscriptionId, sp.PlanName, sp.MonthlyFreeKWH, "
+                        + "sp.PriceDiscountPercent, us.UsedFreeKWH, us.FreeKWhResetDate "
+                        + "FROM UserSubscriptions us "
+                        + "INNER JOIN SubscriptionPlans sp ON us.PlanId = sp.PlanId "
+                        + "WHERE us.UserId = ? AND us.Status = 'Active' AND us.EndDate > GETDATE()";
+
+                try (PreparedStatement stmt = conn.prepareStatement(getSubscriptionSQL)) {
+                    stmt.setString(1, userId);
+                    ResultSet rs = stmt.executeQuery();
+
+                    if (rs.next()) {
+                        planName = rs.getString("PlanName");
+                        double monthlyFreeKWH = rs.getDouble("MonthlyFreeKWH");
+                        discountPercent = rs.getDouble("PriceDiscountPercent");
+                        double usedFreeKWH = rs.getDouble("UsedFreeKWH");
+
+                        freeKWhRemaining = Math.max(0, monthlyFreeKWH - usedFreeKWH);
+
+                        System.out.println("🎫 Active subscription: " + planName);
+                        System.out.println("   - Monthly Free kWh: " + monthlyFreeKWH);
+                        System.out.println("   - Used Free kWh: " + usedFreeKWH);
+                        System.out.println("   - Remaining Free kWh: " + freeKWhRemaining);
+                        System.out.println("   - Discount: " + discountPercent + "%");
+                    } else {
+                        System.out.println("⚠️ No active subscription found for user");
+                    }
+                }
+
+                // ✅ STEP 4: CALCULATE COST WITH SUBSCRIPTION
+                double chargableKWh = energyDelivered;
+
+                // Trừ Free kWh trước
+                if (freeKWhRemaining > 0) {
+                    if (energyDelivered <= freeKWhRemaining) {
+                        // Toàn bộ session dùng Free kWh
+                        freeKWhUsedInSession = energyDelivered;
+                        chargableKWh = 0;
+                        System.out.println("✅ Entire session covered by Free kWh (" + freeKWhUsedInSession + " kWh)");
+                    } else {
+                        // Một phần dùng Free kWh
+                        freeKWhUsedInSession = freeKWhRemaining;
+                        chargableKWh = energyDelivered - freeKWhRemaining;
+                        System.out.println("✅ Used " + freeKWhUsedInSession + " Free kWh, charging " + chargableKWh + " kWh");
+                    }
+                }
+
+                // Áp dụng discount cho phần còn lại
+                if (chargableKWh > 0 && discountPercent > 0) {
+                    double discountMultiplier = (100 - discountPercent) / 100.0;
+                    totalCost = chargableKWh * appliedPricePerKWH * discountMultiplier;
+                    System.out.println("💰 Cost after " + discountPercent + "% discount: " + totalCost + " VND");
+                } else if (chargableKWh > 0) {
+                    totalCost = chargableKWh * appliedPricePerKWH;
+                    System.out.println("💰 Cost (no discount): " + totalCost + " VND");
+                } else {
+                    totalCost = 0;
+                    System.out.println("💰 Total cost: 0 VND (covered by Free kWh)");
+                }
+
+                // ✅ STEP 5: UPDATE ChargingSession với TotalCost đã tính
+                String updateCostSQL = "UPDATE ChargingSessions SET TotalCost = ? WHERE SessionId = ?";
+                try (PreparedStatement stmt = conn.prepareStatement(updateCostSQL)) {
+                    stmt.setDouble(1, totalCost);
+                    stmt.setString(2, sessionId);
+                    stmt.executeUpdate();
+                    System.out.println("✅ Updated session cost: " + totalCost);
+                }
+
+                // ✅ STEP 6: UPDATE UserSubscriptions UsedFreeKWH
+                if (freeKWhUsedInSession > 0) {
+                    try (PreparedStatement stmt = conn.prepareStatement(updateSubscriptionUsedKWhSQL)) {
+                        stmt.setDouble(1, freeKWhUsedInSession);
+                        stmt.setString(2, userId);
+                        int updated = stmt.executeUpdate();
+                        if (updated > 0) {
+                            System.out.println("✅ Updated subscription UsedFreeKWH: +" + freeKWhUsedInSession + " kWh");
+                        }
+                    }
+                }
+
+                // STEP 7: Check wallet balance
                 String checkBalanceSQL = "SELECT WalletBalance FROM Users WHERE UserId = ?";
-                try ( PreparedStatement stmt = conn.prepareStatement(checkBalanceSQL)) {
+                try (PreparedStatement stmt = conn.prepareStatement(checkBalanceSQL)) {
                     stmt.setString(1, userId);
                     ResultSet rs = stmt.executeQuery();
                     if (rs.next()) {
-                        double currentBalance = rs.getDouble("WalletBalance");
-                        if (currentBalance < totalCost) {
+                        walletBalanceBefore = rs.getDouble("WalletBalance");
+                        if (walletBalanceBefore < totalCost) {
                             conn.rollback();
-                            System.out.println("[ERROR] Insufficient wallet balance. Required: " + totalCost + ", Available: " + currentBalance);
+                            System.out.println("❌ Insufficient wallet balance. Required: " + totalCost 
+                                    + ", Available: " + walletBalanceBefore);
                             return false;
                         }
                     }
                 }
 
-                // STEP 4: Deduct wallet balance
-                try ( PreparedStatement stmt = conn.prepareStatement(deductWalletSQL)) {
-                    stmt.setDouble(1, totalCost); // Deduct from wallet
-                    stmt.setDouble(2, totalCost); // Add to lifetime spending
-                    stmt.setDouble(3, energyDelivered); // Add to total kWh consumed
-                    stmt.setString(4, userId);
+                // STEP 8: Deduct wallet balance (chỉ trừ nếu totalCost > 0)
+                if (totalCost > 0) {
+                    try (PreparedStatement stmt = conn.prepareStatement(deductWalletSQL)) {
+                        stmt.setDouble(1, totalCost);
+                        stmt.setDouble(2, totalCost);
+                        stmt.setDouble(3, energyDelivered);
+                        stmt.setString(4, userId);
 
-                    int updated = stmt.executeUpdate();
-                    if (updated > 0) {
-                        System.out.println("[DEBUG] Wallet deducted: " + totalCost + " VND for user: " + userId);
-                    } else {
-                        conn.rollback();
-                        System.out.println("[ERROR] Failed to deduct wallet balance");
-                        return false;
+                        int updated = stmt.executeUpdate();
+                        if (updated > 0) {
+                            System.out.println("✅ Wallet deducted: " + totalCost + " VND");
+                        } else {
+                            conn.rollback();
+                            System.out.println("❌ Failed to deduct wallet balance");
+                            return false;
+                        }
+                    }
+                } else {
+                    // Vẫn cập nhật TotalKWhConsumed nhưng không trừ tiền
+                    String updateKWhOnlySQL = "UPDATE Users SET TotalKWhConsumed = TotalKWhConsumed + ? WHERE UserId = ?";
+                    try (PreparedStatement stmt = conn.prepareStatement(updateKWhOnlySQL)) {
+                        stmt.setDouble(1, energyDelivered);
+                        stmt.setString(2, userId);
+                        stmt.executeUpdate();
+                        System.out.println("✅ Updated TotalKWhConsumed (no payment required)");
                     }
                 }
 
-                // STEP 5: Tạo UserInvoice
+                // STEP 9: Create invoice
                 String userInvoiceId = UUID.randomUUID().toString();
                 String invoiceNumber = generateInvoiceNumber();
-                String content = "Charging session payment for " + energyDelivered + " kWh";
+                String content = String.format("Charging session: %.2f kWh (Plan: %s, Free kWh used: %.2f, Discount: %.0f%%)",
+                        energyDelivered, planName, freeKWhUsedInSession, discountPercent);
 
-                try ( PreparedStatement stmt = conn.prepareStatement(createInvoiceSQL)) {
+                try (PreparedStatement stmt = conn.prepareStatement(createInvoiceSQL)) {
                     stmt.setString(1, userInvoiceId);
                     stmt.setString(2, invoiceNumber);
                     stmt.setString(3, userId);
@@ -341,18 +435,21 @@ public class ChargingSessionDAO {
                     int result = stmt.executeUpdate();
                     if (result <= 0) {
                         conn.rollback();
-                        System.out.println("[ERROR] Failed to create invoice");
+                        System.out.println("❌ Failed to create invoice");
                         return false;
                     }
-                    System.out.println("[DEBUG] Invoice created: " + invoiceNumber);
+                    System.out.println("✅ Invoice created: " + invoiceNumber);
                 }
 
-                // STEP 6: Tạo Transaction
+                // STEP 10: Create transaction
                 String transactionId = UUID.randomUUID().toString();
                 double walletBalanceAfter = walletBalanceBefore - totalCost;
-                String paymentDetails = "{\"method\": \"wallet\", \"provider\": \"system\", \"sessionId\": \"" + sessionId + "\"}";
+                String paymentDetails = String.format(
+                        "{\"method\": \"wallet\", \"provider\": \"system\", \"sessionId\": \"%s\", "
+                        + "\"plan\": \"%s\", \"freeKWhUsed\": %.2f, \"discount\": %.0f}",
+                        sessionId, planName, freeKWhUsedInSession, discountPercent);
 
-                try ( PreparedStatement stmt = conn.prepareStatement(createTransactionSQL)) {
+                try (PreparedStatement stmt = conn.prepareStatement(createTransactionSQL)) {
                     stmt.setString(1, transactionId);
                     stmt.setString(2, userInvoiceId);
                     stmt.setString(3, userId);
@@ -364,41 +461,41 @@ public class ChargingSessionDAO {
                     int result = stmt.executeUpdate();
                     if (result <= 0) {
                         conn.rollback();
-                        System.out.println("[ERROR] Failed to create transaction");
+                        System.out.println("❌ Failed to create transaction");
                         return false;
                     }
-                    System.out.println("[DEBUG] Transaction created: " + transactionId);
+                    System.out.println("✅ Transaction created: " + transactionId);
                 }
 
-                // STEP 7: Cập nhật ChargingSession với UserInvoiceId
-//                try ( PreparedStatement stmt = conn.prepareStatement(updateSessionWithInvoiceSQL)) {
-//                    stmt.setString(1, userInvoiceId);
-//                    stmt.setString(2, sessionId);
-//                    stmt.executeUpdate();
-//                    System.out.println("[DEBUG] Session updated with invoice ID");
-//                }
-
-                // STEP 8: Update connector status
-                try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
+                // STEP 11: Update connector status
+                try (PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
                     stmt.setString(1, sessionId);
                     stmt.executeUpdate();
-                    System.out.println("Connector status updated to Available");
+                    System.out.println("✅ Connector status updated to Available");
                 }
 
                 conn.commit();
-                System.out.println("[SUCCESS] Stopped charging session: " + sessionId);
-                System.out.println("[SUCCESS] Invoice: " + invoiceNumber + ", Transaction: " + transactionId);
+                System.out.println("========================================");
+                System.out.println("✅ SESSION COMPLETED SUCCESSFULLY");
+                System.out.println("   Session ID: " + sessionId);
+                System.out.println("   Plan: " + planName);
+                System.out.println("   Energy: " + energyDelivered + " kWh");
+                System.out.println("   Free kWh used: " + freeKWhUsedInSession + " kWh");
+                System.out.println("   Discount: " + discountPercent + "%");
+                System.out.println("   Total cost: " + totalCost + " VND");
+                System.out.println("   Invoice: " + invoiceNumber);
+                System.out.println("========================================");
                 return true;
 
             } catch (SQLException e) {
                 conn.rollback();
-                System.out.println("[ERROR] Error stopping charging session: " + e.getMessage());
+                System.out.println("❌ Error stopping charging session: " + e.getMessage());
                 e.printStackTrace();
                 return false;
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Database connection error: " + e.getMessage());
+            System.out.println("❌ Database connection error: " + e.getMessage());
             e.printStackTrace();
             return false;
         }
