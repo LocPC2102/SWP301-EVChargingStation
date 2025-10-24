@@ -1872,11 +1872,9 @@
                 toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
                 toast.id = toastId;
                 toast.style.position = 'relative';
-
                 const iconSvg = type === 'success'
-                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
-                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
-
+                    ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                    : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
                 toast.innerHTML = 
                     '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
                         iconSvg +
@@ -1891,11 +1889,10 @@
                         '</svg>' +
                     '</button>' +
                     '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
-
                 container.appendChild(toast);
 
                 // Auto hide after 5 seconds
-                setTimeout(() => {
+                setTimeout(function() {
                     hideToast(toastId);
                 }, 5000);
             }

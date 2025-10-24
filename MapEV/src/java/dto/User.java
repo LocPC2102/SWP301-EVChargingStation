@@ -11,11 +11,11 @@ public class User {
     private String passwordHash;
     private String role;
     private String status;
-
+    
     private double totalKWhConsumed;
     private double lifetimeSpending;
     private double walletBalance;
-
+    private int dailyBookingLimit = 2; 
     private String googleId;
     private String avatarUrl;
 
@@ -224,4 +224,11 @@ public class User {
         this.updatedAt = updatedAt;
     }
 
+    public int getDailyBookingLimit() {
+        return dailyBookingLimit;
+    }
+
+    public void setDailyBookingLimit(int dailyBookingLimit) {
+        this.dailyBookingLimit = dailyBookingLimit;
+    }
 }

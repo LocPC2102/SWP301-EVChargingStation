@@ -185,9 +185,9 @@ public class UpdateController extends HttpServlet {
                 }
                 session.setAttribute("user", loginUser);
 
-                String successMessage = "Cập nhật thông tin thành công!";
+                String successMessage = "";
                 if (cccdUpdated) {
-                    successMessage += " " + cccdStatusMessage;
+                    successMessage = cccdStatusMessage;
                 }
 
                 request.setAttribute("SUCCESS", successMessage);

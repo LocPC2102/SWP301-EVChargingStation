@@ -11,6 +11,7 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @WebServlet("/IncidentController")
 public class IncidentController extends HttpServlet {
@@ -23,23 +24,40 @@ public class IncidentController extends HttpServlet {
         String forwardUrl = "/evgrid-demo-admin/assets/admin-dashboard.jsp";
 
         try {
-            // 1. Lấy các tham số lọc từ request
+            // 1. Lấy các tham số lọc từ request (như cũ)
             String statusFilter = request.getParameter("statusFilter");
             String severityFilter = request.getParameter("severityFilter");
             String searchStation = request.getParameter("searchStation");
             String searchStaff = request.getParameter("searchStaff");
 
-            // 2. Gọi hàm DAO mới với các tham số lọc
+            // 2. Gọi hàm DAO mới với các tham số lọc (như cũ)
             List<Incident> incidents = dao.getFilteredIncidents(statusFilter, severityFilter, searchStation, searchStaff);
             request.setAttribute("incidents", incidents);
 
-            // 3. Gửi lại các giá trị lọc về JSP để hiển thị lại trên form
+            // 3. Gửi lại các giá trị lọc về JSP (như cũ)
             request.setAttribute("currentStatusFilter", statusFilter);
             request.setAttribute("currentSeverityFilter", severityFilter);
             request.setAttribute("currentSearchStation", searchStation);
             request.setAttribute("currentSearchStaff", searchStaff);
 
-            // 4. Thiết lập view và active page (như cũ)
+            // --- 4. MỚI: LẤY DỮ LIỆU THỐNG KÊ ---
+            try {
+                Map<String, Integer> stats = dao.getIncidentStatistics();
+                request.setAttribute("totalIncident", stats.get("totalIncident"));
+                request.setAttribute("newIncident", stats.get("newIncident"));
+                request.setAttribute("resolvedIncident", stats.get("resolvedIncident"));
+                request.setAttribute("todayIncident", stats.get("todayIncident"));
+            } catch (Exception e) {
+                log("Lỗi khi tải thống kê sự cố: " + e.getMessage(), e);
+                // Đặt giá trị mặc định nếu có lỗi
+                request.setAttribute("totalIncident", 0);
+                request.setAttribute("newIncident", 0);
+                request.setAttribute("resolvedIncident", 0);
+                request.setAttribute("todayIncident", 0);
+            }
+            // --- KẾT THÚC PHẦN MỚI ---
+
+            // 5. Thiết lập view và active page (như cũ)
             request.setAttribute("view", "/evgrid-demo-admin/assets/incident.jsp");
             request.setAttribute("activePage", "incidents");
 

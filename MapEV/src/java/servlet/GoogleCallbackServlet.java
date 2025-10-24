@@ -68,7 +68,7 @@ public class GoogleCallbackServlet extends HttpServlet {
                 User user = userDAO.findOrCreateSocialUser(googleId, email, name, picture);
 
                 if (user != null) {
-                    // FIX: use explicit type instead of 'var' for Java 8 compatibility
+
                     HttpSession session = request.getSession();
                     session.setAttribute("user", user);
                     session.setAttribute("userId", user.getUserId());
