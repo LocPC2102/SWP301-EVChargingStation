@@ -118,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     const loginPasswordToggle = document.getElementById('loginPasswordToggle');
     const registerPasswordToggle = document.getElementById('registerPasswordToggle');
+    const confirmPasswordToggle = document.getElementById('confirmPasswordToggle');
     const loginPassword = document.getElementById('loginPassword');
     const registerPassword = document.getElementById('registerPassword');
     const confirmPassword = document.getElementById('confirmPassword');
@@ -223,15 +224,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========== PASSWORD TOGGLE FUNCTION ==========
     
     function togglePassword(passwordInput, toggleIcon) {
+        console.log('🔄 togglePassword() called');
+        console.log('Current type:', passwordInput.type);
+        console.log('Icon classes before:', toggleIcon.className);
+        
         if (passwordInput.type === 'password') {
             passwordInput.type = 'text';
             toggleIcon.classList.remove('bx-show');
             toggleIcon.classList.add('bx-hide');
+            console.log('✅ Changed to TEXT (visible)');
         } else {
             passwordInput.type = 'password';
             toggleIcon.classList.remove('bx-hide');
             toggleIcon.classList.add('bx-show');
+            console.log('🔒 Changed to PASSWORD (hidden)');
         }
+        
+        console.log('Icon classes after:', toggleIcon.className);
     }
     
     // ========== EVENT LISTENERS FOR NAVIGATION ==========
@@ -270,18 +279,46 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // ========== PASSWORD TOGGLE EVENT LISTENERS ==========
     
+    console.log('🔐 Password Toggle Elements:', {
+        loginPasswordToggle,
+        registerPasswordToggle,
+        confirmPasswordToggle,
+        loginPassword,
+        registerPassword,
+        confirmPassword
+    });
+    
     if (loginPasswordToggle && loginPassword) {
+        console.log('✅ Login password toggle attached');
         loginPasswordToggle.addEventListener('click', (e) => {
+            console.log('👆 Login password toggle clicked');
             e.preventDefault();
             togglePassword(loginPassword, loginPasswordToggle);
         });
+    } else {
+        console.error('❌ Login password toggle NOT found');
     }
     
     if (registerPasswordToggle && registerPassword) {
+        console.log('✅ Register password toggle attached');
         registerPasswordToggle.addEventListener('click', (e) => {
+            console.log('👆 Register password toggle clicked');
             e.preventDefault();
             togglePassword(registerPassword, registerPasswordToggle);
         });
+    } else {
+        console.error('❌ Register password toggle NOT found');
+    }
+    
+    if (confirmPasswordToggle && confirmPassword) {
+        console.log('✅ Confirm password toggle attached');
+        confirmPasswordToggle.addEventListener('click', (e) => {
+            console.log('👆 Confirm password toggle clicked');
+            e.preventDefault();
+            togglePassword(confirmPassword, confirmPasswordToggle);
+        });
+    } else {
+        console.error('❌ Confirm password toggle NOT found');
     }
 
     // ========== FORGOT PASSWORD FORM LOGIC ==========
@@ -716,23 +753,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (contentType.includes('application/json')) {
                     const data = await res.json();
                     if (data.success) {
-                        toast.success('Register Success!', 'Move to Login Page');
+                        toast.success('Đăng ký thành công!', 'Chuyển đến trang đăng nhập...');
                         setTimeout(() => switchToLogin(), 1500);
                     } else {
-                        toast.error('Register Failed', data.message || 'Please try again');
+                        toast.error('Đăng ký thất bại', data.message || 'Vui lòng thử lại');
                     }
                 } else {
                     const text = await res.text();
                     if (res.ok && /Registration successful|Đăng ký thành công|success/i.test(text)) {
-                        toast.success('Register Success!', 'Move to Login Page');
+                        toast.success('Đăng ký thành công!', 'Chuyển đến trang đăng nhập...');
                         setTimeout(() => switchToLogin(), 1500);
                     } else {
-                        toast.error('Register Failed', data.message || 'Please try again');
+                        toast.error('Đăng ký thất bại', text || 'Vui lòng thử lại');
                     }
                 }
             } catch (err) {
                 console.error('Register submit error:', err);
-                toast.error('System Failed', 'Please try again later');
+                toast.error('Lỗi hệ thống', 'Vui lòng thử lại sau');
             } finally {
                 if (registerSubmitButton) {
                     registerSubmitButton.disabled = false;
