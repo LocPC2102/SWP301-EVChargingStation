@@ -204,8 +204,13 @@ tbody tr:hover { background-color: #f3f4f6; } /* Slightly different hover */
 
 input:checked + .slider { background-color: var(--dark-accent-color); }
 input:checked + .slider:before { transform: translateX(26px); }
-
-body.dark-mode { background-color: #0D1117; color: #c9d1d9; }
+body.dark-mode { 
+    background-color: #000000; /* Thay đổi thành màu đen tuyền */
+    color: #c9d1d9; 
+}
+body.dark-mode .app-container {
+    background-color: transparent; /* Cho phép nền đen của body hiển thị qua */
+}
 body.dark-mode .content-card, body.dark-mode .sidebar { background-color: rgba(31, 41, 55, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: none; backdrop-filter: blur(8px); }
 body.dark-mode h2, body.dark-mode h3, body.dark-mode h4, body.dark-mode summary { color: #f0f6fc; } /* Added h3 */
 body.dark-mode table, body.dark-mode th, body.dark-mode td { border-color: rgba(255, 255, 255, 0.1); }
