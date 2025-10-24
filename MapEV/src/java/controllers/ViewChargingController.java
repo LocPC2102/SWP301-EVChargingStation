@@ -56,12 +56,12 @@ public class ViewChargingController extends HttpServlet {
             // === QUAN TRỌNG: LẤY LẠI USER MỚI NHẤT TỪ DATABASE ===
             UserDAO userDAO = new UserDAO();
             User updatedUser = userDAO.getUserById(loginUser.getUserId());
-            
+
             if (updatedUser != null) {
                 // Cập nhật user trong session với dữ liệu mới nhất từ DB
                 session.setAttribute("user", updatedUser);
                 loginUser = updatedUser; // Dùng updated user cho các xử lý tiếp theo
-                
+
                 System.out.println("[DEBUG 4.2] User refreshed from database");
                 System.out.println("[DEBUG 4.3] Updated Wallet Balance: " + updatedUser.getWalletBalance());
             } else {
@@ -93,7 +93,7 @@ public class ViewChargingController extends HttpServlet {
             double thisMonthTotalCost = sessionDAO.getThisMonthTotalCost(loginUser.getUserId());
             double todayTotalCost = sessionDAO.getTodayTotalCost(loginUser.getUserId());
             double totalChargingCost = sessionDAO.getTotalChargingCost(loginUser.getUserId());
-            
+
             System.out.println("[DEBUG 9] TodayChargingCount: " + todayChargingCount);
             System.out.println("[DEBUG 10] ThisMonthTotalCost: " + thisMonthTotalCost);
             System.out.println("[DEBUG 10.1] TodayTotalCost: " + todayTotalCost);
@@ -132,6 +132,22 @@ public class ViewChargingController extends HttpServlet {
             System.out.println("[DEBUG 11.1] Final Wallet Balance in Session: " + loginUser.getWalletBalance());
 
             request.setAttribute("activePage", "charging");
+
+            String successMessage = (String) request.getAttribute("SUCCESS");
+            String errorMessage = (String) request.getAttribute("ERROR");
+
+            // Nếu có parameter error từ query string, ghi đè
+            String paramError = request.getParameter("error");
+            if (paramError != null && !paramError.isEmpty()) {
+                errorMessage = paramError; // ghi đè
+            }
+
+            if (successMessage != null) {
+                request.setAttribute("SUCCESS", successMessage);
+            }
+            if (errorMessage != null) {
+                request.setAttribute("ERROR", errorMessage);
+            }
 
             System.out.println("[DEBUG 12] Forwarding to dashboardDriver.jsp");
             request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp")

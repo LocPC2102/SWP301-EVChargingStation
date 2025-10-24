@@ -45,6 +45,7 @@ public class GetActiveSessionInfo extends HttpServlet {
             String sessionId = activeSession.getSessionId();
             double totalCost = activeSession.getTotalCost();
             double walletBalance = walletDAO.getWalletBalance(loginUser.getUserId());
+            System.out.println("[GetActiveSessionInfo] Wallet balance from DB: " + walletBalance);
 
             System.out.println("[GetActiveSessionInfo] Returning SOC: " + soc + ", Time: " + timeRemaining + ", Cost: " + totalCost);
 

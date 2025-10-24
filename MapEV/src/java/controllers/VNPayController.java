@@ -40,144 +40,144 @@ public class VNPayController extends HttpServlet {
     }
 
     private void createPayment(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {
-    
-    HttpSession session = request.getSession();
-    Object userObj = session.getAttribute("user");
-    
-    if (userObj == null) {
-        response.sendRedirect("login.jsp");
-        return;
-    }
-    
-    String amountStr = request.getParameter("amount");
-    if (amountStr == null || amountStr.isEmpty()) {
-        session.setAttribute("error", "Vui lòng nhập số tiền nạp");
-        response.sendRedirect("ViewChargingController");
-        return;
-    }
-    
-    try {
-        long amount = Long.parseLong(amountStr) * 100;
-        
-        if (amount < 1000000) {
-            session.setAttribute("error", "Số tiền nạp tối thiểu là 10,000 VND");
+            throws ServletException, IOException {
+
+        HttpSession session = request.getSession();
+        Object userObj = session.getAttribute("user");
+
+        if (userObj == null) {
+            response.sendRedirect("login.jsp");
+            return;
+        }
+
+        String amountStr = request.getParameter("amount");
+        if (amountStr == null || amountStr.isEmpty()) {
+            session.setAttribute("error", "Vui lòng nhập số tiền nạp");
             response.sendRedirect("ViewChargingController");
             return;
         }
-        
-        if (amount > 5000000000L) {
-            session.setAttribute("error", "Số tiền nạp tối đa là 50,000,000 VND");
-            response.sendRedirect("ViewChargingController");
-            return;
-        }
-        
-        String vnp_Version = "2.1.0";
-        String vnp_Command = "pay";
-        String orderType = "other";
-        String vnp_TxnRef = String.valueOf(System.currentTimeMillis());
-        String vnp_IpAddr = request.getRemoteAddr();
-        
-        // TẠO RETURN URL
-        String scheme = request.getScheme();
-        String serverName = request.getServerName();
-        int serverPort = request.getServerPort();
-        String contextPath = request.getContextPath();
-        
-        String baseUrl;
-        String forwardedHost = request.getHeader("X-Forwarded-Host");
-        String forwardedProto = request.getHeader("X-Forwarded-Proto");
-        
-        if (forwardedHost != null) {
-            String protocol = (forwardedProto != null) ? forwardedProto : "https";
-            baseUrl = protocol + "://" + forwardedHost + contextPath;
-        } else {
-            if (serverPort == 80 || serverPort == 443) {
-                baseUrl = scheme + "://" + serverName + contextPath;
-            } else {
-                baseUrl = scheme + "://" + serverName + ":" + serverPort + contextPath;
+
+        try {
+            long amount = Long.parseLong(amountStr) * 100;
+
+            if (amount < 1000000) {
+                session.setAttribute("error", "Số tiền nạp tối thiểu là 10,000 VND");
+                response.sendRedirect("ViewChargingController");
+                return;
             }
-        }
-        
-        String returnUrl = baseUrl + "/vnpay-return";
-        
-        Map<String, String> vnp_Params = new HashMap<>();
-        vnp_Params.put("vnp_Version", vnp_Version);
-        vnp_Params.put("vnp_Command", vnp_Command);
-        vnp_Params.put("vnp_TmnCode", VNPayConfig.vnp_TmnCode);
-        vnp_Params.put("vnp_Amount", String.valueOf(amount));
-        vnp_Params.put("vnp_CurrCode", "VND");
-        vnp_Params.put("vnp_TxnRef", vnp_TxnRef);
-        vnp_Params.put("vnp_OrderInfo", "Thanh toan don hang:" + vnp_TxnRef);
-        vnp_Params.put("vnp_OrderType", orderType);
-        vnp_Params.put("vnp_Locale", "vn");
-        vnp_Params.put("vnp_ReturnUrl", returnUrl);
-        vnp_Params.put("vnp_IpAddr", vnp_IpAddr);
-        
-        Calendar cld = Calendar.getInstance(TimeZone.getTimeZone("Etc/GMT+7"));
-        SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMddHHmmss");
-        String vnp_CreateDate = formatter.format(cld.getTime());
-        vnp_Params.put("vnp_CreateDate", vnp_CreateDate);
-        
-        cld.add(Calendar.MINUTE, 15);
-        String vnp_ExpireDate = formatter.format(cld.getTime());
-        vnp_Params.put("vnp_ExpireDate", vnp_ExpireDate);
-        
-        // CÁCH ĐÚNG: Theo tài liệu VNPay
-        List<String> fieldNames = new ArrayList<>(vnp_Params.keySet());
-        Collections.sort(fieldNames);
-        
-        StringBuilder hashData = new StringBuilder();
-        StringBuilder query = new StringBuilder();
-        
-        Iterator<String> itr = fieldNames.iterator();
-        while (itr.hasNext()) {
-            String fieldName = itr.next();
-            String fieldValue = vnp_Params.get(fieldName);
-            
-            if (fieldValue != null && !fieldValue.isEmpty()) {
-                // QUAN TRỌNG: Encode cả fieldName và fieldValue khi hash
-                hashData.append(URLEncoder.encode(fieldName, StandardCharsets.US_ASCII.toString()));
-                hashData.append('=');
-                hashData.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
-                
-                // Query string cũng encode
-                query.append(URLEncoder.encode(fieldName, StandardCharsets.US_ASCII.toString()));
-                query.append('=');
-                query.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
-                
-                if (itr.hasNext()) {
-                    query.append('&');
-                    hashData.append('&');
+
+            if (amount > 5000000000L) {
+                session.setAttribute("error", "Số tiền nạp tối đa là 50,000,000 VND");
+                response.sendRedirect("ViewChargingController");
+                return;
+            }
+
+            String vnp_Version = "2.1.0";
+            String vnp_Command = "pay";
+            String orderType = "other";
+            String vnp_TxnRef = String.valueOf(System.currentTimeMillis());
+            String vnp_IpAddr = request.getRemoteAddr();
+
+            // TẠO RETURN URL
+            String scheme = request.getScheme();
+            String serverName = request.getServerName();
+            int serverPort = request.getServerPort();
+            String contextPath = request.getContextPath();
+
+            String baseUrl;
+            String forwardedHost = request.getHeader("X-Forwarded-Host");
+            String forwardedProto = request.getHeader("X-Forwarded-Proto");
+
+            if (forwardedHost != null) {
+                String protocol = (forwardedProto != null) ? forwardedProto : "https";
+                baseUrl = protocol + "://" + forwardedHost + contextPath;
+            } else {
+                if (serverPort == 80 || serverPort == 443) {
+                    baseUrl = scheme + "://" + serverName + contextPath;
+                } else {
+                    baseUrl = scheme + "://" + serverName + ":" + serverPort + contextPath;
                 }
             }
+
+            String returnUrl = baseUrl + "/vnpay-return";
+
+            Map<String, String> vnp_Params = new HashMap<>();
+            vnp_Params.put("vnp_Version", vnp_Version);
+            vnp_Params.put("vnp_Command", vnp_Command);
+            vnp_Params.put("vnp_TmnCode", VNPayConfig.vnp_TmnCode);
+            vnp_Params.put("vnp_Amount", String.valueOf(amount));
+            vnp_Params.put("vnp_CurrCode", "VND");
+            vnp_Params.put("vnp_TxnRef", vnp_TxnRef);
+            vnp_Params.put("vnp_OrderInfo", "Thanh toan don hang:" + vnp_TxnRef);
+            vnp_Params.put("vnp_OrderType", orderType);
+            vnp_Params.put("vnp_Locale", "vn");
+            vnp_Params.put("vnp_ReturnUrl", returnUrl);
+            vnp_Params.put("vnp_IpAddr", vnp_IpAddr);
+
+            Calendar cld = Calendar.getInstance(TimeZone.getTimeZone("Etc/GMT+7"));
+            SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMddHHmmss");
+            String vnp_CreateDate = formatter.format(cld.getTime());
+            vnp_Params.put("vnp_CreateDate", vnp_CreateDate);
+
+            cld.add(Calendar.MINUTE, 15);
+            String vnp_ExpireDate = formatter.format(cld.getTime());
+            vnp_Params.put("vnp_ExpireDate", vnp_ExpireDate);
+
+            // CÁCH ĐÚNG: Theo tài liệu VNPay
+            List<String> fieldNames = new ArrayList<>(vnp_Params.keySet());
+            Collections.sort(fieldNames);
+
+            StringBuilder hashData = new StringBuilder();
+            StringBuilder query = new StringBuilder();
+
+            Iterator<String> itr = fieldNames.iterator();
+            while (itr.hasNext()) {
+                String fieldName = itr.next();
+                String fieldValue = vnp_Params.get(fieldName);
+
+                if (fieldValue != null && !fieldValue.isEmpty()) {
+                    // QUAN TRỌNG: Encode cả fieldName và fieldValue khi hash
+                    hashData.append(URLEncoder.encode(fieldName, StandardCharsets.US_ASCII.toString()));
+                    hashData.append('=');
+                    hashData.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
+
+                    // Query string cũng encode
+                    query.append(URLEncoder.encode(fieldName, StandardCharsets.US_ASCII.toString()));
+                    query.append('=');
+                    query.append(URLEncoder.encode(fieldValue, StandardCharsets.US_ASCII.toString()));
+
+                    if (itr.hasNext()) {
+                        query.append('&');
+                        hashData.append('&');
+                    }
+                }
+            }
+
+            String hashDataStr = hashData.toString();
+
+            System.out.println("[DEBUG] Hash Data: " + hashDataStr);
+
+            String vnp_SecureHash = VNPayConfig.hmacSHA512(VNPayConfig.vnp_HashSecret, hashDataStr);
+
+            System.out.println("[DEBUG] Signature: " + vnp_SecureHash);
+
+            String queryUrl = query.toString();
+            queryUrl += "&vnp_SecureHash=" + vnp_SecureHash;
+            String paymentUrl = VNPayConfig.vnp_Url + "?" + queryUrl;
+
+            session.setAttribute("vnp_TxnRef", vnp_TxnRef);
+            session.setAttribute("vnp_Amount", amount / 100);
+
+            System.out.println("[DEBUG] Redirecting to VNPay...");
+
+            response.sendRedirect(paymentUrl);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            session.setAttribute("error", "Có lỗi xảy ra: " + e.getMessage());
+            response.sendRedirect("ViewChargingController");
         }
-        
-        String hashDataStr = hashData.toString();
-        
-        System.out.println("[DEBUG] Hash Data: " + hashDataStr);
-        
-        String vnp_SecureHash = VNPayConfig.hmacSHA512(VNPayConfig.vnp_HashSecret, hashDataStr);
-        
-        System.out.println("[DEBUG] Signature: " + vnp_SecureHash);
-        
-        String queryUrl = query.toString();
-        queryUrl += "&vnp_SecureHash=" + vnp_SecureHash;
-        String paymentUrl = VNPayConfig.vnp_Url + "?" + queryUrl;
-        
-        session.setAttribute("vnp_TxnRef", vnp_TxnRef);
-        session.setAttribute("vnp_Amount", amount / 100);
-        
-        System.out.println("[DEBUG] Redirecting to VNPay...");
-        
-        response.sendRedirect(paymentUrl);
-        
-    } catch (Exception e) {
-        e.printStackTrace();
-        session.setAttribute("error", "Có lỗi xảy ra: " + e.getMessage());
-        response.sendRedirect("ViewChargingController");
     }
-}
 
     private void handleReturn(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -295,7 +295,7 @@ public class VNPayController extends HttpServlet {
                             session.setAttribute("user", user);
 
                             session.setAttribute("SUCCESS", String.format(
-                                    "Nạp tiền thành công: %,d VND. Số dư hiện tại: %,.0f VND",
+                                    "Top-up successful: %,d VND. Current balance: %,.0f VND",
                                     amount, walletBalanceAfter
                             ));
 
