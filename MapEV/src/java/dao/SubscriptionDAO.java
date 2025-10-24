@@ -166,16 +166,16 @@ public class SubscriptionDAO {
     
     public boolean upgradeUserSubscription(String userId, String newPlanId) throws SQLException, Exception {
         Connection conn = null;
-        
+
         try {
             conn = DBUtils.getConnection();
             conn.setAutoCommit(false);
-            
+
             // 1. Lấy thông tin plan mới
             String checkPlanSql = "SELECT PlanName, MonthlyFee FROM SubscriptionPlans WHERE PlanId = ?";
             String newPlanName = null;
             double planFee = 0.0;
-            
+
             try (PreparedStatement ps = conn.prepareStatement(checkPlanSql)) {
                 ps.setString(1, newPlanId);
                 ResultSet rs = ps.executeQuery();
@@ -184,15 +184,15 @@ public class SubscriptionDAO {
                     planFee = rs.getDouble("MonthlyFee");
                 }
             }
-            
+
             if (newPlanName == null) {
                 System.err.println("Plan not found");
                 conn.rollback();
                 return false;
             }
-            
+
             System.out.println("New plan: " + newPlanName + ", Fee: " + planFee);
-            
+
             // 2. NGĂN CHẶN: Không cho downgrade về Free Plan
             if ("Free Plan".equals(newPlanName)) {
                 boolean hasUsed = hasUsedFreePlan(userId);
@@ -202,71 +202,148 @@ public class SubscriptionDAO {
                     return false;
                 }
             }
-            
+
+            double walletBalanceBefore = 0.0;
+            String userInvoiceId = null;
+
             if (planFee > 0) {
+                // 3. Check wallet balance
                 String checkBalanceSql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
-                double userBalance = 0.0;
-                
+
                 try (PreparedStatement ps = conn.prepareStatement(checkBalanceSql)) {
                     ps.setString(1, userId);
                     ResultSet rs = ps.executeQuery();
                     if (rs.next()) {
-                        userBalance = rs.getDouble("WalletBalance");
+                        walletBalanceBefore = rs.getDouble("WalletBalance");
                     }
                 }
-                
-                System.out.println("User wallet balance: " + userBalance + ", Plan fee: " + planFee);
-                               
-                if (userBalance < planFee) {
+
+                System.out.println("User wallet balance: " + walletBalanceBefore + ", Plan fee: " + planFee);
+
+                if (walletBalanceBefore < planFee) {
                     System.err.println("INSUFFICIENT WALLET BALANCE");
                     conn.rollback();
                     return false;
                 }
-                
+
                 // 4. TRỪ TIỀN TỪ VÍ
-                String deductSql = "UPDATE Users SET WalletBalance = WalletBalance - ?, UpdatedAt = GETDATE() WHERE UserId = ?";
+                String deductSql = "UPDATE Users SET " +
+                                  "WalletBalance = WalletBalance - ?, " +
+                                  "LifetimeSpending = LifetimeSpending + ?, " +
+                                  "UpdatedAt = GETDATE() " +
+                                  "WHERE UserId = ?";
+
                 try (PreparedStatement ps = conn.prepareStatement(deductSql)) {
                     ps.setDouble(1, planFee);
-                    ps.setString(2, userId);
+                    ps.setDouble(2, planFee);
+                    ps.setString(3, userId);
                     int deducted = ps.executeUpdate();
-                    
+
                     if (deducted == 0) {
                         System.err.println("Failed to deduct wallet balance");
                         conn.rollback();
                         return false;
                     }
-                    
-                    System.out.println("Deducted " + planFee + " from wallet");
+
+                    System.out.println("✅ Deducted " + planFee + " from wallet");
+                }
+
+                // ✅ 4.1 CREATE INVOICE for subscription upgrade
+                userInvoiceId = java.util.UUID.randomUUID().toString();
+                String invoiceNumber = "SUB-" + System.currentTimeMillis() + "-" + (int)(Math.random() * 1000);
+                String content = String.format("Subscription upgrade to %s plan (Monthly fee)", newPlanName);
+
+                String createInvoiceSQL = "INSERT INTO UserInvoices " +
+                                         "(UserInvoiceId, InvoiceNumber, UserId, SessionId, Amount, Status, IssueDate, PaidAt, PaymentMethod, Content) " +
+                                         "VALUES (?, ?, ?, NULL, ?, 'Paid', GETDATE(), GETDATE(), 'Wallet', ?)";
+
+                try (PreparedStatement ps = conn.prepareStatement(createInvoiceSQL)) {
+                    ps.setString(1, userInvoiceId);
+                    ps.setString(2, invoiceNumber);
+                    ps.setString(3, userId);
+                    ps.setDouble(4, planFee);
+                    ps.setString(5, content);
+
+                    int result = ps.executeUpdate();
+                    if (result <= 0) {
+                        conn.rollback();
+                        System.err.println("❌ Failed to create invoice");
+                        return false;
+                    }
+                    System.out.println("✅ Invoice created: " + invoiceNumber);
+                }
+
+                // ✅ 4.2 CREATE TRANSACTION for subscription upgrade
+                String transactionId = java.util.UUID.randomUUID().toString();
+                double walletBalanceAfter = walletBalanceBefore - planFee;
+                String paymentDetails = String.format(
+                    "{\"method\": \"wallet\", \"provider\": \"system\", \"type\": \"subscription_upgrade\", " +
+                    "\"planName\": \"%s\", \"planFee\": %.2f}",
+                    newPlanName, planFee
+                );
+
+                String createTransactionSQL = "INSERT INTO Transactions " +
+                                             "(TransactionId, UserInvoiceId, UserId, TransactionType, Amount, PaymentDetails, " +
+                                             "WalletBalanceBefore, WalletBalanceAfter, Status, CreatedAt, UpdatedAt) " +
+                                             "VALUES (?, ?, ?, 'Subscription Payment', ?, ?, ?, ?, 'Completed', GETDATE(), GETDATE())";
+
+                try (PreparedStatement ps = conn.prepareStatement(createTransactionSQL)) {
+                    ps.setString(1, transactionId);
+                    ps.setString(2, userInvoiceId);
+                    ps.setString(3, userId);
+                    ps.setDouble(4, planFee);
+                    ps.setString(5, paymentDetails);
+                    ps.setDouble(6, walletBalanceBefore);
+                    ps.setDouble(7, walletBalanceAfter);
+
+                    int result = ps.executeUpdate();
+                    if (result <= 0) {
+                        conn.rollback();
+                        System.err.println("❌ Failed to create transaction");
+                        return false;
+                    }
+                    System.out.println("✅ Transaction created: " + transactionId);
+                    System.out.println("   Wallet Before: " + walletBalanceBefore + " → After: " + walletBalanceAfter);
                 }
             }
-            
+
             // 5. Deactivate current subscription
             String deactivateSql = "UPDATE UserSubscriptions " +
                                   "SET Status = 'Expired', " +
                                   "    EndDate = GETDATE(), " +
                                   "    UpdatedAt = GETDATE() " +
                                   "WHERE UserId = ? AND Status = 'Active'";
-            
+
             try (PreparedStatement ps = conn.prepareStatement(deactivateSql)) {
                 ps.setString(1, userId);
                 int deactivated = ps.executeUpdate();
                 System.out.println(">>> Deactivated " + deactivated + " old subscriptions");
             }
-            
+
             // 6. Insert new subscription
             String insertSql = "INSERT INTO UserSubscriptions " +
                               "(UserSubscriptionId, UserId, PlanId, StartDate, EndDate, Status, UsedFreeKWH, FreeKWhResetDate) " +
                               "VALUES (NEWID(), ?, ?, GETDATE(), DATEADD(MONTH, 1, GETDATE()), 'Active', 0, DATEADD(MONTH, 1, GETDATE()))";
-            
+
             try (PreparedStatement ps = conn.prepareStatement(insertSql)) {
                 ps.setString(1, userId);
                 ps.setString(2, newPlanId);
-                
+
                 int inserted = ps.executeUpdate();
-                
+
                 if (inserted > 0) {
                     conn.commit();
-                    System.out.println("Subscription upgraded successfully to " + newPlanName);
+
+                    System.out.println("========================================");
+                    System.out.println("✅ SUBSCRIPTION UPGRADED SUCCESSFULLY");
+                    System.out.println("   User ID: " + userId);
+                    System.out.println("   New Plan: " + newPlanName);
+                    System.out.println("   Monthly Fee: " + planFee + " VND");
+                    if (userInvoiceId != null) {
+                        System.out.println("   Invoice ID: " + userInvoiceId);
+                    }
+                    System.out.println("========================================");
+
                     return true;
                 } else {
                     conn.rollback();
@@ -274,7 +351,7 @@ public class SubscriptionDAO {
                     return false;
                 }
             }
-            
+
         } catch (SQLException e) {
             if (conn != null) {
                 try {

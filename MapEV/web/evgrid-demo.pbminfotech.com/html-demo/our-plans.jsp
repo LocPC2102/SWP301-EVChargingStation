@@ -266,9 +266,11 @@
             }
 
             .wallet-balance {
-                font-size: 36px;
+                font-size: 20px;
                 font-weight: 700;
                 margin: 10px 0;
+                font-family: 'Roboto Mono', monospace;
+                font-variant-numeric: tabular-nums;
             }
 
             .plan-summary-card {
@@ -372,16 +374,16 @@
                                     <div class="site-branding">
                                         <h1 class="site-title">
                                             <a href="index-2.jsp">
-                                            <img class="logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo-white.svg" alt="EVgrid">
-                                            <img class="sticky-logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid">
-                                        </a>
+                                                <img class="logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo-white.svg" alt="EVgrid">
+                                                <img class="sticky-logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid">
+                                            </a>
                                         </h1>
                                     </div>
                                 </div>
                                 <div class="site-navigation">
                                     <nav class="main-menu navbar-expand-xl navbar-light">
                                         <div class="navbar-header">
-                                            <!-- Toggle Button --> 
+                                            <!-- Toggle Button -->
                                             <button class="navbar-toggler" type="button">
                                                 <i class="pbmit-base-icon-menu-1"></i>
                                             </button>
@@ -390,69 +392,77 @@
                                         <div class="collapse navbar-collapse clearfix show" id="pbmit-menu">
                                             <div class="pbmit-menu-wrap">
                                                 <span class="closepanel">
-                                                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="20.163" height="20.163" viewBox="0 0 26.163 26.163">
-                                                    <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
-                                                    <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
+                                                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg"
+                                                         width="20.163" height="20.163" viewBox="0 0 26.163 26.163">
+                                                    <rect width="36" height="1" transform="translate(0.707) rotate(45)">
+                                                    </rect>
+                                                    <rect width="36" height="1"
+                                                          transform="translate(0 25.456) rotate(-45)"></rect>
                                                     </svg>
                                                 </span>
                                                 <ul class="navigation clearfix">
-                                                    <li class="">
-                                                        <a href="${pageContext.request.contextPath}/index-2.jsp">Home</a>
-                                                    </li>
-                                                    <li class="dropdown active">
-                                                        <a href="${pageContext.request.contextPath}/about-us.html">About us</a>
-                                                        <ul>
-                                                            <li><a href="${pageContext.request.contextPath}/our-history.html">Our History</a></li>
-                                                            <li class="active"><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
-                                                            <li><a href="${pageContext.request.contextPath}/faq.html">Faq</a></li>
-                                                        </ul>
+                                                    <li class="active">
+                                                        <a href="index-2.html">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="${pageContext.request.contextPath}/services.html">Services</a>
+                                                        <a href="about-us.html">About us</a>
                                                         <ul>
-                                                            <li><a href="${pageContext.request.contextPath}/services.html">Services</a></li>
-                                                            <li><a href="${pageContext.request.contextPath}/service-details.html">Service Detail</a></li>
-                                                        </ul>
+                                                            <li><a href="our-history.html">Our History</a></li>
+                                                            <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
                                                     </li>
-                                                    <li class="dropdown">
-                                                        <a href="${pageContext.request.contextPath}/portfolio-m-grid-wide.html">Portfolio</a>
-                                                        <ul>
-                                                            <li class="">
-                                                                <a href="${pageContext.request.contextPath}/portfolio-grid-col-3.html">EV Charging station</a>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                    <li class="dropdown">
-                                                        <a href="${pageContext.request.contextPath}/blog-sortable-grid-view.html">Blogs</a>
-                                                        <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">Vietnam blogs</a>
-                                                                <ul>
-                                                                    <li><a href="${pageContext.request.contextPath}/blog-classic.html">Overview</a></li>
-                                                                    <li><a href="${pageContext.request.contextPath}/blog-single-details.html">Detail</a></li>
-                                                                </ul>
-                                                            </li>
-                                                            <li class="dropdown">
-                                                                <a href="#">World blogs</a>
-                                                                <ul>
-                                                                    <li><a href="${pageContext.request.contextPath}/blog-classic.html">Overview</a></li>
-                                                                    <li><a href="${pageContext.request.contextPath}/blog-single-details.html">Detail</a></li>
-                                                                </ul>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                    <li><a href="${pageContext.request.contextPath}/contact-us.html">Contact Us</a></li>
+                                                    <li><a href="faq.html">Faq</a></li>
+                                                </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="services.html">Services</a>
+                                                    <ul>
+                                                        <li><a href="services.html">Services</a></li>
+                                                        <li><a href="service-details.html">Service Detail</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                    <ul>
+                                                        <li class="">
+                                                            <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                    <ul>
+                                                        <li class="dropdown">
+                                                            <a href="#">Vietnam blogs</a>
+                                                            <ul>
+                                                                <li><a href="blog-classic.html">Overview</a></li>
+                                                                <li><a href="blog-single-details.html">Detail</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a href="#">World blogs</a>
+                                                            <ul>
+                                                                <li><a href="blog-classic.html">Overview</a></li>
+                                                                <li><a href="blog-single-details.html">Detail</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="contact-us.html">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
                                     </nav>
                                 </div>
                                 <div class="pbmit-right-box d-flex align-items-center">
-                                    <div class="pbmit-right-box d-flex align-items-center">
-                                   <div class="pbmit-header-avatar-dropdown">
+                                    <!-- Check if user is logged in -->
+                                    <% if (session.getAttribute("user") != null) { %>
+                                    <!-- Logged in user - Show avatar dropdown -->
+                                    <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
                                             <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
                                                 <i class="pbmit-base-icon-arrow-down"></i>
                                             </a>
                                         </div>
@@ -460,55 +470,68 @@
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">Minh béo</h4>
-                                                        <p class="pbmit-user-email">user@example.com</p>
+                                                        <h4 class="pbmit-user-name">${sessionScope.user.fullName}</h4>
+                                                        <p class="pbmit-user-email">${sessionScope.user.email}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewChargingController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+<!--                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-settings"></i>
                                                     <span>Settings</span>
-                                                </a>
+                                                </a>-->
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
-                                                <a href="#" class="pbmit-dropdown-item pbmit-logout">
+                                                <a href="${pageContext.request.contextPath}/LogoutController" class="pbmit-dropdown-item pbmit-logout">                                   
                                                     <i class="pbmit-base-icon-logout"></i>
                                                     <span>Logout</span>
                                                 </a>
                                             </div>
                                         </div>
                                     </div>
+                                    <% } else { %>
+                                    <!-- Not logged in - Show Sign In button -->
+                                    <div class="pbmit-sign-in-btn">
+                                        <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/index.html">
+                                            <span class="pbmit-button-text">
+                                                <i class="pbmit-base-icon-user-3"></i> Sign In
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <% } %>
+
                                     <div class="pbmit-header-search-btn">
                                         <a href="#" title="Search">
                                             <i class="pbmit-base-icon-search-1"></i>
                                         </a>
                                     </div>
                                     <div class="pbmit-button-box-second">
-                                        <a class="pbmit-btn " href="#">
-                                            <span class="pbmit-button-text">Find Station</span>	
+                                        <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp">
+                                            <span class="pbmit-button-text">Find Station</span>
                                             <span class="pbmit-button-icon-wrapper">
                                                 <span class="pbmit-button-icon">
-                                                    <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
                                                 </span>
                                             </span>
                                         </a>
                                         <div class="pbmit-sticky-corner  pbmit-top-right-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill=""
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 16 16 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                         <div class="pbmit-sticky-corner pbmit-bottom-left-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
@@ -551,7 +574,7 @@
             <!-- Page Content -->
             <div class="page-content">
 
-                                <!-- Pricing Plan Start --> 
+                <!-- Pricing Plan Start --> 
                 <section class="pricing-plan section-md">
                     <div class="pricing-plan-wrap">
                         <div class="container">
@@ -596,7 +619,7 @@
                                                                         <div class="pbminfotech-ptable-price">
                                                                             <fmt:formatNumber value="${plan.monthlyFee}" pattern="#,##0" />
                                                                         </div>
-                                                                        <div class="pbminfotech-ptable-symbol">vnđ</div>
+                                                                        <div class="pbminfotech-ptable-symbol"> VND</div>
                                                                     </div>
                                                                     <div class="pbminfotech-ptable-frequency">/mo</div>
                                                                 </div>
@@ -813,7 +836,7 @@
                                     <div>
                                         <h4 style="margin: 0 0 5px 0; color: #64748b; font-size: 14px; font-weight: 600;">💳 WALLET BALANCE</h4>
                                         <div id="walletBalanceDisplay" class="wallet-balance" style="color: #0ea5e9;">
-                                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,##0" />vnđ
+                                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,##0" /> VND
                                         </div>
                                     </div>
                                     <div id="balanceStatus"></div>
@@ -1187,7 +1210,7 @@
                 // Set plan details
                 document.getElementById('selectedPlanId').value = planId;
                 document.getElementById('newPlanName').textContent = planName;
-                document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('en-US', {minimumFractionDigits: 0}) + 'vnđ';
+                document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' VND';
                 document.getElementById('planKwhDisplay').textContent = planKwh.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' kWh';
 
                 // Show discount if > 0
