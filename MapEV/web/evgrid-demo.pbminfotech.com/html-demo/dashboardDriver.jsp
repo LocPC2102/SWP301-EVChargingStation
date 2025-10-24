@@ -47,224 +47,6 @@
                 padding: 0;
             }
 
-            .page-header-top {
-                background: white;
-                padding: 20px 32px;
-                border-bottom: 1px solid #e5e7eb;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                position: fixed;
-                top: 0;
-                left: 256px;
-                right: 0;
-                z-index: 100;
-                margin: 0;
-                box-sizing: border-box;
-            }
-
-            .page-header-left {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-            }
-
-            .page-breadcrumb {
-                font-size: 13px;
-                color: #9ca3af;
-                font-weight: 400;
-                margin: 0;
-            }
-
-            .page-title-wrapper {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-            }
-
-            .page-title-main {
-                font-size: 20px;
-                font-weight: 600;
-                color: #1f2937;
-                margin: 0;
-            }
-
-            .page-header-right {
-                display: flex;
-                align-items: center;
-                gap: 16px;
-            }
-
-            .find-station-btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                padding: 10px 20px;
-                background: linear-gradient(135deg, #10b981, #059669);
-                color: white;
-                border: none;
-                border-radius: 10px;
-                font-size: 14px;
-                font-weight: 500;
-                cursor: pointer;
-                transition: all 0.3s ease;
-                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
-            }
-
-            .find-station-btn:hover {
-                background: linear-gradient(135deg, #059669, #047857);
-                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
-                transform: translateY(-2px);
-            }
-
-            .find-station-btn i {
-                font-size: 18px;
-            }
-
-            /*wallet*/
-            .wallet-balance {
-                display: flex;
-                align-items: center;
-                gap: 8px; /* thay margin-right cho icon */
-                padding: 6px 12px;
-                background-color: #fff; /* nền trắng */
-                color: #111; /* chữ đen đậm */
-                font-weight: 600;
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                border-radius: 12px;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-                transition: all 0.3s ease;
-                cursor: default;
-            }
-
-            .wallet-balance i {
-                font-size: 20px;
-                color: #28a745; /* xanh lá nổi bật */
-                transition: transform 0.3s ease;
-            }
-
-            .wallet-balance:hover {
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            }
-
-            .wallet-balance:hover i {
-                transform: scale(1.2);
-            }
-
-            .wallet-balance span {
-                font-size: 16px;
-                color: #111; /* chữ đen */
-            }
-
-            .user-menu {
-                position: relative;
-            }
-
-            .user-menu-trigger {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 8px 12px;
-                border: none;
-                background: white;
-                border-radius: 10px;
-                cursor: pointer;
-                transition: all 0.3s ease;
-            }
-
-            .user-menu-trigger:hover {
-                background: #f9fafb;
-            }
-
-            .user-menu-avatar {
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                object-fit: cover;
-                border: 2px solid #ecfdf5;
-            }
-
-            .user-menu-avatar.default {
-                background: linear-gradient(135deg, #10b981, #059669);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-            }
-
-            .user-menu-name {
-                font-size: 14px;
-                font-weight: 500;
-                color: #1f2937;
-                max-width: 150px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-
-            .user-menu-dropdown {
-                display: none;
-                position: absolute;
-                top: calc(100% + 8px);
-                right: 0;
-                min-width: 200px;
-                background: white;
-                border-radius: 12px;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-                border: 1px solid #e5e7eb;
-                overflow: hidden;
-                animation: dropdownFadeIn 0.2s ease;
-            }
-
-            .user-menu-dropdown.show {
-                display: block;
-            }
-
-            @keyframes dropdownFadeIn {
-                from {
-                    opacity: 0;
-                    transform: translateY(-10px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-
-            .user-menu-item {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 12px 16px;
-                border: none;
-                background: white;
-                width: 100%;
-                text-align: left;
-                font-size: 14px;
-                color: #1f2937;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            }
-
-            .user-menu-item:hover {
-                background: #f9fafb;
-            }
-
-            .user-menu-item.logout {
-                color: #ef4444;
-                border-top: 1px solid #f3f4f6;
-            }
-
-            .user-menu-item.logout:hover {
-                background: #fef2f2;
-            }
-
-            .user-menu-item i {
-                font-size: 16px;
-                width: 20px;
-                text-align: center;
-            }
-
             /* ===== MAIN CONTENT ===== */
             .main-content {
                 flex: 1;
@@ -285,7 +67,7 @@
                 display: grid;
                 grid-template-columns: repeat(3, 1fr); /* 3 cột cho các card đầu tiên */
                 gap: 12px;
-                margin-bottom: 32px;
+                /*margin-bottom: 32px;*/
             }
 
             .card {
@@ -1280,93 +1062,17 @@
                 border-radius: 5px;
                 cursor: pointer;
             }
-            /* ===== RESPONSIVE ===== */
-            @media (max-width: 1024px) {
-                .main-content {
-                    margin-left: 0;
-                    padding: 20px;
-                    margin-top: 140px;
-                }
 
-                .dashboard-content {
-                    grid-template-columns: 1fr;
-                }
-
-                .session-item {
-                    flex-direction: column;
-                    align-items: stretch;
-                    gap: 16px;
-                }
-
-                .progress-container {
-                    margin: 0;
-                }
-
-                .session-info,
-                .session-percentage {
-                    text-align: center;
-                }
-                .page-header-top {
-                    left: 0;
-                    padding: 16px;
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 12px;
-                }
-
-                .page-header-right {
-                    width: 100%;
-                    justify-content: space-between;
-                }
-
-                .find-station-btn span {
-                    display: none;
-                }
-
-                .find-station-btn {
-                    padding: 10px 14px;
-                }
-                .two-column-layout {
-                    grid-template-columns: 1fr; /* Stack columns on smaller screens */
-                }
-            }
             .sidebar {
                 margin-top: 0;
             }
 
-            .quick-amount-btn {
-                padding: 10px 16px;
-                border: 2px solid #e5e7eb;
-                background: white;
-                border-radius: 8px;
-                font-size: 13px;
-                font-weight: 600;
-                color: #374151;
-                cursor: pointer;
-                transition: all 0.3s ease;
-            }
-
-            .quick-amount-btn:hover {
-                border-color: #10b981;
-                background: #f0fdf4;
-                color: #10b981;
-            }
-
-            .quick-amount-btn.active {
-                border-color: #10b981;
-                background: #10b981;
-                color: white;
-            }
-
-            #topupAmount:focus {
-                border-color: #10b981;
-            }
             /* New CSS for two-column layout */
             .two-column-layout {
                 display: grid;
                 grid-template-columns: 1fr 2fr; /* Vehicle card takes 1/3, Charging sessions takes 2/3 */
-                gap: 24px; /* Space between columns */
-                margin-top: 32px;
+                gap: 15px; /* Space between columns */
+                margin-top: 12px;
                 margin-bottom: 32px; /* Thêm khoảng cách đáy */
                 height: calc(100vh - 650px); /* Điều chỉnh chiều cao dựa trên viewport */
                 min-height: 400px; /* Đảm bảo chiều cao tối thiểu */
@@ -1436,75 +1142,164 @@
                     min-width: auto;
                 }
             }
+
+            /* Toast Notification */
+            .toast-container {
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                z-index: 9999;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                pointer-events: none;
+            }
+
+            .toast {
+                pointer-events: auto;
+                background: rgba(255, 255, 255, 0.8); /* Màu trắng với độ trong suốt 80% */
+                backdrop-filter: blur(10px); /* Làm mờ nền phía sau */
+                border-radius: 12px;
+                padding: 16px 20px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 320px;
+                max-width: 400px;
+                animation: slideIn 0.3s ease-out;
+                border-left: 4px solid #10b981;
+            }
+
+            .toast.toast-error {
+                border-left-color: #ef4444;
+            }
+
+            .toast.toast-hiding {
+                animation: slideOut 0.3s ease-in forwards;
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+
+            .toast-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .toast-icon.error {
+                background: linear-gradient(135deg, #fee2e2, #fecaca);
+            }
+
+            .toast-icon svg {
+                width: 20px;
+                height: 20px;
+                color: #059669;
+            }
+
+            .toast-icon.error svg {
+                color: #dc2626;
+            }
+
+            .toast-content {
+                flex: 1;
+            }
+
+            .toast-title {
+                font-size: 15px;
+                font-weight: 600;
+                color: #1f2937;
+                margin: 0 0 4px 0;
+            }
+
+            .toast-message {
+                font-size: 13px;
+                color: #6b7280;
+                margin: 0;
+            }
+
+            .toast-close {
+                width: 28px;
+                height: 28px;
+                border: none;
+                background: #f3f4f6;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+            }
+
+            .toast-close:hover {
+                background: #e5e7eb;
+            }
+
+            .toast-close svg {
+                width: 16px;
+                height: 16px;
+                color: #6b7280;
+            }
+
+            .toast-progress {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 3px;
+                background: #10b981;
+                border-radius: 0 0 12px 12px;
+                animation: progress 5s linear forwards;
+            }
+
+            .toast-progress.error {
+                background: #ef4444;
+            }
+
+            @keyframes progress {
+                from {
+                    width: 100%;
+                }
+                to {
+                    width: 0%;
+                }
+            }
+
         </style>
     </head>
     <body>
+        <div class="toast-container" id="toastContainer"></div>
         <div class="app-container">
             <!-- Sidebar -->
             <c:set var="activePage" value="charging" scope="request"/>
             <%@ include file="profile-manage-sidebar.jsp" %>
-
-            <div class="page-header-top">
-                <div class="page-header-left">
-                    <p class="page-breadcrumb">Pages / Dashboard</p>
-                    <div class="page-title-wrapper">
-                        <h1 class="page-title-main">Dashboard</h1>
-                    </div>
-                </div>
-                <div class="page-header-right">
-                    <button type="button" class="find-station-btn" onclick="window.location.href = 'map.jsp'">
-                        <i class='bx bx-map'></i>
-                        <span>Find Station</span>
-                    </button>
-                    <!-- Wallet Balance -->
-                    <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
-                        <i class='bx bx-wallet'></i>
-                        <span>
-                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
-                        </span>
-                    </div>
-                    <div class="user-menu">
-                        <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
-                            <c:choose>
-                                <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
-                                    <c:choose>
-                                        <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
-                                            <img class="user-menu-avatar" src="${sessionScope.user.avatarUrl}" alt="Avatar">
-                                        </c:when>
-                                        <c:otherwise>
-                                            <img class="user-menu-avatar" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar">
-                                        </c:otherwise>
-                                    </c:choose>
-                                </c:when>
-                                <c:otherwise>
-                                    <div class="user-menu-avatar default">
-                                        <i class='bx bx-user' style="font-size: 20px;"></i>
-                                    </div>
-                                </c:otherwise>
-                            </c:choose>
-                            <span class="user-menu-name">
-                                <c:choose>
-                                    <c:when test="${not empty sessionScope.user.fullName}">
-                                        ${sessionScope.user.fullName}
-                                    </c:when>
-                                    <c:otherwise>
-                                        User
-                                    </c:otherwise>
-                                </c:choose>
-                            </span>
-                            <i class='bx bx-chevron-down'></i>
-                        </button>
-                        <div class="user-menu-dropdown" id="userMenuDropdown">
-                            <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
-                                <button type="submit" class="user-menu-item logout">
-                                    <i class='bx bx-log-out'></i>
-                                    <span>Logout</span>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <c:set var="pageTitle" value="Dashboard" scope="request"/>
+            <%@ include file="profile-manage-header.jsp" %>
 
             <!-- Main Content -->
             <div class="main-content">
@@ -1573,19 +1368,24 @@
                             </div>
                         </div>
 
-                        <!-- Monthly expenses -->
+                        <!-- Expenses -->
                         <div class="card">
                             <div class="card-icon cost">
                                 <i class='bx bxs-wallet'></i>
                             </div>
-                            <div class="card-title">Expenses</div>
-                            <div class="card-value">
-                                <fmt:formatNumber
-                                    value="${sessionScope.totalChargingCost}"
-                                    type="number"
-                                    groupingUsed="true"
-                                    maxFractionDigits="0"
-                                    /> ₫
+                            <div class="card-title">Current Session Cost</div>
+                            <div class="card-value" id="currentSessionCost">
+                                <c:choose>
+                                    <c:when test="${hasActiveSession}">
+                                        <fmt:formatNumber
+                                            value="${activeSession.totalCost}"
+                                            type="number"
+                                            groupingUsed="true"
+                                            maxFractionDigits="0"
+                                            /> VND
+                                    </c:when>
+                                    <c:otherwise>--</c:otherwise>
+                                </c:choose>
                             </div>
 
                             <div class="card-subtitle">
@@ -1595,14 +1395,14 @@
                                     type="number"
                                     groupingUsed="true"
                                     maxFractionDigits="0"
-                                    /> ₫ |
+                                    /> VND |
                                 Today:
                                 <fmt:formatNumber
                                     value="${sessionScope.todayTotalCost}"
                                     type="number"
                                     groupingUsed="true"
                                     maxFractionDigits="0"
-                                    /> ₫
+                                    /> VND
                             </div>
                         </div>
                     </div>
@@ -1677,22 +1477,27 @@
                                         </div>
 
                                         <c:forEach var="todaySession" items="${todaySessions}">
-                                            <div class="session-item">
-                                                <div class="session-info">
-                                                    <div class="station-name">${todaySession.stationName}</div>
-                                                    <div class="session-status">${todaySession.status}</div>
-                                                </div>
+                                            <c:if test="${todaySession.status == 'Completed'}">
+                                                <div class="session-item">
+                                                    <div class="session-info">
+                                                        <div class="station-name">${todaySession.stationName}</div>
+                                                        <fmt:formatDate value="${todaySession.endTime}" pattern="HH:mm:ss" var="formattedEndTime" />
+                                                        <fmt:formatDate value="${todaySession.startTime}" pattern="HH:mm:ss" var="formattedStartTime" />
 
-                                                <div class="progress-container">
-                                                    <div class="progress-bar"
-                                                         style="width: ${todaySession.currentSOC}%">
+                                                        <div class="session-status">${formattedStartTime} - ${formattedEndTime}</div>
+                                                    </div>
+
+                                                    <div class="progress-container">
+                                                        <div class="progress-bar"
+                                                             style="width: ${todaySession.currentSOC}%">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="session-percentage">
+                                                        <fmt:formatNumber value="${todaySession.currentSOC}" type="number" maxFractionDigits="0" />%
                                                     </div>
                                                 </div>
-
-                                                <div class="session-percentage">
-                                                    <fmt:formatNumber value="${todaySession.currentSOC}" type="number" maxFractionDigits="0" />%
-                                                </div>
-                                            </div>
+                                            </c:if>
                                         </c:forEach>
                                     </c:when>
                                     <c:otherwise>
@@ -1884,79 +1689,6 @@
             <span id="errorText"></span>
             <button onclick="closeErrorPopup()">OK</button>
         </div>
-        <!-- Wallet Topup Modal -->
-        <div id="topupModal" class="modal">
-            <div class="modal-content" style="max-width: 500px;">
-                <div class="modal-header">
-                    <h3>Add Funds to Wallet</h3>
-                    <button class="close-btn" onclick="closeTopupModal()">&times;</button>
-                </div>
-
-                <div style="padding: 32px;">
-                    <form action="${pageContext.request.contextPath}/vnpay-payment" method="POST" id="topupForm">
-                        <div style="margin-bottom: 24px;">
-                            <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
-                                Current Balance
-                            </label>
-                            <div style="padding: 12px 16px; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 700; color: #10b981;">
-                                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### ₫"/>
-                            </div>
-                        </div>
-
-                        <div style="margin-bottom: 24px;">
-                            <label for="topupAmount" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
-                                Top-up Amount <span style="color: #ef4444;">*</span>
-                            </label>
-                            <input type="number" 
-                                   id="topupAmount" 
-                                   name="amount" 
-                                   min="10000" 
-                                   step="1000"
-                                   placeholder="Enter amount (minimum 10,000 ₫)"
-                                   required
-                                   style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;">
-                            <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">
-                                Minimum amount: 10,000 ₫    
-                            </small>
-                        </div>
-
-                        <!-- Quick Amount Buttons -->
-                        <div style="margin-bottom: 24px;">
-                            <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
-                                Quick Select
-                            </label>
-                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-                                <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50,000 ₫</button>
-                                <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100,000 ₫</button>
-                                <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200,000 ₫</button>
-                                <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500,000 ₫</button>
-                                <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1,000,000 ₫</button>
-                                <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2,000,000 ₫</button>
-                            </div>
-                        </div>
-
-                        <div style="border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 20px;">
-                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
-                                <img src="https://sandbox.vnpayment.vn/paymentv2/Images/brands/logo.svg" 
-                                     alt="VNPay" 
-                                     style="height: 24px;">
-                                <span style="font-size: 12px; color: #6b7280;">Payment via VNPay</span>
-                            </div>
-
-                            <div style="display: flex; gap: 12px; justify-content: flex-end;">
-                                <button type="button" class="summary-btn secondary" onclick="closeTopupModal()">
-                                    Cancel
-                                </button>
-                                <button type="submit" class="summary-btn primary">
-                                    <i class='bx bx-credit-card' style="margin-right: 4px;"></i>
-                                    Top Up
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
         <script>
             // Simplified JavaScript - chỉ show/hide modal
             <c:if test="${not empty sessionScope.stoppedSessionInfo}">
@@ -2128,8 +1860,11 @@
                     }
 
                 } catch (e) {
-                    alert("Invalid QR code format: " + e.message);
+                    console.error("Invalid QR code format:", e.message);
                     document.getElementById("qrStatus").textContent = "Invalid QR code. Please try again.";
+                    const errorMessage = encodeURIComponent("Invalid QR code format: " + e.message);
+                    // Hiển thị lỗi trong toast
+                    showToast('Error', 'Invalid QR Code. Please try again', 'error');
                 }
             }
 
@@ -2268,6 +2003,8 @@
                             const batteryValue = document.querySelector('.battery-card .card-value');
                             const timeInfo = document.querySelector('.time-info');
 
+                            const costElement = document.getElementById('currentSessionCost');
+
                             if (data.hasActiveSession && data.SOC !== null) {
                                 const currentSOC = parseFloat(data.SOC);
                                 console.log('Parsed SOC:', currentSOC);
@@ -2290,6 +2027,13 @@
                                     console.log('Time remaining updated to:', data.estimatedTimeRemaining);
                                 }
 
+                                if (costElement && data.totalCost !== undefined) {
+                                    const formattedCost = new Intl.NumberFormat('vi-VN').format(Math.floor(data.totalCost));
+                                    costElement.textContent = formattedCost + ' VND';
+                                    costElement.classList.remove('disconnected');
+                                    console.log('Cost updated to:', formattedCost + ' VND');
+                                }
+
                                 // === AUTO STOP LOGIC ===
                                 if (currentSOC >= 100 && data.sessionId && !window.isStoppingSession) {
                                     console.log("SOC reached 100%, auto-stopping session:", data.sessionId);
@@ -2302,6 +2046,26 @@
                                     setTimeout(() => {
                                         window.isStoppingSession = false;
                                     }, 5000);
+                                }
+                                // Check if cost >= wallet balance
+                                if (data.totalCost !== undefined && data.walletBalance !== undefined) {
+                                    const totalCost = parseFloat(data.totalCost);
+                                    const walletBalance = parseFloat(data.walletBalance);
+
+                                    if (totalCost >= walletBalance && data.sessionId) {
+                                        console.log("Cost reached wallet balance, auto-stopping session:", data.sessionId);
+                                        console.log("Total Cost:", totalCost, "Wallet Balance:", walletBalance);
+                                        window.isStoppingSession = true;
+
+                                        // Show notification before stopping
+//                                        alert("Your charging session has been stopped because the cost has reached your wallet balance.");
+
+                                        stopChargingSession(data.sessionId);
+
+                                        setTimeout(() => {
+                                            window.isStoppingSession = false;
+                                        }, 5000);
+                                    }
                                 }
                             } else {
                                 // No active session
@@ -2321,6 +2085,11 @@
                                     timeInfo.textContent = data.estimatedTimeRemaining;
                                 }
 
+                                if (costElement) {
+                                    costElement.textContent = '--';
+                                    costElement.classList.add('disconnected');
+                                }
+
                                 console.log('No active session - set to disconnected');
                             }
                         })
@@ -2330,81 +2099,62 @@
             }
 
             updateBatteryAndSessionInfo();
-//            setInterval(updateBatteryAndSessionInfo, 1000);
-
-            function toggleUserMenu() {
-                const dropdown = document.getElementById('userMenuDropdown');
-                dropdown.classList.toggle('show');
-            }
-
-            // Close dropdown when clicking outside
-            window.addEventListener('click', function (e) {
-                if (!e.target.matches('.user-menu-trigger') && !e.target.closest('.user-menu-trigger')) {
-                    const dropdown = document.getElementById('userMenuDropdown');
-                    if (dropdown && dropdown.classList.contains('show')) {
-                        dropdown.classList.remove('show');
-                    }
-                }
-            });
+            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
-
         <script>
-            function openTopupModal() {
-                document.getElementById('topupModal').style.display = 'flex';
-                document.getElementById('topupAmount').value = '';
-            }
-
-            function closeTopupModal() {
-                document.getElementById('topupModal').style.display = 'none';
-            }
-
-            function setAmount(amount) {
-                document.getElementById('topupAmount').value = amount;
-
-                // Update active state for buttons
-                document.querySelectorAll('.quick-amount-btn').forEach(btn => {
-                    btn.classList.remove('active');
-                });
-                event.target.classList.add('active');
-            }
-
-            // Validate form before submit
-            document.getElementById('topupForm').addEventListener('submit', function (e) {
-                const amount = parseInt(document.getElementById('topupAmount').value);
-
-                if (isNaN(amount) || amount < 10000) {
-                    e.preventDefault();
-                    alert('Số tiền nạp tối thiểu là 10,000 VND');
-                    return false;
-                }
-
-                if (amount > 50000000) {
-                    e.preventDefault();
-                    alert('Số tiền nạp tối đa là 50,000,000 VND');
-                    return false;
-                }
-
-                return true;
+            document.addEventListener('DOMContentLoaded', function () {
+                // Check for success/error messages from the server
+            <c:if test="${not empty SUCCESS}">
+                showToast('Success', '${SUCCESS}', 'success');
+            </c:if>
+            <c:if test="${not empty ERROR}">
+                showToast('Error', '${ERROR}', 'error');
+            </c:if>
             });
 
-            // Close modal when clicking outside
-            window.addEventListener('click', function (e) {
-                const modal = document.getElementById('topupModal');
-                if (e.target === modal) {
-                    closeTopupModal();
-                }
-            });
+            function showToast(title, message, type = 'success') {
+                const container = document.getElementById('toastContainer');
+                const toastId = 'toast-' + Date.now();
 
-//            // Show success/error messages from session
-//            <c:if test="${not empty sessionScope.SUCCESS}">
-//            alert("${sessionScope.SUCCESS}");
-//                <c:remove var="SUCCESS" scope="session" />
-//            </c:if>
-//
-//            <c:if test="${not empty sessionScope.error}">
-//            alert("${sessionScope.error}");
-//                <c:remove var="error" scope="session" />
-//            </c:if>
+                const toast = document.createElement('div');
+                toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
+                toast.id = toastId;
+                toast.style.position = 'relative';
+                const iconSvg = type === 'success'
+                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+                toast.innerHTML =
+                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                        iconSvg +
+                        '</div>' +
+                        '<div class="toast-content">' +
+                        '<p class="toast-title">' + title + '</p>' +
+                        (message ? '<p class="toast-message">' + message + '</p>' : '') +
+                        '</div>' +
+                        '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                        '</svg>' +
+                        '</button>' +
+                        '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
+                container.appendChild(toast);
+
+                // Auto hide after 5 seconds
+                setTimeout(function () {
+                    hideToast(toastId);
+                }, 5000);
+
+            }
+
+            function hideToast(toastId) {
+                const toast = document.getElementById(toastId);
+                if (toast) {
+                    toast.classList.add('toast-hiding');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }
+            }
         </script>
     </body>
 </html>

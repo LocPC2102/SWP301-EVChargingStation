@@ -40,8 +40,6 @@ public class SubscriptionDAO {
 
             if (rs.next()) {
                 SubscriptionDTO s = new SubscriptionDTO();
-                
-                // Set data từ kết quả JOIN
                 s.setSubscriptionId(java.util.UUID.fromString(rs.getString("UserSubscriptionId")));
                 s.setUserId(java.util.UUID.fromString(rs.getString("UserId")));
                 s.setPlanName(rs.getString("PlanName"));

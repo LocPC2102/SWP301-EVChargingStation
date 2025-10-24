@@ -2,6 +2,7 @@ package controllers;
 
 import dao.ChargingSessionDAO;
 import dto.ChargingSessionDTO;
+import dao.WalletDAO;
 import dto.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -14,6 +15,7 @@ import java.util.List;
 public class GetActiveSessionInfo extends HttpServlet {
 
     private ChargingSessionDAO sessionDAO = new ChargingSessionDAO();
+    private WalletDAO walletDAO = new WalletDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -42,27 +44,32 @@ public class GetActiveSessionInfo extends HttpServlet {
             String stationName = activeSession.getStationName();
             String sessionId = activeSession.getSessionId();
             double totalCost = activeSession.getTotalCost();
-            
-    System.out.println("[GetActiveSessionInfo] Returning SOC: " + soc + ", Time: " + timeRemaining + ", Cost: " + totalCost);
+            double walletBalance = walletDAO.getWalletBalance(loginUser.getUserId());
+            System.out.println("[GetActiveSessionInfo] Wallet balance from DB: " + walletBalance);
+
+            System.out.println("[GetActiveSessionInfo] Returning SOC: " + soc + ", Time: " + timeRemaining + ", Cost: " + totalCost);
 
             out.print("{"
-            + "\"sessionId\":\"" + sessionId + "\","
-            + "\"SOC\":" + soc + ","
-            + "\"estimatedTimeRemaining\":\"" + timeRemaining + "\","
-            + "\"stationName\":\"" + stationName + "\","
-            + "\"totalCost\":" + totalCost + "," // Trả về TotalCost
-            + "\"hasActiveSession\":true"
-            + "}");
+                    + "\"sessionId\":\"" + sessionId + "\","
+                    + "\"SOC\":" + soc + ","
+                    + "\"estimatedTimeRemaining\":\"" + timeRemaining + "\","
+                    + "\"stationName\":\"" + stationName + "\","
+                    + "\"totalCost\":" + totalCost + "," // Trả về TotalCost
+                    + "\"walletBalance\":" + walletBalance + ","
+                    + "\"hasActiveSession\":true"
+                    + "}");
         } else {
+            double walletBalance = loginUser.getWalletBalance();
             System.out.println("[GetActiveSessionInfo] No active session");
-              out.print("{"
-            + "\"sessionId\":null,"
-            + "\"SOC\":null,"
-            + "\"estimatedTimeRemaining\":\"Not connected to the charging station\","
-            + "\"stationName\":null,"
-            + "\"totalCost\":0," // Nếu không có phiên sạc, TotalCost là 0
-            + "\"hasActiveSession\":false"
-            + "}");
+            out.print("{"
+                    + "\"sessionId\":null,"
+                    + "\"SOC\":null,"
+                    + "\"estimatedTimeRemaining\":\"Not connected to the charging station\","
+                    + "\"stationName\":null,"
+                    + "\"totalCost\":0," // Nếu không có phiên sạc, TotalCost là 0
+                    + "\"walletBalance\":" + walletBalance + ","
+                    + "\"hasActiveSession\":false"
+                    + "}");
         }
         out.flush();
     }
