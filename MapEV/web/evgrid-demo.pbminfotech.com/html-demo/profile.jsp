@@ -2137,26 +2137,25 @@
                     ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
                     : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
                 
-                toast.innerHTML = `
-                    <div class="toast-icon \${type === 'error' ? 'error' : ''}">
-                        ${iconSvg}
-                    </div>
-                    <div class="toast-content">
-                        <p class="toast-title">${title}</p>
-                        ${message ? '<p class="toast-message">' + message + '</p>' : ''}
-                    </div>
-                    <button type="button" class="toast-close" onclick="hideToast('${toastId}')">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                    <div class="toast-progress \${type === 'error' ? 'error' : ''}"></div>
-                `;
+                toast.innerHTML = 
+                    '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                        iconSvg +
+                    '</div>' +
+                    '<div class="toast-content">' +
+                        '<p class="toast-title">' + title + '</p>' +
+                        (message ? '<p class="toast-message">' + message + '</p>' : '') +
+                    '</div>' +
+                    '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                        '</svg>' +
+                    '</button>' +
+                    '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
                 
                 container.appendChild(toast);
                 
                 // Auto hide after 5 seconds
-                setTimeout(() => {
+                setTimeout(function() {
                     hideToast(toastId);
                 }, 5000);
             }

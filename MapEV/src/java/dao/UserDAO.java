@@ -706,6 +706,35 @@ public class UserDAO {
             throw new Exception("Error getting wallet balance", e);
         }
     }
+    
+    public boolean deductWalletBalance(String userId, double amount) throws Exception {
+        String sql = "UPDATE Users SET WalletBalance = WalletBalance - ?, UpdatedAt = GETDATE() " +
+                     "WHERE UserId = ? AND WalletBalance >= ?";
+        
+        try (Connection conn = DBUtils.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            ps.setDouble(1, amount);
+            ps.setString(2, userId);
+            ps.setDouble(3, amount);
+            
+            int rowsAffected = ps.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                System.out.println("Deducted " + amount + " from user " + userId + " wallet");
+                return true;
+            } else {
+                System.err.println("Insufficient wallet balance for user " + userId);
+                return false;
+            }
+            
+        } catch (SQLException e) {
+            System.err.println("[DAO ERROR] deductWalletBalance: " + e.getMessage());
+            throw new Exception("Error deducting wallet balance", e);
+        }
+    }
+
+        
     public Map<String, Integer> getUserStatistics() throws Exception {
         Map<String, Integer> stats = new HashMap<>();
         

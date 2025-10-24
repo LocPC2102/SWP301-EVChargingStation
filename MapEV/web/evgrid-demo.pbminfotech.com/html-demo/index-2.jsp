@@ -299,7 +299,7 @@
                                                         <a href="about-us.html">About us</a>
                                                         <ul>
                                                             <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
+                                                            <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
                                                     </li>
                                                     <li><a href="faq.html">Faq</a></li>
                                                 </ul>
