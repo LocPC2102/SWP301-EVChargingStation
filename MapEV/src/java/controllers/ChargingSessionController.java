@@ -34,50 +34,51 @@ public class ChargingSessionController extends HttpServlet {
     }
 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {
+            throws ServletException, IOException {
 
-    String action = request.getParameter("action");
-    HttpSession session = request.getSession();
-    User loginUser = (User) session.getAttribute("user");
+        String action = request.getParameter("action");
+        HttpSession session = request.getSession();
+        User loginUser = (User) session.getAttribute("user");
 
-    System.out.println("===== [DEBUG] ChargingSessionController START =====");
-    System.out.println("Action: " + action);
+        System.out.println("===== [DEBUG] ChargingSessionController START =====");
+        System.out.println("Action: " + action);
 
-    if (loginUser == null) {
-        System.out.println("[DEBUG] User not logged in");
-        showErrorAndRedirect(response, "Please login to continue", "http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
-        return;
+        if (loginUser == null) {
+            System.out.println("[DEBUG] User not logged in");
+            response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
+            return;
+        }
+
+        System.out.println("[DEBUG] Logged-in UserId: " + loginUser.getUserId());
+
+        if ("startQRSession".equals(action)) {
+            handleStartQRSession(request, response, loginUser);
+        } else if ("stopSession".equals(action)) {
+            handleStopSession(request, response, loginUser);
+        } else if ("history".equals(action)) {
+            handleSessionHistory(request, response, loginUser);
+        } else if ("dashboard".equals(action)) {
+            // THÊM ACTION DASHBOARD
+            handleDashboard(request, response, loginUser);
+        } else {
+            request.setAttribute("ERROR", "Invalid action");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
+        }
     }
-
-    System.out.println("[DEBUG] Logged-in UserId: " + loginUser.getUserId());
-
-    if ("startQRSession".equals(action)) {
-        handleStartQRSession(request, response, loginUser);
-    } else if ("stopSession".equals(action)) {
-        handleStopSession(request, response, loginUser);
-    } else if ("history".equals(action)) {
-        handleSessionHistory(request, response, loginUser);
-    } else if ("dashboard".equals(action)) {
-        // THÊM ACTION DASHBOARD
-        handleDashboard(request, response, loginUser);
-    } else {
-        showErrorAndRedirect(response, "Invalid action", "map.jsp");
-    }
-}
 
 // THÊM METHOD handleDashboard
-private void handleDashboard(HttpServletRequest request, HttpServletResponse response, User loginUser)
-        throws ServletException, IOException {
-    
-    System.out.println("[DEBUG] Redirecting to dashboard for user: " + loginUser.getUserId());
-    
-    // Forward đến trang dashboard
-    request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp")
-           .forward(request, response);
-}
+    private void handleDashboard(HttpServletRequest request, HttpServletResponse response, User loginUser)
+            throws ServletException, IOException {
+
+        System.out.println("[DEBUG] Redirecting to dashboard for user: " + loginUser.getUserId());
+
+        // Forward đến trang dashboard
+        request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp")
+                .forward(request, response);
+    }
 
     private void handleStartQRSession(HttpServletRequest request, HttpServletResponse response, User loginUser)
-            throws IOException {
+            throws IOException, ServletException {
 
         String stationId = request.getParameter("stationId");
         String poleId = request.getParameter("poleId");
@@ -88,10 +89,8 @@ private void handleDashboard(HttpServletRequest request, HttpServletResponse res
 
         // Validate parameters
         if (stationId == null || poleId == null || connectorId == null) {
-            showErrorAndRedirect(response,
-                    "Invalid QR Code",
-                    "The QR code you scanned is invalid or corrupted. Please try scanning again.",
-                    "map.jsp");
+            request.setAttribute("ERROR", "Invalid QR code. Please scan again.");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
             return;
         }
 
@@ -111,6 +110,14 @@ private void handleDashboard(HttpServletRequest request, HttpServletResponse res
             }
         }
 
+        // check wallet balance >= 0
+        if (loginUser.getWalletBalance() <= 0) {
+            System.out.println("[WARN] User has insufficient wallet balance to start session.");
+            request.setAttribute("ERROR", "Wallet balance is 0 VND. Please top up before starting a session.");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
+            return;
+        }
+
         try {
             boolean success = sessionDAO.startQRChargingSession(loginUser.getUserId(), stationId, poleId, connectorId);
             System.out.println("[DEBUG] Session start result: " + success);
@@ -119,43 +126,37 @@ private void handleDashboard(HttpServletRequest request, HttpServletResponse res
                 //  SUCCESS - Redirect with success message
                 System.out.println("[INFO] Session started - redirecting to ViewChargingController");
                 HttpSession session = request.getSession();
-                session.setAttribute("SUCCESS", "Charging session started successfully!");
+//                session.setAttribute("SUCCESS", "Charging session started successfully!");
                 response.sendRedirect("ViewChargingController");
             } else {
                 //  FAILED - Determine specific error
-                handleStartSessionError(response, loginUser.getUserId(), connectorId);
+                handleStartSessionError(request, response, loginUser.getUserId(), connectorId);
             }
         } catch (Exception e) {
             System.out.println("[ERROR] Exception in startQRSession: " + e.getMessage());
             e.printStackTrace();
-            showErrorAndRedirect(response,
-                    "System Error",
-                    "An unexpected error occurred while starting your charging session. Please try again or contact support.",
-                    "map.jsp");
+            request.setAttribute("ERROR", "System error. Failed to start charging session. Please try again or contact support.");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
         }
     }
 
-    private void handleStartSessionError(HttpServletResponse response, String userId, String connectorId)
-            throws IOException {
+    private void handleStartSessionError(HttpServletRequest request, HttpServletResponse response, String userId, String connectorId)
+            throws ServletException, IOException {
 
         BookingDAO bookingDAO = new BookingDAO();
-        String errorTitle = "Cannot Start Charging";
         String errorMessage = "Failed to start charging session.";
 
         try {
             // Check if connector is booked by another user
             if (bookingDAO.isConnectorBookedByOtherUser(connectorId, userId)) {
-                errorTitle = "Connector Reserved";
                 errorMessage = "This connector is currently reserved by another user. Please choose another connector or wait until it becomes available.";
             } // Check if user has valid booking
             else {
                 BookingDTO validBooking = bookingDAO.getValidBookingForConnector(userId, connectorId);
                 if (validBooking == null) {
-                    errorTitle = "No Valid Booking";
                     errorMessage = "You don't have a valid booking for this connector. Please book this connector first from the map page.";
                 } else {
                     // Check if connector is in use
-                    errorTitle = "Connector Unavailable";
                     errorMessage = "This connector is currently in use or unavailable. Please try another connector.";
                 }
             }
@@ -164,20 +165,20 @@ private void handleDashboard(HttpServletRequest request, HttpServletResponse res
             errorMessage = "Unable to verify booking status. Please try again.";
         }
 
-        showErrorAndRedirect(response, errorTitle, errorMessage, "map.jsp");
+        request.setAttribute("ERROR", errorMessage);
+        request.getRequestDispatcher("ViewChargingController").forward(request, response);
     }
 
     private void handleStopSession(HttpServletRequest request, HttpServletResponse response, User loginUser)
-            throws IOException {
+            throws IOException, ServletException {
 
         String sessionId = request.getParameter("sessionId");
         System.out.println("[DEBUG] Stopping sessionId: " + sessionId);
 
         if (sessionId == null || sessionId.isEmpty()) {
-            showErrorAndRedirect(response,
-                    "Invalid Session",
-                    "Unable to identify the charging session. Please try again.",
-                    "ViewChargingController");
+            HttpSession session = request.getSession();
+            request.setAttribute("ERROR", "Invalid session ID");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
             return;
         }
 
@@ -214,24 +215,40 @@ private void handleDashboard(HttpServletRequest request, HttpServletResponse res
                 session.setAttribute("stoppedSessionInfo", updatedSessionInfo);
                 session.setAttribute("pendingPayment", true);
 
-                session.setAttribute("SUCCESS", "Charging session stopped successfully!");
+//                session.setAttribute("SUCCESS", "Charging session stopped successfully!");
                 response.sendRedirect("ViewChargingController");
 //                response.sendRedirect(request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp");
 
             } else {
-                // FAILED
-                showErrorAndRedirect(response,
-                        "Cannot Stop Charging",
-                        "Unable to stop the charging session. The session may have already ended or does not exist.",
-                        "ViewChargingController");
+                HttpSession session = request.getSession();
+                // FAILED - Session may already be stopped
+                System.out.println("[WARN] Session stop failed - checking if already stopped");
+
+                // Check if session exists and is already completed
+                ChargingSessionDTO existingSession = sessionDAO.getSessionByIdAfterStop(sessionId);
+
+                if (existingSession != null && "Completed".equals(existingSession.getStatus())) {
+                    // Session already stopped - redirect to dashboard gracefully
+                    System.out.println("[INFO] Session already stopped, redirecting to dashboard");
+                    session.setAttribute("INFO", "This charging session has already ended.");
+                    response.sendRedirect("ViewChargingController");
+                } else if (existingSession != null && "Active".equals(existingSession.getStatus())) {
+                    // Session vẫn active - có thể do insufficient balance
+                    System.out.println("[WARN] Cannot stop - possibly insufficient balance");
+                    session.setAttribute("ERROR", "Unable to complete payment. Please check your wallet balance and try again.");
+                    response.sendRedirect("ViewChargingController");
+                } else {
+                    // Unknown error
+                    System.out.println("[ERROR] Unknown error stopping session");
+                    session.setAttribute("ERROR", "Unable to stop charging. Please contact support.");
+                    response.sendRedirect("ViewChargingController");
+                }
             }
         } catch (Exception e) {
             System.out.println("[ERROR] Exception in stopSession: " + e.getMessage());
             e.printStackTrace();
-            showErrorAndRedirect(response,
-                    "System Error",
-                    "An unexpected error occurred while stopping your charging session. Please try again.",
-                    "ViewChargingController");
+            request.setAttribute("ERROR", "System error. Failed to stop charging session. Please try again.");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
         }
     }
 
@@ -281,53 +298,9 @@ private void handleDashboard(HttpServletRequest request, HttpServletResponse res
         } catch (Exception e) {
             System.out.println("[ERROR] Error getting session history: " + e.getMessage());
             e.printStackTrace();
-            showErrorAndRedirect(response,
-                    "Lỗi hệ thống",
-                    "Không thể tải lịch sử charging. Vui lòng thử lại sau.",
-                    "ViewChargingController");
+            request.setAttribute("ERROR", "System error. Cannot load charging history. Please try again later.");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
         }
-    }
-
-    private void showErrorAndRedirect(HttpServletResponse response, String title, String message, String redirectUrl)
-            throws IOException {
-
-        response.setContentType("text/html; charset=UTF-8");
-        response.getWriter().write(
-                "<!DOCTYPE html>"
-                + "<html>"
-                + "<head>"
-                + "  <meta charset='UTF-8'>"
-                + "  <style>"
-                + "    * { margin: 0; padding: 0; box-sizing: border-box; }"
-                + "    body { font-family: 'Segoe UI', sans-serif; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; min-height: 100vh; }"
-                + "    .modal { background: white; border-radius: 16px; padding: 32px; max-width: 450px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }"
-                + "    .icon { font-size: 64px; text-align: center; margin-bottom: 20px; }"
-                + "    .title { font-size: 24px; font-weight: 700; color: #111827; text-align: center; margin-bottom: 12px; }"
-                + "    .message { font-size: 16px; color: #6b7280; text-align: center; line-height: 1.6; margin-bottom: 24px; }"
-                + "    .btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 14px 32px; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; transition: transform 0.2s; }"
-                + "    .btn:hover { transform: scale(1.02); }"
-                + "  </style>"
-                + "</head>"
-                + "<body>"
-                + "  <div class='modal'>"
-                + "    <div class='icon'>⚠️</div>"
-                + "    <h2 class='title'>" + escapeHtml(title) + "</h2>"
-                + "    <p class='message'>" + escapeHtml(message) + "</p>"
-                + "    <button class='btn' onclick='redirect()'>OK</button>"
-                + "  </div>"
-                + "  <script>"
-                + "    function redirect() { window.location.href='" + redirectUrl + "'; }"
-                + "    setTimeout(redirect, 5000);"
-                + // Auto-redirect after 5s
-                "  </script>"
-                + "</body>"
-                + "</html>"
-        );
-    }
-
-    private void showErrorAndRedirect(HttpServletResponse response, String message, String redirectUrl)
-            throws IOException {
-        showErrorAndRedirect(response, "Error", message, redirectUrl);
     }
 
     private String escapeHtml(String text) {

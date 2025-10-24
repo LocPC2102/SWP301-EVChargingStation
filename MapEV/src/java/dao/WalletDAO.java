@@ -8,13 +8,13 @@ import static utils.DBUtils.getConnection;
 public class WalletDAO {
 
     public double getWalletBalance(String userId) {
-        String sql = "SELECT Balance FROM Wallet WHERE UserId = ?";
+        String sql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, userId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                        return rs.getDouble("Balance");
+                        return rs.getDouble("WalletBalance");
                 }
             }
         } catch (SQLException e) {
