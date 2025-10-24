@@ -442,6 +442,7 @@ public class ChargingSessionDAO {
         return "INV-" + System.currentTimeMillis() + "-" + (int) (Math.random() * 1000);
     }
 
+    //Dùng khi driver đang đăng nhập, và bạn cần hiển thị cho họ các phiên sạc đang diễn ra của chính họ.
     public List<ChargingSessionDTO> getActiveSessionsByUser(String userId) {
         updateActiveSessionsEnergy();
 
@@ -524,6 +525,46 @@ public class ChargingSessionDAO {
                         + ", Vehicle AC: " + vehicleMaxPowerAC + "kW"
                         + ", Vehicle DC: " + vehicleMaxPowerDC + "kW"
                         + " → Effective: " + effectiveMaxPower + "kW");
+
+                sessions.add(session);
+            }
+
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error getting active sessions: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        return sessions;
+    }
+
+    //Dùng khi hệ thống (ví dụ ChargingSessionMonitorJob) cần quét toàn bộ các phiên đang hoạt động — bất kể của ai.
+    public List<ChargingSessionDTO> getActiveSessions() {
+        List<ChargingSessionDTO> sessions = new ArrayList<>();
+
+        String sql = "SELECT cs.SessionId, cs.UserId, cs.VehicleId, cs.ConnectorId, "
+                + "cs.StartTime, cs.Status, cs.EnergyDeliveredKWH, cs.TotalCost, "
+                + "v.BatteryCapacityKWH, v.MaxChargingPowerKW_DC "
+                + "FROM ChargingSessions cs "
+                + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
+                + "WHERE cs.Status = 'Active'";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                ChargingSessionDTO session = new ChargingSessionDTO();
+                session.setSessionId(rs.getString("SessionId"));
+                session.setUserId(rs.getString("UserId"));
+                session.setVehicleId(rs.getString("VehicleId"));
+                session.setConnectorId(rs.getString("ConnectorId"));
+                session.setStartTime(rs.getTimestamp("StartTime"));
+                session.setStatus(rs.getString("Status"));
+                session.setEnergyDeliveredKWH(rs.getDouble("EnergyDeliveredKWH"));
+                session.setTotalCost(rs.getDouble("TotalCost"));
+
+                // Vehicle info
+                session.setBatteryCapacityKWH(rs.getDouble("BatteryCapacityKWH"));
+                session.setMaxChargingPowerKW(rs.getDouble("MaxChargingPowerKW_DC"));
 
                 sessions.add(session);
             }
@@ -1225,25 +1266,24 @@ public class ChargingSessionDAO {
         }
         return false; // Mặc định trả về false nếu có lỗi
     }
-    
+
     public boolean isConnectorExist(String stationId, String poleId, String connectorId) {
-    String sql = "SELECT COUNT(*) AS Count FROM Connectors c "
-               + "INNER JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
-               + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
-               + "WHERE cs.StationId = ? AND cp.PoleId = ? AND c.ConnectorId = ?";
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql)) {
-        stmt.setString(1, stationId);
-        stmt.setString(2, poleId);
-        stmt.setString(3, connectorId);
-        ResultSet rs = stmt.executeQuery();
-        if (rs.next()) {
-            return rs.getInt("Count") > 0; // Nếu tồn tại, trả về true
+        String sql = "SELECT COUNT(*) AS Count FROM Connectors c "
+                + "INNER JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
+                + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
+                + "WHERE cs.StationId = ? AND cp.PoleId = ? AND c.ConnectorId = ?";
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, stationId);
+            stmt.setString(2, poleId);
+            stmt.setString(3, connectorId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("Count") > 0; // Nếu tồn tại, trả về true
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error checking connector validity: " + e.getMessage());
+            e.printStackTrace();
         }
-    } catch (Exception e) {
-        System.out.println("[ERROR] Error checking connector validity: " + e.getMessage());
-        e.printStackTrace();
+        return false; // Mặc định trả về false nếu có lỗi
     }
-    return false; // Mặc định trả về false nếu có lỗi
-}
 }

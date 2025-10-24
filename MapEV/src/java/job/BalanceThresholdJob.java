@@ -1,4 +1,4 @@
-package jobs;
+package job;
 
 import dao.UserDAO;
 import dto.User;
@@ -7,7 +7,9 @@ import utils.EmailUtil;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
+import java.text.NumberFormat;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -44,10 +46,21 @@ public class BalanceThresholdJob implements ServletContextListener {
                     if (walletBalance < BALANCE_THRESHOLD) {
                         String email = driver.getEmail();
                         String subject = "Low Wallet Balance Warning";
-                        String message = "Dear " + driver.getFullName() + ",\n\n"
-                                + "Your wallet balance is below the threshold of " + BALANCE_THRESHOLD + " VND.\n"
-                                + "Please top up your wallet to continue using our services.\n\n"
-                                + "Thank you,\nEV Charging Station Team";
+
+                        // Format tiền: 10,000 VND
+                        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+                        String thresholdFormatted = nf.format(BALANCE_THRESHOLD);
+                        String balanceFormatted = nf.format(walletBalance);
+
+                        String message
+                                = "<html><body style='font-family: Arial, sans-serif;'>"
+                                + "<p>Dear " + driver.getFullName() + ",</p>"
+                                + "<p>We noticed that your wallet balance is currently below the minimum required amount of "
+                                + "<b>" + thresholdFormatted + " VND</b>.</p>"
+                                + "<p>To ensure uninterrupted access to our charging services, please top up your wallet at your earliest convenience.</p>"
+                                + "<p>Thank you for your continued trust in EV Charging Station.</p>"
+                                + "<p>Best regards,<br><b>EV Charging Station Team</b></p>"
+                                + "</body></html>";
 
                         boolean sent = EmailUtil.sendEmail(email, subject, message);
 
@@ -67,7 +80,8 @@ public class BalanceThresholdJob implements ServletContextListener {
                 e.printStackTrace();
             }
 //        }, 1, 24 * 60, TimeUnit.MINUTES); // Delay 1 phút, chạy lại mỗi 24 giờ
-        }, 1, 1/2, TimeUnit.MINUTES); // Delay 1 phút, chạy lại mỗi 24 giờ
+//        }, 1, 30, TimeUnit.SECONDS); // Delay 1 phút, chạy lại mỗi 24 giờ
+        }, 1, 5, TimeUnit.MINUTES); // Delay 1 phút, chạy lại mỗi 24 giờ
 
         System.out.println("[INFO] BalanceThresholdJob started - runs every 24 hours");
     }
