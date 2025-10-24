@@ -1,16 +1,14 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
 <%@ page import="dto.User" %>
 <%
-    User user = null;
-    if (session != null) {
-        user = (User) session.getAttribute("user");
-    }
+    User user = (User) session.getAttribute("user");
     if (user == null) {
         response.sendRedirect(request.getContextPath() + "/index.html");
         return;
     }
     
-    // Set active page for sidebar
     request.setAttribute("activePage", "bookings");
 %>
 <!DOCTYPE html>
@@ -18,7 +16,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking Management - Staff Dashboard</title>
+    <title>Booking Management - EVGrid Staff</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -31,6 +29,7 @@
             font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: #f8f9fa;
             color: #1f2937;
+            min-height: 100vh;
         }
         
         .app-container {
@@ -45,71 +44,166 @@
             padding: 24px;
         }
         
-        .content-wrapper {
+        .booking-container {
             max-width: 1600px;
             margin: 0 auto;
         }
         
-        .content-card {
-            background: white;
-            padding: 32px;
-            border-radius: 16px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            border: 1px solid #e5e7eb;
+        /* Page Header */
+        .page-header-top {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 16px;
         }
         
-        .content-card h2 {
-            font-size: 24px;
+        .page-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .page-breadcrumb {
+            font-size: 13px;
+            color: #9ca3af;
+            font-weight: 400;
+            margin: 0;
+        }
+        
+        .page-title-main {
+            font-size: 28px;
             font-weight: 700;
-            margin-bottom: 24px;
             color: #1f2937;
+            margin: 0;
         }
         
-        /* Stats Section */
-        .stat-container {
+        .page-separator {
+            height: 1px;
+            background: linear-gradient(to right, #e5e7eb, #d1d5db, #e5e7eb);
+            margin: 24px 0;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
             margin-bottom: 32px;
         }
         
         .stat-card {
-            background: linear-gradient(135deg, #f9fafb, #ffffff);
-            padding: 24px;
+            background: white;
+            padding: 20px 24px;
             border-radius: 12px;
             border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             transition: all 0.3s ease;
         }
         
         .stat-card:hover {
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
             transform: translateY(-2px);
-            border-color: #10b981;
         }
         
-        .stat-card h4 {
-            font-size: 14px;
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+            flex-shrink: 0;
+        }
+        
+        .stat-info {
+            flex: 1;
+        }
+        
+        .stat-info h3 {
+            font-size: 11px;
+            font-weight: 600;
             color: #6b7280;
-            margin-bottom: 8px;
-            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
         }
         
-        .stat-card p {
+        .stat-info p {
             font-size: 32px;
             font-weight: 700;
             color: #1f2937;
-            background: linear-gradient(135deg, #10b981, #059669);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            line-height: 1;
         }
         
         /* Table Section */
-        .table-responsive {
+        .table-section {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            margin-bottom: 32px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title svg {
+            color: #10b981;
+        }
+        
+        .refresh-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .refresh-btn:hover {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-color: #6ee7b7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        
+        .refresh-btn svg {
+            color: #10b981;
+        }
+        
+        /* Table */
+        .table-container {
             overflow-x: auto;
-            margin-top: 24px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
         }
         
         table {
@@ -118,62 +212,71 @@
             background: white;
         }
         
-        table thead {
-            background: linear-gradient(135deg, #f9fafb, #ffffff);
-            border-bottom: 2px solid #e5e7eb;
+        thead {
+            background: #f9fafb;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
         
-        table th {
-            padding: 16px 12px;
+        th {
+            padding: 16px;
             text-align: left;
-            font-size: 12px;
             font-weight: 600;
+            font-size: 13px;
             color: #6b7280;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            border-bottom: 2px solid #e5e7eb;
+            white-space: nowrap;
         }
         
-        table td {
-            padding: 16px 12px;
-            font-size: 14px;
+        tbody tr {
             border-bottom: 1px solid #f3f4f6;
-            color: #374151;
-        }
-        
-        table tbody tr {
-            cursor: pointer;
             transition: all 0.2s ease;
+            cursor: pointer;
         }
         
-        table tbody tr:hover {
-            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        tbody tr:hover {
+            background: #f9fafb;
         }
         
+        td {
+            padding: 16px;
+            color: #374151;
+            font-size: 14px;
+        }
+        
+        /* Status Badges */
         .status-badge {
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: 600;
             display: inline-block;
+            text-transform: uppercase;
             letter-spacing: 0.3px;
         }
         
         .status-active {
             background: linear-gradient(135deg, #d1fae5, #a7f3d0);
             color: #065f46;
+            border: 1px solid #6ee7b7;
         }
         
         .status-completed {
             background: linear-gradient(135deg, #dbeafe, #bfdbfe);
             color: #1e40af;
+            border: 1px solid #93c5fd;
         }
         
         .status-cancelled {
             background: linear-gradient(135deg, #fee2e2, #fecaca);
             color: #991b1b;
+            border: 1px solid #fca5a5;
         }
         
-        /* Modal Styles */
+        /* Modal */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -184,73 +287,46 @@
             background: rgba(0, 0, 0, 0.5);
             backdrop-filter: blur(4px);
             z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            overflow-y: auto;
+            padding: 40px 20px;
         }
         
         .modal-overlay.show {
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 1;
         }
         
         .modal-content {
             background: white;
-            border-radius: 20px;
-            width: 90%;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
             max-width: 800px;
+            width: 100%;
             max-height: 90vh;
             overflow-y: auto;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            animation: modalSlideIn 0.3s ease;
-        }
-        
-        @keyframes modalSlideIn {
-            from {
-                transform: translateY(-20px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
         }
         
         .modal-header {
-            padding: 24px 32px;
+            padding: 32px;
             border-bottom: 1px solid #e5e7eb;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            border-radius: 20px 20px 0 0;
         }
         
-        .modal-header h3 {
-            font-size: 20px;
-            font-weight: 600;
-        }
-        
-        .modal-close {
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
+        .modal-title {
             font-size: 24px;
-            color: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            font-weight: 700;
+            color: #1f2937;
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 12px;
         }
         
-        .modal-close:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: rotate(90deg);
+        .modal-title svg {
+            color: #10b981;
         }
         
         .modal-body {
@@ -258,41 +334,40 @@
         }
         
         .detail-section {
-            margin-bottom: 28px;
-            padding-bottom: 28px;
-            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 32px;
         }
         
         .detail-section:last-child {
-            border-bottom: none;
             margin-bottom: 0;
-            padding-bottom: 0;
         }
         
         .section-title {
             font-size: 16px;
             font-weight: 600;
-            color: #1f2937;
+            color: #10b981;
             margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5e7eb;
         }
         
         .section-icon {
-            font-size: 20px;
+            font-size: 18px;
         }
         
         .detail-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
         }
         
         .detail-item {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
         }
         
         .detail-item.full-width {
@@ -305,51 +380,37 @@
             color: #6b7280;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            margin-bottom: 8px;
         }
         
         .detail-value {
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 600;
             color: #1f2937;
         }
         
         .modal-footer {
-            padding: 20px 32px;
+            padding: 24px 32px;
             border-top: 1px solid #e5e7eb;
             display: flex;
             justify-content: flex-end;
             gap: 12px;
-            background: #f9fafb;
-            border-radius: 0 0 20px 20px;
         }
         
         .btn {
             padding: 12px 24px;
-            border-radius: 10px;
-            font-size: 14px;
+            border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            border: none;
             transition: all 0.3s ease;
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
-        }
-        
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #059669, #047857);
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
-            transform: translateY(-2px);
+            border: none;
+            font-size: 14px;
         }
         
         .btn-secondary {
             background: #f3f4f6;
             color: #374151;
-            border: 1px solid #d1d5db;
+            border: 2px solid #e5e7eb;
         }
         
         .btn-secondary:hover {
@@ -357,7 +418,6 @@
             color: #1f2937;
         }
         
-        /* Responsive */
         @media (max-width: 1024px) {
             .main-content {
                 margin-left: 0;
@@ -365,25 +425,20 @@
         }
         
         @media (max-width: 768px) {
-            .main-content {
-                padding: 16px;
+            .page-title-main {
+                font-size: 24px;
             }
             
-            .content-card {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-section {
                 padding: 20px;
             }
             
-            .stat-container {
-                grid-template-columns: 1fr;
-            }
-            
-            .detail-grid {
-                grid-template-columns: 1fr;
-            }
-            
             .modal-content {
-                width: 95%;
-                max-height: 95vh;
+                margin: 20px;
             }
             
             .modal-header,
@@ -392,13 +447,12 @@
                 padding: 20px;
             }
             
-            table {
-                font-size: 12px;
+            .detail-grid {
+                grid-template-columns: 1fr;
             }
             
-            table th,
-            table td {
-                padding: 10px 8px;
+            .detail-item.full-width {
+                grid-column: 1;
             }
         }
     </style>
@@ -407,44 +461,107 @@
     <div class="app-container">
         <!-- Sidebar -->
         <jsp:include page="staff-sidebar.jsp" />
-
+        
         <!-- Main Content -->
         <div class="main-content">
-            <div class="content-wrapper">
-                <div class="content-card">
-                    <h2>📅 Station Booking Management</h2>
-
-                    <!-- Stats Section -->
-                    <div class="stat-container">
-                        <div class="stat-card">
-                            <h4>Total Bookings</h4>
-                            <p id="totalBookings">--</p>
-                        </div>
-                        <div class="stat-card">
-                            <h4>Active Bookings</h4>
-                            <p id="activeBookings">--</p>
-                        </div>
-                        <div class="stat-card">
-                            <h4>Completed Today</h4>
-                            <p id="completedToday">--</p>
-                        </div>
-                        <div class="stat-card">
-                            <h4>Cancelled</h4>
-                            <p id="cancelledBookings">--</p>
+            <div class="booking-container">
+                <!-- Page Header -->
+                <div class="page-header-top">
+                    <div class="page-header-left">
+                        <p class="page-breadcrumb">Staff / Booking Management</p>
+                        <h1 class="page-title-main">Booking Management</h1>
+                    </div>
+                </div>
+                
+                <!-- Page Separator -->
+                <div class="page-separator"></div>
+                
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Bookings</h3>
+                                <p id="totalBookings">0</p>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- Table Section -->
-                    <div class="table-responsive">
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Active Bookings</h3>
+                                <p id="activeBookings">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Completed Today</h3>
+                                <p id="completedToday">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Cancelled/Expired</h3>
+                                <p id="cancelledBookings">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bookings Table -->
+                <div class="table-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                            </svg>
+                            Station Bookings
+                        </h2>
+                        <button class="refresh-btn" onclick="loadStationBookings()">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>No.</th>
+                                    <th>#</th>
                                     <th>Booking ID</th>
-                                    <th>User Name</th>
+                                    <th>Customer Name</th>
                                     <th>Phone</th>
-                                    <th>Connector Type</th>
-                                    <th>Pole Name</th>
+                                    <th>Connector</th>
+                                    <th>Pole</th>
                                     <th>Start Time</th>
                                     <th>End Time</th>
                                     <th>Status</th>
@@ -453,9 +570,7 @@
                             <tbody id="bookingTableBody">
                                 <tr>
                                     <td colspan="9" style="text-align: center; padding: 40px;">
-                                        <div style="font-size: 16px; color: #6b7280;">
-                                            Loading bookings...
-                                        </div>
+                                        <div style="font-size: 16px; color: #6b7280;">Loading bookings...</div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -465,21 +580,25 @@
             </div>
         </div>
     </div>
-
+    
     <!-- Booking Detail Modal -->
-    <div id="bookingModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-overlay" id="bookingModal" onclick="closeModal(event)">
         <div class="modal-content" onclick="event.stopPropagation()">
             <div class="modal-header">
-                <h3>📋 Booking Details</h3>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h2 class="modal-title">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    Booking Details
+                </h2>
             </div>
             
             <div class="modal-body">
-                <!-- User Information -->
+                <!-- Customer Information -->
                 <div class="detail-section">
                     <div class="section-title">
                         <span class="section-icon">👤</span>
-                        User Information
+                        Customer Information
                     </div>
                     <div class="detail-grid">
                         <div class="detail-item">
@@ -491,7 +610,7 @@
                             <div class="detail-value" id="modal-userPhone">--</div>
                         </div>
                         <div class="detail-item">
-                            <div class="detail-label">CCCD</div>
+                            <div class="detail-label">CCCD/ID</div>
                             <div class="detail-value" id="modal-userCCCD">--</div>
                         </div>
                         <div class="detail-item">
@@ -504,7 +623,7 @@
                 <!-- Booking Information -->
                 <div class="detail-section">
                     <div class="section-title">
-                        <span class="section-icon">📅</span>
+                        <span class="section-icon">📋</span>
                         Booking Information
                     </div>
                     <div class="detail-grid">

@@ -62,24 +62,37 @@
             margin: 0 auto;
         }
         
-        .welcome-section {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: white;
-            padding: 40px;
-            border-radius: 16px;
-            margin-bottom: 32px;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+        /* Page Header Breadcrumb */
+        .page-header-top {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 16px;
         }
         
-        .welcome-title {
-            font-size: 32px;
+        .page-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .page-breadcrumb {
+            font-size: 13px;
+            color: #9ca3af;
+            font-weight: 400;
+            margin: 0;
+        }
+        
+        .page-title-main {
+            font-size: 28px;
             font-weight: 700;
-            margin-bottom: 8px;
+            color: #1f2937;
+            margin: 0;
         }
         
-        .welcome-subtitle {
-            font-size: 18px;
-            opacity: 0.95;
+        .page-separator {
+            height: 1px;
+            background: linear-gradient(to right, #e5e7eb, #d1d5db, #e5e7eb);
+            margin: 24px 0;
         }
         
         .info-grid {
@@ -308,14 +321,8 @@
         }
         
         @media (max-width: 768px) {
-            .welcome-title {
+            .page-title-main {
                 font-size: 24px;
-            }
-            .welcome-subtitle {
-                font-size: 16px;
-            }
-            .welcome-section {
-                padding: 24px;
             }
             .info-grid,
             .stats-grid {
@@ -335,11 +342,16 @@
         <!-- Main Content -->
         <div class="main-content">
             <div class="dashboard-container">
-                <!-- Welcome Section -->
-                <div class="welcome-section">
-                    <h1 class="welcome-title">👋 Welcome, <%= user.getFullName() %>!</h1>
-                    <p class="welcome-subtitle">Staff Dashboard - EV Charging Station Management</p>
+                <!-- Page Header with Breadcrumb -->
+                <div class="page-header-top">
+                    <div class="page-header-left">
+                        <p class="page-breadcrumb">Pages / Dashboard</p>
+                        <h1 class="page-title-main">Dashboard</h1>
+                    </div>
                 </div>
+                
+                <!-- Page Separator -->
+                <div class="page-separator"></div>
 
                 <!-- Staff Information Cards -->
                 <div class="info-grid">
@@ -508,11 +520,13 @@
 
     <script>
         function loadDashboardStats() {
+            // Initialize all counters
             document.getElementById('totalBookings').textContent = '0';
             document.getElementById('activeBookings').textContent = '0';
             document.getElementById('completedToday').textContent = '0';
             document.getElementById('cashTopups').textContent = '0';
             
+            // Fetch booking statistics
             fetch('<%= request.getContextPath() %>/BookingController?action=getStationBookingsForStaff')
                 .then(response => {
                     if (!response.ok) throw new Error('Network response was not ok');
@@ -535,15 +549,24 @@
                         document.getElementById('totalBookings').textContent = data.length;
                         document.getElementById('activeBookings').textContent = activeCount;
                         document.getElementById('completedToday').textContent = completedCount;
+                        document.getElementById('headerActiveBookings').textContent = activeCount;
                     }
                 })
                 .catch(error => {
                     console.log('Could not load booking statistics:', error);
                 });
+            
+            // Simulate charger stats (replace with actual API call if available)
+            // This would typically come from a ChargerController endpoint
+            setTimeout(() => {
+                document.getElementById('headerActiveChargers').textContent = Math.floor(Math.random() * 5 + 3); // Mock: 3-7 chargers
+            }, 500);
         }
 
         document.addEventListener('DOMContentLoaded', function() {
             loadDashboardStats();
+            // Refresh stats every 30 seconds
+            setInterval(loadDashboardStats, 30000);
         });
     </script>
 </body>

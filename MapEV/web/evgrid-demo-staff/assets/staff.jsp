@@ -14,7 +14,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Report Incident - Staff Dashboard</title>
+    <title>Report Incident - EVGrid Staff</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -27,6 +27,7 @@
             font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: #f8f9fa;
             color: #1f2937;
+            min-height: 100vh;
         }
         
         .app-container {
@@ -41,28 +42,64 @@
             padding: 24px;
         }
         
-        .content-wrapper {
-            max-width: 900px;
+        .incident-container {
+            max-width: 1200px;
             margin: 0 auto;
+        }
+        
+        /* Page Header */
+        .page-header-top {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 16px;
+        }
+        
+        .page-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .page-breadcrumb {
+            font-size: 13px;
+            color: #9ca3af;
+            font-weight: 400;
+            margin: 0;
+        }
+        
+        .page-title-main {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+        }
+        
+        .page-separator {
+            height: 1px;
+            background: linear-gradient(to right, #e5e7eb, #d1d5db, #e5e7eb);
+            margin: 24px 0;
         }
         
         .form-card {
             background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            padding: 48px;
+            border-radius: 16px;
             border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         }
         
         .form-card h2 {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 700;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
             color: #1f2937;
-            background: linear-gradient(135deg, #10b981, #059669);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .form-card h2 svg {
+            color: #10b981;
         }
         
         .success-message {
@@ -74,11 +111,10 @@
             font-size: 14px;
             font-weight: 500;
             border-left: 4px solid #10b981;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
         }
         
         .form-group {
-            margin-bottom: 24px;
+            margin-bottom: 28px;
         }
         
         .form-group label {
@@ -86,7 +122,7 @@
             font-size: 14px;
             font-weight: 600;
             color: #374151;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
         
         .form-group input[type="text"],
@@ -114,7 +150,7 @@
         
         .form-group textarea {
             resize: vertical;
-            min-height: 120px;
+            min-height: 140px;
         }
         
         .form-group select {
@@ -130,7 +166,7 @@
         .form-actions {
             display: flex;
             gap: 12px;
-            margin-top: 32px;
+            margin-top: 40px;
         }
         
         .btn {
@@ -176,64 +212,12 @@
             border-color: #d1d5db;
         }
         
-        /* Severity Colors */
-        .form-group select[name="severity"] option[value="Low"] {
-            color: #059669;
-        }
-        
-        .form-group select[name="severity"] option[value="Medium"] {
-            color: #f59e0b;
-        }
-        
-        .form-group select[name="severity"] option[value="High"] {
-            color: #ef4444;
-        }
-        
-        .form-group select[name="severity"] option[value="Urgent"] {
-            color: #dc2626;
-        }
-        
         /* Helper Text */
         .helper-text {
             font-size: 12px;
             color: #6b7280;
             margin-top: 6px;
             font-style: italic;
-        }
-        
-        /* Icon Indicators */
-        .severity-indicator {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-right: 8px;
-        }
-        
-        .severity-low {
-            background: #10b981;
-        }
-        
-        .severity-medium {
-            background: #f59e0b;
-        }
-        
-        .severity-high {
-            background: #ef4444;
-        }
-        
-        .severity-urgent {
-            background: #dc2626;
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.5;
-            }
         }
         
         /* Required Field Indicator */
@@ -254,13 +238,17 @@
                 padding: 16px;
             }
             
+            .page-title-main {
+                font-size: 24px;
+            }
+            
             .form-card {
                 padding: 24px;
             }
             
             .form-card h2 {
-                font-size: 24px;
-                margin-bottom: 24px;
+                font-size: 20px;
+                margin-bottom: 20px;
             }
             
             .form-actions {
@@ -306,7 +294,7 @@
             color: #1e40af;
             padding: 16px 20px;
             border-radius: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 32px;
             font-size: 14px;
             border-left: 4px solid #3b82f6;
             display: flex;
@@ -316,6 +304,7 @@
         
         .info-banner svg {
             flex-shrink: 0;
+            color: #3b82f6;
         }
     </style>
 </head>
@@ -326,10 +315,26 @@
         
         <!-- Main Content -->
         <div class="main-content">
-            <div class="content-wrapper">
+            <div class="incident-container">
+                <!-- Page Header -->
+                <div class="page-header-top">
+                    <div class="page-header-left">
+                        <p class="page-breadcrumb">Staff / Incident Report</p>
+                        <h1 class="page-title-main">Report Incident</h1>
+                    </div>
+                </div>
+                
+                <!-- Page Separator -->
+                <div class="page-separator"></div>
+
                 <!-- Form Card -->
                 <div class="form-card">
-                    <h2>📋 Report Incident</h2>
+                    <h2>
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Incident Details
+                    </h2>
                     
                     <!-- Info Banner -->
                     <div class="info-banner">

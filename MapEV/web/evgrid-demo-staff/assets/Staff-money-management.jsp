@@ -47,6 +47,39 @@
             margin: 0 auto;
         }
         
+        /* Page Header Breadcrumb */
+        .page-header-top {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 24px;
+        }
+        
+        .page-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .page-breadcrumb {
+            font-size: 13px;
+            color: #9ca3af;
+            font-weight: 400;
+            margin: 0;
+        }
+        
+        .page-title-main {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+        }
+        
+        .page-separator {
+            height: 1px;
+            background: linear-gradient(to right, #e5e7eb, #d1d5db, #e5e7eb);
+            margin: 24px 0;
+        }
+        
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -366,6 +399,17 @@
         <!-- Main Content -->
         <div class="main-content">
             <div class="money-container">
+                <!-- Page Header with Breadcrumb -->
+                <div class="page-header-top">
+                    <div class="page-header-left">
+                        <p class="page-breadcrumb">Pages / Money Management</p>
+                        <h1 class="page-title-main">Cash Topup Management</h1>
+                    </div>
+                </div>
+                
+                <!-- Page Separator -->
+                <div class="page-separator"></div>
+
                 <!-- Success/Error Messages -->
                 <c:if test="${not empty sessionScope.successMessage}">
                     <div class="alert alert-success">${sessionScope.successMessage}</div>
