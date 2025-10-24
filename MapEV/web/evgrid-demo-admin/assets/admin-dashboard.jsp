@@ -270,7 +270,8 @@
                     <form id="userDetailForm" method="post" action="${pageContext.request.contextPath}/UserAdminController">
                         <input type="hidden" name="action" value="updateUser">
                         <input type="hidden" name="userId" value="${detailedUser.userId}" />
-
+                        <input type="hidden" name="oldStatus" value="${detailedUser.status}" />
+    
                         <%-- SECTION 1: THÔNG TIN CƠ BẢN --%>
                         <div class="detail-section">
                             <div class="detail-grid">
@@ -431,7 +432,6 @@
                         <button type="button" id="detail_cancel_staff">Cancel</button>
                         <button type="button" id="detail_delete_staff" style="margin-left:auto; background:#c33; color:#fff;">Delete Staff</button>
                     </div>
-                    <input type="hidden" name="action" id="detail_action" value="" />
                 </form>
             </div>
         </div>
