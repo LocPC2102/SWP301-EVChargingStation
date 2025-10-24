@@ -50,7 +50,7 @@ public class CashTopupController extends HttpServlet {
             request.setAttribute("view", "/evgrid-demo-staff/assets/Staff-money-management.jsp");
             
             // Forward to layout
-            request.getRequestDispatcher("/evgrid-demo-staff/assets/staff-layout.jsp").forward(request, response);
+            request.getRequestDispatcher("/evgrid-demo-staff/assets/Staff-money-management.jsp").forward(request, response);
             
         } catch (Exception e) {
             e.printStackTrace();
@@ -95,7 +95,7 @@ public class CashTopupController extends HttpServlet {
         String cccd = request.getParameter("cccd");
         
         if (cccd == null || cccd.trim().isEmpty()) {
-            request.getSession().setAttribute("errorMessage", "Vui lòng nhập số CCCD");
+            request.getSession().setAttribute("errorMessage", "Please enter your CCCD number");
             response.sendRedirect(request.getContextPath() + "/CashTopupController");
             return;
         }
@@ -103,13 +103,13 @@ public class CashTopupController extends HttpServlet {
         User foundUser = cashTopupDAO.findUserByCCCD(cccd.trim());
         
         if (foundUser == null) {
-            request.getSession().setAttribute("errorMessage", "Không tìm thấy người dùng với CCCD: " + cccd);
+            request.getSession().setAttribute("errorMessage", "No user found with CCCD number: " + cccd);
         } else if (!"Active".equalsIgnoreCase(foundUser.getStatus())) {
             request.getSession().setAttribute("warningMessage", 
                 "Người dùng này có trạng thái: " + foundUser.getStatus());
             request.getSession().setAttribute("foundUser", foundUser);
         } else {
-            request.getSession().setAttribute("successMessage", "Tìm thấy người dùng!");
+            request.getSession().setAttribute("successMessage", "User found!");
             request.getSession().setAttribute("foundUser", foundUser);
         }
         
@@ -124,7 +124,7 @@ public class CashTopupController extends HttpServlet {
         String note = request.getParameter("note");
         
         if (userId == null || amountStr == null || amountStr.trim().isEmpty()) {
-            request.getSession().setAttribute("errorMessage", "Thiếu thông tin bắt buộc");
+            request.getSession().setAttribute("errorMessage", "Missing required information");
             response.sendRedirect(request.getContextPath() + "/CashTopupController");
             return;
         }
@@ -136,7 +136,7 @@ public class CashTopupController extends HttpServlet {
                 throw new NumberFormatException();
             }
         } catch (NumberFormatException e) {
-            request.getSession().setAttribute("errorMessage", "Số tiền không hợp lệ");
+            request.getSession().setAttribute("errorMessage", "Invalid amount");
             response.sendRedirect(request.getContextPath() + "/CashTopupController");
             return;
         }
@@ -145,10 +145,10 @@ public class CashTopupController extends HttpServlet {
         
         if (success) {
             request.getSession().setAttribute("successMessage", 
-                String.format("Nạp tiền thành công: %,.0f VND", amount));
+                String.format("Top-up successful: %,.0f VND", amount));
             request.getSession().removeAttribute("foundUser");
         } else {
-            request.getSession().setAttribute("errorMessage", "Nạp tiền thất bại");
+            request.getSession().setAttribute("errorMessage", "Top-up failed");
         }
         
         response.sendRedirect(request.getContextPath() + "/CashTopupController");

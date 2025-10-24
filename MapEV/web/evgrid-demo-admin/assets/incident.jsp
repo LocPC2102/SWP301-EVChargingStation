@@ -9,29 +9,70 @@
 
 <%-- MỚI: Dịch tiêu đề --%>
 <h2><fmt:message key="incident.list.title" /></h2>
+    
 <div class="stat-container">
-    <%-- Card 1: Tổng Sự Cố --%>
+
+    <%-- Card 1: Tổng Sự Cố (Mô phỏng Tăng) --%>
     <div class="stat-card">
         <h4><fmt:message key="incident.stats.total" /></h4>
-        <p>${totalIncident}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${totalIncident}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            
+            <span class="stat-change increase">
+                <i class="fas fa-arrow-up"></i>
+                6.7%
+            </span>
+        </div>
     </div>
 
-    <%-- Card 2: Sự Cố Mới --%>
+    <%-- Card 2: Sự Cố Mới (Mô phỏng Tăng) --%>
     <div class="stat-card">
         <h4><fmt:message key="incident.stats.new" /></h4>
-        <p>${newIncident}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${newIncident}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            
+            <span class="stat-change increase">
+                <i class="fas fa-arrow-up"></i>
+                50.0%
+            </span>
+        </div>
     </div>
 
-    <%-- Card 3: Đã Xử Lý --%>
+    <%-- Card 3: Đã Xử Lý (Mô phỏng Giảm) --%>
     <div class="stat-card">
         <h4><fmt:message key="incident.stats.resolved" /></h4>
-        <p>${resolvedIncident}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${resolvedIncident}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            
+            <span class="stat-change decrease">
+                <i class="fas fa-arrow-down"></i>
+                4.3%
+            </span>
+        </div>
     </div>
 
-    <%-- Card 4: Sự Cố Hôm Nay --%>
+    <%-- Card 4: Sự Cố Hôm Nay (Mô phỏng không đổi) --%>
     <div class="stat-card">
         <h4><fmt:message key="incident.stats.today" /></h4>
-        <p>${todayIncident}</p>
+        <div class="stat-content">
+            <div class="stat-main">
+                <p>${todayIncident}</p>
+                <span class="stat-from">from 2024</span>
+            </div>
+            
+            <span class="stat-change no-change">
+                0.0%
+            </span>
+        </div>
     </div>
 </div>
 
@@ -242,6 +283,7 @@
 }
 .search-type-select:focus {
     outline: none;
+   
 }
 
 .search-input-wrapper {

@@ -27,6 +27,7 @@
 %>
 <!DOCTYPE html>
 <html>
+<<<<<<< HEAD
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -352,171 +353,108 @@
                 
                 <!-- Page Separator -->
                 <div class="page-separator"></div>
-
-                <!-- Staff Information Cards -->
-                <div class="info-grid">
-                    <!-- Profile Info -->
-                    <div class="info-card">
-                        <div class="info-card-header">
-                            <div class="info-icon profile">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                
+                    <!-- Staff Information Cards -->
+                    <div class="info-grid">
+                        <!-- Profile Info -->
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <div class="info-icon profile">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                                </svg>
+                                    </svg>
+                                </div>
+                                <h3 class="info-card-title">Profile Information</h3>
                             </div>
-                            <h3 class="info-card-title">Profile Information</h3>
+                            <div class="info-card-value"><%= user.getFullName() %></div>
+                            <div style="margin-top: 16px;">
+                                <div class="info-detail">
+                                    <span class="info-label">Email</span>
+                                    <span class="info-value"><%= user.getEmail() != null ? user.getEmail() : "N/A" %></span>
+                                </div>
+                                <div class="info-detail">
+                                    <span class="info-label">Phone</span>
+                                    <span class="info-value"><%= user.getPhoneNumber() != null ? user.getPhoneNumber() : "N/A" %></span>
+                                </div>
+                                <div class="info-detail">
+                                    <span class="info-label">Role</span>
+                                    <span class="info-value">Staff Member</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="info-card-value"><%= user.getFullName() %></div>
-                        <div style="margin-top: 16px;">
-                            <div class="info-detail">
-                                <span class="info-label">Email</span>
-                                <span class="info-value"><%= user.getEmail() != null ? user.getEmail() : "N/A" %></span>
-                            </div>
-                            <div class="info-detail">
-                                <span class="info-label">Phone</span>
-                                <span class="info-value"><%= user.getPhoneNumber() != null ? user.getPhoneNumber() : "N/A" %></span>
-                            </div>
-                            <div class="info-detail">
-                                <span class="info-label">Role</span>
-                                <span class="info-value">Staff Member</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Station Info -->
-                    <div class="info-card">
-                        <div class="info-card-header">
-                            <div class="info-icon station">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                        <!-- Station Info -->
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <div class="info-icon station">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                </svg>
+                                    </svg>
+                                </div>
+                                <h3 class="info-card-title">Assigned Station</h3>
                             </div>
-                            <h3 class="info-card-title">Assigned Station</h3>
-                        </div>
-                        <div class="info-card-value">
-                            <%= staff != null && staff.getStationName() != null ? staff.getStationName() : "Not Assigned" %>
-                        </div>
-                        <div style="margin-top: 16px;">
-                            <div class="info-detail">
-                                <span class="info-label">Station ID</span>
-                                <span class="info-value">
-                                    <%= staff != null && staff.getStationId() != null ? staff.getStationId().substring(0, 8) + "..." : "N/A" %>
-                                </span>
+                            <div class="info-card-value">
+                                <%= staff != null && staff.getStationName() != null ? staff.getStationName() : "Not Assigned" %>
                             </div>
-                            <div class="info-detail">
-                                <span class="info-label">Cash Handled Today</span>
-                                <span class="info-value">
-                                    <%= staff != null && staff.getCashHandledToday() != null ? 
+                            <div style="margin-top: 16px;">
+                                <div class="info-detail">
+                                    <span class="info-label">Station ID</span>
+                                    <span class="info-value">
+                                        <%= staff != null && staff.getStationId() != null ? staff.getStationId().substring(0, 8) + "..." : "N/A" %>
+                                    </span>
+                                </div>
+                                <div class="info-detail">
+                                    <span class="info-label">Cash Handled Today</span>
+                                    <span class="info-value">
+                                        <%= staff != null && staff.getCashHandledToday() != null ? 
                                         String.format("%,.0f VND", staff.getCashHandledToday()) : "0 VND" %>
-                                </span>
+                                    </span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    
-                    <!-- Status Info -->
-                    <div class="info-card">
-                        <div class="info-card-header">
-                            <div class="info-icon status">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                        <!-- Status Info -->
+                        <div class="info-card">
+                            <div class="info-card-header">
+                                <div class="info-icon status">
+                                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
+                                    </svg>
+                                </div>
+                                <h3 class="info-card-title">Work Status</h3>
                             </div>
-                            <h3 class="info-card-title">Work Status</h3>
-                        </div>
-                        <div class="info-card-value">
-                            <% if (staff != null && staff.getStatus() != null) { %>
+                            <div class="info-card-value">
+                                <% if (staff != null && staff.getStatus() != null) { %>
                                 <span class="status-badge <%= staff.getStatus().equals("Active") ? "status-active" : "status-inactive" %>">
                                     <%= staff.getStatus() %>
                                 </span>
-                            <% } else { %>
+                                <% } else { %>
                                 <span class="status-badge status-inactive">Unknown</span>
-                            <% } %>
-                        </div>
-                        <div style="margin-top: 16px;">
-                            <div class="info-detail">
-                                <span class="info-label">Staff ID</span>
-                                <span class="info-value">
-                                    <%= staff != null && staff.getStaffId() != null ? staff.getStaffId().substring(0, 8) + "..." : "N/A" %>
-                                </span>
+                                <% } %>
                             </div>
-                            <div class="info-detail">
-                                <span class="info-label">Notes</span>
-                                <span class="info-value">
-                                    <%= staff != null && staff.getNotes() != null && !staff.getNotes().isEmpty() ? 
+                            <div style="margin-top: 16px;">
+                                <div class="info-detail">
+                                    <span class="info-label">Staff ID</span>
+                                    <span class="info-value">
+                                        <%= staff != null && staff.getStaffId() != null ? staff.getStaffId().substring(0, 8) + "..." : "N/A" %>
+                                    </span>
+                                </div>
+                                <div class="info-detail">
+                                    <span class="info-label">Notes</span>
+                                    <span class="info-value">
+                                        <%= staff != null && staff.getNotes() != null && !staff.getNotes().isEmpty() ? 
                                         (staff.getNotes().length() > 20 ? staff.getNotes().substring(0, 20) + "..." : staff.getNotes()) : "No notes" %>
-                                </span>
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Statistics Section -->
-                <div class="stats-section">
-                    <h2 class="section-title">📊 Today's Statistics</h2>
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <h4>Total Bookings</h4>
-                            <p id="totalBookings">--</p>
-                        </div>
-                        <div class="stat-card">
-                            <h4>Active Bookings</h4>
-                            <p id="activeBookings">--</p>
-                        </div>
-                        <div class="stat-card">
-                            <h4>Completed Today</h4>
-                            <p id="completedToday">--</p>
-                        </div>
-                        <div class="stat-card">
-                            <h4>Cash Topups</h4>
-                            <p id="cashTopups">--</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick Actions -->
-                <div class="stats-section">
-                    <h2 class="section-title">⚡ Quick Actions</h2>
-                    <div class="quick-actions">
-                        <a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff-booking-management.jsp" class="action-button">
-                            <div class="action-icon booking">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-                                </svg>
-                            </div>
-                            <div class="action-content">
-                                <div class="action-title">Manage Bookings</div>
-                                <div class="action-desc">View and manage customer bookings</div>
-                            </div>
-                        </a>
-                        
-                        <a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff.jsp" class="action-button">
-                            <div class="action-icon incident">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                                </svg>
-                            </div>
-                            <div class="action-content">
-                                <div class="action-title">Report Incident</div>
-                                <div class="action-desc">Report station issues and incidents</div>
-                            </div>
-                        </a>
-                        
-                        <a href="${pageContext.request.contextPath}/CashTopupController" class="action-button">
-                            <div class="action-icon money">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                            </div>
-                            <div class="action-content">
-                                <div class="action-title">Cash Topup</div>
-                                <div class="action-desc">Process cash deposits for customers</div>
-                            </div>
-                        </a>
-                    </div>
+                                    
                 </div>
             </div>
         </div>
-    </div>
 
     <script>
         function loadDashboardStats() {
