@@ -1,7 +1,8 @@
 package controllers;
 
 import dao.AdminDAO;
-import dao.UserDAO; // Cần để lấy Statistics
+import dao.SubscriptionDAO;
+import dao.UserDAO; 
 import dao.VehicleDAO;
 import dto.User;
 import dto.Vehicle;
@@ -22,6 +23,7 @@ public class UserAdminController extends HttpServlet {
     private UserDAO userDAO = new UserDAO(); // Dùng cho statistics
     private AdminDAO adminDAO = new AdminDAO(); // Dùng cho data chính
     private VehicleDAO vehicleDAO = new VehicleDAO();
+    private SubscriptionDAO subscriptionDAO = new SubscriptionDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -130,12 +132,37 @@ public class UserAdminController extends HttpServlet {
                 String fullName = request.getParameter("fullName");
                 String email = request.getParameter("email");
                 String phone = request.getParameter("phone");
-                String status = request.getParameter("status");
+                String oldStatus = request.getParameter("oldStatus"); 
+                String newStatus = request.getParameter("status");    
 
-                success = adminDAO.updateUser(userId, fullName, email, phone, status);
-                if (success) successMessage = "User updated successfully!";
-                else errorMessage = "Failed to update user.";
+                System.out.println(" Updating user: " + userId);
+                System.out.println("   Old Status: " + oldStatus);
+                System.out.println("   New Status: " + newStatus);
 
+                success = adminDAO.updateUser(userId, fullName, email, phone, newStatus);
+
+                if (success) {
+                    successMessage = "User updated successfully!";
+
+                    if ("PENDING".equalsIgnoreCase(oldStatus) && "ACTIVE".equalsIgnoreCase(newStatus)) {
+                        System.out.println("User verified! Assigning Free Plan...");
+
+                        try {
+                            boolean planAssigned = subscriptionDAO.assignFreePlanToUser(userId);
+                            if (planAssigned) {
+                                successMessage += " Free Plan has been assigned to this user.";
+                                System.out.println("Free Plan assigned successfully!");
+                            } else {
+                                System.out.println("Free Plan assignment failed or user already has a plan.");
+                            }
+                        } catch (Exception e) {
+                            System.err.println("Error assigning Free Plan: " + e.getMessage());
+                            e.printStackTrace();
+                        }
+                    }
+                } else {
+                    errorMessage = "Failed to update user.";
+                }
             } else if ("deleteUser".equals(action)) {
                 String userId = request.getParameter("userId");
                 success = adminDAO.deleteUserByAdmin(userId);
@@ -165,7 +192,6 @@ public class UserAdminController extends HttpServlet {
             e.printStackTrace();
             request.setAttribute("error", "Error processing request: " + e.getMessage());
             try {
-                // --- MODIFIED: Fallback ---
                 List<User> users = adminDAO.getFilteredUsers("", "", "", ""); // Fallback
                 request.setAttribute("users", users);
             } catch (Exception ex) {
