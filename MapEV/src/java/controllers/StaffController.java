@@ -63,14 +63,14 @@ public class StaffController extends HttpServlet {
             // --- KẾT THÚC LẤY THỐNG KÊ ---
 
             // --- Thiết lập view (Giữ nguyên) ---
-            request.setAttribute("view", "/evgrid-demo-admin/assets/staff.jsp");
+            request.setAttribute("view", "/evgrid-demo-admin/assets/staff-report-incidents.jsp");
             request.setAttribute("activePage", "staff");
             request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp").forward(request, response);
 
         } catch (Exception e) {
             log("Error getting staff list: " + e.getMessage(), e); 
              request.setAttribute("errorMessage", "Lỗi tải danh sách nhân viên: " + e.getMessage());
-             request.setAttribute("view", "/evgrid-demo-admin/assets/staff.jsp"); 
+             request.setAttribute("view", "/evgrid-demo-admin/assets/staff-report-incidents.jsp"); 
              request.setAttribute("activePage", "staff");
              request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp").forward(request, response);
         }
