@@ -256,8 +256,6 @@ public class ChargingSessionDAO {
                 + "WalletBalanceBefore, WalletBalanceAfter, Status, CreatedAt, UpdatedAt) "
                 + "VALUES (?, ?, ?, 'Charge Payment', ?, ?, ?, ?, 'Completed', GETDATE(), GETDATE())";
 
-        // Cập nhật ChargingSession với UserInvoiceId
-//        String updateSessionWithInvoiceSQL = "UPDATE ChargingSessions SET UserInvoiceId = ? WHERE SessionId = ?";
         try ( Connection conn = DBUtils.getConnection()) {
             conn.setAutoCommit(false);
 
@@ -277,7 +275,6 @@ public class ChargingSessionDAO {
                         return false;
                     }
                     System.out.println("Updated " + result + " charging session record");
-
                 }
 
                 // STEP 2: Get session info (cost, energy, userId)
@@ -293,18 +290,25 @@ public class ChargingSessionDAO {
                     }
                 }
 
-                // STEP 3: Check if user has enough balance
-                String checkBalanceSQL = "SELECT WalletBalance FROM Users WHERE UserId = ?";
-                try ( PreparedStatement stmt = conn.prepareStatement(checkBalanceSQL)) {
+                // STEP 3: Get current wallet balance BEFORE deducting (WalletBalanceBefore)
+                String getWalletBalanceSQL = "SELECT WalletBalance FROM Users WHERE UserId = ?";
+                try ( PreparedStatement stmt = conn.prepareStatement(getWalletBalanceSQL)) {
                     stmt.setString(1, userId);
                     ResultSet rs = stmt.executeQuery();
                     if (rs.next()) {
-                        double currentBalance = rs.getDouble("WalletBalance");
-                        if (currentBalance < totalCost) {
+                        walletBalanceBefore = rs.getDouble("WalletBalance");
+                        System.out.println("[DEBUG] Wallet balance BEFORE deduction: " + walletBalanceBefore);
+
+                        // Check if user has enough balance
+                        if (walletBalanceBefore < totalCost) {
                             conn.rollback();
-                            System.out.println("[ERROR] Insufficient wallet balance. Required: " + totalCost + ", Available: " + currentBalance);
+                            System.out.println("[ERROR] Insufficient wallet balance. Required: " + totalCost + ", Available: " + walletBalanceBefore);
                             return false;
                         }
+                    } else {
+                        conn.rollback();
+                        System.out.println("[ERROR] User not found: " + userId);
+                        return false;
                     }
                 }
 
@@ -347,7 +351,7 @@ public class ChargingSessionDAO {
                     System.out.println("[DEBUG] Invoice created: " + invoiceNumber);
                 }
 
-                // STEP 6: Tạo Transaction
+                // STEP 6: Tạo Transaction với WalletBalanceBefore và WalletBalanceAfter
                 String transactionId = UUID.randomUUID().toString();
                 double walletBalanceAfter = walletBalanceBefore - totalCost;
                 String paymentDetails = "{\"method\": \"wallet\", \"provider\": \"system\", \"sessionId\": \"" + sessionId + "\"}";
@@ -358,8 +362,8 @@ public class ChargingSessionDAO {
                     stmt.setString(3, userId);
                     stmt.setDouble(4, totalCost);
                     stmt.setString(5, paymentDetails);
-                    stmt.setDouble(6, walletBalanceBefore);
-                    stmt.setDouble(7, walletBalanceAfter);
+                    stmt.setDouble(6, walletBalanceBefore); // ✅ Lấy từ database
+                    stmt.setDouble(7, walletBalanceAfter);   // ✅ Tính toán: before - cost
 
                     int result = stmt.executeUpdate();
                     if (result <= 0) {
@@ -368,17 +372,11 @@ public class ChargingSessionDAO {
                         return false;
                     }
                     System.out.println("[DEBUG] Transaction created: " + transactionId);
+                    System.out.println("[DEBUG] Wallet Balance Before: " + walletBalanceBefore);
+                    System.out.println("[DEBUG] Wallet Balance After: " + walletBalanceAfter);
                 }
 
-                // STEP 7: Cập nhật ChargingSession với UserInvoiceId
-//                try ( PreparedStatement stmt = conn.prepareStatement(updateSessionWithInvoiceSQL)) {
-//                    stmt.setString(1, userInvoiceId);
-//                    stmt.setString(2, sessionId);
-//                    stmt.executeUpdate();
-//                    System.out.println("[DEBUG] Session updated with invoice ID");
-//                }
-
-                // STEP 8: Update connector status
+                // STEP 7: Update connector status
                 try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
                     stmt.setString(1, sessionId);
                     stmt.executeUpdate();
