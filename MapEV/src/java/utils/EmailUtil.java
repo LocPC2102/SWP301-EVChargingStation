@@ -28,10 +28,10 @@ public class EmailUtil {
 
             // Soạn email
             Message msg = new MimeMessage(session);
-            msg.setFrom(new InternetAddress(fromEmail, "EV Charger Support"));
+            msg.setFrom(new InternetAddress(fromEmail, "EV Charger Support", "UTF-8"));
             msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail));
             msg.setSubject(subject);
-            msg.setText(messageText);
+        msg.setContent(messageText, "text/html; charset=UTF-8");
 
             // Gửi mail
             Transport.send(msg);
