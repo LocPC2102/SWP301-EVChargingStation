@@ -128,7 +128,7 @@ public class IncidentController extends HttpServlet {
             
             if ("submitIncident".equalsIgnoreCase(action)) {
                 request.setAttribute("msg", "Lỗi khi gửi báo cáo: " + e.getMessage());
-                request.getRequestDispatcher("/evgrid-demo-staff/assets/staff.jsp").forward(request, response);
+                request.getRequestDispatcher("/evgrid-demo-staff/assets/staff-report-incidents.jsp").forward(request, response);
             } else {
                 request.setAttribute("message", "Lỗi xử lý: " + e.getMessage());
                 request.setAttribute("messageType", "error");
