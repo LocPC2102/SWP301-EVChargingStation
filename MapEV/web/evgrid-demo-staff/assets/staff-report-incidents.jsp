@@ -1,4 +1,4 @@
-<!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo-staff\assets\staff-report-incidents.jsp -->
+<%-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo-staff\assets\staff-report-incidents.jsp --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="dto.User" %>
 <%
@@ -7,7 +7,7 @@
         response.sendRedirect(request.getContextPath() + "/index.html");
         return;
     }
-    
+    request.setAttribute("activePage", "incidents");
     String poleId = request.getParameter("poleId");
     String poleName = request.getParameter("poleName");
     String connectorId = request.getParameter("connectorId");
@@ -17,7 +17,8 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>Report Incident - Staff Dashboard</title>
+        <title>Report Incident - EVGrid Staff</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
         <style>
             * {
                 margin: 0;
@@ -25,8 +26,10 @@
                 box-sizing: border-box;
             }
             body {
-                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-                background: #f3f4f6;
+                font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                background: #f8f9fa;
+                color: #1f2937;
+                min-height: 100vh;
             }
             .app-container {
                 display: flex;
@@ -34,30 +37,15 @@
             }
             .main-content {
                 flex: 1;
+                margin-left: 256px;
                 padding: 24px;
-                max-width: 800px;
-                margin: 0 auto;
+                overflow-x: hidden;
             }
-
-            .page-header {
-                margin-bottom: 24px;
-            }
-            .page-title {
-                font-size: 28px;
-                font-weight: 700;
-                color: #111827;
-                margin-bottom: 8px;
-            }
-            .breadcrumb {
-                font-size: 14px;
-                color: #6B7280;
-            }
-            .breadcrumb a {
-                color: #667eea;
-                text-decoration: none;
-            }
-            .breadcrumb a:hover {
-                text-decoration: underline;
+            
+            /* THAY ĐỔI 1: Sửa lại CSS của form-wrapper */
+            .form-wrapper {
+                max-width: 800px; /* Kích thước ban đầu */
+                margin: 0 auto;   /* Căn giữa */
             }
 
             .form-card {
@@ -65,14 +53,15 @@
                 border-radius: 16px;
                 padding: 32px;
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                border: 1px solid #e5e7eb;
             }
             .form-card h2 {
                 margin-bottom: 24px;
                 font-size: 20px;
                 font-weight: 600;
-                color: #111827;
-                border-bottom: 2px solid #E5E7EB;
-                padding-bottom: 12px;
+                color: #1f2937;
+                border-bottom: 1px solid #e5e7eb;
+                padding-bottom: 16px;
             }
 
             .form-group {
@@ -91,16 +80,18 @@
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
                 font-size: 14px;
-                font-family: inherit;
+                font-family: 'Poppins', sans-serif;
+                background: #fff;
+                color: #1f2937;
             }
-            .form-group input:disabled {
-                background: #F3F4F6;
-                color: #6B7280;
+            .form-group input:disabled, .form-group input[readonly] {
+                background: #f3f4f6;
+                color: #6b7280;
                 cursor: not-allowed;
             }
             .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-                border-color: #EF4444;
-                box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+                border-color: #10b981; 
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); 
                 outline: none;
             }
             .form-group textarea {
@@ -113,7 +104,7 @@
                 gap: 12px;
                 margin-top: 32px;
                 padding-top: 24px;
-                border-top: 2px solid #E5E7EB;
+                border-top: 1px solid #e5e7eb;
             }
             .btn {
                 flex: 1;
@@ -125,7 +116,17 @@
                 border: none;
                 font-size: 14px;
                 text-align: center;
+                transition: all 0.3s ease;
             }
+            
+            .btn-primary {
+                background: #10b981;
+                color: white;
+            }
+            .btn-primary:hover {
+                background: #059669;
+            }
+            
             .btn-danger {
                 background: #EF4444;
                 color: white;
@@ -134,11 +135,12 @@
                 background: #DC2626;
             }
             .btn-secondary {
-                background: #6B7280;
-                color: white;
+                background: #f3f4f6;
+                color: #374151;
+                border: 2px solid #e5e7eb;
             }
             .btn-secondary:hover {
-                background: #4B5563;
+                background: #e5e7eb;
             }
 
             .success-message {
@@ -163,8 +165,53 @@
                 padding: 12px 16px;
                 border-radius: 8px;
                 margin-bottom: 24px;
-                font-size: 13px;
+                font-size: 14px;
                 color: #1E40AF;
+            }
+            
+            .page-header-top {
+                background: transparent;
+                padding: 0;
+                margin-bottom: 16px;
+            }
+            .page-header-left {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+            .page-breadcrumb {
+                font-size: 13px;
+                color: #9ca3af;
+                font-weight: 400;
+                margin: 0;
+            }
+            .page-breadcrumb a {
+                color: #9ca3af;
+                text-decoration: none;
+            }
+            .page-breadcrumb a:hover {
+                text-decoration: underline;
+            }
+            .page-breadcrumb span {
+                color: #9ca3af;
+                margin: 0 5px;
+            }
+            .page-title-main {
+                font-size: 28px;
+                font-weight: 700;
+                color: #1f2937;
+                margin: 0;
+            }
+            .page-separator {
+                height: 1px;
+                background: linear-gradient(to right, #e5e7eb, #d1d5db, #e5e7eb);
+                margin: 24px 0;
+            }
+            
+            @media (max-width: 1024px) {
+                .main-content {
+                    margin-left: 0;
+                }
             }
         </style>
     </head>
@@ -173,85 +220,96 @@
             <%@ include file="staff-sidebar.jsp" %>
 
             <div class="main-content">
-                <div class="page-header">
-                    <h1 class="page-title">Report Incident</h1>
-                    <div class="breadcrumb">
-                        <a href="${pageContext.request.contextPath}/PoleConnectorController">Poles & Connectors</a> / Report Incident
+                
+                <div class="page-header-top">
+                    <div class="page-header-left">
+                        <p class="page-breadcrumb">
+                            <a href="${pageContext.request.contextPath}/staff-dashboard.jsp">Dashboard</a>
+                            <span>/</span>
+                            <a href="${pageContext.request.contextPath}/PoleConnectorController">Poles & Connectors</a>
+                            <span>/</span>
+                            Report Incident
+                        </p>
+                        <h1 class="page-title-main">Report Incident</h1>
                     </div>
                 </div>
+                
+                <div class="page-separator"></div>
 
-                <% if (request.getAttribute("msg") != null) { %>
-                <div class="success-message"><%= request.getAttribute("msg") %></div>
-                <% } %>
+                <div class="form-wrapper"> 
+                    <% if (request.getAttribute("msg") != null) { %>
+                    <div class="success-message"><%= request.getAttribute("msg") %></div>
+                    <% } %>
 
-                <% if (request.getAttribute("error") != null) { %>
-                <div class="error-message"><%= request.getAttribute("error") %></div>
-                <% } %>
+                    <% if (request.getAttribute("error") != null) { %>
+                    <div class="error-message"><%= request.getAttribute("error") %></div>
+                    <% } %>
 
-                <div class="form-card">
-                    <h2>Incident Report Form</h2>
+                    <div class="form-card">
+                        <h2>Incident Report Form</h2>
 
-                    <div class="info-box">
-                        <strong>Note:</strong> Please provide detailed information about the incident for faster resolution.
+                        <div class="info-box">
+                            <strong>Note:</strong> Please provide detailed information about the incident for faster resolution.
+                        </div>
+
+                        <form method="POST" action="<%= request.getContextPath() %>/MainController">
+                            <input type="hidden" name="action" value="submitIncident" />
+
+                            <div class="form-group">
+                                <label>Pole Name:</label>
+                                <input type="text" value="<%= (poleName != null ? poleName : "") %>" disabled />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Pole ID: <span style="color: #EF4444;">*</span></label>
+                                <input type="text" name="poleId" value="<%= (poleId != null ? poleId : "") %>" readonly style="font-size: 11px;"/>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Connector Name:</label>
+                                <input type="text" value="<%= (connectorName != null ? connectorName : "") %>" disabled />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Connector ID:</label>
+                                <input type="text" name="connectorId" value="<%= (connectorId != null ? connectorId : "") %>" readonly style="font-size: 11px;"/>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Incident Type: <span style="color: #EF4444;">*</span></label>
+                                <select name="incidentType" required>
+                                    <option value="">-- Select Type --</option>
+                                    <option value="MALFUNCTION"> Malfunction</option>
+                                    <option value="STATUS_CHANGE"> Status Change</option>
+                                    <option value="MAINTENANCE"> Maintenance Required</option>
+                                    <option value="OVERHEAT"> Overheat</option>
+                                    <option value="ELECTRICAL_ISSUE"> Electrical Issue</option>
+                                    <option value="PHYSICAL_DAMAGE"> Physical Damage</option>
+                                    <option value="OTHER"> Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Severity: <span style="color: #EF4444;">*</span></label>
+                                <select name="severity" required>
+                                    <option value="Low">Low - Minor issue</option>
+                                    <option value="Medium" selected> Medium - Needs attention</option>
+                                    <option value="High"> High - Important</option>
+                                    <option value="Urgent"> Urgent - Immediate action required</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Detailed Description: <span style="color: #EF4444;">*</span></label>
+                                <textarea name="description" placeholder="Describe the incident in detail... What happened? When did it occur? Are there any safety concerns?" required></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary"> Submit Report</button>
+                                <a href="${pageContext.request.contextPath}/PoleConnectorController" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
                     </div>
-
-                    <form method="POST" action="<%= request.getContextPath() %>/MainController">
-                        <input type="hidden" name="action" value="submitIncident" />
-
-                        <div class="form-group">
-                            <label>Pole Name:</label>
-                            <input type="text" value="<%= poleName %>" disabled />
-                        </div>
-
-                        <div class="form-group">
-                            <label>Pole ID: <span style="color: #EF4444;">*</span></label>
-                            <input type="text" name="poleId" value="<%= poleId %>" readonly style="font-size: 11px;" />
-                        </div>
-
-                        <div class="form-group">
-                            <label>Connector Name:</label>
-                            <input type="text" value="<%= connectorName %>" disabled />
-                        </div>
-
-                        <div class="form-group">
-                            <label>Connector ID:</label>
-                            <input type="text" name="connectorId" value="<%= connectorId %>" readonly style="font-size: 11px;" />
-                        </div>
-
-                        <div class="form-group">
-                            <label>Incident Type: <span style="color: #EF4444;">*</span></label>
-                            <select name="incidentType" required>
-                                <option value="">-- Select Type --</option>
-                                <option value="MALFUNCTION"> Malfunction</option>
-                                <option value="STATUS_CHANGE"> Status Change</option>
-                                <option value="MAINTENANCE"> Maintenance Required</option>
-                                <option value="OVERHEAT"> Overheat</option>
-                                <option value="ELECTRICAL_ISSUE"> Electrical Issue</option>
-                                <option value="PHYSICAL_DAMAGE"> Physical Damage</option>
-                                <option value="OTHER"> Other</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Severity: <span style="color: #EF4444;">*</span></label>
-                            <select name="severity" required>
-                                <option value="Low">Low - Minor issue</option>
-                                <option value="Medium" selected> Medium - Needs attention</option>
-                                <option value="High"> High - Important</option>
-                                <option value="Urgent"> Urgent - Immediate action required</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Detailed Description: <span style="color: #EF4444;">*</span></label>
-                            <textarea name="description" placeholder="Describe the incident in detail... What happened? When did it occur? Are there any safety concerns?" required></textarea>
-                        </div>
-
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-danger"> Submit Report</button>
-                            <a href="${pageContext.request.contextPath}/PoleConnectorController" class="btn btn-secondary">Cancel</a>
-                        </div>
-                    </form>
                 </div>
             </div>
         </div>

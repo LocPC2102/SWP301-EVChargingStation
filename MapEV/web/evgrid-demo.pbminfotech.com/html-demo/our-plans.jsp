@@ -1,6 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!doctype html>
 <html class="no-js" lang="en">
 
@@ -265,9 +266,11 @@
             }
 
             .wallet-balance {
-                font-size: 36px;
+                font-size: 20px;
                 font-weight: 700;
                 margin: 10px 0;
+                font-family: 'Roboto Mono', monospace;
+                font-variant-numeric: tabular-nums;
             }
 
             .plan-summary-card {
@@ -371,16 +374,16 @@
                                     <div class="site-branding">
                                         <h1 class="site-title">
                                             <a href="index-2.jsp">
-                                            <img class="logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo-white.svg" alt="EVgrid">
-                                            <img class="sticky-logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid">
-                                        </a>
+                                                <img class="logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo-white.svg" alt="EVgrid">
+                                                <img class="sticky-logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid">
+                                            </a>
                                         </h1>
                                     </div>
                                 </div>
                                 <div class="site-navigation">
                                     <nav class="main-menu navbar-expand-xl navbar-light">
                                         <div class="navbar-header">
-                                            <!-- Toggle Button --> 
+                                            <!-- Toggle Button -->
                                             <button class="navbar-toggler" type="button">
                                                 <i class="pbmit-base-icon-menu-1"></i>
                                             </button>
@@ -389,69 +392,77 @@
                                         <div class="collapse navbar-collapse clearfix show" id="pbmit-menu">
                                             <div class="pbmit-menu-wrap">
                                                 <span class="closepanel">
-                                                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="20.163" height="20.163" viewBox="0 0 26.163 26.163">
-                                                    <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
-                                                    <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
+                                                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg"
+                                                         width="20.163" height="20.163" viewBox="0 0 26.163 26.163">
+                                                    <rect width="36" height="1" transform="translate(0.707) rotate(45)">
+                                                    </rect>
+                                                    <rect width="36" height="1"
+                                                          transform="translate(0 25.456) rotate(-45)"></rect>
                                                     </svg>
                                                 </span>
                                                 <ul class="navigation clearfix">
-                                                    <li class="">
-                                                        <a href="${pageContext.request.contextPath}/index-2.jsp">Home</a>
-                                                    </li>
-                                                    <li class="dropdown active">
-                                                        <a href="${pageContext.request.contextPath}/about-us.html">About us</a>
-                                                        <ul>
-                                                            <li><a href="${pageContext.request.contextPath}/our-history.html">Our History</a></li>
-                                                            <li class="active"><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
-                                                            <li><a href="${pageContext.request.contextPath}/faq.html">Faq</a></li>
-                                                        </ul>
+                                                    <li class="active">
+                                                        <a href="index-2.html">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="${pageContext.request.contextPath}/services.html">Services</a>
+                                                        <a href="about-us.html">About us</a>
                                                         <ul>
-                                                            <li><a href="${pageContext.request.contextPath}/services.html">Services</a></li>
-                                                            <li><a href="${pageContext.request.contextPath}/service-details.html">Service Detail</a></li>
-                                                        </ul>
+                                                            <li><a href="our-history.html">Our History</a></li>
+                                                            <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
                                                     </li>
-                                                    <li class="dropdown">
-                                                        <a href="${pageContext.request.contextPath}/portfolio-m-grid-wide.html">Portfolio</a>
-                                                        <ul>
-                                                            <li class="">
-                                                                <a href="${pageContext.request.contextPath}/portfolio-grid-col-3.html">EV Charging station</a>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                    <li class="dropdown">
-                                                        <a href="${pageContext.request.contextPath}/blog-sortable-grid-view.html">Blogs</a>
-                                                        <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">Vietnam blogs</a>
-                                                                <ul>
-                                                                    <li><a href="${pageContext.request.contextPath}/blog-classic.html">Overview</a></li>
-                                                                    <li><a href="${pageContext.request.contextPath}/blog-single-details.html">Detail</a></li>
-                                                                </ul>
-                                                            </li>
-                                                            <li class="dropdown">
-                                                                <a href="#">World blogs</a>
-                                                                <ul>
-                                                                    <li><a href="${pageContext.request.contextPath}/blog-classic.html">Overview</a></li>
-                                                                    <li><a href="${pageContext.request.contextPath}/blog-single-details.html">Detail</a></li>
-                                                                </ul>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                    <li><a href="${pageContext.request.contextPath}/contact-us.html">Contact Us</a></li>
+                                                    <li><a href="faq.html">Faq</a></li>
+                                                </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="services.html">Services</a>
+                                                    <ul>
+                                                        <li><a href="services.html">Services</a></li>
+                                                        <li><a href="service-details.html">Service Detail</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                    <ul>
+                                                        <li class="">
+                                                            <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                    <ul>
+                                                        <li class="dropdown">
+                                                            <a href="#">Vietnam blogs</a>
+                                                            <ul>
+                                                                <li><a href="blog-classic.html">Overview</a></li>
+                                                                <li><a href="blog-single-details.html">Detail</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a href="#">World blogs</a>
+                                                            <ul>
+                                                                <li><a href="blog-classic.html">Overview</a></li>
+                                                                <li><a href="blog-single-details.html">Detail</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="contact-us.html">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
                                     </nav>
                                 </div>
                                 <div class="pbmit-right-box d-flex align-items-center">
-                                    <div class="pbmit-right-box d-flex align-items-center">
-                                   <div class="pbmit-header-avatar-dropdown">
+                                    <!-- Check if user is logged in -->
+                                    <% if (session.getAttribute("user") != null) { %>
+                                    <!-- Logged in user - Show avatar dropdown -->
+                                    <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
                                             <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
                                                 <i class="pbmit-base-icon-arrow-down"></i>
                                             </a>
                                         </div>
@@ -459,55 +470,68 @@
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/avtar/default-avt-2.png" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">Minh béo</h4>
-                                                        <p class="pbmit-user-email">user@example.com</p>
+                                                        <h4 class="pbmit-user-name">${sessionScope.user.fullName}</h4>
+                                                        <p class="pbmit-user-email">${sessionScope.user.email}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewChargingController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+<!--                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-settings"></i>
                                                     <span>Settings</span>
-                                                </a>
+                                                </a>-->
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
-                                                <a href="#" class="pbmit-dropdown-item pbmit-logout">
+                                                <a href="${pageContext.request.contextPath}/LogoutController" class="pbmit-dropdown-item pbmit-logout">                                   
                                                     <i class="pbmit-base-icon-logout"></i>
                                                     <span>Logout</span>
                                                 </a>
                                             </div>
                                         </div>
                                     </div>
+                                    <% } else { %>
+                                    <!-- Not logged in - Show Sign In button -->
+                                    <div class="pbmit-sign-in-btn">
+                                        <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/index.html">
+                                            <span class="pbmit-button-text">
+                                                <i class="pbmit-base-icon-user-3"></i> Sign In
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <% } %>
+
                                     <div class="pbmit-header-search-btn">
                                         <a href="#" title="Search">
                                             <i class="pbmit-base-icon-search-1"></i>
                                         </a>
                                     </div>
                                     <div class="pbmit-button-box-second">
-                                        <a class="pbmit-btn " href="#">
-                                            <span class="pbmit-button-text">Find Station</span>	
+                                        <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp">
+                                            <span class="pbmit-button-text">Find Station</span>
                                             <span class="pbmit-button-icon-wrapper">
                                                 <span class="pbmit-button-icon">
-                                                    <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
                                                 </span>
                                             </span>
                                         </a>
                                         <div class="pbmit-sticky-corner  pbmit-top-right-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill=""
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 16 16 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                         <div class="pbmit-sticky-corner pbmit-bottom-left-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
@@ -550,7 +574,7 @@
             <!-- Page Content -->
             <div class="page-content">
 
-                                <!-- Pricing Plan Start --> 
+                <!-- Pricing Plan Start --> 
                 <section class="pricing-plan section-md">
                     <div class="pricing-plan-wrap">
                         <div class="container">
@@ -570,8 +594,8 @@
                                 <!-- Pricing cards section-->
                                 <div class="row">
                                     <c:choose>
-                                        <c:when test="${not empty sessionScope.plans}">
-                                            <c:forEach var="plan" items="${sessionScope.plans}" varStatus="status">
+                                        <c:when test="${not empty plans}">
+                                            <c:forEach var="plan" items="${plans}" varStatus="status">
 
                                                 <%-- ✅ KIỂM TRA: Nếu là Free Plan và user đã từng dùng thì BỎ QUA --%>
                                                 <c:set var="skipFreePlan" value="false" />
@@ -591,10 +615,11 @@
                                                                 <h3 class="pbminfotech-ptable-heading">${plan.planName}</h3>
                                                                 <div class="pbmit-price-wrapper">
                                                                     <div class="pbmit-ptable-price-w">
-                                                                        <div class="pbminfotech-ptable-symbol">$</div>
+                                                                        
                                                                         <div class="pbminfotech-ptable-price">
                                                                             <fmt:formatNumber value="${plan.monthlyFee}" pattern="#,##0" />
                                                                         </div>
+                                                                        <div class="pbminfotech-ptable-symbol"> VND</div>
                                                                     </div>
                                                                     <div class="pbminfotech-ptable-frequency">/mo</div>
                                                                 </div>
@@ -636,6 +661,7 @@
                                                                         </c:forTokens>
                                                                     </c:if>
                                                                 </div>
+
                                                                 <div class="pbmit-button">
                                                                     <c:choose>
                                                                         <%-- User chưa đăng nhập --%>
@@ -655,15 +681,16 @@
                                                                         <c:otherwise>
                                                                             <c:choose>
                                                                                 <%-- Đang dùng gói này --%>
-                                                                                <c:when test="${not empty sessionScope.activeSubscription && sessionScope.activeSubscription.planName == plan.planName}">
-                                                                                    <button class="pbmit-btn" style="background: #28a745; cursor: default; pointer-events: none;" disabled>
-                                                                                        <span class="pbmit-button-text">Using</span>	
-                                                                                        <span class="pbmit-button-icon-wrapper">
-                                                                                            <span class="pbmit-button-icon">
-                                                                                                <i class="pbmit-base-icon-check"></i>		
-                                                                                            </span>
-                                                                                        </span>
-                                                                                    </button>
+                                                                                    <c:when test="${not empty sessionScope.activeSubscription && 
+                                                                                                fn:toLowerCase(fn:trim(sessionScope.activeSubscription.planName)) == fn:toLowerCase(fn:trim(plan.planName))}">
+                                                                                     <button class="pbmit-btn" style="background: #28a745; cursor: default; pointer-events: none;" disabled>
+                                                                                         <span class="pbmit-button-text">Using</span>	
+                                                                                         <span class="pbmit-button-icon-wrapper">
+                                                                                             <span class="pbmit-button-icon">
+                                                                                                 <i class="pbmit-base-icon-check"></i>		
+                                                                                             </span>
+                                                                                         </span>
+                                                                                     </button>
                                                                                 </c:when>
 
                                                                                 <%-- Đang dùng gói khác --%>
@@ -697,8 +724,6 @@
                                                                                             </a>
                                                                                         </c:when>
 
-                                                                                        <%-- ❌ KHÔNG CHO DOWNGRADE --%>
-                                                                                        <%-- ❌ KHÔNG CHO DOWNGRADE - HIỆN ALERT --%>
                                                                                         <c:otherwise>
                                                                                             <a href="#" class="pbmit-btn pbmit-btn-outline" 
                                                                                                onclick="showSubscriptionAlert(event, '${sessionScope.activeSubscription.planName}', '<fmt:formatDate value="${sessionScope.activeSubscription.endDate}" pattern="dd/MM/yyyy" />', '${plan.planName}')">
@@ -715,8 +740,8 @@
 
                                                                                 <%-- User chưa có subscription nào --%>
                                                                                 <c:otherwise>
-                                                                                    <a class="pbmit-btn ${status.index == 1 ? '' : 'pbmit-btn-outline'}" 
-                                                                                       href="${pageContext.request.contextPath}/SubscribeController?planId=${plan.planId}">
+                                                                                    <a href="#" class="pbmit-btn ${status.index == 1 ? '' : 'pbmit-btn-outline'}"
+                                                                                       onclick="showPaymentModal(event, '${plan.planId}', '${plan.planName}', ${plan.monthlyFee}, ${plan.monthlyFreeKWH}, ${plan.priceDiscountPercent != null ? plan.priceDiscountPercent : 0}, '', ''); return false;">
                                                                                         <span class="pbmit-button-text">Get Started</span>	
                                                                                         <span class="pbmit-button-icon-wrapper">
                                                                                             <span class="pbmit-button-icon">
@@ -749,6 +774,57 @@
                     </div>
                 </section>
                 <!-- Pricing Plan End -->
+                <!-- CCCD Verification Modal -->
+                <div id="cccdVerificationModal" class="payment-modal">
+                    <div class="payment-modal-content" style="max-width: 500px;">
+                        <div class="payment-header" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                            <span class="payment-close" onclick="closeCccdModal()">&times;</span>
+                            <div style="text-align: center;">
+                                <div style="background: rgba(255,255,255,0.2); width: 80px; height: 80px; margin: 0 auto 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="pbmit-base-icon-warning" style="font-size: 42px; color: #fff;"></i>
+                                </div>
+                                <h3 style="color: #fff; margin: 0; font-size: 24px; font-weight: 600;">CCCD Verification Required</h3>
+                            </div>
+                        </div>
+
+                        <div class="payment-body">
+                            <div style="text-align: center; margin-bottom: 25px;">
+                                <div style="background: #fee2e2; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+                                    <i class="pbmit-base-icon-id-card" style="font-size: 48px; color: #dc2626;"></i>
+                                </div>
+
+                                <h4 id="cccdModalTitle" style="color: #1f2937; margin-bottom: 10px; font-size: 18px;">CCCD Update Required</h4>
+                                <p id="cccdModalMessage" style="color: #6b7280; line-height: 1.6; margin: 0;">
+                                    You need to update your CCCD information before subscribing to a plan.
+                                </p>
+                            </div>
+
+                            <div style="background: #fef3c7; border-left: 4px solid #fbbf24; padding: 15px; border-radius: 8px; margin-bottom: 25px;">
+                                <p style="margin: 0; color: #92400e; font-size: 14px;">
+                                    <i class="pbmit-base-icon-info" style="color: #f59e0b; margin-right: 8px;"></i>
+                                    <strong>Note:</strong> Your CCCD information will be reviewed by admin before you can subscribe.
+                                </p>
+                            </div>
+
+                            <!-- ✅ 2 BUTTONS: Update CCCD và Cancel -->
+                            <div class="payment-footer" style="flex-direction: column; gap: 12px;">
+                                <a href="${pageContext.request.contextPath}/ViewProfileController" 
+                                   class="btn-payment-confirm" 
+                                   style="width: 100%; text-decoration: none; text-align: center; display: block;">
+                                    <i class="pbmit-base-icon-edit" style="margin-right: 8px;"></i>
+                                    Update CCCD Now
+                                </a>
+                                <button type="button" 
+                                        class="btn-payment-cancel" 
+                                        style="width: 100%;" 
+                                        onclick="closeCccdModal()">
+                                    <i class="pbmit-base-icon-close" style="margin-right: 8px;"></i>
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Payment Modal -->
                 <div id="paymentModal" class="payment-modal">
                     <div class="payment-modal-content">                       
@@ -760,7 +836,7 @@
                                     <div>
                                         <h4 style="margin: 0 0 5px 0; color: #64748b; font-size: 14px; font-weight: 600;">💳 WALLET BALANCE</h4>
                                         <div id="walletBalanceDisplay" class="wallet-balance" style="color: #0ea5e9;">
-                                            $<fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,##0.00" />
+                                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,##0" /> VND
                                         </div>
                                     </div>
                                     <div id="balanceStatus"></div>
@@ -840,393 +916,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- Our Clients Start -->
-                <section class="our-client-section-one section-md pbmit-bg-color-blackish">
-                    <div class="our-client-wrap">
-                        <div class="container">
-                            <div class="pbmit-ele-header-align-center">
-                                <div class="pbmit-heading-subheading text-center animation-style2">
-                                    <h4 class="pbmit-subtitle"> Our Clients </h4>
-                                    <h2 class="pbmit-title">Compatible EV brands</h2>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <article class="pbmit-ele pbmit-client-style-1 col-md-6 col-lg-3">
-                                    <div class="pbmit-border-wrapper">
-                                        <div class="pbmit-client-wrapper pbmit-client-with-hover-img">
-                                            <div class="pbmit-client-hover-img">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-01.png" alt="">
-                                            </div>
-                                            <div class="pbmit-featured-img-wrapper">
-                                                <div class="pbmit-featured-wrapper">
-                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-01.png" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <article class="pbmit-ele pbmit-client-style-1 col-md-6 col-lg-3">
-                                    <div class="pbmit-border-wrapper">
-                                        <div class="pbmit-client-wrapper pbmit-client-with-hover-img">
-                                            <div class="pbmit-client-hover-img">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-02.png" alt="">
-                                            </div>
-                                            <div class="pbmit-featured-img-wrapper">
-                                                <div class="pbmit-featured-wrapper">
-                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-02.png" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <article class="pbmit-ele pbmit-client-style-1 col-md-6 col-lg-3">
-                                    <div class="pbmit-border-wrapper">
-                                        <div class="pbmit-client-wrapper pbmit-client-with-hover-img">
-                                            <div class="pbmit-client-hover-img">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-03.png" alt="">
-                                            </div>
-                                            <div class="pbmit-featured-img-wrapper">
-                                                <div class="pbmit-featured-wrapper">
-                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-03.png" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <article class="pbmit-ele pbmit-client-style-1 col-md-6 col-lg-3">
-                                    <div class="pbmit-border-wrapper">
-                                        <div class="pbmit-client-wrapper pbmit-client-with-hover-img">
-                                            <div class="pbmit-client-hover-img">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-04.png" alt="">
-                                            </div>
-                                            <div class="pbmit-featured-img-wrapper">
-                                                <div class="pbmit-featured-wrapper">
-                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-04.png" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <article class="pbmit-ele pbmit-client-style-1 col-md-6 col-lg-3">
-                                    <div class="pbmit-border-wrapper">
-                                        <div class="pbmit-client-wrapper pbmit-client-with-hover-img">
-                                            <div class="pbmit-client-hover-img">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-05.png" alt="">
-                                            </div>
-                                            <div class="pbmit-featured-img-wrapper">
-                                                <div class="pbmit-featured-wrapper">
-                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-05.png" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <article class="pbmit-ele pbmit-client-style-1 col-md-6 col-lg-3">
-                                    <div class="pbmit-border-wrapper">
-                                        <div class="pbmit-client-wrapper pbmit-client-with-hover-img">
-                                            <div class="pbmit-client-hover-img">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-06.png" alt="">
-                                            </div>
-                                            <div class="pbmit-featured-img-wrapper">
-                                                <div class="pbmit-featured-wrapper">
-                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-06.png" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <article class="pbmit-ele pbmit-client-style-1 col-md-6 col-lg-3">
-                                    <div class="pbmit-border-wrapper">
-                                        <div class="pbmit-client-wrapper pbmit-client-with-hover-img">
-                                            <div class="pbmit-client-hover-img">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-07.png" alt="">
-                                            </div>
-                                            <div class="pbmit-featured-img-wrapper">
-                                                <div class="pbmit-featured-wrapper">
-                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-07.png" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                                <article class="pbmit-ele pbmit-client-style-1 col-md-6 col-lg-3">
-                                    <div class="pbmit-border-wrapper">
-                                        <div class="pbmit-client-wrapper pbmit-client-with-hover-img">
-                                            <div class="pbmit-client-hover-img">
-                                                <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-08.png" alt="">
-                                            </div>
-                                            <div class="pbmit-featured-img-wrapper">
-                                                <div class="pbmit-featured-wrapper">
-                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-1/client/client-logo-08.png" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- Our Clients End -->
-
-                <!-- Blog Start -->
-                <section class="blog-section-two section-md">
-                    <div class="blog-wrap">
-                        <div class="container">
-                            <div class="pbmit-ele-header-align-center">
-                                <div class="pbmit-heading-subheading text-center animation-style2">
-                                    <h4 class="pbmit-subtitle">
-                                        <span></span>
-                                        Smart EV Charging Stations
-                                    </h4>
-                                    <h2 class="pbmit-title">Latest Posts & Articles</h2>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="swiper-slider" data-autoplay="true" data-loop="true" data-dots="false"
-                                     data-arrows="false" data-columns="4" data-margin="30" data-effect="slide">
-                                    <div class="swiper-wrapper">
-                                        <!-- Slide1 -->
-                                        <div class="swiper-slide">
-                                            <article class="pbmit-blog-style-1">
-                                                <div class="post-item">
-                                                    <div class="pbminfotech-box-content">
-                                                        <div class="pbmit-featured-container">
-                                                            <div class="pbmit-featured-img-wrapper">
-                                                                <div class="pbmit-featured-wrapper">
-                                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-2/blog/blog-img-01.jpg"
-                                                                         alt="">
-                                                                </div>
-                                                            </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
-                                                        </div>
-                                                        <div class="pbmit-content-wrapper">
-                                                            <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">How to Avoid EV Charger
-                                                                    High Temperatures</a>
-                                                            </h3>
-                                                            <div class="pbmit-date-wraper d-flex align-items-center">
-                                                                <div class="pbmit-meta-date-wrapper pbmit-meta-line">
-                                                                    <div class="pbmit-meta-date">
-                                                                        <span class="pbmit-post-date">July 7, 2024</span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="pbmit-meta-author pbmit-meta-line">
-                                                                    <span
-                                                                        class="pbmit-post-author"><span>By</span>evgridpbm</span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbminfotech-box-desc">
-                                                                Makes sense: The average American has spent their life
-                                                                driving around in gas-powered car, filling…
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </article>
-                                        </div>
-                                        <!-- Slide2 -->
-                                        <div class="swiper-slide">
-                                            <article class="pbmit-blog-style-1">
-                                                <div class="post-item">
-                                                    <div class="pbminfotech-box-content">
-                                                        <div class="pbmit-featured-container">
-                                                            <div class="pbmit-featured-img-wrapper">
-                                                                <div class="pbmit-featured-wrapper">
-                                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-2/blog/blog-img-02.jpg"
-                                                                         alt="">
-                                                                </div>
-                                                            </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
-                                                        </div>
-                                                        <div class="pbmit-content-wrapper">
-                                                            <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">Top EV Charging Station
-                                                                    Companies in 2024</a>
-                                                            </h3>
-                                                            <div class="pbmit-date-wraper d-flex align-items-center">
-                                                                <div class="pbmit-meta-date-wrapper pbmit-meta-line">
-                                                                    <div class="pbmit-meta-date">
-                                                                        <span class="pbmit-post-date">July 7, 2024</span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="pbmit-meta-author pbmit-meta-line">
-                                                                    <span
-                                                                        class="pbmit-post-author"><span>By</span>evgridpbm</span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbminfotech-box-desc">
-                                                                Makes sense: The average American has spent their life
-                                                                driving around in gas-powered car, filling…
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </article>
-                                        </div>
-                                        <!-- Slide3 -->
-                                        <div class="swiper-slide">
-                                            <article class="pbmit-blog-style-1">
-                                                <div class="post-item">
-                                                    <div class="pbminfotech-box-content">
-                                                        <div class="pbmit-featured-container">
-                                                            <div class="pbmit-featured-img-wrapper">
-                                                                <div class="pbmit-featured-wrapper">
-                                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-2/blog/blog-img-03.jpg"
-                                                                         alt="">
-                                                                </div>
-                                                            </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
-                                                        </div>
-                                                        <div class="pbmit-content-wrapper">
-                                                            <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">Electric Vehicle
-                                                                    Charging: Solutions & Strategies</a>
-                                                            </h3>
-                                                            <div class="pbmit-date-wraper d-flex align-items-center">
-                                                                <div class="pbmit-meta-date-wrapper pbmit-meta-line">
-                                                                    <div class="pbmit-meta-date">
-                                                                        <span class="pbmit-post-date">July 7, 2024</span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="pbmit-meta-author pbmit-meta-line">
-                                                                    <span
-                                                                        class="pbmit-post-author"><span>By</span>evgridpbm</span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbminfotech-box-desc">
-                                                                Makes sense: The average American has spent their life
-                                                                driving around in gas-powered car, filling…
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </article>
-                                        </div>
-                                        <!-- Slide4 -->
-                                        <div class="swiper-slide">
-                                            <article class="pbmit-blog-style-1">
-                                                <div class="post-item">
-                                                    <div class="pbminfotech-box-content">
-                                                        <div class="pbmit-featured-container">
-                                                            <div class="pbmit-featured-img-wrapper">
-                                                                <div class="pbmit-featured-wrapper">
-                                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-2/blog/blog-img-04.jpg"
-                                                                         alt="">
-                                                                </div>
-                                                            </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
-                                                        </div>
-                                                        <div class="pbmit-content-wrapper">
-                                                            <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">Energy resources and
-                                                                    smart energy management</a>
-                                                            </h3>
-                                                            <div class="pbmit-date-wraper d-flex align-items-center">
-                                                                <div class="pbmit-meta-date-wrapper pbmit-meta-line">
-                                                                    <div class="pbmit-meta-date">
-                                                                        <span class="pbmit-post-date">July 7, 2024</span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="pbmit-meta-author pbmit-meta-line">
-                                                                    <span
-                                                                        class="pbmit-post-author"><span>By</span>evgridpbm</span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbminfotech-box-desc">
-                                                                Makes sense: The average American has spent their life
-                                                                driving around in gas-powered car, filling…
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </article>
-                                        </div>
-                                        <!-- Slide5 -->
-                                        <div class="swiper-slide">
-                                            <article class="pbmit-blog-style-1">
-                                                <div class="post-item">
-                                                    <div class="pbminfotech-box-content">
-                                                        <div class="pbmit-featured-container">
-                                                            <div class="pbmit-featured-img-wrapper">
-                                                                <div class="pbmit-featured-wrapper">
-                                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-2/blog/blog-img-05.jpg"
-                                                                         alt="">
-                                                                </div>
-                                                            </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
-                                                        </div>
-                                                        <div class="pbmit-content-wrapper">
-                                                            <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">How impacts EV
-                                                                    Cybersecurity build your branded</a>
-                                                            </h3>
-                                                            <div class="pbmit-date-wraper d-flex align-items-center">
-                                                                <div class="pbmit-meta-date-wrapper pbmit-meta-line">
-                                                                    <div class="pbmit-meta-date">
-                                                                        <span class="pbmit-post-date">July 7, 2024</span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="pbmit-meta-author pbmit-meta-line">
-                                                                    <span
-                                                                        class="pbmit-post-author"><span>By</span>evgridpbm</span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbminfotech-box-desc">
-                                                                Makes sense: The average American has spent their life
-                                                                driving around in gas-powered car, filling…
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </article>
-                                        </div>
-                                        <!-- Slide6 -->
-                                        <div class="swiper-slide">
-                                            <article class="pbmit-blog-style-1">
-                                                <div class="post-item">
-                                                    <div class="pbminfotech-box-content">
-                                                        <div class="pbmit-featured-container">
-                                                            <div class="pbmit-featured-img-wrapper">
-                                                                <div class="pbmit-featured-wrapper">
-                                                                    <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/homepage-2/blog/blog-img-06.jpg"
-                                                                         alt="">
-                                                                </div>
-                                                            </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
-                                                        </div>
-                                                        <div class="pbmit-content-wrapper">
-                                                            <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">Vehicle Motor
-                                                                    Controllers: A Beginner’s Guide</a>
-                                                            </h3>
-                                                            <div class="pbmit-date-wraper d-flex align-items-center">
-                                                                <div class="pbmit-meta-date-wrapper pbmit-meta-line">
-                                                                    <div class="pbmit-meta-date">
-                                                                        <span class="pbmit-post-date">July 7, 2024</span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="pbmit-meta-author pbmit-meta-line">
-                                                                    <span
-                                                                        class="pbmit-post-author"><span>By</span>evgridpbm</span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbminfotech-box-desc">
-                                                                Makes sense: The average American has spent their life
-                                                                driving around in gas-powered car, filling…
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </article>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- Blog End -->
+                
 
             </div>
             <!-- Page Content End -->
@@ -1440,6 +1130,7 @@
                 </div>
             </div>
         </div>
+    
 
         <script>
             function showSubscriptionAlert(event, currentPlan, endDate) {
@@ -1472,12 +1163,43 @@
                     closeSubscriptionAlert();
                 }
             });
-            // Get user wallet balance from session
+            // Get user info from session
             const userWalletBalance = ${not empty sessionScope.user.walletBalance ? sessionScope.user.walletBalance : 0};
+            const userCccd = '${not empty sessionScope.user.cccd ? sessionScope.user.cccd : ""}';
+            const userStatus = '${not empty sessionScope.user.status ? sessionScope.user.status : ""}';
+
+            console.log('=== User Info ===');
+            console.log('Wallet Balance:', userWalletBalance);
+            console.log('CCCD:', userCccd);
+            console.log('Status:', userStatus);
 
             function showPaymentModal(event, planId, planName, planFee, planKwh, planDiscount, currentPlan, currentExpiry) {
                 event.preventDefault();
 
+                console.log('=== showPaymentModal called ===');
+                console.log('Plan:', planName);
+                console.log('Checking CCCD:', userCccd);
+                console.log('Checking Status:', userStatus);
+
+                // ✅ KIỂM TRA CCCD TRƯỚC
+                if (!userCccd || userCccd.trim() === '') {
+                    console.log('>>> ❌ User has no CCCD, showing modal');
+                    showCccdModal('CCCD Update Required', 
+                        'You need to update your CCCD information before subscribing to a plan.');
+                    return false;
+                }
+
+                // ✅ KIỂM TRA VERIFICATION STATUS
+                if (userStatus !== 'ACTIVE') {
+                    console.log('>>> ❌ User not verified, status:', userStatus);
+                    showCccdModal('Account Not Verified', 
+                        'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
+                    return false;
+                }
+
+                console.log('>>> ✅ User is valid, showing payment modal');
+
+                // Existing payment modal logic...
                 const modal = document.getElementById('paymentModal');
                 const walletCard = document.getElementById('walletCard');
                 const balanceStatus = document.getElementById('balanceStatus');
@@ -1485,16 +1207,10 @@
                 const insufficientNotice = document.getElementById('insufficientNotice');
                 const paymentNote = document.getElementById('paymentNote');
 
-                console.log('=== Payment Modal Debug ===');
-                console.log('Plan ID:', planId);
-                console.log('Plan Name:', planName);
-                console.log('Plan Fee:', planFee);
-                console.log('User Balance:', userWalletBalance);
-
                 // Set plan details
                 document.getElementById('selectedPlanId').value = planId;
                 document.getElementById('newPlanName').textContent = planName;
-                document.getElementById('planFeeDisplay').textContent = '$' + planFee.toLocaleString('en-US', {minimumFractionDigits: 0});
+                document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' VND';
                 document.getElementById('planKwhDisplay').textContent = planKwh.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' kWh';
 
                 // Show discount if > 0
@@ -1518,32 +1234,27 @@
                 // Check if user has enough balance
                 const hasEnoughBalance = userWalletBalance >= planFee;
 
-                console.log('Has Enough Balance:', hasEnoughBalance);
-                console.log('Confirm Button:', confirmBtn);
-
                 if (hasEnoughBalance) {
-                    // Sufficient balance
                     walletCard.classList.remove('wallet-insufficient');
                     balanceStatus.innerHTML = '<div style="background: #d1fae5; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #065f46; font-weight: 600; font-size: 14px;">✓ Sufficient Balance</p></div>';
                     confirmBtn.disabled = false;
                     confirmBtn.style.opacity = '1';
                     insufficientNotice.style.display = 'none';
                     paymentNote.style.display = 'block';
-                    console.log('✅ Button enabled');
                 } else {
-                    // Insufficient balance
                     walletCard.classList.add('wallet-insufficient');
                     balanceStatus.innerHTML = '<div style="background: #fecaca; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #991b1b; font-weight: 600; font-size: 14px;">⚠️ Insufficient</p></div>';
                     confirmBtn.disabled = true;
                     confirmBtn.style.opacity = '0.5';
                     insufficientNotice.style.display = 'block';
                     paymentNote.style.display = 'none';
-                    console.log('❌ Button disabled');
                 }
 
                 // Show modal
                 modal.style.display = 'block';
                 document.body.style.overflow = 'hidden';
+
+                return false;
             }
 
             function closePaymentModal() {
@@ -1566,6 +1277,89 @@
                     closePaymentModal();
                 }
             });
+            // Check URL parameters for CCCD/verification errors
+            document.addEventListener('DOMContentLoaded', function() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const cccdRequired = urlParams.get('cccd_required');
+                const notVerified = urlParams.get('not_verified');
+
+                if (cccdRequired === 'true') {
+                    showCccdModal('CCCD Update Required', 
+                        'You need to update your CCCD information before subscribing to a plan.');
+
+                    // Clean URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+
+                if (notVerified === 'true') {
+                    showCccdModal('Account Not Verified', 
+                        'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
+
+                    // Clean URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            });
+
+            function showCccdModal(title, message) {
+                document.getElementById('cccdModalTitle').textContent = title;
+                document.getElementById('cccdModalMessage').textContent = message;
+                document.getElementById('cccdVerificationModal').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeCccdModal() {
+                document.getElementById('cccdVerificationModal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                const modal = document.getElementById('cccdVerificationModal');
+                if (event.target === modal) {
+                    closeCccdModal();
+                }
+            });
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeCccdModal();
+                }
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+    // Init AOS nếu có
+    try {
+        if (window.AOS && typeof AOS.init === 'function') {
+            AOS.init();
+            // small refresh after resources settle
+            setTimeout(function () { AOS.refresh(); }, 300);
+        }
+    } catch (e) { console.warn('AOS init error', e); }
+
+    // Force reflow/refresh UI after full load
+    window.addEventListener('load', function () {
+        try {
+            if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh();
+        } catch (e) {}
+        // trigger resize so any lazy scripts recalc visibility
+        window.dispatchEvent(new Event('resize'));
+    });
+
+    // When payment modal opens/closes, refresh AOS (modal may change layout)
+    var paymentModal = document.getElementById('paymentModal');
+    if (paymentModal) {
+        var refreshAos = function () { try { if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh(); } catch (e) {} };
+        // refresh when modal shown/hidden
+        var observer = new MutationObserver(function () { refreshAos(); });
+        observer.observe(paymentModal, { attributes: true, attributeFilter: ['style', 'class'] });
+
+        // also refresh after close (safeguard)
+        paymentModal.addEventListener('transitionend', refreshAos);
+    }
+
+    // small repeated refreshs (safety) in case of late assets
+    setTimeout(function () { try { if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh(); window.dispatchEvent(new Event('resize')); } catch (e) {} }, 1200);
+});
         </script>
     </body>
 

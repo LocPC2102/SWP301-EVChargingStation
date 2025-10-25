@@ -1338,7 +1338,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="pbmit-button">
-                                                    <a class="pbmit-btn pbmit-btn-outline" href="our-plans.html">
+                                                    <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans">
                                                         <span class="pbmit-button-text">Get Started</span>	
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
@@ -1395,7 +1395,7 @@
                                                     </div>		
                                                 </div>
                                                 <div class="pbmit-button">
-                                                    <a class="pbmit-btn" href="our-plans.html">
+                                                    <a class="pbmit-btn" href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans">
                                                         <span class="pbmit-button-text">Get Started</span>	
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
@@ -1451,7 +1451,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="pbmit-button">
-                                                    <a class="pbmit-btn pbmit-btn-outline" href="our-plans.html">
+                                                    <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans">
                                                         <span class="pbmit-button-text">Get Started</span>	
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">

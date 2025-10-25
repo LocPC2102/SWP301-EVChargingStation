@@ -234,58 +234,82 @@ public class UserDAO {
     }
 
     public User getUserById(String userId) throws Exception {
-    String sql = "SELECT UserId, Email, FullName, PhoneNumber, WalletBalance,DailyBookingLimit, CCCD, " +
-                 "CccdFront, CccdBack, Role, Status, AvatarUrl, CreatedAt, UpdatedAt " +
-                 "FROM Users WHERE UserId = ?";
-    
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
-        
-        ps.setString(1, userId);
-        
-        try (ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                User user = new User();
-                user.setUserId(rs.getString("UserId"));
-                user.setEmail(rs.getString("Email"));
-                user.setFullName(rs.getString("FullName"));
-                user.setPhoneNumber(rs.getString("PhoneNumber"));
-                user.setWalletBalance(rs.getDouble("WalletBalance"));
-                user.setDailyBookingLimit(rs.getInt("DailyBookingLimit"));
-                user.setCccd(rs.getString("CCCD"));
-                user.setRole(rs.getString("Role"));
-                user.setStatus(rs.getString("Status"));
-                user.setAvatarUrl(rs.getString("AvatarUrl"));
-                user.setCreatedAt(rs.getTimestamp("CreatedAt"));
-                user.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
-                
-                // 🔥 LOAD CCCD IMAGES
-                byte[] cccdFront = rs.getBytes("CccdFront");
-                byte[] cccdBack = rs.getBytes("CccdBack");
-                
-                if (cccdFront != null && cccdFront.length > 0) {
-                    user.setCccdFront(cccdFront);
-                    user.setBase64CccdFront(java.util.Base64.getEncoder().encodeToString(cccdFront));
-                    System.out.println("✅ CCCD Front loaded: " + cccdFront.length + " bytes");
+        String sql = "SELECT UserId, Email, FullName, PhoneNumber, WalletBalance,DailyBookingLimit, CCCD, "
+                + "CccdFront, CccdBack, Role, Status, AvatarUrl, CreatedAt, UpdatedAt "
+                + "FROM Users WHERE UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+
+            try ( ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    User user = new User();
+                    user.setUserId(rs.getString("UserId"));
+                    user.setEmail(rs.getString("Email"));
+                    user.setFullName(rs.getString("FullName"));
+                    user.setPhoneNumber(rs.getString("PhoneNumber"));
+                    user.setWalletBalance(rs.getDouble("WalletBalance"));
+                    user.setDailyBookingLimit(rs.getInt("DailyBookingLimit"));
+                    user.setCccd(rs.getString("CCCD"));
+                    user.setRole(rs.getString("Role"));
+                    user.setStatus(rs.getString("Status"));
+                    user.setAvatarUrl(rs.getString("AvatarUrl"));
+                    user.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                    user.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+
+                    // 🔥 LOAD CCCD IMAGES
+                    byte[] cccdFront = rs.getBytes("CccdFront");
+                    byte[] cccdBack = rs.getBytes("CccdBack");
+
+                    if (cccdFront != null && cccdFront.length > 0) {
+                        user.setCccdFront(cccdFront);
+                        user.setBase64CccdFront(java.util.Base64.getEncoder().encodeToString(cccdFront));
+                        System.out.println("✅ CCCD Front loaded: " + cccdFront.length + " bytes");
+                    }
+
+                    if (cccdBack != null && cccdBack.length > 0) {
+                        user.setCccdBack(cccdBack);
+                        user.setBase64CccdBack(java.util.Base64.getEncoder().encodeToString(cccdBack));
+                        System.out.println("✅ CCCD Back loaded: " + cccdBack.length + " bytes");
+                    }
+
+                    return user;
                 }
-                
-                if (cccdBack != null && cccdBack.length > 0) {
-                    user.setCccdBack(cccdBack);
-                    user.setBase64CccdBack(java.util.Base64.getEncoder().encodeToString(cccdBack));
-                    System.out.println("✅ CCCD Back loaded: " + cccdBack.length + " bytes");
-                }
-                
-                return user;
             }
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error getting user by ID: " + e.getMessage());
+            throw new Exception("Error getting user by ID", e);
         }
-        
-    } catch (SQLException e) {
-        System.err.println("❌ Error getting user by ID: " + e.getMessage());
-        throw new Exception("Error getting user by ID", e);
+
+        return null;
     }
-    
-    return null;
-}
+
+    public List<User> getAllDrivers() throws Exception {
+//        String sql = "SELECT UserId, FullName, Email, WalletBalance FROM Users WHERE Role = 'DRIVER' AND Status = 'ACTIVE'";
+        String sql = "SELECT UserId, FullName, Email, WalletBalance FROM Users WHERE Role = 'DRIVER'";
+
+        List<User> drivers = new ArrayList<>();
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                User driver = new User();
+                driver.setUserId(rs.getString("UserId"));
+                driver.setFullName(rs.getString("FullName"));
+                driver.setEmail(rs.getString("Email"));
+                driver.setWalletBalance(rs.getDouble("WalletBalance"));
+                drivers.add(driver);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error fetching drivers", e);
+        }
+
+        return drivers;
+    }
 
     private User mapResultSetToUser(ResultSet rs) throws SQLException {
         User user = new User();
@@ -408,8 +432,8 @@ public class UserDAO {
         String createdUserId = null;
 
         String sqlInsertUser = "INSERT INTO Users (FullName, Email, PhoneNumber, PasswordHash, Role, Status) "
-                             + "OUTPUT INSERTED.UserId "
-                             + "VALUES (?, ?, ?, ?, 'STAFF', 'Active');";
+                + "OUTPUT INSERTED.UserId "
+                + "VALUES (?, ?, ?, ?, 'STAFF', 'Active');";
 
         String sqlInsertStaff = "INSERT INTO Staff (UserId, StationId, Status, Notes) VALUES (?, ?, 'Active', ?);"; // Thêm cột Notes
 
@@ -453,9 +477,9 @@ public class UserDAO {
             }
 
             if (note == null || note.trim().isEmpty()) {
-                 ptmStaff.setNull(3, Types.NVARCHAR); // Dùng kiểu NVARCHAR cho Notes
+                ptmStaff.setNull(3, Types.NVARCHAR); // Dùng kiểu NVARCHAR cho Notes
             } else {
-                 ptmStaff.setNString(3, note.trim()); // Dùng setNString
+                ptmStaff.setNString(3, note.trim()); // Dùng setNString
             }
             // =====================================
 
@@ -484,14 +508,24 @@ public class UserDAO {
             throw new Exception("Không thể tạo staff: " + e.getMessage()); // Ném lỗi để controller xử lý
         } finally {
             // Đóng tài nguyên
-            if (rs != null) try { rs.close(); } catch (SQLException e) { /* Bỏ qua */ }
-            if (ptmUser != null) try { ptmUser.close(); } catch (SQLException e) { /* Bỏ qua */ }
-            if (ptmStaff != null) try { ptmStaff.close(); } catch (SQLException e) { /* Bỏ qua */ }
+            if (rs != null) try {
+                rs.close();
+            } catch (SQLException e) {
+                /* Bỏ qua */ }
+            if (ptmUser != null) try {
+                ptmUser.close();
+            } catch (SQLException e) {
+                /* Bỏ qua */ }
+            if (ptmStaff != null) try {
+                ptmStaff.close();
+            } catch (SQLException e) {
+                /* Bỏ qua */ }
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true); // Trả lại trạng thái auto-commit mặc định
                     conn.close();
-                } catch (SQLException e) { /* Bỏ qua */ }
+                } catch (SQLException e) {
+                    /* Bỏ qua */ }
             }
         }
     }
@@ -646,80 +680,78 @@ public class UserDAO {
 
         return "";
     }
-    
+
     public boolean updateWalletBalance(String userId, double amount, boolean isTopup) throws Exception {
         String sql = "UPDATE Users SET WalletBalance = WalletBalance + ?, UpdatedAt = GETDATE() WHERE UserId = ?";
-        
-        System.out.println("[DAO DEBUG] Updating wallet balance: UserId=" + userId 
-                + ", Amount=" + amount 
+
+        System.out.println("[DAO DEBUG] Updating wallet balance: UserId=" + userId
+                + ", Amount=" + amount
                 + ", IsTopup=" + isTopup);
-        
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
             // If isTopup = true, add amount. If false, subtract amount
             double adjustedAmount = isTopup ? amount : -amount;
-            
+
             ps.setDouble(1, adjustedAmount);
             ps.setString(2, userId);
-            
+
             int result = ps.executeUpdate();
-            
+
             if (result > 0) {
                 System.out.println("[DAO DEBUG] Wallet balance updated successfully");
                 return true;
             }
-            
+
             System.out.println("[DAO DEBUG] Failed to update wallet balance - no rows affected");
             return false;
-            
+
         } catch (SQLException e) {
             System.err.println("[DAO ERROR] updateWalletBalance: " + e.getMessage());
             e.printStackTrace();
             throw new Exception("Error updating wallet balance: " + e.getMessage(), e);
         }
     }
-    
+
     /**
      * Get current wallet balance
+     *
      * @param userId User ID
      * @return Current wallet balance or 0 if not found
      */
     public double getWalletBalance(String userId) throws Exception {
         String sql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
-        
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setString(1, userId);
-            
-            try (ResultSet rs = ps.executeQuery()) {
+
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return rs.getDouble("WalletBalance");
                 }
             }
-            
+
             return 0.0;
-            
+
         } catch (SQLException e) {
             System.err.println("[DAO ERROR] getWalletBalance: " + e.getMessage());
             throw new Exception("Error getting wallet balance", e);
         }
     }
-    
+
     public boolean deductWalletBalance(String userId, double amount) throws Exception {
-        String sql = "UPDATE Users SET WalletBalance = WalletBalance - ?, UpdatedAt = GETDATE() " +
-                     "WHERE UserId = ? AND WalletBalance >= ?";
-        
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            
+        String sql = "UPDATE Users SET WalletBalance = WalletBalance - ?, UpdatedAt = GETDATE() "
+                + "WHERE UserId = ? AND WalletBalance >= ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setDouble(1, amount);
             ps.setString(2, userId);
             ps.setDouble(3, amount);
-            
+
             int rowsAffected = ps.executeUpdate();
-            
+
             if (rowsAffected > 0) {
                 System.out.println("Deducted " + amount + " from user " + userId + " wallet");
                 return true;
@@ -727,17 +759,16 @@ public class UserDAO {
                 System.err.println("Insufficient wallet balance for user " + userId);
                 return false;
             }
-            
+
         } catch (SQLException e) {
             System.err.println("[DAO ERROR] deductWalletBalance: " + e.getMessage());
             throw new Exception("Error deducting wallet balance", e);
         }
     }
 
-        
     public Map<String, Integer> getUserStatistics() throws Exception {
         Map<String, Integer> stats = new HashMap<>();
-        
+
         // Khởi tạo giá trị mặc định
         stats.put("totalDrivers", 0);
         stats.put("pendingDrivers", 0);
@@ -746,15 +777,14 @@ public class UserDAO {
 
         // Câu SQL này tính toán tất cả 4 giá trị cho user có Role = 'DRIVER'
         String sql = "SELECT "
-                   + "    COUNT(*) AS TotalCount, "
-                   + "    SUM(CASE WHEN Status = 'PENDING' THEN 1 ELSE 0 END) AS PendingCount, "
-                   + "    SUM(CASE WHEN Status = 'ACTIVE' THEN 1 ELSE 0 END) AS ActiveCount, "
-                   + "    SUM(CASE WHEN CONVERT(date, CreatedAt) = CONVERT(date, GETDATE()) THEN 1 ELSE 0 END) AS TodayCount "
-                   + "FROM Users "
-                   + "WHERE Role = 'DRIVER'"; // Chỉ đếm DRIVER
+                + "    COUNT(*) AS TotalCount, "
+                + "    SUM(CASE WHEN Status = 'PENDING' THEN 1 ELSE 0 END) AS PendingCount, "
+                + "    SUM(CASE WHEN Status = 'ACTIVE' THEN 1 ELSE 0 END) AS ActiveCount, "
+                + "    SUM(CASE WHEN CONVERT(date, CreatedAt) = CONVERT(date, GETDATE()) THEN 1 ELSE 0 END) AS TodayCount "
+                + "FROM Users "
+                + "WHERE Role = 'DRIVER'"; // Chỉ đếm DRIVER
 
-        try (Connection conn = DBUtils.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ResultSet rs = ps.executeQuery();
 
@@ -768,7 +798,7 @@ public class UserDAO {
             e.printStackTrace();
             throw new Exception("Error fetching user statistics: " + e.getMessage(), e);
         }
-        
+
         return stats;
     }
 

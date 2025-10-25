@@ -167,12 +167,13 @@
                 color: #10b981;
             }
 
+            /* Cập nhật màu nút Edit Profile */
             .edit-profile-btn {
                 display: flex;
                 align-items: center;
                 gap: 8px;
                 padding: 12px 24px;
-                background: #1f2937;
+                background: linear-gradient(135deg, #10b981, #059669); /* Màu xanh */
                 color: white;
                 border: none;
                 border-radius: 10px;
@@ -180,11 +181,12 @@
                 font-weight: 600;
                 cursor: pointer;
                 transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25); /* Thêm shadow để nổi bật */
             }
 
             .edit-profile-btn:hover {
-                background: #111827;
-                box-shadow: 0 4px 12px rgba(31, 41, 55, 0.25);
+                background: linear-gradient(135deg, #059669, #047857); /* Màu xanh đậm hơn khi hover */
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); /* Shadow đậm hơn khi hover */
                 transform: translateY(-2px);
             }
 
@@ -279,12 +281,13 @@
                 margin: 0;
             }
 
+            /* Cập nhật màu nút Add Vehicle */
             .add-vehicle-btn {
                 display: flex;
                 align-items: center;
                 gap: 8px;
                 padding: 12px 24px;
-                background: #1f2937;
+                background: linear-gradient(135deg, #10b981, #059669); /* Màu xanh */
                 color: white;
                 border: none;
                 border-radius: 10px;
@@ -292,11 +295,12 @@
                 font-weight: 600;
                 cursor: pointer;
                 transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25); /* Thêm shadow để nổi bật */
             }
 
             .add-vehicle-btn:hover {
-                background: #111827;
-                box-shadow: 0 4px 12px rgba(31, 41, 55, 0.25);
+                background: linear-gradient(135deg, #059669, #047857); /* Màu xanh đậm hơn khi hover */
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); /* Shadow đậm hơn khi hover */
                 transform: translateY(-2px);
             }
 
@@ -1285,6 +1289,144 @@
                 color: #f59e0b;
                 font-weight: 600;
             }
+            
+            .membership-type {
+                color: #f59e0b;
+                font-weight: 600;
+            }
+
+            /* Subscription Tooltip */
+            .subscription-tooltip-wrapper {
+                position: relative;
+                display: inline-flex;
+            }
+
+            .subscription-tooltip {
+                visibility: hidden;
+                opacity: 0;
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                transform: translateX(-50%) translateY(8px);
+                background: white;
+                border: 1px solid #e5e7eb;
+                border-radius: 12px;
+                padding: 16px;
+                min-width: 280px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                z-index: 1000;
+                transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                pointer-events: none;
+            }
+
+            .subscription-tooltip-wrapper:hover .subscription-tooltip {
+                visibility: visible;
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            .subscription-tooltip::before {
+                content: '';
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                border: 8px solid transparent;
+                border-bottom-color: white;
+            }
+
+            .subscription-tooltip h4 {
+                margin: 0 0 12px 0;
+                color: #1f2937;
+                font-size: 16px;
+                font-weight: 700;
+                border-bottom: 2px solid #f59e0b;
+                padding-bottom: 8px;
+            }
+
+            .tooltip-info-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 0;
+                border-bottom: 1px solid #f3f4f6;
+            }
+
+            .tooltip-info-row:last-child {
+                border-bottom: none;
+            }
+
+            .tooltip-label {
+                font-size: 13px;
+                color: #6b7280;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .tooltip-label i {
+                color: #f59e0b;
+                font-size: 14px;
+            }
+
+            .tooltip-value {
+                font-size: 14px;
+                color: #1f2937;
+                font-weight: 600;
+            }
+
+            .tooltip-value.highlight {
+                color: #10b981;
+            }
+
+            .tooltip-value.warning {
+                color: #ef4444;
+            }
+
+            .tooltip-progress-bar {
+                width: 100%;
+                height: 6px;
+                background: #e5e7eb;
+                border-radius: 10px;
+                overflow: hidden;
+                margin-top: 4px;
+            }
+
+            .tooltip-progress-fill {
+                height: 100%;
+                background: linear-gradient(90deg, #10b981, #059669);
+                border-radius: 10px;
+                transition: width 0.3s ease;
+            }
+
+            .tooltip-progress-fill.warning {
+                background: linear-gradient(90deg, #f59e0b, #d97706);
+            }
+
+            .tooltip-progress-fill.danger {
+                background: linear-gradient(90deg, #ef4444, #dc2626);
+            }
+
+            /* Responsive tooltip */
+            @media (max-width: 768px) {
+                .subscription-tooltip {
+                    left: auto;
+                    right: 0;
+                    transform: translateX(0) translateY(8px);
+                    min-width: 260px;
+                }
+
+                .subscription-tooltip-wrapper:hover .subscription-tooltip {
+                    transform: translateX(0) translateY(0);
+                }
+
+                .subscription-tooltip::before {
+                    left: auto;
+                    right: 20px;
+                    transform: none;
+                }
+            }
         </style>
     </head>
     <body>
@@ -1345,10 +1487,122 @@
                                 <div style="color: #6b7280; font-size: 16px;">
                                     ${sessionScope.user.email}
                                 </div>
-                                <c:if test="${not empty sessionScope.subscription}">
-                                    <div class="membership-badge">
-                                        <i class="fas fa-crown"></i>
-                                        <span>${sessionScope.subscription.planName}</span>
+                                <c:if test="${not empty sessionScope.activeSubscription}">
+                                    <div class="subscription-tooltip-wrapper">
+                                        <div class="membership-badge">
+                                            <i class="fas fa-crown"></i>
+                                            <span>${sessionScope.activeSubscription.planName}</span>
+                                        </div>
+
+                                        <!-- Tooltip -->
+                                        <div class="subscription-tooltip">
+                                            <h4>
+                                                <i class="fas fa-info-circle"></i>
+                                                Subscription Details
+                                            </h4>
+
+                                            <!-- Monthly Free kWh -->
+                                            <div class="tooltip-info-row">
+                                                <span class="tooltip-label">
+                                                    <i class="fas fa-bolt"></i>
+                                                    Monthly Free kWh:
+                                                </span>
+                                                <span class="tooltip-value">
+                                                    ${sessionScope.activeSubscription.monthlyFreeKWH} kWh
+                                                </span>
+                                            </div>
+
+                                            <!-- Used Free kWh -->
+                                            <c:set var="usedKwh" value="${sessionScope.activeSubscription.usedFreeKWH}" />
+                                            <c:set var="totalKwh" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />
+                                            <c:set var="remainingKwh" value="${totalKwh - usedKwh}" />
+                                            <c:set var="usagePercent" value="${(usedKwh / totalKwh) * 100}" />
+
+                                            <div class="tooltip-info-row">
+                                                <span class="tooltip-label">
+                                                    <i class="fas fa-battery-half"></i>
+                                                    Used / Remaining:
+                                                </span>
+                                                <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}">
+                                                    <fmt:formatNumber value="${usedKwh}" maxFractionDigits="2" /> / 
+                                                    <fmt:formatNumber value="${remainingKwh}" maxFractionDigits="2" /> kWh
+                                                </span>
+                                            </div>
+
+                                            <!-- Progress Bar -->
+                                            <div style="grid-column: 1 / -1; margin-top: 4px;">
+                                                <div class="tooltip-progress-bar">
+                                                    <c:choose>
+                                                        <c:when test="${usagePercent >= 90}">
+                                                            <div class="tooltip-progress-fill danger" style="width: ${usagePercent}%"></div>
+                                                        </c:when>
+                                                        <c:when test="${usagePercent >= 70}">
+                                                            <div class="tooltip-progress-fill warning" style="width: ${usagePercent}%"></div>
+                                                        </c:when>
+                                                        <c:otherwise>
+                                                            <div class="tooltip-progress-fill" style="width: ${usagePercent}%"></div>
+                                                        </c:otherwise>
+                                                    </c:choose>
+                                                </div>
+                                                <small style="color: #6b7280; font-size: 11px; display: block; margin-top: 2px;">
+                                                    <fmt:formatNumber value="${usagePercent}" maxFractionDigits="1" />% used
+                                                </small>
+                                            </div>
+
+                                            <!-- Discount -->
+                                            <c:if test="${sessionScope.activeSubscription.priceDiscountPercent > 0}">
+                                                <div class="tooltip-info-row">
+                                                    <span class="tooltip-label">
+                                                        <i class="fas fa-tag"></i>
+                                                        Charging Discount:
+                                                    </span>
+                                                    <span class="tooltip-value highlight">
+                                                        ${sessionScope.activeSubscription.priceDiscountPercent}%
+                                                    </span>
+                                                </div>
+                                            </c:if>
+
+                                            <!-- Start Date -->
+                                            <div class="tooltip-info-row">
+                                                <span class="tooltip-label">
+                                                    <i class="fas fa-calendar-check"></i>
+                                                    Start Date:
+                                                </span>
+                                                <span class="tooltip-value">
+                                                    <fmt:formatDate value="${sessionScope.activeSubscription.startDate}" pattern="dd/MM/yyyy" />
+                                                </span>
+                                            </div>
+
+                                            <!-- End Date -->
+                                            <c:set var="now" value="<%= new java.util.Date() %>" />
+                                            <c:set var="daysRemaining" value="${(sessionScope.activeSubscription.endDate.time - now.time) / (1000 * 60 * 60 * 24)}" />
+
+                                            <div class="tooltip-info-row">
+                                                <span class="tooltip-label">
+                                                    <i class="fas fa-calendar-times"></i>
+                                                    End Date:
+                                                </span>
+                                                <span class="tooltip-value ${daysRemaining <= 7 ? 'warning' : ''}">
+                                                    <fmt:formatDate value="${sessionScope.activeSubscription.endDate}" pattern="dd/MM/yyyy" />
+                                                    <c:if test="${daysRemaining > 0}">
+                                                        <small style="display: block; font-size: 11px; color: ${daysRemaining <= 7 ? '#ef4444' : '#6b7280'};">
+                                                            (<fmt:formatNumber value="${daysRemaining}" maxFractionDigits="0" /> days left)
+                                                        </small>
+                                                    </c:if>
+                                                </span>
+                                            </div>
+
+                                            <!-- Monthly Fee -->
+                                            <div class="tooltip-info-row" style="border-top: 2px solid #f3f4f6; padding-top: 12px; margin-top: 8px;">
+                                                <span class="tooltip-label">
+                                                    <i class="fas fa-money-bill-wave"></i>
+                                                    Monthly Fee:
+                                                </span>
+                                                <span class="tooltip-value" style="font-size: 15px; color: #f59e0b;">
+                                                    <fmt:formatNumber value="${sessionScope.activeSubscription.monthlyFee}" pattern="#,###" /> VND
+                                                </span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </c:if>
                                 <div class="member-since">
