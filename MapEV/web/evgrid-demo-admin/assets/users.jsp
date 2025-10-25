@@ -272,9 +272,6 @@
         border-radius: 4px;
         margin-left: 5px;
     }
-
-   
-
 </style>
        
 <script>

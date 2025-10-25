@@ -94,6 +94,22 @@ public class ChargingSessionController extends HttpServlet {
             return;
         }
 
+        // Kiểm tra sự tồn tại của StationId, PoleId, ConnectorId
+        if (!sessionDAO.isConnectorExist(stationId, poleId, connectorId)) {
+            System.out.println("[WARN] Connector not available.");
+            request.setAttribute("ERROR", "Connector not available, please try again.");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
+            return;
+        }
+
+        // Kiểm tra xem cổng sạc có đang được sử dụng không
+        if (sessionDAO.isConnectorInUse(connectorId)) {
+            System.out.println("[WARN] Connector is currently in use by another user.");
+            request.setAttribute("ERROR", "Connector in use. Please select another one.");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
+            return;
+        }
+
         // If user chose a different vehicle, make it default first so DAO picks it
         if (selectedVehicleId != null && !selectedVehicleId.isEmpty()) {
             try {
@@ -157,6 +173,7 @@ public class ChargingSessionController extends HttpServlet {
                     errorMessage = "You don't have a valid booking for this connector. Please book this connector first from the map page.";
                 } else {
                     // Check if connector is in use
+//                    System.out.println("error123 " + errorMessage);
                     errorMessage = "This connector is currently in use or unavailable. Please try another connector.";
                 }
             }
