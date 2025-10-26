@@ -1,7 +1,8 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!doctype html>
 <html class="no-js" lang="en">
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
 
     <head>
         <meta charset="utf-8">
@@ -220,50 +221,50 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
-                                                            <li><a href="faq.html">Faq</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="our-plans.jsp">Our Plans</a></li>
+                                                            <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="services.html">Services</a>
+                                                        <a href="services.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.html">Services</a></li>
-                                                            <li class="active"><a href="service-details.html">Service Detail</a></li>
+                                                            <li><a href="services.jsp">Services</a></li>
+                                                            <li class="active"><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                         <ul>
                                                             <li class="">
-                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                             </li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
                                                             <li class="dropdown">
                                                                 <a href="#">Vietnam blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                         </ul>
                                                     </li>
-                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -350,7 +351,7 @@
                         <div class="pbmit-title-bar-content-inner">
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
-                                    <h1 class="pbmit-tbar-title">Ev Component</h1>
+                                    <h1 class="pbmit-tbar-title">Commercial Area</h1>
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">
@@ -362,12 +363,12 @@
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
                                     <span>
-                                        <a title="" href="services.html" class="home"><span>Services</span></a>
+                                        <a title="" href="services.jsp" class="home"><span>Services</span></a>
                                     </span>
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
-                                    <span><span class="post-root post post-post current-item">Ev Component</span></span>
+                                    <span><span class="post-root post post-post current-item">Commercial Area</span></span>
                                 </div>
                             </div>
                         </div>
@@ -379,7 +380,7 @@
             <!-- Page Content -->
             <div class="page-content">
 
-                <!-- Service Details - EV Component -->
+                <!-- Service Details - Commercial Area -->
                 <section class="site-content service-details">
                     <div class="container">
                         <div class="row">
@@ -387,14 +388,14 @@
                                 <div class="pbmit-entry-content">
                                     <div class="pbmit-service_content">
                                         <div class="pbmit-heading animation-style2">
-                                            <h3 class="pbmit-title mb-3">High-Quality EV Components & Integration</h3>
+                                            <h3 class="pbmit-title mb-3">Charging Solutions for Commercial Areas</h3>
                                         </div>
                                         <p class="pbmit-firstletter">
-                                            Behind every reliable charging station and electric vehicle is a set of high-quality
-                                            <span class="pbmit-global-color"> EV components</span> — from cables and connectors to power modules and smart sensors.
-                                            We deliver components designed for safety, efficiency and long-term performance so operators and manufacturers can build
-                                            trustworthy, future-proof infrastructure.
+                                            Commercial & industrial zones have unique charging needs — high utilization, fleet operations and predictable duty cycles.
+                                            Deploying reliable <span class="pbmit-global-color">EV charging</span> in commercial areas (logistics hubs, industrial parks, office campuses)
+                                            improves operational efficiency, reduces downtime and supports corporate sustainability targets.
                                         </p>
+
                                         <div class="service-contant">
                                             <div class="row">
                                                 <div class="col-md-4">
@@ -403,33 +404,13 @@
                                                             <div class="pbmit-ihbox-icon">
                                                                 <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
                                                                     <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-charging-station"></i>
+                                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-truck"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Cables & Connectors</h2>
-                                                                <div class="pbmit-heading-desc">Durable, safe and compatible with global charging standards.</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-md-4">
-                                                    <div class="pbmit-ihbox-style-1">
-                                                        <div class="pbmit-ihbox-headingicon">
-                                                            <div class="pbmit-ihbox-icon">
-                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
-                                                                    <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-place"></i>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Power Modules</h2>
-                                                                <div class="pbmit-heading-desc">High-efficiency modules engineered for stable charging performance.</div>
+                                                                <h2 class="pbmit-element-title">Fleet Operators</h2>
+                                                                <div class="pbmit-heading-desc">Scalable depot charging and scheduling to keep fleets on the road.</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -447,8 +428,27 @@
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Smart Sensors & Controls</h2>
-                                                                <div class="pbmit-heading-desc">Monitoring, safety and diagnostics to keep systems healthy and efficient.</div>
+                                                                <h2 class="pbmit-element-title">Logistics Hubs</h2>
+                                                                <div class="pbmit-heading-desc">High-power chargers and smart scheduling to support fast turnarounds.</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4">
+                                                    <div class="pbmit-ihbox-style-1">
+                                                        <div class="pbmit-ihbox-headingicon">
+                                                            <div class="pbmit-ihbox-icon">
+                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                                    <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
+                                                                        <i
+                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-place"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="pbmit-ihbox-contents">
+                                                                <h2 class="pbmit-element-title">Industrial Parks</h2>
+                                                                <div class="pbmit-heading-desc">Shared charging infrastructure for employees, visitors and on-site vehicles.</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -465,13 +465,13 @@
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-wrapper">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Components that power reliable charging</h3>
+                                                            <h3 class="pbmit-title">Optimized for high-demand operations</h3>
                                                         </div>
-                                                        <p>Chất lượng linh kiện quyết định độ an toàn, hiệu suất và tuổi thọ của trạm sạc. Chúng tôi cung cấp thành phần được chứng nhận, thử nghiệm và bảo hành để đảm bảo hoạt động ổn định.</p>
+                                                        <p>Commercial charging must be robust, maintainable and optimised for peak loads. Our solutions include load-management, scheduling, and integration with fleet telematics.</p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Tuân thủ tiêu chuẩn quốc tế</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Thiết kế bền bỉ, chịu tải cao</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Hỗ trợ tính năng sạc thông minh</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Depot & on-site charging design</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Load balancing & energy management</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Fleet scheduling & telematics integration</span></li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -483,13 +483,13 @@
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-detail-widget-wrap">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Supply, integration & testing</h3>
+                                                            <h3 class="pbmit-title">Turnkey commercial charging</h3>
                                                         </div>
-                                                        <p>Chúng tôi cung cấp giải pháp tích hợp toàn diện: chọn linh kiện phù hợp, tích hợp với hệ thống sạc, kiểm tra và hỗ trợ vận hành.</p>
+                                                        <p>From site assessment to installation and ongoing maintenance, we deliver turnkey projects that meet operational KPIs and safety standards.</p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Linh kiện đã được chứng nhận</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Kiểm tra và hiệu chuẩn trước lắp đặt</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Hỗ trợ bảo hành & bảo trì</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Site surveys & power upgrades</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Modular, scalable installations</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Service-level maintenance contracts</span></li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -505,48 +505,48 @@
                                             <div class="pbmit-heading animation-style2">
                                                 <h3 class="pbmit-title mb-3">Frequently Asked Questions</h3>
                                             </div>
-                                            <div class="accordion" id="accordionComponentLocal">
+                                            <div class="accordion" id="accordionCommercial">
                                                 <div class="accordion-item active">
-                                                    <h2 class="accordion-header" id="headingComp1">
-                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp1" aria-expanded="true" aria-controls="collapseComp1">
-                                                            <span class="pbmit-accordion-title">Những thành phần nào cần thiết cho một trạm sạc?</span>
+                                                    <h2 class="accordion-header" id="headingCom1">
+                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCom1" aria-expanded="true" aria-controls="collapseCom1">
+                                                            <span class="pbmit-accordion-title">What charging options suit fleet depots?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseComp1" class="accordion-collapse collapse show" aria-labelledby="headingComp1" data-bs-parent="#accordionComponentLocal">
-                                                        <div class="accordion-body">Cáp & đầu nối, mô-đun công suất, bộ điều khiển và cảm biến an toàn là những phần cốt lõi.</div>
+                                                    <div id="collapseCom1" class="accordion-collapse collapse show" aria-labelledby="headingCom1" data-bs-parent="#accordionCommercial">
+                                                        <div class="accordion-body">Depot solutions typically combine multiple AC chargers and DC fast chargers with smart scheduling to meet fleet turnaround times.</div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingComp2">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp2" aria-expanded="false" aria-controls="collapseComp2">
-                                                            <span class="pbmit-accordion-title">Sản phẩm có tương thích với nhiều thương hiệu EV không?</span>
+                                                    <h2 class="accordion-header" id="headingCom2">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCom2" aria-expanded="false" aria-controls="collapseCom2">
+                                                            <span class="pbmit-accordion-title">How do you manage power constraints on-site?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseComp2" class="accordion-collapse collapse" aria-labelledby="headingComp2" data-bs-parent="#accordionComponentLocal">
-                                                        <div class="accordion-body">Có — các thành phần của chúng tôi được thiết kế để tương thích với tiêu chuẩn sạc phổ biến và nhiều mẫu xe.</div>
+                                                    <div id="collapseCom2" class="accordion-collapse collapse" aria-labelledby="headingCom2" data-bs-parent="#accordionCommercial">
+                                                        <div class="accordion-body">We use load balancing, time-of-use scheduling and, where needed, battery storage to avoid costly grid upgrades.</div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingComp3">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp3" aria-expanded="false" aria-controls="collapseComp3">
-                                                            <span class="pbmit-accordion-title">Có hỗ trợ kiểm tra và bảo hành không?</span>
+                                                    <h2 class="accordion-header" id="headingCom3">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCom3" aria-expanded="false" aria-controls="collapseCom3">
+                                                            <span class="pbmit-accordion-title">Can charging integrate with fleet software?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseComp3" class="accordion-collapse collapse" aria-labelledby="headingComp3" data-bs-parent="#accordionComponentLocal">
-                                                        <div class="accordion-body">Chúng tôi cung cấp dịch vụ kiểm tra trước lắp đặt, chứng nhận và các gói bảo hành, bảo trì đi kèm.</div>
+                                                    <div id="collapseCom3" class="accordion-collapse collapse" aria-labelledby="headingCom3" data-bs-parent="#accordionCommercial">
+                                                        <div class="accordion-body">Yes — we integrate with telematics and fleet management platforms for scheduling, reporting and optimisation.</div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingComp4">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp4" aria-expanded="false" aria-controls="collapseComp4">
-                                                            <span class="pbmit-accordion-title">Làm thế nào để đặt mua linh kiện?</span>
+                                                    <h2 class="accordion-header" id="headingCom4">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCom4" aria-expanded="false" aria-controls="collapseCom4">
+                                                            <span class="pbmit-accordion-title">Do you provide maintenance for commercial installations?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseComp4" class="accordion-collapse collapse" aria-labelledby="headingComp4" data-bs-parent="#accordionComponentLocal">
-                                                        <div class="accordion-body">Liên hệ đội sales của chúng tôi qua form hoặc số điện thoại, chúng tôi sẽ tư vấn gói linh kiện phù hợp và thời gian giao hàng.</div>
+                                                    <div id="collapseCom4" class="accordion-collapse collapse" aria-labelledby="headingCom4" data-bs-parent="#accordionCommercial">
+                                                        <div class="accordion-body">Yes — we offer SLA-backed maintenance contracts, remote monitoring and priority field support for commercial clients.</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -556,22 +556,22 @@
                                 </div>
                             </div>
 
-                            <!-- Sidebar giữ nguyên nhưng đánh dấu Ev Component active -->
+                            <!-- Sidebar giữ nguyên nhưng đánh dấu Commercial Area active -->
                             <div class="col-md-12 col-xl-3 service-right-col sidebar">
                                 <aside class="service-sidebar">
                                     <aside class="widget post-list">
                                         <h2 class="widget-title">Posts</h2>
                                         <div class="all-post-list">
                                             <ul>
-                                                <li><a href="service-details.html"> Home Charging </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html"> Residential Premises</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.html"> Retail & Hospitality</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.html"> Commercial Area </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.html"> Public Stations </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html"> E-Commerce </a></li>
-                                                <li class="post-active"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.html"> Ev Component</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.html"> Potential Buyers </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.html"> Component Battery </a></li>
+                                                <li><a href="service-details.jsp"> Home Charging </a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp"> Residential Premises</a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp"> Retail & Hospitality</a></li>
+                                                <li class="post-active"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp"> Commercial Area </a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp"> Public Stations </a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp"> E-Commerce </a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp"> Ev Component</a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp"> Potential Buyers </a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp"> Component Battery </a></li>
                                             </ul>
                                         </div>
                                     </aside>
@@ -586,8 +586,8 @@
                                                             <div class="pbmit-download-wrap">
                                                                 <i class="pbmit-base-icon-pdf"></i>
                                                                 <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">Product Catalog</h3>
-                                                                    <span>Datasheet</span>
+                                                                    <h3 class="pbmit-download-title">Document of Business</h3>
+                                                                    <span>Brochures</span>
                                                                 </div>
                                                             </div>
                                                             <span class="pbmit-download-item">
@@ -619,7 +619,7 @@
                                     <aside class="widget pbmit-service-ad">
                                         <div class="textwidget">
                                             <div class="pbmit-service-ads">
-                                                <h3 class="pbmit-ads-title">Need EV Components & Support?</h3>
+                                                <h3 class="pbmit-ads-title">Need Commercial Charging Solutions?</h3>
                                                 <div class="pbmit-ads-desc">
                                                     <a href="tel:+(123)-1234-567-8901">
                                                         <i class="pbmit-base-icon-telephone-call"></i>+(123) 1234-567-8901
@@ -634,7 +634,7 @@
                         </div>
                     </div>
                 </section>
-                <!-- Service Details End - EV Component -->
+                <!-- Service Details End - Commercial Area -->
 
 
             </div>
@@ -643,7 +643,7 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
+                fetch('footer.jsp?v=' + new Date().getTime()) 
                     .then(response => response.text())
                     .then(data => {
                         document.querySelector('.site-footer').innerHTML = data;
@@ -798,24 +798,24 @@
                                     switch (itemText) {
                                         case 'Xem thông tin tài khoản':
                                             console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
+                                            // window.location.href = 'account-info.jsp';
                                             break;
                                         case 'Hồ sơ driver':
                                             console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
+                                            // window.location.href = 'driver-profile.jsp';
                                             break;
                                         case 'Cài đặt':
                                             console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
+                                            // window.location.href = 'settings.jsp';
                                             break;
                                         case 'Trợ giúp':
                                             console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
+                                            // window.location.href = 'help.jsp';
                                             break;
                                         case 'Đăng xuất':
                                             console.log('Logout user');
                                             // Add logout logic here
-                                            // window.location.href = 'logout.html';
+                                            // window.location.href = 'logout.jsp';
                                             break;
                                     }
 
@@ -829,6 +829,6 @@
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
 
 </html>
