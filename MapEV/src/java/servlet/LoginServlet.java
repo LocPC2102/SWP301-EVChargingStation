@@ -112,7 +112,7 @@ public class LoginServlet extends HttpServlet {
             
         } else {
             // Login failed
-            System.out.println("❌ [ERROR] Login failed! Invalid credentials for: " + email);
+            System.out.println("[ERROR] Login failed! Invalid credentials for: " + email);
             request.setAttribute("error", "Email hoặc mật khẩu không đúng!");
             request.getRequestDispatcher("/index.html").forward(request, response);
         }
