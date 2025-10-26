@@ -294,7 +294,7 @@ public class VNPayController extends HttpServlet {
                             // Cập nhật user trong session
                             session.setAttribute("user", user);
 
-                            session.setAttribute("SUCCESS", String.format(
+                            request.setAttribute("SUCCESS", String.format(
                                     "Top-up successful: %,d VND. Current balance: %,.0f VND",
                                     amount, walletBalanceAfter
                             ));
@@ -324,8 +324,9 @@ public class VNPayController extends HttpServlet {
         }
 
         System.out.println("===== [DEBUG] VNPay Return Callback END =====");
+            request.getRequestDispatcher("ViewChargingController").forward(request, response);
 
-        response.sendRedirect("ViewChargingController");
+//        response.sendRedirect("ViewChargingController");
     }
 
     private String getErrorMessage(String responseCode) {

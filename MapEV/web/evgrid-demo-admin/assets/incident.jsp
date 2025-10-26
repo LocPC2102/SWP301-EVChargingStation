@@ -219,6 +219,10 @@
 </table>
        
 <style>  
+    .filter-bar {
+        border:none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+    }
     .btn-delete {
         background-color: #dc3545;
         color: white;

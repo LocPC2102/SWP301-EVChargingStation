@@ -1,4 +1,4 @@
-<%-- File: /evgrid-demo-admin/assets/staff.jsp (Đã cập nhật Filter Bar) --%>
+<%-- File: /evgrid-demo-admin/assets/staff-report-incidents.jsp (Đã cập nhật Filter Bar) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %> 
@@ -8,7 +8,29 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 <%-- Thêm Font Awesome nếu bạn chưa có trong layout chính --%>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+<style>
+    .filter-bar {
+        border:none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+    }
+    .btn-delete {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .btn-detail-staff {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+        margin-left: 5px;
+    }
+</style>
 
 <h2><fmt:message key="staffList.title" /></h2>
 

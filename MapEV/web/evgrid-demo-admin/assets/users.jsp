@@ -272,6 +272,10 @@
         border-radius: 4px;
         margin-left: 5px;
     }
+    .filter-bar {
+        border:none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+    }
 </style>
        
 <script>

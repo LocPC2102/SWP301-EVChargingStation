@@ -1,6 +1,8 @@
 package servlet;
 
+import dao.SubscriptionDAO;
 import dao.UserDAO;
+import dto.SubscriptionDTO;
 import dto.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -17,10 +19,12 @@ import java.util.logging.Logger;
 public class LoginServlet extends HttpServlet {
     
     private UserDAO userDAO;
+    private SubscriptionDAO subscriptionDAO;
     
     @Override
     public void init() throws ServletException {
         userDAO = new UserDAO();
+        subscriptionDAO = new SubscriptionDAO();
         System.out.println("✅ [INIT] LoginServlet initialized successfully!");
     }
     
@@ -76,7 +80,31 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute("userEmail", user.getEmail());
             session.setAttribute("userRole", user.getRole());
             System.out.println("💰 WalletBalance: " + user.getWalletBalance());
-
+            
+            try {
+                System.out.println("🔍 Loading active subscription for userId: " + user.getUserId());
+                SubscriptionDTO activeSubscription = subscriptionDAO.getActiveSubscriptionByUser(user.getUserId().toString());
+                
+                if (activeSubscription != null) {
+                    session.setAttribute("activeSubscription", activeSubscription);
+                    System.out.println("✅ [SUBSCRIPTION] Loaded: " + activeSubscription.getPlanName());
+                    System.out.println("   - Monthly Free kWh: " + activeSubscription.getMonthlyFreeKWH());
+                    System.out.println("   - Used Free kWh: " + activeSubscription.getUsedFreeKWH());
+                    System.out.println("   - Discount: " + activeSubscription.getPriceDiscountPercent() + "%");
+                    System.out.println("   - Monthly Fee: " + activeSubscription.getMonthlyFee() + " VND");
+                    System.out.println("   - Start Date: " + activeSubscription.getStartDate());
+                    System.out.println("   - End Date: " + activeSubscription.getEndDate());
+                } else {
+                    session.removeAttribute("activeSubscription");
+                    System.out.println("⚠️ [SUBSCRIPTION] No active subscription found");
+                }
+            } catch (Exception ex) {
+                System.err.println("❌ [SUBSCRIPTION ERROR] Failed to load subscription: " + ex.getMessage());
+                ex.printStackTrace();
+                // Don't block login if subscription loading fails
+                session.removeAttribute("activeSubscription");
+            }
+            
             // Redirect to dashboard (fix: giữ context path)
             String redirectURL = request.getContextPath() + "/dashboard.jsp";
             System.out.println("➡️ Redirecting to: " + redirectURL);

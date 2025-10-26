@@ -179,7 +179,7 @@ public class MainController extends HttpServlet {
                             } else if ("createStaff".equalsIgnoreCase(action)) {
                                 url = "AddStaffController";
                             } else if ("manageStaff".equalsIgnoreCase(action)) {
-                                url = "StaffController";
+                                url = "/StaffController";
                             } else if ("manageUsers".equalsIgnoreCase(action)) {
                                 url = "UserAdminController";
                             } else if ("listIncidents".equalsIgnoreCase(action)) {
@@ -201,9 +201,9 @@ public class MainController extends HttpServlet {
                                 // Kiểm tra xem có thông báo thành công không
                                 String success = request.getParameter("success");
                                 if ("true".equals(success)) {
-                                    request.setAttribute("msg", "Báo cáo sự cố đã được gửi thành công!");
+                                    request.setAttribute("msg", "Report submitted successfully!");
                                 }
-                                url = "/evgrid-demo-staff/assets/staff.jsp";
+                                url = "/evgrid-demo-staff/assets/staff-report-incidents.jsp";
                             } else if ("submitIncident".equalsIgnoreCase(action)) {
                                 url = "IncidentController";
                             }

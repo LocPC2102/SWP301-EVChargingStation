@@ -1,60 +1,129 @@
-<!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo-staff\assets\staff-sidebar.jsp -->
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
 <style>
+    /* Sidebar Styles */
     .sidebar {
         width: 256px;
         background: white;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        flex-shrink: 0;
+        border-right: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        z-index: 1000;
     }
+
     .sidebar-content {
-        padding: 24px;
+        flex: 1;
+        padding: 24px 16px;
+        overflow-y: auto;
     }
-    .logo-img {
-        width: 140px; 
-        height: auto; 
-        display: block; 
-        margin: 0 auto 32px;
+
+    .sidebar-content .logo-img {
+        width: 140px;
+        height: auto;
+        margin-bottom: 32px;
+        display: block;
     }
+
     .nav-menu {
-        display: flex; 
-        flex-direction: column; 
-        gap: 4px; 
-        padding: 0; 
-        list-style: none; 
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        list-style: none;
+        padding: 0;
         margin: 0;
     }
+
+    .nav-item {
+        list-style: none;
+    }
+
     .nav-item a {
-        display: flex; 
-        align-items: center; 
+        display: flex;
+        align-items: center;
         gap: 12px;
-        padding: 12px; 
-        border-radius: 8px;
-        background: transparent; 
+        padding: 12px 16px;
+        border-radius: 10px;
         color: #374151;
-        cursor: pointer; 
         text-decoration: none;
-        font-size: 14px; 
+        font-size: 15px;
         font-weight: 500;
-        transition: all 0.2s;
+        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        cursor: pointer;
     }
+
     .nav-item a:hover {
-        background: #f3f4f6;
+        background-color: #f3f4f6;
+        color: #1f2937;
+        transform: translateX(4px);
     }
+
     .nav-item.active a {
-        background: #111827;
-        color: white;
+        background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        color: #059669;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
     }
+
     .nav-icon {
-        width: 20px; 
-        height: 20px; 
+        width: 20px;
+        height: 20px;
+        stroke-width: 2;
         flex-shrink: 0;
+        color: #10b981;
+        stroke: #10b981;
+    }
+
+    .nav-item.active .nav-icon {
+        color: #059669;
+        stroke: #059669;
+    }
+
+    /* Logout specific styling */
+    .nav-item:last-child {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .nav-item:last-child a {
+        color: #ef4444;
+    }
+
+    .nav-item:last-child .nav-icon {
+        color: #ef4444;
+        stroke: #ef4444;
+    }
+
+    .nav-item:last-child a:hover {
+        background: linear-gradient(135deg, #fee2e2, #fecaca);
+        color: #dc2626;
+    }
+
+    .nav-item:last-child a:hover .nav-icon {
+        color: #dc2626;
+        stroke: #dc2626;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
+        }
     }
 </style>
 
 <div class="sidebar">
     <div class="sidebar-content">
-        <a href="/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">
+        <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">
             <img class="logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid Staff">
         </a>
         
@@ -74,18 +143,16 @@
             <li class="nav-item ${activePage == 'bookings' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff-booking-management.jsp">
                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
                     </svg>
                     Booking Management
                 </a>
             </li>
             
             <li class="nav-item ${activePage == 'incidents' ? 'active' : ''}">
-                <a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff.jsp">
+                <a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff-report-incidents.jsp">
                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                        <line x1="12" y1="9" x2="12" y2="13"/>
-                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                     </svg>
                     Report Incident
                 </a>
@@ -94,16 +161,35 @@
             <li class="nav-item ${activePage == 'money' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/CashTopupController">
                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
-                    Cash topup
+                    Cash Topup
+                </a>
+            </li>
+            
+            <li class="nav-item ${activePage == 'poles' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/PoleConnectorController">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    Poles & Connectors
+                </a>
+            </li>
+
+            <%-- Thêm mục "Edit Status" vào đây --%>
+            <li class="nav-item ${activePage == 'edit-status' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/Staff-edit-status.jsp">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                    Edit Status
                 </a>
             </li>
             
             <li class="nav-item">
                 <a href="${pageContext.request.contextPath}/MainController?action=logout">
                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                     </svg>
                     Logout
                 </a>

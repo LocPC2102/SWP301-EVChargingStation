@@ -31,7 +31,11 @@
     body.dark-mode .status-active { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
     body.dark-mode .status-inactive, body.dark-mode .status-maintenance { background-color: rgba(107, 114, 128, 0.2); color: #9ca3af; }
 
- 
+    .filter-bar {
+        border:none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+    }
+
 </style>
 <div>
     <h2><fmt:message key="sidebar.station" /> (${stationList.size()})</h2>
@@ -89,7 +93,7 @@
         <div class="stat-card stat-card-link">
             <h4><fmt:message key="station.stats.viewMap" /></h4>
             <p style="font-size: 2rem; text-align: center; margin-top: 10px;">
-                 <a href="#link-to-your-map-page" title="View Station Map">
+                 <a href="/MapEV/map.jsp" title="View Station Map">
                     <i class="fas fa-map-location-dot"></i>
                  </a>
             </p>

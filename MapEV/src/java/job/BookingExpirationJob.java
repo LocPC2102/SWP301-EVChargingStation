@@ -1,4 +1,4 @@
-package jobs; // ✅ Changed from 'job' to 'jobs'
+package job; // ✅ Changed from 'job' to 'jobs'
 
 import dao.BookingDAO;
 import jakarta.servlet.ServletContextEvent;
