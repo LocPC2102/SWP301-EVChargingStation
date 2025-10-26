@@ -1472,7 +1472,6 @@
                                     <i class="fas fa-camera"></i>
                                 </button>
                             </div>
-
                             <div class="user-details">
                                 <h2 id="headerFullName">
                                     <c:choose>
