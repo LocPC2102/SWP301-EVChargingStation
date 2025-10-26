@@ -1,7 +1,8 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <style>
     /* Header */
     .page-header-top {
@@ -18,7 +19,7 @@
         z-index: 100;
         margin: 0;
         box-sizing: border-box;
-        font-family: "Segoe UI", sans-serif; 
+        font-family: "Segoe UI", sans-serif;
     }
     .page-header-left {
         display: flex;
@@ -312,7 +313,7 @@
     #topupAmount:focus {
         border-color: #10b981;
     }
-    
+
     .verified-badge {
         display: inline-flex;
         align-items: center;
@@ -323,13 +324,28 @@
         border-radius: 20px;
         font-size: 12px;
         font-weight: 500;
-        }
-        
+    }
+
     .verified-badge i {
         color: #10b981;
-         font-size: 14px;
-        }
+        font-size: 14px;
+    }
+    .pending-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background: #fef3c7; /* Màu nền cam nhạt */
+        color: #b45309; /* Màu chữ cam đậm */
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
 
+    .pending-badge i {
+        color: #f59e0b; /* Màu cam cho icon */
+        font-size: 14px;
+    }
     /* Responsive */
     @media (max-width: 1024px) {
         .page-header-top {
@@ -351,7 +367,7 @@
         }
     }
 </style>
-
+<fmt:setLocale value="vi_VN" />
 <!-- Header -->
 <div class="page-header-top">
     <div class="page-header-left">
@@ -362,6 +378,24 @@
                 <span class="verified-badge">
                     <i class='bx bx-badge-check'></i>
                     Verified Account
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'Pending'}">
+                <span class="verified-badge">
+                    <i class='bxr  bx-hourglass'></i>
+                    Please update CCCD to use the app  
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'PENDING'}">
+                <span class="verified-badge">
+                    <i class='bxr  bx-hourglass'></i>
+                    Your account is pending
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'REJECTED'}">
+                <span class="verified-badge">
+                    <i class='bx bx-badge-check'></i>
+                    Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.
                 </span>
             </c:if>
         </div>
@@ -376,7 +410,7 @@
         <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
             <i class='bx bx-wallet'></i>
             <span>
-                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### VND"/>
+                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
             </span>
         </div>
         <div class="user-menu">
@@ -433,7 +467,7 @@
                         Current Balance
                     </label>
                     <div style="padding: 12px 16px; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 700; color: #10b981;">
-                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### VND"/>
+                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
                     </div>
                 </div>
 
@@ -446,11 +480,11 @@
                            name="amount"
                            min="10000"
                            step="1000"
-                           placeholder="Enter amount (minimum 10,000 ₫)"
+                           placeholder="Enter amount (minimum 10.000 VND)"
                            required
                            style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;">
                     <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">
-                        Minimum amount: 10,000 ₫
+                        Minimum amount: 10,000 VND
                     </small>
                 </div>
 
@@ -459,12 +493,12 @@
                         Quick Select
                     </label>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1,000,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2,000,000 ₫</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1.000.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2.000.000 VND</button>
                     </div>
                 </div>
 

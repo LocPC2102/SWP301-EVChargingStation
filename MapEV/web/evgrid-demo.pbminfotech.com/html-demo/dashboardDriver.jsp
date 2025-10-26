@@ -1274,7 +1274,7 @@
                 height: 3px;
                 background: #10b981;
                 border-radius: 0 0 12px 12px;
-                animation: progress 5s linear forwards;
+                animation: progress 8s linear forwards;
             }
 
             .toast-progress.error {
@@ -2099,7 +2099,7 @@
             }
 
             updateBatteryAndSessionInfo();
-            setInterval(updateBatteryAndSessionInfo, 1000);
+//            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
@@ -2142,7 +2142,7 @@
                 // Auto hide after 5 seconds
                 setTimeout(function () {
                     hideToast(toastId);
-                }, 5000);
+                }, 8000);
 
             }
 
