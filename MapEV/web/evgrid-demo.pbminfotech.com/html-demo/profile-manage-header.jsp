@@ -3,6 +3,7 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 <style>
     /* Header */
     .page-header-top {
@@ -88,22 +89,40 @@
         transition: all 0.3s ease;
         cursor: default;
     }
+
     .wallet-balance i {
         font-size: 20px;
         color: #28a745;
         transition: transform 0.3s ease;
     }
+
     .wallet-balance:hover {
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
+
     .wallet-balance:hover i {
         transform: scale(1.2);
     }
+
     .wallet-balance span {
         font-size: 16px;
         color: #111;
     }
 
+    .wallet-balance.disabled {
+        background-color: #e5e7eb; /* Màu xám nhạt */
+        color: #9ca3af; /* Màu chữ xám */
+        box-shadow: none; /* Loại bỏ hiệu ứng shadow */
+        cursor: not-allowed; /* Con trỏ hiển thị không khả dụng */
+    }
+
+    .wallet-balance.disabled i {
+        color: #9ca3af; /* Màu icon xám */
+    }
+
+    .wallet-balance.disabled:hover {
+        box-shadow: none; /* Không có hiệu ứng hover */
+    }
     /* User menu */
     .user-menu {
         position: relative;
@@ -346,6 +365,23 @@
         color: #f59e0b; /* Màu cam cho icon */
         font-size: 14px;
     }
+
+    .rejected-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background: #ffebee; /* Màu nền đỏ nhạt */
+        color: #b71c1c; /* Màu chữ đỏ đậm */
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .rejected-badge i {
+        color: #b71c1c; /* Màu icon đỏ đậm */
+        font-size: 14px;
+    }
     /* Responsive */
     @media (max-width: 1024px) {
         .page-header-top {
@@ -381,19 +417,19 @@
                 </span>
             </c:if>
             <c:if test="${sessionScope.user.status == 'Pending'}">
-                <span class="verified-badge">
-                    <i class='bxr  bx-hourglass'></i>
+                <span class="pending-badge">
+                    <i class='bx bx-time-five'></i>
                     Please update CCCD to use the app  
                 </span>
             </c:if>
             <c:if test="${sessionScope.user.status == 'PENDING'}">
-                <span class="verified-badge">
-                    <i class='bxr  bx-hourglass'></i>
+                <span class="pending-badge">
+                    <i class='bx bx-time-five'></i>
                     Your account is pending
                 </span>
             </c:if>
             <c:if test="${sessionScope.user.status == 'REJECTED'}">
-                <span class="verified-badge">
+                <span class="rejected-badge">
                     <i class='bx bx-badge-check'></i>
                     Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.
                 </span>
@@ -407,12 +443,24 @@
             <span>Find Station</span>
         </button>
         <!-- Wallet Balance -->
-        <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
-            <i class='bx bx-wallet'></i>
-            <span>
-                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
-            </span>
-        </div>
+        <c:choose>
+            <c:when test="${sessionScope.user.status == 'ACTIVE'}">
+                <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
+                    <i class='bx bx-wallet'></i>
+                    <span>
+                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
+                    </span>
+                </div>
+            </c:when>
+            <c:otherwise>
+                <div class="wallet-balance disabled" onclick="showStatusError('${sessionScope.user.status}')" style="cursor: not-allowed;" title="Your account is not active">
+                    <i class='bx bx-wallet'></i>
+                    <span>
+                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
+                    </span>
+                </div>
+            </c:otherwise>
+        </c:choose>
         <div class="user-menu">
             <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
                 <c:choose>
