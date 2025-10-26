@@ -788,6 +788,7 @@
             }
         </style>
     </head>
+    <fmt:setLocale value="vi_VN" />
     <body>
         <div class="app-container">
             <!-- Sidebar -->
@@ -1072,7 +1073,7 @@
                                 <span class="bill-value amount-highlight" id="billAmount">-</span>
                             </div>
                         </div>
-                        
+
                     </div>
                 </div>
             </div>

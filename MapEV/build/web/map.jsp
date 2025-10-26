@@ -1,5 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <!DOCTYPE html>
 <html>
@@ -665,86 +666,87 @@
         </style>
     </head>
     <body>
-        <!-- Back Button -->
-        <button id="backBtn" class="back-btn" title="Go Back">←</button>
+    <fmt:setLocale value="vi_VN" />
+    <!-- Back Button -->
+    <button id="backBtn" class="back-btn" title="Go Back">←</button>
 
-        <!-- Menu button -->
-        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="dropdownPanel">☰</button>
+    <!-- Menu button -->
+    <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="dropdownPanel">☰</button>
 
-        <!-- Top Search Bar -->
-        <div class="top-search-bar" id="topSearchBar">
-            <span class="search-icon">🔍</span>
-            <input id="topSearch" type="text" placeholder="Search for a location">
-            <span id="clearSearch" class="clear-icon">✕</span>
+    <!-- Top Search Bar -->
+    <div class="top-search-bar" id="topSearchBar">
+        <span class="search-icon">🔍</span>
+        <input id="topSearch" type="text" placeholder="Search for a location">
+        <span id="clearSearch" class="clear-icon">✕</span>
+    </div>
+
+    <!-- Dropdown panel (anchored under search) -->
+    <div id="dropdownPanel" class="dropdown-panel" role="dialog" aria-hidden="true">
+        <div class="dropdown-header">
+            <div class="dropdown-title">🗺️ Map & Filters</div>
+            <button id="dropdownClose" class="dropdown-close" aria-label="Close">✕</button>
         </div>
-
-        <!-- Dropdown panel (anchored under search) -->
-        <div id="dropdownPanel" class="dropdown-panel" role="dialog" aria-hidden="true">
-            <div class="dropdown-header">
-                <div class="dropdown-title">🗺️ Map & Filters</div>
-                <button id="dropdownClose" class="dropdown-close" aria-label="Close">✕</button>
-            </div>
-            <div class="dropdown-content">
-                <div class="menu-item">
-                    <div style="flex:1;">
-                        <div style="font-weight:800;">Filters</div>
-                        <div style="color:#666; font-size:13px;">Refine stations on the map</div>
-                    </div>
-                </div>
-
-                <div class="filter-row">
-                    <label>Station Name / Address</label>
-                    <input id="searchText" type="text" placeholder="Search stations...">
-                </div>
-
-                <div class="filter-row">
-                    <label>Connector Type</label>
-                    <select id="connectorType">
-                        <option value="all">All Types</option>
-                        <option value="CCS2">CCS2</option>
-                        <option value="CCS1">CCS1</option>
-                        <option value="CHAdeMO">CHAdeMO</option>
-                        <option value="Type2">AC Type 2</option>
-                    </select>
-                </div>
-
-                <div class="filter-row">
-                    <label>Availability Status</label>
-                    <select id="statusFilter">
-                        <option value="all">All Status</option>
-                        <option value="available">Available</option>
-                        <option value="charging">Currently Charging</option>
-                        <option value="outoforder">Out of Order</option>
-                    </select>
-                </div>
-
-                <div class="filter-row">
-                    <label>Charging Speed</label>
-                    <select id="chargingSpeed">
-                        <option value="all">All Speeds</option>
-                        <option value="slow">Slow (≤11kW)</option>
-                        <option value="medium">Medium (12-49kW)</option>
-                        <option value="fast">Fast (50-99kW)</option>
-                        <option value="ultrafast">Ultra Fast (≥100kW)</option>
-                    </select>
-                </div>
-
-                <div class="filter-row">
-                    <label>Price Range (VND/kWh)</label>
-                    <div class="price-inputs">
-                        <input id="minPrice" type="number" placeholder="Min" min="0">
-                        <input id="maxPrice" type="number" placeholder="Max" min="0">
-                    </div>
-                </div>
-
-                <div class="filter-buttons">
-                    <button id="applyFiltersBtn" class="btn btn-primary">Apply</button>
-                    <button id="clearFiltersBtn" class="btn btn-secondary">Clear</button>
+        <div class="dropdown-content">
+            <div class="menu-item">
+                <div style="flex:1;">
+                    <div style="font-weight:800;">Filters</div>
+                    <div style="color:#666; font-size:13px;">Refine stations on the map</div>
                 </div>
             </div>
-        </div>
 
-        <!-- Booking Limit Indicator -->
+            <div class="filter-row">
+                <label>Station Name / Address</label>
+                <input id="searchText" type="text" placeholder="Search stations...">
+            </div>
+
+            <div class="filter-row">
+                <label>Connector Type</label>
+                <select id="connectorType">
+                    <option value="all">All Types</option>
+                    <option value="CCS2">CCS2</option>
+                    <option value="CCS1">CCS1</option>
+                    <option value="CHAdeMO">CHAdeMO</option>
+                    <option value="Type2">AC Type 2</option>
+                </select>
+            </div>
+
+            <div class="filter-row">
+                <label>Availability Status</label>
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="available">Available</option>
+                    <option value="charging">Currently Charging</option>
+                    <option value="outoforder">Out of Order</option>
+                </select>
+            </div>
+
+            <div class="filter-row">
+                <label>Charging Speed</label>
+                <select id="chargingSpeed">
+                    <option value="all">All Speeds</option>
+                    <option value="slow">Slow (≤11kW)</option>
+                    <option value="medium">Medium (12-49kW)</option>
+                    <option value="fast">Fast (50-99kW)</option>
+                    <option value="ultrafast">Ultra Fast (≥100kW)</option>
+                </select>
+            </div>
+
+            <div class="filter-row">
+                <label>Price Range (VND/kWh)</label>
+                <div class="price-inputs">
+                    <input id="minPrice" type="number" placeholder="Min" min="0">
+                    <input id="maxPrice" type="number" placeholder="Max" min="0">
+                </div>
+            </div>
+
+            <div class="filter-buttons">
+                <button id="applyFiltersBtn" class="btn btn-primary">Apply</button>
+                <button id="clearFiltersBtn" class="btn btn-secondary">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Limit Indicator -->
     <c:if test="${not empty sessionScope.user}">
         <button id="bookingLimitIndicator" class="booking-limit-indicator" onclick="goToBookingHistory()" title="Click to view booking history">
             <i class='bx  bx-calendar-check'  ></i> 
@@ -778,7 +780,7 @@
                 <!-- Booking details will be populated here -->
             </div>
             <div class="booking-fee">
-                Booking Fee: 15,000 VND
+                Booking Fee: 15.000 VND
             </div>
             <div class="booking-modal-buttons">
                 <button class="confirm-booking-btn" onclick="confirmBooking()">Confirm Booking</button>
@@ -1148,7 +1150,7 @@
                                 '<div class="booking-detail"><span class="booking-detail-label">Pole:</span><span class="booking-detail-value">' + poleName + '</span></div>' +
                                 '<div class="booking-detail"><span class="booking-detail-label">Connector:</span><span class="booking-detail-value">' + connectorType + '</span></div>' +
                                 '<div class="booking-detail"><span class="booking-detail-label">Power:</span><span class="booking-detail-value">' + maxPowerKW + ' kW</span></div>' +
-                                '<div class="booking-detail"><span class="booking-detail-label">Price:</span><span class="booking-detail-value">' + pricePerKWH + ' VND/kWh</span></div>' +
+                                '<div class="booking-detail"><span class="booking-detail-label">Price:</span><span class="booking-detail-value">' + pricePerKWH.toLocaleString('vi-VN') + ' VND/kWh</span></div>' +
                                 '<div class="booking-detail"><span class="booking-detail-label">Booking Time:</span><span class="booking-detail-value">' + formatTime(now) + ' - ' + formatTime(endTime) + '</span></div>';
 
                         document.getElementById('bookingDetails').innerHTML = detailsHtml;
@@ -1174,7 +1176,7 @@
                                 .then(response => response.json())
                                 .then(data => {
                                     if (data.success) {
-                                        alert('Booking confirmed successfully! Booking fee of 15,000 VND has been deducted from your wallet. \n' +
+                                        alert('Booking confirmed successfully! Booking fee of 15.000 VND has been deducted from your wallet. \n' +
                                                 'Remaining Bookings: ' + (userBookingLimit.remaining - 1) + '/' + userBookingLimit.limit);
                                         closeBookingModal();
                                         // ✅ Update booking limit immediately
@@ -1237,7 +1239,7 @@
                                 .then(response => response.json())
                                 .then(booking => {
                                     if (booking && booking.bookingId) {
-                                        const confirmCancel = confirm('You have an active booking for this connector.\n\nDo you want to cancel it?\n\n⚠️ Your booking fee (15,000 VND) will NOT be refunded.');
+                                        const confirmCancel = confirm('You have an active booking for this connector.\n\nDo you want to cancel it?\n\n⚠️ Your booking fee (15.000 VND) will NOT be refunded.');
                                         if (confirmCancel) {
                                             cancelBooking(booking.bookingId, connectorId); // ✅ Pass connectorId
                                         }

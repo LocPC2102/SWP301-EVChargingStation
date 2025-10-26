@@ -1430,6 +1430,7 @@
         </style>
     </head>
     <body>
+        <fmt:setLocale value="vi_VN" />
         <!-- Toast Notification Container -->
         <div class="toast-container" id="toastContainer"></div>
 
@@ -1511,7 +1512,7 @@
                                                     <fmt:formatNumber value="${sessionScope.activeSubscription.monthlyFreeKWH}" pattern="#" /> kWh
                                                 </span>
                                             </div>
- 
+
                                             <!-- Used Free kWh -->
                                             <c:set var="usedKwh" value="${sessionScope.activeSubscription.usedFreeKWH}" />
                                             <c:set var="totalKwh" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />
