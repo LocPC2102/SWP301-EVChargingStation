@@ -1509,7 +1509,7 @@
                                                 </span>
                                                 <span class="tooltip-value" >
                                                     <fmt:setLocale value="vi_VN" />
-                                                    <fmt:formatNumber value="${sessionScope.activeSubscription.monthlyFreeKWH}" pattern="###,##0.00" /> kWh
+                                                    <fmt:formatNumber value="${sessionScope.activeSubscription.monthlyFreeKWH}" pattern="#" /> kWh
                                                 </span>
                                             </div>
 
@@ -1525,8 +1525,8 @@
                                                     Used / Remaining:
                                                 </span>
                                                 <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}">
-                                                    <fmt:formatNumber value="${usedKwh}" maxFractionDigits="2" /> / 
-                                                    <fmt:formatNumber value="${remainingKwh}" maxFractionDigits="2" /> kWh
+                                                    <fmt:formatNumber value="${usedKwh}" maxFractionDigits="0" /> / 
+                                                    <fmt:formatNumber value="${remainingKwh}" maxFractionDigits="0" /> kWh
                                                 </span>
                                             </div>
 
@@ -1546,7 +1546,7 @@
                                                     </c:choose>
                                                 </div>
                                                 <small style="color: #6b7280; font-size: 11px; display: block; margin-top: 2px;">
-                                                    <fmt:formatNumber value="${usagePercent}" maxFractionDigits="1" />% used
+                                                    <fmt:formatNumber value="${usagePercent}" maxFractionDigits="0" />% used
                                                 </small>
                                             </div>
 
@@ -1558,7 +1558,7 @@
                                                         Charging Discount:
                                                     </span>
                                                     <span class="tooltip-value highlight">
-                                                        ${sessionScope.activeSubscription.priceDiscountPercent}%
+                                                        <fmt:formatNumber value="${sessionScope.activeSubscription.priceDiscountPercent}" maxFractionDigits="0"/>% 
                                                     </span>
                                                 </div>
                                             </c:if>
@@ -1613,9 +1613,6 @@
                                             <c:when test="${not empty sessionScope.user.createdAt}">
                                                 <fmt:formatDate value="${sessionScope.user.createdAt}" pattern="dd/MM/yyyy" />
                                             </c:when>
-                                            <c:otherwise>
-                                                15/03/2023
-                                            </c:otherwise>
                                         </c:choose>
                                     </span>
                                 </div>
@@ -1838,17 +1835,18 @@
                                     <div class="info-block">
                                         <div class="info-text">
                                             <h4>CCCD Number: ${sessionScope.user.cccd}</h4>
-                                            <c:choose>
-                                                <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'active'}">
-                                                    <p>Your identity has been verified.</p>
-                                                </c:when>
-                                                <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'pending'}">
-                                                    <p>Your identity has not been verified.</p>
-                                                </c:when>
-                                                <c:otherwise>
-                                                    <p>Status unknown. Please contact support.</p>
-                                                </c:otherwise>
-                                            </c:choose>
+                                            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
+                                                <p>Verified Account</p>
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.status == 'Pending'}">
+                                                <p>Your identity has not been verified. Please upload CCCD to use the app.</p>
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.status == 'PENDING'}">
+                                                <p>Your account is pending. Please wait for us to check your Citizen Identification Card</p>
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.status == 'REJECTED'}">
+                                                <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.</p>
+                                            </c:if>
                                         </div>
                                         <div class="image-gallery">
                                             <c:if test="${sessionScope.user.cccdFront != null}">

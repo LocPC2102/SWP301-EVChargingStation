@@ -374,23 +374,32 @@
         <p class="page-breadcrumb">Pages / ${pageTitle}</p>
         <div class="page-title-wrapper">
             <h1 class="page-title-main">${pageTitle}</h1>
-            <c:choose>
-                <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'active'}">
-                    <span class="verified-badge">
-                        <i class='bx bx-badge-check'></i>
-                        Verify Account
-                    </span>
-                </c:when>
-                <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'pending'}">
-                    <span class="pending-badge">
-                        <i class='bx bx-time-five'></i>
-                        Pending Verification
-                    </span>
-                </c:when>
-            </c:choose>
+            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
+                <span class="verified-badge">
+                    <i class='bx bx-badge-check'></i>
+                    Verified Account
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'Pending'}">
+                <span class="verified-badge">
+                    <i class='bxr  bx-hourglass'></i>
+                    Please update CCCD to use the app  
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'PENDING'}">
+                <span class="verified-badge">
+                    <i class='bxr  bx-hourglass'></i>
+                    Your account is pending
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'REJECTED'}">
+                <span class="verified-badge">
+                    <i class='bx bx-badge-check'></i>
+                    Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.
+                </span>
+            </c:if>
         </div>
     </div>
-
 
     <div class="page-header-right">
         <button type="button" class="find-station-btn" onclick="window.location.href = 'map.jsp'">
