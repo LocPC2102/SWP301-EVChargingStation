@@ -1289,7 +1289,7 @@
                 color: #f59e0b;
                 font-weight: 600;
             }
-            
+
             .membership-type {
                 color: #f59e0b;
                 font-weight: 600;
@@ -1479,6 +1479,9 @@
                                         <c:when test="${not empty sessionScope.user.fullName}">
                                             ${sessionScope.user.fullName}
                                         </c:when>
+                                        <c:otherwise>
+                                            User
+                                        </c:otherwise>
                                     </c:choose>
                                 </h2>
                                 <div style="color: #6b7280; font-size: 16px;">
@@ -1888,7 +1891,7 @@
                             </div>
                             <div>
                                 <label>Phone Number:</label>
-                                <input type="tel" name="phoneNumber" id="editPhoneNumber" value="${sessionScope.user.phoneNumber}" required>
+                                <input type="tel" name="phoneNumber" id="editPhoneNumber" value="${sessionScope.user.phoneNumber}">
                                 <div id="phoneError" class="error-text"></div>
                             </div>
                             <div>
@@ -2125,26 +2128,26 @@
                 toast.id = toastId;
                 toast.style.position = 'relative';
                 const iconSvg = type === 'success'
-                    ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
-                    : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
-                toast.innerHTML = 
-                    '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+                toast.innerHTML =
+                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
                         iconSvg +
-                    '</div>' +
-                    '<div class="toast-content">' +
+                        '</div>' +
+                        '<div class="toast-content">' +
                         '<p class="toast-title">' + title + '</p>' +
                         (message ? '<p class="toast-message">' + message + '</p>' : '') +
-                    '</div>' +
-                    '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                        '</div>' +
+                        '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
                         '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-                            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
                         '</svg>' +
-                    '</button>' +
-                    '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
+                        '</button>' +
+                        '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
                 container.appendChild(toast);
 
                 // Auto hide after 5 seconds
-                setTimeout(function() {
+                setTimeout(function () {
                     hideToast(toastId);
                 }, 5000);
             }
@@ -2215,13 +2218,13 @@
                     isValid = false;
                 }
 
-                const phoneRegex = /^0\d{9}$/;
-                if (!phone) {
-                    showError('phoneError', 'Please enter your phone number.');
-                    isValid = false;
-                } else if (!phoneRegex.test(phone)) {
-                    showError('phoneError', 'Phone number must have 10 digits and start with 0.');
-                    isValid = false;
+                // Phone validation - only validate if user entered something
+                if (phone) {
+                    const phoneRegex = /^0\d{9}$/;
+                    if (!phoneRegex.test(phone)) {
+                        showError('phoneError', 'Phone number must have 10 digits and start with 0.');
+                        isValid = false;
+                    }
                 }
 
                 return isValid;
@@ -2573,6 +2576,12 @@
                             value = value.substring(0, 10);
                         }
                         e.target.value = value;
+
+                        // Clear error when user starts typing
+                        const phoneError = document.getElementById('phoneError');
+                        if (phoneError) {
+                            phoneError.style.display = 'none';
+                        }
                     });
                 }
 

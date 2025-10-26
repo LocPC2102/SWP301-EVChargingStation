@@ -1,18 +1,16 @@
-<%-- 
-    Document   : index-2
-    Created on : Oct 4, 2025, 10:08:07 PM
-    Author     : Dep Bo
---%>
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!doctype html>
 <html class="no-js" lang="en">
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:31:26 GMT -->
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
         <title>Evgrid Demo1 – EV Charging Station HTML Template</title>
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
         <meta name="robots" content="noindex, follow">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -72,6 +70,24 @@
                 font-size: 12px;
                 color: #fff;
                 transition: transform 0.3s ease;
+            }
+            .pbmit-avatar-trigger img {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                box-shadow:
+                    0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
+                    inset 0 0 8px rgba(255, 255, 255, 0.3); /* Hiệu ứng viền bên trong */
+                transition: all 0.3s ease;
+            }
+
+            .pbmit-avatar-trigger img:hover {
+                transform: scale(1.05); /* Hiệu ứng phóng to nhẹ khi hover */
+                box-shadow:
+                    0 0 12px rgba(255, 255, 255, 0.7), /* Tăng ánh sáng bên ngoài khi hover */
+                    inset 0 0 12px rgba(255, 255, 255, 0.5); /* Tăng hiệu ứng viền bên trong khi hover */
             }
 
             .pbmit-avatar-trigger.active i {
@@ -353,7 +369,40 @@
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
                                             <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+                                                <!-- Hiển thị avatar với logic đồng bộ -->
+                                                <c:choose>
+                                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                        <c:choose>
+                                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                <img src="${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                        <!-- Fallback icon nếu ảnh không load được -->
+                                                        <div style="display: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px; color: white;"></i>
+                                                        </div>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <!-- Default avatar icon nếu chưa có ảnh -->
+                                                        <div style="width: 40px; height: 40px; border-radius: 50%;
+                                                             background: linear-gradient(135deg, #10b981, #059669);
+                                                             display: flex; align-items: center; justify-content: center;">
+                                                            <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                            <circle cx="12" cy="7" r="4"/>
+                                                            </svg>
+                                                        </div>
+                                                    </c:otherwise>
+                                                </c:choose>
                                                 <i class="pbmit-base-icon-arrow-down"></i>
                                             </a>
                                         </div>
@@ -361,31 +410,65 @@
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <!-- Avatar trong dropdown cũng đồng bộ -->
+                                                        <c:choose>
+                                                            <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                                <c:choose>
+                                                                    <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                        <img src="${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:when>
+                                                                    <c:otherwise>
+                                                                        <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:otherwise>
+                                                                </c:choose>
+                                                                <!-- Fallback icon -->
+                                                                <div style="display: none; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i>
+                                                                </div>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); display: flex; align-items: center; justify-content: center;">
+                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i>
+                                                                </div>
+                                                            </c:otherwise>
+                                                        </c:choose>
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">${sessionScope.user.fullName}</h4>
+                                                        <h4 class="pbmit-user-name">
+                                                            <c:choose>
+                                                                <c:when test="${not empty sessionScope.user.fullName}">
+                                                                    ${sessionScope.user.fullName}
+                                                                </c:when>
+                                                                <c:otherwise>
+                                                                    User
+                                                                </c:otherwise>
+                                                            </c:choose>
+                                                        </h4>
                                                         <p class="pbmit-user-email">${sessionScope.user.email}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="${pageContext.request.contextPath}/ViewChargingController" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>
-<!--                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
-                                                    <i class="pbmit-base-icon-settings"></i>
-                                                    <span>Settings</span>
-                                                </a>-->
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
-                                                <a href="${pageContext.request.contextPath}/LogoutController" class="pbmit-dropdown-item pbmit-logout">                                   
-                                                    <i class="pbmit-base-icon-logout"></i>
-                                                    <span>Logout</span>
-                                                </a>
+                                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                                    <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
+                                                        <i class="pbmit-base-icon-logout"></i>
+                                                        <span>Logout</span>
+                                                    </button>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>
