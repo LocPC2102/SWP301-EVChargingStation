@@ -665,6 +665,15 @@
                 display: inline-block;
                 text-align: center;
             }
+            .payment-badge.subscription-payment {
+                background: linear-gradient(135deg, #bae6fd, #7dd3fc); /* Xanh pastel nhạt đến đậm */
+                color: #0369a1; /* Xanh đậm */
+                font-weight: 600;
+                padding: 6px 12px;
+                border-radius: 20px;
+                display: inline-block;
+                text-align: center;
+            }
 
             /* Wallet Topup */
             .payment-badge.wallet-topup {
@@ -798,6 +807,7 @@
                                 <div class="filter-tabs">
                                     <button class="filter-tab transaction-type active" onclick="filterTransactionsByType('all')">All</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('charge-payment')">Charge Payment</button>
+                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('subscription-payment')">Subsription Payment</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('wallet-topup')">Wallet Topup</button>
                                 </div>
                             </div>
@@ -886,9 +896,11 @@
                                                     <td>
                                                         <span class="payment-badge
                                                               <c:if test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>charge-payment</c:if>
+                                                              <c:if test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
                                                               <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>">
                                                             <c:choose>
                                                                 <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                                <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
                                                                 <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
                                                                 <c:otherwise>${t.transactionType}</c:otherwise>
                                                             </c:choose>
@@ -907,6 +919,7 @@
                                                                 data-paymentdetails="${fn:escapeXml(t.paymentDetails)}"
                                                                 data-transactiontype="<c:choose>
                                                                     <c:when test='${fn:toUpperCase(t.transactionType) == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                                    <c:when test='${fn:toUpperCase(t.transactionType) == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
                                                                     <c:when test='${fn:toUpperCase(t.transactionType) == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
                                                                     <c:otherwise>${t.transactionType}</c:otherwise>
                                                                 </c:choose>"
@@ -1111,6 +1124,8 @@
                     const rowStatus = row.dataset.status.toLowerCase();
                     const transactionType = row.querySelector('.payment-badge').classList.contains('charge-payment')
                             ? 'charge-payment'
+                            : row.querySelector('.payment-badge').classList.contains('subscription-payment')
+                            ? 'subscription-payment'
                             : row.querySelector('.payment-badge').classList.contains('wallet-topup')
                             ? 'wallet-topup'
                             : 'all';
