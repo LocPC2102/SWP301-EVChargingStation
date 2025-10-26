@@ -1475,9 +1475,6 @@
                                         <c:when test="${not empty sessionScope.user.fullName}">
                                             ${sessionScope.user.fullName}
                                         </c:when>
-                                        <c:otherwise>
-                                            Nguyễn Văn A
-                                        </c:otherwise>
                                     </c:choose>
                                 </h2>
                                 <div style="color: #6b7280; font-size: 16px;">
@@ -1503,11 +1500,12 @@
                                                     <i class="fas fa-bolt"></i>
                                                     Monthly Free kWh:
                                                 </span>
-                                                <span class="tooltip-value">
-                                                    ${sessionScope.activeSubscription.monthlyFreeKWH} kWh
+                                                <span class="tooltip-value" >
+                                                    <fmt:setLocale value="vi_VN" />
+                                                    <fmt:formatNumber value="${sessionScope.activeSubscription.monthlyFreeKWH}" pattern="###,##0.00" /> kWh
                                                 </span>
                                             </div>
-
+ 
                                             <!-- Used Free kWh -->
                                             <c:set var="usedKwh" value="${sessionScope.activeSubscription.usedFreeKWH}" />
                                             <c:set var="totalKwh" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />

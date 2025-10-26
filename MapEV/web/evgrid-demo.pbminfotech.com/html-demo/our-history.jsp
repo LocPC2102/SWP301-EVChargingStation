@@ -1,7 +1,8 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!doctype html>
 <html class="no-js" lang="en">
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/our-history.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:02 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/our-history.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:02 GMT -->
 
     <head>
         <meta charset="utf-8">
@@ -220,50 +221,50 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li class="active"><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
-                                                            <li><a href="faq.html">Faq</a></li>
+                                                            <li class="active"><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="our-plans.jsp">Our Plans</a></li>
+                                                            <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="services.html">Services</a>
+                                                        <a href="services.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.html">Services</a></li>
-                                                            <li><a href="service-details.html">Service Detail</a></li>
+                                                            <li><a href="services.jsp">Services</a></li>
+                                                            <li><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                         <ul>
                                                             <li class="">
-                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                             </li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
                                                             <li class="dropdown">
                                                                 <a href="#">Vietnam blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                         </ul>
                                                     </li>
-                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -586,11 +587,11 @@
                                                                          alt="">
                                                                 </div>
                                                             </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
+                                                            <a class="pbmit-link" href="blog-single-details.jsp"></a>
                                                         </div>
                                                         <div class="pbmit-content-wrapper">
                                                             <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">How to Avoid EV Charger
+                                                                <a href="blog-single-details.jsp">How to Avoid EV Charger
                                                                     High Temperatures</a>
                                                             </h3>
                                                             <div class="pbmit-date-wraper d-flex align-items-center">
@@ -625,11 +626,11 @@
                                                                          alt="">
                                                                 </div>
                                                             </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
+                                                            <a class="pbmit-link" href="blog-single-details.jsp"></a>
                                                         </div>
                                                         <div class="pbmit-content-wrapper">
                                                             <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">Top EV Charging Station
+                                                                <a href="blog-single-details.jsp">Top EV Charging Station
                                                                     Companies in 2024</a>
                                                             </h3>
                                                             <div class="pbmit-date-wraper d-flex align-items-center">
@@ -664,11 +665,11 @@
                                                                          alt="">
                                                                 </div>
                                                             </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
+                                                            <a class="pbmit-link" href="blog-single-details.jsp"></a>
                                                         </div>
                                                         <div class="pbmit-content-wrapper">
                                                             <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">Electric Vehicle
+                                                                <a href="blog-single-details.jsp">Electric Vehicle
                                                                     Charging: Solutions & Strategies</a>
                                                             </h3>
                                                             <div class="pbmit-date-wraper d-flex align-items-center">
@@ -703,11 +704,11 @@
                                                                          alt="">
                                                                 </div>
                                                             </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
+                                                            <a class="pbmit-link" href="blog-single-details.jsp"></a>
                                                         </div>
                                                         <div class="pbmit-content-wrapper">
                                                             <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">Energy resources and
+                                                                <a href="blog-single-details.jsp">Energy resources and
                                                                     smart energy management</a>
                                                             </h3>
                                                             <div class="pbmit-date-wraper d-flex align-items-center">
@@ -742,11 +743,11 @@
                                                                          alt="">
                                                                 </div>
                                                             </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
+                                                            <a class="pbmit-link" href="blog-single-details.jsp"></a>
                                                         </div>
                                                         <div class="pbmit-content-wrapper">
                                                             <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">How impacts EV
+                                                                <a href="blog-single-details.jsp">How impacts EV
                                                                     Cybersecurity build your branded</a>
                                                             </h3>
                                                             <div class="pbmit-date-wraper d-flex align-items-center">
@@ -781,11 +782,11 @@
                                                                          alt="">
                                                                 </div>
                                                             </div>
-                                                            <a class="pbmit-link" href="blog-single-details.html"></a>
+                                                            <a class="pbmit-link" href="blog-single-details.jsp"></a>
                                                         </div>
                                                         <div class="pbmit-content-wrapper">
                                                             <h3 class="pbmit-post-title">
-                                                                <a href="blog-single-details.html">Vehicle Motor
+                                                                <a href="blog-single-details.jsp">Vehicle Motor
                                                                     Controllers: A Beginner’s Guide</a>
                                                             </h3>
                                                             <div class="pbmit-date-wraper d-flex align-items-center">
@@ -822,7 +823,7 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
+                fetch('footer.jsp?v=' + new Date().getTime()) 
                     .then(response => response.text())
                     .then(data => {
                         document.querySelector('.site-footer').innerHTML = data;
@@ -977,24 +978,24 @@
                                     switch (itemText) {
                                         case 'Xem thông tin tài khoản':
                                             console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
+                                            // window.location.href = 'account-info.jsp';
                                             break;
                                         case 'Hồ sơ driver':
                                             console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
+                                            // window.location.href = 'driver-profile.jsp';
                                             break;
                                         case 'Cài đặt':
                                             console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
+                                            // window.location.href = 'settings.jsp';
                                             break;
                                         case 'Trợ giúp':
                                             console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
+                                            // window.location.href = 'help.jsp';
                                             break;
                                         case 'Đăng xuất':
                                             console.log('Logout user');
                                             // Add logout logic here
-                                            // window.location.href = 'logout.html';
+                                            // window.location.href = 'logout.jsp';
                                             break;
                                     }
 
@@ -1008,6 +1009,6 @@
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/our-history.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:06 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/our-history.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:06 GMT -->
 
 </html>

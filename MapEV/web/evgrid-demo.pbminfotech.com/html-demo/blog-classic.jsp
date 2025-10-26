@@ -4,7 +4,7 @@
 <html class="no-js" lang="en">
 
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/blog-classic.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:40 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/blog-classic.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:40 GMT -->
 
     <head>
         <meta charset="utf-8">
@@ -229,51 +229,51 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="our-plans.jsp">Our Plans</a></li>
                                                     </li>
-                                                    <li><a href="faq.html">Faq</a></li>
+                                                    <li><a href="faq.jsp">Faq</a></li>
                                                 </ul>
                                                 </li>
                                                 <li class="dropdown">
-                                                    <a href="services.html">Services</a>
+                                                    <a href="services.jsp">Services</a>
                                                     <ul>
-                                                        <li><a href="services.html">Services</a></li>
-                                                        <li><a href="service-details.html">Service Detail</a></li>
+                                                        <li><a href="services.jsp">Services</a></li>
+                                                        <li><a href="service-details.jsp">Service Detail</a></li>
                                                     </ul>
                                                 </li>
                                                 <li class="dropdown">
-                                                    <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                    <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                     <ul>
                                                         <li class="">
-                                                            <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                            <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                         </li>
                                                     </ul>
                                                 </li>
                                                 <li class="dropdown active">
-                                                    <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                    <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                     <ul>
                                                         <li class="dropdown active">
                                                             <a href="#">Vietnam blogs</a>
                                                             <ul>
-                                                                <li><a href="blog-classic.html">Overview</a></li>
-                                                                <li><a href="blog-single-details.html">Detail</a>
+                                                                <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                <li><a href="blog-single-details.jsp">Detail</a>
                                                                 </li>
                                                             </ul>
                                                         </li>
                                                         <li class="dropdown">
                                                             <a href="#">World blogs</a>
                                                             <ul>
-                                                                <li><a href="blog-classic.html">Overview</a></li>
-                                                                <li><a href="blog-single-details.html">Detail</a>
+                                                                <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                <li><a href="blog-single-details.jsp">Detail</a>
                                                                 </li>
                                                             </ul>
                                                         </li>
                                                     </ul>
                                                 </li>
-                                                <li><a href="contact-us.html">Contact Us</a></li>
+                                                <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -390,7 +390,7 @@
                                     <article class="post blog-classic">
                                         <div class="pbmit-featured-img-wrapper">
                                             <div class="pbmit-featured-wrapper">
-                                                <a href="blog-single-details.html">
+                                                <a href="blog-single-details.jsp">
                                                     <img src="images/blog/blog-img-01c.webp" class="img-fluid" alt="">
                                                 </a>
                                             </div>
@@ -398,11 +398,11 @@
                                         <div class="pbmit-blog-classic-inner">
                                             <div class="pbmit-blog-meta pbmit-blog-meta-top">
                                                 <span class="pbmit-meta pbmit-meta-cat">
-                                                    <a href="blog-single-details.html" rel="category tag">Charging</a>
+                                                    <a href="blog-single-details.jsp" rel="category tag">Charging</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-date">
                                                     <i class="pbmit-base-icon-calendar-2"></i>
-                                                    <a href="blog-single-details.html" rel="bookmark">
+                                                    <a href="blog-single-details.jsp" rel="bookmark">
                                                         <time class="entry-date published"
                                                               datetime="2023-08-29T09:05:54+00:00">July 6, 2024</time>
                                                         <time class="updated pbmit-hide"
@@ -412,14 +412,14 @@
                                                 <span class="pbmit-meta pbmit-meta-author">
                                                     <i class="pbmit-base-icon-user-4"></i>by
                                                     <a class="pbmit-author-link"
-                                                       href="blog-single-details.html">evgridpbm</a>
+                                                       href="blog-single-details.jsp">evgridpbm</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-comments pbmit-comment-bigger-than-zero">
                                                     <i class="pbmit-base-icon-chat-3"></i>3 Comments
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">How to Avoid EV Charger High
+                                                <a href="blog-single-details.jsp">How to Avoid EV Charger High
                                                     Temperatures</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
@@ -428,7 +428,7 @@
                                                         in gas-powered car, filling up at one of the hundreds of thousands
                                                         of gas stations as the gauge creepsâ¦</p>
                                                 </div>
-                                                <a class="pbmit-btn " href="blog-single-details.html">
+                                                <a class="pbmit-btn " href="blog-single-details.jsp">
                                                     <span class="pbmit-button-text">Read More</span>
                                                     <span class="pbmit-button-icon-wrapper">
                                                         <span class="pbmit-button-icon">
@@ -442,7 +442,7 @@
                                     <article class="post blog-classic">
                                         <div class="pbmit-featured-img-wrapper">
                                             <div class="pbmit-featured-wrapper">
-                                                <a href="blog-single-details.html">
+                                                <a href="blog-single-details.jsp">
                                                     <img src="images/blog/blog-img-02c.webp" class="img-fluid" alt="">
                                                 </a>
                                             </div>
@@ -450,11 +450,11 @@
                                         <div class="pbmit-blog-classic-inner">
                                             <div class="pbmit-blog-meta pbmit-blog-meta-top">
                                                 <span class="pbmit-meta pbmit-meta-cat">
-                                                    <a href="blog-single-details.html" rel="category tag">Corporate</a>
+                                                    <a href="blog-single-details.jsp" rel="category tag">Corporate</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-date">
                                                     <i class="pbmit-base-icon-calendar-2"></i>
-                                                    <a href="blog-single-details.html" rel="bookmark">
+                                                    <a href="blog-single-details.jsp" rel="bookmark">
                                                         <time class="entry-date published"
                                                               datetime="2023-08-29T09:05:54+00:00">July 6, 2024</time>
                                                         <time class="updated pbmit-hide"
@@ -464,14 +464,14 @@
                                                 <span class="pbmit-meta pbmit-meta-author">
                                                     <i class="pbmit-base-icon-user-4"></i>by
                                                     <a class="pbmit-author-link"
-                                                       href="blog-single-details.html">evgridpbm</a>
+                                                       href="blog-single-details.jsp">evgridpbm</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-comments pbmit-comment-bigger-than-zero">
                                                     <i class="pbmit-base-icon-chat-3"></i>3 Comments
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">Top EV Charging Station Companies in
+                                                <a href="blog-single-details.jsp">Top EV Charging Station Companies in
                                                     2024</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
@@ -480,7 +480,7 @@
                                                         in gas-powered car, filling up at one of the hundreds of thousands
                                                         of gas stations as the gauge creepsâ¦</p>
                                                 </div>
-                                                <a class="pbmit-btn " href="blog-single-details.html">
+                                                <a class="pbmit-btn " href="blog-single-details.jsp">
                                                     <span class="pbmit-button-text">Read More</span>
                                                     <span class="pbmit-button-icon-wrapper">
                                                         <span class="pbmit-button-icon">
@@ -494,7 +494,7 @@
                                     <article class="post blog-classic">
                                         <div class="pbmit-featured-img-wrapper">
                                             <div class="pbmit-featured-wrapper">
-                                                <a href="blog-single-details.html">
+                                                <a href="blog-single-details.jsp">
                                                     <img src="images/blog/blog-img-03c.webp" class="img-fluid" alt="">
                                                 </a>
                                             </div>
@@ -502,11 +502,11 @@
                                         <div class="pbmit-blog-classic-inner">
                                             <div class="pbmit-blog-meta pbmit-blog-meta-top">
                                                 <span class="pbmit-meta pbmit-meta-cat">
-                                                    <a href="blog-single-details.html" rel="category tag">Eco Fuel</a>
+                                                    <a href="blog-single-details.jsp" rel="category tag">Eco Fuel</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-date">
                                                     <i class="pbmit-base-icon-calendar-2"></i>
-                                                    <a href="blog-single-details.html" rel="bookmark">
+                                                    <a href="blog-single-details.jsp" rel="bookmark">
                                                         <time class="entry-date published"
                                                               datetime="2023-08-29T09:05:54+00:00">July 6, 2024</time>
                                                         <time class="updated pbmit-hide"
@@ -516,14 +516,14 @@
                                                 <span class="pbmit-meta pbmit-meta-author">
                                                     <i class="pbmit-base-icon-user-4"></i>by
                                                     <a class="pbmit-author-link"
-                                                       href="blog-single-details.html">evgridpbm</a>
+                                                       href="blog-single-details.jsp">evgridpbm</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-comments pbmit-comment-bigger-than-zero">
                                                     <i class="pbmit-base-icon-chat-3"></i>3 Comments
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">Electric Vehicle Charging: Solutions &
+                                                <a href="blog-single-details.jsp">Electric Vehicle Charging: Solutions &
                                                     Strategies</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
@@ -532,7 +532,7 @@
                                                         in gas-powered car, filling up at one of the hundreds of thousands
                                                         of gas stations as the gauge creepsâ¦</p>
                                                 </div>
-                                                <a class="pbmit-btn " href="blog-single-details.html">
+                                                <a class="pbmit-btn " href="blog-single-details.jsp">
                                                     <span class="pbmit-button-text">Read More</span>
                                                     <span class="pbmit-button-icon-wrapper">
                                                         <span class="pbmit-button-icon">
@@ -546,7 +546,7 @@
                                     <article class="post blog-classic">
                                         <div class="pbmit-featured-img-wrapper">
                                             <div class="pbmit-featured-wrapper">
-                                                <a href="blog-single-details.html">
+                                                <a href="blog-single-details.jsp">
                                                     <img src="images/blog/blog-img-04c.webp" class="img-fluid" alt="">
                                                 </a>
                                             </div>
@@ -554,11 +554,11 @@
                                         <div class="pbmit-blog-classic-inner">
                                             <div class="pbmit-blog-meta pbmit-blog-meta-top">
                                                 <span class="pbmit-meta pbmit-meta-cat">
-                                                    <a href="blog-single-details.html" rel="category tag">Electric</a>
+                                                    <a href="blog-single-details.jsp" rel="category tag">Electric</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-date">
                                                     <i class="pbmit-base-icon-calendar-2"></i>
-                                                    <a href="blog-single-details.html" rel="bookmark">
+                                                    <a href="blog-single-details.jsp" rel="bookmark">
                                                         <time class="entry-date published"
                                                               datetime="2023-08-29T09:05:54+00:00">July 1, 2024</time>
                                                         <time class="updated pbmit-hide"
@@ -568,14 +568,14 @@
                                                 <span class="pbmit-meta pbmit-meta-author">
                                                     <i class="pbmit-base-icon-user-4"></i>by
                                                     <a class="pbmit-author-link"
-                                                       href="blog-single-details.html">evgridpbm</a>
+                                                       href="blog-single-details.jsp">evgridpbm</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-comments pbmit-comment-bigger-than-zero">
                                                     <i class="pbmit-base-icon-chat-3"></i>3 Comments
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">Energy resources and smart energy
+                                                <a href="blog-single-details.jsp">Energy resources and smart energy
                                                     management</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
@@ -584,7 +584,7 @@
                                                         in gas-powered car, filling up at one of the hundreds of thousands
                                                         of gas stations as the gauge creepsâ¦</p>
                                                 </div>
-                                                <a class="pbmit-btn " href="blog-single-details.html">
+                                                <a class="pbmit-btn " href="blog-single-details.jsp">
                                                     <span class="pbmit-button-text">Read More</span>
                                                     <span class="pbmit-button-icon-wrapper">
                                                         <span class="pbmit-button-icon">
@@ -598,7 +598,7 @@
                                     <article class="post blog-classic">
                                         <div class="pbmit-featured-img-wrapper">
                                             <div class="pbmit-featured-wrapper">
-                                                <a href="blog-single-details.html">
+                                                <a href="blog-single-details.jsp">
                                                     <img src="images/blog/blog-img-05c.webp" class="img-fluid" alt="">
                                                 </a>
                                             </div>
@@ -606,11 +606,11 @@
                                         <div class="pbmit-blog-classic-inner">
                                             <div class="pbmit-blog-meta pbmit-blog-meta-top">
                                                 <span class="pbmit-meta pbmit-meta-cat">
-                                                    <a href="blog-single-details.html" rel="category tag">EV Cars</a>
+                                                    <a href="blog-single-details.jsp" rel="category tag">EV Cars</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-date">
                                                     <i class="pbmit-base-icon-calendar-2"></i>
-                                                    <a href="blog-single-details.html" rel="bookmark">
+                                                    <a href="blog-single-details.jsp" rel="bookmark">
                                                         <time class="entry-date published"
                                                               datetime="2023-08-29T09:05:54+00:00">July 1, 2024</time>
                                                         <time class="updated pbmit-hide"
@@ -620,14 +620,14 @@
                                                 <span class="pbmit-meta pbmit-meta-author">
                                                     <i class="pbmit-base-icon-user-4"></i>by
                                                     <a class="pbmit-author-link"
-                                                       href="blog-single-details.html">evgridpbm</a>
+                                                       href="blog-single-details.jsp">evgridpbm</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-comments pbmit-comment-bigger-than-zero">
                                                     <i class="pbmit-base-icon-chat-3"></i>3 Comments
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">Electric Vehicle Charging: Solutions &
+                                                <a href="blog-single-details.jsp">Electric Vehicle Charging: Solutions &
                                                     Strategies</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
@@ -636,7 +636,7 @@
                                                         in gas-powered car, filling up at one of the hundreds of thousands
                                                         of gas stations as the gauge creepsâ¦</p>
                                                 </div>
-                                                <a class="pbmit-btn" href="blog-single-details.html">
+                                                <a class="pbmit-btn" href="blog-single-details.jsp">
                                                     <span class="pbmit-button-text">Read More</span>
                                                     <span class="pbmit-button-icon-wrapper">
                                                         <span class="pbmit-button-icon">
@@ -650,7 +650,7 @@
                                     <article class="post blog-classic">
                                         <div class="pbmit-featured-img-wrapper">
                                             <div class="pbmit-featured-wrapper">
-                                                <a href="blog-single-details.html">
+                                                <a href="blog-single-details.jsp">
                                                     <img src="images/blog/blog-img-06c.jpg" class="img-fluid" alt="">
                                                 </a>
                                             </div>
@@ -658,11 +658,11 @@
                                         <div class="pbmit-blog-classic-inner">
                                             <div class="pbmit-blog-meta pbmit-blog-meta-top">
                                                 <span class="pbmit-meta pbmit-meta-cat">
-                                                    <a href="blog-single-details.html" rel="category tag">Ev Station</a>
+                                                    <a href="blog-single-details.jsp" rel="category tag">Ev Station</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-date">
                                                     <i class="pbmit-base-icon-calendar-2"></i>
-                                                    <a href="blog-single-details.html" rel="bookmark">
+                                                    <a href="blog-single-details.jsp" rel="bookmark">
                                                         <time class="entry-date published"
                                                               datetime="2023-08-29T09:05:54+00:00">July 1, 2024</time>
                                                         <time class="updated pbmit-hide"
@@ -671,14 +671,14 @@
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-author">
                                                     <i class="pbmit-base-icon-user-4"></i>by
-                                                    <a class="pbmit-author-link" href="blog-single-details.html">admin</a>
+                                                    <a class="pbmit-author-link" href="blog-single-details.jsp">admin</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-comments pbmit-comment-bigger-than-zero">
                                                     <i class="pbmit-base-icon-chat-3"></i>3 Comments
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">Vehicle Motor Controllers: A Beginnerâs
+                                                <a href="blog-single-details.jsp">Vehicle Motor Controllers: A Beginnerâs
                                                     Guide</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
@@ -687,7 +687,7 @@
                                                         in gas-powered car, filling up at one of the hundreds of thousands
                                                         of gas stations as the gauge creepsâ¦</p>
                                                 </div>
-                                                <a class="pbmit-btn " href="blog-single-details.html">
+                                                <a class="pbmit-btn " href="blog-single-details.jsp">
                                                     <span class="pbmit-button-text">Read More</span>
                                                     <span class="pbmit-button-icon-wrapper">
                                                         <span class="pbmit-button-icon">
@@ -701,7 +701,7 @@
                                     <article class="post blog-classic">
                                         <div class="pbmit-featured-img-wrapper">
                                             <div class="pbmit-featured-wrapper">
-                                                <a href="blog-single-details.html">
+                                                <a href="blog-single-details.jsp">
                                                     <img src="images/blog/blog-img-07c.webp" class="img-fluid" alt="">
                                                 </a>
                                             </div>
@@ -709,11 +709,11 @@
                                         <div class="pbmit-blog-classic-inner">
                                             <div class="pbmit-blog-meta pbmit-blog-meta-top">
                                                 <span class="pbmit-meta pbmit-meta-cat">
-                                                    <a href="blog-single-details.html" rel="category tag">Solar Energy</a>
+                                                    <a href="blog-single-details.jsp" rel="category tag">Solar Energy</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-date">
                                                     <i class="pbmit-base-icon-calendar-2"></i>
-                                                    <a href="blog-single-details.html" rel="bookmark">
+                                                    <a href="blog-single-details.jsp" rel="bookmark">
                                                         <time class="entry-date published"
                                                               datetime="2023-08-29T09:05:54+00:00">July 1, 2024</time>
                                                         <time class="updated pbmit-hide"
@@ -722,14 +722,14 @@
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-author">
                                                     <i class="pbmit-base-icon-user-4"></i>by
-                                                    <a class="pbmit-author-link" href="blog-single-details.html">admin</a>
+                                                    <a class="pbmit-author-link" href="blog-single-details.jsp">admin</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-comments pbmit-comment-bigger-than-zero">
                                                     <i class="pbmit-base-icon-chat-3"></i>3 Comments
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">Smart Strategies: Shifting & Grid
+                                                <a href="blog-single-details.jsp">Smart Strategies: Shifting & Grid
                                                     Optimization</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
@@ -738,7 +738,7 @@
                                                         in gas-powered car, filling up at one of the hundreds of thousands
                                                         of gas stations as the gauge creepsâ¦</p>
                                                 </div>
-                                                <a class="pbmit-btn " href="blog-single-details.html">
+                                                <a class="pbmit-btn " href="blog-single-details.jsp">
                                                     <span class="pbmit-button-text">Read More</span>
                                                     <span class="pbmit-button-icon-wrapper">
                                                         <span class="pbmit-button-icon">
@@ -752,7 +752,7 @@
                                     <article class="post blog-classic">
                                         <div class="pbmit-featured-img-wrapper">
                                             <div class="pbmit-featured-wrapper">
-                                                <a href="blog-single-details.html">
+                                                <a href="blog-single-details.jsp">
                                                     <img src="images/blog/blog-img-08c.jpg" class="img-fluid" alt="">
                                                 </a>
                                             </div>
@@ -760,11 +760,11 @@
                                         <div class="pbmit-blog-classic-inner">
                                             <div class="pbmit-blog-meta pbmit-blog-meta-top">
                                                 <span class="pbmit-meta pbmit-meta-cat">
-                                                    <a href="blog-single-details.html" rel="category tag">Corporate</a>
+                                                    <a href="blog-single-details.jsp" rel="category tag">Corporate</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-date">
                                                     <i class="pbmit-base-icon-calendar-2"></i>
-                                                    <a href="blog-single-details.html" rel="bookmark">
+                                                    <a href="blog-single-details.jsp" rel="bookmark">
                                                         <time class="entry-date published"
                                                               datetime="2023-08-29T09:05:54+00:00">July 1, 2024</time>
                                                         <time class="updated pbmit-hide"
@@ -773,14 +773,14 @@
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-author">
                                                     <i class="pbmit-base-icon-user-4"></i>by
-                                                    <a class="pbmit-author-link" href="blog-single-details.html">admin</a>
+                                                    <a class="pbmit-author-link" href="blog-single-details.jsp">admin</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-comments pbmit-comment-bigger-than-zero">
                                                     <i class="pbmit-base-icon-chat-3"></i>3 Comments
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">Trends in EV Charging Infrastructure:
+                                                <a href="blog-single-details.jsp">Trends in EV Charging Infrastructure:
                                                     Global Outlook</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
@@ -789,7 +789,7 @@
                                                         in gas-powered car, filling up at one of the hundreds of thousands
                                                         of gas stations as the gauge creepsâ¦</p>
                                                 </div>
-                                                <a class="pbmit-btn" href="blog-single-details.html">
+                                                <a class="pbmit-btn" href="blog-single-details.jsp">
                                                     <span class="pbmit-button-text">Read More</span>
                                                     <span class="pbmit-button-icon-wrapper">
                                                         <span class="pbmit-button-icon">
@@ -803,7 +803,7 @@
                                     <article class="post blog-classic">
                                         <div class="pbmit-featured-img-wrapper">
                                             <div class="pbmit-featured-wrapper">
-                                                <a href="blog-single-details.html">
+                                                <a href="blog-single-details.jsp">
                                                     <img src="images/blog/blog-img-09c.jpg" class="img-fluid" alt="">
                                                 </a>
                                             </div>
@@ -811,11 +811,11 @@
                                         <div class="pbmit-blog-classic-inner">
                                             <div class="pbmit-blog-meta pbmit-blog-meta-top">
                                                 <span class="pbmit-meta pbmit-meta-cat">
-                                                    <a href="blog-single-details.html" rel="category tag">Electric</a>
+                                                    <a href="blog-single-details.jsp" rel="category tag">Electric</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-date">
                                                     <i class="pbmit-base-icon-calendar-2"></i>
-                                                    <a href="blog-single-details.html" rel="bookmark">
+                                                    <a href="blog-single-details.jsp" rel="bookmark">
                                                         <time class="entry-date published"
                                                               datetime="2023-08-29T09:05:54+00:00">July 1, 2024</time>
                                                         <time class="updated pbmit-hide"
@@ -824,14 +824,14 @@
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-author">
                                                     <i class="pbmit-base-icon-user-4"></i>by
-                                                    <a class="pbmit-author-link" href="blog-single-details.html">admin</a>
+                                                    <a class="pbmit-author-link" href="blog-single-details.jsp">admin</a>
                                                 </span>
                                                 <span class="pbmit-meta pbmit-meta-comments pbmit-comment-bigger-than-zero">
                                                     <i class="pbmit-base-icon-chat-3"></i>3 Comments
                                                 </span>
                                             </div>
                                             <h3 class="pbmit-post-title">
-                                                <a href="blog-single-details.html">Acquiring EV Charging Network Management
+                                                <a href="blog-single-details.jsp">Acquiring EV Charging Network Management
                                                     Technology</a>
                                             </h3>
                                             <div class="pbmit-entry-content">
@@ -840,7 +840,7 @@
                                                         in gas-powered car, filling up at one of the hundreds of thousands
                                                         of gas stations as the gauge creepsâ¦</p>
                                                 </div>
-                                                <a class="pbmit-btn " href="blog-single-details.html">
+                                                <a class="pbmit-btn " href="blog-single-details.jsp">
                                                     <span class="pbmit-button-text">Read More</span>
                                                     <span class="pbmit-button-icon-wrapper">
                                                         <span class="pbmit-button-icon">
@@ -867,43 +867,43 @@
                                         <ul>
                                             <li>
                                                 <span class="pbmit-cat-li">
-                                                    <a href="blog-classic.html">Charging</a>
+                                                    <a href="blog-classic.jsp">Charging</a>
                                                     <span class="pbmit-brackets">( 1 )</span>
                                                 </span>
                                             </li>
                                             <li>
                                                 <span class="pbmit-cat-li">
-                                                    <a href="blog-classic.html">Corporate</a>
+                                                    <a href="blog-classic.jsp">Corporate</a>
                                                     <span class="pbmit-brackets">( 2 )</span>
                                                 </span>
                                             </li>
                                             <li>
                                                 <span class="pbmit-cat-li">
-                                                    <a href="blog-classic.html">Eco Fuel</a>
+                                                    <a href="blog-classic.jsp">Eco Fuel</a>
                                                     <span class="pbmit-brackets">( 1 )</span>
                                                 </span>
                                             </li>
                                             <li>
                                                 <span class="pbmit-cat-li">
-                                                    <a href="blog-classic.html">Electric</a>
+                                                    <a href="blog-classic.jsp">Electric</a>
                                                     <span class="pbmit-brackets">( 2 )</span>
                                                 </span>
                                             </li>
                                             <li>
                                                 <span class="pbmit-cat-li">
-                                                    <a href="blog-classic.html">EV Cars</a>
+                                                    <a href="blog-classic.jsp">EV Cars</a>
                                                     <span class="pbmit-brackets">( 1 )</span>
                                                 </span>
                                             </li>
                                             <li>
                                                 <span class="pbmit-cat-li">
-                                                    <a href="blog-classic.html">Ev Station</a>
+                                                    <a href="blog-classic.jsp">Ev Station</a>
                                                     <span class="pbmit-brackets">( 1 )</span>
                                                 </span>
                                             </li>
                                             <li>
                                                 <span class="pbmit-cat-li">
-                                                    <a href="blog-classic.html">Solar Energy</a>
+                                                    <a href="blog-classic.jsp">Solar Energy</a>
                                                     <span class="pbmit-brackets">( 1 )</span>
                                                 </span>
                                             </li>
@@ -913,44 +913,44 @@
                                         <h2 class="widget-title">Recent Post </h2>
                                         <ul class="recent-post-list">
                                             <li class="recent-post-list-li">
-                                                <a class="recent-post-thum" href="blog-single-details.html">
+                                                <a class="recent-post-thum" href="blog-single-details.jsp">
                                                     <img src="images/recent-post/blog-img-01.webp" class="img-fluid" alt="">
                                                 </a>
                                                 <div class="pbmit-rpw-content">
                                                     <span class="pbmit-rpw-title">
-                                                        <a href="blog-single-details.html">How to Avoid EV Charger High
+                                                        <a href="blog-single-details.jsp">How to Avoid EV Charger High
                                                             Temperatures</a>
                                                     </span>
                                                     <span class="pbmit-rpw-date">
-                                                        <a href="blog-single-details.html">July 6, 2024</a>
+                                                        <a href="blog-single-details.jsp">July 6, 2024</a>
                                                     </span>
                                                 </div>
                                             </li>
                                             <li class="recent-post-list-li">
-                                                <a class="recent-post-thum" href="blog-single-details.html">
+                                                <a class="recent-post-thum" href="blog-single-details.jsp">
                                                     <img src="images/recent-post/blog-img-02.webp" class="img-fluid" alt="">
                                                 </a>
                                                 <div class="pbmit-rpw-content">
                                                     <span class="pbmit-rpw-title">
-                                                        <a href="blog-single-details.html">Top EV Charging Station Companies
+                                                        <a href="blog-single-details.jsp">Top EV Charging Station Companies
                                                             in 2024</a>
                                                     </span>
                                                     <span class="pbmit-rpw-date">
-                                                        <a href="blog-single-details.html">July 6, 2024</a>
+                                                        <a href="blog-single-details.jsp">July 6, 2024</a>
                                                     </span>
                                                 </div>
                                             </li>
                                             <li class="recent-post-list-li">
-                                                <a class="recent-post-thum" href="blog-single-details.html">
+                                                <a class="recent-post-thum" href="blog-single-details.jsp">
                                                     <img src="images/recent-post/blog-img-03.jpg" class="img-fluid" alt="">
                                                 </a>
                                                 <div class="pbmit-rpw-content">
                                                     <span class="pbmit-rpw-title">
-                                                        <a href="blog-single-details.html">Electric Vehicle Charging:
+                                                        <a href="blog-single-details.jsp">Electric Vehicle Charging:
                                                             Solutions & Strategies</a>
                                                     </span>
                                                     <span class="pbmit-rpw-date">
-                                                        <a href="blog-single-details.html">July 6, 2024</a>
+                                                        <a href="blog-single-details.jsp">July 6, 2024</a>
                                                     </span>
                                                 </div>
                                             </li>
@@ -959,13 +959,13 @@
                                     <aside class="widget widget-tag-cloud">
                                         <h3 class="widget-title">Tags</h3>
                                         <div class="tagcloud">
-                                            <a href="blog-classic.html" class="tag-cloud-link">Charging</a>
-                                            <a href="blog-classic.html" class="tag-cloud-link">Corporate</a>
-                                            <a href="blog-classic.html" class="tag-cloud-link">Eco Fuel</a>
-                                            <a href="blog-classic.html" class="tag-cloud-link">Electric</a>
-                                            <a href="blog-classic.html" class="tag-cloud-link">EV Cars</a>
-                                            <a href="blog-classic.html" class="tag-cloud-link">Ev Station</a>
-                                            <a href="blog-classic.html" class="tag-cloud-link">Solar Energy</a>
+                                            <a href="blog-classic.jsp" class="tag-cloud-link">Charging</a>
+                                            <a href="blog-classic.jsp" class="tag-cloud-link">Corporate</a>
+                                            <a href="blog-classic.jsp" class="tag-cloud-link">Eco Fuel</a>
+                                            <a href="blog-classic.jsp" class="tag-cloud-link">Electric</a>
+                                            <a href="blog-classic.jsp" class="tag-cloud-link">EV Cars</a>
+                                            <a href="blog-classic.jsp" class="tag-cloud-link">Ev Station</a>
+                                            <a href="blog-classic.jsp" class="tag-cloud-link">Solar Energy</a>
                                         </div>
                                     </aside>
                                     <aside class="widget pbmit-service-ad">
@@ -993,7 +993,7 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
+                fetch('footer.jsp?v=' + new Date().getTime()) 
                     .then(response => response.text())
                     .then(data => {
                         document.querySelector('.site-footer').innerHTML = data;
@@ -1141,7 +1141,7 @@
                             }
                         }
 
-                        // Route tag/category clicks to blog-classic.html?tag=
+                        // Route tag/category clicks to blog-classic.jsp?tag=
                         function wireToTag(selector) {
                             Array.prototype.forEach.call(document.querySelectorAll(selector), function (a) {
                                 a.addEventListener('click', function (e) {
@@ -1149,7 +1149,7 @@
                                     if (!label)
                                         return;
                                     e.preventDefault();
-                                    window.location.href = 'blog-classic.html?tag=' + encodeURIComponent(label);
+                                    window.location.href = 'blog-classic.jsp?tag=' + encodeURIComponent(label);
                                 });
                             });
                         }
@@ -1169,7 +1169,7 @@
                                 var val = (input.value || '').trim();
                                 if (!val)
                                     return;
-                                window.location.href = 'blog-classic.html?q=' + encodeURIComponent(val);
+                                window.location.href = 'blog-classic.jsp?q=' + encodeURIComponent(val);
                             });
                         }
 
@@ -1258,24 +1258,24 @@
                                     switch (itemText) {
                                         case 'Xem thÃ´ng tin tÃ i khoáº£n':
                                             console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
+                                            // window.location.href = 'account-info.jsp';
                                             break;
                                         case 'Há» sÆ¡ driver':
                                             console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
+                                            // window.location.href = 'driver-profile.jsp';
                                             break;
                                         case 'CÃ i Äáº·t':
                                             console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
+                                            // window.location.href = 'settings.jsp';
                                             break;
                                         case 'Trá»£ giÃºp':
                                             console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
+                                            // window.location.href = 'help.jsp';
                                             break;
                                         case 'ÄÄng xuáº¥t':
                                             console.log('Logout user');
                                             // Add logout logic here
-                                            // window.location.href = 'logout.html';
+                                            // window.location.href = 'logout.jsp';
                                             break;
                                     }
 
@@ -1289,6 +1289,6 @@
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/blog-classic.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:48 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/blog-classic.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:48 GMT -->
 
 </html>

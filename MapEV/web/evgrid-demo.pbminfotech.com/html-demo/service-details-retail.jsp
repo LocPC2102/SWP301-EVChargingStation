@@ -1,7 +1,8 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!doctype html>
 <html class="no-js" lang="en">
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
 
     <head>
         <meta charset="utf-8">
@@ -13,7 +14,7 @@
         <!-- Favicon -->
         <link rel="shortcut icon" type="image/x-icon" href="images/fevicon.png">
         <!-- CSS
-         ============================================ -->
+             ============================================ -->
         <!-- Bootstrap CSS -->
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <!-- Fontawesome -->
@@ -38,6 +39,7 @@
         <link rel="stylesheet" href="css/style.css">
         <!-- Responsive CSS -->
         <link rel="stylesheet" href="css/responsive.css">
+        
         <!-- Custom Avatar Dropdown CSS -->
         <style>
             .pbmit-header-avatar-dropdown {
@@ -200,7 +202,7 @@
                                 <div class="site-navigation">
                                     <nav class="main-menu navbar-expand-xl navbar-light">
                                         <div class="navbar-header">
-                                            <!-- Toggle Button --> 
+                                            <!-- Toggle Button -->
                                             <button class="navbar-toggler" type="button">
                                                 <i class="pbmit-base-icon-menu-1"></i>
                                             </button>
@@ -209,9 +211,12 @@
                                         <div class="collapse navbar-collapse clearfix show" id="pbmit-menu">
                                             <div class="pbmit-menu-wrap">
                                                 <span class="closepanel">
-                                                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="20.163" height="20.163" viewBox="0 0 26.163 26.163">
-                                                    <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
-                                                    <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
+                                                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg"
+                                                         width="20.163" height="20.163" viewBox="0 0 26.163 26.163">
+                                                    <rect width="36" height="1" transform="translate(0.707) rotate(45)">
+                                                    </rect>
+                                                    <rect width="36" height="1"
+                                                          transform="translate(0 25.456) rotate(-45)"></rect>
                                                     </svg>
                                                 </span>
                                                 <ul class="navigation clearfix">
@@ -219,50 +224,51 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
-                                                            <li><a href="faq.html">Faq</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="our-plans.jsp">Our Plans</a></li>
+                                                            <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="services.html">Services</a>
+                                                        <a href="services.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.html">Services</a></li>
-                                                            <li class="active"><a href="service-details.html">Service Detail</a></li>
+                                                            <li><a href="services.jsp">Services</a></li>
+                                                            <li class="active"><a href="service-details.jsp">Service
+                                                                    Detail</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                         <ul>
                                                             <li class="">
-                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                             </li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
                                                             <li class="dropdown">
                                                                 <a href="#">Vietnam blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                         </ul>
                                                     </li>
-                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -316,20 +322,22 @@
                                     </div>
                                     <div class="pbmit-button-box-second">
                                         <a class="pbmit-btn " href="#">
-                                            <span class="pbmit-button-text">Find Station</span>	
+                                            <span class="pbmit-button-text">Find Station</span>
                                             <span class="pbmit-button-icon-wrapper">
                                                 <span class="pbmit-button-icon">
-                                                    <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
                                                 </span>
                                             </span>
                                         </a>
                                         <div class="pbmit-sticky-corner  pbmit-top-right-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill=""
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 16 16 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                         <div class="pbmit-sticky-corner pbmit-bottom-left-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
@@ -349,7 +357,7 @@
                         <div class="pbmit-title-bar-content-inner">
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
-                                    <h1 class="pbmit-tbar-title">Component Battery</h1>
+                                    <h1 class="pbmit-tbar-title">Retail & Hospitality</h1>
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">
@@ -361,12 +369,14 @@
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
                                     <span>
-                                        <a title="" href="services.html" class="home"><span>Services</span></a>
+                                        <a title=""
+                                           href="services.jsp"
+                                           class="home"><span>Services</span></a>
                                     </span>
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
-                                    <span><span class="post-root post post-post current-item">Component Battery</span></span>
+                                    <span><span class="post-root post post-post current-item">Retail & Hospitality</span></span>
                                 </div>
                             </div>
                         </div>
@@ -378,7 +388,7 @@
             <!-- Page Content -->
             <div class="page-content">
 
-                <!-- Service Details - Component Battery -->
+                <!-- Service Details - Retail & Hospitality -->
                 <section class="site-content service-details">
                     <div class="container">
                         <div class="row">
@@ -386,12 +396,17 @@
                                 <div class="pbmit-entry-content">
                                     <div class="pbmit-service_content">
                                         <div class="pbmit-heading animation-style2">
-                                            <h3 class="pbmit-title mb-3">Advanced Battery Components & Solutions</h3>
+                                            <h3 class="pbmit-title mb-3">Seamless Charging Solutions for Retail &
+                                                Hospitality</h3>
                                         </div>
                                         <p class="pbmit-firstletter">
-                                            Battery technology is the heart of every electric vehicle and charging station. High-quality
-                                            <span class="pbmit-global-color"> battery components</span> — from cells and modules to Battery Management Systems (BMS) and thermal controls —
-                                            determine safety, performance and lifespan. Our component solutions focus on reliability, efficiency and compliance with global standards.
+                                            For shopping centers, hotels, and restaurants, providing reliable EV charging is
+                                            more than a service—it’s a value-added experience.
+                                            By offering <span class="pbmit-global-color">EV charging stations</span> in
+                                            retail and hospitality venues, businesses can attract eco-conscious customers,
+                                            encourage longer visits, and demonstrate a strong commitment to sustainability.
+                                            Whether for guests staying overnight or shoppers stopping by,
+                                            convenient charging points make a real difference.
                                         </p>
 
                                         <div class="service-contant">
@@ -400,26 +415,29 @@
                                                     <div class="pbmit-ihbox-style-1">
                                                         <div class="pbmit-ihbox-headingicon">
                                                             <div class="pbmit-ihbox-icon">
-                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                                <div
+                                                                    class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
                                                                     <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
                                                                         <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
+                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-charging-station"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Battery Cells & Modules</h2>
-                                                                <div class="pbmit-heading-desc">High-density cells and modular packs engineered for energy, power and longevity.</div>
+                                                                <h2 class="pbmit-element-title">For Shopping Centers</h2>
+                                                                <div class="pbmit-heading-desc">Attract more customers by
+                                                                    providing accessible and fast EV charging stations.
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
-
                                                 <div class="col-md-4">
                                                     <div class="pbmit-ihbox-style-1">
                                                         <div class="pbmit-ihbox-headingicon">
                                                             <div class="pbmit-ihbox-icon">
-                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                                <div
+                                                                    class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
                                                                     <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
                                                                         <i
                                                                             class="pbmit-evgrid-icon pbmit-evgrid-icon-place"></i>
@@ -427,18 +445,19 @@
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Battery Management System (BMS)</h2>
-                                                                <div class="pbmit-heading-desc">Smart monitoring, cell balancing and protection to maximize safety and usable life.</div>
+                                                                <h2 class="pbmit-element-title">Hotels & Resorts</h2>
+                                                                <div class="pbmit-heading-desc">Enhance guest satisfaction
+                                                                    by offering overnight charging options on-site.</div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
-
                                                 <div class="col-md-4">
                                                     <div class="pbmit-ihbox-style-1">
                                                         <div class="pbmit-ihbox-headingicon">
                                                             <div class="pbmit-ihbox-icon">
-                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                                <div
+                                                                    class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
                                                                     <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
                                                                         <i
                                                                             class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
@@ -446,8 +465,9 @@
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Thermal Management</h2>
-                                                                <div class="pbmit-heading-desc">Active and passive cooling systems that protect cells under heavy load and extremes.</div>
+                                                                <h2 class="pbmit-element-title">Restaurants & Cafés</h2>
+                                                                <div class="pbmit-heading-desc">Encourage longer stays by
+                                                                    providing convenient charging during dining hours.</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -458,19 +478,30 @@
                                         <div class="service-wrap">
                                             <div class="row">
                                                 <div class="col-md-12 col-xl-6">
-                                                    <!-- giữ nguyên hình ảnh .service-single-img-first -->
                                                     <div class="service-single-img-first"></div>
                                                 </div>
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-wrapper">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Design, test and integrate battery systems</h3>
+                                                            <h3 class="pbmit-title">Delivering added value for your business
+                                                            </h3>
                                                         </div>
-                                                        <p>From cell selection to pack assembly and system integration, we provide end-to-end battery component services to meet performance and safety targets.</p>
+                                                        <p>EV charging points are more than infrastructure—they create
+                                                            loyalty and increase revenue opportunities in the retail and
+                                                            hospitality industry.</p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Cell chemistry & format selection</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Pack design, enclosure & safety features</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">BMS calibration and diagnostics</span></li>
+                                                            <li class="list-group-item">
+                                                                <span class="pbmit-icon-list-text">Boost customer
+                                                                    satisfaction and retention</span>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <span class="pbmit-icon-list-text">Support your
+                                                                    sustainability goals</span>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <span class="pbmit-icon-list-text">Encourage longer visits
+                                                                    and higher spending</span>
+                                                            </li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -482,99 +513,127 @@
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-detail-widget-wrap">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Testing, certification & lifecycle support</h3>
+                                                            <h3 class="pbmit-title">Hospitality-focused EV charging network
+                                                            </h3>
                                                         </div>
-                                                        <p>We ensure components are validated to international standards, with testing, certification and programs for warranty and lifecycle management.</p>
+                                                        <p>Our tailored charging solutions help shopping malls, hotels, and
+                                                            restaurants build customer loyalty while strengthening their
+                                                            eco-friendly image.</p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Environmental & safety testing</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Performance profiling & ageing tests</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Recycling & end-of-life planning</span></li>
+                                                            <li class="list-group-item">
+                                                                <span class="pbmit-icon-list-text">Customizable solutions
+                                                                    for your venue</span>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <span class="pbmit-icon-list-text">24/7 reliable
+                                                                    operation</span>
+                                                            </li>
+                                                            <li class="list-group-item">
+                                                                <span class="pbmit-icon-list-text">Integration with loyalty
+                                                                    programs</span>
+                                                            </li>
                                                         </ul>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-12 col-xl-6">
-                                                    <!-- giữ nguyên hình ảnh .service-single-img-second -->
                                                     <div class="service-single-img-second"></div>
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
 
-                                        <!-- FAQ Section -->
-                                        <div class="service-contants mt-5">
-                                            <div class="pbmit-heading animation-style2">
-                                                <h3 class="pbmit-title mb-3">Frequently Asked Questions</h3>
+                                    <!-- FAQ Section -->
+                                    <div class="service-contants mt-5">
+                                        <div class="pbmit-heading animation-style2">
+                                            <h3 class="pbmit-title mb-3">Frequently Asked Questions</h3>
+                                        </div>
+                                        <div class="accordion" id="accordionRetail">
+                                            <div class="accordion-item active">
+                                                <h2 class="accordion-header" id="headingR1">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                            data-bs-target="#collapseR1" aria-expanded="true"
+                                                            aria-controls="collapseR1">
+                                                        <span class="pbmit-accordion-title">
+                                                            Why should retail stores and hotels install EV charging
+                                                            stations?
+                                                        </span>
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseR1" class="accordion-collapse collapse show"
+                                                     aria-labelledby="headingR1" data-bs-parent="#accordionRetail">
+                                                    <div class="accordion-body">
+                                                        EV charging helps attract new customers, increase foot traffic, and
+                                                        improve the overall guest experience while aligning with green
+                                                        initiatives.
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <div class="accordion" id="accordionBattery">
-                                                <div class="accordion-item active">
-                                                    <h2 class="accordion-header" id="headingBat1">
-                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBat1" aria-expanded="true" aria-controls="collapseBat1">
-                                                            <span class="pbmit-accordion-title">What types of battery cells do you offer?</span>
-                                                        </button>
-                                                    </h2>
-                                                    <div id="collapseBat1" class="accordion-collapse collapse show" aria-labelledby="headingBat1" data-bs-parent="#accordionBattery">
-                                                        <div class="accordion-body">We support multiple chemistries and formats (e.g., cylindrical, prismatic, pouch) and advise on the best fit for power, energy and cost.</div>
+
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingR2">
+                                                    <button class="accordion-button collapsed" type="button"
+                                                            data-bs-toggle="collapse" data-bs-target="#collapseR2"
+                                                            aria-expanded="false" aria-controls="collapseR2">
+                                                        <span class="pbmit-accordion-title">
+                                                            Do EV chargers generate additional revenue for businesses?
+                                                        </span>
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseR2" class="accordion-collapse collapse"
+                                                     aria-labelledby="headingR2" data-bs-parent="#accordionRetail">
+                                                    <div class="accordion-body">
+                                                        Yes, customers often stay longer and spend more, creating new
+                                                        revenue streams and enhancing brand loyalty.
                                                     </div>
                                                 </div>
+                                            </div>
 
-                                                <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingBat2">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBat2" aria-expanded="false" aria-controls="collapseBat2">
-                                                            <span class="pbmit-accordion-title">How does the BMS protect the battery?</span>
-                                                        </button>
-                                                    </h2>
-                                                    <div id="collapseBat2" class="accordion-collapse collapse" aria-labelledby="headingBat2" data-bs-parent="#accordionBattery">
-                                                        <div class="accordion-body">BMS monitors cell voltages, temperatures and currents, balances cells and disconnects in unsafe conditions to prevent damage.</div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingBat3">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBat3" aria-expanded="false" aria-controls="collapseBat3">
-                                                            <span class="pbmit-accordion-title">Do you provide thermal management solutions?</span>
-                                                        </button>
-                                                    </h2>
-                                                    <div id="collapseBat3" class="accordion-collapse collapse" aria-labelledby="headingBat3" data-bs-parent="#accordionBattery">
-                                                        <div class="accordion-body">Yes — we design both liquid and air cooling strategies plus passive thermal materials depending on the application.</div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingBat4">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBat4" aria-expanded="false" aria-controls="collapseBat4">
-                                                            <span class="pbmit-accordion-title">What about recycling and end-of-life?</span>
-                                                        </button>
-                                                    </h2>
-                                                    <div id="collapseBat4" class="accordion-collapse collapse" aria-labelledby="headingBat4" data-bs-parent="#accordionBattery">
-                                                        <div class="accordion-body">We offer guidance and partnerships for battery reuse, remanufacture and recycling to minimize environmental impact.</div>
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingR3">
+                                                    <button class="accordion-button collapsed" type="button"
+                                                            data-bs-toggle="collapse" data-bs-target="#collapseR3"
+                                                            aria-expanded="false" aria-controls="collapseR3">
+                                                        <span class="pbmit-accordion-title">
+                                                            Can charging stations be branded for my business?
+                                                        </span>
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseR3" class="accordion-collapse collapse"
+                                                     aria-labelledby="headingR3" data-bs-parent="#accordionRetail">
+                                                    <div class="accordion-body">
+                                                        Absolutely! Charging stations can feature your logo and integrate
+                                                        with customer loyalty systems, reinforcing your brand identity.
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <!-- End FAQ Section -->
                                     </div>
+                                    <!-- End FAQ Section -->
                                 </div>
                             </div>
 
-                            <!-- Sidebar giữ nguyên nhưng đánh dấu Component Battery active -->
+                            <!-- Sidebar giữ nguyên -->
                             <div class="col-md-12 col-xl-3 service-right-col sidebar">
                                 <aside class="service-sidebar">
                                     <aside class="widget post-list">
                                         <h2 class="widget-title">Posts</h2>
                                         <div class="all-post-list">
-                                            <ul>
-                                                <li><a href="service-details.html"> Home Charging </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html"> Residential Premises</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.html"> Retail & Hospitality</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.html"> Commercial Area </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.html"> Public Stations </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html"> E-Commerce </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.html"> Ev Component</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.html"> Potential Buyers </a></li>
-                                                <li class="post-active"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.html"> Component Battery </a></li>
-                                            </ul>
+                                            <div class="all-post-list">
+                                                <ul>
+                                                    <li><a href="service-details.jsp"> Home Charging </a>
+                                                    </li>
+                                                    <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp"> Residential Premises</a></li>
+                                                    <li class="post-active"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp"> Retail & Hospitality</a></li>
+                                                    <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp"> Commercial Area </a></li>
+                                                    <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp"> Public Stations </a></li>
+                                                    <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp"> E-Commerce </a></li>
+                                                    <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp"> Ev Component</a></li>
+                                                    <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp"> Potential Buyers </a></li>
+                                                    <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp"> Component Battery </a></li>
+                                                </ul>
+                                            </div>
                                         </div>
                                     </aside>
-
                                     <aside class="widget pbmit-download-info">
                                         <h2 class="widget-title">Company profile</h2>
                                         <div class="textwidget">
@@ -585,12 +644,14 @@
                                                             <div class="pbmit-download-wrap">
                                                                 <i class="pbmit-base-icon-pdf"></i>
                                                                 <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">Battery Product Catalog</h3>
-                                                                    <span>Datasheet</span>
+                                                                    <h3 class="pbmit-download-title">Document of Business
+                                                                    </h3>
+                                                                    <span>Brochures</span>
                                                                 </div>
                                                             </div>
                                                             <span class="pbmit-download-item">
-                                                                <i class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
+                                                                <i
+                                                                    class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
                                                             </span>
                                                         </div>
                                                     </a>
@@ -601,12 +662,14 @@
                                                             <div class="pbmit-download-wrap">
                                                                 <i class="pbmit-base-icon-file"></i>
                                                                 <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">Technical Specifications</h3>
-                                                                    <span>Datasheet</span>
+                                                                    <h3 class="pbmit-download-title">Document of Business
+                                                                    </h3>
+                                                                    <span>Brochures</span>
                                                                 </div>
                                                             </div>
                                                             <span class="pbmit-download-item">
-                                                                <i class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
+                                                                <i
+                                                                    class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
                                                             </span>
                                                         </div>
                                                     </a>
@@ -614,11 +677,10 @@
                                             </div>
                                         </div>
                                     </aside>
-
                                     <aside class="widget pbmit-service-ad">
                                         <div class="textwidget">
                                             <div class="pbmit-service-ads">
-                                                <h3 class="pbmit-ads-title">Need Battery Components & Support?</h3>
+                                                <h3 class="pbmit-ads-title">Looking Vehicle charging Solution?</h3>
                                                 <div class="pbmit-ads-desc">
                                                     <a href="tel:+(123)-1234-567-8901">
                                                         <i class="pbmit-base-icon-telephone-call"></i>+(123) 1234-567-8901
@@ -627,13 +689,12 @@
                                             </div>
                                         </div>
                                     </aside>
-
                                 </aside>
                             </div>
                         </div>
                     </div>
                 </section>
-                <!-- Service Details End - Component Battery -->
+                <!-- Service Details End - Retail & Hospitality -->
 
 
             </div>
@@ -642,7 +703,7 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
+                fetch('footer.jsp?v=' + new Date().getTime()) 
                     .then(response => response.text())
                     .then(data => {
                         document.querySelector('.site-footer').innerHTML = data;
@@ -681,7 +742,7 @@
         <!-- Scroll To Top End -->
 
         <!-- JS
-        ============================================ -->
+            ============================================ -->
         <!-- jQuery JS -->
         <script src="js/jquery.min.js"></script>
         <!-- Popper JS -->
@@ -720,35 +781,37 @@
         <script src="js/scripts.js"></script>
 
         <script>(function () {
-                        function c() {
-                            var b = a.contentDocument || a.contentWindow.document; if (b) {
-                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094ca93aec4e66',t:'MTc1ODExOTQwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
-                                b.getElementsByTagName('head')[0].appendChild(d)
-                            }
+                function c() {
+                    var b = a.contentDocument || a.contentWindow.document;
+                    if (b) {
+                        var d = b.createElement('script');
+                        d.innerHTML = "window.__CF$cv$params={r:'98094ca93aec4e66',t:'MTc1ODExOTQwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                        b.getElementsByTagName('head')[0].appendChild(d)
+                    }
+                }
+                if (document.body) {
+                    var a = document.createElement('iframe');
+                    a.height = 1;
+                    a.width = 1;
+                    a.style.position = 'absolute';
+                    a.style.top = 0;
+                    a.style.left = 0;
+                    a.style.border = 'none';
+                    a.style.visibility = 'hidden';
+                    document.body.appendChild(a);
+                    if ('loading' !== document.readyState)
+                        c();
+                    else if (window.addEventListener)
+                        document.addEventListener('DOMContentLoaded', c);
+                    else {
+                        var e = document.onreadystatechange || function () { };
+                        document.onreadystatechange = function (b) {
+                            e(b);
+                            'loading' !== document.readyState && (document.onreadystatechange = e, c())
                         }
-                        if (document.body) {
-                            var a = document.createElement('iframe');
-                            a.height = 1;
-                            a.width = 1;
-                            a.style.position = 'absolute';
-                            a.style.top = 0;
-                            a.style.left = 0;
-                            a.style.border = 'none';
-                            a.style.visibility = 'hidden';
-                            document.body.appendChild(a);
-                            if ('loading' !== document.readyState)
-                                c();
-                            else if (window.addEventListener)
-                                document.addEventListener('DOMContentLoaded', c);
-                            else {
-                                var e = document.onreadystatechange || function () { };
-                                document.onreadystatechange = function (b) {
-                                    e(b);
-                                    'loading' !== document.readyState && (document.onreadystatechange = e, c())
-                                }
-                            }
-                        }
-                    })();</script>
+                    }
+                }
+            })();</script>
         <script defer
                 src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
                 integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
@@ -797,24 +860,24 @@
                                     switch (itemText) {
                                         case 'Xem thông tin tài khoản':
                                             console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
+                                            // window.location.href = 'account-info.jsp';
                                             break;
                                         case 'Hồ sơ driver':
                                             console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
+                                            // window.location.href = 'driver-profile.jsp';
                                             break;
                                         case 'Cài đặt':
                                             console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
+                                            // window.location.href = 'settings.jsp';
                                             break;
                                         case 'Trợ giúp':
                                             console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
+                                            // window.location.href = 'help.jsp';
                                             break;
                                         case 'Đăng xuất':
                                             console.log('Logout user');
                                             // Add logout logic here
-                                            // window.location.href = 'logout.html';
+                                            // window.location.href = 'logout.jsp';
                                             break;
                                     }
 
@@ -828,6 +891,6 @@
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
 
 </html>

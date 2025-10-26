@@ -312,6 +312,23 @@
     #topupAmount:focus {
         border-color: #10b981;
     }
+    
+    .verified-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background: #d1fae5;
+        color: #065f46;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        }
+        
+    .verified-badge i {
+        color: #10b981;
+         font-size: 14px;
+        }
 
     /* Responsive */
     @media (max-width: 1024px) {
@@ -341,6 +358,12 @@
         <p class="page-breadcrumb">Pages / ${pageTitle}</p>
         <div class="page-title-wrapper">
             <h1 class="page-title-main">${pageTitle}</h1>
+            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
+                <span class="verified-badge">
+                    <i class='bx bx-badge-check'></i>
+                    Verified Account
+                </span>
+            </c:if>
         </div>
     </div>
 
