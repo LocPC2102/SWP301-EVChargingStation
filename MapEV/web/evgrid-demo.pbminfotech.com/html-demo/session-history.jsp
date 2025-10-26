@@ -289,15 +289,15 @@
                 .main-content {
                     margin-left: 0;
                 }
-                
+
                 .stats-grid {
                     grid-template-columns: 1fr;
                 }
-                
+
                 .session-details {
                     grid-template-columns: 1fr;
                 }
-                
+
                 .filter-controls {
                     flex-direction: column;
                     align-items: stretch;
@@ -312,6 +312,7 @@
         </style>
     </head>
     <body>
+        <fmt:setLocale value="vi_VN" />
         <div class="app-container">
             <!-- Sidebar -->
             <c:set var="activePage" value="sessions" scope="request"/>
@@ -329,23 +330,23 @@
                         </div>
                         <form method="GET" action="ChargingSessionController" class="filter-controls">
                             <input type="hidden" name="action" value="history">
-                            
+
                             <div class="date-input-group">
                                 <label for="startDate">From Date</label>
                                 <input type="date" id="startDate" name="startDate" class="date-input" 
                                        value="${param.startDate}">
                             </div>
-                            
+
                             <div class="date-input-group">
                                 <label for="endDate">To Date</label>
                                 <input type="date" id="endDate" name="endDate" class="date-input" 
                                        value="${param.endDate}">
                             </div>
-                            
+
                             <button type="submit" class="filter-button">
                                 <i class='bx bx-search'></i> Filter
                             </button>
-                            
+
                             <button type="button" class="clear-filter" onclick="clearFilter()">
                                 <i class='bx bx-x'></i> Clear
                             </button>
@@ -380,9 +381,9 @@
                                     <c:when test="${not empty param.startDate and not empty param.endDate}">
                                         Charging Sessions 
                                         (<fmt:parseDate value="${param.startDate}" pattern="yyyy-MM-dd" var="startDateParsed"/>
-                                         <fmt:formatDate value="${startDateParsed}" pattern="dd/MM/yyyy"/> - 
-                                         <fmt:parseDate value="${param.endDate}" pattern="yyyy-MM-dd" var="endDateParsed"/>
-                                         <fmt:formatDate value="${endDateParsed}" pattern="dd/MM/yyyy"/>)
+                                        <fmt:formatDate value="${startDateParsed}" pattern="dd/MM/yyyy"/> - 
+                                        <fmt:parseDate value="${param.endDate}" pattern="yyyy-MM-dd" var="endDateParsed"/>
+                                        <fmt:formatDate value="${endDateParsed}" pattern="dd/MM/yyyy"/>)
                                     </c:when>
                                     <c:otherwise>
                                         All Charging Sessions
@@ -403,7 +404,7 @@
                                                 ${session.status == 'Completed' ? 'Completed' : 'Active'}
                                             </div>
                                         </div>
-                                        
+
                                         <div class="session-details">
                                             <div class="detail-item">
                                                 <i class='bx bx-car'></i>
@@ -428,7 +429,7 @@
                                             </div>
                                             <div class="detail-item">
                                                 <i class='bx bx-money'></i>
-                                                <span><fmt:formatNumber value="${session.totalCost}" pattern="#,##0" /> ₫</span>
+                                                <span><fmt:formatNumber value="${session.totalCost}" pattern="#,###" /> VND</span>
                                             </div>
                                             <div class="detail-item">
                                                 <i class='bx bx-hourglass'></i>
@@ -465,15 +466,15 @@
             }
 
             // Set default dates on page load
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 const startDateInput = document.getElementById('startDate');
                 const endDateInput = document.getElementById('endDate');
-                
+
                 // If no dates are set, set default to last 30 days
                 if (!startDateInput.value && !endDateInput.value) {
                     const today = new Date();
                     const thirtyDaysAgo = new Date(today.getTime() - (30 * 24 * 60 * 60 * 1000));
-                    
+
                     endDateInput.value = today.toISOString().split('T')[0];
                     startDateInput.value = thirtyDaysAgo.toISOString().split('T')[0];
                 }

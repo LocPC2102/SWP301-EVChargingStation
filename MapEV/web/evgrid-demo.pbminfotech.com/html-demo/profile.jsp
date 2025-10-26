@@ -1430,6 +1430,7 @@
         </style>
     </head>
     <body>
+        <fmt:setLocale value="vi_VN" />
         <!-- Toast Notification Container -->
         <div class="toast-container" id="toastContainer"></div>
 
@@ -1511,7 +1512,7 @@
                                                     <fmt:formatNumber value="${sessionScope.activeSubscription.monthlyFreeKWH}" pattern="###,##0.00" /> kWh
                                                 </span>
                                             </div>
- 
+
                                             <!-- Used Free kWh -->
                                             <c:set var="usedKwh" value="${sessionScope.activeSubscription.usedFreeKWH}" />
                                             <c:set var="totalKwh" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />
@@ -1837,7 +1838,17 @@
                                     <div class="info-block">
                                         <div class="info-text">
                                             <h4>CCCD Number: ${sessionScope.user.cccd}</h4>
-                                            <p>Your identity has not been verified.</p>
+                                            <c:choose>
+                                                <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'active'}">
+                                                    <p>Your identity has been verified.</p>
+                                                </c:when>
+                                                <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'pending'}">
+                                                    <p>Your identity has not been verified.</p>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <p>Status unknown. Please contact support.</p>
+                                                </c:otherwise>
+                                            </c:choose>
                                         </div>
                                         <div class="image-gallery">
                                             <c:if test="${sessionScope.user.cccdFront != null}">

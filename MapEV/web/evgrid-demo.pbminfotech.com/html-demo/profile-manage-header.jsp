@@ -367,28 +367,28 @@
         }
     }
 </style>
-
+<fmt:setLocale value="vi_VN" />
 <!-- Header -->
 <div class="page-header-top">
     <div class="page-header-left">
         <p class="page-breadcrumb">Pages / ${pageTitle}</p>
-      <div class="page-title-wrapper">
-    <h1 class="page-title-main">${pageTitle}</h1>
-    <c:choose>
-        <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'active'}">
-            <span class="verified-badge">
-                <i class='bx bx-badge-check'></i>
-                Verify Account
-            </span>
-        </c:when>
-        <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'pending'}">
-            <span class="pending-badge">
-                <i class='bx bx-time-five'></i>
-                Pending Verification
-            </span>
-        </c:when>
-    </c:choose>
-</div>
+        <div class="page-title-wrapper">
+            <h1 class="page-title-main">${pageTitle}</h1>
+            <c:choose>
+                <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'active'}">
+                    <span class="verified-badge">
+                        <i class='bx bx-badge-check'></i>
+                        Verify Account
+                    </span>
+                </c:when>
+                <c:when test="${fn:toLowerCase(sessionScope.user.status) == 'pending'}">
+                    <span class="pending-badge">
+                        <i class='bx bx-time-five'></i>
+                        Pending Verification
+                    </span>
+                </c:when>
+            </c:choose>
+        </div>
     </div>
 
 
@@ -401,7 +401,7 @@
         <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
             <i class='bx bx-wallet'></i>
             <span>
-                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### VND"/>
+                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
             </span>
         </div>
         <div class="user-menu">
@@ -458,7 +458,7 @@
                         Current Balance
                     </label>
                     <div style="padding: 12px 16px; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 700; color: #10b981;">
-                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### VND"/>
+                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
                     </div>
                 </div>
 
@@ -471,11 +471,11 @@
                            name="amount"
                            min="10000"
                            step="1000"
-                           placeholder="Enter amount (minimum 10,000 ₫)"
+                           placeholder="Enter amount (minimum 10.000 VND)"
                            required
                            style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;">
                     <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">
-                        Minimum amount: 10,000 ₫
+                        Minimum amount: 10,000 VND
                     </small>
                 </div>
 
@@ -484,12 +484,12 @@
                         Quick Select
                     </label>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1,000,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2,000,000 ₫</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1.000.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2.000.000 VND</button>
                     </div>
                 </div>
 
