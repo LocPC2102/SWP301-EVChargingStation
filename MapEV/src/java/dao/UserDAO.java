@@ -561,8 +561,8 @@ public class UserDAO {
         // Update CCCD and set status if changed
         String sql;
         if (cccdChanged) {
-            sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, Status = 'PENDING', UpdatedAt = GETDATE() WHERE UserId = ?";
-            System.out.println("🔄 CCCD changed detected - setting status to PENDING for user: " + userId);
+            sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, Status = 'Pending', UpdatedAt = GETDATE() WHERE UserId = ?";
+            System.out.println("🔄 CCCD changed detected - setting status to Pending for user: " + userId);
         } else {
             sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
             System.out.println("ℹ️ No CCCD changes detected for user: " + userId);

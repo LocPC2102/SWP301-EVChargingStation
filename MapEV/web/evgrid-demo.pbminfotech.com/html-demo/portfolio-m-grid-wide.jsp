@@ -1,4 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!doctype html>
 <html class="no-js" lang="en">
 
@@ -71,6 +74,27 @@
 
             .pbmit-avatar-trigger.active i {
                 transform: rotate(180deg);
+            }
+            
+            .pbmit-avatar-trigger img {
+                width: 50px !important; /* Tăng kích thước chiều rộng */
+                height: 50px !important; /* Tăng kích thước chiều cao */
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                box-shadow:
+                    0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
+                    inset 0 0 8px rgba(255, 255, 255, 0.3); /* Hiệu ứng viền bên trong */
+                transition: all 0.3s ease;
+                cursor: pointer; /* Thêm con trỏ khi hover */
+                margin-right: 15px;
+            }
+
+            .pbmit-avatar-trigger img:hover {
+                transform: scale(1.05); /* Hiệu ứng phóng to nhẹ khi hover */
+                box-shadow:
+                    0 0 12px rgba(255, 255, 255, 0.7), /* Tăng ánh sáng bên ngoài khi hover */
+                    inset 0 0 12px rgba(255, 255, 255, 0.5); /* Tăng hiệu ứng viền bên trong khi hover */
             }
 
             .pbmit-dropdown-menu {
@@ -277,10 +301,47 @@
                                     <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
-                                            <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
-                                                <i class="pbmit-base-icon-arrow-down"></i>
-                                            </a>
+                                            <div class="pbmit-avatar-trigger" title="User Menu">
+                                                <!-- Hiển thị avatar với logic đồng bộ -->
+                                                <c:choose>
+                                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                        <c:choose>
+                                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                <img src="${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                        <!-- Fallback icon nếu ảnh không load được -->
+                                                        <div style="display: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px; color: white;"></i>
+                                                        </div>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <!-- Default avatar icon nếu chưa có ảnh -->
+                                                        <div style="width: 50px; height: 50px; border-radius: 50%;
+                                                             background: linear-gradient(135deg, #10b981, #059669);
+                                                             display: flex; align-items: center; justify-content: center;
+                                                             border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                                                             box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
+                                                             inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
+                                                             margin-right: 15px;">
+                                                            <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                            <circle cx="12" cy="7" r="4"/>
+                                                            </svg>
+                                                        </div>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                                <!--<i class="pbmit-base-icon-arrow-down"></i>-->
+                                            </div>
                                         </div>
                                         <div class="pbmit-dropdown-menu">
                                             <div class="pbmit-dropdown-header">

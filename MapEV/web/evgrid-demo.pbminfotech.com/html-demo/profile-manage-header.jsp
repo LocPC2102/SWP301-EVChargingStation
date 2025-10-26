@@ -1,7 +1,8 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <style>
     /* Header */
     .page-header-top {
@@ -18,7 +19,7 @@
         z-index: 100;
         margin: 0;
         box-sizing: border-box;
-        font-family: "Segoe UI", sans-serif; 
+        font-family: "Segoe UI", sans-serif;
     }
     .page-header-left {
         display: flex;
@@ -312,7 +313,7 @@
     #topupAmount:focus {
         border-color: #10b981;
     }
-    
+
     .verified-badge {
         display: inline-flex;
         align-items: center;
@@ -323,13 +324,28 @@
         border-radius: 20px;
         font-size: 12px;
         font-weight: 500;
-        }
-        
+    }
+
     .verified-badge i {
         color: #10b981;
-         font-size: 14px;
-        }
+        font-size: 14px;
+    }
+    .pending-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background: #fef3c7; /* Màu nền cam nhạt */
+        color: #b45309; /* Màu chữ cam đậm */
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
 
+    .pending-badge i {
+        color: #f59e0b; /* Màu cam cho icon */
+        font-size: 14px;
+    }
     /* Responsive */
     @media (max-width: 1024px) {
         .page-header-top {
@@ -384,6 +400,7 @@
             </c:if>
         </div>
     </div>
+
 
     <div class="page-header-right">
         <button type="button" class="find-station-btn" onclick="window.location.href = 'map.jsp'">

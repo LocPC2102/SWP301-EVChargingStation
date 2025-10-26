@@ -42,7 +42,7 @@
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/style.css">
         <!-- Responsive CSS -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/responsive.css">
-        
+
         <!-- Custom Avatar Dropdown CSS -->
         <style>
             .pbmit-header-avatar-dropdown {
@@ -74,6 +74,27 @@
 
             .pbmit-avatar-trigger.active i {
                 transform: rotate(180deg);
+            }
+            
+            .pbmit-avatar-trigger img {
+                width: 50px !important; /* Tăng kích thước chiều rộng */
+                height: 50px !important; /* Tăng kích thước chiều cao */
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                box-shadow:
+                    0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
+                    inset 0 0 8px rgba(255, 255, 255, 0.3); /* Hiệu ứng viền bên trong */
+                transition: all 0.3s ease;
+                cursor: pointer; /* Thêm con trỏ khi hover */
+                margin-right: 15px;
+            }
+
+            .pbmit-avatar-trigger img:hover {
+                transform: scale(1.05); /* Hiệu ứng phóng to nhẹ khi hover */
+                box-shadow:
+                    0 0 12px rgba(255, 255, 255, 0.7), /* Tăng ánh sáng bên ngoài khi hover */
+                    inset 0 0 12px rgba(255, 255, 255, 0.5); /* Tăng hiệu ứng viền bên trong khi hover */
             }
 
             .pbmit-dropdown-menu {
@@ -179,7 +200,7 @@
                     min-width: 250px;
                 }
             }
-            
+
             .payment-modal {
                 display: none;
                 position: fixed;
@@ -194,8 +215,12 @@
             }
 
             @keyframes fadeIn {
-                from { opacity: 0; }
-                to { opacity: 1; }
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
             }
 
             .payment-modal-content {
@@ -461,10 +486,47 @@
                                     <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
-                                            <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
-                                                <i class="pbmit-base-icon-arrow-down"></i>
-                                            </a>
+                                            <div class="pbmit-avatar-trigger" title="User Menu">
+                                                <!-- Hiển thị avatar với logic đồng bộ -->
+                                                <c:choose>
+                                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                        <c:choose>
+                                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                <img src="${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                        <!-- Fallback icon nếu ảnh không load được -->
+                                                        <div style="display: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px; color: white;"></i>
+                                                        </div>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <!-- Default avatar icon nếu chưa có ảnh -->
+                                                        <div style="width: 50px; height: 50px; border-radius: 50%;
+                                                             background: linear-gradient(135deg, #10b981, #059669);
+                                                             display: flex; align-items: center; justify-content: center;
+                                                             border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                                                             box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
+                                                             inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
+                                                             margin-right: 15px;">
+                                                            <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                            <circle cx="12" cy="7" r="4"/>
+                                                            </svg>
+                                                        </div>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                                <!--<i class="pbmit-base-icon-arrow-down"></i>-->
+                                            </div>
                                         </div>
                                         <div class="pbmit-dropdown-menu">
                                             <div class="pbmit-dropdown-header">
@@ -484,10 +546,10 @@
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>
-<!--                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
-                                                    <i class="pbmit-base-icon-settings"></i>
-                                                    <span>Settings</span>
-                                                </a>-->
+                                                <!--                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
+                                                                                                    <i class="pbmit-base-icon-settings"></i>
+                                                                                                    <span>Settings</span>
+                                                                                                </a>-->
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
@@ -615,7 +677,7 @@
                                                                 <h3 class="pbminfotech-ptable-heading">${plan.planName}</h3>
                                                                 <div class="pbmit-price-wrapper">
                                                                     <div class="pbmit-ptable-price-w">
-                                                                        
+
                                                                         <div class="pbminfotech-ptable-price">
                                                                             <fmt:formatNumber value="${plan.monthlyFee}" pattern="#,##0" />
                                                                         </div>
@@ -681,16 +743,16 @@
                                                                         <c:otherwise>
                                                                             <c:choose>
                                                                                 <%-- Đang dùng gói này --%>
-                                                                                    <c:when test="${not empty sessionScope.activeSubscription && 
+                                                                                <c:when test="${not empty sessionScope.activeSubscription && 
                                                                                                 fn:toLowerCase(fn:trim(sessionScope.activeSubscription.planName)) == fn:toLowerCase(fn:trim(plan.planName))}">
-                                                                                     <button class="pbmit-btn" style="background: #28a745; cursor: default; pointer-events: none;" disabled>
-                                                                                         <span class="pbmit-button-text">Using</span>	
-                                                                                         <span class="pbmit-button-icon-wrapper">
-                                                                                             <span class="pbmit-button-icon">
-                                                                                                 <i class="pbmit-base-icon-check"></i>		
-                                                                                             </span>
-                                                                                         </span>
-                                                                                     </button>
+                                                                                        <button class="pbmit-btn" style="background: #28a745; cursor: default; pointer-events: none;" disabled>
+                                                                                            <span class="pbmit-button-text">Using</span>	
+                                                                                            <span class="pbmit-button-icon-wrapper">
+                                                                                                <span class="pbmit-button-icon">
+                                                                                                    <i class="pbmit-base-icon-check"></i>		
+                                                                                                </span>
+                                                                                            </span>
+                                                                                        </button>
                                                                                 </c:when>
 
                                                                                 <%-- Đang dùng gói khác --%>
@@ -859,152 +921,154 @@
                                 <h4 style="margin: 0 0 15px 0; font-size: 18px; color: #1e293b;">Payment Summary</h4>
 
                                 <!-- Payment Summary -->
-                            <div class="plan-summary-card">
-                                <h4 style="margin: 0 0 15px 0; font-size: 18px; color: #1e293b;">Payment Summary</h4>
+                                <div class="plan-summary-card">
+                                    <h4 style="margin: 0 0 15px 0; font-size: 18px; color: #1e293b;">Payment Summary</h4>
 
-                                <div class="plan-summary-row">
-                                    <span style="color: #64748b;">New Plan:</span>
-                                    <strong id="newPlanName" style="color: #1e293b;"></strong>
+                                    <div class="plan-summary-row">
+                                        <span style="color: #64748b;">New Plan:</span>
+                                        <strong id="newPlanName" style="color: #1e293b;"></strong>
+                                    </div>
+
+                                    <div class="plan-summary-row">
+                                        <span style="color: #64748b;">Monthly Fee:</span>
+                                        <strong id="planFeeDisplay" style="color: #1e293b;"></strong>
+                                    </div>
+
+                                    <div class="plan-summary-row">
+                                        <span style="color: #64748b;">Included kWh:</span>
+                                        <strong id="planKwhDisplay" style="color: #10b981;"></strong>
+                                    </div>
+
+                                    <div id="discountRow" class="plan-summary-row" style="display: none;">
+                                        <span style="color: #64748b;">Charging Discount:</span>
+                                        <strong id="planDiscountDisplay" style="color: #f59e0b;"></strong>
+                                    </div>
                                 </div>
 
-                                <div class="plan-summary-row">
-                                    <span style="color: #64748b;">Monthly Fee:</span>
-                                    <strong id="planFeeDisplay" style="color: #1e293b;"></strong>
+                                <!-- Insufficient Balance Notice -->
+                                <div id="insufficientNotice" class="insufficient-notice" style="display: none;">
+                                    <p style="margin: 0; color: #991b1b; font-weight: 600;">
+                                        <i class="pbmit-base-icon-close" style="color: #ef4444; margin-right: 8px;"></i>
+                                        Insufficient wallet balance. Please top up your wallet to continue.
+                                    </p>
                                 </div>
 
-                                <div class="plan-summary-row">
-                                    <span style="color: #64748b;">Included kWh:</span>
-                                    <strong id="planKwhDisplay" style="color: #10b981;"></strong>
+                                <!-- Payment Note -->
+                                <div id="paymentNote" class="payment-note">
+                                    <p style="margin: 0; color: #92400e; font-size: 14px;">
+                                        <i class="pbmit-base-icon-info" style="color: #f59e0b; margin-right: 8px;"></i>
+                                        <strong>Note:</strong> The payment will be deducted from your wallet immediately upon confirmation.
+                                    </p>
                                 </div>
 
-                                <div id="discountRow" class="plan-summary-row" style="display: none;">
-                                    <span style="color: #64748b;">Charging Discount:</span>
-                                    <strong id="planDiscountDisplay" style="color: #f59e0b;"></strong>
-                                </div>
-                            </div>
+                                <!-- Action Buttons -->
+                                <div class="payment-footer">
+                                    <form id="paymentForm" method="post" action="${pageContext.request.contextPath}/SubscribeController" style="display: inline;">
+                                        <input type="hidden" name="action" value="confirmSubscribe">
+                                        <input type="hidden" id="selectedPlanId" name="planId" value="">
+                                        <button type="submit" id="confirmPaymentBtn" class="btn-payment-confirm">
+                                            Confirm & Pay
+                                        </button>
+                                    </form>
 
-                            <!-- Insufficient Balance Notice -->
-                            <div id="insufficientNotice" class="insufficient-notice" style="display: none;">
-                                <p style="margin: 0; color: #991b1b; font-weight: 600;">
-                                    <i class="pbmit-base-icon-close" style="color: #ef4444; margin-right: 8px;"></i>
-                                    Insufficient wallet balance. Please top up your wallet to continue.
-                                </p>
-                            </div>
-
-                            <!-- Payment Note -->
-                            <div id="paymentNote" class="payment-note">
-                                <p style="margin: 0; color: #92400e; font-size: 14px;">
-                                    <i class="pbmit-base-icon-info" style="color: #f59e0b; margin-right: 8px;"></i>
-                                    <strong>Note:</strong> The payment will be deducted from your wallet immediately upon confirmation.
-                                </p>
-                            </div>
-
-                            <!-- Action Buttons -->
-                            <div class="payment-footer">
-                                <form id="paymentForm" method="post" action="${pageContext.request.contextPath}/SubscribeController" style="display: inline;">
-                                    <input type="hidden" name="action" value="confirmSubscribe">
-                                    <input type="hidden" id="selectedPlanId" name="planId" value="">
-                                    <button type="submit" id="confirmPaymentBtn" class="btn-payment-confirm">
-                                        Confirm & Pay
+                                    <button type="button" class="btn-payment-cancel" onclick="closePaymentModal()">
+                                        Cancel
                                     </button>
-                                </form>
-
-                                <button type="button" class="btn-payment-cancel" onclick="closePaymentModal()">
-                                    Cancel
-                                </button>
+                                </div>
                             </div>
                         </div>
                     </div>
+
+
                 </div>
-                
+                <!-- Page Content End -->
 
-            </div>
-            <!-- Page Content End -->
+                <!-- footer -->
+                <footer class="site-footer"></footer>
+                <script>
+                    fetch('${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/footer.jsp?v=' + new Date().getTime())
+                            .then(response => response.text())
+                            .then(data => {
+                                document.querySelector('.site-footer').innerHTML = data;
+                            })
+                            .catch(error => console.error('Error loading footer:', error));
+                </script>
+                <!-- footer End -->
 
-            <!-- footer -->
-            <footer class="site-footer"></footer>
-            <script>
-                fetch('${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/footer.jsp?v=' + new Date().getTime()) 
-                    .then(response => response.text())
-                    .then(data => {
-                        document.querySelector('.site-footer').innerHTML = data;
-                    })
-                    .catch(error => console.error('Error loading footer:', error));
-            </script>
-            <!-- footer End -->
+                <!-- Search Box Start Here -->
+                <div class="pbmit-search-overlay">
+                    <div class="pbmit-icon-close">
+                        <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="28.163" height="28.163"
+                             viewBox="0 0 26.163 26.163">
+                        <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
+                        <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
+                        </svg>
+                    </div>
+                    <div class="pbmit-search-outer">
+                        <form class="pbmit-site-searchform">
+                            <input type="search" class="form-control field searchform-s" name="s" placeholder="Search …">
+                            <button type="submit"></button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Search Box End Here -->
 
-            <!-- Search Box Start Here -->
-            <div class="pbmit-search-overlay">
-                <div class="pbmit-icon-close">
-                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="28.163" height="28.163"
-                         viewBox="0 0 26.163 26.163">
-                    <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
-                    <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
+                <!-- Scroll To Top -->
+                <div class="pbmit-progress-wrap">
+                    <svg class="pbmit-progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                    <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"></path>
                     </svg>
                 </div>
-                <div class="pbmit-search-outer">
-                    <form class="pbmit-site-searchform">
-                        <input type="search" class="form-control field searchform-s" name="s" placeholder="Search …">
-                        <button type="submit"></button>
-                    </form>
-                </div>
+                <!-- Scroll To Top End -->
+
             </div>
-            <!-- Search Box End Here -->
+            <!-- Page Wrapper End -->
 
-            <!-- Scroll To Top -->
-            <div class="pbmit-progress-wrap">
-                <svg class="pbmit-progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
-                <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"></path>
-                </svg>
-            </div>
-            <!-- Scroll To Top End -->
+            <!-- JS 
+            ============================================ -->
+            <!-- jQuery JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.min.js"></script>
+            <!-- Popper JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/popper.min.js"></script>
+            <!-- Bootstrap JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/bootstrap.min.js"></script>
+            <!-- jquery Waypoints JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.waypoints.min.js"></script>
+            <!-- jquery Appear JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.appear.js"></script>
+            <!-- Numinate JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/numinate.min.js"></script>
+            <!-- Slick JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/swiper.min.js"></script>
+            <!-- Magnific JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.magnific-popup.min.js"></script>
+            <!-- Circle Progress JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/circle-progress.js"></script>
+            <!-- countdown JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.countdown.min.js"></script>
+            <!-- AOS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/aos.js"></script>
+            <!-- GSAP -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap.js"></script>
+            <!-- Scroll Trigger -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/ScrollTrigger.js"></script>
+            <!-- Split Text -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/SplitText.js"></script>
+            <!-- Magnetic -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/magnetic.js"></script>
+            <!-- GSAP Animation -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap-animation.js"></script>
+            <!-- Theia Sticky -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/theia-sticky-sidebar.js"></script>
+            <!-- Scripts JS -->
+            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/scripts.js"></script>
 
-        </div>
-        <!-- Page Wrapper End -->
-        
-        <!-- JS 
-        ============================================ -->
-        <!-- jQuery JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.min.js"></script>
-        <!-- Popper JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/popper.min.js"></script>
-        <!-- Bootstrap JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/bootstrap.min.js"></script>
-        <!-- jquery Waypoints JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.waypoints.min.js"></script>
-        <!-- jquery Appear JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.appear.js"></script>
-        <!-- Numinate JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/numinate.min.js"></script>
-        <!-- Slick JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/swiper.min.js"></script>
-        <!-- Magnific JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.magnific-popup.min.js"></script>
-        <!-- Circle Progress JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/circle-progress.js"></script>
-        <!-- countdown JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.countdown.min.js"></script>
-        <!-- AOS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/aos.js"></script>
-        <!-- GSAP -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap.js"></script>
-        <!-- Scroll Trigger -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/ScrollTrigger.js"></script>
-        <!-- Split Text -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/SplitText.js"></script>
-        <!-- Magnetic -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/magnetic.js"></script>
-        <!-- GSAP Animation -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap-animation.js"></script>
-        <!-- Theia Sticky -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/theia-sticky-sidebar.js"></script>
-        <!-- Scripts JS -->
-        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/scripts.js"></script>
-
-        <script>(function () {
+            <script>(function () {
                         function c() {
-                            var b = a.contentDocument || a.contentWindow.document; if (b) {
-                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094c9c48c4fd02',t:'MTc1ODExOTQwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                            var b = a.contentDocument || a.contentWindow.document;
+                            if (b) {
+                                var d = b.createElement('script');
+                                d.innerHTML = "window.__CF$cv$params={r:'98094c9c48c4fd02',t:'MTc1ODExOTQwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
                                 b.getElementsByTagName('head')[0].appendChild(d)
                             }
                         }
@@ -1031,13 +1095,13 @@
                             }
                         }
                     })();</script>
-        <script defer
-                src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
-                integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
-                data-cf-beacon='{"rayId":"98094c9c48c4fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
-        crossorigin="anonymous"></script>
-        <!-- Avatar Dropdown JavaScript -->
-        <script>
+            <script defer
+                    src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
+                    integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
+                    data-cf-beacon='{"rayId":"98094c9c48c4fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
+            crossorigin="anonymous"></script>
+            <!-- Avatar Dropdown JavaScript -->
+            <script>
                     document.addEventListener('DOMContentLoaded', function () {
                         const avatarTrigger = document.querySelector('.pbmit-avatar-trigger');
                         const dropdownMenu = document.querySelector('.pbmit-dropdown-menu');
@@ -1107,260 +1171,281 @@
                             });
                         }
                     });
-        </script>
-    <!-- Custom Alert Modal - Thêm trước </body> -->
-        <div id="subscriptionAlertModal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
-            <div style="position: relative; background-color: #fff; margin: 10% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
-                <span onclick="closeSubscriptionAlert()" style="position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer;">&times;</span>
+            </script>
+            <!-- Custom Alert Modal - Thêm trước </body> -->
+            <div id="subscriptionAlertModal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+                <div style="position: relative; background-color: #fff; margin: 10% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
+                    <span onclick="closeSubscriptionAlert()" style="position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer;">&times;</span>
 
-                <div style="text-align: center; margin-bottom: 20px;">
-                    <i class="pbmit-base-icon-info" style="font-size: 48px; color: #ffc107;"></i>
-                </div>
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <i class="pbmit-base-icon-info" style="font-size: 48px; color: #ffc107;"></i>
+                    </div>
 
-                <h3 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Active Subscription</h3>
+                    <h3 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Active Subscription</h3>
 
-                <p id="alertMessage" style="text-align: center; color: #6c757d; line-height: 1.6; margin-bottom: 25px;">
-                    <!-- Message will be inserted by JavaScript -->
-                </p>
+                    <p id="alertMessage" style="text-align: center; color: #6c757d; line-height: 1.6; margin-bottom: 25px;">
+                        <!-- Message will be inserted by JavaScript -->
+                    </p>
 
-                <div style="text-align: center;">
-                    <button onclick="closeSubscriptionAlert()" style="background: #10b981; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-size: 16px; cursor: pointer; transition: all 0.3s;">
-                        OK, Got it
-                    </button>
+                    <div style="text-align: center;">
+                        <button onclick="closeSubscriptionAlert()" style="background: #10b981; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-size: 16px; cursor: pointer; transition: all 0.3s;">
+                            OK, Got it
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
-    
 
-        <script>
-            function showSubscriptionAlert(event, currentPlan, endDate) {
-                event.preventDefault();
 
-                const modal = document.getElementById('subscriptionAlertModal');
-                const message = document.getElementById('alertMessage');
+            <script>
+                function showSubscriptionAlert(event, currentPlan, endDate) {
+                    event.preventDefault();
 
-                message.innerHTML = 'You are currently using <strong>' + currentPlan + '</strong> plan.<br><br>' +
-                                   'Please register for a new plan on <strong>' + endDate + '</strong> when your current plan expires.';
+                    const modal = document.getElementById('subscriptionAlertModal');
+                    const message = document.getElementById('alertMessage');
 
-                modal.style.display = 'block';
-            }
+                    message.innerHTML = 'You are currently using <strong>' + currentPlan + '</strong> plan.<br><br>' +
+                            'Please register for a new plan on <strong>' + endDate + '</strong> when your current plan expires.';
 
-            function closeSubscriptionAlert() {
-                document.getElementById('subscriptionAlertModal').style.display = 'none';
-            }
+                    modal.style.display = 'block';
+                }
 
-            // Close modal when clicking outside
-            window.onclick = function(event) {
-                const modal = document.getElementById('subscriptionAlertModal');
-                if (event.target == modal) {
+                function closeSubscriptionAlert() {
+                    document.getElementById('subscriptionAlertModal').style.display = 'none';
+                }
+
+                // Close modal when clicking outside
+                window.onclick = function (event) {
+                    const modal = document.getElementById('subscriptionAlertModal');
+                    if (event.target == modal) {
+                        modal.style.display = 'none';
+                    }
+                }
+
+                // Close modal on escape key
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        closeSubscriptionAlert();
+                    }
+                });
+                // Get user info from session
+                const userWalletBalance = ${not empty sessionScope.user.walletBalance ? sessionScope.user.walletBalance : 0};
+                const userCccd = '${not empty sessionScope.user.cccd ? sessionScope.user.cccd : ""}';
+                const userStatus = '${not empty sessionScope.user.status ? sessionScope.user.status : ""}';
+
+                console.log('=== User Info ===');
+                console.log('Wallet Balance:', userWalletBalance);
+                console.log('CCCD:', userCccd);
+                console.log('Status:', userStatus);
+
+                function showPaymentModal(event, planId, planName, planFee, planKwh, planDiscount, currentPlan, currentExpiry) {
+                    event.preventDefault();
+
+                    console.log('=== showPaymentModal called ===');
+                    console.log('Plan:', planName);
+                    console.log('Checking CCCD:', userCccd);
+                    console.log('Checking Status:', userStatus);
+
+                    // ✅ KIỂM TRA CCCD TRƯỚC
+                    if (!userCccd || userCccd.trim() === '') {
+                        console.log('>>> ❌ User has no CCCD, showing modal');
+                        showCccdModal('CCCD Update Required',
+                                'You need to update your CCCD information before subscribing to a plan.');
+                        return false;
+                    }
+
+                    // ✅ KIỂM TRA VERIFICATION STATUS
+                    if (userStatus !== 'ACTIVE') {
+                        console.log('>>> ❌ User not verified, status:', userStatus);
+                        showCccdModal('Account Not Verified',
+                                'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
+                        return false;
+                    }
+
+                    console.log('>>> ✅ User is valid, showing payment modal');
+
+                    // Existing payment modal logic...
+                    const modal = document.getElementById('paymentModal');
+                    const walletCard = document.getElementById('walletCard');
+                    const balanceStatus = document.getElementById('balanceStatus');
+                    const confirmBtn = document.getElementById('confirmPaymentBtn');
+                    const insufficientNotice = document.getElementById('insufficientNotice');
+                    const paymentNote = document.getElementById('paymentNote');
+
+                    // Set plan details
+                    document.getElementById('selectedPlanId').value = planId;
+                    document.getElementById('newPlanName').textContent = planName;
+                    document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' VND';
+                    document.getElementById('planKwhDisplay').textContent = planKwh.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' kWh';
+
+                    // Show discount if > 0
+                    const discountRow = document.getElementById('discountRow');
+                    if (planDiscount > 0) {
+                        discountRow.style.display = 'flex';
+                        document.getElementById('planDiscountDisplay').textContent = planDiscount + '%';
+                    } else {
+                        discountRow.style.display = 'none';
+                    }
+
+                    // Show current plan if exists
+                    if (currentPlan) {
+                        document.getElementById('currentPlanSection').style.display = 'block';
+                        document.getElementById('currentPlanName').textContent = currentPlan;
+                        document.getElementById('currentPlanExpiry').textContent = currentExpiry;
+                    } else {
+                        document.getElementById('currentPlanSection').style.display = 'none';
+                    }
+
+                    // Check if user has enough balance
+                    const hasEnoughBalance = userWalletBalance >= planFee;
+
+                    if (hasEnoughBalance) {
+                        walletCard.classList.remove('wallet-insufficient');
+                        balanceStatus.innerHTML = '<div style="background: #d1fae5; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #065f46; font-weight: 600; font-size: 14px;">✓ Sufficient Balance</p></div>';
+                        confirmBtn.disabled = false;
+                        confirmBtn.style.opacity = '1';
+                        insufficientNotice.style.display = 'none';
+                        paymentNote.style.display = 'block';
+                    } else {
+                        walletCard.classList.add('wallet-insufficient');
+                        balanceStatus.innerHTML = '<div style="background: #fecaca; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #991b1b; font-weight: 600; font-size: 14px;">⚠️ Insufficient</p></div>';
+                        confirmBtn.disabled = true;
+                        confirmBtn.style.opacity = '0.5';
+                        insufficientNotice.style.display = 'block';
+                        paymentNote.style.display = 'none';
+                    }
+
+                    // Show modal
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+
+                    return false;
+                }
+
+                function closePaymentModal() {
+                    const modal = document.getElementById('paymentModal');
                     modal.style.display = 'none';
-                }
-            }
-
-            // Close modal on escape key
-            document.addEventListener('keydown', function(event) {
-                if (event.key === 'Escape') {
-                    closeSubscriptionAlert();
-                }
-            });
-            // Get user info from session
-            const userWalletBalance = ${not empty sessionScope.user.walletBalance ? sessionScope.user.walletBalance : 0};
-            const userCccd = '${not empty sessionScope.user.cccd ? sessionScope.user.cccd : ""}';
-            const userStatus = '${not empty sessionScope.user.status ? sessionScope.user.status : ""}';
-
-            console.log('=== User Info ===');
-            console.log('Wallet Balance:', userWalletBalance);
-            console.log('CCCD:', userCccd);
-            console.log('Status:', userStatus);
-
-            function showPaymentModal(event, planId, planName, planFee, planKwh, planDiscount, currentPlan, currentExpiry) {
-                event.preventDefault();
-
-                console.log('=== showPaymentModal called ===');
-                console.log('Plan:', planName);
-                console.log('Checking CCCD:', userCccd);
-                console.log('Checking Status:', userStatus);
-
-                // ✅ KIỂM TRA CCCD TRƯỚC
-                if (!userCccd || userCccd.trim() === '') {
-                    console.log('>>> ❌ User has no CCCD, showing modal');
-                    showCccdModal('CCCD Update Required', 
-                        'You need to update your CCCD information before subscribing to a plan.');
-                    return false;
+                    document.body.style.overflow = 'auto';
                 }
 
-                // ✅ KIỂM TRA VERIFICATION STATUS
-                if (userStatus !== 'ACTIVE') {
-                    console.log('>>> ❌ User not verified, status:', userStatus);
-                    showCccdModal('Account Not Verified', 
-                        'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
-                    return false;
+                // Close modal when clicking outside
+                window.onclick = function (event) {
+                    const modal = document.getElementById('paymentModal');
+                    if (event.target === modal) {
+                        closePaymentModal();
+                    }
                 }
 
-                console.log('>>> ✅ User is valid, showing payment modal');
+                // Close modal on Escape key
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        closePaymentModal();
+                    }
+                });
+                // Check URL parameters for CCCD/verification errors
+                document.addEventListener('DOMContentLoaded', function () {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const cccdRequired = urlParams.get('cccd_required');
+                    const notVerified = urlParams.get('not_verified');
 
-                // Existing payment modal logic...
-                const modal = document.getElementById('paymentModal');
-                const walletCard = document.getElementById('walletCard');
-                const balanceStatus = document.getElementById('balanceStatus');
-                const confirmBtn = document.getElementById('confirmPaymentBtn');
-                const insufficientNotice = document.getElementById('insufficientNotice');
-                const paymentNote = document.getElementById('paymentNote');
+                    if (cccdRequired === 'true') {
+                        showCccdModal('CCCD Update Required',
+                                'You need to update your CCCD information before subscribing to a plan.');
 
-                // Set plan details
-                document.getElementById('selectedPlanId').value = planId;
-                document.getElementById('newPlanName').textContent = planName;
-                document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' VND';
-                document.getElementById('planKwhDisplay').textContent = planKwh.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' kWh';
+                        // Clean URL
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    }
 
-                // Show discount if > 0
-                const discountRow = document.getElementById('discountRow');
-                if (planDiscount > 0) {
-                    discountRow.style.display = 'flex';
-                    document.getElementById('planDiscountDisplay').textContent = planDiscount + '%';
-                } else {
-                    discountRow.style.display = 'none';
+                    if (notVerified === 'true') {
+                        showCccdModal('Account Not Verified',
+                                'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
+
+                        // Clean URL
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    }
+                });
+
+                function showCccdModal(title, message) {
+                    document.getElementById('cccdModalTitle').textContent = title;
+                    document.getElementById('cccdModalMessage').textContent = message;
+                    document.getElementById('cccdVerificationModal').style.display = 'block';
+                    document.body.style.overflow = 'hidden';
                 }
 
-                // Show current plan if exists
-                if (currentPlan) {
-                    document.getElementById('currentPlanSection').style.display = 'block';
-                    document.getElementById('currentPlanName').textContent = currentPlan;
-                    document.getElementById('currentPlanExpiry').textContent = currentExpiry;
-                } else {
-                    document.getElementById('currentPlanSection').style.display = 'none';
+                function closeCccdModal() {
+                    document.getElementById('cccdVerificationModal').style.display = 'none';
+                    document.body.style.overflow = 'auto';
                 }
 
-                // Check if user has enough balance
-                const hasEnoughBalance = userWalletBalance >= planFee;
+                // Close modal when clicking outside
+                window.addEventListener('click', function (event) {
+                    const modal = document.getElementById('cccdVerificationModal');
+                    if (event.target === modal) {
+                        closeCccdModal();
+                    }
+                });
 
-                if (hasEnoughBalance) {
-                    walletCard.classList.remove('wallet-insufficient');
-                    balanceStatus.innerHTML = '<div style="background: #d1fae5; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #065f46; font-weight: 600; font-size: 14px;">✓ Sufficient Balance</p></div>';
-                    confirmBtn.disabled = false;
-                    confirmBtn.style.opacity = '1';
-                    insufficientNotice.style.display = 'none';
-                    paymentNote.style.display = 'block';
-                } else {
-                    walletCard.classList.add('wallet-insufficient');
-                    balanceStatus.innerHTML = '<div style="background: #fecaca; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #991b1b; font-weight: 600; font-size: 14px;">⚠️ Insufficient</p></div>';
-                    confirmBtn.disabled = true;
-                    confirmBtn.style.opacity = '0.5';
-                    insufficientNotice.style.display = 'block';
-                    paymentNote.style.display = 'none';
-                }
+                // Close modal on Escape key
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        closeCccdModal();
+                    }
+                });
+                document.addEventListener('DOMContentLoaded', function () {
+                    // Init AOS nếu có
+                    try {
+                        if (window.AOS && typeof AOS.init === 'function') {
+                            AOS.init();
+                            // small refresh after resources settle
+                            setTimeout(function () {
+                                AOS.refresh();
+                            }, 300);
+                        }
+                    } catch (e) {
+                        console.warn('AOS init error', e);
+                    }
 
-                // Show modal
-                modal.style.display = 'block';
-                document.body.style.overflow = 'hidden';
+                    // Force reflow/refresh UI after full load
+                    window.addEventListener('load', function () {
+                        try {
+                            if (window.AOS && typeof AOS.refresh === 'function')
+                                AOS.refresh();
+                        } catch (e) {
+                        }
+                        // trigger resize so any lazy scripts recalc visibility
+                        window.dispatchEvent(new Event('resize'));
+                    });
 
-                return false;
-            }
+                    // When payment modal opens/closes, refresh AOS (modal may change layout)
+                    var paymentModal = document.getElementById('paymentModal');
+                    if (paymentModal) {
+                        var refreshAos = function () {
+                            try {
+                                if (window.AOS && typeof AOS.refresh === 'function')
+                                    AOS.refresh();
+                            } catch (e) {
+                            }
+                        };
+                        // refresh when modal shown/hidden
+                        var observer = new MutationObserver(function () {
+                            refreshAos();
+                        });
+                        observer.observe(paymentModal, {attributes: true, attributeFilter: ['style', 'class']});
 
-            function closePaymentModal() {
-                const modal = document.getElementById('paymentModal');
-                modal.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }
+                        // also refresh after close (safeguard)
+                        paymentModal.addEventListener('transitionend', refreshAos);
+                    }
 
-            // Close modal when clicking outside
-            window.onclick = function(event) {
-                const modal = document.getElementById('paymentModal');
-                if (event.target === modal) {
-                    closePaymentModal();
-                }
-            }
-
-            // Close modal on Escape key
-            document.addEventListener('keydown', function(event) {
-                if (event.key === 'Escape') {
-                    closePaymentModal();
-                }
-            });
-            // Check URL parameters for CCCD/verification errors
-            document.addEventListener('DOMContentLoaded', function() {
-                const urlParams = new URLSearchParams(window.location.search);
-                const cccdRequired = urlParams.get('cccd_required');
-                const notVerified = urlParams.get('not_verified');
-
-                if (cccdRequired === 'true') {
-                    showCccdModal('CCCD Update Required', 
-                        'You need to update your CCCD information before subscribing to a plan.');
-
-                    // Clean URL
-                    window.history.replaceState({}, document.title, window.location.pathname);
-                }
-
-                if (notVerified === 'true') {
-                    showCccdModal('Account Not Verified', 
-                        'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
-
-                    // Clean URL
-                    window.history.replaceState({}, document.title, window.location.pathname);
-                }
-            });
-
-            function showCccdModal(title, message) {
-                document.getElementById('cccdModalTitle').textContent = title;
-                document.getElementById('cccdModalMessage').textContent = message;
-                document.getElementById('cccdVerificationModal').style.display = 'block';
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeCccdModal() {
-                document.getElementById('cccdVerificationModal').style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }
-
-            // Close modal when clicking outside
-            window.addEventListener('click', function(event) {
-                const modal = document.getElementById('cccdVerificationModal');
-                if (event.target === modal) {
-                    closeCccdModal();
-                }
-            });
-
-            // Close modal on Escape key
-            document.addEventListener('keydown', function(event) {
-                if (event.key === 'Escape') {
-                    closeCccdModal();
-                }
-            });
-            document.addEventListener('DOMContentLoaded', function () {
-    // Init AOS nếu có
-    try {
-        if (window.AOS && typeof AOS.init === 'function') {
-            AOS.init();
-            // small refresh after resources settle
-            setTimeout(function () { AOS.refresh(); }, 300);
-        }
-    } catch (e) { console.warn('AOS init error', e); }
-
-    // Force reflow/refresh UI after full load
-    window.addEventListener('load', function () {
-        try {
-            if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh();
-        } catch (e) {}
-        // trigger resize so any lazy scripts recalc visibility
-        window.dispatchEvent(new Event('resize'));
-    });
-
-    // When payment modal opens/closes, refresh AOS (modal may change layout)
-    var paymentModal = document.getElementById('paymentModal');
-    if (paymentModal) {
-        var refreshAos = function () { try { if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh(); } catch (e) {} };
-        // refresh when modal shown/hidden
-        var observer = new MutationObserver(function () { refreshAos(); });
-        observer.observe(paymentModal, { attributes: true, attributeFilter: ['style', 'class'] });
-
-        // also refresh after close (safeguard)
-        paymentModal.addEventListener('transitionend', refreshAos);
-    }
-
-    // small repeated refreshs (safety) in case of late assets
-    setTimeout(function () { try { if (window.AOS && typeof AOS.refresh === 'function') AOS.refresh(); window.dispatchEvent(new Event('resize')); } catch (e) {} }, 1200);
-});
-        </script>
+                    // small repeated refreshs (safety) in case of late assets
+                    setTimeout(function () {
+                        try {
+                            if (window.AOS && typeof AOS.refresh === 'function')
+                                AOS.refresh();
+                            window.dispatchEvent(new Event('resize'));
+                        } catch (e) {
+                        }
+                    }, 1200);
+                });
+            </script>
     </body>
 
     <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/our-plans.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:06 GMT -->
