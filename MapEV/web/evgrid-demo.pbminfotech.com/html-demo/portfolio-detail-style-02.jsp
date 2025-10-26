@@ -1,20 +1,23 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!doctype html>
 <html class="no-js" lang="en">
 
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-grid-col-3.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:25 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:27 GMT -->
 
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Portfolio Grid Col 3 – Evgrid Demo1 HTML Template</title>
+        <title>Bikes & Cars – Evgrid Demo1 HTML Template</title>
         <meta name="robots" content="noindex, follow">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <!-- Favicon -->
         <link rel="shortcut icon" type="image/x-icon" href="images/fevicon.png">
+
         <!-- CSS
-           ============================================ -->
+        ============================================ -->
+
         <!-- Bootstrap CSS -->
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <!-- Fontawesome -->
@@ -25,12 +28,10 @@
         <link rel="stylesheet" href="css/pbminfotech-base-icons.css">
         <!-- Themify Icons -->
         <link rel="stylesheet" href="css/themify-icons.css">
-        <!-- Slick -->
+        <!-- Swiper -->
         <link rel="stylesheet" href="css/swiper.min.css">
         <!-- Magnific -->
         <link rel="stylesheet" href="css/magnific-popup.css">
-        <!-- AOS -->
-        <link rel="stylesheet" href="css/aos.css">
         <!-- Shortcode CSS -->
         <link rel="stylesheet" href="css/shortcode.css">
         <!-- Base CSS -->
@@ -180,6 +181,7 @@
     </head>
 
     <body>
+
         <!-- Page Wrapper -->
         <div class="page-wrapper">
 
@@ -221,50 +223,50 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
-                                                            <li><a href="faq.html">Faq</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="our-plans.jsp">Our Plans</a></li>
+                                                            <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="services.html">Services</a>
+                                                        <a href="services.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.html">Services</a></li>
-                                                            <li><a href="service-details.html">Service Detail</a></li>
+                                                            <li><a href="services.jsp">Services</a></li>
+                                                            <li><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                         <ul>
-                                                            <li class="active">
-                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                            <li class="">
+                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                             </li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
                                                             <li class="dropdown">
                                                                 <a href="#">Vietnam blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                         </ul>
                                                     </li>
-                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -351,22 +353,26 @@
                         <div class="pbmit-title-bar-content-inner">
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
-                                    <h1 class="pbmit-tbar-title">Portfolio</h1>
+                                    <h1 class="pbmit-tbar-title">Bikes & Cars</h1>
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">
                                 <div class="pbmit-breadcrumb-inner">
                                     <span>
-                                        <a title="" href="index-2.jsp" class="home"><span>Evgrid</span></a>
+                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp" class="home"><span>Evgrid</span></a>
                                     </span>
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
-                                    <span><span class="post-root post post-post current-item">Portfolio</span></span>
+                                    <span>
+                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp" class="home"><span>Portfolio</span></a>
+                                    </span>
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
-                                    <span><span class="post-root post post-post current-item">EV Charging station</span></span>
+                                    <span>
+                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp" class="home"><span>EV Charging station</span></a>
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -375,143 +381,236 @@
             </div>
             <!-- Title Bar End-->
 
+            <!-- Page Content -->
             <div class="page-content">
 
-                <!-- Portfolio Grid Col 3 -->
-                <section class="section-xl">
+                <!-- Single Detail Style 2 -->
+                <section class="site-content">
                     <div class="container">
-                        <div class="row pbmit-element-posts-wrapper">
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-01b.webp" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Charging</a>
-                                            </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Safety &amp; Privacy</a>
-                                            </h3>
-                                        </div>
-                                    </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
+                        <article class="pbmit-portfolio-single">
+                            <div class="pbmit-pf-entry-content">
+                                <div class="pbmit-heading animation-style2">
+                                    <h3 class="pbmit-title mb-3">Here to know about project</h3>
                                 </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-02b.jpg" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Corporate</a>
+                                <p class="pbmit-firstletter">We are battery charging module in HT45F5Q-2 has built-in OPA
+                                    and DACs that are<span class="pbmit-global-color">needed for the charging</span> of the
+                                    circuit usin xternal components as like shunt regulators, OPAs,hich depending on the
+                                    battery voltage.It is isolated from nitially, if the battery voltage is too less,
+                                    trickle-charge current would be set for charging the battery from the input power The
+                                    battery charging process is supervised. The design utilizes a rectifier circuit for
+                                    converting input AC voltages to high-voltage DC output, and it also has an <span
+                                        class="pbmit-global-color">electromagnetic interference</span> filters to eliminate
+                                    high-frequency noise from the input power source. Better protection, It is isolated from
+                                    the rest of the circuit using a photo-coupler. Battery-levels LED indicators are
+                                    provided for knowing the charging status.</p>
+                                <p>The charging current is set depending on the battery voltage. Initially, if the battery
+                                    voltage is too less, trickle-charge current would be set for charging the battery. Once
+                                    the battery voltage reaches a certain level, a constant current is supplied for charging
+                                    ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut
+                                    labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                                    ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                                <div class="project-single-img_box">
+                                    <div class="row">
+                                        <div class="col-md-12 col-xl-6">
+                                            <div class="pbmit-animation-style1">
+                                                <img src="images/portfolio/project-single-02.webp" class="img-fluid" alt="">
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Charging Service</a>
-                                            </h3>
                                         </div>
-                                    </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
-                                </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-03b.jpg" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Eco Fuel</a>
+                                        <div class="col-md-12 col-xl-6">
+                                            <div class="portfolio-single-wrap">
+                                                <div class="pbmit-heading animation-style4">
+                                                    <h3 class="pbmit-title mb-3">How to give solution to<br>this project
+                                                    </h3>
+                                                </div>
+                                                <p>There are many variations of passages of Lorem Ipsum but<br>the majority
+                                                    have suffered</p>
+                                                <ul class="list-group list-group-borderless">
+                                                    <li class="list-group-item">
+                                                        <span class="pbmit-icon-list-text">The charging current is set
+                                                            depending on the battery voltage.</span>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <span class="pbmit-icon-list-text">Initially charge current would be
+                                                            set for charging the battery.</span>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <span class="pbmit-icon-list-text">Charging ipsum dolor consectetur
+                                                            adipisicing elit sed do.</span>
+                                                    </li>
+                                                    <li class="list-group-item">
+                                                        <span class="pbmit-icon-list-text">Once the battery voltage reaches
+                                                            a certain level.</span>
+                                                    </li>
+                                                </ul>
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Bikes & Cars</a>
-                                            </h3>
                                         </div>
                                     </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
                                 </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-04b.webp" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Electric</a>
+                                <div class="ihbox-style-area">
+                                    <div class="row">
+                                        <div class="col-md-6 col-xl-3">
+                                            <div class="pbmit-ihbox-style-1">
+                                                <div class="pbmit-ihbox-headingicon">
+                                                    <div class="pbmit-ihbox-icon">
+                                                        <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                            <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
+                                                                <i
+                                                                    class="pbmit-evgrid-icon pbmit-evgrid-icon-charging-station"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="pbmit-ihbox-contents">
+                                                        <h2 class="pbmit-element-title">High quality charger</h2>
+                                                        <div class="pbmit-heading-desc">Neque blandit consectetur viverra
+                                                            <Br>placerat ante.</div>
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Build Station</a>
-                                            </h3>
                                         </div>
-                                    </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
-                                </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-05b.webp" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">EV Cars</a>
+                                        <div class="col-md-6 col-xl-3">
+                                            <div class="pbmit-ihbox-style-1">
+                                                <div class="pbmit-ihbox-headingicon">
+                                                    <div class="pbmit-ihbox-icon">
+                                                        <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                            <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
+                                                                <i
+                                                                    class="pbmit-evgrid-icon pbmit-evgrid-icon-renewable-energy"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="pbmit-ihbox-contents">
+                                                        <h2 class="pbmit-element-title">Renewable Energy</h2>
+                                                        <div class="pbmit-heading-desc">Neque blandit consectetur viverra
+                                                            <br>placerat ante.</div>
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Service & Repair</a>
-                                            </h3>
                                         </div>
-                                    </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
-                                </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-06b.webp" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Ev Station</a>
+                                        <div class="col-md-6 col-xl-3">
+                                            <div class="pbmit-ihbox-style-1">
+                                                <div class="pbmit-ihbox-headingicon">
+                                                    <div class="pbmit-ihbox-icon">
+                                                        <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                            <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
+                                                                <i class="pbmit-evgrid-icon pbmit-evgrid-icon-plug-1"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="pbmit-ihbox-contents">
+                                                        <h2 class="pbmit-element-title">Quick installation</h2>
+                                                        <div class="pbmit-heading-desc">Neque blandit consectetur viverra
+                                                            <br>placerat ante.</div>
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Benefits EV-Car</a>
-                                            </h3>
+                                        </div>
+                                        <div class="col-md-6 col-xl-3">
+                                            <div class="pbmit-ihbox-style-1">
+                                                <div class="pbmit-ihbox-headingicon">
+                                                    <div class="pbmit-ihbox-icon">
+                                                        <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                            <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
+                                                                <i class="pbmit-evgrid-icon pbmit-evgrid-icon-map"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="pbmit-ihbox-contents">
+                                                        <h2 class="pbmit-element-title">Free Support</h2>
+                                                        <div class="pbmit-heading-desc">Neque blandit consectetur viverra
+                                                            <br>placerat ante.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
                                 </div>
-                            </article>
-                        </div>
+                                <p>The charging current is set depending on the battery voltage. Initially, if the battery
+                                    voltage is too less, trickle-charge current would be set for charging the battery. Once
+                                    the battery voltage reaches a certain level, a constant current is supplied for
+                                    charging.</p>
+                                <div class="portfolio-contant">
+                                    <div class="pbmit-heading animation-style2">
+                                        <h3 class="pbmit-title mb-3">Final view of this project</h3>
+                                    </div>
+                                    <div class="portfolio-img">
+                                        <div class="portfolio-icon-wrapper">
+                                            <a class="portfolio-icon pbmin-lightbox-video"
+                                               href="https://www.youtube.com/watch?v=SZEflIVnhH8">
+                                                <svg aria-hidden="true" class="e-font-icon-svg e-fas-play"
+                                                     viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z">
+                                                </path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="portfolio-contant">
+                                    <div class="pbmit-heading animation-style2">
+                                        <h3 class="pbmit-title mb-3">What say about client</h3>
+                                    </div>
+                                    <p>The charging current is set depending on the battery voltage. Initially, if the
+                                        battery voltage is too less, trickle-charge current would be set for charging the
+                                        battery. Once the battery voltage reaches a certain level, a constant current is
+                                        supplied for charging.</p>
+                                    <div class="pbmit-ihbox-style-13">
+                                        <div class="pbmit-ihbox-box">
+                                            <div class="pbmit-ihbox-icon">
+                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                    <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
+                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-quote-left"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="pbmit-ihbox-contents">
+                                                <h2 class="pbmit-element-title">“Enabling global enterprises to better
+                                                    manage information the power innovation Quality It is a long established
+                                                    fact that a reader will be distracted”</h2>
+                                                <h4 class="pbmit-element-subtitle">Monika Valdom</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <nav class="navigation post-navigation" aria-label="Posts">
+                                <div class="nav-links">
+                                    <div class="nav-previous">
+                                        <a href="#" rel="prev">
+                                            <span class="pbmit-post-nav-icon">
+                                                <i class="pbmit-base-icon-left-arrow-1"></i>
+                                                <span class="pbmit-post-nav-head">Previous Post</span>
+                                            </span>
+                                            <span class="pbmit-post-nav-wrapper">
+                                                <span class="pbmit-post-nav nav-title">Bikes & Cars</span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <div class="nav-next">
+                                        <a href="#" rel="next">
+                                            <span class="pbmit-post-nav-icon">
+                                                <span class="pbmit-post-nav-head">Next Post</span>
+                                                <i class="pbmit-base-icon-next"></i>
+                                            </span>
+                                            <span class="pbmit-post-nav-wrapper">
+                                                <span class="pbmit-post-nav nav-title">Safety & Privacy</span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </nav>
+                        </article>
                     </div>
                 </section>
-                <!-- Portfolio Grid Col 3 End -->
+                <!-- Single Detail Style 2 End -->
 
             </div>
+            <!-- Page Content End -->
 
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
+                fetch('footer.jsp?v=' + new Date().getTime()) 
                     .then(response => response.text())
                     .then(data => {
                         document.querySelector('.site-footer').innerHTML = data;
@@ -550,7 +649,7 @@
         <!-- Scroll To Top End -->
 
         <!-- JS
-                ============================================ -->
+        ============================================ -->
         <!-- jQuery JS -->
         <script src="js/jquery.min.js"></script>
         <!-- Popper JS -->
@@ -573,8 +672,6 @@
         <script src="js/jquery.countdown.min.js"></script>
         <!-- AOS -->
         <script src="js/aos.js"></script>
-        <!-- Circle Progres -->
-        <script src='js/circle-progress.min.js'></script>
         <!-- GSAP -->
         <script src='js/gsap.js'></script>
         <!-- Scroll Trigger -->
@@ -583,8 +680,6 @@
         <script src='js/SplitText.js'></script>
         <!-- Magnetic -->
         <script src='js/magnetic.js'></script>
-        <!-- Scripts JS -->
-        <script src="js/masonry.min.js"></script>
         <!-- GSAP Animation -->
         <script src='js/gsap-animation.js'></script>
         <!-- Theia Sticky -->
@@ -595,7 +690,7 @@
         <script>(function () {
                         function c() {
                             var b = a.contentDocument || a.contentWindow.document; if (b) {
-                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094cba8ad4fd02',t:'MTc1ODExOTQwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094cca5a64fd02',t:'MTc1ODExOTQxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
                                 b.getElementsByTagName('head')[0].appendChild(d)
                             }
                         }
@@ -625,7 +720,7 @@
         <script defer
                 src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
                 integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
-                data-cf-beacon='{"rayId":"98094cba8ad4fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
+                data-cf-beacon='{"rayId":"98094cca5a64fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
         crossorigin="anonymous"></script>
         <!-- Avatar Dropdown JavaScript -->
         <script>
@@ -670,24 +765,24 @@
                                     switch (itemText) {
                                         case 'Xem thông tin tài khoản':
                                             console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
+                                            // window.location.href = 'account-info.jsp';
                                             break;
                                         case 'Hồ sơ driver':
                                             console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
+                                            // window.location.href = 'driver-profile.jsp';
                                             break;
                                         case 'Cài đặt':
                                             console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
+                                            // window.location.href = 'settings.jsp';
                                             break;
                                         case 'Trợ giúp':
                                             console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
+                                            // window.location.href = 'help.jsp';
                                             break;
                                         case 'Đăng xuất':
                                             console.log('Logout user');
                                             // Add logout logic here
-                                            // window.location.href = 'logout.html';
+                                            // window.location.href = 'logout.jsp';
                                             break;
                                     }
 
@@ -701,6 +796,6 @@
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-grid-col-3.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:25 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:27 GMT -->
 
 </html>

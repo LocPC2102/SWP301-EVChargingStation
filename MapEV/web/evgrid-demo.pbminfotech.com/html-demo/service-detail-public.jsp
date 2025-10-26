@@ -1,7 +1,8 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!doctype html>
 <html class="no-js" lang="en">
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
 
     <head>
         <meta charset="utf-8">
@@ -38,7 +39,6 @@
         <link rel="stylesheet" href="css/style.css">
         <!-- Responsive CSS -->
         <link rel="stylesheet" href="css/responsive.css">
-        
         <!-- Custom Avatar Dropdown CSS -->
         <style>
             .pbmit-header-avatar-dropdown {
@@ -220,50 +220,50 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
-                                                            <li><a href="faq.html">Faq</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="our-plans.jsp">Our Plans</a></li>
+                                                            <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="services.html">Services</a>
+                                                        <a href="services.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.html">Services</a></li>
-                                                            <li class="active"><a href="service-details.html">Service Detail</a></li>
+                                                            <li><a href="services.jsp">Services</a></li>
+                                                            <li class="active"><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                         <ul>
                                                             <li class="">
-                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                             </li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
                                                             <li class="dropdown">
                                                                 <a href="#">Vietnam blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                         </ul>
                                                     </li>
-                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -350,7 +350,7 @@
                         <div class="pbmit-title-bar-content-inner">
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
-                                    <h1 class="pbmit-tbar-title">E-Commerce</h1>
+                                    <h1 class="pbmit-tbar-title">Public Stations</h1>
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">
@@ -362,12 +362,12 @@
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
                                     <span>
-                                        <a title="" href="services.html" class="home"><span>Services</span></a>
+                                        <a title="" href="services.jsp" class="home"><span>Services</span></a>
                                     </span>
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
-                                    <span><span class="post-root post post-post current-item">E-Commerce</span></span>
+                                    <span><span class="post-root post post-post current-item">Public Stations</span></span>
                                 </div>
                             </div>
                         </div>
@@ -379,7 +379,7 @@
             <!-- Page Content -->
             <div class="page-content">
 
-                <!-- Service Details - E-Commerce -->
+                <!-- Service Details - Public Stations -->
                 <section class="site-content service-details">
                     <div class="container">
                         <div class="row">
@@ -387,13 +387,13 @@
                                 <div class="pbmit-entry-content">
                                     <div class="pbmit-service_content">
                                         <div class="pbmit-heading animation-style2">
-                                            <h3 class="pbmit-title mb-3">E-Commerce Integration for EV Charging</h3>
+                                            <h3 class="pbmit-title mb-3">Expanding Public Charging Infrastructure</h3>
                                         </div>
                                         <p class="pbmit-firstletter">
-                                            EV charging isn't just about hardware — it's increasingly a digital service. Through
-                                            <span class="pbmit-global-color"> e-commerce and digital platforms</span>, customers can book, pay, and manage charging sessions online,
-                                            buy charging accessories, and access subscription services. Integrating e-commerce into your charging network creates convenience for users
-                                            and opens new revenue streams for operators and retailers.
+                                            Public charging stations form the backbone of a widespread EV ecosystem. By deploying
+                                            <span class="pbmit-global-color"> public EV charging stations</span> across city centers, highways and public parking areas,
+                                            communities reduce range anxiety and enable electric mobility for everyone. Whether you are a city planner, property owner, or business operator,
+                                            understanding how public charging works and where to place stations is crucial to encourage adoption and support sustainable transport.
                                         </p>
                                         <div class="service-contant">
                                             <div class="row">
@@ -403,14 +403,13 @@
                                                             <div class="pbmit-ihbox-icon">
                                                                 <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
                                                                     <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
+                                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-charging"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Online Bookings</h2>
-                                                                <div class="pbmit-heading-desc">Reserve charging slots easily via web or mobile apps to guarantee availability.</div>
+                                                                <h2 class="pbmit-element-title">City Centers</h2>
+                                                                <div class="pbmit-heading-desc">Install convenient chargers for daily commuters, shoppers and residents.</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -428,8 +427,8 @@
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Digital Payments</h2>
-                                                                <div class="pbmit-heading-desc">Support for app payments, cards, wallets and subscription billing for a seamless experience.</div>
+                                                                <h2 class="pbmit-element-title">Highways & Routes</h2>
+                                                                <div class="pbmit-heading-desc">Fast-charging hubs along key corridors to support long-distance travel.</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -447,8 +446,8 @@
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Hardware & Accessories</h2>
-                                                                <div class="pbmit-heading-desc">Sell chargers, cables and accessories online — bundled with installation options.</div>
+                                                                <h2 class="pbmit-element-title">Public Parking</h2>
+                                                                <div class="pbmit-heading-desc">Turn parking areas into energy hubs with reliable chargers and smart management.</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -459,18 +458,19 @@
                                         <div class="service-wrap">
                                             <div class="row">
                                                 <div class="col-md-12 col-xl-6">
+                                                    <!-- giữ nguyên hình ảnh .service-single-img-first -->
                                                     <div class="service-single-img-first"></div>
                                                 </div>
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-wrapper">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Bring EV services online</h3>
+                                                            <h3 class="pbmit-title">Reliable, accessible charging for all drivers</h3>
                                                         </div>
-                                                        <p>By combining charging infrastructure with e-commerce, operators can improve utilization, offer time-based pricing, and create loyalty programs.</p>
+                                                        <p>Public stations are designed to be robust, easy to use, and integrated with navigation and payment systems so drivers can charge quickly and confidently.</p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Reserve & prepay for charging slots</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Sell and ship charging accessories</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Create subscription & corporate plans</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Fast and ultra-fast charger options</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">24/7 availability and real-time status</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Contactless and app-based payments</span></li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -482,17 +482,18 @@
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-detail-widget-wrap">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Digital-first charging ecosystem</h3>
+                                                            <h3 class="pbmit-title">Scalable public charging networks</h3>
                                                         </div>
-                                                        <p>We build integrated platforms that connect chargers, users, payments and analytics so you can monetize and scale your network.</p>
+                                                        <p>We design scalable networks that can grow with demand — balancing fast chargers for corridors and multi-port stations for urban areas.</p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Custom e-commerce portals & APIs</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Mobile app & wallet integration</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Reporting, billing & loyalty features</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Network planning & site assessment</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Real-time monitoring & maintenance</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Payment & roaming integrations</span></li>
                                                         </ul>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-12 col-xl-6">
+                                                    <!-- giữ nguyên hình ảnh .service-single-img-second -->
                                                     <div class="service-single-img-second"></div>
                                                 </div>
                                             </div>
@@ -503,48 +504,48 @@
                                             <div class="pbmit-heading animation-style2">
                                                 <h3 class="pbmit-title mb-3">Frequently Asked Questions</h3>
                                             </div>
-                                            <div class="accordion" id="accordionEcom">
+                                            <div class="accordion" id="accordionPublicLocal">
                                                 <div class="accordion-item active">
-                                                    <h2 class="accordion-header" id="headingE1">
-                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseE1" aria-expanded="true" aria-controls="collapseE1">
-                                                            <span class="pbmit-accordion-title">How can customers book a charging slot online?</span>
+                                                    <h2 class="accordion-header" id="headingP1">
+                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseP1local" aria-expanded="true" aria-controls="collapseP1local">
+                                                            <span class="pbmit-accordion-title">Where are public charging stations usually located?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseE1" class="accordion-collapse collapse show" aria-labelledby="headingE1" data-bs-parent="#accordionEcom">
-                                                        <div class="accordion-body">Customers can reserve slots via your website or mobile app, choose time, charger type and prepay if required.</div>
+                                                    <div id="collapseP1local" class="accordion-collapse collapse show" aria-labelledby="headingP1" data-bs-parent="#accordionPublicLocal">
+                                                        <div class="accordion-body">Common sites include city parking, shopping centers, highway rest stops and public car parks to maximize accessibility.</div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingE2">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseE2" aria-expanded="false" aria-controls="collapseE2">
-                                                            <span class="pbmit-accordion-title">Which payment methods are supported?</span>
+                                                    <h2 class="accordion-header" id="headingP2">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseP2local" aria-expanded="false" aria-controls="collapseP2local">
+                                                            <span class="pbmit-accordion-title">Can I pay with cards or mobile apps at public stations?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseE2" class="accordion-collapse collapse" aria-labelledby="headingE2" data-bs-parent="#accordionEcom">
-                                                        <div class="accordion-body">We support card payments, mobile wallets, in-app payments, RFID and corporate billing/ subscription models.</div>
+                                                    <div id="collapseP2local" class="accordion-collapse collapse" aria-labelledby="headingP2" data-bs-parent="#accordionPublicLocal">
+                                                        <div class="accordion-body">Yes — modern stations typically support contactless cards, mobile apps, RFID and other cashless methods.</div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingE3">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseE3" aria-expanded="false" aria-controls="collapseE3">
-                                                            <span class="pbmit-accordion-title">Can I sell charging hardware on my site?</span>
+                                                    <h2 class="accordion-header" id="headingP3">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseP3local" aria-expanded="false" aria-controls="collapseP3local">
+                                                            <span class="pbmit-accordion-title">How fast are public chargers?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseE3" class="accordion-collapse collapse" aria-labelledby="headingE3" data-bs-parent="#accordionEcom">
-                                                        <div class="accordion-body">Yes — integrate an online store to sell wallboxes, cables and accessories with delivery or installation add-ons.</div>
+                                                    <div id="collapseP3local" class="accordion-collapse collapse" aria-labelledby="headingP3" data-bs-parent="#accordionPublicLocal">
+                                                        <div class="accordion-body">Speeds vary: Level 2 for slower top-ups, DC fast chargers for 20–60 minute rapid fills, and ultra-fast for very short stops.</div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingE4">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseE4" aria-expanded="false" aria-controls="collapseE4">
-                                                            <span class="pbmit-accordion-title">Do you provide analytics and billing reports?</span>
+                                                    <h2 class="accordion-header" id="headingP4">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseP4local" aria-expanded="false" aria-controls="collapseP4local">
+                                                            <span class="pbmit-accordion-title">Do you offer installation and maintenance for public stations?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseE4" class="accordion-collapse collapse" aria-labelledby="headingE4" data-bs-parent="#accordionEcom">
-                                                        <div class="accordion-body">Yes — our platform includes dashboards for usage, revenue, and customer behaviour to optimize operations.</div>
+                                                    <div id="collapseP4local" class="accordion-collapse collapse" aria-labelledby="headingP4" data-bs-parent="#accordionPublicLocal">
+                                                        <div class="accordion-body">Yes — we provide end-to-end services: site study, installation, network integration and ongoing maintenance.</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -554,26 +555,25 @@
                                 </div>
                             </div>
 
-                            <!-- Sidebar giữ nguyên nhưng đánh dấu E-Commerce active -->
+                            <!-- Sidebar giữ nguyên nhưng đánh dấu Public Stations active -->
                             <div class="col-md-12 col-xl-3 service-right-col sidebar">
                                 <aside class="service-sidebar">
                                     <aside class="widget post-list">
                                         <h2 class="widget-title">Posts</h2>
                                         <div class="all-post-list">
                                             <ul>
-                                                <li><a href="service-details.html"> Home Charging </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html"> Residential Premises</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.html"> Retail & Hospitality</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.html"> Commercial Area </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.html"> Public Stations </a></li>
-                                                <li class="post-active"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html"> E-Commerce </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.html"> Ev Component</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.html"> Potential Buyers </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.html"> Component Battery </a></li>
+                                                <li><a href="service-details.jsp"> Home Charging </a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp"> Residential Premises</a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp"> Retail & Hospitality</a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp"> Commercial Area </a></li>
+                                                <li class="post-active"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp"> Public Stations </a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp"> E-Commerce </a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp"> Ev Component</a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp"> Potential Buyers </a></li>
+                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp"> Component Battery </a></li>
                                             </ul>
                                         </div>
                                     </aside>
-
                                     <aside class="widget pbmit-download-info">
                                         <h2 class="widget-title">Company profile</h2>
                                         <div class="textwidget">
@@ -585,7 +585,7 @@
                                                                 <i class="pbmit-base-icon-pdf"></i>
                                                                 <div class="pbmit-title-wrap">
                                                                     <h3 class="pbmit-download-title">Document of Business</h3>
-                                                                    <span>Brochures</span>
+                                                                    <span>Brouchers</span>
                                                                 </div>
                                                             </div>
                                                             <span class="pbmit-download-item">
@@ -600,8 +600,8 @@
                                                             <div class="pbmit-download-wrap">
                                                                 <i class="pbmit-base-icon-file"></i>
                                                                 <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">Technical Specifications</h3>
-                                                                    <span>Datasheet</span>
+                                                                    <h3 class="pbmit-download-title">Document of Business</h3>
+                                                                    <span>Brouchers</span>
                                                                 </div>
                                                             </div>
                                                             <span class="pbmit-download-item">
@@ -613,11 +613,10 @@
                                             </div>
                                         </div>
                                     </aside>
-
                                     <aside class="widget pbmit-service-ad">
                                         <div class="textwidget">
                                             <div class="pbmit-service-ads">
-                                                <h3 class="pbmit-ads-title">Need an E-Commerce Charging Solution?</h3>
+                                                <h3 class="pbmit-ads-title">Looking Vehicle charging Solution?</h3>
                                                 <div class="pbmit-ads-desc">
                                                     <a href="tel:+(123)-1234-567-8901">
                                                         <i class="pbmit-base-icon-telephone-call"></i>+(123) 1234-567-8901
@@ -626,15 +625,12 @@
                                             </div>
                                         </div>
                                     </aside>
-
                                 </aside>
                             </div>
                         </div>
                     </div>
                 </section>
-                <!-- Service Details End - E-Commerce -->
-
-
+                <!-- Service Details End - Public Stations -->
 
             </div>
             <!-- Page Content End -->
@@ -642,7 +638,7 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
+                fetch('footer.jsp?v=' + new Date().getTime()) 
                     .then(response => response.text())
                     .then(data => {
                         document.querySelector('.site-footer').innerHTML = data;
@@ -797,24 +793,24 @@
                                     switch (itemText) {
                                         case 'Xem thông tin tài khoản':
                                             console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
+                                            // window.location.href = 'account-info.jsp';
                                             break;
                                         case 'Hồ sơ driver':
                                             console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
+                                            // window.location.href = 'driver-profile.jsp';
                                             break;
                                         case 'Cài đặt':
                                             console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
+                                            // window.location.href = 'settings.jsp';
                                             break;
                                         case 'Trợ giúp':
                                             console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
+                                            // window.location.href = 'help.jsp';
                                             break;
                                         case 'Đăng xuất':
                                             console.log('Logout user');
                                             // Add logout logic here
-                                            // window.location.href = 'logout.html';
+                                            // window.location.href = 'logout.jsp';
                                             break;
                                     }
 
@@ -828,6 +824,6 @@
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
 
 </html>

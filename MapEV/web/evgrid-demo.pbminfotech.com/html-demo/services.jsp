@@ -1,19 +1,21 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!doctype html>
 <html class="no-js" lang="en">
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/services.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:12 GMT -->
 
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Home Charging – Evgrid Demo1 HTML Template</title>
+        <title>Services – Evgrid Demo1 HTML Template</title>
         <meta name="robots" content="noindex, follow">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <!-- Favicon -->
         <link rel="shortcut icon" type="image/x-icon" href="images/fevicon.png">
         <!-- CSS
-         ============================================ -->
+           ============================================ -->
         <!-- Bootstrap CSS -->
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <!-- Fontawesome -->
@@ -220,50 +222,50 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
-                                                            <li><a href="faq.html">Faq</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="our-plans.jsp">Our Plans</a></li>
+                                                            <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="services.html">Services</a>
+                                                        <a href="services.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.html">Services</a></li>
-                                                            <li class="active"><a href="service-details.html">Service Detail</a></li>
+                                                            <li class="active"><a href="services.jsp">Services</a></li>
+                                                            <li><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                         <ul>
                                                             <li class="">
-                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                             </li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
                                                             <li class="dropdown">
                                                                 <a href="#">Vietnam blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                         </ul>
                                                     </li>
-                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -350,7 +352,7 @@
                         <div class="pbmit-title-bar-content-inner">
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
-                                    <h1 class="pbmit-tbar-title">Potential Buyers</h1>
+                                    <h1 class="pbmit-tbar-title">Services</h1>
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">
@@ -361,13 +363,7 @@
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
-                                    <span>
-                                        <a title="" href="services.html" class="home"><span>Services</span></a>
-                                    </span>
-                                    <span class="sep">
-                                        <i class="pbmit-base-icon-angle-right"></i>
-                                    </span>
-                                    <span><span class="post-root post post-post current-item">Potential Buyers</span></span>
+                                    <span><span class="post-root post post-post current-item"> Services</span></span>
                                 </div>
                             </div>
                         </div>
@@ -376,264 +372,302 @@
             </div>
             <!-- Title Bar End-->
 
-            <!-- Page Content -->
             <div class="page-content">
 
-                <!-- Service Details - Potential Buyers -->
-                <section class="site-content service-details">
+                <!-- Services Start -->
+                <section class="section-xl pbmit-column-three">
                     <div class="container">
-                        <div class="row">
-                            <div class="col-md-12 col-xl-9 service-left-col">
-                                <div class="pbmit-entry-content">
-                                    <div class="pbmit-service_content">
-                                        <div class="pbmit-heading animation-style2">
-                                            <h3 class="pbmit-title mb-3">EV Charging Solutions for Potential Buyers</h3>
-                                        </div>
-                                        <p class="pbmit-firstletter">
-                                            As electric vehicles become mainstream, <span class="pbmit-global-color">potential EV buyers</span> look for convenient,
-                                            reliable charging infrastructure before they commit. Accessible charging at home, work and in public removes barriers,
-                                            builds confidence, and accelerates the transition to electric mobility. Below are the solutions and services we recommend
-                                            for new and prospective EV owners.
-                                        </p>
-
-                                        <div class="service-contant">
-                                            <div class="row">
-                                                <div class="col-md-4">
-                                                    <div class="pbmit-ihbox-style-1">
-                                                        <div class="pbmit-ihbox-headingicon">
-                                                            <div class="pbmit-ihbox-icon">
-                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
-                                                                    <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-charging-station"></i>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Home Charging</h2>
-                                                                <div class="pbmit-heading-desc">Affordable residential setups tailored for daily charging needs.</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                        <div class="row pbmit-element-posts-wrapper">
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.jsp" rel="tag">Charging</a>
                                                 </div>
-
-                                                <div class="col-md-4">
-                                                    <div class="pbmit-ihbox-style-1">
-                                                        <div class="pbmit-ihbox-headingicon">
-                                                            <div class="pbmit-ihbox-icon">
-                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
-                                                                    <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-place"></i>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Workplace Charging</h2>
-                                                                <div class="pbmit-heading-desc">Charge during the workday—convenient and employer-friendly options.</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.jsp">Home Charging</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Home is Most popular location to charge an EV, with more than 64% of
+                                                        current EV</p>
                                                 </div>
-
-                                                <div class="col-md-4">
-                                                    <div class="pbmit-ihbox-style-1">
-                                                        <div class="pbmit-ihbox-headingicon">
-                                                            <div class="pbmit-ihbox-icon">
-                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
-                                                                    <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Public Access</h2>
-                                                                <div class="pbmit-heading-desc">Widespread public chargers to reduce range anxiety and support travel.</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-charging-station"></i>
                                                 </div>
                                             </div>
                                         </div>
-
-                                        <div class="service-wrap">
-                                            <div class="row">
-                                                <div class="col-md-12 col-xl-6">
-                                                    <!-- giữ nguyên hình ảnh .service-single-img-first -->
-                                                    <div class="service-single-img-first"></div>
-                                                </div>
-                                                <div class="col-md-12 col-xl-6">
-                                                    <div class="service-wrapper">
-                                                        <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Build confidence for new EV owners</h3>
-                                                        </div>
-                                                        <p>We help potential buyers understand charging options, estimate costs, and install the right solution—so switching to an EV is simple and worry-free.</p>
-                                                        <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Guidance on home charger selection & installation</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Workplace and public charging access plans</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Cost estimates, incentives & rebate support</span></li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="service-detail-widget mt-4">
-                                            <div class="row">
-                                                <div class="col-md-12 col-xl-6">
-                                                    <div class="service-detail-widget-wrap">
-                                                        <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Packages for first-time buyers</h3>
-                                                        </div>
-                                                        <p>Tailored packages combine hardware, installation, and after-sales support—ideal for those buying their first EV.</p>
-                                                        <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Turnkey home-charger + installation</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Workplace onboarding & access setup</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Education on incentives, billing and best practices</span></li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-12 col-xl-6">
-                                                    <!-- giữ nguyên hình ảnh .service-single-img-second -->
-                                                    <div class="service-single-img-second"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- FAQ Section -->
-                                        <div class="service-contants mt-5">
-                                            <div class="pbmit-heading animation-style2">
-                                                <h3 class="pbmit-title mb-3">Frequently Asked Questions</h3>
-                                            </div>
-                                            <div class="accordion" id="accordionBuyersLocal">
-                                                <div class="accordion-item active">
-                                                    <h2 class="accordion-header" id="headingB1Local">
-                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseB1Local" aria-expanded="true" aria-controls="collapseB1Local">
-                                                            <span class="pbmit-accordion-title">Why is charging availability important for new buyers?</span>
-                                                        </button>
-                                                    </h2>
-                                                    <div id="collapseB1Local" class="accordion-collapse collapse show" aria-labelledby="headingB1Local" data-bs-parent="#accordionBuyersLocal">
-                                                        <div class="accordion-body">Reliable charging reduces range anxiety, ensures daily usability, and makes EV ownership practical.</div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingB2Local">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseB2Local" aria-expanded="false" aria-controls="collapseB2Local">
-                                                            <span class="pbmit-accordion-title">How much does home charger installation cost?</span>
-                                                        </button>
-                                                    </h2>
-                                                    <div id="collapseB2Local" class="accordion-collapse collapse" aria-labelledby="headingB2Local" data-bs-parent="#accordionBuyersLocal">
-                                                        <div class="accordion-body">Costs vary by site and power upgrade needs; we provide free site assessments and transparent quotes.</div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingB3Local">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseB3Local" aria-expanded="false" aria-controls="collapseB3Local">
-                                                            <span class="pbmit-accordion-title">Are there incentives for installing chargers?</span>
-                                                        </button>
-                                                    </h2>
-                                                    <div id="collapseB3Local" class="accordion-collapse collapse" aria-labelledby="headingB3Local" data-bs-parent="#accordionBuyersLocal">
-                                                        <div class="accordion-body">Many regions offer rebates, tax credits or utility incentives — we can help identify and apply for available programs.</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- End FAQ Section -->
+                                        <a class="pbmit-service-btn" href="service-details.jsp" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
                                     </div>
+                                    <a class="pbmit-link" href="service-details.jsp"></a>
                                 </div>
-                            </div>
-
-                            <!-- Sidebar giữ nguyên nhưng đánh dấu Potential Buyers active -->
-                            <div class="col-md-12 col-xl-3 service-right-col sidebar">
-                                <aside class="service-sidebar">
-                                    <aside class="widget post-list">
-                                        <h2 class="widget-title">Posts</h2>
-                                        <div class="all-post-list">
-                                            <ul>
-                                                <li><a href="service-details.html"> Home Charging </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html"> Residential Premises</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.html"> Retail & Hospitality</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.html"> Commercial Area </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.html"> Public Stations </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html"> E-Commerce </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.html"> Ev Component</a></li>
-                                                <li class="post-active"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.html"> Potential Buyers </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.html"> Component Battery </a></li>
-                                            </ul>
-                                        </div>
-                                    </aside>
-
-                                    <aside class="widget pbmit-download-info">
-                                        <h2 class="widget-title">Company profile</h2>
-                                        <div class="textwidget">
-                                            <div class="download">
-                                                <div class="item-download">
-                                                    <a href="#" target="_blank" rel="noopener noreferrer">
-                                                        <div class="pbmit-download-content">
-                                                            <div class="pbmit-download-wrap">
-                                                                <i class="pbmit-base-icon-pdf"></i>
-                                                                <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">Document of Business</h3>
-                                                                    <span>Brochures</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="pbmit-download-item">
-                                                                <i class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
-                                                            </span>
-                                                        </div>
-                                                    </a>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp" rel="tag">Corporate</a>
                                                 </div>
-                                                <div class="item-download">
-                                                    <a href="#" target="_blank" rel="noopener noreferrer">
-                                                        <div class="pbmit-download-content">
-                                                            <div class="pbmit-download-wrap">
-                                                                <i class="pbmit-base-icon-file"></i>
-                                                                <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">Technical Specifications</h3>
-                                                                    <span>Datasheet</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="pbmit-download-item">
-                                                                <i class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
-                                                            </span>
-                                                        </div>
-                                                    </a>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp">Residential Premises</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Connect your residential charging station to 100% renewable energy
+                                                        with solar panel</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-electric-car"></i>
                                                 </div>
                                             </div>
                                         </div>
-                                    </aside>
-
-                                    <aside class="widget pbmit-service-ad">
-                                        <div class="textwidget">
-                                            <div class="pbmit-service-ads">
-                                                <h3 class="pbmit-ads-title">Looking Vehicle charging Solution?</h3>
-                                                <div class="pbmit-ads-desc">
-                                                    <a href="tel:+(123)-1234-567-8901">
-                                                        <i class="pbmit-base-icon-telephone-call"></i>+(123) 1234-567-8901
-                                                    </a>
+                                        <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.jsp" rel="tag">Eco Fuel</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.jsp">Retail & Hospitality</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Retailers and hotels are expand their EV infrastructure to meet
+                                                        customer expectations</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
                                                 </div>
                                             </div>
                                         </div>
-                                    </aside>
-
-                                </aside>
-                            </div>
+                                        <a class="pbmit-service-btn" href="service-details.jsp" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.jsp"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.jsp" rel="tag">Electric</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.jsp">Commercial Area</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Future Of Electric Commercial Vehicles to be a clean alternative to
+                                                        fossil fuel vehicles</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-renewable-energy"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.jsp" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.jsp"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.jsp" rel="tag">EV Cars</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.jsp">Public Stations</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Public charging stations make EVs more convenient, Although the
+                                                        majority of EV owners charge at home</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-electricity"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.jsp" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.jsp"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.jsp" rel="tag">Ev Station</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.jsp">E-Commerce</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>E-commerce is one of the earliest adopters of EVs industry reports
+                                                        indicate that 15-20% of last mile</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-socket"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.jsp" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.jsp"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.jsp" rel="tag">Solar Energy</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.jsp">Ev Component</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Electric vehicles consists of an electric motor that is powered by a
+                                                        battery pack</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-ev"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.jsp" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.jsp"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.jsp" rel="tag">Corporate</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.jsp">Potential Buyers</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>As automakers attempt to find the most profitable strategy for
+                                                        providing extra features</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-map"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.jsp" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.jsp"></a>
+                                </div>
+                            </article>
+                            <article class="pbmit-service-style-1 col-md-4">
+                                <div class="pbminfotech-post-item">
+                                    <div class="pbmit-box-content-wrap">
+                                        <div class="pbmit-box-content-inner">
+                                            <div class="pbmit-content-box">
+                                                <div class="pbmit-serv-cat">
+                                                    <a href="service-details.jsp" rel="tag">Electric</a>
+                                                </div>
+                                                <h3 class="pbmit-service-title">
+                                                    <a href="service-details.jsp">Component Battery</a>
+                                                </h3>
+                                                <div class="pbmit-service-description">
+                                                    <p>Some minerals make up intricate parts within the cell to ensure the
+                                                        flow of electrical current</p>
+                                                </div>
+                                                <div class="pbmit-service-icon">
+                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-fast-charge"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-service-btn" href="service-details.jsp" title="Home Charging">
+                                            <span class="pbmit-button-icon-wrapper">
+                                                <span class="pbmit-button-icon">
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <a class="pbmit-link" href="service-details.jsp"></a>
+                                </div>
+                            </article>
                         </div>
                     </div>
                 </section>
-                <!-- Service Details End - Potential Buyers -->
-
+                <!-- Services end -->
 
             </div>
-            <!-- Page Content End -->
 
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
+                fetch('footer.jsp?v=' + new Date().getTime()) 
                     .then(response => response.text())
                     .then(data => {
                         document.querySelector('.site-footer').innerHTML = data;
@@ -695,6 +729,8 @@
         <script src="js/jquery.countdown.min.js"></script>
         <!-- AOS -->
         <script src="js/aos.js"></script>
+        <!-- Circle Progres -->
+        <script src='js/circle-progress.min.js'></script>
         <!-- GSAP -->
         <script src='js/gsap.js'></script>
         <!-- Scroll Trigger -->
@@ -703,6 +739,8 @@
         <script src='js/SplitText.js'></script>
         <!-- Magnetic -->
         <script src='js/magnetic.js'></script>
+        <!-- Masonry JS -->
+        <script src="js/masonry.min.js"></script>
         <!-- GSAP Animation -->
         <script src='js/gsap-animation.js'></script>
         <!-- Theia Sticky -->
@@ -713,7 +751,7 @@
         <script>(function () {
                         function c() {
                             var b = a.contentDocument || a.contentWindow.document; if (b) {
-                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094ca93aec4e66',t:'MTc1ODExOTQwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094ca64d27fd02',t:'MTc1ODExOTQwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
                                 b.getElementsByTagName('head')[0].appendChild(d)
                             }
                         }
@@ -743,7 +781,7 @@
         <script defer
                 src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
                 integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
-                data-cf-beacon='{"rayId":"98094ca93aec4e66","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
+                data-cf-beacon='{"rayId":"98094ca64d27fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
         crossorigin="anonymous"></script>
         <!-- Avatar Dropdown JavaScript -->
         <script>
@@ -788,24 +826,24 @@
                                     switch (itemText) {
                                         case 'Xem thông tin tài khoản':
                                             console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
+                                            // window.location.href = 'account-info.jsp';
                                             break;
                                         case 'Hồ sơ driver':
                                             console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
+                                            // window.location.href = 'driver-profile.jsp';
                                             break;
                                         case 'Cài đặt':
                                             console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
+                                            // window.location.href = 'settings.jsp';
                                             break;
                                         case 'Trợ giúp':
                                             console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
+                                            // window.location.href = 'help.jsp';
                                             break;
                                         case 'Đăng xuất':
                                             console.log('Logout user');
                                             // Add logout logic here
-                                            // window.location.href = 'logout.html';
+                                            // window.location.href = 'logout.jsp';
                                             break;
                                     }
 
@@ -819,6 +857,6 @@
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/services.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
 
 </html>
