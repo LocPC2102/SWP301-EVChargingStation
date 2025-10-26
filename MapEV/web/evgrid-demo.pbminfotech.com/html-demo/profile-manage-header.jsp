@@ -364,6 +364,24 @@
                     Verified Account
                 </span>
             </c:if>
+            <c:if test="${sessionScope.user.status == 'Pending'}">
+                <span class="verified-badge">
+                    <i class='bxr  bx-hourglass'></i>
+                    Please update CCCD to use the app  
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'PENDING'}">
+                <span class="verified-badge">
+                    <i class='bxr  bx-hourglass'></i>
+                    Your account is pending
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'REJECTED'}">
+                <span class="verified-badge">
+                    <i class='bx bx-badge-check'></i>
+                    Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.
+                </span>
+            </c:if>
         </div>
     </div>
 

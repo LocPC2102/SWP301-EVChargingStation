@@ -227,7 +227,7 @@
                                                         <a href="about-us.jsp">About us</a>
                                                         <ul>
                                                             <li><a href="our-history.jsp">Our History</a></li>
-                                                            <li><a href="our-plans.jsp">Our Plans</a></li>
+                                                            <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
                                                             <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
@@ -274,11 +274,13 @@
                                     </nav>
                                 </div>
                                 <div class="pbmit-right-box d-flex align-items-center">
-                                    <div class="pbmit-right-box d-flex align-items-center">
+                                    <!-- Check if user is logged in -->
+                                    <% if (session.getAttribute("user") != null) { %>
+                                    <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
                                             <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+                                                <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
                                                 <i class="pbmit-base-icon-arrow-down"></i>
                                             </a>
                                         </div>
@@ -286,61 +288,73 @@
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">Minh béo</h4>
-                                                        <p class="pbmit-user-email">user@example.com</p>
+                                                        <h4 class="pbmit-user-name">${sessionScope.user.fullName}</h4>
+                                                        <p class="pbmit-user-email">${sessionScope.user.email}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewChargingController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+<!--                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-settings"></i>
                                                     <span>Settings</span>
-                                                </a>
+                                                </a>-->
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
-                                                <a href="#" class="pbmit-dropdown-item pbmit-logout">
+                                                <a href="${pageContext.request.contextPath}/LogoutController" class="pbmit-dropdown-item pbmit-logout">                                   
                                                     <i class="pbmit-base-icon-logout"></i>
                                                     <span>Logout</span>
                                                 </a>
                                             </div>
                                         </div>
                                     </div>
+                                    <% } else { %>
+                                    <!-- Not logged in - Show Sign In button -->
+                                    <div class="pbmit-sign-in-btn">
+                                        <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/index.html">
+                                            <span class="pbmit-button-text">
+                                                <i class="pbmit-base-icon-user-3"></i> Sign In
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <% } %>
+
                                     <div class="pbmit-header-search-btn">
                                         <a href="#" title="Search">
                                             <i class="pbmit-base-icon-search-1"></i>
                                         </a>
                                     </div>
                                     <div class="pbmit-button-box-second">
-                                        <a class="pbmit-btn " href="#">
-                                            <span class="pbmit-button-text">Find Station</span>	
+                                        <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp">
+                                            <span class="pbmit-button-text">Find Station</span>
                                             <span class="pbmit-button-icon-wrapper">
                                                 <span class="pbmit-button-icon">
-                                                    <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
                                                 </span>
                                             </span>
                                         </a>
                                         <div class="pbmit-sticky-corner  pbmit-top-right-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill=""
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 16 16 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                         <div class="pbmit-sticky-corner pbmit-bottom-left-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -383,28 +397,28 @@
                                 <!-- Home -->
                                 <div>
                                     <div class="sitemap_text">
-                                        <h1 class="content__info-h1"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">Home</a></h1>
+                                        <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">Home</a></h1>
                                     </div>
                                 </div>
 
                                 <!-- About us -->
                                 <div>
                                     <div class="sitemap_text">
-                                        <h1 class="content__info-h1"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/about-us.jsp">About us</a></h1>
+                                        <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/about-us.jsp">About us</a></h1>
                                     </div>
                                     <div class="sitemap_text">  
                                         <div class="sitemap_text-sub">
-                                            <h3><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/our-history.jsp">Our history</a></h3>
+                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/our-history.jsp">Our history</a></h3>
                                         </div>  
                                     </div>
                                     <div class="sitemap_text">  
                                         <div class="sitemap_text-sub">
-                                            <h3><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/our-plans.jsp">Our plans</a></h3>
+                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/${pageContext.request.contextPath}/ViewSubscriptionPlans">Our plans</a></h3>
                                         </div>  
                                     </div>
                                     <div class="sitemap_text">  
                                         <div class="sitemap_text-sub">
-                                            <h3><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/faq.jsp">Faqs</a></h3>
+                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/faq.jsp">Faqs</a></h3>
                                         </div>  
                                     </div>
                                 </div>
@@ -412,16 +426,16 @@
                                 <!-- Service  -->
                                 <div>
                                     <div class="sitemap_text">
-                                        <h1 class="content__info-h1"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></h1>
+                                        <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></h1>
                                     </div>
                                     <div class="sitemap_text">  
                                         <div class="sitemap_text-sub">
-                                            <h3><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></h3>
+                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></h3>
                                         </div> 
                                     </div> 
                                     <div class="sitemap_text">  
                                         <div class="sitemap_text-sub">
-                                            <h3><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service Detail</a></h3>
+                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service Detail</a></h3>
                                         </div>  
                                     </div>
                                 </div>
@@ -429,11 +443,11 @@
                                 <!-- Portfolio -->
                                 <div>
                                     <div class="sitemap_text">
-                                        <h1 class="content__info-h1"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a></h1>
+                                        <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a></h1>
                                     </div>
                                     <div class="sitemap_text">  
                                         <div class="sitemap_text-sub">
-                                            <h3><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.jsp">EV Charging Station</a></h3>
+                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.jsp">EV Charging Station</a></h3>
                                         </div>  
                                     </div>
                                 </div>
@@ -502,7 +516,7 @@
                                 </div>
 
                                 <div class="sitemap_text">
-                                    <h1 class="content__info-h1"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/contact-us.jsp">Contact</a></h1>
+                                    <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/contact-us.jsp">Contact</a></h1>
                                 </div>
                                 <div class="sitemap_text">
                                     <h1 class="content__info-h1"><a href="">Sign in</a></h1>
@@ -511,13 +525,13 @@
                                     <h1 class="content__info-h1"><a href="">Find station</a></h1>
                                 </div>
                                 <div class="sitemap_text">
-                                    <h1 class="content__info-h1"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/privacy.jsp">Privacy policy</a></h1>
+                                    <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/privacy.jsp">Privacy policy</a></h1>
                                 </div>
                                 <div class="sitemap_text">
-                                    <h1 class="content__info-h1"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/sitemap.jsp">Sitemap</a></h1>
+                                    <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/sitemap.jsp">Sitemap</a></h1>
                                 </div>
                                 <div class="sitemap_text">
-                                    <h1 class="content__info-h1"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/comingsoon.jsp">App mobile</a></h1>
+                                    <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/comingsoon.jsp">App mobile</a></h1>
                                 </div>
                             </div>
 

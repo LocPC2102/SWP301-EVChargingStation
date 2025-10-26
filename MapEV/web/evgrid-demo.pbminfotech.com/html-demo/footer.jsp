@@ -69,7 +69,7 @@
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/our-history.jsp">Our history</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/our-plans.jsp">Our plans</a></li>
+                                <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our plans</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/blog-sortable-grid-view.jsp">Blogs</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/faq.jsp">FAQs</a></li>
                                 <!--<li><a href="http://localhost:8084/MapEV/index.jsp">Sign in</a></li>-->
