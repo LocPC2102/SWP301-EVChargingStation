@@ -94,6 +94,29 @@ public class ChargingSessionController extends HttpServlet {
             return;
         }
 
+        // kiem tra xe co ton tai khong
+        VehicleDAO vehicleDAO = new VehicleDAO();
+        try {
+            java.util.List<Vehicle> userVehicles = vehicleDAO.getVehiclesByUserId(loginUser.getUserId());
+
+            if (userVehicles == null || userVehicles.isEmpty()) {
+                System.out.println("[WARN] User has no registered vehicles");
+                HttpSession session = request.getSession();
+                session.setAttribute("ERROR", "You don't have any registered vehicles. Please add a vehicle first to start charging.");
+                session.setAttribute("CLOSE_MODAL", true);
+                response.sendRedirect("ViewChargingController");
+                return;
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error checking user vehicles: " + e.getMessage());
+            e.printStackTrace();
+            HttpSession session = request.getSession();
+            request.setAttribute("ERROR", "System error. Failed to verify your vehicles. Please try again.");
+            session.setAttribute("CLOSE_MODAL", true);
+            response.sendRedirect("ViewChargingController");
+            return;
+        }
+
         // Kiểm tra sự tồn tại của StationId, PoleId, ConnectorId
         if (!sessionDAO.isConnectorExist(stationId, poleId, connectorId)) {
             System.out.println("[WARN] Connector not available.");
@@ -113,7 +136,6 @@ public class ChargingSessionController extends HttpServlet {
         // If user chose a different vehicle, make it default first so DAO picks it
         if (selectedVehicleId != null && !selectedVehicleId.isEmpty()) {
             try {
-                VehicleDAO vehicleDAO = new VehicleDAO();
                 Vehicle v = vehicleDAO.getVehicleById(selectedVehicleId);
                 if (v != null && loginUser.getUserId().equals(v.getUserId())) {
                     vehicleDAO.toggleVehicleDefault(loginUser.getUserId(), selectedVehicleId, true);

@@ -269,7 +269,7 @@ public class VehicleDAO {
             ps.setString(1, vehicleId);
             int result = ps.executeUpdate();
             if (result > 0) {
-                System.out.println("✅ Deleted vehicle: " + vehicleId);
+                System.out.println("Deleted vehicle: " + vehicleId);
                 return true;
             }
             return false;

@@ -401,7 +401,8 @@
                                                              border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
                                                              box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
                                                              inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
-                                                             margin-right: 15px;">
+                                                             margin-right: 15px;
+                                                             cursor: pointer;">
                                                             <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
                                                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                                                             <circle cx="12" cy="7" r="4"/>
@@ -2399,6 +2400,4 @@
                 });
         </script>
     </body>
-
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:31:26 GMT -->
 </html>

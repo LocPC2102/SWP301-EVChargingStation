@@ -189,9 +189,9 @@ public class VehicleController extends HttpServlet {
                         boolean success = dao.toggleVehicleDefault(userId, vehicleId, newIsDefault);
 
                         if (success) {
-                            session.setAttribute("SUCCESS", "Vehicle status updated successfully!");
+                            request.setAttribute("SUCCESS", "Vehicle status updated successfully!");
                         } else {
-                            session.setAttribute("error", "Failed to update vehicle status.");
+                            request.setAttribute("error", "Failed to update vehicle status.");
                         }
                     } catch (Exception e) {
                         session.setAttribute("error", "Error updating vehicle status: " + e.getMessage());
@@ -204,7 +204,7 @@ public class VehicleController extends HttpServlet {
 
         } catch (Exception e) {
             e.printStackTrace();
-            request.setAttribute("error", "Lỗi hệ thống: " + e.getMessage());
+            request.setAttribute("error", "System error: " + e.getMessage());
             request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
         }
     }
