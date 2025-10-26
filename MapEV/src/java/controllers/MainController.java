@@ -179,7 +179,7 @@ public class MainController extends HttpServlet {
                             } else if ("createStaff".equalsIgnoreCase(action)) {
                                 url = "AddStaffController";
                             } else if ("manageStaff".equalsIgnoreCase(action)) {
-                                url = "StaffController";
+                                url = "/StaffController";
                             } else if ("manageUsers".equalsIgnoreCase(action)) {
                                 url = "UserAdminController";
                             } else if ("listIncidents".equalsIgnoreCase(action)) {

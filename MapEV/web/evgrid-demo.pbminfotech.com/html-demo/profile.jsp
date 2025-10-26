@@ -167,12 +167,13 @@
                 color: #10b981;
             }
 
+            /* Cập nhật màu nút Edit Profile */
             .edit-profile-btn {
                 display: flex;
                 align-items: center;
                 gap: 8px;
                 padding: 12px 24px;
-                background: #1f2937;
+                background: linear-gradient(135deg, #10b981, #059669); /* Màu xanh */
                 color: white;
                 border: none;
                 border-radius: 10px;
@@ -180,11 +181,12 @@
                 font-weight: 600;
                 cursor: pointer;
                 transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25); /* Thêm shadow để nổi bật */
             }
 
             .edit-profile-btn:hover {
-                background: #111827;
-                box-shadow: 0 4px 12px rgba(31, 41, 55, 0.25);
+                background: linear-gradient(135deg, #059669, #047857); /* Màu xanh đậm hơn khi hover */
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); /* Shadow đậm hơn khi hover */
                 transform: translateY(-2px);
             }
 
@@ -279,12 +281,13 @@
                 margin: 0;
             }
 
+            /* Cập nhật màu nút Add Vehicle */
             .add-vehicle-btn {
                 display: flex;
                 align-items: center;
                 gap: 8px;
                 padding: 12px 24px;
-                background: #1f2937;
+                background: linear-gradient(135deg, #10b981, #059669); /* Màu xanh */
                 color: white;
                 border: none;
                 border-radius: 10px;
@@ -292,11 +295,12 @@
                 font-weight: 600;
                 cursor: pointer;
                 transition: all 0.3s ease;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25); /* Thêm shadow để nổi bật */
             }
 
             .add-vehicle-btn:hover {
-                background: #111827;
-                box-shadow: 0 4px 12px rgba(31, 41, 55, 0.25);
+                background: linear-gradient(135deg, #059669, #047857); /* Màu xanh đậm hơn khi hover */
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); /* Shadow đậm hơn khi hover */
                 transform: translateY(-2px);
             }
 

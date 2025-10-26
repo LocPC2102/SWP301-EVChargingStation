@@ -182,7 +182,19 @@ public class UserAdminController extends HttpServlet {
             request.setAttribute("currentSearchName", searchName);
             request.setAttribute("currentSearchEmail", searchEmail);
             request.setAttribute("currentSearchPhone", searchPhone);
-
+            try {
+                Map<String, Integer> stats = userDAO.getUserStatistics();
+                request.setAttribute("totalDrivers", stats.get("totalDrivers"));
+                request.setAttribute("pendingDrivers", stats.get("pendingDrivers"));
+                request.setAttribute("activeDrivers", stats.get("activeDrivers"));
+                request.setAttribute("todaySignups", stats.get("todaySignups"));
+            } catch (Exception e) {
+                log("Lỗi khi tải thống kê user: " + e.getMessage(), e);
+                request.setAttribute("totalDrivers", 0);
+                request.setAttribute("pendingDrivers", 0);
+                request.setAttribute("activeDrivers", 0);
+                request.setAttribute("todaySignups", 0);
+            }
             request.setAttribute("view", "/evgrid-demo-admin/assets/users.jsp");
             request.setAttribute("activePage", "users");
             request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp")
