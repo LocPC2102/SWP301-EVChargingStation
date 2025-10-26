@@ -72,8 +72,8 @@
                 transition: transform 0.3s ease;
             }
             .pbmit-avatar-trigger img {
-                width: 60px;
-                height: 60px;
+                width: 50px !important; /* Tăng kích thước chiều rộng */
+                height: 50px !important; /* Tăng kích thước chiều cao */
                 border-radius: 50%;
                 object-fit: cover;
                 border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
@@ -81,6 +81,8 @@
                     0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
                     inset 0 0 8px rgba(255, 255, 255, 0.3); /* Hiệu ứng viền bên trong */
                 transition: all 0.3s ease;
+                cursor: pointer; /* Thêm con trỏ khi hover */
+                margin-right: 15px;
             }
 
             .pbmit-avatar-trigger img:hover {
@@ -368,7 +370,7 @@
                                     <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
-                                            <a href="#" class="pbmit-avatar-trigger" title="User Menu">
+                                            <div class="pbmit-avatar-trigger" title="User Menu">
                                                 <!-- Hiển thị avatar với logic đồng bộ -->
                                                 <c:choose>
                                                     <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
@@ -393,18 +395,22 @@
                                                     </c:when>
                                                     <c:otherwise>
                                                         <!-- Default avatar icon nếu chưa có ảnh -->
-                                                        <div style="width: 40px; height: 40px; border-radius: 50%;
+                                                        <div style="width: 50px; height: 50px; border-radius: 50%;
                                                              background: linear-gradient(135deg, #10b981, #059669);
-                                                             display: flex; align-items: center; justify-content: center;">
-                                                            <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                             display: flex; align-items: center; justify-content: center;
+                                                             border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                                                             box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
+                                                             inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
+                                                             margin-right: 15px;">
+                                                            <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
                                                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                                                             <circle cx="12" cy="7" r="4"/>
                                                             </svg>
                                                         </div>
                                                     </c:otherwise>
                                                 </c:choose>
-                                                <i class="pbmit-base-icon-arrow-down"></i>
-                                            </a>
+                                                <!--<i class="pbmit-base-icon-arrow-down"></i>-->
+                                            </div>
                                         </div>
                                         <div class="pbmit-dropdown-menu">
                                             <div class="pbmit-dropdown-header">
@@ -433,8 +439,13 @@
                                                                 </div>
                                                             </c:when>
                                                             <c:otherwise>
-                                                                <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); display: flex; align-items: center; justify-content: center;">
-                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i>
+                                                                <div style="width: 40px; height: 40px; border-radius: 50%;
+                                                                     background: linear-gradient(135deg, #10b981, #059669);
+                                                                     display: flex; align-items: center; justify-content: center;">
+                                                                    <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                                    <circle cx="12" cy="7" r="4"/>
+                                                                    </svg>
                                                                 </div>
                                                             </c:otherwise>
                                                         </c:choose>
