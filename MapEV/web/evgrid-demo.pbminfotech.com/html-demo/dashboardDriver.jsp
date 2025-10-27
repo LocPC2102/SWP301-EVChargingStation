@@ -230,6 +230,18 @@
                 box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
             }
 
+            .btn.disabled {
+                background: #d1d5db; /* Màu xám nhạt */
+                color: #9ca3af; /* Màu chữ xám */
+                cursor: not-allowed; /* Con trỏ hiển thị không khả dụng */
+                box-shadow: none; /* Loại bỏ hiệu ứng shadow */
+            }
+
+            .btn.disabled:hover {
+                transform: none; /* Không có hiệu ứng hover */
+                box-shadow: none;
+            }
+
             .time-info {
                 font-size: 12px;
                 color: #6b7280;
@@ -1157,7 +1169,7 @@
 
             .toast {
                 pointer-events: auto;
-                background: rgba(255, 255, 255, 0.8); /* Màu trắng với độ trong suốt 80% */
+                background: rgba(255, 255, 255, 1); /* Màu trắng với độ trong suốt 80% */
                 backdrop-filter: blur(10px); /* Làm mờ nền phía sau */
                 border-radius: 12px;
                 padding: 16px 20px;
@@ -1274,7 +1286,7 @@
                 height: 3px;
                 background: #10b981;
                 border-radius: 0 0 12px 12px;
-                animation: progress 5s linear forwards;
+                animation: progress 8s linear forwards;
             }
 
             .toast-progress.error {
@@ -1343,13 +1355,17 @@
                                     </c:when>
                                     <c:otherwise>
                                         <c:choose>
-                                            <c:when test="${not empty sessionScope.user}">
+                                            <c:when test="${sessionScope.user.status == 'ACTIVE'}">
+                                                <!-- Nút khả dụng cho user Active -->
                                                 <button type="button" class="btn" id="startBtn">
                                                     <i class='bx bx-qr-scan'></i> Scan QR to Start
                                                 </button>
                                             </c:when>
                                             <c:otherwise>
-                                                <a href="login.jsp" class="btn">Login to Charge</a>
+                                                <!-- Nút bị vô hiệu hóa cho user không phải Active -->
+                                                <button type="button" class="btn disabled" onclick="showStatusError('${sessionScope.user.status}')">
+                                                    <i class='bx bx-qr-scan'></i> Scan QR to Start
+                                                </button>
                                             </c:otherwise>
                                         </c:choose>
                                     </c:otherwise>
@@ -1927,6 +1943,13 @@
                 startBtn.addEventListener("click", () => {
                     console.log("Opening combined modal...");
 
+                    const vehicleList = document.querySelectorAll('input[name="selectedVehicle"]');
+
+                    if (vehicleList.length === 0) {
+                        showToast('Error', 'No vehicles found. Please add a vehicle before starting a charging session.', 'error');
+                        return;
+                    }
+
                     // Reset state
                     scannedQrData = null;
                     selectedVehicleId = null;
@@ -1962,24 +1985,39 @@
 
             // Close combined modal
             function closeCombinedModal() {
+                console.log("Closing combined modal...");
+
                 // Đóng modal ngay lập tức
-                document.getElementById("combinedModal").style.display = "none";
+                const modal = document.getElementById("combinedModal");
+                if (modal) {
+                    modal.style.display = "none";
+                }
 
                 // Clear reader element
-                document.getElementById("reader").innerHTML = "";
+                const readerElement = document.getElementById("reader");
+                if (readerElement) {
+                    readerElement.innerHTML = "";
+                }
 
                 // Reset variables
                 scannedQrData = null;
                 selectedVehicleId = null;
 
-                // Chỉ dừng scanner nếu nó đang chạy
+                // Dừng scanner nếu đang chạy
                 if (html5QrCode) {
                     html5QrCode.stop().then(() => {
-                        console.log("Scanner stopped in closeCombinedModal");
+                        console.log("Scanner stopped successfully");
+                        html5QrCode = null; // ✅ RESET SCANNER INSTANCE
                     }).catch(err => {
-                        // Bỏ qua lỗi nếu scanner đã dừng rồi
                         console.log("Scanner already stopped or not running");
+                        html5QrCode = null; // ✅ RESET SCANNER INSTANCE EVEN IF ERROR
                     });
+                }
+
+                // ✅ RESET STATUS MESSAGE
+                const qrStatus = document.getElementById("qrStatus");
+                if (qrStatus) {
+                    qrStatus.textContent = "Point camera at QR code";
                 }
             }
         </script>
@@ -2099,7 +2137,7 @@
             }
 
             updateBatteryAndSessionInfo();
-            setInterval(updateBatteryAndSessionInfo, 1000);
+//            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
@@ -2109,6 +2147,16 @@
             </c:if>
             <c:if test="${not empty ERROR}">
                 showToast('Error', '${ERROR}', 'error');
+                <c:if test="${not empty CLOSE_MODAL}">
+                closeCombinedModal();
+                    <c:remove var="CLOSE_MODAL" scope="session" />
+                </c:if>
+            </c:if>
+            <c:if test="${not empty SUCCESS}">
+                <c:remove var="SUCCESS" scope="session" />
+            </c:if>
+            <c:if test="${not empty ERROR}">
+                <c:remove var="ERROR" scope="session" />
             </c:if>
             });
 
@@ -2142,7 +2190,7 @@
                 // Auto hide after 5 seconds
                 setTimeout(function () {
                     hideToast(toastId);
-                }, 5000);
+                }, 8000);
 
             }
 
@@ -2154,6 +2202,20 @@
                         toast.remove();
                     }, 300);
                 }
+            }
+
+            function showStatusError(status) {
+                let message = '';
+                if (status === 'PENDING' || status === 'Pending') {
+                    message = 'Your account is pending verification. Please complete the verification process to use this feature.';
+                } else if (status === 'REJECTED') {
+                    message = 'Your account has been rejected. Please contact support for further assistance.';
+                } else {
+                    message = 'Your account status does not allow you to use this feature.';
+                }
+
+                // Hiển thị thông báo lỗi trong toast
+                showToast('Access Denied', message, 'error');
             }
         </script>
     </body>

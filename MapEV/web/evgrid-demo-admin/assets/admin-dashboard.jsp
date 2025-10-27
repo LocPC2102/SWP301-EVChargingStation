@@ -286,14 +286,14 @@
 
                                 <label class="detail-label">Status</label>
                                 <div class="detail-value">
-                                    <select name="status">
-                                        <option value="PENDING" ${detailedUser.status == 'PENDING' ? 'selected' : ''}>PENDING</option>
-                                        <option value="ACTIVE" ${detailedUser.status == 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
-                                        <option value="REJECTED" ${detailedUser.status == 'REJECTED' ? 'selected' : ''}>REJECTED</option>
-                                        <option value="INACTIVE" ${detailedUser.status == 'INACTIVE' ? 'selected' : ''}>INACTIVE</option>
-                                        <option value="BANNED" ${detailedUser.status == 'BANNED' ? 'selected' : ''}>BANNED</option>
-                                    </select>
-                                </div>
+                                    <select name="status">
+                                        <option value="Pending" ${detailedUser.status == 'Pending' ? 'selected' : ''}>Pending</option>
+                                        <option value="Active" ${detailedUser.status == 'Active' ? 'selected' : ''}>Active</option>
+                                        <option value="Rejected" ${detailedUser.status == 'Rejected' ? 'selected' : ''}>Rejected</option>
+                                        <option value="Inactive" ${detailedUser.status == 'Inactive' ? 'selected' : ''}>Inactive</option>
+                                        <option value="Banned" ${detailedUser.status == 'Banned' ? 'selected' : ''}>Banned</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
 

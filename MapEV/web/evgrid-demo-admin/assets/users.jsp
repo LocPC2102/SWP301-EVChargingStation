@@ -25,7 +25,7 @@
                 <p>${totalDrivers}</p>
                 <span class="stat-from">from 2024</span>
             </div>
-            
+
             <span class="stat-change increase">
                 <i class="fas fa-arrow-up"></i>
                 5.0%
@@ -100,7 +100,7 @@
     <form method="get" action="${pageContext.request.contextPath}/UserAdminController" class="new-filter-form">
         <%-- Gửi action 'manageUsers' để controller biết phải làm gì --%>
         <input type="hidden" name="action" value="manageUsers">
-        
+
         <%-- Các trường ẩn này sẽ được JS cập nhật và gửi đi --%>
         <input type="hidden" name="searchName" id="hiddenSearchName" value="${currentSearchName}">
         <input type="hidden" name="searchEmail" id="hiddenSearchEmail" value="${currentSearchEmail}">
@@ -120,12 +120,12 @@
                     <fmt:message key="userList.search.phone"/>
                 </option>
             </select>
-            
+
             <%-- A2. Ô input search chính --%>
             <div class="search-input-wrapper">
                 <i class="search-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+                    <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
                     </svg>
                 </i>
                 <%-- Đặt placeholder động --%>
@@ -135,11 +135,11 @@
                 <c:set var="currentPlaceholder" value="${namePlaceholder}" />
                 <c:if test="${currentSearchType == 'email'}"><c:set var="currentPlaceholder" value="${emailPlaceholder}" /></c:if>
                 <c:if test="${currentSearchType == 'phone'}"><c:set var="currentPlaceholder" value="${phonePlaceholder}" /></c:if>
-                
-                <input 
-                    type="text" 
-                    id="searchQueryInput" 
-                    value="${currentSearchQuery}"
+
+                    <input 
+                        type="text" 
+                        id="searchQueryInput" 
+                        value="${currentSearchQuery}"
                     placeholder="${currentPlaceholder}"
                     class="search-input-main">
             </div>
@@ -149,22 +149,22 @@
         <div class="filter-actions-wrapper">
             <%-- B1. Filter theo Status (như yêu cầu) --%>
             <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
-                <option value="" ${empty currentStatusFilter ? 'selected' : ''}><fmt:message key="userList.filter.status"/>...</option>
-                <option value="PENDING" ${currentStatusFilter == 'PENDING' ? 'selected' : ''}><fmt:message key="status.user.PENDING" /></option>
-                <option value="ACTIVE" ${currentStatusFilter == 'ACTIVE' ? 'selected' : ''}><fmt:message key="status.user.ACTIVE" /></option>
-                <option value="REJECTED" ${currentStatusFilter == 'REJECTED' ? 'selected' : ''}><fmt:message key="status.user.REJECTED" /></option>
-                <option value="INACTIVE" ${currentStatusFilter == 'INACTIVE' ? 'selected' : ''}><fmt:message key="status.user.INACTIVE" /></option>
-                <option value="BANNED" ${currentStatusFilter == 'BANNED' ? 'selected' : ''}><fmt:message key="status.user.BANNED" /></option>
-            </select>
-            
+                <option value="" ${empty currentStatusFilter ? 'selected' : ''}><fmt:message key="userList.filter.status"/>...</option>
+                <option value="Pending" ${currentStatusFilter == 'Pending' ? 'selected' : ''}><fmt:message key="status.user.PENDING" /></option>
+                <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}><fmt:message key="status.user.ACTIVE" /></option>
+                <option value="Rejected" ${currentStatusFilter == 'Rejected' ? 'selected' : ''}><fmt:message key="status.user.REJECTED" /></option>
+                <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}><fmt:message key="status.user.INACTIVE" /></option>
+                <option value="Banned" ${currentStatusFilter == 'Banned' ? 'selected' : ''}><fmt:message key="status.user.BANNED" /></option>
+            </select>
+
             <%-- B2. Nút Filter (giống hình) --%>
             <button type="submit" class="btn btn-filter">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
+                <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
                 </svg>
                 <fmt:message key="button.filter" />
             </button>
-            
+
             <%-- B3. Nút Xóa Lọc --%>
             <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers" class="btn-clear-filter"><fmt:message key="button.clearFilter" /></a>
         </div>
@@ -223,7 +223,7 @@
                             <i class="fas fa-eye toggle-balance-visibility" style="cursor: pointer; float:right;" title="${toggleTitle}"></i>
                         </td>
                         <td>
-                            <span class="status-badge ${u.status == 'ACTIVE' ? 'status-active' : u.status == 'PENDING' ? 'status-pending' : u.status == 'REJECTED' ? 'status-rejected' : u.status == 'BANNED' ? 'status-banned' : 'status-inactive'}">
+                            <span class="status-badge ${u.status == 'Active' ? 'status-active' : u.status == 'Pending' ? 'status-pending' : u.status == 'Rejected' ? 'status-rejected' : u.status == 'Banned' ? 'status-banned' : 'status-inactive'}">
                                 ${u.status}
                             </span>
                         </td>
@@ -260,7 +260,7 @@
 <%-- ============================================= --%>
 <%-- CSS VÀ SCRIPT MỚI --%>
 <%-- ============================================= --%>
-<style>  
+<style>
     /* --- CSS Nút Bấm Cũ --- */
     .action-cell {
         white-space: nowrap; /* Prevent buttons from wrapping */
@@ -331,19 +331,20 @@
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
     }
 </style>
-       
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        
+
         // --- Script Ẩn/Hiện Số Dư (Giữ nguyên) ---
         const toggleIcons = document.querySelectorAll('.toggle-balance-visibility');
         toggleIcons.forEach(icon => {
             icon.addEventListener('click', function () {
                 const balanceSpan = this.parentElement.querySelector('.wallet-balance-value');
-                if (!balanceSpan) return;
+                if (!balanceSpan)
+                    return;
                 const actualBalance = balanceSpan.getAttribute('data-balance');
                 const isMasked = balanceSpan.textContent === '******';
-                
+
                 const showTitle = '<fmt:message key="userList.tooltip.showBalance"/>';
                 const hideTitle = '<fmt:message key="userList.tooltip.hideBalance"/>';
 
@@ -370,7 +371,7 @@
         });
 
         // --- MỚI: JAVASCRIPT CHO THANH SEARCH ---
-        
+
         // Lấy các element
         const searchTypeSelect = document.getElementById('searchTypeSelect');
         const searchQueryInput = document.getElementById('searchQueryInput');
@@ -390,7 +391,7 @@
         function updateHiddenFields() {
             const query = searchQueryInput.value;
             const type = searchTypeSelect.value;
-            
+
             // Xóa hết giá trị cũ
             hiddenSearchName.value = '';
             hiddenSearchEmail.value = '';
@@ -413,20 +414,20 @@
         }
 
         // --- Gắn sự kiện ---
-        if(searchQueryInput) {
+        if (searchQueryInput) {
             // 1. Khi gõ vào ô search
             searchQueryInput.addEventListener('input', updateHiddenFields);
         }
 
-        if(searchTypeSelect) {
+        if (searchTypeSelect) {
             // 2. Khi thay đổi loại search (Name/Email/Phone)
-            searchTypeSelect.addEventListener('change', function() {
-                updatePlaceholder(); 
-                updateHiddenFields(); 
+            searchTypeSelect.addEventListener('change', function () {
+                updatePlaceholder();
+                updateHiddenFields();
             });
         }
-        
-        if(form) {
+
+        if (form) {
             // 3. Khi submit form, đảm bảo dữ liệu là mới nhất
             form.addEventListener('submit', updateHiddenFields);
         }
