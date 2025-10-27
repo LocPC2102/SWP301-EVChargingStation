@@ -1355,7 +1355,7 @@
                                     </c:when>
                                     <c:otherwise>
                                         <c:choose>
-                                            <c:when test="${sessionScope.user.status == 'ACTIVE'}">
+                                            <c:when test="${sessionScope.user.status == 'Active'}">
                                                 <!-- Nút khả dụng cho user Active -->
                                                 <button type="button" class="btn" id="startBtn">
                                                     <i class='bx bx-qr-scan'></i> Scan QR to Start
@@ -2137,7 +2137,7 @@
             }
 
             updateBatteryAndSessionInfo();
-//            setInterval(updateBatteryAndSessionInfo, 1000);
+            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {

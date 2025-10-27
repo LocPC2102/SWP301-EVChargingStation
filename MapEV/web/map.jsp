@@ -1046,7 +1046,7 @@
                                     const isAvailable = conn.status === 'Available';
                                     const isBooked = conn.status === 'Booking';
 
-                                    const isUserActive = '${sessionScope.user.status}' === 'ACTIVE';
+                                    const isUserActive = '${sessionScope.user.status}' === 'Active';
 
                                     if (isAvailable) {
                                         if (isUserActive) {

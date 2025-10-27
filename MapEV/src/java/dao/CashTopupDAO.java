@@ -77,7 +77,7 @@ public class CashTopupDAO {
             String insertTransactionSql = 
                 "INSERT INTO Transactions (UserId, TransactionType, Amount, PaymentDetails, " +
                 "WalletBalanceBefore, WalletBalanceAfter, Status) " +
-                "VALUES (?, 'CASH_TOPUP', ?, ?, ?, ?, 'Completed')";
+                "VALUES (?, 'Cash Topup', ?, ?, ?, ?, 'Completed')";
             
             psInsertTransaction = conn.prepareStatement(insertTransactionSql);
             psInsertTransaction.setString(1, userId);
@@ -136,7 +136,7 @@ public class CashTopupDAO {
             "u.FullName, u.CCCD, u.PhoneNumber " +
             "FROM Transactions t " +
             "INNER JOIN Users u ON t.UserId = u.UserId " +
-            "WHERE t.TransactionType = 'CASH_TOPUP' " +
+            "WHERE t.TransactionType = 'Cash Topup' " +
             "AND CAST(t.CreatedAt AS DATE) = CAST(GETDATE() AS DATE) " +
             "AND JSON_VALUE(t.PaymentDetails, '$.staffId') = ? " +
             "ORDER BY t.CreatedAt DESC";
@@ -175,7 +175,7 @@ public class CashTopupDAO {
         String sql = 
             "SELECT COUNT(*) as TotalCount, SUM(Amount) as TotalAmount " +
             "FROM Transactions " +
-            "WHERE TransactionType = 'CASH_TOPUP' " +
+            "WHERE TransactionType = 'Cash Topup' " +
             "AND CAST(CreatedAt AS DATE) = CAST(GETDATE() AS DATE) " +
             "AND JSON_VALUE(PaymentDetails, '$.staffId') = ?";
         
