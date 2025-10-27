@@ -455,6 +455,112 @@
                     width: 0%;
                 }
             }
+
+            /* Pagination Styles */
+            .pagination-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 24px;
+                padding: 20px 0;
+                border-top: 1px solid #e5e7eb;
+                flex-wrap: wrap;
+                gap: 16px;
+                background: white;
+                border-radius: 0 0 16px 16px;
+                padding: 24px;
+            }
+
+            .pagination-info {
+                font-size: 14px;
+                color: #6b7280;
+                font-weight: 500;
+            }
+
+            .pagination-controls {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+            }
+
+            .page-btn {
+                min-width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid #d1d5db;
+                background: white;
+                color: #374151;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                padding: 0 12px;
+            }
+
+            .page-btn:hover {
+                background: #f9fafb;
+                border-color: #10b981;
+                color: #10b981;
+            }
+
+            .page-btn.active {
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border-color: #10b981;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+            }
+
+            .page-btn i {
+                font-size: 18px;
+            }
+
+            .jump-to-page {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .jump-to-page span {
+                font-size: 14px;
+                color: #6b7280;
+                font-weight: 500;
+            }
+
+            .jump-to-page input {
+                width: 60px;
+                padding: 8px 12px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                font-size: 14px;
+                text-align: center;
+            }
+
+            .jump-to-page input:focus {
+                outline: none;
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+
+            .jump-btn {
+                padding: 8px 16px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .jump-btn:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+            }
         </style>
     </head>
     <body>
@@ -602,6 +708,78 @@
                             </c:otherwise>
                         </c:choose>
                     </div>
+                    <!-- Pagination -->
+                    <c:if test="${totalPages > 1}">
+                        <div class="pagination-container">
+                            <div class="pagination-info">
+                                Showing page ${currentPage} of ${totalPages} 
+                                (${totalSessions} total sessions)
+                            </div>
+
+                            <div class="pagination-controls">
+                                <!-- Build base URL -->
+                                <c:choose>
+                                    <c:when test="${isFiltered eq true and not empty startDate and not empty endDate}">
+                                        <c:set var="baseUrl" value="ChargingSessionController?action=history&startDate=${startDate}&endDate=${endDate}" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        <c:set var="baseUrl" value="ChargingSessionController?action=history" />
+                                    </c:otherwise>
+                                </c:choose>
+
+                                <!-- First Page -->
+                                <c:if test="${currentPage > 1}">
+                                    <a href="${baseUrl}&page=1" class="page-btn">
+                                        <i class='bx bx-chevrons-left'></i>
+                                    </a>
+                                </c:if>
+
+                                <!-- Previous Page -->
+                                <c:if test="${currentPage > 1}">
+                                    <a href="${baseUrl}&page=${currentPage - 1}" class="page-btn">
+                                        <i class='bx bx-chevron-left'></i>
+                                    </a>
+                                </c:if>
+
+                                <!-- Page Numbers -->
+                                <c:forEach begin="${currentPage - 2 < 1 ? 1 : currentPage - 2}" 
+                                           end="${currentPage + 2 > totalPages ? totalPages : currentPage + 2}" 
+                                           var="i">
+                                    <a href="${baseUrl}&page=${i}" 
+                                       class="page-btn ${i == currentPage ? 'active' : ''}">
+                                        ${i}
+                                    </a>
+                                </c:forEach>
+
+                                <!-- Next Page -->
+                                <c:if test="${currentPage < totalPages}">
+                                    <a href="${baseUrl}&page=${currentPage + 1}" class="page-btn">
+                                        <i class='bx bx-chevron-right'></i>
+                                    </a>
+                                </c:if>
+
+                                <!-- Last Page -->
+                                <c:if test="${currentPage < totalPages}">
+                                    <a href="${baseUrl}&page=${totalPages}" class="page-btn">
+                                        <i class='bx bx-chevrons-right'></i>
+                                    </a>
+                                </c:if>
+                            </div>
+
+                            <!-- Jump to Page -->
+                            <div class="jump-to-page">
+                                <span>Go to page:</span>
+                                <input type="number" 
+                                       id="jumpPageInput" 
+                                       min="1" 
+                                       max="${totalPages}" 
+                                       value="${currentPage}"
+                                       onkeypress="if (event.key === 'Enter')
+                                                   jumpToPage()">
+                                <button onclick="jumpToPage()" class="jump-btn">Go</button>
+                            </div>
+                        </div>
+                    </c:if>
                 </div>
             </div>
         </div>
@@ -695,6 +873,43 @@
                 // Hiển thị thông báo lỗi trong toast
                 showToast('Access Denied', message, 'error');
             }
+        </script>
+        <script>
+            function clearFilter() {
+                window.location.href = 'ChargingSessionController?action=history';
+            }
+            
+            // Jump to specific page
+            function jumpToPage() {
+                const input = document.getElementById('jumpPageInput');
+                const page = parseInt(input.value);
+                const maxPage = ${totalPages};
+                
+                if (page >= 1 && page <= maxPage) {
+                    const isFiltered = ${not empty isFiltered and isFiltered};
+                    const startDate = '${not empty startDate ? startDate : ""}';
+                    const endDate = '${not empty endDate ? endDate : ""}';
+                    
+                    let url = 'ChargingSessionController?action=history';
+                    
+                    if (isFiltered && startDate && endDate) {
+                        url += '&startDate=' + startDate + '&endDate=' + endDate;
+                    }
+                    
+                    url += '&page=' + page;
+                    window.location.href = url;
+                } else {
+                    showToast('Invalid Page', 'Please enter a page number between 1 and ' + maxPage, 'error');
+                }
+            }
+
+            // Set default dates on page load
+            document.addEventListener('DOMContentLoaded', function () {
+                const startDateInput = document.getElementById('startDate');
+                const endDateInput = document.getElementById('endDate');
+
+                // If no dates are set, don't set default (show all sessions)
+            });
         </script>
     </body>
 </html>
