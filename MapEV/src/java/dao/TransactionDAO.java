@@ -12,8 +12,34 @@ import utils.DBUtils;
 
 public class TransactionDAO {
 
-    public List<TransactionDTO> getTransactionsByUserId(String userId) {
+    // Thêm method đếm tổng số transactions
+    public int getTotalTransactionCount(String userId) {
+        String sql = "SELECT COUNT(*) FROM Transactions t "
+                + "LEFT JOIN UserInvoices ui ON t.UserInvoiceId = ui.UserInvoiceId "
+                + "WHERE t.UserId = ? OR ui.UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+            ps.setString(2, userId);
+
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] getTotalTransactionCount: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    // Sửa method getTransactionsByUserId để hỗ trợ pagination
+    public List<TransactionDTO> getTransactionsByUserId(String userId, int page, int pageSize) {
         List<TransactionDTO> list = new ArrayList<>();
+
+        // Tính offset
+        int offset = (page - 1) * pageSize;
 
         String sql = "SELECT "
                 + "t.TransactionId, "
@@ -50,7 +76,9 @@ public class TransactionDAO {
                 + "LEFT JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
                 + "LEFT JOIN ChargingStations st ON cp.StationId = st.StationId "
                 + "WHERE t.UserId = ? OR ui.UserId = ? "
-                + "ORDER BY t.CreatedAt DESC";
+                + "ORDER BY t.CreatedAt DESC "
+                + "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY"; // SQL Server pagination
+
         try ( Connection conn = DBUtils.getConnection()) {
             if (conn == null) {
                 System.out.println("[DAO DEBUG] Không thể kết nối DB!");
@@ -60,36 +88,31 @@ public class TransactionDAO {
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, userId);
             ps.setString(2, userId);
+            ps.setInt(3, offset);
+            ps.setInt(4, pageSize);
 
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
+                // ...existing code để map ResultSet sang TransactionDTO...
                 TransactionDTO dto = new TransactionDTO();
-
-                // Transaction info
                 dto.setTransactionId(rs.getString("TransactionId"));
-                dto.setTransactionType(rs.getString("TransactionType")); // 'Charge Payment' | 'CHARGE_PAYMENT' | 'Wallet Topup' | 'WALLET_TOPUP'
+                dto.setTransactionType(rs.getString("TransactionType"));
                 dto.setAmount(rs.getDouble("Amount"));
                 dto.setPaymentDetails(rs.getString("PaymentDetails"));
                 dto.setStatus(rs.getString("Status"));
                 dto.setCreatedAt(rs.getTimestamp("CreatedAt"));
                 dto.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
 
-                // Wallet balances (nullable)
                 double wbAfter = rs.getDouble("WalletBalanceAfter");
                 dto.setWalletBalanceAfter(rs.wasNull() ? null : wbAfter);
 
                 double wbBefore = rs.getDouble("WalletBalanceBefore");
                 dto.setWalletBalanceBefore(rs.wasNull() ? null : wbBefore);
 
-                // Invoice info
                 dto.setUserInvoiceId(rs.getString("UserInvoiceId"));
                 dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
-
-                // User info
                 dto.setUserId(rs.getString("UserId"));
                 dto.setUserFullName(rs.getString("UserFullName"));
-
-                // Session info (may be null for WALLET_TOPUP)
                 dto.setSessionId(rs.getString("SessionId"));
                 dto.setEnergyDeliveredKWH(rs.getObject("EnergyDeliveredKWH") != null ? rs.getDouble("EnergyDeliveredKWH") : null);
                 dto.setLicensePlate(rs.getString("LicensePlate"));
@@ -102,12 +125,17 @@ public class TransactionDAO {
 
                 list.add(dto);
             }
-            System.out.println("[DAO DEBUG] Tổng giao dịch load được: " + list.size());
+            System.out.println("[DAO DEBUG] Trang " + page + " load được: " + list.size() + " giao dịch");
         } catch (Exception e) {
             System.out.println("[DAO ERROR] " + e.getMessage());
             e.printStackTrace();
         }
         return list;
+    }
+
+    // Giữ lại method cũ để tương thích ngược
+    public List<TransactionDTO> getTransactionsByUserId(String userId) {
+        return getTransactionsByUserId(userId, 1, 20); // Default: page 1, 20 items
     }
 
 // Helper method to calculate wallet balance before transaction
