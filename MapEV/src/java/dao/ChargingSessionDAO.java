@@ -1105,8 +1105,62 @@ public class ChargingSessionDAO {
         return null;
     }
 
-    public List<ChargingSessionDTO> getAllSessionsByUser(String userId) {
+    public int getTotalSessionCount(String userId) {
+        String sql = "SELECT COUNT(*) FROM ChargingSessions WHERE UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error counting sessions: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    // Thêm method đếm sessions theo date range
+    public int getTotalSessionCountByDateRange(String userId, String startDate, String endDate) {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM ChargingSessions WHERE UserId = ?");
+
+        if (startDate != null && !startDate.isEmpty()) {
+            sql.append(" AND CAST(StartTime AS DATE) >= ?");
+        }
+        if (endDate != null && !endDate.isEmpty()) {
+            sql.append(" AND CAST(StartTime AS DATE) <= ?");
+        }
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            int paramIndex = 1;
+            ps.setString(paramIndex++, userId);
+
+            if (startDate != null && !startDate.isEmpty()) {
+                ps.setString(paramIndex++, startDate);
+            }
+            if (endDate != null && !endDate.isEmpty()) {
+                ps.setString(paramIndex++, endDate);
+            }
+
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error counting sessions by date: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    public List<ChargingSessionDTO> getAllSessionsByUser(String userId, int page, int pageSize) {
         List<ChargingSessionDTO> sessions = new ArrayList<>();
+
+        int offset = (page - 1) * pageSize;
 
         String sql = "SELECT cs.SessionId, cs.UserId, cs.VehicleId, cs.ConnectorId, cs.BookingId, "
                 + "cs.StartTime, cs.EndTime, cs.Status, cs.EnergyDeliveredKWH, cs.TotalCost, "
@@ -1119,11 +1173,15 @@ public class ChargingSessionDAO {
                 + "LEFT JOIN ChargingPoles pole ON c.PoleId = pole.PoleId "
                 + "LEFT JOIN ChargingStations station ON pole.StationId = station.StationId "
                 + "WHERE cs.UserId = ? "
-                + "ORDER BY cs.StartTime DESC"; // Mới nhất trước
+                + "ORDER BY cs.StartTime DESC "
+                + "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, userId);
+            stmt.setInt(2, offset);
+            stmt.setInt(3, pageSize);
+
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
@@ -1143,7 +1201,7 @@ public class ChargingSessionDAO {
                 session.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
                 session.setAppliedPricePerKWH(rs.getDouble("AppliedPricePerKWH"));
 
-                // Vehicle info với null check
+                // Vehicle info
                 String brandName = rs.getString("BrandName");
                 String modelName = rs.getString("ModelName");
                 if (brandName != null && modelName != null) {
@@ -1174,18 +1232,25 @@ public class ChargingSessionDAO {
                 sessions.add(session);
             }
 
-            System.out.println("[DEBUG] Retrieved - ChargingSessionDAO.java:1155" + sessions.size() + " sessions for user: " + userId);
+            System.out.println("[DEBUG] Retrieved " + sessions.size() + " sessions (page " + page + ") for user: " + userId);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error getting all sessions by user: - ChargingSessionDAO.java:1158" + e.getMessage());
+            System.out.println("[ERROR] Error getting sessions by user: " + e.getMessage());
             e.printStackTrace();
         }
 
         return sessions;
     }
 
-    public List<ChargingSessionDTO> getAllSessionsByUserAndDateRange(String userId, String startDate, String endDate) {
+    // Giữ lại method cũ để tương thích
+    public List<ChargingSessionDTO> getAllSessionsByUser(String userId) {
+        return getAllSessionsByUser(userId, 1, 20);
+    }
+
+    public List<ChargingSessionDTO> getAllSessionsByUserAndDateRange(String userId, String startDate, String endDate, int page, int pageSize) {
         List<ChargingSessionDTO> sessions = new ArrayList<>();
+
+        int offset = (page - 1) * pageSize;
 
         StringBuilder sql = new StringBuilder("SELECT cs.SessionId, cs.UserId, cs.VehicleId, cs.ConnectorId, cs.BookingId, "
                 + "cs.StartTime, cs.EndTime, cs.Status, cs.EnergyDeliveredKWH, cs.TotalCost, "
@@ -1199,7 +1264,6 @@ public class ChargingSessionDAO {
                 + "LEFT JOIN ChargingStations station ON pole.StationId = station.StationId "
                 + "WHERE cs.UserId = ?");
 
-        // Add date filters if provided
         if (startDate != null && !startDate.isEmpty()) {
             sql.append(" AND CAST(cs.StartTime AS DATE) >= ?");
         }
@@ -1207,7 +1271,7 @@ public class ChargingSessionDAO {
             sql.append(" AND CAST(cs.StartTime AS DATE) <= ?");
         }
 
-        sql.append(" ORDER BY cs.StartTime DESC");
+        sql.append(" ORDER BY cs.StartTime DESC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY");
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
 
@@ -1220,6 +1284,9 @@ public class ChargingSessionDAO {
             if (endDate != null && !endDate.isEmpty()) {
                 stmt.setString(paramIndex++, endDate);
             }
+
+            stmt.setInt(paramIndex++, offset);
+            stmt.setInt(paramIndex++, pageSize);
 
             ResultSet rs = stmt.executeQuery();
 
@@ -1240,7 +1307,7 @@ public class ChargingSessionDAO {
                 session.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
                 session.setAppliedPricePerKWH(rs.getDouble("AppliedPricePerKWH"));
 
-                // Vehicle info với null check
+                // Vehicle info
                 String brandName = rs.getString("BrandName");
                 String modelName = rs.getString("ModelName");
                 if (brandName != null && modelName != null) {
@@ -1250,15 +1317,12 @@ public class ChargingSessionDAO {
                 }
                 session.setLicensePlate(rs.getString("LicensePlate"));
 
-                // Battery capacity
                 Object batteryCapacity = rs.getObject("BatteryCapacityKWH");
                 session.setBatteryCapacityKWH(batteryCapacity != null ? rs.getDouble("BatteryCapacityKWH") : 75.0);
 
-                // Max charging power
                 Object maxPower = rs.getObject("MaxChargingPowerKW_DC");
                 session.setMaxChargingPowerKW(maxPower != null ? rs.getDouble("MaxChargingPowerKW_DC") : 50.0);
 
-                // Station info
                 String stationName = rs.getString("StationName");
                 session.setStationName(stationName != null ? stationName : "Unknown Station");
 
@@ -1271,15 +1335,19 @@ public class ChargingSessionDAO {
                 sessions.add(session);
             }
 
-            System.out.println("[DEBUG] Retrieved - ChargingSessionDAO.java:1252" + sessions.size() + " sessions for user: " + userId
-                    + " (from: " + startDate + " to: " + endDate + ")");
+            System.out.println("[DEBUG] Retrieved " + sessions.size() + " sessions (page " + page + ", from: " + startDate + " to: " + endDate + ")");
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error getting sessions by user and date range: - ChargingSessionDAO.java:1256" + e.getMessage());
+            System.out.println("[ERROR] Error getting sessions by date range: " + e.getMessage());
             e.printStackTrace();
         }
 
         return sessions;
+    }
+
+    // Giữ lại method cũ
+    public List<ChargingSessionDTO> getAllSessionsByUserAndDateRange(String userId, String startDate, String endDate) {
+        return getAllSessionsByUserAndDateRange(userId, startDate, endDate, 1, 20);
     }
 
     public int expireOldBookings() throws Exception {

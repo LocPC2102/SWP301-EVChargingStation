@@ -35,7 +35,6 @@ public class ViewChargingController extends HttpServlet {
         System.out.println("===== [DEBUG 0] ViewChargingController START =====");
 
         try {
-            // ...existing code to load charging sessions, vehicles, etc...
 
             // ✅ NEW: ALWAYS reload subscription để đảm bảo data mới nhất
             SubscriptionDAO subscriptionDAO = new SubscriptionDAO();

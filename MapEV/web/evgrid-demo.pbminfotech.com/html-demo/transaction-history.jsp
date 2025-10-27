@@ -1254,16 +1254,26 @@
                                 </div>
 
                                 <div class="pagination-controls">
+                                    <!-- Xây dựng base URL -->
+                                    <c:choose>
+                                        <c:when test="${isFiltered eq true and not empty fromDate and not empty toDate}">
+                                            <c:set var="baseUrl" value="TransactionController?action=filterByDate&fromDate=${fromDate}&toDate=${toDate}" />
+                                        </c:when>
+                                        <c:otherwise>
+                                            <c:set var="baseUrl" value="TransactionController?action=view" />
+                                        </c:otherwise>
+                                    </c:choose>
+
                                     <!-- First Page -->
                                     <c:if test="${currentPage > 1}">
-                                        <a href="TransactionController?action=view&page=1" class="page-btn">
+                                        <a href="${baseUrl}&page=1" class="page-btn">
                                             <i class='bx bx-chevrons-left'></i>
                                         </a>
                                     </c:if>
 
                                     <!-- Previous Page -->
                                     <c:if test="${currentPage > 1}">
-                                        <a href="TransactionController?action=view&page=${currentPage - 1}" class="page-btn">
+                                        <a href="${baseUrl}&page=${currentPage - 1}" class="page-btn">
                                             <i class='bx bx-chevron-left'></i>
                                         </a>
                                     </c:if>
@@ -1272,7 +1282,7 @@
                                     <c:forEach begin="${currentPage - 2 < 1 ? 1 : currentPage - 2}" 
                                                end="${currentPage + 2 > totalPages ? totalPages : currentPage + 2}" 
                                                var="i">
-                                        <a href="TransactionController?action=view&page=${i}" 
+                                        <a href="${baseUrl}&page=${i}" 
                                            class="page-btn ${i == currentPage ? 'active' : ''}">
                                             ${i}
                                         </a>
@@ -1280,14 +1290,14 @@
 
                                     <!-- Next Page -->
                                     <c:if test="${currentPage < totalPages}">
-                                        <a href="TransactionController?action=view&page=${currentPage + 1}" class="page-btn">
+                                        <a href="${baseUrl}&page=${currentPage + 1}" class="page-btn">
                                             <i class='bx bx-chevron-right'></i>
                                         </a>
                                     </c:if>
 
                                     <!-- Last Page -->
                                     <c:if test="${currentPage < totalPages}">
-                                        <a href="TransactionController?action=view&page=${totalPages}" class="page-btn">
+                                        <a href="${baseUrl}&page=${totalPages}" class="page-btn">
                                             <i class='bx bx-chevrons-right'></i>
                                         </a>
                                     </c:if>
@@ -1302,7 +1312,7 @@
                                            max="${totalPages}" 
                                            value="${currentPage}"
                                            onkeypress="if (event.key === 'Enter')
-                                                       jumpToPage()">
+                               jumpToPage()">
                                     <button onclick="jumpToPage()" class="jump-btn">Go</button>
                                 </div>
                             </div>
@@ -1716,20 +1726,39 @@
             }
         </script>
         <script>
-            // Jump to specific page
+            // Jump to specific page - cập nhật để giữ filter
             function jumpToPage() {
                 const input = document.getElementById('jumpPageInput');
                 const page = parseInt(input.value);
-                   const maxPage = ${totalPages};
+                const maxPage = ${totalPages};
 
                 if (page >= 1 && page <= maxPage) {
-                    window.location.href = 'TransactionController?action=view&page=' + page;
+                    const isFiltered = ${not empty isFiltered and isFiltered};
+                    const fromDate = '${not empty fromDate ? fromDate : ""}';
+                    const toDate = '${not empty toDate ? toDate : ""}';
+
+                    let url = 'TransactionController?';
+
+                    if (isFiltered && fromDate && toDate) {
+                        url += 'action=filterByDate&fromDate=' + fromDate + '&toDate=' + toDate + '&page=' + page;
+                    } else {
+                        url += 'action=view&page=' + page;
+                    }
+
+                    window.location.href = url;
                 } else {
                     showToast('Invalid Page', 'Please enter a page number between 1 and ' + maxPage, 'error');
                 }
             }
 
-            // ...existing code...
+            // Debug - log filter status
+            console.log('Filter Status:', {
+                isFiltered: ${not empty isFiltered and isFiltered},
+                fromDate: '${not empty fromDate ? fromDate : ""}',
+                toDate: '${not empty toDate ? toDate : ""}',
+                currentPage: ${currentPage},
+                totalPages: ${totalPages}
+            });
         </script>
     </body>
 </html>

@@ -138,31 +138,6 @@ public class TransactionDAO {
         return getTransactionsByUserId(userId, 1, 20); // Default: page 1, 20 items
     }
 
-// Helper method to calculate wallet balance before transaction
-    private Double calculateWalletBalanceBefore(double walletBalanceAfter, double amount, String transactionType) {
-        if (transactionType == null) {
-            return null;
-        }
-
-        switch (transactionType.toUpperCase()) {
-            case "WALLET_TOPUP":
-                // Nạp tiền: Balance Before = Balance After - Amount
-                return walletBalanceAfter - amount;
-
-            case "CHARGE_PAYMENT":
-                // Thanh toán sạc: Balance Before = Balance After + Amount
-                return walletBalanceAfter + amount;
-
-            case "REFUND":
-                // Hoàn tiền: Balance Before = Balance After - Amount
-                return walletBalanceAfter - amount;
-
-            default:
-                // Không xác định được loại giao dịch
-                return null;
-        }
-    }
-
     public List<TransactionDTO> getTransactionsByDateRange(String userId, String fromDate, String toDate) {
         List<TransactionDTO> list = new ArrayList<>();
 

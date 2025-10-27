@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.List;
 
 @WebServlet(name = "ChargingSessionController", urlPatterns = {"/ChargingSessionController"})
 public class ChargingSessionController extends HttpServlet {
@@ -86,13 +87,6 @@ public class ChargingSessionController extends HttpServlet {
         String selectedVehicleId = request.getParameter("vehicleId");
 
         System.out.println("[DEBUG] QR Session - Station: " + stationId + ", Pole: " + poleId + ", Connector: " + connectorId);
-
-        // kiem tra qr hop le
-        if (stationId == null || poleId == null || connectorId == null) {
-            request.setAttribute("ERROR", "Invalid QR code. Please scan again.");
-            request.getRequestDispatcher("ViewChargingController").forward(request, response);
-            return;
-        }
 
         // kiem tra xe co ton tai khong
         VehicleDAO vehicleDAO = new VehicleDAO();
@@ -266,35 +260,75 @@ public class ChargingSessionController extends HttpServlet {
             // Lấy tham số filter từ request
             String startDate = request.getParameter("startDate");
             String endDate = request.getParameter("endDate");
+            
+            // Lấy page parameter
+            String pageParam = request.getParameter("page");
+            int page = 1;
+            if (pageParam != null) {
+                try {
+                    page = Integer.parseInt(pageParam);
+                    if (page < 1) page = 1;
+                } catch (NumberFormatException e) {
+                    page = 1;
+                }
+            }
+            
+            int pageSize = 10; // 10 sessions mỗi trang
 
-            System.out.println("[DEBUG] Date filter - Start: " + startDate + ", End: " + endDate);
+            System.out.println("[DEBUG] Date filter - Start: " + startDate + ", End: " + endDate + ", Page: " + page);
 
-            // Lấy sessions theo filter hoặc tất cả nếu không có filter
-            java.util.List<ChargingSessionDTO> allSessions;
+            // Lấy sessions và total count
+            List<ChargingSessionDTO> allSessions;
+            int totalSessions;
+            int totalPages;
 
             if ((startDate != null && !startDate.isEmpty()) || (endDate != null && !endDate.isEmpty())) {
-                allSessions = sessionDAO.getAllSessionsByUserAndDateRange(loginUser.getUserId(), startDate, endDate);
+                // Có filter date
+                totalSessions = sessionDAO.getTotalSessionCountByDateRange(loginUser.getUserId(), startDate, endDate);
+                totalPages = (int) Math.ceil((double) totalSessions / pageSize);
+                
+                // Đảm bảo page không vượt quá totalPages
+                if (page > totalPages && totalPages > 0) {
+                    page = totalPages;
+                }
+                
+                allSessions = sessionDAO.getAllSessionsByUserAndDateRange(
+                    loginUser.getUserId(), startDate, endDate, page, pageSize
+                );
+                
+                request.setAttribute("isFiltered", true);
+                request.setAttribute("startDate", startDate);
+                request.setAttribute("endDate", endDate);
             } else {
-                allSessions = sessionDAO.getAllSessionsByUser(loginUser.getUserId());
+                // Không có filter
+                totalSessions = sessionDAO.getTotalSessionCount(loginUser.getUserId());
+                totalPages = (int) Math.ceil((double) totalSessions / pageSize);
+                
+                if (page > totalPages && totalPages > 0) {
+                    page = totalPages;
+                }
+                
+                allSessions = sessionDAO.getAllSessionsByUser(loginUser.getUserId(), page, pageSize);
             }
 
-            // Thống kê theo sessions đã filter
+            // Tính thống kê cho trang hiện tại
             double totalEnergyConsumed = 0;
             double totalAmountSpent = 0;
 
             for (ChargingSessionDTO session : allSessions) {
-                // Tính tổng cho tất cả sessions (không chỉ completed)
                 totalEnergyConsumed += session.getEnergyDeliveredKWH();
                 totalAmountSpent += session.getTotalCost();
             }
 
-            // Set attributes để hiển thị
+            // Set attributes
             request.setAttribute("allSessions", allSessions);
-            request.setAttribute("totalSessions", allSessions.size());
+            request.setAttribute("currentPage", page);
+            request.setAttribute("totalPages", totalPages);
+            request.setAttribute("totalSessions", totalSessions);
             request.setAttribute("totalEnergyConsumed", totalEnergyConsumed);
             request.setAttribute("totalAmountSpent", totalAmountSpent);
 
-            System.out.println("[DEBUG] Found " + allSessions.size() + " sessions for user");
+            System.out.println("[DEBUG] Page " + page + "/" + totalPages + " - Found " + allSessions.size() + " sessions");
             System.out.println("[DEBUG] Total energy: " + totalEnergyConsumed + " kWh, Total cost: " + totalAmountSpent);
 
             // Forward đến session-history.jsp
