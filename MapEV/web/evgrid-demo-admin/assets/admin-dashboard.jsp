@@ -276,24 +276,24 @@
                         <div class="detail-section">
                             <div class="detail-grid">
                                 <label class="detail-label">Full name</label>
-                                <div class="detail-value"><input type="text" name="fullName" value="${detailedUser.fullName}" /></div>
+                                <div class="detail-value"><input type="text" name="fullName" value="${detailedUser.fullName}" readonly /></div>
 
                                 <label class="detail-label">Email</label>
-                                <div class="detail-value"><input type="email" name="email" value="${detailedUser.email}" /></div>
+                                <div class="detail-value"><input type="email" name="email" value="${detailedUser.email}" readonly /></div>
 
                                 <label class="detail-label">Phone</label>
-                                <div class="detail-value"><input type="text" name="phone" value="${detailedUser.phoneNumber}" /></div>
+                                <div class="detail-value"><input type="text" name="phone" value="${detailedUser.phoneNumber}" readonly /></div>
 
                                 <label class="detail-label">Status</label>
                                 <div class="detail-value">
-                                    <select name="status">
-                                        <option value="PENDING" ${detailedUser.status == 'PENDING' ? 'selected' : ''}>PENDING</option>
-                                        <option value="ACTIVE" ${detailedUser.status == 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
-                                        <option value="REJECTED" ${detailedUser.status == 'REJECTED' ? 'selected' : ''}>REJECTED</option>
-                                        <option value="INACTIVE" ${detailedUser.status == 'INACTIVE' ? 'selected' : ''}>INACTIVE</option>
-                                        <option value="BANNED" ${detailedUser.status == 'BANNED' ? 'selected' : ''}>BANNED</option>
-                                    </select>
-                                </div>
+                                    <select name="status">
+                                        <option value="Pending" ${detailedUser.status == 'Pending' ? 'selected' : ''}>Pending</option>
+                                        <option value="Active" ${detailedUser.status == 'Active' ? 'selected' : ''}>Active</option>
+                                        <option value="Rejected" ${detailedUser.status == 'Rejected' ? 'selected' : ''}>Rejected</option>
+                                        <option value="Inactive" ${detailedUser.status == 'Inactive' ? 'selected' : ''}>Inactive</option>
+                                        <option value="Banned" ${detailedUser.status == 'Banned' ? 'selected' : ''}>Banned</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
 

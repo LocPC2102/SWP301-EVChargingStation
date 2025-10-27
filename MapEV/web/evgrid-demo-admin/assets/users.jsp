@@ -2,6 +2,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ include file="admin-header.jsp" %>
 <fmt:setLocale value="${sessionScope.currentLocale}" /> 
 <fmt:setBundle basename="i18n.messages" /> 
 
@@ -24,7 +25,7 @@
                 <p>${totalDrivers}</p>
                 <span class="stat-from">from 2024</span>
             </div>
-            
+
             <span class="stat-change increase">
                 <i class="fas fa-arrow-up"></i>
                 5.0%
@@ -99,12 +100,12 @@
     <form method="get" action="${pageContext.request.contextPath}/UserAdminController" class="new-filter-form">
         <%-- Gửi action 'manageUsers' để controller biết phải làm gì --%>
         <input type="hidden" name="action" value="manageUsers">
-        
+
         <%-- Các trường ẩn này sẽ được JS cập nhật và gửi đi --%>
         <input type="hidden" name="searchName" id="hiddenSearchName" value="${currentSearchName}">
         <input type="hidden" name="searchEmail" id="hiddenSearchEmail" value="${currentSearchEmail}">
         <input type="hidden" name="searchPhone" id="hiddenSearchPhone" value="${currentSearchPhone}">
-
+        
         <%-- A. NHÓM SEARCH (Gộp Select + Input) --%>
         <div class="search-group-wrapper">
             <%-- A1. Select chọn loại search --%>
@@ -119,12 +120,12 @@
                     <fmt:message key="userList.search.phone"/>
                 </option>
             </select>
-            
+
             <%-- A2. Ô input search chính --%>
             <div class="search-input-wrapper">
                 <i class="search-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+                    <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
                     </svg>
                 </i>
                 <%-- Đặt placeholder động --%>
@@ -134,11 +135,11 @@
                 <c:set var="currentPlaceholder" value="${namePlaceholder}" />
                 <c:if test="${currentSearchType == 'email'}"><c:set var="currentPlaceholder" value="${emailPlaceholder}" /></c:if>
                 <c:if test="${currentSearchType == 'phone'}"><c:set var="currentPlaceholder" value="${phonePlaceholder}" /></c:if>
-                
-                <input 
-                    type="text" 
-                    id="searchQueryInput" 
-                    value="${currentSearchQuery}"
+
+                    <input 
+                        type="text" 
+                        id="searchQueryInput" 
+                        value="${currentSearchQuery}"
                     placeholder="${currentPlaceholder}"
                     class="search-input-main">
             </div>
@@ -148,22 +149,22 @@
         <div class="filter-actions-wrapper">
             <%-- B1. Filter theo Status (như yêu cầu) --%>
             <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
-                <option value="" ${empty currentStatusFilter ? 'selected' : ''}><fmt:message key="userList.filter.status"/>...</option>
-                <option value="PENDING" ${currentStatusFilter == 'PENDING' ? 'selected' : ''}><fmt:message key="status.user.PENDING" /></option>
-                <option value="ACTIVE" ${currentStatusFilter == 'ACTIVE' ? 'selected' : ''}><fmt:message key="status.user.ACTIVE" /></option>
-                <option value="REJECTED" ${currentStatusFilter == 'REJECTED' ? 'selected' : ''}><fmt:message key="status.user.REJECTED" /></option>
-                <option value="INACTIVE" ${currentStatusFilter == 'INACTIVE' ? 'selected' : ''}><fmt:message key="status.user.INACTIVE" /></option>
-                <option value="BANNED" ${currentStatusFilter == 'BANNED' ? 'selected' : ''}><fmt:message key="status.user.BANNED" /></option>
-            </select>
-            
+                <option value="" ${empty currentStatusFilter ? 'selected' : ''}><fmt:message key="userList.filter.status"/>...</option>
+                <option value="Pending" ${currentStatusFilter == 'Pending' ? 'selected' : ''}><fmt:message key="status.user.PENDING" /></option>
+                <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}><fmt:message key="status.user.ACTIVE" /></option>
+                <option value="Rejected" ${currentStatusFilter == 'Rejected' ? 'selected' : ''}><fmt:message key="status.user.REJECTED" /></option>
+                <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}><fmt:message key="status.user.INACTIVE" /></option>
+                <option value="Banned" ${currentStatusFilter == 'Banned' ? 'selected' : ''}><fmt:message key="status.user.BANNED" /></option>
+            </select>
+
             <%-- B2. Nút Filter (giống hình) --%>
             <button type="submit" class="btn btn-filter">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
+                <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
                 </svg>
                 <fmt:message key="button.filter" />
             </button>
-            
+
             <%-- B3. Nút Xóa Lọc --%>
             <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers" class="btn-clear-filter"><fmt:message key="button.clearFilter" /></a>
         </div>
@@ -222,20 +223,26 @@
                             <i class="fas fa-eye toggle-balance-visibility" style="cursor: pointer; float:right;" title="${toggleTitle}"></i>
                         </td>
                         <td>
-                            <span class="status-badge ${u.status == 'ACTIVE' ? 'status-active' : u.status == 'PENDING' ? 'status-pending' : u.status == 'REJECTED' ? 'status-rejected' : u.status == 'BANNED' ? 'status-banned' : 'status-inactive'}">
+                            <span class="status-badge ${u.status == 'Active' ? 'status-active' : u.status == 'Pending' ? 'status-pending' : u.status == 'Rejected' ? 'status-rejected' : u.status == 'Banned' ? 'status-banned' : 'status-inactive'}">
                                 ${u.status}
                             </span>
                         </td>
-                        <td>
+                        <td class="action-cell"> 
                             <fmt:message key="userList.confirm.delete" var="confirmUserDeleteMsg"/>
+                            <fmt:message key="button.delete" var="deleteTitle"/>
+                            <fmt:message key="button.detail" var="detailTitle"/>
+
                             <form method="post" action="${pageContext.request.contextPath}/UserAdminController" style="display:inline" onsubmit="return confirm('${confirmUserDeleteMsg}');">
                                 <input type="hidden" name="action" value="deleteUser" />
                                 <input type="hidden" name="userId" value="${u.userId}" />
-                                <button type="submit" class="btn btn-danger btn-sm btn-delete"><fmt:message key="button.delete" /></button>
+                                <button type="submit" class="btn-icon btn-icon-danger" title="${deleteTitle}">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
                             </form>
-                            <button type="button" class="btn btn-secondary btn-sm btn-detail-user"
+                            <button type="button" class="btn-icon btn-icon-secondary"
+                                    title="${detailTitle}"
                                     onclick="window.location.href = '${pageContext.request.contextPath}/UserAdminController?action=viewUserDetail&userId=${u.userId}'">
-                                <fmt:message key="button.detail" />
+                                <i class="fas fa-edit"></i>
                             </button>
                         </td>
                     </tr>
@@ -253,43 +260,91 @@
 <%-- ============================================= --%>
 <%-- CSS VÀ SCRIPT MỚI --%>
 <%-- ============================================= --%>
-<style>  
+<style>
     /* --- CSS Nút Bấm Cũ --- */
-    .btn-delete {
-        background-color: #dc3545;
-        color: white;
-        border: none;
-        padding: 5px 10px;
-        cursor: pointer;
-        border-radius: 4px;
+    .action-cell {
+        white-space: nowrap; /* Prevent buttons from wrapping */
     }
-    .btn-detail-user {
-        background-color: #007bff;
-        color: white;
+    .btn-icon {
+        display: inline-flex; /* Use flexbox for centering */
+        align-items: center;
+        justify-content: center;
+        width: 32px; /* Fixed width */
+        height: 32px; /* Fixed height */
+        padding: 0; /* Remove default padding */
         border: none;
-        padding: 5px 10px;
+        border-radius: 50%; /* Make it circular */
         cursor: pointer;
-        border-radius: 4px;
-        margin-left: 5px;
+        transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+        margin-left: 4px; /* Add a small gap between icons */
+        font-size: 14px; /* Control icon size */
+        vertical-align: middle; /* Align nicely with text if any */
     }
+    .btn-icon:first-child {
+        margin-left: 0;
+    }
+
+    /* Danger color (Delete) */
+    .btn-icon-danger {
+        background-color: #fee2e2; /* Light red background */
+        color: #dc2626; /* Red icon */
+    }
+    .btn-icon-danger:hover {
+        background-color: #fecaca;
+        color: #b91c1c;
+        box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+    }
+
+    /* Secondary color (Detail/View) */
+    .btn-icon-secondary {
+        background-color: #eef2ff; /* Light blue background */
+        color: #4f46e5; /* Blue icon */
+    }
+    .btn-icon-secondary:hover {
+        background-color: #e0e7ff;
+        color: #4338ca;
+        box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+    }
+
+    /* --- Dark Mode Adjustments --- */
+    body.dark-mode .btn-icon-danger {
+        background-color: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+    }
+    body.dark-mode .btn-icon-danger:hover {
+        background-color: rgba(239, 68, 68, 0.3);
+        color: #fda4af;
+        box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+    }
+    body.dark-mode .btn-icon-secondary {
+        background-color: rgba(99, 102, 241, 0.2);
+        color: #a5b4fc;
+    }
+    body.dark-mode .btn-icon-secondary:hover {
+        background-color: rgba(99, 102, 241, 0.3);
+        color: #c7d2fe;
+        box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3);
+    }
+
     .filter-bar {
         border:none;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
     }
 </style>
-       
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        
+
         // --- Script Ẩn/Hiện Số Dư (Giữ nguyên) ---
         const toggleIcons = document.querySelectorAll('.toggle-balance-visibility');
         toggleIcons.forEach(icon => {
             icon.addEventListener('click', function () {
                 const balanceSpan = this.parentElement.querySelector('.wallet-balance-value');
-                if (!balanceSpan) return;
+                if (!balanceSpan)
+                    return;
                 const actualBalance = balanceSpan.getAttribute('data-balance');
                 const isMasked = balanceSpan.textContent === '******';
-                
+
                 const showTitle = '<fmt:message key="userList.tooltip.showBalance"/>';
                 const hideTitle = '<fmt:message key="userList.tooltip.hideBalance"/>';
 
@@ -316,7 +371,7 @@
         });
 
         // --- MỚI: JAVASCRIPT CHO THANH SEARCH ---
-        
+
         // Lấy các element
         const searchTypeSelect = document.getElementById('searchTypeSelect');
         const searchQueryInput = document.getElementById('searchQueryInput');
@@ -336,7 +391,7 @@
         function updateHiddenFields() {
             const query = searchQueryInput.value;
             const type = searchTypeSelect.value;
-            
+
             // Xóa hết giá trị cũ
             hiddenSearchName.value = '';
             hiddenSearchEmail.value = '';
@@ -359,20 +414,20 @@
         }
 
         // --- Gắn sự kiện ---
-        if(searchQueryInput) {
+        if (searchQueryInput) {
             // 1. Khi gõ vào ô search
             searchQueryInput.addEventListener('input', updateHiddenFields);
         }
 
-        if(searchTypeSelect) {
+        if (searchTypeSelect) {
             // 2. Khi thay đổi loại search (Name/Email/Phone)
-            searchTypeSelect.addEventListener('change', function() {
-                updatePlaceholder(); 
-                updateHiddenFields(); 
+            searchTypeSelect.addEventListener('change', function () {
+                updatePlaceholder();
+                updateHiddenFields();
             });
         }
-        
-        if(form) {
+
+        if (form) {
             // 3. Khi submit form, đảm bảo dữ liệu là mới nhất
             form.addEventListener('submit', updateHiddenFields);
         }

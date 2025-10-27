@@ -562,10 +562,10 @@ public class UserDAO {
         String sql;
         if (cccdChanged) {
             sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, Status = 'Pending', UpdatedAt = GETDATE() WHERE UserId = ?";
-            System.out.println("🔄 CCCD changed detected - setting status to Pending for user: " + userId);
+            System.out.println("CCCD changed detected - setting status to Pending for user: " + userId);
         } else {
             sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
-            System.out.println("ℹ️ No CCCD changes detected for user: " + userId);
+            System.out.println("No CCCD changes detected for user: " + userId);
         }
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -578,13 +578,13 @@ public class UserDAO {
             int result = ps.executeUpdate();
 
             if (result > 0 && cccdChanged) {
-                System.out.println("✅ User " + userId + " CCCD updated and status set to PENDING");
+                System.out.println("User " + userId + " CCCD updated and status set to PENDING");
             }
 
             return result > 0;
 
         } catch (SQLException e) {
-            System.err.println("❌ Error updating CCCD: " + e.getMessage());
+            System.err.println("Error updating CCCD: " + e.getMessage());
             throw new Exception("Error updating CCCD", e);
         }
     }

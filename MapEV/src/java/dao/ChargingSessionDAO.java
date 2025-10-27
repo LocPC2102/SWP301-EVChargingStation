@@ -946,7 +946,7 @@ public boolean stopChargingSession(String sessionId) {
                 if (rs.next()) {
                     vehicleId = rs.getString("VehicleId");
                     supportedConnectors = rs.getString("SupportedConnectors");
-                    System.out.println("[INFO] Found vehicle: - ChargingSessionDAO.java:949" + vehicleId);
+                    System.out.println("[INFO] Found vehicle: " + vehicleId);
                 } else {
                     System.out.println("[ERROR] No vehicle found for user: - ChargingSessionDAO.java:951" + userId);
                     return false;

@@ -139,12 +139,12 @@ public class UserAdminController extends HttpServlet {
                 System.out.println("   Old Status: " + oldStatus);
                 System.out.println("   New Status: " + newStatus);
 
-                success = adminDAO.updateUser(userId, fullName, email, phone, newStatus);
+                success = adminDAO.updateUserStatus(userId, newStatus);
 
                 if (success) {
                     successMessage = "User updated successfully!";
 
-                    if ("PENDING".equalsIgnoreCase(oldStatus) && "ACTIVE".equalsIgnoreCase(newStatus)) {
+                    if ("Pending".equalsIgnoreCase(oldStatus) && "Active".equalsIgnoreCase(newStatus)) {
                         System.out.println("User verified! Assigning Free Plan...");
 
                         try {
@@ -161,7 +161,7 @@ public class UserAdminController extends HttpServlet {
                         }
                     }
                 } else {
-                    errorMessage = "Failed to update user.";
+                    errorMessage = "Failed to update user status.";
                 }
             } else if ("deleteUser".equals(action)) {
                 String userId = request.getParameter("userId");

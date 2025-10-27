@@ -184,13 +184,12 @@ public class UpdateController extends HttpServlet {
                 }
                 session.setAttribute("user", loginUser);
 
-                String successMessage = "";
+                String successMessage = "Update sucessfully";
                 if (cccdUpdated) {
                     successMessage = cccdStatusMessage;
                 }
 
-                request.setAttribute("SUCCESS", successMessage);
-                request.getRequestDispatcher("ViewProfileController").forward(request, response);
+                response.sendRedirect(request.getContextPath() + "/ViewProfileController?success=profile_updated");
             } else {
                 System.out.println("[ERROR] Update failed - no rows affected");
                 request.setAttribute("error", "Unable to update information. The UserId may not exist or no changes were made.");
