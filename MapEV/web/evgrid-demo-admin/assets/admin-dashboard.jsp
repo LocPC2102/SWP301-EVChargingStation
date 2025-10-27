@@ -276,13 +276,13 @@
                         <div class="detail-section">
                             <div class="detail-grid">
                                 <label class="detail-label">Full name</label>
-                                <div class="detail-value"><input type="text" name="fullName" value="${detailedUser.fullName}" /></div>
+                                <div class="detail-value"><input type="text" name="fullName" value="${detailedUser.fullName}" readonly /></div>
 
                                 <label class="detail-label">Email</label>
-                                <div class="detail-value"><input type="email" name="email" value="${detailedUser.email}" /></div>
+                                <div class="detail-value"><input type="email" name="email" value="${detailedUser.email}" readonly /></div>
 
                                 <label class="detail-label">Phone</label>
-                                <div class="detail-value"><input type="text" name="phone" value="${detailedUser.phoneNumber}" /></div>
+                                <div class="detail-value"><input type="text" name="phone" value="${detailedUser.phoneNumber}" readonly /></div>
 
                                 <label class="detail-label">Status</label>
                                 <div class="detail-value">

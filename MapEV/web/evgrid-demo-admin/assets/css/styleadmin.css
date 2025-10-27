@@ -35,7 +35,7 @@ body {
 }
 .content-wrapper { max-width: 1400px; margin: 0 auto; }
 .content-card {
-    margin-top: 26px;
+    margin-top: 56px;
     border-radius: 16px; padding: 24px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); border: 1px solid #e5e7eb;
     transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
@@ -264,7 +264,7 @@ body.dark-mode .app-container {
 }
 
 body.dark-mode .content-card {
-    margin-top: 26px;
+    margin-top: 56px;
     background-color: rgba(31, 41, 55, 0.3);
     border: none;
 }

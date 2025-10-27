@@ -105,7 +105,7 @@
         <input type="hidden" name="searchName" id="hiddenSearchName" value="${currentSearchName}">
         <input type="hidden" name="searchEmail" id="hiddenSearchEmail" value="${currentSearchEmail}">
         <input type="hidden" name="searchPhone" id="hiddenSearchPhone" value="${currentSearchPhone}">
-
+        
         <%-- A. NHÓM SEARCH (Gộp Select + Input) --%>
         <div class="search-group-wrapper">
             <%-- A1. Select chọn loại search --%>

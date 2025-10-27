@@ -12,7 +12,7 @@
     /* ĐÃ XÓA .logo-img */
     
     .nav-menu {
-        display: flex; flex-direction: column; gap: 4px; padding: 0; list-style: none; margin: 0;
+        display: flex; flex-direction: column; gap: 4px; padding: 0; list-style: none; margin: 30px 0 0 0 ;
     }
 
     .nav-icon {
