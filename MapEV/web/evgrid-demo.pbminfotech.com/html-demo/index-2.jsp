@@ -468,7 +468,7 @@
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewChargingController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>

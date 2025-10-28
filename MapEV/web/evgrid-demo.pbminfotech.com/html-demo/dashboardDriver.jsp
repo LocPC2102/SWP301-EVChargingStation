@@ -1879,7 +1879,7 @@
                 } catch (e) {
                     console.error("Invalid QR code format:", e.message);
                     document.getElementById("qrStatus").textContent = "Invalid QR code. Please try again.";
-                    
+
                     const errorMessage = encodeURIComponent("Invalid QR code format: " + e.message);
                     // Hiển thị lỗi trong toast
                     showToast('Error', 'Invalid QR Code. Please try again', 'error');
@@ -2092,14 +2092,10 @@
                                 if (data.totalCost !== undefined && data.walletBalance !== undefined) {
                                     const totalCost = parseFloat(data.totalCost);
                                     const walletBalance = parseFloat(data.walletBalance);
+                                    const freeKWhRemaining = parseFloat(data.freeKWhRemaining || 0);
 
-                                    if (totalCost >= walletBalance && data.sessionId) {
-                                        console.log("Cost reached wallet balance, auto-stopping session:", data.sessionId);
-                                        console.log("Total Cost:", totalCost, "Wallet Balance:", walletBalance);
+                                    if (totalCost >= walletBalance && freeKWhRemaining <= 0 && data.sessionId && !window.isStoppingSession) {
                                         window.isStoppingSession = true;
-
-                                        // Show notification before stopping
-//                                        alert("Your charging session has been stopped because the cost has reached your wallet balance.");
 
                                         stopChargingSession(data.sessionId);
 
@@ -2107,6 +2103,8 @@
                                             window.isStoppingSession = false;
                                         }, 5000);
                                     }
+                                } else if (freeKWhRemaining > 0) {
+                                    console.log("Session continues using free kWh. Remaining:", freeKWhRemaining, "kWh");
                                 }
                             } else {
                                 // No active session
@@ -2140,7 +2138,7 @@
             }
 
             updateBatteryAndSessionInfo();
-//            setInterval(updateBatteryAndSessionInfo, 1000);
+            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
