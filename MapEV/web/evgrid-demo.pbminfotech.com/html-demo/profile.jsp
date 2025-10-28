@@ -1522,11 +1522,11 @@
                                             <div class="tooltip-info-row">
                                                 <span class="tooltip-label">
                                                     <i class="fas fa-battery-half"></i>
-                                                    Used / Remaining:
+                                                    Used / Total:
                                                 </span>
                                                 <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}">
                                                     <fmt:formatNumber value="${usedKwh}" maxFractionDigits="0" /> / 
-                                                    <fmt:formatNumber value="${remainingKwh}" maxFractionDigits="0" /> kWh
+                                                    <fmt:formatNumber value="${totalKwh}" maxFractionDigits="0" /> kWh
                                                 </span>
                                             </div>
 
@@ -1835,16 +1835,13 @@
                                     <div class="info-block">
                                         <div class="info-text">
                                             <h4>CCCD Number: ${sessionScope.user.cccd}</h4>
-                                            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
+                                            <c:if test="${sessionScope.user.status == 'Active'}">
                                                 <p>Verified Account</p>
                                             </c:if>
                                             <c:if test="${sessionScope.user.status == 'Pending'}">
-                                                <p>Your identity has not been verified. Please upload CCCD to use the app.</p>
+                                                <p>Your account is pending. Please upload your CCCD and wait for us to check your Citizen Identification Card</p>
                                             </c:if>
-                                            <c:if test="${sessionScope.user.status == 'PENDING'}">
-                                                <p>Your account is pending. Please wait for us to check your Citizen Identification Card</p>
-                                            </c:if>
-                                            <c:if test="${sessionScope.user.status == 'REJECTED'}">
+                                            <c:if test="${sessionScope.user.status == 'Rejected'}">
                                                 <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.</p>
                                             </c:if>
                                         </div>

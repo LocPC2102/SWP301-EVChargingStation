@@ -117,6 +117,7 @@ public class MainController extends HttpServlet {
                      "updateIncidentStatus".equalsIgnoreCase(action) || // ADMIN
                      "deleteIncident".equalsIgnoreCase(action) ||
                      "manageStations".equalsIgnoreCase(action) ||// ADMIN
+                     "manageSubscription".equalsIgnoreCase(action) ||
                      "viewSettings".equalsIgnoreCase(action)) {
 
                 // *** BỘ LỌC BẢO MẬT CHO ADMIN/STAFF ***

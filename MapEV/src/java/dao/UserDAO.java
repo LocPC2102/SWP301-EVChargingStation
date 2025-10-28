@@ -578,7 +578,7 @@ public class UserDAO {
             int result = ps.executeUpdate();
 
             if (result > 0 && cccdChanged) {
-                System.out.println("User " + userId + " CCCD updated and status set to PENDING");
+                System.out.println("User " + userId + " CCCD updated and status set to Pending");
             }
 
             return result > 0;
@@ -662,11 +662,11 @@ public class UserDAO {
                     String status = rs.getString("Status");
 
                     switch (status) {
-                        case "PENDING":
+                        case "Pending":
                             return "CCCD is being reviewed by admin.";
-                        case "ACTIVE":
+                        case "Active":
                             return "CCCD has been verified.";
-                        case "REJECTED":
+                        case "Rejected":
                             return "CCCD was rejected. Please upload again.";
                         default:
                             return "";
@@ -778,8 +778,8 @@ public class UserDAO {
         // Câu SQL này tính toán tất cả 4 giá trị cho user có Role = 'DRIVER'
         String sql = "SELECT "
                 + "    COUNT(*) AS TotalCount, "
-                + "    SUM(CASE WHEN Status = 'PENDING' THEN 1 ELSE 0 END) AS PendingCount, "
-                + "    SUM(CASE WHEN Status = 'ACTIVE' THEN 1 ELSE 0 END) AS ActiveCount, "
+                + "    SUM(CASE WHEN Status = 'Pending' THEN 1 ELSE 0 END) AS PendingCount, "
+                + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveCount, "
                 + "    SUM(CASE WHEN CONVERT(date, CreatedAt) = CONVERT(date, GETDATE()) THEN 1 ELSE 0 END) AS TodayCount "
                 + "FROM Users "
                 + "WHERE Role = 'DRIVER'"; // Chỉ đếm DRIVER

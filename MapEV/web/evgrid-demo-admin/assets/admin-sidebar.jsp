@@ -6,24 +6,31 @@
     .sidebar-content {
         padding: 24px;
         /* THÊM: Đẩy menu xuống dưới header */
-        padding-top: 80px; 
+        padding-top: 80px;
     }
-    
+
     /* ĐÃ XÓA .logo-img */
-    
+
     .nav-menu {
-        display: flex; flex-direction: column; gap: 4px; padding: 0; list-style: none; margin: 30px 0 0 0 ;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 0;
+        list-style: none;
+        margin: 30px 0 0 0 ;
     }
 
     .nav-icon {
-        width: 20px; height: 20px; flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
     }
-    
+
 </style>
 
 <div class="sidebar">
     <div class="sidebar-content">
-        
+
         <ul class="nav-menu">
             <li class="nav-item ${activePage == 'dashboard' ? 'active' : ''}">
                 <a href="">
@@ -33,7 +40,7 @@
             </li>
             <li class="nav-item ${activePage == 'addStaff' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/MainController?action=showAddStaff">
-                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
                     <fmt:message key="sidebar.addStaff" />
                 </a>
             </li>
@@ -50,7 +57,7 @@
                     <fmt:message key="sidebar.manageUsers" />
                 </a>
             </li>
-            
+
             <li class="nav-item ${activePage == 'staff' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/MainController?action=manageStaff">
                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -61,6 +68,12 @@
                 <a href="${pageContext.request.contextPath}/MainController?action=listIncidents">
                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                     <fmt:message key="sidebar.manageIncidents" />
+                </a>
+            </li>
+
+            <li class="nav-item ${activePage == 'subscription' ? 'active' : ''}">
+                <a href="${pageContext.request.contextPath}/SubscriptionAdminController?action=list">
+                    <span>Subscriptions</span>
                 </a>
             </li>
 
