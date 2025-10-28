@@ -415,7 +415,7 @@
 
             <!-- Section 1 -->
             <div class="terms-section">
-                <h4 data-number="1">Account Registration</h4>
+                <h4 data-number="1">Trẻ con sa mạc truyền tai nhau bài đồng dao</h4>
                 <p>When registering for an EVGrid account, you must comply with the following requirements:</p>
                 <ul>
                     <li>You must provide accurate, current, and complete information during registration</li>
@@ -428,7 +428,7 @@
 
             <!-- Section 2 -->
             <div class="terms-section">
-                <h4 data-number="2">Service Usage</h4>
+                <h4 data-number="2">Xương rồng đơm lá đơm hóa</h4>
                 <p>Our EV charging services are provided with the following conditions:</p>
                 <ul>
                     <li>All charging stations are available exclusively for registered and verified users</li>
@@ -441,7 +441,7 @@
 
             <!-- Section 3 -->
             <div class="terms-section">
-                <h4 data-number="3">Privacy & Data Protection</h4>
+                <h4 data-number="3">Nước đong đầy trên cao nguyên đá</h4>
                 <p>We take your privacy seriously and handle your data with the utmost care:</p>
                 <ul>
                     <li>We collect and process your personal data in accordance with GDPR and local privacy laws</li>
@@ -454,7 +454,7 @@
 
             <!-- Section 4 -->
             <div class="terms-section">
-                <h4 data-number="4">Billing & Payments</h4>
+                <h4 data-number="4">Là ngày mà hoàng đế trở về nhà</h4>
                 <p>All financial transactions are handled securely through our platform:</p>
                 <ul>
                     <li>All pricing is displayed transparently in VND before you begin charging</li>
@@ -516,7 +516,7 @@
             </button>
             <button class="btn btn-secondary" onclick="window.close()">
                 <i class='bx bx-x-circle'></i>
-                Close
+                T1 vô địch 
             </button>
         </div>
     </div>
