@@ -5,46 +5,248 @@
 <!doctype html>
 <html class="no-js" lang="en">
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/our-plans.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:06 GMT -->
-
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
         <title>Our Plans – Evgrid Demo1 HTML Template</title>
         <meta name="robots" content="noindex, follow">
         <meta name="description" content="">
+      
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <!-- Favicon -->
         <link rel="shortcut icon" type="image/x-icon" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/fevicon.png">
-        <!-- CSS
-         ============================================ -->
-        <!-- Bootstrap CSS -->
+        <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/bootstrap.min.css">
-        <!-- Fontawesome -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/fontawesome.css">
-        <!-- Flaticon -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/flaticon.css">
-        <!-- Base Icons -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/pbminfotech-base-icons.css">
-        <!-- Themify Icons -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/themify-icons.css">
-        <!-- Slick -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/swiper.min.css">
-        <!-- Magnific -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/magnific-popup.css">
-        <!-- AOS -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/aos.css">
-        <!-- Shortcode CSS -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/shortcode.css">
-        <!-- Base CSS -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/base.css">
-        <!-- Style CSS -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/style.css">
-        <!-- Responsive CSS -->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/css/responsive.css">
 
-        <!-- Custom Avatar Dropdown CSS -->
+      
         <style>
+            /* ========================================================================= */
+            /* === CSS ĐÃ CẬP NHẬT CHO YÊU CẦU: KÍCH THƯỚC GIÁ, BỎ VÀNG, BO TRÒN NÚT === */
+            /* ========================================================================= */
+            
+            /* 1. Điều chỉnh kích thước giá tiền trong Pricing Table */
+            .pbmit-pricing-table-box .pbminfotech-ptable-price {
+                /* Giảm kích thước phông chữ của số tiền */
+                font-size: 60px; /* Ban đầu khoảng 100px */
+                line-height: 1; 
+            }
+
+            .pbmit-pricing-table-box .pbminfotech-ptable-symbol {
+                /* Giảm kích thước phông chữ của đơn vị tiền tệ (VND) */
+                font-size: 30px; /* Ban đầu khoảng 50px */
+                line-height: 1.2; 
+            }
+
+            .pbmit-pricing-table-box .pbminfotech-ptable-frequency {
+                /* Điều chỉnh kích thước "/mo" */
+                font-size: 16px; 
+            }
+
+            /* 2. Điều chỉnh màu sắc cho Wallet Card (chuyển sang tông xanh lá nhạt) */
+            .wallet-card {
+                /* Xanh lá nhạt (Lime/Emerald) */
+                background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); 
+                border: 2px solid #a7f3d0; /* Viền xanh lá */
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 25px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .wallet-balance {
+                color: #047857; /* Màu xanh lá đậm cho số tiền */
+                font-size: 20px;
+                font-weight: 700;
+                margin: 10px 0;
+                font-family: 'Roboto Mono', monospace;
+                font-variant-numeric: tabular-nums;
+            }
+            
+            #balanceStatus > div {
+                background: #d1fae5 !important; /* Xanh lá nhạt cho trạng thái Sufficient */
+            }
+
+            #balanceStatus > div p {
+                color: #065f46 !important; /* Xanh lá đậm cho chữ trạng thái */
+            }
+            
+            /* 3. Nút Upgrade Now (pbmit-btn-outline) - điều chỉnh tông màu viền và chữ */
+            .pbmit-btn-outline {
+                border: 2px solid #059669; /* Màu xanh lá đậm */
+                color: #059669;
+                background: transparent;
+            }
+
+            .pbmit-btn-outline:hover {
+                background: #059669;
+                color: #fff;
+            }
+            
+            /* 4. Bo tròn nút Confirm & Pay */
+            .btn-payment-confirm {
+                background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+                color: white;
+                padding: 15px 40px;
+                border: none;
+                /* Cập nhật: Bo tròn cực đại */
+                border-radius: 9999px; 
+                font-size: 18px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            }
+
+            .btn-payment-confirm:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+            }
+
+            .btn-payment-confirm:disabled {
+                background: #9ca3af;
+                cursor: not-allowed;
+                transform: none;
+                box-shadow: none;
+            }
+
+            /* 5. Bo tròn nút Cancel */
+            .btn-payment-cancel {
+                background: #6b7280;
+                color: white;
+                padding: 15px 40px;
+                border: none;
+                 /* Cập nhật: Bo tròn cực đại */
+                border-radius: 9999px; 
+                font-size: 18px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+            .btn-payment-cancel:hover {
+                background: #4b5563;
+            }
+
+            /* 6. Loại bỏ màu vàng khỏi các thành phần còn lại trong Payment Modal */
+
+            /* Current Plan (Header vàng -> Đổi thành xanh lá nhạt) */
+            #currentPlanSection > div {
+                background: linear-gradient(135deg, #e0ffe0 0%, #c8f0c8 100%); 
+                border-left: 4px solid #4CAF50; 
+            }
+
+            #currentPlanSection h4 {
+                color: #047857;
+            }
+
+            #currentPlanName {
+                color: #047857; 
+            }
+
+            #currentPlanSection p {
+                color: #047857; 
+            }
+
+            /* Discount Row (Màu chữ cam/vàng -> Đổi thành xanh lá đậm) */
+            #planDiscountDisplay {
+                color: #047857 !important; 
+            }
+
+            /* Payment Note (Vàng -> Đổi thành xanh lá) */
+            .payment-note {
+                background: #e0ffe0; 
+                border-left: 4px solid #4CAF50; 
+            }
+
+            .payment-note p {
+                color: #047857; 
+            }
+
+            .payment-note i {
+                color: #047857 !important; 
+            }
+            
+            /* 7. Icon Khiên và Icon Cảnh báo mới trong CCCD Verification Modal */
+            
+            /* Cấu trúc chứa icon trong CCCD Modal (Cho icon Khiên) */
+            .cccd-status-icon-wrapper {
+                background: #d1fae5; /* Nền xanh lá nhạt */
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 20px;
+                text-align: center;
+                display: flex; /* Căn giữa nội dung */
+                justify-content: center;
+                align-items: center;
+            }
+            
+            .cccd-status-icon-wrapper .bx-check-shield {
+                font-size: 48px;
+                color: #10b981; /* Màu xanh lá đậm cho icon khiên */
+            }
+
+            /* Header Icon (Icon Cảnh báo tam giác) */
+            .cccd-header-icon {
+                font-size: 42px;
+                color: #fff;
+            }
+            
+            /* Note trong modal CCCD (Vàng -> Đổi thành xanh lá) */
+            #cccdVerificationModal .payment-note {
+                background: #e0ffe0 !important; 
+                border-left-color: #4CAF50 !important; 
+            }
+            #cccdVerificationModal .payment-note p {
+                 color: #047857 !important; 
+            }
+            #cccdVerificationModal .payment-note i {
+                 color: #047857 !important; 
+            }
+            
+            /* ========================================================================= */
+            /* === ĐIỀU CHỈNH GỐC CHO NÚT TẮT MODAL === */
+            /* ========================================================================= */
+            
+            /* Vấn đề 1: Nút tắt không nằm trong Modal Content */
+            /* Đặt lại thuộc tính absolute cho nút tắt, nhưng relative cho Modal Content */
+            
+            /* Modal Content: Giữ nguyên để nút tắt bên trong định vị tương đối */
+            .payment-modal-content {
+                /* ... giữ nguyên các thuộc tính cũ ... */
+                position: relative; /* Cần có để nút tắt absolute hoạt động đúng */
+            }
+
+            /* Nút tắt: Định vị lại bên trong Modal Content */
+            .payment-close {
+                position: absolute;
+                top: 15px;
+                right: 20px;
+                font-size: 32px;
+                font-weight: bold;
+                color: #fff; /* Màu trắng cho header đỏ */
+                cursor: pointer;
+                transition: color 0.2s;
+                z-index: 100; /* Đảm bảo nó luôn nằm trên cùng */
+            }
+
+
+            /* ========================================================================= */
+            /* === CSS GỐC CỦA AVATAR VÀ MODAL (GIỮ NGUYÊN) === */
+            /* ========================================================================= */
+            
             .pbmit-header-avatar-dropdown {
                 position: relative;
                 margin-left: 15px;
@@ -77,24 +279,27 @@
             }
             
             .pbmit-avatar-trigger img {
-                width: 50px !important; /* Tăng kích thước chiều rộng */
-                height: 50px !important; /* Tăng kích thước chiều cao */
+                width: 50px !important;
+                height: 50px !important;
                 border-radius: 50%;
                 object-fit: cover;
                 border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
                 box-shadow:
                     0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
-                    inset 0 0 8px rgba(255, 255, 255, 0.3); /* Hiệu ứng viền bên trong */
+                    inset 0 0 8px rgba(255, 255, 255, 0.3);
+                /* Hiệu ứng viền bên trong */
                 transition: all 0.3s ease;
                 cursor: pointer; /* Thêm con trỏ khi hover */
                 margin-right: 15px;
             }
 
             .pbmit-avatar-trigger img:hover {
-                transform: scale(1.05); /* Hiệu ứng phóng to nhẹ khi hover */
+                transform: scale(1.05);
+                /* Hiệu ứng phóng to nhẹ khi hover */
                 box-shadow:
                     0 0 12px rgba(255, 255, 255, 0.7), /* Tăng ánh sáng bên ngoài khi hover */
-                    inset 0 0 12px rgba(255, 255, 255, 0.5); /* Tăng hiệu ứng viền bên trong khi hover */
+                    inset 0 0 12px rgba(255, 255, 255, 0.5);
+                /* Tăng hiệu ứng viền bên trong khi hover */
             }
 
             .pbmit-dropdown-menu {
@@ -265,16 +470,8 @@
                 padding: 30px;
             }
 
-            .wallet-card {
-                background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-                border: 2px solid #bae6fd;
-                border-radius: 12px;
-                padding: 20px;
-                margin-bottom: 25px;
-                position: relative;
-                overflow: hidden;
-            }
-
+            /* .wallet-card: đã chỉnh sửa bên trên */
+            
             .wallet-card::before {
                 content: '';
                 position: absolute;
@@ -290,13 +487,7 @@
                 border-color: #fca5a5;
             }
 
-            .wallet-balance {
-                font-size: 20px;
-                font-weight: 700;
-                margin: 10px 0;
-                font-family: 'Roboto Mono', monospace;
-                font-variant-numeric: tabular-nums;
-            }
+            /* .wallet-balance: đã chỉnh sửa bên trên */
 
             .plan-summary-card {
                 background: #f9fafb;
@@ -325,47 +516,8 @@
                 justify-content: center;
                 margin-top: 30px;
             }
-
-            .btn-payment-confirm {
-                background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-                color: white;
-                padding: 15px 40px;
-                border: none;
-                border-radius: 10px;
-                font-size: 18px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.3s;
-                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
-            }
-
-            .btn-payment-confirm:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
-            }
-
-            .btn-payment-confirm:disabled {
-                background: #9ca3af;
-                cursor: not-allowed;
-                transform: none;
-                box-shadow: none;
-            }
-
-            .btn-payment-cancel {
-                background: #6b7280;
-                color: white;
-                padding: 15px 40px;
-                border: none;
-                border-radius: 10px;
-                font-size: 18px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.3s;
-            }
-
-            .btn-payment-cancel:hover {
-                background: #4b5563;
-            }
+            
+            /* .btn-payment-confirm: đã chỉnh sửa bên trên */
 
             .insufficient-notice {
                 background: #fef2f2;
@@ -375,736 +527,994 @@
                 margin-top: 20px;
             }
 
-            .payment-note {
-                background: #fef3c7;
-                border-left: 4px solid #fbbf24;
-                padding: 15px;
-                border-radius: 8px;
-                margin-top: 20px;
-            }
+            /* .payment-note: đã chỉnh sửa bên trên */
         </style>
     </head>
 
     <body>
-        <!-- Page Wrapper -->
         <div class="page-wrapper about-us">
 
-            <!-- Header Main Area -->
             <header class="site-header header-style-1">
                 <div class="pbmit-header-overlay">
+                
                     <div class="site-header-menu">
                         <div class="container-fluid">
                             <div class="pbmit-header-content d-flex justify-content-between align-items-center">
                                 <div class="pbmit-logo-menuarea d-flex justify-content-between align-items-center">
+  
                                     <div class="site-branding">
                                         <h1 class="site-title">
+                        
                                             <a href="evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">
                                                 <img class="logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo-white.svg" alt="EVgrid">
+                            
                                                 <img class="sticky-logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid">
                                             </a>
+                                 
                                         </h1>
                                     </div>
                                 </div>
+                         
                                 <div class="site-navigation">
                                     <nav class="main-menu navbar-expand-xl navbar-light">
                                         <div class="navbar-header">
-                                            <!-- Toggle Button -->
+            
                                             <button class="navbar-toggler" type="button">
+                   
                                                 <i class="pbmit-base-icon-menu-1"></i>
                                             </button>
+                          
                                         </div>
                                         <div class="pbmit-mobile-menu-bg"></div>
-                                        <div class="collapse navbar-collapse clearfix show" id="pbmit-menu">
+                                        <div class="collapse navbar-collapse clearfix show" 
+                                             id="pbmit-menu">
                                             <div class="pbmit-menu-wrap">
                                                 <span class="closepanel">
+      
                                                     <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg"
+                                                   
                                                          width="20.163" height="20.163" viewBox="0 0 26.163 26.163">
                                                     <rect width="36" height="1" transform="translate(0.707) rotate(45)">
+                                 
                                                     </rect>
                                                     <rect width="36" height="1"
+                           
                                                           transform="translate(0 25.456) rotate(-45)"></rect>
                                                     </svg>
+               
                                                 </span>
                                                 <ul class="navigation clearfix">
+                 
                                                     <li>
                                                         <a href="evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">Home</a>
+        
                                                     </li>
                                                     <li class="dropdown active">
+  
                                                         <a href="evgrid-demo.pbminfotech.com/html-demo/about-us.jsp">About us</a>
+                                            
                                                         <ul>
                                                             <li><a href="evgrid-demo.pbminfotech.com/html-demo/our-history.jsp">Our History</a></li>
+                          
                                                             <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
                                                     </li>
-                                                    <li><a href="evgrid-demo.pbminfotech.com/html-demo/faq.jsp">Faq</a></li>
+            
+                                                            <li><a href="evgrid-demo.pbminfotech.com/html-demo/faq.jsp">Faq</a></li>
                                                 </ul>
-                                                </li>
+           
+                                                    </li>
                                                 <li class="dropdown">
+              
                                                     <a href="evgrid-demo.pbminfotech.com/html-demo/services.jsp">Services</a>
                                                     <ul>
+         
                                                         <li><a href="evgrid-demo.pbminfotech.com/html-demo/services.jsp">Services</a></li>
+                                                    
                                                         <li><a href="evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service Detail</a></li>
                                                     </ul>
+                                          
                                                 </li>
                                                 <li class="dropdown">
+              
                                                     <a href="evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a>
                                                     <ul>
+                                        
                                                         <li class="">
                                                             <a href="evgrid-demo.pbminfotech.com/html-demo/portfolio-grid-col-3.jsp">EV Charging station</a>
+                    
                                                         </li>
                                                     </ul>
-                                                </li>
+            
+                                                    </li>
                                                 <li class="dropdown">
+               
                                                     <a href="evgrid-demo.pbminfotech.com/html-demo/blog-sortable-grid-view.jsp">Blogs</a>
                                                     <ul>
+          
                                                         <li class="dropdown">
+                                                     
                                                             <a href="#">Vietnam blogs</a>
                                                             <ul>
+                               
                                                                 <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-classic.jsp">Overview</a></li>
                                                                 <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-single-details.jsp">Detail</a>
+ 
                                                                 </li>
-                                                            </ul>
+                                     
+                                                        </ul>
                                                         </li>
+                     
                                                         <li class="dropdown">
                                                             <a href="#">World blogs</a>
+  
                                                             <ul>
+                                          
                                                                 <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-classic.jsp">Overview</a></li>
                                                                 <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-single-details.jsp">Detail</a>
+            
                                                                 </li>
+                                                
                                                             </ul>
                                                         </li>
+                                
                                                     </ul>
                                                 </li>
+                                
                                                 <li><a href="evgrid-demo.pbminfotech.com/html-demo/contact-us.jsp">Contact Us</a></li>
                                                 </ul>
+                                  
                                             </div>
                                         </div>
                                     </nav>
+              
                                 </div>
                                 <div class="pbmit-right-box d-flex align-items-center">
-                                    <!-- Check if user is logged in -->
                                     <% if (session.getAttribute("user") != null) { %>
-                                    <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
+                                        
                                             <div class="pbmit-avatar-trigger" title="User Menu">
-                                                <!-- Hiển thị avatar với logic đồng bộ -->
                                                 <c:choose>
                                                     <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                              
                                                         <c:choose>
                                                             <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+            
                                                                 <img src="${sessionScope.user.avatarUrl}" 
+                                              
                                                                      alt="User Avatar" 
-                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
-                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                     style="width: 40px;
+                                                                            height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none';
+                                                                             this.nextElementSibling.style.display='flex';">
                                                             </c:when>
+                                        
                                                             <c:otherwise>
                                                                 <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+              
                                                                      alt="User Avatar" 
-                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
-                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                           
+                                                                     style="width: 40px;
+                                                                            height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none';
+                                                                             this.nextElementSibling.style.display='flex';">
                                                             </c:otherwise>
+                                        
                                                         </c:choose>
-                                                        <!-- Fallback icon nếu ảnh không load được -->
-                                                        <div style="display: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
-                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px; color: white;"></i>
+                                                        <div style="display: none;
+                                                             width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center;
+                                                             justify-content: center;">
+                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px;
+                                                               color: white;"></i>
                                                         </div>
+                                           
                                                     </c:when>
                                                     <c:otherwise>
-                                                        <!-- Default avatar icon nếu chưa có ảnh -->
-                                                        <div style="width: 50px; height: 50px; border-radius: 50%;
+                                       
+                                                        <div style="width: 50px;
+                                                             height: 50px; border-radius: 50%;
                                                              background: linear-gradient(135deg, #10b981, #059669);
                                                              display: flex; align-items: center; justify-content: center;
                                                              border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
                                                              box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
-                                                             inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
+              
+                                                             inset 0 0 8px rgba(16, 185, 129, 0.3);
+                                                             /* Hiệu ứng viền bên trong màu xanh */
                                                              margin-right: 15px;
                                                              cursor: pointer;">
                                                             <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
-                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                                            <circle cx="12" cy="7" r="4"/>
+                              
+                                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                           
+                                                                <circle cx="12" cy="7" r="4"/>
                                                             </svg>
+                                    
                                                         </div>
                                                     </c:otherwise>
+                            
                                                 </c:choose>
-                                                <!--<i class="pbmit-base-icon-arrow-down"></i>-->
-                                            </div>
+                                                </div>
                                         </div>
                                         <div class="pbmit-dropdown-menu">
+      
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
+            
                                                     <div class="pbmit-user-avatar">
-                                                        <!-- Avatar trong dropdown cũng đồng bộ -->
                                                         <c:choose>
+                                        
                                                             <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
                                                                 <c:choose>
+         
                                                                     <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                       
                                                                         <img src="${sessionScope.user.avatarUrl}" 
+                                                                 
                                                                              alt="User Avatar" 
-                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
-                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                             style="width: 50px;
+                                                                                    height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none';
+                                                                                     this.nextElementSibling.style.display='flex';">
                                                                     </c:when>
+                                
                                                                     <c:otherwise>
+                                                                
                                                                         <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
                                                                              alt="User Avatar" 
-                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
-                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+           
+                                                                             style="width: 50px;
+                                                                                    height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none';
+                                                                                     this.nextElementSibling.style.display='flex';">
                                                                     </c:otherwise>
+                                
                                                                 </c:choose>
-                                                                <!-- Fallback icon -->
-                                                                <div style="display: none; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
-                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i>
+                                                                <div style="display: none;
+                                                                     width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center;
+                                                                     justify-content: center;">
+                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px;
+                                                                       color: white;"></i>
                                                                 </div>
+                                   
                                                             </c:when>
                                                             <c:otherwise>
-                                                                <div style="width: 40px; height: 40px; border-radius: 50%;
+               
+                                                                <div style="width: 40px;
+                                                                     height: 40px; border-radius: 50%;
                                                                      background: linear-gradient(135deg, #10b981, #059669);
-                                                                     display: flex; align-items: center; justify-content: center;">
+                                                                     display: flex; align-items: center;
+                                                                     justify-content: center;">
                                                                     <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
-                                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                                                    <circle cx="12" cy="7" r="4"/>
+                      
+                                                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                           
+                                                                        <circle cx="12" cy="7" r="4"/>
                                                                     </svg>
+    
                                                                 </div>
+                                        
                                                             </c:otherwise>
                                                         </c:choose>
+                        
                                                     </div>
                                                     <div class="pbmit-user-details">
+                   
                                                         <h4 class="pbmit-user-name">
                                                             <c:choose>
+  
                                                                 <c:when test="${not empty sessionScope.user.fullName}">
+                                   
                                                                     ${sessionScope.user.fullName}
                                                                 </c:when>
+   
                                                                 <c:otherwise>
+                                       
                                                                     User
                                                                 </c:otherwise>
+       
                                                             </c:choose>
+                                               
                                                         </h4>
                                                         <p class="pbmit-user-email">${sessionScope.user.email}</p>
+                                  
                                                     </div>
                                                 </div>
+                                  
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
-                                            <div class="pbmit-dropdown-body">
+                                            <div 
+                                                 class="pbmit-dropdown-body">
                                                 <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
+                                                  
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
+                                            
                                                 </a>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
+       
                                             <div class="pbmit-dropdown-footer">
                                                 <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
-                                                    <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
+          
+                                                    <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%;
+                                                            text-align: left; background: none; border: none; cursor: pointer;">
                                                         <i class="pbmit-base-icon-logout"></i>
+                                    
                                                         <span>Logout</span>
                                                     </button>
+                            
                                                 </form>
                                             </div>
+                                    
                                         </div>
                                     </div>
                                     <% } else { %>
-                                    <!-- Not logged in - Show Sign In button -->
+                    
                                     <div class="pbmit-sign-in-btn">
+                                      
                                         <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/index.html">
                                             <span class="pbmit-button-text">
-                                                <i class="pbmit-base-icon-user-3"></i> Sign In
+                                                <i class="pbmit-base-icon-user-3"></i> 
+                                                Sign In
                                             </span>
                                         </a>
+               
                                     </div>
                                     <% } %>
 
                                     <div class="pbmit-header-search-btn">
+    
                                         <a href="#" title="Search">
                                             <i class="pbmit-base-icon-search-1"></i>
+                 
                                         </a>
                                     </div>
                                     <div class="pbmit-button-box-second">
+    
                                         <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp">
                                             <span class="pbmit-button-text">Find Station</span>
+               
                                             <span class="pbmit-button-icon-wrapper">
                                                 <span class="pbmit-button-icon">
+                     
                                                     <i class="pbmit-base-icon-black-arrow-1"></i>
                                                 </span>
+                    
                                             </span>
                                         </a>
+                                    
                                         <div class="pbmit-sticky-corner  pbmit-top-right-corner">
                                             <svg width="20" height="20" viewBox="0 0 20 20" fill=""
                                                  xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 16 16 20 0 20H20Z" fill="red"></path>
+                                         
                                             </svg>
                                         </div>
                                         <div class="pbmit-sticky-corner pbmit-bottom-left-corner">
+               
                                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
                                                  xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
+               
+                                                <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
                                             </svg>
+                   
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+           
+                                </div>
                         </div>
                     </div>
                 </div>
             </header>
-            <!-- Header Main Area End Here -->
-
-            <!-- Title Bar -->
+           
             <div class="pbmit-title-bar-wrapper">
                 <div class="container">
                     <div class="pbmit-title-bar-content">
                         <div class="pbmit-title-bar-content-inner">
+  
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
                                     <h1 class="pbmit-tbar-title">Our Plans</h1>
+ 
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">
+            
                                 <div class="pbmit-breadcrumb-inner">
                                     <span>
-                                        <a title="" href="evgrid-demo.pbminfotech.com/html-demo/index-2.jsp" class="home"><span>Evgrid</span></a>
+                                        <a title="" href="evgrid-demo.pbminfotech.com/html-demo/index-2.jsp" 
+                                           class="home"><span>Evgrid</span></a>
                                     </span>
                                     <span class="sep">
+                           
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
                                     <span><span class="post-root post post-post current-item">Our Plans</span></span>
+         
                                 </div>
                             </div>
                         </div>
                     </div>
+     
                 </div>
             </div>
-            <!-- Title Bar End-->
-
-            <!-- Page Content -->
             <div class="page-content">
 
-                <!-- Pricing Plan Start --> 
                 <section class="pricing-plan section-md">
                     <div class="pricing-plan-wrap">
                         <div class="container">
                             <div class=" pbminfotech-ele-ptable-style-1">
+                   
                                 <div class="pbmit-heading-subheading text-center animation-style2">
                                     <h4 class="pbmit-subtitle">
                                         <span></span>
+       
                                         Smart EV Charging Pack
                                     </h4>
+                            
                                     <h2 class="pbmit-title">Choose your way of packages</h2>
                                 </div>
 
                                 <c:if test="${not empty error}">
+                    
                                     <div class="alert alert-danger text-center">${error}</div>
                                 </c:if>
 
-                                <!-- Pricing cards section-->
                                 <div class="row">
                                     <c:choose>
                                         <c:when test="${not empty plans}">
+  
                                             <c:forEach var="plan" items="${plans}" varStatus="status">
 
-                                                <%-- ✅ KIỂM TRA: Nếu là Free Plan và user đã từng dùng thì BỎ QUA --%>
+                                                <%-- ✅ KIỂM TRA: Nếu là Free 
+                                                Plan và user đã từng dùng thì BỎ QUA --%>
                                                 <c:set var="skipFreePlan" value="false" />
+                                        
                                                 <c:if test="${not empty sessionScope.user && plan.planName == 'Free Plan'}">
                                                     <%-- Check nếu user đã từng dùng Free Plan --%>
+                       
                                                     <c:if test="${not empty sessionScope.activeSubscription && sessionScope.activeSubscription.planName != 'Free Plan'}">
-                                                        <%-- User đã upgrade từ Free Plan rồi, không hiện Free Plan nữa --%>
+                                                        <%-- User đã upgrade từ Free Plan 
+                                                        rồi, không hiện Free Plan nữa --%>
                                                         <c:set var="skipFreePlan" value="true" />
+                                   
                                                     </c:if>
                                                 </c:if>
 
+                                   
                                                 <%-- Chỉ hiển thị plan nếu không bị skip --%>
                                                 <c:if test="${not skipFreePlan}">
-                                                    <div class="pbmit-ptable-col col-lg-4 col-md-6 col-sm-12 ${status.index == 1 ? 'pbmit-pricing-table-featured-col' : ''}">
+                            
+                                                    <div class="pbmit-ptable-col col-lg-4 col-md-6 col-sm-12 ${status.index == 1 ?
+                                                         'pbmit-pricing-table-featured-col' : ''}">
                                                         <div class="pbmit-pricing-table-box">
+                                         
                                                             <div class="pbmit-head-wrap">
                                                                 <h3 class="pbminfotech-ptable-heading">${plan.planName}</h3>
+               
                                                                 <div class="pbmit-price-wrapper">
+                                                  
                                                                     <div class="pbmit-ptable-price-w">
 
                                                                         <div class="pbminfotech-ptable-price">
+        
                                                                             <fmt:formatNumber value="${plan.monthlyFee}" pattern="#,##0" />
+                             
                                                                         </div>
+                                                         
                                                                         <div class="pbminfotech-ptable-symbol"> VND</div>
                                                                     </div>
+               
                                                                     <div class="pbminfotech-ptable-frequency">/mo</div>
+                                              
                                                                 </div>
                                                                 <c:if test="${status.index == 1}">
+               
                                                                     <div class="pbmit-ptablebox-featured-w">Most Popular</div>
+                                             
                                                                 </c:if>
                                                             </div>
+                     
                                                             <div class="pbmit-ptable-inner">
+                                                            
                                                                 <div class="pbmit-ptable-lines-w">
-                                                                    <!-- Description -->
                                                                     <c:if test="${not empty plan.description}">
+                                                      
                                                                         <div class="pbmit-ptable-line">
                                                                             <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
+   
                                                                             ${plan.description}
+                           
                                                                         </div>
+                                                       
                                                                     </c:if>
 
-                                                                    <!-- Monthly Free KWH -->
                                                                     <div class="pbmit-ptable-line">
+                                              
                                                                         <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
+                                                                        
                                                                         <fmt:formatNumber value="${plan.monthlyFreeKWH}" pattern="#,##0" /> kWh included
                                                                     </div>
 
-                                                                    <!-- Discount -->
+                           
                                                                     <c:if test="${plan.priceDiscountPercent != null && plan.priceDiscountPercent > 0}">
                                                                         <div class="pbmit-ptable-line">
+         
                                                                             <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done" style="color: orange"></i>
+                             
                                                                             <fmt:formatNumber value="${plan.priceDiscountPercent}" pattern="#,##0.#" />% discount on charging
+                                               
                                                                         </div>
                                                                     </c:if>
 
-                                                                    <!-- Features -->
+       
                                                                     <c:if test="${not empty plan.features}">
+                                                                  
                                                                         <c:forTokens items="${plan.features}" delims="|" var="feature">
                                                                             <div class="pbmit-ptable-line">
+              
                                                                                 <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
+                                
                                                                                 ${feature}
+                                                    
                                                                             </div>
                                                                         </c:forTokens>
+    
                                                                     </c:if>
+                                    
                                                                 </div>
 
                                                                 <div class="pbmit-button">
+       
                                                                     <c:choose>
+                                       
                                                                         <%-- User chưa đăng nhập --%>
+                                                              
                                                                         <c:when test="${empty sessionScope.user}">
-                                                                            <a class="pbmit-btn ${status.index == 1 ? '' : 'pbmit-btn-outline'}" 
+                                                                            <a class="pbmit-btn ${status.index == 1 ?
+                                                                               '' : 'pbmit-btn-outline'}" 
                                                                                href="${pageContext.request.contextPath}/index.html">
+                  
                                                                                 <span class="pbmit-button-text">Get Started</span>	
+                                    
                                                                                 <span class="pbmit-button-icon-wrapper">
+                                                       
                                                                                     <span class="pbmit-button-icon">
+                                                                      
                                                                                         <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                                                 
                                                                                     </span>
                                                                                 </span>
+                 
                                                                             </a>
+                                         
                                                                         </c:when>
 
+                                                                     
                                                                         <%-- User đã đăng nhập --%>
                                                                         <c:otherwise>
+                    
                                                                             <c:choose>
+                                            
                                                                                 <%-- Đang dùng gói này --%>
+                                                           
                                                                                 <c:when test="${not empty sessionScope.activeSubscription && 
                                                                                                 fn:toLowerCase(fn:trim(sessionScope.activeSubscription.planName)) == fn:toLowerCase(fn:trim(plan.planName))}">
-                                                                                        <button class="pbmit-btn" style="background: #28a745; cursor: default; pointer-events: none;" disabled>
-                                                                                            <span class="pbmit-button-text">Using</span>	
-                                                                                            <span class="pbmit-button-icon-wrapper">
-                                                                                                <span class="pbmit-button-icon">
-                                                                                                    <i class="pbmit-base-icon-check"></i>		
-                                                                                                </span>
+                                                                            
+                                                                                    <button class="pbmit-btn" style="background: #28a745; cursor: default;
+                                                                                            pointer-events: none;" disabled>
+                                                                                        <span class="pbmit-button-text">Using</span>	
+     
+                                                                                        <span class="pbmit-button-icon-wrapper">
+            
+                                                                                            <span class="pbmit-button-icon">
+               
+                                                                                                <i class="pbmit-base-icon-check"></i>		
+              
                                                                                             </span>
-                                                                                        </button>
+                  
+                                                                                        </span>
+                          
+                                                                                    </button>
+                                      
                                                                                 </c:when>
 
+                                                          
                                                                                 <%-- Đang dùng gói khác --%>
+                                                                         
                                                                                 <c:when test="${not empty sessionScope.activeSubscription && sessionScope.activeSubscription.planName != plan.planName}">
                                                                                     <c:choose>
+  
                                                                                         <%-- CHỈ CHO UPGRADE, KHÔNG CHO DOWNGRADE --%>
 
+       
                                                                                         <%-- Free Plan -> Standard/Premium --%>
+              
                                                                                         <c:when test="${sessionScope.activeSubscription.planName == 'Free Plan' && plan.planName != 'Free Plan'}">
-                                                                                            <a href="#" class="pbmit-btn ${status.index == 1 ? '' : 'pbmit-btn-outline'}"
-                                                                                               onclick="showPaymentModal(event, '${plan.planId}', '${plan.planName}', ${plan.monthlyFee}, ${plan.monthlyFreeKWH}, ${plan.priceDiscountPercent}, '${sessionScope.activeSubscription.planName}', '<fmt:formatDate value="${sessionScope.activeSubscription.endDate}" pattern="dd/MM/yyyy" />')">
+                 
+                                                                                            <a href="#" class="pbmit-btn ${status.index == 1 ?
+                                                                                               '' : 'pbmit-btn-outline'}"
+                                                                                               onclick="showPaymentModal(event, '${plan.planId}', '${plan.planName}', 
+                                                                                                        ${plan.monthlyFee}, ${plan.monthlyFreeKWH}, ${plan.priceDiscountPercent}, '${sessionScope.activeSubscription.planName}', '<fmt:formatDate value="${sessionScope.activeSubscription.endDate}" pattern="dd/MM/yyyy" />')">
+                                                                                             
                                                                                                 <span class="pbmit-button-text">Upgrade Now</span>	
+                                                                                               
                                                                                                 <span class="pbmit-button-icon-wrapper">
+                                                                                                  
                                                                                                     <span class="pbmit-button-icon">
+                                                                                                 
                                                                                                         <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                                                            
                                                                                                     </span>
+                                                                                            
                                                                                                 </span>
                                                                                             </a>
+    
                                                                                         </c:when>
 
+                
                                                                                         <%-- Standard -> Premium --%>
+                        
                                                                                         <c:when test="${sessionScope.activeSubscription.planName == 'Standard' && plan.planName == 'Premium'}">
-                                                                                            <a href="#" class="pbmit-btn ${status.index == 1 ? '' : 'pbmit-btn-outline'}"
-                                                                                               onclick="showPaymentModal(event, '${plan.planId}', '${plan.planName}', ${plan.monthlyFee}, ${plan.monthlyFreeKWH}, ${plan.priceDiscountPercent}, '${sessionScope.activeSubscription.planName}', '<fmt:formatDate value="${sessionScope.activeSubscription.endDate}" pattern="dd/MM/yyyy" />')">
+                             
+                                                                                            <a href="#" class="pbmit-btn ${status.index == 1 ?
+                                                                                               '' : 'pbmit-btn-outline'}"
+                                                                                               onclick="showPaymentModal(event, '${plan.planId}', '${plan.planName}', 
+                                                                                                        ${plan.monthlyFee}, ${plan.monthlyFreeKWH}, ${plan.priceDiscountPercent}, '${sessionScope.activeSubscription.planName}', '<fmt:formatDate value="${sessionScope.activeSubscription.endDate}" pattern="dd/MM/yyyy" />')">
+                                                                                             
                                                                                                 <span class="pbmit-button-text">Upgrade Now</span>	
+                                                                                               
                                                                                                 <span class="pbmit-button-icon-wrapper">
+                                                                                                  
                                                                                                     <span class="pbmit-button-icon">
+                                                                                                 
                                                                                                         <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                                                            
                                                                                                     </span>
+                                                                                            
                                                                                                 </span>
                                                                                             </a>
+    
                                                                                         </c:when>
 
+                
                                                                                         <c:otherwise>
+                            
                                                                                             <a href="#" class="pbmit-btn pbmit-btn-outline" 
+                                
                                                                                                onclick="showSubscriptionAlert(event, '${sessionScope.activeSubscription.planName}', '<fmt:formatDate value="${sessionScope.activeSubscription.endDate}" pattern="dd/MM/yyyy" />', '${plan.planName}')">
+                               
                                                                                                 <span class="pbmit-button-text">Not available</span>	
+                                 
                                                                                                 <span class="pbmit-button-icon-wrapper">
+                                    
                                                                                                     <span class="pbmit-button-icon">
+                                   
                                                                                                         <i class="pbmit-base-icon-info"></i>		
+                              
                                                                                                     </span>
+                              
                                                                                                 </span>
+                                  
                                                                                             </a>
+                                          
                                                                                         </c:otherwise>
+                                                      
                                                                                     </c:choose>
+                                                                      
                                                                                 </c:when>
 
                                                                                 <%-- User chưa có subscription nào --%>
+    
                                                                                 <c:otherwise>
-                                                                                    <a href="#" class="pbmit-btn ${status.index == 1 ? '' : 'pbmit-btn-outline'}"
-                                                                                       onclick="showPaymentModal(event, '${plan.planId}', '${plan.planName}', ${plan.monthlyFee}, ${plan.monthlyFreeKWH}, ${plan.priceDiscountPercent != null ? plan.priceDiscountPercent : 0}, '', ''); return false;">
+                        
+                                                                                    <a href="#" class="pbmit-btn ${status.index == 1 ?
+                                                                                       '' : 'pbmit-btn-outline'}"
+                                                                                       onclick="showPaymentModal(event, '${plan.planId}', '${plan.planName}', ${plan.monthlyFee}, ${plan.monthlyFreeKWH}, ${plan.priceDiscountPercent != null ? plan.priceDiscountPercent : 
+                                                                                                0}, '', ''); return false;">
                                                                                         <span class="pbmit-button-text">Get Started</span>	
+      
                                                                                         <span class="pbmit-button-icon-wrapper">
+                 
                                                                                             <span class="pbmit-button-icon">
+                        
                                                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>		
+                           
                                                                                             </span>
+                                   
                                                                                         </span>
+                                               
                                                                                     </a>
+                                                               
                                                                                 </c:otherwise>
                                                                             </c:choose>
+       
                                                                         </c:otherwise>
+                                   
                                                                     </c:choose>
                                                                 </div>
+   
                                                             </div>
+                                           
                                                         </div>
                                                     </div>
+                                   
                                                 </c:if>
                                             </c:forEach>
 
+                                           
                                             <c:remove var="plans" scope="session"/>
                                         </c:when>
                                         <c:otherwise>
+                 
                                             <div class="col-12 text-center">
                                                 <p class="text-muted">No subscription plans available at the moment.</p>
+                
                                             </div>
                                         </c:otherwise>
+                                
                                     </c:choose>
                                 </div>
                             </div>
                         </div>
+            
                     </div>
                 </section>
-                <!-- Pricing Plan End -->
-                <!-- CCCD Verification Modal -->
                 <div id="cccdVerificationModal" class="payment-modal">
+                  
                     <div class="payment-modal-content" style="max-width: 500px;">
+                        
+                        <span class="payment-close" onclick="closeCccdModal()">&times;</span>
+                        
                         <div class="payment-header" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
-                            <span class="payment-close" onclick="closeCccdModal()">&times;</span>
                             <div style="text-align: center;">
-                                <div style="background: rgba(255,255,255,0.2); width: 80px; height: 80px; margin: 0 auto 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                    <i class="pbmit-base-icon-warning" style="font-size: 42px; color: #fff;"></i>
+    
+                                <div style="background: rgba(255,255,255,0.2);
+                                     width: 80px; height: 80px; margin: 0 auto 15px; border-radius: 50%; display: flex; align-items: center;
+                                     justify-content: center;">
+                                    <i class='bxr bx-alert-triangle cccd-header-icon'></i>
                                 </div>
-                                <h3 style="color: #fff; margin: 0; font-size: 24px; font-weight: 600;">CCCD Verification Required</h3>
+                                <h3 style="color: #fff;
+                                    margin: 0; font-size: 24px; font-weight: 600;">CCCD Verification Required</h3>
                             </div>
                         </div>
 
                         <div class="payment-body">
-                            <div style="text-align: center; margin-bottom: 25px;">
-                                <div style="background: #fee2e2; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-                                    <i class="pbmit-base-icon-id-card" style="font-size: 48px; color: #dc2626;"></i>
+                
+                            <div style="text-align: center;
+                                 margin-bottom: 25px;">
+                                 <div class="cccd-status-icon-wrapper">
+                                    <i class='bx bx-check-shield'></i>
                                 </div>
 
-                                <h4 id="cccdModalTitle" style="color: #1f2937; margin-bottom: 10px; font-size: 18px;">CCCD Update Required</h4>
-                                <p id="cccdModalMessage" style="color: #6b7280; line-height: 1.6; margin: 0;">
+                                <h4 id="cccdModalTitle" style="color: #1f2937;
+                                    margin-bottom: 10px; font-size: 18px;">CCCD Update Required</h4>
+                                <p id="cccdModalMessage" style="color: #6b7280;
+                                   line-height: 1.6; margin: 0;">
                                     You need to update your CCCD information before subscribing to a plan.
                                 </p>
+                  
                             </div>
 
-                            <div style="background: #fef3c7; border-left: 4px solid #fbbf24; padding: 15px; border-radius: 8px; margin-bottom: 25px;">
-                                <p style="margin: 0; color: #92400e; font-size: 14px;">
-                                    <i class="pbmit-base-icon-info" style="color: #f59e0b; margin-right: 8px;"></i>
+                            <div style="background: #fef3c7;
+                                 border-left: 4px solid #fbbf24; padding: 15px; border-radius: 8px; margin-bottom: 25px;">
+                                <p style="margin: 0;
+                                   color: #92400e; font-size: 14px;">
+                                    <i class="pbmit-base-icon-info" style="color: #f59e0b;
+                                       margin-right: 8px;"></i>
                                     <strong>Note:</strong> Your CCCD information will be reviewed by admin before you can subscribe.
                                 </p>
+                   
                             </div>
 
-                            <!-- ✅ 2 BUTTONS: Update CCCD và Cancel -->
-                            <div class="payment-footer" style="flex-direction: column; gap: 12px;">
+                            <div class="payment-footer" style="flex-direction: column;
+                                 gap: 12px;">
                                 <a href="${pageContext.request.contextPath}/ViewProfileController" 
                                    class="btn-payment-confirm" 
-                                   style="width: 100%; text-decoration: none; text-align: center; display: block;">
+                             
+                                   style="width: 100%; text-decoration: none; text-align: center;
+                                          display: block;">
                                     <i class="pbmit-base-icon-edit" style="margin-right: 8px;"></i>
                                     Update CCCD Now
+                      
                                 </a>
                                 <button type="button" 
                                         class="btn-payment-cancel" 
+               
                                         style="width: 100%;" 
                                         onclick="closeCccdModal()">
+                                 
                                     <i class="pbmit-base-icon-close" style="margin-right: 8px;"></i>
                                     Cancel
                                 </button>
+                          
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- Payment Modal -->
                 <div id="paymentModal" class="payment-modal">
+ 
                     <div class="payment-modal-content">                       
 
                         <div class="payment-body">
-                            <!-- Wallet Balance -->
                             <div id="walletCard" class="wallet-card">
-                                <div style="display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1;">
+                                <div style="display: flex;
+                                     justify-content: space-between; align-items: center; position: relative; z-index: 1;">
                                     <div>
-                                        <h4 style="margin: 0 0 5px 0; color: #64748b; font-size: 14px; font-weight: 600;">💳 WALLET BALANCE</h4>
+                                        <h4 style="margin: 0 0 5px 0;
+                                            color: #64748b; font-size: 14px; font-weight: 600;">💳 WALLET BALANCE</h4>
                                         <div id="walletBalanceDisplay" class="wallet-balance" style="color: #0ea5e9;">
                                             <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,##0" /> VND
+ 
                                         </div>
                                     </div>
+                         
                                     <div id="balanceStatus"></div>
                                 </div>
                             </div>
 
-                            <!-- Current Plan (if exists) -->
+                            
                             <div id="currentPlanSection" style="display: none;">
-                                <div style="background: #fef3c7; border-left: 4px solid #fbbf24; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-                                    <h4 style="margin: 0 0 5px 0; font-size: 14px; color: #92400e;">Current Plan</h4>
-                                    <p id="currentPlanName" style="margin: 0; font-size: 18px; font-weight: 700; color: #f59e0b;"></p>
-                                    <p style="margin: 5px 0 0 0; font-size: 13px; color: #92400e;">
+                                <div style="background: #fef3c7;
+                                     border-left: 4px solid #fbbf24; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                                    <h4 style="margin: 0 0 5px 0;
+                                        font-size: 14px; color: #92400e;">Current Plan</h4>
+                                    <p id="currentPlanName" style="margin: 0;
+                                       font-size: 18px; font-weight: 700; color: #f59e0b;"></p>
+                                    <p style="margin: 5px 0 0 0;
+                                       font-size: 13px; color: #92400e;">
                                         Expires on: <span id="currentPlanExpiry"></span>
                                     </p>
+                  
                                 </div>
                             </div>
 
-                            <!-- Payment Summary -->
                             <div class="plan-summary-card">
-                                <h4 style="margin: 0 0 15px 0; font-size: 18px; color: #1e293b;">Payment Summary</h4>
+                                <h4 style="margin: 0 0 15px 0;
+                                    font-size: 18px; color: #1e293b;">Payment Summary</h4>
 
-                                <!-- Payment Summary -->
                                 <div class="plan-summary-card">
-                                    <h4 style="margin: 0 0 15px 0; font-size: 18px; color: #1e293b;">Payment Summary</h4>
+                            
+                                    <h4 style="margin: 0 0 15px 0; font-size: 18px;
+                                        color: #1e293b;">Payment Summary</h4>
 
                                     <div class="plan-summary-row">
                                         <span style="color: #64748b;">New Plan:</span>
+                  
                                         <strong id="newPlanName" style="color: #1e293b;"></strong>
                                     </div>
 
                                     <div class="plan-summary-row">
+  
                                         <span style="color: #64748b;">Monthly Fee:</span>
                                         <strong id="planFeeDisplay" style="color: #1e293b;"></strong>
+                
                                     </div>
 
                                     <div class="plan-summary-row">
-                                        <span style="color: #64748b;">Included kWh:</span>
+                                        <span style="color: #64748b;">Included 
+                                            kWh:</span>
                                         <strong id="planKwhDisplay" style="color: #10b981;"></strong>
                                     </div>
 
+                     
                                     <div id="discountRow" class="plan-summary-row" style="display: none;">
                                         <span style="color: #64748b;">Charging Discount:</span>
+                                      
                                         <strong id="planDiscountDisplay" style="color: #f59e0b;"></strong>
                                     </div>
                                 </div>
 
-                                <!-- Insufficient Balance Notice -->
+                           
                                 <div id="insufficientNotice" class="insufficient-notice" style="display: none;">
-                                    <p style="margin: 0; color: #991b1b; font-weight: 600;">
-                                        <i class="pbmit-base-icon-close" style="color: #ef4444; margin-right: 8px;"></i>
+                                    <p style="margin: 0;
+                                       color: #991b1b; font-weight: 600;">
+                                        <i class="pbmit-base-icon-close" style="color: #ef4444;
+                                           margin-right: 8px;"></i>
                                         Insufficient wallet balance. Please top up your wallet to continue.
                                     </p>
+              
                                 </div>
 
-                                <!-- Payment Note -->
                                 <div id="paymentNote" class="payment-note">
-                                    <p style="margin: 0; color: #92400e; font-size: 14px;">
-                                        <i class="pbmit-base-icon-info" style="color: #f59e0b; margin-right: 8px;"></i>
+             
+                                    <p style="margin: 0;
+                                       color: #92400e; font-size: 14px;">
+                                        <i class="pbmit-base-icon-info" style="color: #f59e0b;
+                                           margin-right: 8px;"></i>
                                         <strong>Note:</strong> The payment will be deducted from your wallet immediately upon confirmation.
                                     </p>
+            
                                 </div>
 
-                                <!-- Action Buttons -->
                                 <div class="payment-footer">
+            
                                     <form id="paymentForm" method="post" action="${pageContext.request.contextPath}/SubscribeController" style="display: inline;">
                                         <input type="hidden" name="action" value="confirmSubscribe">
+                            
                                         <input type="hidden" id="selectedPlanId" name="planId" value="">
                                         <button type="submit" id="confirmPaymentBtn" class="btn-payment-confirm">
+                                         
                                             Confirm & Pay
                                         </button>
                                     </form>
 
+                   
                                     <button type="button" class="btn-payment-cancel" onclick="closePaymentModal()">
                                         Cancel
                                     </button>
+    
                                 </div>
                             </div>
                         </div>
+                    
                     </div>
 
 
                 </div>
-                <!-- Page Content End -->
-
-                <!-- footer -->
                 <footer class="site-footer"></footer>
                 <script>
+             
                     fetch('${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/footer.jsp?v=' + new Date().getTime())
                             .then(response => response.text())
                             .then(data => {
+                              
                                 document.querySelector('.site-footer').innerHTML = data;
                             })
                             .catch(error => console.error('Error loading footer:', error));
                 </script>
-                <!-- footer End -->
-
-                <!-- Search Box Start Here -->
                 <div class="pbmit-search-overlay">
                     <div class="pbmit-icon-close">
+                      
                         <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="28.163" height="28.163"
                              viewBox="0 0 26.163 26.163">
                         <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
                         <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
+    
                         </svg>
                     </div>
                     <div class="pbmit-search-outer">
                         <form class="pbmit-site-searchform">
+              
                             <input type="search" class="form-control field searchform-s" name="s" placeholder="Search …">
                             <button type="submit"></button>
                         </form>
                     </div>
+      
                 </div>
-                <!-- Search Box End Here -->
-
-                <!-- Scroll To Top -->
                 <div class="pbmit-progress-wrap">
                     <svg class="pbmit-progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
-                    <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"></path>
+    
+                        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"></path>
                     </svg>
                 </div>
-                <!-- Scroll To Top End -->
-
-            </div>
-            <!-- Page Wrapper End -->
-
-            <!-- JS 
-            ============================================ -->
-            <!-- jQuery JS -->
+                </div>
+      
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.min.js"></script>
-            <!-- Popper JS -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/popper.min.js"></script>
-            <!-- Bootstrap JS -->
+       
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/bootstrap.min.js"></script>
-            <!-- jquery Waypoints JS -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.waypoints.min.js"></script>
-            <!-- jquery Appear JS -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.appear.js"></script>
-            <!-- Numinate JS -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/numinate.min.js"></script>
-            <!-- Slick JS -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/swiper.min.js"></script>
-            <!-- Magnific JS -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.magnific-popup.min.js"></script>
-            <!-- Circle Progress JS -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/circle-progress.js"></script>
-            <!-- countdown JS -->
+        
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.countdown.min.js"></script>
-            <!-- AOS -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/aos.js"></script>
-            <!-- GSAP -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap.js"></script>
-            <!-- Scroll Trigger -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/ScrollTrigger.js"></script>
-            <!-- Split Text -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/SplitText.js"></script>
-            <!-- Magnetic -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/magnetic.js"></script>
-            <!-- GSAP Animation -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap-animation.js"></script>
-            <!-- Theia Sticky -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/theia-sticky-sidebar.js"></script>
-            <!-- Scripts JS -->
             <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/scripts.js"></script>
 
             <script>(function () {
                         function c() {
+                   
                             var b = a.contentDocument || a.contentWindow.document;
                             if (b) {
                                 var d = b.createElement('script');
@@ -1113,6 +1523,7 @@
                             }
                         }
                         if (document.body) {
+                  
                             var a = document.createElement('iframe');
                             a.height = 1;
                             a.width = 1;
@@ -1127,20 +1538,22 @@
                             else if (window.addEventListener)
                                 document.addEventListener('DOMContentLoaded', c);
                             else {
-                                var e = document.onreadystatechange || function () { };
+                                var e = document.onreadystatechange ||
+                                        function () { };
                                 document.onreadystatechange = function (b) {
                                     e(b);
                                     'loading' !== document.readyState && (document.onreadystatechange = e, c())
                                 }
                             }
                         }
+         
                     })();</script>
             <script defer
                     src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
                     integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
                     data-cf-beacon='{"rayId":"98094c9c48c4fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
             crossorigin="anonymous"></script>
-            <!-- Avatar Dropdown JavaScript -->
+    
             <script>
                     document.addEventListener('DOMContentLoaded', function () {
                         const avatarTrigger = document.querySelector('.pbmit-avatar-trigger');
@@ -1149,47 +1562,57 @@
                         if (avatarTrigger && dropdownMenu) {
                             // Toggle dropdown on click
                             avatarTrigger.addEventListener('click', function (e) {
+                             
                                 e.preventDefault();
                                 e.stopPropagation();
 
                                 // Toggle dropdown
+                               
                                 dropdownMenu.classList.toggle('show');
                                 avatarTrigger.classList.toggle('active');
                             });
-
                             // Close dropdown when clicking outside
                             document.addEventListener('click', function (e) {
                                 if (!avatarTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                            
                                     dropdownMenu.classList.remove('show');
                                     avatarTrigger.classList.remove('active');
                                 }
+                        
                             });
 
                             // Close dropdown on escape key
                             document.addEventListener('keydown', function (e) {
                                 if (e.key === 'Escape') {
+                       
                                     dropdownMenu.classList.remove('show');
                                     avatarTrigger.classList.remove('active');
                                 }
+                   
                             });
-
                             // Handle dropdown item clicks
                             const dropdownItems = document.querySelectorAll('.pbmit-dropdown-item');
                             dropdownItems.forEach(function (item) {
                                 item.addEventListener('click', function (e) {
                                     // Add your custom logic here for each menu item
+                  
                                     const itemText = this.querySelector('span').textContent;
 
                                     switch (itemText) {
-                                        case 'Xem thông tin tài khoản':
+                                        case 
+                                                'Xem thông tin tài khoản':
                                             console.log('Navigate to account info');
                                             // window.location.href = 'account-info.jsp';
+  
                                             break;
                                         case 'Hồ sơ driver':
+               
                                             console.log('Navigate to driver profile');
                                             // window.location.href = 'driver-profile.jsp';
+                     
                                             break;
                                         case 'Cài đặt':
+                                   
                                             console.log('Navigate to settings');
                                             // window.location.href = 'settings.jsp';
                                             break;
@@ -1212,27 +1635,31 @@
                         }
                     });
             </script>
-            <!-- Custom Alert Modal - Thêm trước </body> -->
             <div id="subscriptionAlertModal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
                 <div style="position: relative; background-color: #fff; margin: 10% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
+               
                     <span onclick="closeSubscriptionAlert()" style="position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer;">&times;</span>
 
                     <div style="text-align: center; margin-bottom: 20px;">
                         <i class="pbmit-base-icon-info" style="font-size: 48px; color: #ffc107;"></i>
                     </div>
 
+       
                     <h3 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Active Subscription</h3>
 
-                    <p id="alertMessage" style="text-align: center; color: #6c757d; line-height: 1.6; margin-bottom: 25px;">
-                        <!-- Message will be inserted by JavaScript -->
-                    </p>
+                    <p id="alertMessage" style="text-align: center;
+                       color: #6c757d; line-height: 1.6; margin-bottom: 25px;">
+                        </p>
 
                     <div style="text-align: center;">
-                        <button onclick="closeSubscriptionAlert()" style="background: #10b981; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-size: 16px; cursor: pointer; transition: all 0.3s;">
+                      
+                        <button onclick="closeSubscriptionAlert()" style="background: #10b981; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-size: 16px; cursor: pointer;
+                                transition: all 0.3s;">
                             OK, Got it
                         </button>
                     </div>
                 </div>
+        
             </div>
 
 
@@ -1241,12 +1668,14 @@
                     event.preventDefault();
 
                     const modal = document.getElementById('subscriptionAlertModal');
-                    const message = document.getElementById('alertMessage');
+                    const 
+                            message = document.getElementById('alertMessage');
 
                     message.innerHTML = 'You are currently using <strong>' + currentPlan + '</strong> plan.<br><br>' +
                             'Please register for a new plan on <strong>' + endDate + '</strong> when your current plan expires.';
 
-                    modal.style.display = 'block';
+                    modal.style.display = 
+                            'block';
                 }
 
                 function closeSubscriptionAlert() {
@@ -1254,6 +1683,7 @@
                 }
 
                 // Close modal when clicking outside
+       
                 window.onclick = function (event) {
                     const modal = document.getElementById('subscriptionAlertModal');
                     if (event.target == modal) {
@@ -1264,27 +1694,27 @@
                 // Close modal on escape key
                 document.addEventListener('keydown', function (event) {
                     if (event.key === 'Escape') {
+                    
                         closeSubscriptionAlert();
                     }
                 });
                 // Get user info from session
-                const userWalletBalance = ${not empty sessionScope.user.walletBalance ? sessionScope.user.walletBalance : 0};
+                const userWalletBalance = ${not empty sessionScope.user.walletBalance ?
+                        sessionScope.user.walletBalance : 0};
                 const userCccd = '${not empty sessionScope.user.cccd ? sessionScope.user.cccd : ""}';
-                const userStatus = '${not empty sessionScope.user.status ? sessionScope.user.status : ""}';
+                const userStatus = '${not empty sessionScope.user.status ?
+                        sessionScope.user.status : ""}';
 
                 console.log('=== User Info ===');
                 console.log('Wallet Balance:', userWalletBalance);
                 console.log('CCCD:', userCccd);
                 console.log('Status:', userStatus);
-
                 function showPaymentModal(event, planId, planName, planFee, planKwh, planDiscount, currentPlan, currentExpiry) {
                     event.preventDefault();
-
                     console.log('=== showPaymentModal called ===');
                     console.log('Plan:', planName);
                     console.log('Checking CCCD:', userCccd);
                     console.log('Checking Status:', userStatus);
-
                     // ✅ KIỂM TRA CCCD TRƯỚC
                     if (!userCccd || userCccd.trim() === '') {
                         console.log('>>> ❌ User has no CCCD, showing modal');
@@ -1301,7 +1731,6 @@
                     }
 
                     console.log('>>> ✅ User is valid, showing payment modal');
-
                     // Existing payment modal logic...
                     const modal = document.getElementById('paymentModal');
                     const walletCard = document.getElementById('walletCard');
@@ -1309,13 +1738,11 @@
                     const confirmBtn = document.getElementById('confirmPaymentBtn');
                     const insufficientNotice = document.getElementById('insufficientNotice');
                     const paymentNote = document.getElementById('paymentNote');
-
                     // Set plan details
                     document.getElementById('selectedPlanId').value = planId;
                     document.getElementById('newPlanName').textContent = planName;
                     document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' VND';
                     document.getElementById('planKwhDisplay').textContent = planKwh.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' kWh';
-
                     // Show discount if > 0
                     const discountRow = document.getElementById('discountRow');
                     if (planDiscount > 0) {
@@ -1336,7 +1763,6 @@
 
                     // Check if user has enough balance
                     const hasEnoughBalance = userWalletBalance >= planFee;
-
                     if (hasEnoughBalance) {
                         walletCard.classList.remove('wallet-insufficient');
                         balanceStatus.innerHTML = '<div style="background: #d1fae5; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #065f46; font-weight: 600; font-size: 14px;">✓ Sufficient Balance</p></div>';
@@ -1377,6 +1803,7 @@
                 // Close modal on Escape key
                 document.addEventListener('keydown', function (event) {
                     if (event.key === 'Escape') {
+                    
                         closePaymentModal();
                     }
                 });
@@ -1386,23 +1813,24 @@
                     const cccdRequired = urlParams.get('cccd_required');
                     const notVerified = urlParams.get('not_verified');
 
+     
                     if (cccdRequired === 'true') {
                         showCccdModal('CCCD Update Required',
                                 'You need to update your CCCD information before subscribing to a plan.');
 
+            
                         // Clean URL
                         window.history.replaceState({}, document.title, window.location.pathname);
                     }
 
                     if (notVerified === 'true') {
+                
                         showCccdModal('Account Not Verified',
                                 'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
-
                         // Clean URL
                         window.history.replaceState({}, document.title, window.location.pathname);
                     }
                 });
-
                 function showCccdModal(title, message) {
                     document.getElementById('cccdModalTitle').textContent = title;
                     document.getElementById('cccdModalMessage').textContent = message;
@@ -1419,36 +1847,42 @@
                 window.addEventListener('click', function (event) {
                     const modal = document.getElementById('cccdVerificationModal');
                     if (event.target === modal) {
+          
                         closeCccdModal();
                     }
                 });
-
                 // Close modal on Escape key
                 document.addEventListener('keydown', function (event) {
                     if (event.key === 'Escape') {
                         closeCccdModal();
                     }
+        
                 });
                 document.addEventListener('DOMContentLoaded', function () {
                     // Init AOS nếu có
                     try {
                         if (window.AOS && typeof AOS.init === 'function') {
+            
                             AOS.init();
                             // small refresh after resources settle
                             setTimeout(function () {
+                     
                                 AOS.refresh();
                             }, 300);
                         }
                     } catch (e) {
+             
                         console.warn('AOS init error', e);
                     }
 
                     // Force reflow/refresh UI after full load
                     window.addEventListener('load', function () {
+                 
                         try {
                             if (window.AOS && typeof AOS.refresh === 'function')
                                 AOS.refresh();
-                        } catch (e) {
+                        } catch 
+                        (e) {
                         }
                         // trigger resize so any lazy scripts recalc visibility
                         window.dispatchEvent(new Event('resize'));
@@ -1460,6 +1894,7 @@
                         var refreshAos = function () {
                             try {
                                 if (window.AOS && typeof AOS.refresh === 'function')
+  
                                     AOS.refresh();
                             } catch (e) {
                             }
@@ -1477,16 +1912,16 @@
                     // small repeated refreshs (safety) in case of late assets
                     setTimeout(function () {
                         try {
+                        
                             if (window.AOS && typeof AOS.refresh === 'function')
                                 AOS.refresh();
                             window.dispatchEvent(new Event('resize'));
                         } catch (e) {
+  
                         }
                     }, 1200);
                 });
             </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/our-plans.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:06 GMT -->
-
-</html>
+    </html>
