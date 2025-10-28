@@ -136,140 +136,6 @@
                 font-size: 18px;
             }
 
-            .user-menu {
-                position: relative;
-            }
-
-            .user-menu-trigger {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 8px 12px;
-                border: none;
-                background: white;
-                border-radius: 10px;
-                cursor: pointer;
-                transition: all 0.3s ease;
-            }
-
-            .user-menu-trigger:hover {
-                background: #f9fafb;
-            }
-
-            .user-menu-avatar {
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                object-fit: cover;
-                border: 2px solid #ecfdf5;
-            }
-
-            .user-menu-avatar.default {
-                background: linear-gradient(135deg, #10b981, #059669);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-            }
-
-            .user-menu-name {
-                font-size: 14px;
-                font-weight: 500;
-                color: #1f2937;
-                max-width: 150px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-
-            .user-menu-dropdown {
-                display: none;
-                position: absolute;
-                top: calc(100% + 8px);
-                right: 0;
-                min-width: 200px;
-                background: white;
-                border-radius: 12px;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-                border: 1px solid #e5e7eb;
-                overflow: hidden;
-                animation: dropdownFadeIn 0.2s ease;
-            }
-
-            .user-menu-dropdown.show {
-                display: block;
-            }
-
-            @keyframes dropdownFadeIn {
-                from {
-                    opacity: 0;
-                    transform: translateY(-10px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-
-            .user-menu-item {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 12px 16px;
-                border: none;
-                background: white;
-                width: 100%;
-                text-align: left;
-                font-size: 14px;
-                color: #1f2937;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            }
-
-            .user-menu-item:hover {
-                background: #f9fafb;
-            }
-
-            .user-menu-item.logout {
-                color: #ef4444;
-                border-top: 1px solid #f3f4f6;
-            }
-
-            .user-menu-item.logout:hover {
-                background: #fef2f2;
-            }
-
-            .user-menu-item i {
-                font-size: 16px;
-                width: 20px;
-                text-align: center;
-            }
-
-            /* ===== PAGE HEADER ===== */
-            .page-header {
-                background: white;
-                border-radius: 16px;
-                padding: 24px;
-                margin-bottom: 24px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            }
-
-            .page-header h1 {
-                margin: 0 0 4px 0;
-                font-size: 30px;
-                font-weight: 600;
-                color: #111827;
-                display: flex;
-                align-items: center;
-                gap: 12px;
-            }
-
-            .page-subtitle {
-                color: #6b7280;
-                font-size: 14px;
-                margin: 4px 0 0 0;
-            }
-
             /* ===== BOOKING CARDS ===== */
             .booking-section {
                 background: white;
@@ -491,46 +357,6 @@
                     grid-template-columns: repeat(2, 1fr);
                 }
             }
-
-            @media (max-width: 768px) {
-                .content-wrapper {
-                    padding: 20px;
-                }
-
-                .booking-details {
-                    grid-template-columns: 1fr;
-                }
-
-                .booking-header {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 12px;
-                }
-
-                .page-header h1 {
-                    font-size: 24px;
-                }
-
-                .page-header-top {
-                    padding: 16px;
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 12px;
-                }
-
-                .page-header-right {
-                    width: 100%;
-                    justify-content: space-between;
-                }
-
-                .find-station-btn span {
-                    display: none;
-                }
-
-                .find-station-btn {
-                    padding: 10px 14px;
-                }
-            }
         </style>
     </head>
     <body>
@@ -543,68 +369,6 @@
             <%@ include file="profile-manage-header.jsp" %>
             <!-- Main Content -->
             <div class="main-content">
-                <!-- Page Header Top (Sticky) -->
-                <div class="page-header-top">
-                    <div class="page-header-left">
-                        <p class="page-breadcrumb">Pages / Booking History</p>
-                        <div class="page-title-wrapper">
-                            <h1 class="page-title-main">Booking History</h1>
-                            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
-                                <span class="verified-badge">
-                                    <i class='bx bx-badge-check'></i>
-                                    Verified Account
-                                </span>
-                            </c:if>
-                        </div>
-                    </div>
-                    <div class="page-header-right">
-                        <button type="button" class="find-station-btn" onclick="window.location.href = 'map.jsp'">
-                            <i class='bx bx-map'></i>
-                            <span>Find Station</span>
-                        </button>
-                        <div class="user-menu">
-                            <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
-                                <c:choose>
-                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
-                                        <c:choose>
-                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
-                                                <img class="user-menu-avatar" src="${sessionScope.user.avatarUrl}" alt="Avatar">
-                                            </c:when>
-                                            <c:otherwise>
-                                                <img class="user-menu-avatar" src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="Avatar">
-                                            </c:otherwise>
-                                        </c:choose>
-                                    </c:when>
-                                    <c:otherwise>
-                                        <div class="user-menu-avatar default">
-                                            <i class='bx bx-user' style="font-size: 20px;"></i>
-                                        </div>
-                                    </c:otherwise>
-                                </c:choose>
-                                <span class="user-menu-name">
-                                    <c:choose>
-                                        <c:when test="${not empty sessionScope.user.fullName}">
-                                            ${sessionScope.user.fullName}
-                                        </c:when>
-                                        <c:otherwise>
-                                            User
-                                        </c:otherwise>
-                                    </c:choose>
-                                </span>
-                                <i class='bx bx-chevron-down'></i>
-                            </button>
-                            <div class="user-menu-dropdown" id="userMenuDropdown">
-                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
-                                    <button type="submit" class="user-menu-item logout">
-                                        <i class='bx bx-log-out'></i>
-                                        <span>Logout</span>
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="content-wrapper">
                     <!-- Success/Error Messages -->
                     <c:if test="${not empty error}">
@@ -624,20 +388,6 @@
                         </div>
                         <c:remove var="SUCCESS" scope="session"/>
                     </c:if>
-
-                    <!-- Page Header -->
-                    <div class="page-header">
-                        <h1>
-                            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                            <line x1="16" y1="2" x2="16" y2="6"/>
-                            <line x1="8" y1="2" x2="8" y2="6"/>
-                            <line x1="3" y1="10" x2="21" y2="10"/>
-                            </svg>
-                            Booking History
-                        </h1>
-                        <p class="page-subtitle">Track all your EV charging station bookings</p>
-                    </div>
 
                     <!-- Bookings Section -->
                     <div class="booking-section">
@@ -767,21 +517,6 @@
         </div>
 
         <script>
-            function toggleUserMenu() {
-                const dropdown = document.getElementById('userMenuDropdown');
-                dropdown.classList.toggle('show');
-            }
-
-            // Close dropdown when clicking outside
-            window.addEventListener('click', function (e) {
-                if (!e.target.matches('.user-menu-trigger') && !e.target.closest('.user-menu-trigger')) {
-                    const dropdown = document.getElementById('userMenuDropdown');
-                    if (dropdown && dropdown.classList.contains('show')) {
-                        dropdown.classList.remove('show');
-                    }
-                }
-            });
-
             function cancelBooking(bookingId) {
                 if (confirm('⚠️ Are you sure you want to cancel this booking?\n\nYour booking fee (15.000 VND) will be lost.')) {
                     fetch('${pageContext.request.contextPath}/BookingController', {

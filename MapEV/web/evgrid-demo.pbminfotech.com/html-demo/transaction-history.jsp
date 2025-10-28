@@ -686,6 +686,16 @@
                 text-align: center;
             }
 
+            .payment-badge.cash-topup {
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0); /* Pastel xanh lá nhạt -> xanh lá trung tính */
+                color: #065f46; /* Xanh lá đậm cho chữ */
+                font-weight: 600;
+                padding: 6px 12px;
+                border-radius: 20px;
+                display: inline-block;
+                text-align: center;
+            }
+
             /* Session content animation */
             .session-row {
                 display: none;
@@ -933,6 +943,133 @@
                 }
             }
 
+            /* Pagination Styles */
+            .pagination-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 24px;
+                padding: 20px 0;
+                border-top: 1px solid #e5e7eb;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .pagination-info {
+                font-size: 14px;
+                color: #6b7280;
+                font-weight: 500;
+            }
+
+            .pagination-controls {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+            }
+
+            .page-btn {
+                min-width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid #d1d5db;
+                background: white;
+                color: #374151;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                padding: 0 12px;
+            }
+
+            .page-btn:hover {
+                background: #f9fafb;
+                border-color: #10b981;
+                color: #10b981;
+            }
+
+            .page-btn.active {
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border-color: #10b981;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+            }
+
+            .page-btn i {
+                font-size: 18px;
+            }
+
+            .jump-to-page {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .jump-to-page span {
+                font-size: 14px;
+                color: #6b7280;
+                font-weight: 500;
+            }
+
+            .jump-to-page input {
+                width: 60px;
+                padding: 8px 12px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                font-size: 14px;
+                text-align: center;
+            }
+
+            .jump-to-page input:focus {
+                outline: none;
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+
+            .jump-btn {
+                padding: 8px 16px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .jump-btn:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+            }
+
+            /* Responsive Pagination */
+            @media (max-width: 768px) {
+                .pagination-container {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .pagination-info,
+                .jump-to-page {
+                    justify-content: center;
+                    text-align: center;
+                }
+
+                .pagination-controls {
+                    justify-content: center;
+                    flex-wrap: wrap;
+                }
+
+                .page-btn {
+                    min-width: 36px;
+                    height: 36px;
+                    font-size: 13px;
+                }
+            }
         </style>
     </head>
     <fmt:setLocale value="vi_VN" />
@@ -958,6 +1095,7 @@
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('charge-payment')">Charge Payment</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('subscription-payment')">Subsription Payment</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('wallet-topup')">Wallet Topup</button>
+                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('cash-topup')">Cash Topup</button>
                                 </div>
                             </div>
 
@@ -1046,11 +1184,13 @@
                                                         <span class="payment-badge
                                                               <c:if test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>charge-payment</c:if>
                                                               <c:if test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
-                                                              <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>">
+                                                              <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
+                                                              <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>">
                                                             <c:choose>
                                                                 <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
                                                                 <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
                                                                 <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                                <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash Topup</c:when>
                                                                 <c:otherwise>${t.transactionType}</c:otherwise>
                                                             </c:choose>
                                                         </span>
@@ -1105,6 +1245,78 @@
                                 </tbody>
                             </table>
                         </div>
+                        <!-- Pagination -->
+                        <c:if test="${totalPages > 1}">
+                            <div class="pagination-container">
+                                <div class="pagination-info">
+                                    Showing page ${currentPage} of ${totalPages} 
+                                    (${totalTransactions} transactions)
+                                </div>
+
+                                <div class="pagination-controls">
+                                    <!-- Xây dựng base URL -->
+                                    <c:choose>
+                                        <c:when test="${isFiltered eq true and not empty fromDate and not empty toDate}">
+                                            <c:set var="baseUrl" value="TransactionController?action=filterByDate&fromDate=${fromDate}&toDate=${toDate}" />
+                                        </c:when>
+                                        <c:otherwise>
+                                            <c:set var="baseUrl" value="TransactionController?action=view" />
+                                        </c:otherwise>
+                                    </c:choose>
+
+                                    <!-- First Page -->
+                                    <c:if test="${currentPage > 1}">
+                                        <a href="${baseUrl}&page=1" class="page-btn">
+                                            <i class='bx bx-chevrons-left'></i>
+                                        </a>
+                                    </c:if>
+
+                                    <!-- Previous Page -->
+                                    <c:if test="${currentPage > 1}">
+                                        <a href="${baseUrl}&page=${currentPage - 1}" class="page-btn">
+                                            <i class='bx bx-chevron-left'></i>
+                                        </a>
+                                    </c:if>
+
+                                    <!-- Page Numbers -->
+                                    <c:forEach begin="${currentPage - 2 < 1 ? 1 : currentPage - 2}" 
+                                               end="${currentPage + 2 > totalPages ? totalPages : currentPage + 2}" 
+                                               var="i">
+                                        <a href="${baseUrl}&page=${i}" 
+                                           class="page-btn ${i == currentPage ? 'active' : ''}">
+                                            ${i}
+                                        </a>
+                                    </c:forEach>
+
+                                    <!-- Next Page -->
+                                    <c:if test="${currentPage < totalPages}">
+                                        <a href="${baseUrl}&page=${currentPage + 1}" class="page-btn">
+                                            <i class='bx bx-chevron-right'></i>
+                                        </a>
+                                    </c:if>
+
+                                    <!-- Last Page -->
+                                    <c:if test="${currentPage < totalPages}">
+                                        <a href="${baseUrl}&page=${totalPages}" class="page-btn">
+                                            <i class='bx bx-chevrons-right'></i>
+                                        </a>
+                                    </c:if>
+                                </div>
+
+                                <!-- Jump to Page -->
+                                <div class="jump-to-page">
+                                    <span>Go to page:</span>
+                                    <input type="number" 
+                                           id="jumpPageInput" 
+                                           min="1" 
+                                           max="${totalPages}" 
+                                           value="${currentPage}"
+                                           onkeypress="if (event.key === 'Enter')
+                               jumpToPage()">
+                                    <button onclick="jumpToPage()" class="jump-btn">Go</button>
+                                </div>
+                            </div>
+                        </c:if>
                     </div>
                 </div>
             </div>
@@ -1271,7 +1483,9 @@
 
                 rows.forEach(row => {
                     const rowStatus = row.dataset.status.toLowerCase();
-                    const transactionType = row.querySelector('.payment-badge').classList.contains('charge-payment')
+                    const transactionType = row.querySelector('.payment-badge').classList.contains('cash-topup')
+                            ? 'cash-topup'
+                            : row.querySelector('.payment-badge').classList.contains('charge-payment')
                             ? 'charge-payment'
                             : row.querySelector('.payment-badge').classList.contains('subscription-payment')
                             ? 'subscription-payment'
@@ -1352,6 +1566,14 @@
                 setInnerText("billAmount", button.dataset.amount);
                 setInnerText("billStatus", button.dataset.status);
                 setInnerText("billTransactionType", button.dataset.transactiontype);
+                const transactionType = button.dataset.transactiontype.toUpperCase().trim();
+                const billInvoiceRow = document.getElementById("billInvoiceNumber").closest(".bill-row");
+
+                if (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP") {
+                    billInvoiceRow.style.display = "none";
+                } else {
+                    billInvoiceRow.style.display = "flex";
+                }
             }
 
             // Helper function to toggle field visibility based on data value
@@ -1502,6 +1724,41 @@
                 // Hiển thị thông báo lỗi trong toast
                 showToast('Access Denied', message, 'error');
             }
+        </script>
+        <script>
+            // Jump to specific page - cập nhật để giữ filter
+            function jumpToPage() {
+                const input = document.getElementById('jumpPageInput');
+                const page = parseInt(input.value);
+                const maxPage = ${totalPages};
+
+                if (page >= 1 && page <= maxPage) {
+                    const isFiltered = ${not empty isFiltered and isFiltered};
+                    const fromDate = '${not empty fromDate ? fromDate : ""}';
+                    const toDate = '${not empty toDate ? toDate : ""}';
+
+                    let url = 'TransactionController?';
+
+                    if (isFiltered && fromDate && toDate) {
+                        url += 'action=filterByDate&fromDate=' + fromDate + '&toDate=' + toDate + '&page=' + page;
+                    } else {
+                        url += 'action=view&page=' + page;
+                    }
+
+                    window.location.href = url;
+                } else {
+                    showToast('Invalid Page', 'Please enter a page number between 1 and ' + maxPage, 'error');
+                }
+            }
+
+            // Debug - log filter status
+            console.log('Filter Status:', {
+                isFiltered: ${not empty isFiltered and isFiltered},
+                fromDate: '${not empty fromDate ? fromDate : ""}',
+                toDate: '${not empty toDate ? toDate : ""}',
+                currentPage: ${currentPage},
+                totalPages: ${totalPages}
+            });
         </script>
     </body>
 </html>

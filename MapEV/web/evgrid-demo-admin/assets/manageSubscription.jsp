@@ -558,7 +558,7 @@
 
                 <div class="form-group">
                     <label for="features">Features</label>
-                    <textarea id="features" name="features" placeholder="Enter features (one per line)&#10;e.g.,&#10;Priority charging access&#10;24/7 customer support&#10;Mobile app access"></textarea>
+                    <textarea id="features" name="features" placeholder="Enter features (one per | )&#10;e.g.,&#10;Priority charging access&#10;24/7 customer support&#10;Mobile app access"></textarea>
                     <small>Enter each feature on a new line</small>
                 </div>
             </div>

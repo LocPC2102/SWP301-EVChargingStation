@@ -331,7 +331,7 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: rgba(0,0,0,0.6);
+                background: rgba(0,0,0,0.2);
                 display: none;
                 align-items: center;
                 justify-content: center;
@@ -675,11 +675,9 @@
             }
             .toast-container {
                 position: fixed;
-                /*top: 24px;*/
                 bottom: 24px;
-                /*right: 24px;*/
                 left: 24px;
-                z-index: 9999;
+                z-index: 99999; /* Đảm bảo toast luôn nằm trên modal */
                 display: flex;
                 flex-direction: column;
                 gap: 12px;
@@ -688,7 +686,7 @@
 
             .toast {
                 pointer-events: auto;
-                background: rgba(255, 255, 255, 0.8); /* Màu trắng với độ trong suốt 80% */
+                background: rgba(255, 255, 255, 0.9); /* Giữ màu trắng rõ ràng hơn */
                 backdrop-filter: blur(10px); /* Làm mờ nền phía sau */
                 border-radius: 12px;
                 padding: 16px 20px;
@@ -700,6 +698,7 @@
                 max-width: 400px;
                 animation: slideIn 0.3s ease-out;
                 border-left: 4px solid #10b981;
+                z-index: 99999; /* Đảm bảo toast luôn nằm trên modal */
             }
 
             .toast.toast-error {
@@ -770,7 +769,7 @@
 
             .toast-message {
                 font-size: 13px;
-                color: #6b7280;
+                color: black;
                 margin: 0;
             }
 
@@ -824,8 +823,8 @@
         </style>
     </head>
     <body>
-        <fmt:setLocale value="vi_VN" />
         <div id="toastContainer" class="toast-container"></div>
+        <fmt:setLocale value="vi_VN" />
         <!-- Back Button -->
         <button id="backBtn" class="back-btn" title="Go Back">←</button>
 
@@ -1046,7 +1045,7 @@
                                     const isAvailable = conn.status === 'Available';
                                     const isBooked = conn.status === 'Booking';
 
-                                    const isUserActive = '${sessionScope.user.status}' === 'ACTIVE';
+                                    const isUserActive = '${sessionScope.user.status}' === 'Active';
 
                                     if (isAvailable) {
                                         if (isUserActive) {
@@ -1341,24 +1340,26 @@
                                     .then(response => response.json())
                                     .then(data => {
                                         if (data.success) {
-                                            alert('Booking confirmed successfully! Booking fee of 15.000 VND has been deducted from your wallet. \n' +
-                                                    'Remaining Bookings: ' + (userBookingLimit.remaining - 1) + '/' + userBookingLimit.limit);
+//                                            alert('Booking confirmed successfully! Booking fee of 15.000 VND has been deducted from your wallet. \n' +
+//                                                    'Remaining Bookings: ' + (userBookingLimit.remaining - 1) + '/' + userBookingLimit.limit);
+                                            showToast('Booking Confirmed', 'Your booking has been successfully created. Booking fee of 15,000 VND has been deducted from your wallet.', 'success');
+
                                             closeBookingModal();
-                                            // ✅ Update booking limit immediately
+                                            // Update booking limit immediately
                                             loadUserBookingLimit();
 
-                                            // ✅ Update UI for the specific connector immediately
+                                            // Update UI for the specific connector immediately
                                             updateConnectorUIAfterBooking(connectorId);
 
-                                            // ✅ Refresh all markers to get latest data from server
+                                            // Refresh all markers to get latest data from server
                                             loadStations();
                                         } else {
-                                            alert('Booking failed: ' + data.message);
+                                            showToast('Booking Failed', data.message, 'error');
                                         }
                                     })
                                     .catch(error => {
                                         console.error('Error:', error);
-                                        alert('An error occurred while processing your booking.');
+                                        showToast('Error', 'An error occurred while processing your booking. Please try again later.', 'error');
                                     });
                         }
 
