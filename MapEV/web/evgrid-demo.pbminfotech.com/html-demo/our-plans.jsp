@@ -889,82 +889,227 @@ background: linear-gradient(135deg, #10b981, #059669);">
                                       </div>
                                       <% } %>
 
-                                      <div class="pbmit-header-search-btn">
-                  
-                                          <a href="#" title="Search">
-                                              <i class="pbmit-base-icon-search-1"></i>
-                           
-                                          </a>
-                                      </div>
-                                      <div class="pbmit-button-box-second">
-        
-                                          <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp"> <span class="pbmit-button-text">Find Station</span>
-                                              <span class="pbmit-button-icon-wrapper">
-             
-                                                  <span class="pbmit-button-icon">
-                                                      <i class="pbmit-base-icon-black-arrow-1"></i>
-       
-                                                  </span>
-                                              </span>
-           
-                                          </a>
-                                      </div>
-                               
-                                  </div>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
- 
-              </header>
-              <div class="pbmit-title-bar-wrapper">
-                  <div class="container">
-                      <div class="pbmit-title-bar-content">
-                          <div class="pbmit-title-bar-content-inner">
-   
-                              <div class="pbmit-tbar">
-                                  <div class="pbmit-tbar-inner container">
-                                    
-                                      <h1 class="pbmit-tbar-title">Our Plans</h1>
-                                  </div>
-                              </div>
-                              <div class="pbmit-breadcrumb">
- 
-                                  <div class="pbmit-breadcrumb-inner">
-                                      <span>
-                            
-                                          <a title="" href="evgrid-demo.pbminfotech.com/html-demo/index-2.jsp" class="home"><span>Evgrid</span></a>
-                                      </span>
-                                      <span class="sep">
-      
-                                          <i class="pbmit-base-icon-angle-right"></i>
-                                      </span>
-                         
-                                      <span><span class="post-root post post-post current-item">Our Plans</span></span>
-                                  </div>
-                              </div>
-                  
-                          </div>
-                      </div>
-                  </div>
-              </div>
-              <div class="page-content">
-                   <section class="pricing-plan section-md">
-  
-                      <div class="pricing-plan-wrap">
-                           <div class="container">
-                               <div class=" pbminfotech-ele-ptable-style-1">
-                 
-                                   <div class="pbmit-heading-subheading text-center animation-style2">
-                                       <h4 class="pbmit-subtitle">
-                                       
-                                           <span></span>
-                                           Smart EV Charging Pack
-                                       </h4>
-           
-                                       <h2 class="pbmit-title">Choose your way of packages</h2>
-                                   </div>
-
+            <!-- Header Main Area -->
+            <header class="site-header header-style-1">
+                <div class="pbmit-header-overlay">
+                    <div class="site-header-menu">
+                        <div class="container-fluid">
+                            <div class="pbmit-header-content d-flex justify-content-between align-items-center">
+                                <div class="pbmit-logo-menuarea d-flex justify-content-between align-items-center">
+                                    <div class="site-branding">
+                                        <h1 class="site-title">
+                                            <a href="evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">
+                                                <img class="logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo-white.svg" alt="EVgrid">
+                                                <img class="sticky-logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid">
+                                            </a>
+                                        </h1>
+                                    </div>
+                                </div>
+                                <div class="site-navigation">
+                                    <nav class="main-menu navbar-expand-xl navbar-light">
+                                        <div class="navbar-header">
+                                            <!-- Toggle Button -->
+                                            <button class="navbar-toggler" type="button">
+                                                <i class="pbmit-base-icon-menu-1"></i>
+                                            </button>
+                                        </div>
+                                        <div class="pbmit-mobile-menu-bg"></div>
+                                        <div class="collapse navbar-collapse clearfix show" id="pbmit-menu">
+                                            <div class="pbmit-menu-wrap">
+                                                <span class="closepanel">
+                                                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg"
+                                                         width="20.163" height="20.163" viewBox="0 0 26.163 26.163">
+                                                    <rect width="36" height="1" transform="translate(0.707) rotate(45)">
+                                                    </rect>
+                                                    <rect width="36" height="1"
+                                                          transform="translate(0 25.456) rotate(-45)"></rect>
+                                                    </svg>
+                                                </span>
+                                                <ul class="navigation clearfix">
+                                                    <li>
+                                                        <a href="evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">Home</a>
+                                                    </li>
+                                                    <li class="dropdown active">
+                                                        <a href="evgrid-demo.pbminfotech.com/html-demo/about-us.jsp">About us</a>
+                                                        <ul>
+                                                            <li><a href="evgrid-demo.pbminfotech.com/html-demo/our-history.jsp">Our History</a></li>
+                                                            <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
+                                                    </li>
+                                                    <li><a href="evgrid-demo.pbminfotech.com/html-demo/faq.jsp">Faq</a></li>
+                                                </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="evgrid-demo.pbminfotech.com/html-demo/services.jsp">Services</a>
+                                                    <ul>
+                                                        <li><a href="evgrid-demo.pbminfotech.com/html-demo/services.jsp">Services</a></li>
+                                                        <li><a href="evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service Detail</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a>
+                                                    <ul>
+                                                        <li class="">
+                                                            <a href="evgrid-demo.pbminfotech.com/html-demo/portfolio-grid-col-3.jsp">EV Charging station</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="evgrid-demo.pbminfotech.com/html-demo/blog-sortable-grid-view.jsp">Blogs</a>
+                                                    <ul>
+                                                        <li class="dropdown">
+                                                            <a href="#">Vietnam blogs</a>
+                                                            <ul>
+                                                                <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-classic.jsp">Overview</a></li>
+                                                                <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-single-details.jsp">Detail</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a href="#">World blogs</a>
+                                                            <ul>
+                                                                <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-classic.jsp">Overview</a></li>
+                                                                <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-single-details.jsp">Detail</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="evgrid-demo.pbminfotech.com/html-demo/contact-us.jsp">Contact Us</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </nav>
+                                </div>
+                                <div class="pbmit-right-box d-flex align-items-center">
+                                    <!-- Check if user is logged in -->
+                                    <% if (session.getAttribute("user") != null) { %>
+                                    <!-- Logged in user - Show avatar dropdown -->
+                                    <div class="pbmit-header-avatar-dropdown">
+                                        <div class="pbmit-avatar-wrapper">
+                                            <div class="pbmit-avatar-trigger" title="User Menu">
+                                                <!-- Hiển thị avatar với logic đồng bộ -->
+                                                <c:choose>
+                                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                        <c:choose>
+                                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                <img src="${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                        <!-- Fallback icon nếu ảnh không load được -->
+                                                        <div style="display: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px; color: white;"></i>
+                                                        </div>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <!-- Default avatar icon nếu chưa có ảnh -->
+                                                        <div style="width: 50px; height: 50px; border-radius: 50%;
+                                                             background: linear-gradient(135deg, #10b981, #059669);
+                                                             display: flex; align-items: center; justify-content: center;
+                                                             border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                                                             box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
+                                                             inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
+                                                             margin-right: 15px;
+                                                             cursor: pointer;">
+                                                            <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                            <circle cx="12" cy="7" r="4"/>
+                                                            </svg>
+                                                        </div>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                                <!--<i class="pbmit-base-icon-arrow-down"></i>-->
+                                            </div>
+                                        </div>
+                                        <div class="pbmit-dropdown-menu">
+                                            <div class="pbmit-dropdown-header">
+                                                <div class="pbmit-user-info">
+                                                    <div class="pbmit-user-avatar">
+                                                        <!-- Avatar trong dropdown cũng đồng bộ -->
+                                                        <c:choose>
+                                                            <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                                <c:choose>
+                                                                    <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                        <img src="${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:when>
+                                                                    <c:otherwise>
+                                                                        <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:otherwise>
+                                                                </c:choose>
+                                                                <!-- Fallback icon -->
+                                                                <div style="display: none; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i>
+                                                                </div>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <div style="width: 40px; height: 40px; border-radius: 50%;
+                                                                     background: linear-gradient(135deg, #10b981, #059669);
+                                                                     display: flex; align-items: center; justify-content: center;">
+                                                                    <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                                    <circle cx="12" cy="7" r="4"/>
+                                                                    </svg>
+                                                                </div>
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                    </div>
+                                                    <div class="pbmit-user-details">
+                                                        <h4 class="pbmit-user-name">
+                                                            <c:choose>
+                                                                <c:when test="${not empty sessionScope.user.fullName}">
+                                                                    ${sessionScope.user.fullName}
+                                                                </c:when>
+                                                                <c:otherwise>
+                                                                    User
+                                                                </c:otherwise>
+                                                            </c:choose>
+                                                        </h4>
+                                                        <p class="pbmit-user-email">${sessionScope.user.email}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="pbmit-dropdown-divider"></div>
+                                            <div class="pbmit-dropdown-body">
+                                                <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
+                                                    <i class="pbmit-base-icon-user-3"></i>
+                                                    <span>Profile manage</span>
+                                                </a>
+                                            </div>
+                                            <div class="pbmit-dropdown-divider"></div>
+                                            <div class="pbmit-dropdown-footer">
+                                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                                    <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
+                                                        <i class="pbmit-base-icon-logout"></i>
+                                                        <span>Logout</span>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% } else { %>
+                                    <!-- Not logged in - Show Sign In button -->
+                                    <div class="pbmit-sign-in-btn">
+                                        <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/index.html">
+                                            <span class="pbmit-button-text">
+                                                <i class="pbmit-base-icon-user-3"></i> Sign In
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <% } %>
                                 
                                    <c:if test="${not empty error}">
                                        <div class="alert alert-danger text-center">${error}</div>
@@ -1654,8 +1799,161 @@ background: linear-gradient(135deg, #10b981, #059669);">
                 }
 
 
-               // Close Modals on outside click or Escape key
-              
+                // Close modal on escape key
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        closeSubscriptionAlert();
+                    }
+                });
+                // Get user info from session
+                const userWalletBalance = ${not empty sessionScope.user.walletBalance ? sessionScope.user.walletBalance : 0};
+                const userCccd = '${not empty sessionScope.user.cccd ? sessionScope.user.cccd : ""}';
+                const userStatus = '${not empty sessionScope.user.status ? sessionScope.user.status : ""}';
+
+                console.log('=== User Info ===');
+                console.log('Wallet Balance:', userWalletBalance);
+                console.log('CCCD:', userCccd);
+                console.log('Status:', userStatus);
+
+                function showPaymentModal(event, planId, planName, planFee, planKwh, planDiscount, currentPlan, currentExpiry) {
+                    event.preventDefault();
+
+                    console.log('=== showPaymentModal called ===');
+                    console.log('Plan:', planName);
+                    console.log('Checking CCCD:', userCccd);
+                    console.log('Checking Status:', userStatus);
+
+                    // ✅ KIỂM TRA CCCD TRƯỚC
+                    if (!userCccd || userCccd.trim() === '') {
+                        console.log('>>> ❌ User has no CCCD, showing modal');
+                        showCccdModal('CCCD Update Required',
+                                'You need to update your CCCD information before subscribing to a plan.');
+                        return false;
+                    }
+
+                    if (userStatus !== 'Active') {
+                        console.log('>>> ❌ User not verified, status:', userStatus);
+                        showCccdModal('Account Not Verified',
+                                'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
+                        return false;
+                    }
+
+                    console.log('>>> ✅ User is valid, showing payment modal');
+
+                    // Existing payment modal logic...
+                    const modal = document.getElementById('paymentModal');
+                    const walletCard = document.getElementById('walletCard');
+                    const balanceStatus = document.getElementById('balanceStatus');
+                    const confirmBtn = document.getElementById('confirmPaymentBtn');
+                    const insufficientNotice = document.getElementById('insufficientNotice');
+                    const paymentNote = document.getElementById('paymentNote');
+
+                    // Set plan details
+                    document.getElementById('selectedPlanId').value = planId;
+                    document.getElementById('newPlanName').textContent = planName;
+                    document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' VND';
+                    document.getElementById('planKwhDisplay').textContent = planKwh.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' kWh';
+
+                    // Show discount if > 0
+                    const discountRow = document.getElementById('discountRow');
+                    if (planDiscount > 0) {
+                        discountRow.style.display = 'flex';
+                        document.getElementById('planDiscountDisplay').textContent = planDiscount + '%';
+                    } else {
+                        discountRow.style.display = 'none';
+                    }
+
+                    // Show current plan if exists
+                    if (currentPlan) {
+                        document.getElementById('currentPlanSection').style.display = 'block';
+                        document.getElementById('currentPlanName').textContent = currentPlan;
+                        document.getElementById('currentPlanExpiry').textContent = currentExpiry;
+                    } else {
+                        document.getElementById('currentPlanSection').style.display = 'none';
+                    }
+
+                    // Check if user has enough balance
+                    const hasEnoughBalance = userWalletBalance >= planFee;
+
+                    if (hasEnoughBalance) {
+                        walletCard.classList.remove('wallet-insufficient');
+                        balanceStatus.innerHTML = '<div style="background: #d1fae5; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #065f46; font-weight: 600; font-size: 14px;">✓ Sufficient Balance</p></div>';
+                        confirmBtn.disabled = false;
+                        confirmBtn.style.opacity = '1';
+                        insufficientNotice.style.display = 'none';
+                        paymentNote.style.display = 'block';
+                    } else {
+                        walletCard.classList.add('wallet-insufficient');
+                        balanceStatus.innerHTML = '<div style="background: #fecaca; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #991b1b; font-weight: 600; font-size: 14px;">⚠️ Insufficient</p></div>';
+                        confirmBtn.disabled = true;
+                        confirmBtn.style.opacity = '0.5';
+                        insufficientNotice.style.display = 'block';
+                        paymentNote.style.display = 'none';
+                    }
+
+                    // Show modal
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+
+                    return false;
+                }
+
+                function closePaymentModal() {
+                    const modal = document.getElementById('paymentModal');
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+
+                // Close modal when clicking outside
+                window.onclick = function (event) {
+                    const modal = document.getElementById('paymentModal');
+                    if (event.target === modal) {
+                        closePaymentModal();
+                    }
+                }
+
+                // Close modal on Escape key
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        closePaymentModal();
+                    }
+                });
+                // Check URL parameters for CCCD/verification errors
+                document.addEventListener('DOMContentLoaded', function () {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const cccdRequired = urlParams.get('cccd_required');
+                    const notVerified = urlParams.get('not_verified');
+
+                    if (cccdRequired === 'true') {
+                        showCccdModal('CCCD Update Required',
+                                'You need to update your CCCD information before subscribing to a plan.');
+
+                        // Clean URL
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    }
+
+                    if (notVerified === 'true') {
+                        showCccdModal('Account Not Verified',
+                                'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
+
+                        // Clean URL
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    }
+                });
+
+                function showCccdModal(title, message) {
+                    document.getElementById('cccdModalTitle').textContent = title;
+                    document.getElementById('cccdModalMessage').textContent = message;
+                    document.getElementById('cccdVerificationModal').style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeCccdModal() {
+                    document.getElementById('cccdVerificationModal').style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+
+                // Close modal when clicking outside
                 window.addEventListener('click', function (event) {
                    const paymentModal = document.getElementById('paymentModal');
                    const cccdModal = document.getElementById('cccdVerificationModal');

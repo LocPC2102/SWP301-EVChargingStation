@@ -419,13 +419,7 @@
             <c:if test="${sessionScope.user.status == 'Pending'}">
                 <span class="pending-badge">
                     <i class='bx bx-time-five'></i>
-                    Please update CCCD to use the app  
-                </span>
-            </c:if>
-            <c:if test="${sessionScope.user.status == 'PENDING'}">
-                <span class="pending-badge">
-                    <i class='bx bx-time-five'></i>
-                    Your account is pending
+                    Pending Account
                 </span>
             </c:if>
             <c:if test="${sessionScope.user.status == 'Rejected'}">

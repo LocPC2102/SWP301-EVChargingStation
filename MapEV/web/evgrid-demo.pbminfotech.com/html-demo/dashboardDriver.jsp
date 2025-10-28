@@ -1331,7 +1331,8 @@
                         <!-- Current battery -->
                         <div class="card battery-card">
                             <div class="battery-icon ${!hasActiveSession ? 'disconnected' : ''}">
-                                <div class="battery-fill ${!hasActiveSession ? 'disconnected' : ''}"
+                                <div class="battery-fill
+                                     ${!hasActiveSession ? 'disconnected' : ''}"
                                      style="width: ${hasActiveSession ? activeSession.currentSOC : 0}%"></div>
                                 <div class="battery-tip ${!hasActiveSession ? 'disconnected' : ''}"></div>
                             </div>
@@ -2208,9 +2209,9 @@
 
             function showStatusError(status) {
                 let message = '';
-                if (status === 'PENDING' || status === 'Pending') {
+                if (status === 'Pending') {
                     message = 'Your account is pending verification. Please complete the verification process to use this feature.';
-                } else if (status === 'REJECTED') {
+                } else if (status === 'Rejected') {
                     message = 'Your account has been rejected. Please contact support for further assistance.';
                 } else {
                     message = 'Your account status does not allow you to use this feature.';
