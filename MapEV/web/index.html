@@ -100,11 +100,16 @@
                             <i class='bx bx-show password-toggle' id="confirmPasswordToggle"></i>
                         </div>
 
-                        <div>
+                        <div class="terms-checkbox">
                             <input type="checkbox" class="form-check-input" id="terms" required>
                             <label class="form-check-label" for="terms">
-                                I agree to the <a href="https://i.pinimg.com/736x/1f/53/db/1f53dba6be00d382fa2183034bd5d6fb.jpg">terms of use</a>                  
+                                I agree to the <a href="#" id="openTermsModal">terms of use</a>                  
                             </label>
+                            <span class="terms-options">
+                                <a href="#" id="openTermsPopup" class="popup-link" title="Open in new window">
+                                    <i class='bx bx-window-open'></i>
+                                </a>
+                            </span>
                         </div>
 
                         <div class="recaptcha-container">
@@ -217,6 +222,14 @@
                 </div>
             </div>
         </div>
+    </div>
+    
+    <!-- Back to Login Button (Fixed Position) -->
+    <div class="back-to-login-fixed">
+        <button type="button" class="btn-back-fixed" id="backToLoginFixed">
+            <i class='bx bx-home-alt'></i>
+            <span>Back to Login</span>
+        </button>
     </div>
 
     <script src="script.js"></script>
