@@ -410,7 +410,7 @@
         <p class="page-breadcrumb">Pages / ${pageTitle}</p>
         <div class="page-title-wrapper">
             <h1 class="page-title-main">${pageTitle}</h1>
-            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
+            <c:if test="${sessionScope.user.status == 'Active'}">
                 <span class="verified-badge">
                     <i class='bx bx-badge-check'></i>
                     Verified Account
@@ -419,16 +419,10 @@
             <c:if test="${sessionScope.user.status == 'Pending'}">
                 <span class="pending-badge">
                     <i class='bx bx-time-five'></i>
-                    Please update CCCD to use the app  
+                    Pending Account
                 </span>
             </c:if>
-            <c:if test="${sessionScope.user.status == 'PENDING'}">
-                <span class="pending-badge">
-                    <i class='bx bx-time-five'></i>
-                    Your account is pending
-                </span>
-            </c:if>
-            <c:if test="${sessionScope.user.status == 'REJECTED'}">
+            <c:if test="${sessionScope.user.status == 'Rejected'}">
                 <span class="rejected-badge">
                     <i class='bx bx-badge-check'></i>
                     Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.
@@ -444,7 +438,7 @@
         </button>
         <!-- Wallet Balance -->
         <c:choose>
-            <c:when test="${sessionScope.user.status == 'ACTIVE'}">
+            <c:when test="${sessionScope.user.status == 'Active'}">
                 <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
                     <i class='bx bx-wallet'></i>
                     <span>
