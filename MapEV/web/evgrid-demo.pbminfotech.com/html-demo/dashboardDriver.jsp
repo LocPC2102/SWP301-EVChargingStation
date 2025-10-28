@@ -1355,7 +1355,7 @@
                                     </c:when>
                                     <c:otherwise>
                                         <c:choose>
-                                            <c:when test="${sessionScope.user.status == 'ACTIVE'}">
+                                            <c:when test="${sessionScope.user.status == 'Active'}">
                                                 <!-- Nút khả dụng cho user Active -->
                                                 <button type="button" class="btn" id="startBtn">
                                                     <i class='bx bx-qr-scan'></i> Scan QR to Start
@@ -1878,9 +1878,11 @@
                 } catch (e) {
                     console.error("Invalid QR code format:", e.message);
                     document.getElementById("qrStatus").textContent = "Invalid QR code. Please try again.";
+                    
                     const errorMessage = encodeURIComponent("Invalid QR code format: " + e.message);
                     // Hiển thị lỗi trong toast
                     showToast('Error', 'Invalid QR Code. Please try again', 'error');
+                    closeCombinedModal();
                 }
             }
 
@@ -2147,10 +2149,10 @@
             </c:if>
             <c:if test="${not empty ERROR}">
                 showToast('Error', '${ERROR}', 'error');
-                <c:if test="${not empty CLOSE_MODAL}">
-                closeCombinedModal();
-                    <c:remove var="CLOSE_MODAL" scope="session" />
-                </c:if>
+//                <c:if test="${not empty CLOSE_MODAL}">
+//                closeCombinedModal();
+//                    <c:remove var="CLOSE_MODAL" scope="session" />
+//                </c:if>
             </c:if>
             <c:if test="${not empty SUCCESS}">
                 <c:remove var="SUCCESS" scope="session" />

@@ -131,7 +131,6 @@ private void handleGetRemainingBookings(HttpServletRequest request, HttpServletR
 
     private void handleCreateBooking(HttpServletRequest request, HttpServletResponse response, String userId) 
             throws Exception, IOException {
-        
         String connectorId = request.getParameter("connectorId");
         
         if (connectorId == null || connectorId.trim().isEmpty()) {

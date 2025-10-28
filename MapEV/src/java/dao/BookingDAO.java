@@ -11,90 +11,90 @@ public class BookingDAO {
 
     public static final double BOOKING_FEE = 15000.0;
 
-    
-/**
- * Create booking với kiểm tra giới hạn
- */
-public boolean createBooking(String userId, String connectorId, Date startTime, Date endTime) throws Exception {
-    
-    if (!canUserBookToday(userId)) {
-        int limit = getUserDailyBookingLimit(userId);
-        int used = getTodayBookingCount(userId);
-        throw new Exception("Bạn đã hết lượt đặt chỗ trong ngày!\n" +
-                          "Giới hạn: " + limit + " lần/ngày\n" +
-                          "Đã sử dụng: " + used + " lần\n\n" +
-                          "Vui lòng thử lại vào ngày mai!");
+    /**
+     * Create booking với kiểm tra giới hạn
+     */
+    public boolean createBooking(String userId, String connectorId, Date startTime, Date endTime) throws Exception {
+
+        if (!canUserBookToday(userId)) {
+            int limit = getUserDailyBookingLimit(userId);
+            int used = getTodayBookingCount(userId);
+            throw new Exception("Bạn đã hết lượt đặt chỗ trong ngày!\n"
+                    + "Giới hạn: " + limit + " lần/ngày\n"
+                    + "Đã sử dụng: " + used + " lần\n\n"
+                    + "Vui lòng thử lại vào ngày mai!");
+        }
+        String insertBookingSql = "INSERT INTO Bookings (UserId, ConnectorId, StartTime, EndTime, Status, BookingFee) "
+                + "VALUES (?, ?, ?, ?, 'Active', ?)";
+        String updateConnectorSql = "UPDATE Connectors SET Status = 'Booking' "
+                + "WHERE ConnectorId = ? AND Status = 'Available'";
+        String updateWalletSql = "UPDATE Users SET WalletBalance = WalletBalance - ? "
+                + "WHERE UserId = ? AND WalletBalance >= ?";
+        String checkWalletSql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection()) {
+            conn.setAutoCommit(false);
+
+            // Check wallet balance
+            try ( PreparedStatement checkPs = conn.prepareStatement(checkWalletSql)) {
+                checkPs.setString(1, userId);
+                ResultSet rs = checkPs.executeQuery();
+                if (!rs.next() || rs.getDouble("WalletBalance") < BOOKING_FEE) {
+                    conn.rollback();
+                    throw new Exception("Insufficient wallet balance! Required: " + String.format("%,d", (long) BOOKING_FEE) + " VND");
+                }
+            }
+
+            // Check connector availability
+            try ( PreparedStatement connectorPs = conn.prepareStatement(updateConnectorSql)) {
+                connectorPs.setString(1, connectorId);
+                int connectorUpdated = connectorPs.executeUpdate();
+                if (connectorUpdated == 0) {
+                    conn.rollback();
+                    throw new Exception("Connector không còn available để booking");
+                }
+            }
+
+            // Deduct booking fee
+            try ( PreparedStatement walletPs = conn.prepareStatement(updateWalletSql)) {
+                walletPs.setDouble(1, BOOKING_FEE);
+                walletPs.setString(2, userId);
+                walletPs.setDouble(3, BOOKING_FEE);
+                int walletUpdated = walletPs.executeUpdate();
+                if (walletUpdated == 0) {
+                    conn.rollback();
+                    throw new Exception("Không thể trừ phí booking từ ví");
+                }
+            }
+
+            // Create booking
+            try ( PreparedStatement bookingPs = conn.prepareStatement(insertBookingSql)) {
+                bookingPs.setString(1, userId);
+                bookingPs.setString(2, connectorId);
+                bookingPs.setTimestamp(3, new Timestamp(startTime.getTime()));
+                bookingPs.setTimestamp(4, new Timestamp(endTime.getTime()));
+                bookingPs.setDouble(5, BOOKING_FEE);
+
+                int bookingCreated = bookingPs.executeUpdate();
+                if (bookingCreated == 0) {
+                    conn.rollback();
+                    throw new Exception("Không thể tạo booking");
+                }
+            }
+
+            conn.commit();
+
+            int remaining = getRemainingBookingsToday(userId);
+            System.out.println("[SUCCESS] Booking created! Remaining bookings today: " + remaining);
+
+            return true;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Lỗi database: " + e.getMessage());
+        }
     }
-    String insertBookingSql = "INSERT INTO Bookings (UserId, ConnectorId, StartTime, EndTime, Status, BookingFee) " +
-                              "VALUES (?, ?, ?, ?, 'Active', ?)";
-    String updateConnectorSql = "UPDATE Connectors SET Status = 'Booking' " +
-                                "WHERE ConnectorId = ? AND Status = 'Available'";
-    String updateWalletSql = "UPDATE Users SET WalletBalance = WalletBalance - ? " +
-                             "WHERE UserId = ? AND WalletBalance >= ?";
-    String checkWalletSql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
 
-    try (Connection conn = DBUtils.getConnection()) {
-        conn.setAutoCommit(false);
-
-        // Check wallet balance
-        try (PreparedStatement checkPs = conn.prepareStatement(checkWalletSql)) {
-            checkPs.setString(1, userId);
-            ResultSet rs = checkPs.executeQuery();
-            if (!rs.next() || rs.getDouble("WalletBalance") < BOOKING_FEE) {
-                conn.rollback();
-                throw new Exception("Số dư ví không đủ! Cần: " + String.format("%,d", (long) BOOKING_FEE) + " VND");
-            }
-        }
-
-        // Check connector availability
-        try (PreparedStatement connectorPs = conn.prepareStatement(updateConnectorSql)) {
-            connectorPs.setString(1, connectorId);
-            int connectorUpdated = connectorPs.executeUpdate();
-            if (connectorUpdated == 0) {
-                conn.rollback();
-                throw new Exception("Connector không còn available để booking");
-            }
-        }
-
-        // Deduct booking fee
-        try (PreparedStatement walletPs = conn.prepareStatement(updateWalletSql)) {
-            walletPs.setDouble(1, BOOKING_FEE);
-            walletPs.setString(2, userId);
-            walletPs.setDouble(3, BOOKING_FEE);
-            int walletUpdated = walletPs.executeUpdate();
-            if (walletUpdated == 0) {
-                conn.rollback();
-                throw new Exception("Không thể trừ phí booking từ ví");
-            }
-        }
-
-        // Create booking
-        try (PreparedStatement bookingPs = conn.prepareStatement(insertBookingSql)) {
-            bookingPs.setString(1, userId);
-            bookingPs.setString(2, connectorId);
-            bookingPs.setTimestamp(3, new Timestamp(startTime.getTime()));
-            bookingPs.setTimestamp(4, new Timestamp(endTime.getTime()));
-            bookingPs.setDouble(5, BOOKING_FEE);
-            
-            int bookingCreated = bookingPs.executeUpdate();
-            if (bookingCreated == 0) {
-                conn.rollback();
-                throw new Exception("Không thể tạo booking");
-            }
-        }
-
-        conn.commit();
-        
-        int remaining = getRemainingBookingsToday(userId);
-        System.out.println("[SUCCESS] Booking created! Remaining bookings today: " + remaining);
-        
-        return true;
-
-    } catch (SQLException e) {
-        e.printStackTrace();
-        throw new Exception("Lỗi database: " + e.getMessage());
-    }
-}
     /**
      * Cancel a booking and make connector available again
      */
@@ -174,72 +174,71 @@ public boolean createBooking(String userId, String connectorId, Date startTime, 
         return bookings;
     }
 
-
     /**
- * ✅ UPDATED: Get ALL bookings for station (including cancelled, expired, completed)
- */
-public List<BookingDTO> getActiveBookingsForStation(String stationId) throws Exception {
-    List<BookingDTO> bookings = new ArrayList<>();
+     * ✅ UPDATED: Get ALL bookings for station (including cancelled, expired,
+     * completed)
+     */
+    public List<BookingDTO> getActiveBookingsForStation(String stationId) throws Exception {
+        List<BookingDTO> bookings = new ArrayList<>();
 
-    String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, b.Status, b.CreatedAt, b.BookingFee, " +
-                 "cs.StationName, cs.Address as StationAddress, " +
-                 "p.PoleName, " +
-                 "c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH, " +
-                 "u.FullName, u.CCCD, u.PhoneNumber, u.Email " + 
-                 "FROM Bookings b " +
-                 "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId " +
-                 "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId " +
-                 "INNER JOIN ChargingStations cs ON p.StationId = cs.StationId " +
-                 "INNER JOIN Users u ON b.UserId = u.UserId " +
-                 "WHERE cs.StationId = ? " +
-                 "ORDER BY b.CreatedAt DESC";
+        String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, b.Status, b.CreatedAt, b.BookingFee, "
+                + "cs.StationName, cs.Address as StationAddress, "
+                + "p.PoleName, "
+                + "c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH, "
+                + "u.FullName, u.CCCD, u.PhoneNumber, u.Email "
+                + "FROM Bookings b "
+                + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
+                + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
+                + "INNER JOIN ChargingStations cs ON p.StationId = cs.StationId "
+                + "INNER JOIN Users u ON b.UserId = u.UserId "
+                + "WHERE cs.StationId = ? "
+                + "ORDER BY b.CreatedAt DESC";
 
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        ps.setString(1, stationId);
-        ResultSet rs = ps.executeQuery();
+            ps.setString(1, stationId);
+            ResultSet rs = ps.executeQuery();
 
-        while (rs.next()) {
-            BookingDTO booking = new BookingDTO();
-            
-            // Core fields
-            booking.setBookingId(rs.getString("BookingId"));
-            booking.setUserId(rs.getString("UserId"));
-            booking.setConnectorId(rs.getString("ConnectorId"));
-            booking.setStartTime(rs.getTimestamp("StartTime"));
-            booking.setEndTime(rs.getTimestamp("EndTime"));
-            booking.setStatus(rs.getString("Status"));
-            booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
-            booking.setBookingFee(rs.getDouble("BookingFee"));
-            
-            // Station info
-            booking.setStationName(rs.getString("StationName"));
-            booking.setStationAddress(rs.getString("StationAddress"));
-            booking.setPoleName(rs.getString("PoleName"));
-            
-            // Connector info
-            booking.setConnectorType(rs.getString("ChargingType"));
-            booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
-            booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
-            
-            // ✅ User info
-            booking.setUserFullName(rs.getString("FullName"));
-            booking.setUserCCCD(rs.getString("CCCD"));
-            booking.setUserPhone(rs.getString("PhoneNumber"));
-            
-            // ✅ Customer info (same as user info for now)
-            booking.setCustomerName(rs.getString("FullName"));
-            booking.setCustomerEmail(rs.getString("Email"));
+            while (rs.next()) {
+                BookingDTO booking = new BookingDTO();
 
-            bookings.add(booking);
+                // Core fields
+                booking.setBookingId(rs.getString("BookingId"));
+                booking.setUserId(rs.getString("UserId"));
+                booking.setConnectorId(rs.getString("ConnectorId"));
+                booking.setStartTime(rs.getTimestamp("StartTime"));
+                booking.setEndTime(rs.getTimestamp("EndTime"));
+                booking.setStatus(rs.getString("Status"));
+                booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                booking.setBookingFee(rs.getDouble("BookingFee"));
+
+                // Station info
+                booking.setStationName(rs.getString("StationName"));
+                booking.setStationAddress(rs.getString("StationAddress"));
+                booking.setPoleName(rs.getString("PoleName"));
+
+                // Connector info
+                booking.setConnectorType(rs.getString("ChargingType"));
+                booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
+                booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
+
+                // ✅ User info
+                booking.setUserFullName(rs.getString("FullName"));
+                booking.setUserCCCD(rs.getString("CCCD"));
+                booking.setUserPhone(rs.getString("PhoneNumber"));
+
+                // ✅ Customer info (same as user info for now)
+                booking.setCustomerName(rs.getString("FullName"));
+                booking.setCustomerEmail(rs.getString("Email"));
+
+                bookings.add(booking);
+            }
+
+            System.out.println("[DEBUG] Found " + bookings.size() + " bookings for station " + stationId);
         }
-        
-        System.out.println("[DEBUG] Found " + bookings.size() + " bookings for station " + stationId);
-    }
 
-    return bookings;
-}
+        return bookings;
+    }
 
     /**
      * Check if user has an active booking for a specific connector
@@ -606,71 +605,66 @@ public List<BookingDTO> getActiveBookingsForStation(String stationId) throws Exc
 
         return bookings;
     }
-    
-    
-/**
- * Đếm số lần booking của user trong ngày hôm nay
- */
-public int getTodayBookingCount(String userId) throws Exception {
-    String sql = "SELECT COUNT(*) as bookingCount " +
-                 "FROM Bookings " +
-                 "WHERE UserId = ? " +
-                 "AND CAST(CreatedAt AS DATE) = CAST(GETDATE() AS DATE) ";
-                 
-    
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
-        
-        ps.setString(1, userId);
-        ResultSet rs = ps.executeQuery();
-        
-        if (rs.next()) {
-            int count = rs.getInt("bookingCount");
-            System.out.println("[DEBUG] User " + userId + " has " + count + " bookings today");
-            return count;
+
+    /**
+     * Đếm số lần booking của user trong ngày hôm nay
+     */
+    public int getTodayBookingCount(String userId) throws Exception {
+        String sql = "SELECT COUNT(*) as bookingCount "
+                + "FROM Bookings "
+                + "WHERE UserId = ? "
+                + "AND CAST(CreatedAt AS DATE) = CAST(GETDATE() AS DATE) ";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                int count = rs.getInt("bookingCount");
+                System.out.println("[DEBUG] User " + userId + " has " + count + " bookings today");
+                return count;
+            }
+
+            return 0;
         }
-        
-        return 0;
     }
-}
 
+    public int getUserDailyBookingLimit(String userId) throws Exception {
+        String sql = "SELECT DailyBookingLimit FROM Users WHERE UserId = ?";
 
-public int getUserDailyBookingLimit(String userId) throws Exception {
-    String sql = "SELECT DailyBookingLimit FROM Users WHERE UserId = ?";
-    
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
-        
-        ps.setString(1, userId);
-        ResultSet rs = ps.executeQuery();
-        
-        if (rs.next()) {
-            return rs.getInt("DailyBookingLimit");
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt("DailyBookingLimit");
+            }
+
+            return 2; // Default
         }
-        
-        return 2; // Default
     }
-}
 
-/**
- * Lấy số lần booking còn lại trong ngày
- */
-public int getRemainingBookingsToday(String userId) throws Exception {
-    int limit = getUserDailyBookingLimit(userId);
-    int used = getTodayBookingCount(userId);
-    int remaining = limit - used;
-    
-    System.out.println("[DEBUG] User " + userId + " - Limit: " + limit + 
-                       ", Used: " + used + ", Remaining: " + remaining);
-    
-    return Math.max(0, remaining);
-}
+    /**
+     * Lấy số lần booking còn lại trong ngày
+     */
+    public int getRemainingBookingsToday(String userId) throws Exception {
+        int limit = getUserDailyBookingLimit(userId);
+        int used = getTodayBookingCount(userId);
+        int remaining = limit - used;
 
-/**
- * Kiểm tra xem user còn được phép booking không
- */
-public boolean canUserBookToday(String userId) throws Exception {
-    return getRemainingBookingsToday(userId) > 0;
-}
+        System.out.println("[DEBUG] User " + userId + " - Limit: " + limit
+                + ", Used: " + used + ", Remaining: " + remaining);
+
+        return Math.max(0, remaining);
+    }
+
+    /**
+     * Kiểm tra xem user còn được phép booking không
+     */
+    public boolean canUserBookToday(String userId) throws Exception {
+        return getRemainingBookingsToday(userId) > 0;
+    }
 
 }

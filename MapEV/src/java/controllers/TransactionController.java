@@ -59,9 +59,6 @@ public class TransactionController extends HttpServlet {
                 case "filterByDate":
                     filterByDate(request, response);
                     break;
-                case "filterByType":
-//                    filterByType(request, response);
-                    break;
                 default:
                     System.out.println("[DEBUG] Action không hợp lệ: " + action);
                     request.setAttribute("error", "Invalid action.");
@@ -86,27 +83,41 @@ public class TransactionController extends HttpServlet {
         String userId = (String) request.getAttribute("userId");
         String role = (String) request.getAttribute("role");
 
-        TransactionDAO dao = new TransactionDAO();
-        List<TransactionDTO> transactions;
+        String pageParam = request.getParameter("page");
+        int page = 1;
+        if (pageParam != null) {
+            try {
+                page = Integer.parseInt(pageParam);
+                if (page < 1) {
+                    page = 1;
+                }
+            } catch (NumberFormatException e) {
+                page = 1;
+            }
+        }
 
-        transactions = dao.getTransactionsByUserId(userId);
+        int pageSize = 20;
+
+        TransactionDAO dao = new TransactionDAO();
+
+        // Lấy tổng số transactions
+        int totalTransactions = dao.getTotalTransactionCount(userId);
+        int totalPages = (int) Math.ceil((double) totalTransactions / pageSize);
+
+        // Lấy transactions cho trang hiện tại
+        List<TransactionDTO> transactions = dao.getTransactionsByUserId(userId, page, pageSize);
 
         if (transactions == null) {
             System.out.println("[DEBUG] transactions = null");
             transactions = new ArrayList<>();
-        } else if (transactions.isEmpty()) {
-            System.out.println("[DEBUG] transactions rỗng.");
         } else {
-            System.out.println("[DEBUG] DAO trả về " + transactions.size() + " giao dịch.");
-
-            // Load sessions cho mỗi transaction
-//        for (TransactionDTO transaction : transactions) {
-//            List<ChargingSessionDTO> sessions = dao.getChargingSessionsByTransactionId(transaction.getTransactionId());
-//            transaction.setChargingSessions(sessions); // Cần thêm field này vào DTO
-//        }
+            System.out.println("[DEBUG] Trang " + page + "/" + totalPages + " có " + transactions.size() + " giao dịch.");
         }
 
         request.setAttribute("transactions", transactions);
+        request.setAttribute("currentPage", page);
+        request.setAttribute("totalPages", totalPages);
+        request.setAttribute("totalTransactions", totalTransactions);
         request.setAttribute("activePage", "history");
         request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp").forward(request, response);
 
@@ -120,12 +131,53 @@ public class TransactionController extends HttpServlet {
         String fromDate = request.getParameter("fromDate");
         String toDate = request.getParameter("toDate");
 
-        TransactionDAO dao = new TransactionDAO();
-        List<TransactionDTO> list = dao.getTransactionsByDateRange(userId, fromDate, toDate);
+        // Lấy page parameter
+        String pageParam = request.getParameter("page");
+        int page = 1;
+        if (pageParam != null) {
+            try {
+                page = Integer.parseInt(pageParam);
+                if (page < 1) {
+                    page = 1;
+                }
+            } catch (NumberFormatException e) {
+                page = 1;
+            }
+        }
 
-        request.setAttribute("transactions", list);
+        TransactionDAO dao = new TransactionDAO();
+
+        // Lấy tất cả transactions theo date range
+        List<TransactionDTO> allTransactions = dao.getTransactionsByDateRange(userId, fromDate, toDate);
+
+        // Tính pagination
+        int pageSize = 20;
+        int totalTransactions = allTransactions.size();
+        int totalPages = (int) Math.ceil((double) totalTransactions / pageSize);
+
+        // Đảm bảo page không vượt quá totalPages
+        if (page > totalPages && totalPages > 0) {
+            page = totalPages;
+        }
+
+        // Lấy transactions cho trang hiện tại
+        int fromIndex = (page - 1) * pageSize;
+        int toIndex = Math.min(fromIndex + pageSize, totalTransactions);
+
+        List<TransactionDTO> pageTransactions = totalTransactions > 0
+                ? allTransactions.subList(fromIndex, toIndex)
+                : new ArrayList<>();
+
+        request.setAttribute("transactions", pageTransactions);
+        request.setAttribute("currentPage", page);
+        request.setAttribute("totalPages", totalPages);
+        request.setAttribute("totalTransactions", totalTransactions);
         request.setAttribute("fromDate", fromDate);
         request.setAttribute("toDate", toDate);
-        request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp").forward(request, response);
+        request.setAttribute("isFiltered", true);
+        request.setAttribute("activePage", "history");
+
+        request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp")
+                .forward(request, response);
     }
 }

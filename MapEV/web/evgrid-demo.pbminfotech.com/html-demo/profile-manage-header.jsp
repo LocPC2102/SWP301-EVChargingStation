@@ -410,7 +410,7 @@
         <p class="page-breadcrumb">Pages / ${pageTitle}</p>
         <div class="page-title-wrapper">
             <h1 class="page-title-main">${pageTitle}</h1>
-            <c:if test="${sessionScope.user.status == 'ACTIVE'}">
+            <c:if test="${sessionScope.user.status == 'Active'}">
                 <span class="verified-badge">
                     <i class='bx bx-badge-check'></i>
                     Verified Account
@@ -428,7 +428,7 @@
                     Your account is pending
                 </span>
             </c:if>
-            <c:if test="${sessionScope.user.status == 'REJECTED'}">
+            <c:if test="${sessionScope.user.status == 'Rejected'}">
                 <span class="rejected-badge">
                     <i class='bx bx-badge-check'></i>
                     Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.
@@ -444,7 +444,7 @@
         </button>
         <!-- Wallet Balance -->
         <c:choose>
-            <c:when test="${sessionScope.user.status == 'ACTIVE'}">
+            <c:when test="${sessionScope.user.status == 'Active'}">
                 <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
                     <i class='bx bx-wallet'></i>
                     <span>
@@ -523,7 +523,7 @@
                     <label for="topupAmount" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
                         Top-up Amount <span style="color: #ef4444;">*</span>
                     </label>
-                    <input type="number"
+                    <input type="text"
                            id="topupAmount"
                            name="amount"
                            min="10000"
@@ -603,25 +603,55 @@
         modal.style.display = 'none';
     }
 
+    // Hàm định dạng số tiền theo format "50.000"
+    function formatCurrency(value) {
+        return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    // Hàm xóa định dạng (trả về số nguyên)
+    function unformatCurrency(value) {
+        return value.replace(/\./g, '');
+    }
+
+    // Cập nhật giá trị khi người dùng nhập vào ô Top-up Amount
+    document.getElementById('topupAmount').addEventListener('input', function (e) {
+        const input = e.target;
+        const unformattedValue = unformatCurrency(input.value); // Xóa định dạng
+        if (!isNaN(unformattedValue) && unformattedValue !== '') {
+            if (unformattedValue.length <= 8) { // Giới hạn số tiền tối đa 8 chữ số (99.999.999)
+                input.value = formatCurrency(unformattedValue); // Định dạng lại
+            } else {
+                input.value = formatCurrency(unformattedValue.slice(0, 8)); // Cắt bớt nếu vượt quá
+            }
+        } else {
+            input.value = ''; // Xóa giá trị nếu không hợp lệ
+        }
+    });
+
+    // Cập nhật giá trị khi chọn số tiền từ các nút "Quick Select"
     function setAmount(amount) {
         const input = document.getElementById('topupAmount');
         if (!input)
             return;
-        input.value = amount;
+        input.value = formatCurrency(amount); // Định dạng số tiền
 
-        // Update active state for buttons
+        // Cập nhật trạng thái nút
         document.querySelectorAll('.quick-amount-btn').forEach(btn => btn.classList.remove('active'));
         if (event && event.target)
             event.target.classList.add('active');
     }
 
     // Validate form before submit
+    // Validate form before submit
     (function () {
         const form = document.getElementById('topupForm');
         if (!form)
             return;
+
         form.addEventListener('submit', function (e) {
-            const amount = parseInt(document.getElementById('topupAmount').value);
+            const input = document.getElementById('topupAmount');
+            const amount = parseInt(unformatCurrency(input.value)); // Xóa định dạng trước khi gửi
+
             if (isNaN(amount) || amount < 10000) {
                 e.preventDefault();
                 alert('Số tiền nạp tối thiểu là 10,000 VND');
@@ -632,6 +662,9 @@
                 alert('Số tiền nạp tối đa là 50,000,000 VND');
                 return false;
             }
+
+            // Cập nhật giá trị input thành số nguyên trước khi gửi
+            input.value = amount;
             return true;
         });
     })();
