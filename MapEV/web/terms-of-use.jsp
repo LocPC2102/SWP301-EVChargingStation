@@ -23,7 +23,12 @@
         }
 
         body {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            /* THAY ĐỔI 1: Áp dụng background ảnh giống index.html */
+            background-image: url('evgrid-demo.pbminfotech.com/html-demo/images/city.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Giữ nền cố định khi cuộn */
             min-height: 100vh;
             padding: 2rem;
             color: #1f2937;
@@ -32,36 +37,37 @@
         .terms-container {
             max-width: 900px;
             margin: 0 auto;
-            background: white;
+            /* THAY ĐỔI 2: Áp dụng nền mờ (glassmorphism) giống index.html */
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
             border-radius: 24px;
-            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.15);
+            /* THAY ĐỔI 3: Đồng bộ box-shadow */
+            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.2);
             overflow: hidden;
             border: 2px solid #10b981;
         }
 
         .terms-header {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            padding: 3rem 2.5rem;
+            /* THAY ĐỔI 4: Bỏ nền xanh, đổi chữ thành màu đậm */
+            background: transparent;
+            padding: 3rem 2.5rem 1.5rem; /* Giảm padding dưới */
             text-align: center;
-            color: white;
+            color: #065f46; /* Đổi màu chữ */
             position: relative;
             overflow: hidden;
+            border-bottom: 2px solid #e5e7eb; /* Thêm đường kẻ phân cách */
         }
 
         .terms-header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
-            border-radius: 50%;
+            /* Ẩn hiệu ứng sáng mờ vì nền đã đổi */
+            display: none;
         }
 
         .terms-header h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
+            /* THAY ĐỔI 5: Đồng bộ font-size/weight với h2 của index.html */
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #065f46; /* Chỉ định rõ màu */
             margin: 0 0 0.5rem 0;
             position: relative;
             z-index: 1;
@@ -70,12 +76,13 @@
         .terms-header .icon {
             font-size: 3.5rem;
             margin-bottom: 1rem;
-            opacity: 0.9;
+            color: #10b981; /* Đổi icon thành màu xanh chủ đạo */
         }
 
         .terms-header p {
             font-size: 1.125rem;
-            opacity: 0.95;
+            opacity: 1; /* Bỏ opacity */
+            color: #4b5563; /* Dùng màu text phụ */
             position: relative;
             z-index: 1;
         }
@@ -239,7 +246,8 @@
 
         .btn {
             padding: 1rem 2.5rem;
-            border-radius: 50px;
+            /* THAY ĐỔI 6: Đồng bộ border-radius của button */
+            border-radius: 24px;
             font-size: 1.05rem;
             font-weight: 600;
             cursor: pointer;
@@ -283,12 +291,24 @@
                 background: white;
                 padding: 0;
             }
+            /* Thêm CSS cho container khi in */
+            .terms-container {
+                box-shadow: none;
+                border: none;
+                margin: 0;
+                max-width: 100%;
+            }
             .terms-header {
                 background: white;
                 color: #065f46;
                 border-bottom: 3px solid #10b981;
+                padding-bottom: 1rem;
             }
             .btn-container {
+                display: none;
+            }
+            /* Ẩn nút scroll-top khi in */
+            .scroll-top {
                 display: none;
             }
         }
@@ -300,7 +320,7 @@
             }
 
             .terms-header {
-                padding: 2rem 1.5rem;
+                padding: 2rem 1.5rem 1rem; /* Điều chỉnh padding */
             }
 
             .terms-header h1 {
@@ -330,15 +350,19 @@
             }
         }
 
-        /* Scroll to top button */
+        /* THAY ĐỔI 7: Đồng bộ nút Scroll-top với nút "Back" của index.html */
         .scroll-top {
             position: fixed;
             bottom: 30px;
             right: 30px;
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
+            /* Đổi nền thành trắng + mờ */
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            /* Đổi màu icon */
+            color: #065f46;
+            border: 2px solid #10b981; /* Thêm border */
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -349,7 +373,6 @@
             transform: translateY(100px);
             transition: all 0.3s ease;
             z-index: 1000;
-            border: none;
         }
 
         .scroll-top.show {
@@ -358,6 +381,9 @@
         }
 
         .scroll-top:hover {
+            /* Đổi nền khi hover */
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
             transform: translateY(-5px);
             box-shadow: 0 12px 35px rgba(16, 185, 129, 0.4);
         }
