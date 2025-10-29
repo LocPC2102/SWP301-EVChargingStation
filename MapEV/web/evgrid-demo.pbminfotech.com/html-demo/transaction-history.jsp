@@ -1226,6 +1226,9 @@
                                                                 data-vehicleinfo="<c:if test='${not empty t.vehicleBrand and not empty t.vehicleModel}'>${t.vehicleBrand} ${t.vehicleModel}</c:if>"
                                                                 data-energydeliveredkwh="<c:if test='${not empty t.energyDeliveredKWH}'><fmt:formatNumber value='${t.energyDeliveredKWH}' type='number' minFractionDigits='2' maxFractionDigits='2'/> kWh</c:if>"
                                                                 data-userfullname="${not empty t.userFullName ? t.userFullName : '-'}"
+                                                                <%--Neww--%>
+                                                                data-freeKWhUsed="<c:if test='${not empty t.freeKWhUsed}'><fmt:formatNumber value='${t.freeKWhUsed}' type='number' minFractionDigits='2' maxFractionDigits='2'/></c:if>"
+                                                                data-subscriptionName="${not empty t.subscriptionPlanName ? t.subscriptionPlanName : ''}"
                                                                 onclick="openModal(this)">
                                                             Details & Bill
                                                         </button>
@@ -1402,6 +1405,13 @@
                                 <span class="info-label">Energy Delivered (kWh)</span>
                                 <span class="info-value" id="modalEnergyDeliveredKWH">-</span>
                             </div>
+                            <%--Neww--%>
+                            <div class="info-item" id="modalFreeKWhUsedP" style="display: none;">
+                            <span class="info-label" style="color: #10b981; font-weight: 600;">
+                                <i class="fas fa-bolt"></i> Subscription kWh Used
+                            </span>
+                            <span class="info-value" id="modalFreeKWhUsed" style="color: #10b981; font-weight: 600;">-</span>
+                        </div>
                         </div>
                     </div>
 
@@ -1523,6 +1533,7 @@
             }
 
             // Open modal
+            <%--Neww copy paste open modal--%>
             function openModal(button) {
                 document.getElementById("transactionModal").style.display = "block";
                 switchToDetail();
@@ -1542,22 +1553,27 @@
                 toggleField("modalWalletBeforeP", "modalWalletBefore", button.dataset.walletbalancebefore);
                 toggleField("modalWalletAfterP", "modalWalletAfter", button.dataset.walletbalanceafter);
 
-                // Payment details (chỉ hiện cho Wallet Topup)
-//                const isTopup = (button.dataset.transactiontype || '').toLowerCase().includes('topup');
-//                if (isTopup && button.dataset.paymentdetails && button.dataset.paymentdetails.trim() !== '') {
-//                    document.getElementById("modalPaymentDetails").innerText = button.dataset.paymentdetails.trim();
-//                    document.getElementById("modalPaymentDetailsP").style.display = "flex";
-//                } else {
-//                    document.getElementById("modalPaymentDetailsP").style.display = "none";
-//                }
-
-                // Charging session info (chỉ hiện cho Charge Payment)
+                // Charging session info
                 toggleField("modalStationP", "modalStationName", button.dataset.stationname);
                 toggleField("modalStationAddressP", "modalStationAddress", button.dataset.stationaddress);
                 toggleField("modalPoleP", "modalPoleChargingType", button.dataset.polechargingtype);
                 toggleField("modalLicenseP", "modalLicensePlate", button.dataset.licenseplate);
                 toggleField("modalVehicleP", "modalVehicleInfo", button.dataset.vehicleinfo);
                 toggleField("modalKwhP", "modalEnergyDeliveredKWH", button.dataset.energydeliveredkwh);
+
+                // Subscription kWh info
+                const freeKWhUsed = button.dataset.freekwhused;
+                const subscriptionName = button.dataset.subscriptionname;
+                console.log('[DEBUG] freeKWhUsed:', freeKWhUsed); // ✅ Debug log
+                console.log('[DEBUG] subscriptionName:', subscriptionName);
+                if (freeKWhUsed && freeKWhUsed.trim() !== '' && parseFloat(freeKWhUsed) > 0) {
+                    const displayText = freeKWhUsed + ' kWh' + 
+                        (subscriptionName ? ' (' + subscriptionName + ')' : '');
+                    document.getElementById("modalFreeKWhUsed").innerText = displayText;
+                    document.getElementById("modalFreeKWhUsedP").style.display = "flex";
+                } else {
+                    document.getElementById("modalFreeKWhUsedP").style.display = "none";
+                }
 
                 // Bill info
                 setInnerText("billTransactionId", button.dataset.id.substring(0, 8));
@@ -1566,6 +1582,7 @@
                 setInnerText("billAmount", button.dataset.amount);
                 setInnerText("billStatus", button.dataset.status);
                 setInnerText("billTransactionType", button.dataset.transactiontype);
+
                 const transactionType = button.dataset.transactiontype.toUpperCase().trim();
                 const billInvoiceRow = document.getElementById("billInvoiceNumber").closest(".bill-row");
 
