@@ -328,7 +328,7 @@ public class UserAdminController extends HttpServlet {
                "    </div>" +
                "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>" +
                "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>" +
-               "      <p style='margin: 5px 0 0 0;'>© 2024 EV Power. All rights reserved.</p>" +
+               "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>" +
                "    </div>" +
                "  </div>" +
                "</body>" +
@@ -359,16 +359,16 @@ public class UserAdminController extends HttpServlet {
                "        <li>Review the reason above carefully</li>" +
                "        <li>Correct any issues with your documents or information</li>" +
                "        <li>Ensure all uploaded documents are clear and valid</li>" +
-               "        <li>Register again with accurate information</li>" +
+               "        <li>Upload CCCD again with accurate information</li>" +
                "      </ul>" +
                "      <div style='text-align: center; margin: 30px 0;'>" +
-               "        <a href='http://localhost:8084/MapEV/index.html' style='display: inline-block; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 600;'>Register Again</a>" +
+               "        <a href='http://localhost:8084/MapEV/index.html' style='display: inline-block; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 600;'>Upload CCCD</a>" +
                "      </div>" +
                "      <p>If you believe this was a mistake or need assistance, please contact us at <a href='mailto:support@evpower.com' style='color: #10b981;'>support@evpower.com</a></p>" +
                "    </div>" +
                "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>" +
                "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>" +
-               "      <p style='margin: 5px 0 0 0;'>© 2024 EV Power. All rights reserved.</p>" +
+               "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>" +
                "    </div>" +
                "  </div>" +
                "</body>" +
@@ -414,7 +414,7 @@ public class UserAdminController extends HttpServlet {
                "    </div>" +
                "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>" +
                "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>" +
-               "      <p style='margin: 5px 0 0 0;'>© 2024 EV Power. All rights reserved.</p>" +
+               "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>" +
                "    </div>" +
                "  </div>" +
                "</body>" +
