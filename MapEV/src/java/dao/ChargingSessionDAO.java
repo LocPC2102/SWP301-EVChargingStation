@@ -818,6 +818,7 @@ public class ChargingSessionDAO {
         BookingDAO bookingDAO = new BookingDAO();
         String bookingIdToUse = null;
         String sessionId = UUID.randomUUID().toString();
+        boolean shouldRefundBookingLimit = false; // âœ… FLAG Ä‘á»ƒ tracking
 
         String getPriceSQL = "SELECT BasePricePerKWH FROM Connectors WHERE ConnectorId = ?";
 
@@ -842,116 +843,151 @@ public class ChargingSessionDAO {
             conn.setAutoCommit(false);
 
             try {
+                // âœ… STEP 1: Expire old bookings first
+                System.out.println("[DEBUG] ===== STARTING CHARGING SESSION =====");
                 bookingDAO.expireOldBookings();
+
+                // âœ… STEP 2: Check if user has valid booking
                 BookingDTO userBooking = bookingDAO.getValidBookingForConnector(userId, connectorId);
 
                 if (userBooking != null) {
-                    System.out.println("[INFO] User has valid booking: " + userBooking.getBookingId());
+                    System.out.println("[INFO] âœ“ User has valid booking: " + userBooking.getBookingId());
+                    System.out.println("[INFO] Booking status: " + userBooking.getStatus());
                     bookingIdToUse = userBooking.getBookingId();
+
+                    // âœ… Chá»‰ hoÃ n tráº£ khi booking Ä‘ang Active (chÆ°a Ä‘Æ°á»£c refund)
+                    if ("Active".equals(userBooking.getStatus())) {
+                        shouldRefundBookingLimit = true;
+                        System.out.println("[INFO] âœ“ User arrived on time! Will refund booking limit.");
+                    } else {
+                        System.out.println("[INFO] Booking already confirmed/used, no refund needed.");
+                    }
+
                 } else if (bookingDAO.isConnectorBookedByOtherUser(connectorId, userId)) {
-                    System.out.println("[ERROR] Connector booked by another user");
+                    System.out.println("[ERROR] âœ— Connector booked by another user");
+                    conn.rollback();
                     return false;
                 } else {
                     System.out.println("[INFO] No active booking - allowing walk-in charging");
                 }
-            } catch (Exception e) {
-                System.out.println("[ERROR] Booking validation failed: " + e.getMessage());
-                conn.rollback();
-                return false;
-            }
 
-            String vehicleId = null;
-            String connectorType = null;
+                String vehicleId = null;
+                String connectorType = null;
 
-            // Get user's vehicle
-            try ( PreparedStatement stmt = conn.prepareStatement(getUserVehicleSQL)) {
-                stmt.setString(1, userId);
-                ResultSet rs = stmt.executeQuery();
+                // Get user's vehicle
+                try ( PreparedStatement stmt = conn.prepareStatement(getUserVehicleSQL)) {
+                    stmt.setString(1, userId);
+                    ResultSet rs = stmt.executeQuery();
 
-                if (!rs.next()) {
-                    System.out.println("[ERROR] No vehicle found for user");
-                    conn.rollback();
-                    return false;
-                }
-
-                vehicleId = rs.getString("VehicleId");
-                String supportedConnectors = rs.getString("SupportedConnectors");
-
-                // Verify connector availability and compatibility
-                try ( PreparedStatement stmt2 = conn.prepareStatement(verifyConnectorSQL)) {
-                    stmt2.setString(1, stationId);
-                    stmt2.setString(2, poleId);
-                    stmt2.setString(3, connectorId);
-                    ResultSet rs2 = stmt2.executeQuery();
-
-                    if (!rs2.next()) {
-                        System.out.println("[ERROR] Connector not available");
+                    if (!rs.next()) {
+                        System.out.println("[ERROR] No vehicle found for user");
                         conn.rollback();
                         return false;
                     }
 
-                    connectorType = rs2.getString("ChargingType");
+                    vehicleId = rs.getString("VehicleId");
+                    String supportedConnectors = rs.getString("SupportedConnectors");
 
-                    // Check compatibility
-                    if (supportedConnectors != null) {
-                        String cleanConnectors = supportedConnectors.replace("[", "").replace("]", "").replace("\"", "");
-                        if (!cleanConnectors.contains(connectorType)) {
-                            System.out.println("[ERROR] Vehicle doesn't support connector type: " + connectorType);
+                    // Verify connector availability and compatibility
+                    try ( PreparedStatement stmt2 = conn.prepareStatement(verifyConnectorSQL)) {
+                        stmt2.setString(1, stationId);
+                        stmt2.setString(2, poleId);
+                        stmt2.setString(3, connectorId);
+                        ResultSet rs2 = stmt2.executeQuery();
+
+                        if (!rs2.next()) {
+                            System.out.println("[ERROR] Connector not available");
                             conn.rollback();
                             return false;
                         }
+
+                        connectorType = rs2.getString("ChargingType");
+
+                        // Check compatibility
+                        if (supportedConnectors != null) {
+                            String cleanConnectors = supportedConnectors.replace("[", "").replace("]", "").replace("\"", "");
+                            if (!cleanConnectors.contains(connectorType)) {
+                                System.out.println("[ERROR] Vehicle doesn't support connector type: " + connectorType);
+                                conn.rollback();
+                                return false;
+                            }
+                        }
                     }
                 }
-            }
 
-            // Get base price
-            double basePrice = 0.0;
-            try ( PreparedStatement stmt = conn.prepareStatement(getPriceSQL)) {
-                stmt.setString(1, connectorId);
-                ResultSet rs = stmt.executeQuery();
-                if (rs.next()) {
-                    basePrice = rs.getDouble("BasePricePerKWH");
+                // Get base price
+                double basePrice = 0.0;
+                try ( PreparedStatement stmt = conn.prepareStatement(getPriceSQL)) {
+                    stmt.setString(1, connectorId);
+                    ResultSet rs = stmt.executeQuery();
+                    if (rs.next()) {
+                        basePrice = rs.getDouble("BasePricePerKWH");
+                    }
                 }
-            }
 
-            try ( PreparedStatement stmt = conn.prepareStatement(insertSessionSQL)) {
-                stmt.setString(1, sessionId);
-                stmt.setString(2, userId);
-                stmt.setString(3, vehicleId);
-                stmt.setString(4, connectorId);
-                stmt.setString(5, bookingIdToUse);
-                stmt.setDouble(6, basePrice);
-                stmt.setDouble(7, basePrice);
+                // âœ… STEP 3: Insert charging session
+                try ( PreparedStatement stmt = conn.prepareStatement(insertSessionSQL)) {
+                    stmt.setString(1, sessionId);
+                    stmt.setString(2, userId);
+                    stmt.setString(3, vehicleId);
+                    stmt.setString(4, connectorId);
+                    stmt.setString(5, bookingIdToUse);
+                    stmt.setDouble(6, basePrice);
+                    stmt.setDouble(7, basePrice);
 
-                if (stmt.executeUpdate() <= 0) {
-                    conn.rollback();
-                    return false;
+                    if (stmt.executeUpdate() <= 0) {
+                        conn.rollback();
+                        return false;
+                    }
+                    System.out.println("[DEBUG] âœ“ Charging session created: " + sessionId);
                 }
-            }
 
-            // Update connector status
-            try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
-                stmt.setString(1, connectorId);
-                stmt.executeUpdate();
-            }
-
-            // Update booking if exists
-            if (bookingIdToUse != null) {
-                try {
-                    bookingDAO.updateBookingStatus(bookingIdToUse, "Confirmed");
-                    System.out.println("[INFO] Booking confirmed: " + bookingIdToUse);
-                } catch (Exception e) {
-                    System.out.println("[WARN] Failed to update booking: " + e.getMessage());
+                // âœ… STEP 4: Update connector status
+                try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
+                    stmt.setString(1, connectorId);
+                    stmt.executeUpdate();
+                    System.out.println("[DEBUG] âœ“ Connector status updated to Charging");
                 }
-            }
 
-            conn.commit();
-            System.out.println("[DEBUG] ✓ Charging session started successfully");
-            System.out.println("[DEBUG] SessionId: " + sessionId);
-            return true;
+                // âœ… STEP 5: Update booking status to Confirmed & HOÃ€N TRáº¢ BOOKING LIMIT
+                if (bookingIdToUse != null) {
+                    try {
+                        // Update booking status
+                        bookingDAO.updateBookingStatus(bookingIdToUse, "Confirmed");
+                        System.out.println("[DEBUG] âœ“ Booking status updated to Confirmed: " + bookingIdToUse);
+
+                        // âœ… HOÃ€N TRáº¢ BOOKING LIMIT (chá»‰ khi user Ä‘áº¿n Ä‘Ãºng giá»�)
+                        if (shouldRefundBookingLimit) {
+                            boolean refunded = bookingDAO.refundBookingLimitWhenUsed(bookingIdToUse, userId);
+                            if (refunded) {
+                                System.out.println("[SUCCESS] âœ“âœ“âœ“ BOOKING LIMIT REFUNDED! User arrived on time.");
+                            } else {
+                                System.out.println("[WARN] Booking limit refund failed (may already be refunded)");
+                            }
+                        }
+
+                    } catch (Exception e) {
+                        System.out.println("[WARN] Failed to update booking: " + e.getMessage());
+                        // Don't rollback - charging session is more important
+                    }
+                }
+
+                conn.commit();
+                System.out.println("[SUCCESS] ===== CHARGING SESSION STARTED SUCCESSFULLY =====");
+                System.out.println("[DEBUG] SessionId: " + sessionId);
+                System.out.println("[DEBUG] BookingId: " + bookingIdToUse);
+                System.out.println("[DEBUG] Refunded: " + shouldRefundBookingLimit);
+                return true;
+
+            } catch (Exception e) {
+                conn.rollback();
+                System.out.println("[ERROR] Error in startQRChargingSession: " + e.getMessage());
+                e.printStackTrace();
+                return false;
+            }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error in startQRChargingSession: " + e.getMessage());
+            System.out.println("[ERROR] Database connection error: " + e.getMessage());
             e.printStackTrace();
             return false;
         }

@@ -324,6 +324,154 @@
                 transform: scale(1.02);
             }
 
+            /* ========== ✨ BOOKING HIGHLIGHT STYLES - NETBEANS COMPATIBLE ========== */
+            
+            /* Base connector box styling */
+            .connector-box {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            /* Highlight class - will be added via JavaScript observer */
+            .connector-box.booking-active {
+                /* Gradient background with orange accent */
+                background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%) !important;
+                
+                /* Strong border with pulse animation */
+                border: 3px solid #fd7e14 !important;
+                border-radius: 12px !important;
+                
+                /* Enhanced shadow with orange glow */
+                box-shadow: 
+                    0 8px 24px rgba(253, 126, 20, 0.25),
+                    0 0 0 4px rgba(253, 126, 20, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+                
+                /* Slight scale for emphasis */
+                transform: scale(1.02);
+                
+                /* Position for badge */
+                position: relative;
+                
+                /* Pulse animation */
+                animation: bookingPulse 2s ease-in-out infinite;
+            }
+
+            /* Add a "BOOKING" indicator badge at top-right corner */
+            .connector-box.booking-active::before {
+                
+                position: absolute;
+                top: -8px;
+                right: -8px;
+                background: linear-gradient(135deg, #fd7e14, #ff922b);
+                color: white;
+                font-size: 10px;
+                font-weight: 800;
+                padding: 4px 10px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(253, 126, 20, 0.4);
+                letter-spacing: 0.5px;
+                z-index: 10;
+                animation: badgeBounce 2s ease-in-out infinite;
+            }
+
+            /* Pulse animation for booking box */
+            @keyframes bookingPulse {
+                0%, 100% {
+                    box-shadow: 
+                        0 8px 24px rgba(253, 126, 20, 0.25),
+                        0 0 0 4px rgba(253, 126, 20, 0.1),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+                }
+                50% {
+                    box-shadow: 
+                        0 12px 32px rgba(253, 126, 20, 0.35),
+                        0 0 0 6px rgba(253, 126, 20, 0.15),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+                }
+            }
+
+            /* Badge bounce animation */
+            @keyframes badgeBounce {
+                0%, 100% {
+                    transform: translateY(0) scale(1);
+                }
+                50% {
+                    transform: translateY(-3px) scale(1.05);
+                }
+            }
+
+            /* Enhance status badge when parent has booking-active class */
+            .connector-box.booking-active .status-badge {
+                font-weight: 800 !important;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3) !important;
+                animation: statusPulse 1.5s ease-in-out infinite;
+            }
+
+            @keyframes statusPulse {
+                0%, 100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.05);
+                }
+            }
+
+            /* Enhance cancel button */
+            .connector-box.booking-active .cancel-btn {
+                animation: buttonGlow 2s ease-in-out infinite;
+                box-shadow: 0 4px 16px rgba(220, 53, 69, 0.3);
+            }
+
+            @keyframes buttonGlow {
+                0%, 100% {
+                    box-shadow: 0 4px 16px rgba(220, 53, 69, 0.3);
+                }
+                50% {
+                    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.5);
+                }
+            }
+
+            /* Add subtle shine effect */
+            .connector-box.booking-active::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(
+                    90deg,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.3) 50%,
+                    transparent 100%
+                );
+                animation: shine 3s ease-in-out infinite;
+                border-radius: 12px;
+                pointer-events: none;
+            }
+
+            @keyframes shine {
+                0% {
+                    left: -100%;
+                }
+                50%, 100% {
+                    left: 100%;
+                }
+            }
+
+            /* Hover effect for booking box */
+/*            .connector-box.booking-active:hover {
+                transform: scale(1.03);
+                box-shadow: 
+                    0 12px 32px rgba(253, 126, 20, 0.35),
+                    0 0 0 6px rgba(253, 126, 20, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            }*/
+
+            /* ========== END BOOKING HIGHLIGHT STYLES ========== */
+
             /* Booking modal */
             .booking-modal {
                 position: fixed;
@@ -1061,8 +1209,8 @@
                                         setTimeout(() => checkBookingOwnership(conn.connectorId), 100);
                                     }
 
-                                    // ✅ ADD data-connector-id attribute for easy targeting
-                                    connectorsHtml += '<div data-connector-id="' + conn.connectorId + '" style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;">' +
+                                    // ✅ ADD data-connector-id attribute and connector-box class for styling
+                                    connectorsHtml += '<div data-connector-id="' + conn.connectorId + '" class="connector-box" style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;">' +
                                             '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">' +
                                             (conn.chargingType || 'Unknown') + level + power +
                                             '<span class="status-badge" style="font-size:12px;padding:4px 8px;border-radius:9px;background:' + getStatusColor(conn.status) + ';color:#fff;">' +
@@ -1090,14 +1238,6 @@
                             document.body.classList.add('info-open');
                         }
 
-                        //            function selectStation(stationId, poleId, connectorId) {
-                        //
-                        //                const selectedStation = { stationId, poleId, connectorId };
-                        //                localStorage.setItem('selectedStation', JSON.stringify(selectedStation));
-                        //                alert('Đã chọn trạm thành công!');
-                        //                console.log('Selected Station:', selectedStation);
-                        //            }
-                        //            
                         function hideInfoPanel() {
                             document.getElementById('infoPanel').classList.remove('show');
                             document.getElementById('infoPanel').setAttribute('aria-hidden', 'true');
@@ -1660,6 +1800,76 @@
                                 }, 300);
                             }
                         }
+
+                        // ========== ✨ BOOKING HIGHLIGHT OBSERVER - SEPARATE VISUAL ENHANCEMENT ========== 
+                        // This does NOT modify any existing logic - only adds visual CSS classes
+                        function initBookingHighlight() {
+                            // Function to check and highlight booking connectors
+                            function updateBookingHighlights() {
+                                // Get all connector boxes
+                                const connectorBoxes = document.querySelectorAll('.connector-box');
+                                
+                                connectorBoxes.forEach(function(box) {
+                                    // Find status badge inside this box
+                                    const statusBadge = box.querySelector('.status-badge');
+                                    
+                                    if (statusBadge) {
+                                        const bgColor = statusBadge.style.background || statusBadge.style.backgroundColor || '';
+                                        
+                                        // Check if background is orange (#fd7e14 or rgb(253, 126, 20))
+                                        const isBooking = bgColor.includes('#fd7e14') || 
+                                                         bgColor.includes('rgb(253, 126, 20)') ||
+                                                         bgColor.includes('253, 126, 20');
+                                        
+                                        // Add or remove highlight class
+                                        if (isBooking) {
+                                            if (!box.classList.contains('booking-active')) {
+                                                box.classList.add('booking-active');
+                                                console.log('[HIGHLIGHT] Added booking-active class to:', box.getAttribute('data-connector-id'));
+                                            }
+                                        } else {
+                                            if (box.classList.contains('booking-active')) {
+                                                box.classList.remove('booking-active');
+                                                console.log('[HIGHLIGHT] Removed booking-active class from:', box.getAttribute('data-connector-id'));
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                            
+                            // Run immediately
+                            updateBookingHighlights();
+                            
+                            // Setup MutationObserver to watch for DOM changes
+                            const observer = new MutationObserver(function(mutations) {
+                                updateBookingHighlights();
+                            });
+                            
+                            // Observe the info panel for changes
+                            const infoPanel = document.getElementById('infoContent');
+                            if (infoPanel) {
+                                observer.observe(infoPanel, {
+                                    childList: true,
+                                    subtree: true,
+                                    attributes: true,
+                                    attributeFilter: ['style']
+                                });
+                            }
+                            
+                            // Also run every 500ms as backup (in case observer misses something)
+                            setInterval(updateBookingHighlights, 500);
+                            
+                            console.log('[HIGHLIGHT] Booking highlight observer initialized');
+                        }
+                        
+                        // Initialize booking highlight when DOM is ready
+                        if (document.readyState === 'loading') {
+                            document.addEventListener('DOMContentLoaded', initBookingHighlight);
+                        } else {
+                            // DOM already loaded
+                            initBookingHighlight();
+                        }
+                        // ========== END BOOKING HIGHLIGHT OBSERVER ========== 
         </script>
     </body>
 </html>

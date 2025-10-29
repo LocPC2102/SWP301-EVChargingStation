@@ -1116,6 +1116,11 @@
             }
             /* ===== RESPONSIVE ===== */
             @media (max-width: 1024px) {
+                .main-content {
+                    margin-left: 0;
+                    margin-top: 140px;
+                }
+
                 .two-column-layout {
                     grid-template-columns: 1fr;
                     height: auto;
@@ -1152,6 +1157,34 @@
                 .session-percentage {
                     font-size: 20px;
                     min-width: auto;
+                }
+                .dashboard-content {
+                    /*  Chuyển 3 card thống kê thành 1 cột */
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                }
+
+                .modal-body {
+                    /*  Xếp chồng 2 cột trong modal (QR và Chọn xe) */
+                    flex-direction: column;
+                    overflow-y: auto; /* Cho phép cuộn nội dung modal nếu quá cao */
+                }
+
+                .qr-section {
+                    /*  Bỏ viền phải và thêm viền dưới */
+                    border-right: none;
+                    border-bottom: 1px solid #e5e7eb;
+                    padding: 24px; /* Giảm padding một chút */
+                }
+
+                .vehicle-section {
+                    /*  Giảm padding một chút */
+                    padding: 24px;
+                }
+
+                #reader {
+                    /* [cite: 618] Giảm chiều cao camera trên mobile cho hợp lý */
+                    height: 300px !important;
                 }
             }
 
@@ -1685,9 +1718,7 @@
                                 ${sessionScope.stoppedSessionInfo.SOCSummary}
                             </span>
                         </div>
-                        <%--Neww--%>
                         <c:if test="${not empty sessionScope.activeSubscription}">
-                            <!-- Kiểm tra nếu gói có MonthlyFreeKWH -->
                             <c:if test="${sessionScope.activeSubscription.monthlyFreeKWH gt 0}">
                                 <c:set var="monthlyFreeKWH" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />
                                 <c:set var="usedFreeKWH" value="${sessionScope.activeSubscription.usedFreeKWH}" />
@@ -2163,7 +2194,7 @@
             }
 
             updateBatteryAndSessionInfo();
-            setInterval(updateBatteryAndSessionInfo, 1000);
+//            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {

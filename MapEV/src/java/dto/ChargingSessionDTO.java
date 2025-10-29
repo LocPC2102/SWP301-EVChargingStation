@@ -178,11 +178,11 @@ public class ChargingSessionDTO {
         double initialSOC = getInitialSOCForSession();
         double finalSOC = getCurrentSOC();
 
-        // Làm tròn gọn gàng
+        // LÃ m trÃ²n gá»�n gÃ ng
         int start = (int) Math.round(initialSOC);
         int end = (int) Math.round(finalSOC);
 
-        return start + "% → " + end + "%";
+        return start + " - " + end + "%";
     }
 
     /**
@@ -222,7 +222,7 @@ public class ChargingSessionDTO {
     public void setUserId(String userId) {
         this.userId = userId;
     }
-    
+
     public String getVehicleId() {
         return vehicleId;
     }
@@ -295,7 +295,7 @@ public class ChargingSessionDTO {
         this.energyDeliveredKWH = energyDeliveredKWH;
     }
 
-    // ✅ Backward compatibility (old naming convention)
+    // âœ… Backward compatibility (old naming convention)
     public double getEnergyDeliveredkWh() {
         return energyDeliveredKWH;
     }

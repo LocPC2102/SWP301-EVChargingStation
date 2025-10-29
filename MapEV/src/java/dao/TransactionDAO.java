@@ -176,7 +176,7 @@ public class TransactionDAO {
 
         try ( Connection conn = DBUtils.getConnection()) {
             if (conn == null) {
-                System.out.println("[DAO DEBUG] Không thể kết nối DB!");
+                System.out.println("[DAO DEBUG] KhÃ´ng thá»ƒ káº¿t ná»‘i DB!");
                 return list;
             }
 
@@ -226,14 +226,14 @@ public class TransactionDAO {
                 dto.setSubscriptionPlanName(rs.getString("SubscriptionPlanName"));
                 list.add(dto);
             }
-            System.out.println("[DAO DEBUG] Tổng giao dịch (filter) load được: " + list.size());
+            System.out.println("[DAO DEBUG] Tá»•ng giao dá»‹ch (filter) load Ä‘Æ°á»£c: " + list.size());
         } catch (Exception e) {
             System.out.println("[DAO ERROR] " + e.getMessage());
             e.printStackTrace();
         }
         return list;
     }
-
+    
     public List<ChargingSessionDTO> getChargingSessionsByTransactionId(String transactionId) {
         List<ChargingSessionDTO> sessions = new ArrayList<>();
         String sql = "SELECT DISTINCT "

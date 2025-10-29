@@ -591,6 +591,7 @@
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
+                    margin-top: 140px;
                 }
 
                 .info-grid {
@@ -626,7 +627,30 @@
                     font-size: 13px;
                     padding: 6px 14px;
                 }
+                .filter-row {
+                    /* [Source 22] - Xếp chồng các nhóm filter */
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .date-filters {
+                    /* [Source 229] - Xếp chồng bộ lọc ngày */
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .date-range {
+                    /* [Source 42] - Sắp xếp lại cho đẹp */
+                    margin-bottom: 8px;
+                }
+
+                .transaction-table {
+                    /* [Source 51] - Giúp bẻ từ nếu cột quá hẹp */
+                    table-layout: fixed;
+                    word-break: break-word;
+                }
             }
+
             .transaction-row.has-sessions {
                 cursor: pointer;
                 position: relative;
@@ -1315,7 +1339,7 @@
                                            max="${totalPages}" 
                                            value="${currentPage}"
                                            onkeypress="if (event.key === 'Enter')
-                               jumpToPage()">
+                                                       jumpToPage()">
                                     <button onclick="jumpToPage()" class="jump-btn">Go</button>
                                 </div>
                             </div>
@@ -1407,14 +1431,13 @@
                             </div>
                             <%--Neww--%>
                             <div class="info-item" id="modalFreeKWhUsedP" style="display: none;">
-                            <span class="info-label" style="color: #10b981; font-weight: 600;">
-                                <i class="fas fa-bolt"></i> Subscription kWh Used
-                            </span>
-                            <span class="info-value" id="modalFreeKWhUsed" style="color: #10b981; font-weight: 600;">-</span>
-                        </div>
+                                <span class="info-label" style="color: #10b981; font-weight: 600;">
+                                    <i class="fas fa-bolt"></i> Subscription kWh Used
+                                </span>
+                                <span class="info-value" id="modalFreeKWhUsed" style="color: #10b981; font-weight: 600;">-</span>
+                            </div>
                         </div>
                     </div>
-
                     <!-- Bill Content -->
                     <div id="billContent" class="bill-content">
                         <div class="bill-summary">
@@ -1443,12 +1466,10 @@
                                 <span class="bill-value amount-highlight" id="billAmount">-</span>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
-
         <script>
             function toggleSessions(transactionRow, sessionId) {
                 // Kiểm tra xem row có class has-sessions không
@@ -1567,8 +1588,8 @@
                 console.log('[DEBUG] freeKWhUsed:', freeKWhUsed); // ✅ Debug log
                 console.log('[DEBUG] subscriptionName:', subscriptionName);
                 if (freeKWhUsed && freeKWhUsed.trim() !== '' && parseFloat(freeKWhUsed) > 0) {
-                    const displayText = freeKWhUsed + ' kWh' + 
-                        (subscriptionName ? ' (' + subscriptionName + ')' : '');
+                    const displayText = freeKWhUsed + ' kWh' +
+                            (subscriptionName ? ' (' + subscriptionName + ')' : '');
                     document.getElementById("modalFreeKWhUsed").innerText = displayText;
                     document.getElementById("modalFreeKWhUsedP").style.display = "flex";
                 } else {

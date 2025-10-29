@@ -4,6 +4,7 @@ import dao.ChargingSessionDAO;
 import dao.SubscriptionDAO;
 import dao.UserDAO;
 import dao.VehicleDAO;
+import dao.VehicleTemplateDAO;
 import dto.SubscriptionDTO;
 import dto.User;
 import dto.Vehicle;
@@ -11,7 +12,11 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import com.google.gson.Gson;
+import dto.VehicleTemplate;
 
 @WebServlet(name = "ViewProfileController", urlPatterns = {"/ViewProfileController"})
 public class ViewProfileController extends HttpServlet {
@@ -32,6 +37,7 @@ public class ViewProfileController extends HttpServlet {
             throws ServletException, IOException {
 
         try {
+            String action = request.getParameter("action");
             HttpSession session = request.getSession();
             User loginUser = (User) session.getAttribute("user");
 
@@ -86,6 +92,41 @@ public class ViewProfileController extends HttpServlet {
             // Total Cost
             double totalCost = sessionDAO.getTotalChargingCost(userId);
             session.setAttribute("totalCost", totalCost);
+
+            // Load Vehicle Templates for dropdowns
+            VehicleTemplateDAO templateDAO = new VehicleTemplateDAO();
+            List<String> brandList = templateDAO.getAllBrands();
+            request.setAttribute("brandList", brandList);
+
+            Map<String, List<String>> brandModelMap = new HashMap<>();
+            for (String brand : brandList) {
+                List<String> models = templateDAO.getModelsByBrand(brand);
+                brandModelMap.put(brand, models);
+            }
+            request.setAttribute("brandModelMap", brandModelMap);
+
+            Gson gson = new Gson();
+            String brandModelJson = gson.toJson(brandModelMap);
+            request.setAttribute("brandModelJson", brandModelJson);
+
+            if ("getVehicleTemplate".equals(action)) {
+            String brandName = request.getParameter("brandName");
+            String modelName = request.getParameter("modelName");
+
+            VehicleTemplate template = templateDAO.getTemplateByBrandAndModel(brandName, modelName);
+
+            if (template != null) {
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+
+                response.getWriter().write(gson.toJson(template));
+            } else {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                response.getWriter().write("{\"error\":\"Template not found\"}");
+            }
+            return;
+        }
+
             // Forward to profile page
             request.setAttribute("activePage", "profile");
             request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);

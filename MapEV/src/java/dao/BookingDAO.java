@@ -12,18 +12,48 @@ public class BookingDAO {
     public static final double BOOKING_FEE = 15000.0;
 
     /**
-     * Create booking với kiểm tra giới hạn
+     * âœ… UPDATED: Kiá»ƒm tra user cÃ³ booking ACTIVE khÃ´ng (Ä‘Æ¡n giáº£n hÆ¡n)
+     */
+    public boolean hasActiveBooking(String userId) throws Exception {
+        String sql = "SELECT COUNT(*) as count FROM Bookings "
+                + "WHERE UserId = ? "
+                + "AND Status = 'Active'";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                int count = rs.getInt("count");
+                System.out.println("[DEBUG] User " + userId + " has " + count + " active bookings");
+                return count > 0;
+            }
+            return false;
+        }
+    }
+
+    /**
+     * âœ… UPDATED: Create booking - CHá»ˆ KIá»‚M TRA ACTIVE BOOKING
      */
     public boolean createBooking(String userId, String connectorId, Date startTime, Date endTime) throws Exception {
 
+        // âœ… KIá»‚M TRA 1: Giá»›i háº¡n booking trong ngÃ y
         if (!canUserBookToday(userId)) {
             int limit = getUserDailyBookingLimit(userId);
             int used = getTodayBookingCount(userId);
-            throw new Exception("Bạn đã hết lượt đặt chỗ trong ngày!\n"
-                    + "Giới hạn: " + limit + " lần/ngày\n"
-                    + "Đã sử dụng: " + used + " lần\n\n"
-                    + "Vui lòng thử lại vào ngày mai!");
+            throw new Exception("Báº¡n Ä‘Ã£ háº¿t lÆ°á»£t Ä‘áº·t chá»— trong ngÃ y!\n"
+                    + "Giá»›i háº¡n: " + limit + " láº§n/ngÃ y\n"
+                    + "Ä�Ã£ sá»­ dá»¥ng: " + used + " láº§n\n\n"
+                    + "ðŸ’¡ Tip: Ä�áº¿n Ä‘Ãºng giá»� vÃ  sáº¡c Ä‘á»ƒ Ä‘Æ°á»£c hoÃ n tráº£ lÆ°á»£t booking!");
         }
+
+        // âœ… KIá»‚M TRA 2: Chá»‰ cho phÃ©p 1 booking Active táº¡i má»™t thá»�i Ä‘iá»ƒm
+        if (hasActiveBooking(userId)) {
+            throw new Exception("Báº¡n Ä‘Ã£ cÃ³ booking Ä‘ang chá»� sá»­ dá»¥ng!\n\n"
+                    + "Vui lÃ²ng sá»­ dá»¥ng hoáº·c há»§y booking hiá»‡n táº¡i trÆ°á»›c khi Ä‘áº·t booking má»›i.");
+        }
+
         String insertBookingSql = "INSERT INTO Bookings (UserId, ConnectorId, StartTime, EndTime, Status, BookingFee) "
                 + "VALUES (?, ?, ?, ?, 'Active', ?)";
         String updateConnectorSql = "UPDATE Connectors SET Status = 'Booking' "
@@ -51,7 +81,7 @@ public class BookingDAO {
                 int connectorUpdated = connectorPs.executeUpdate();
                 if (connectorUpdated == 0) {
                     conn.rollback();
-                    throw new Exception("Connector không còn available để booking");
+                    throw new Exception("Connector khÃ´ng cÃ²n available Ä‘á»ƒ booking");
                 }
             }
 
@@ -63,7 +93,7 @@ public class BookingDAO {
                 int walletUpdated = walletPs.executeUpdate();
                 if (walletUpdated == 0) {
                     conn.rollback();
-                    throw new Exception("Không thể trừ phí booking từ ví");
+                    throw new Exception("KhÃ´ng thá»ƒ trá»« phÃ­ booking tá»« vÃ­");
                 }
             }
 
@@ -78,7 +108,7 @@ public class BookingDAO {
                 int bookingCreated = bookingPs.executeUpdate();
                 if (bookingCreated == 0) {
                     conn.rollback();
-                    throw new Exception("Không thể tạo booking");
+                    throw new Exception("KhÃ´ng thá»ƒ táº¡o booking");
                 }
             }
 
@@ -91,16 +121,18 @@ public class BookingDAO {
 
         } catch (SQLException e) {
             e.printStackTrace();
-            throw new Exception("Lỗi database: " + e.getMessage());
+            throw new Exception("Lá»—i database: " + e.getMessage());
         }
     }
 
     /**
-     * Cancel a booking and make connector available again
+     * âœ… UPDATED: Cancel booking - KHÃ”NG hoÃ n tráº£ booking limit
      */
     public boolean cancelBooking(String bookingId, String userId) throws Exception {
-        String updateBookingSql = "UPDATE Bookings SET Status = 'Cancelled' WHERE BookingId = ? AND UserId = ? AND Status = 'Active'";
-        String updateConnectorSql = "UPDATE Connectors SET Status = 'Available' WHERE ConnectorId = (SELECT ConnectorId FROM Bookings WHERE BookingId = ?)";
+        String updateBookingSql = "UPDATE Bookings SET Status = 'Cancelled' "
+                + "WHERE BookingId = ? AND UserId = ? AND Status = 'Active'";
+        String updateConnectorSql = "UPDATE Connectors SET Status = 'Available' "
+                + "WHERE ConnectorId = (SELECT ConnectorId FROM Bookings WHERE BookingId = ?)";
 
         try ( Connection conn = DBUtils.getConnection()) {
             conn.setAutoCommit(false);
@@ -123,11 +155,70 @@ public class BookingDAO {
             }
 
             conn.commit();
+
+            System.out.println("[INFO] âœ— Booking cancelled - NO booking limit refund (policy)");
+
             return true;
 
         } catch (SQLException e) {
             e.printStackTrace();
             throw new Exception("Database error during cancellation: " + e.getMessage());
+        }
+    }
+
+    /**
+     * âœ… HOÃ€N TRáº¢ BOOKING LIMIT khi user Ä‘áº¿n Ä‘Ãºng giá»� vÃ  sáº¡c Logic: Chuyá»ƒn
+     * booking tá»« Active â†’ Confirmed Ä‘á»ƒ khÃ´ng tÃ­nh vÃ o used count
+     */
+    public boolean refundBookingLimitWhenUsed(String bookingId, String userId) throws Exception {
+        // Kiá»ƒm tra booking cÃ³ pháº£i cá»§a user vÃ  Ä‘ang á»Ÿ tráº¡ng thÃ¡i Active khÃ´ng
+        String checkSql = "SELECT Status FROM Bookings WHERE BookingId = ? AND UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(checkSql)) {
+
+            ps.setString(1, bookingId);
+            ps.setString(2, userId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                String status = rs.getString("Status");
+
+                // âœ… Chá»‰ hoÃ n tráº£ khi booking Ä‘ang Active (user Ä‘áº¿n Ä‘Ãºng giá»�)
+                if ("Active".equals(status)) {
+                    System.out.println("[DEBUG] âœ“ User arrived on time! Booking will be marked as Confirmed.");
+                    System.out.println("[DEBUG] This booking will NOT count toward daily limit.");
+                    return true;
+                } else {
+                    System.out.println("[DEBUG] âœ— Booking status is '" + status + "', no refund needed.");
+                    return false;
+                }
+            } else {
+                System.out.println("[ERROR] Booking not found or does not belong to user");
+                return false;
+            }
+        }
+    }
+
+    /**
+     * âœ… Update booking status
+     */
+    public boolean updateBookingStatus(String bookingId, String newStatus) throws Exception {
+        String sql = "UPDATE Bookings SET Status = ? WHERE BookingId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, newStatus);
+            ps.setString(2, bookingId);
+
+            int rowsAffected = ps.executeUpdate();
+
+            if (rowsAffected > 0) {
+                System.out.println("[DEBUG] âœ“ Updated booking " + bookingId + " to status: " + newStatus);
+                return true;
+            } else {
+                System.out.println("[WARN] No booking found with id: " + bookingId);
+                return false;
+            }
         }
     }
 
@@ -175,8 +266,7 @@ public class BookingDAO {
     }
 
     /**
-     * ✅ UPDATED: Get ALL bookings for station (including cancelled, expired,
-     * completed)
+     * âœ… Get ALL bookings for station (including cancelled, expired, completed)
      */
     public List<BookingDTO> getActiveBookingsForStation(String stationId) throws Exception {
         List<BookingDTO> bookings = new ArrayList<>();
@@ -222,12 +312,10 @@ public class BookingDAO {
                 booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
                 booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
 
-                // ✅ User info
+                // User info
                 booking.setUserFullName(rs.getString("FullName"));
                 booking.setUserCCCD(rs.getString("CCCD"));
                 booking.setUserPhone(rs.getString("PhoneNumber"));
-
-                // ✅ Customer info (same as user info for now)
                 booking.setCustomerName(rs.getString("FullName"));
                 booking.setCustomerEmail(rs.getString("Email"));
 
@@ -244,8 +332,8 @@ public class BookingDAO {
      * Check if user has an active booking for a specific connector
      */
     public BookingDTO getUserActiveBookingForConnector(String userId, String connectorId) throws Exception {
-        String sql = "SELECT BookingId, StartTime, EndTime FROM Bookings "
-                + "WHERE UserId = ? AND ConnectorId = ? AND Status = 'Active'";
+        String sql = "SELECT BookingId, StartTime, EndTime, Status FROM Bookings "
+                + "WHERE UserId = ? AND ConnectorId = ? AND Status IN ('Active', 'Confirmed')";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -260,7 +348,7 @@ public class BookingDAO {
                 booking.setConnectorId(connectorId);
                 booking.setStartTime(rs.getTimestamp("StartTime"));
                 booking.setEndTime(rs.getTimestamp("EndTime"));
-                booking.setStatus("Active");
+                booking.setStatus(rs.getString("Status"));
                 return booking;
             }
         }
@@ -332,9 +420,7 @@ public class BookingDAO {
     }
 
     /**
-     * SINGLE VERSION - Get valid booking for connector (within time window)
-     * Status can be 'Active' OR 'Confirmed' (allow re-charging within time
-     * window)
+     * âœ… Get valid booking for connector (within time window)
      */
     public BookingDTO getValidBookingForConnector(String userId, String connectorId) throws Exception {
         String sql
@@ -350,7 +436,7 @@ public class BookingDAO {
                 + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
                 + "WHERE b.UserId = ? "
                 + "  AND b.ConnectorId = ? "
-                + "  AND b.Status IN ('Active', 'Booked', 'Confirmed') "
+                + "  AND b.Status IN ('Active', 'Confirmed') "
                 + "  AND GETDATE() BETWEEN b.StartTime AND b.EndTime "
                 + "ORDER BY b.StartTime DESC";
 
@@ -383,7 +469,7 @@ public class BookingDAO {
                     booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
                     booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
 
-                    System.out.println("[DEBUG] ✓ Valid booking found: " + booking.getBookingId());
+                    System.out.println("[DEBUG] âœ“ Valid booking found: " + booking.getBookingId());
                     System.out.println("[DEBUG] Status: " + booking.getStatus());
                     System.out.println("[DEBUG] Time window: " + booking.getStartTime() + " to " + booking.getEndTime());
                     System.out.println("[DEBUG] ===========================");
@@ -392,41 +478,7 @@ public class BookingDAO {
                 }
             }
 
-            System.out.println("[DEBUG] ✗ No valid booking found");
-
-            String debugSql
-                    = "SELECT TOP 3 "
-                    + "  BookingId, Status, StartTime, EndTime, "
-                    + "  CASE "
-                    + "    WHEN GETDATE() < StartTime THEN 'Too Early' "
-                    + "    WHEN GETDATE() > EndTime THEN 'Expired' "
-                    + "    WHEN Status NOT IN ('Active', 'Booked', 'Confirmed') THEN 'Wrong Status: ' + Status "
-                    + "    ELSE 'Should be valid' "
-                    + "  END AS Reason "
-                    + "FROM Bookings "
-                    + "WHERE UserId = ? AND ConnectorId = ? "
-                    + "ORDER BY CreatedAt DESC";
-
-            try ( PreparedStatement debugPs = conn.prepareStatement(debugSql)) {
-                debugPs.setString(1, userId);
-                debugPs.setString(2, connectorId);
-
-                try ( ResultSet debugRs = debugPs.executeQuery()) {
-                    System.out.println("[DEBUG] Recent bookings for this user+connector:");
-                    int count = 0;
-                    while (debugRs.next()) {
-                        count++;
-                        System.out.println("[DEBUG]   #" + count + ": "
-                                + "BookingId=" + debugRs.getString("BookingId")
-                                + ", Status=" + debugRs.getString("Status")
-                                + ", Reason=" + debugRs.getString("Reason"));
-                    }
-                    if (count == 0) {
-                        System.out.println("[DEBUG]   (No bookings found at all)");
-                    }
-                }
-            }
-
+            System.out.println("[DEBUG] âœ— No valid booking found");
             System.out.println("[DEBUG] ===========================");
         }
 
@@ -461,65 +513,19 @@ public class BookingDAO {
             if (rs.next()) {
                 String bookingUserId = rs.getString("UserId");
                 String bookingId = rs.getString("BookingId");
-                System.out.println("[DEBUG] ✗ Connector actively booked by user: " + bookingUserId);
+                System.out.println("[DEBUG] âœ— Connector actively booked by user: " + bookingUserId);
                 System.out.println("[DEBUG]   BookingId: " + bookingId);
                 return true;
             } else {
-                System.out.println("[DEBUG] ✓ Connector available (no active bookings or booking completed)");
+                System.out.println("[DEBUG] âœ“ Connector available (no active bookings or booking completed)");
                 return false;
             }
         }
     }
 
     /**
-     * ✅ Mark booking as "Confirmed" when user starts charging
+     * âœ… UPDATED: Expire old bookings - KHÃ”NG hoÃ n tráº£ booking limit
      */
-    public boolean markBookingAsUsed(String bookingId, String userId) throws Exception {
-        String sql = "UPDATE Bookings SET Status = 'Confirmed' "
-                + "WHERE BookingId = ? AND UserId = ? AND Status = 'Active'";
-
-        System.out.println("[DEBUG] Marking booking as confirmed: " + bookingId);
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, bookingId);
-            ps.setString(2, userId);
-
-            int updated = ps.executeUpdate();
-
-            if (updated > 0) {
-                System.out.println("[DEBUG] ✓ Booking marked as Confirmed");
-            } else {
-                System.out.println("[DEBUG] ℹ Booking already Confirmed (no update needed)");
-            }
-
-            return true;
-        }
-    }
-
-    /**
-     * ✅ Update booking status
-     */
-    public boolean updateBookingStatus(String bookingId, String newStatus) throws Exception {
-        String sql = "UPDATE Bookings SET Status = ? WHERE BookingId = ?";
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, newStatus);
-            ps.setString(2, bookingId);
-
-            int rowsAffected = ps.executeUpdate();
-
-            if (rowsAffected > 0) {
-                System.out.println("[DEBUG] Updated booking " + bookingId + " to status: " + newStatus);
-                return true;
-            } else {
-                System.out.println("[WARN] No booking found with id: " + bookingId);
-                return false;
-            }
-        }
-    }
-
     public int expireOldBookings() throws Exception {
         String expireBookingsSql = "UPDATE Bookings "
                 + "SET Status = 'Expired' "
@@ -544,7 +550,9 @@ public class BookingDAO {
             // Expire old bookings
             try ( PreparedStatement ps = conn.prepareStatement(expireBookingsSql)) {
                 expiredCount = ps.executeUpdate();
-                System.out.println("[DEBUG] Expired " + expiredCount + " old bookings");
+                if (expiredCount > 0) {
+                    System.out.println("[INFO] âœ— Expired " + expiredCount + " old bookings - NO refund (policy)");
+                }
             }
 
             // Release connectors
@@ -575,8 +583,7 @@ public class BookingDAO {
                 + "INNER JOIN ChargingStations s ON p.StationId = s.StationId "
                 + "WHERE b.UserId = ? AND b.Status = 'Expired' "
                 + "AND b.CreatedAt >= DATEADD(DAY, -7, GETDATE()) "
-                + // Last 7 days only
-                "ORDER BY b.EndTime DESC";
+                + "ORDER BY b.EndTime DESC";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -597,7 +604,7 @@ public class BookingDAO {
                 booking.setConnectorType(rs.getString("ChargingType"));
                 booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
                 booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
-                booking.setBookingFee(BOOKING_FEE); // ✅ Use constant
+                booking.setBookingFee(BOOKING_FEE);
 
                 bookings.add(booking);
             }
@@ -607,13 +614,16 @@ public class BookingDAO {
     }
 
     /**
-     * Đếm số lần booking của user trong ngày hôm nay
+     * âœ… UPDATED: Ä�áº¿m sá»‘ láº§n booking Bá»Š TRá»ª trong ngÃ y (khÃ´ng tÃ­nh
+     * Confirmed/Completed)
      */
     public int getTodayBookingCount(String userId) throws Exception {
         String sql = "SELECT COUNT(*) as bookingCount "
                 + "FROM Bookings "
                 + "WHERE UserId = ? "
-                + "AND CAST(CreatedAt AS DATE) = CAST(GETDATE() AS DATE) ";
+                + "AND CAST(CreatedAt AS DATE) = CAST(GETDATE() AS DATE) "
+                + // âœ… KhÃ´ng tÃ­nh cÃ¡c booking Ä‘Ã£ Confirmed (Ä‘Ã£ Ä‘Æ°á»£c hoÃ n tráº£) hoáº·c Completed
+                "AND Status NOT IN ('Confirmed', 'Completed')";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -622,7 +632,7 @@ public class BookingDAO {
 
             if (rs.next()) {
                 int count = rs.getInt("bookingCount");
-                System.out.println("[DEBUG] User " + userId + " has " + count + " bookings today");
+                System.out.println("[DEBUG] User " + userId + " has " + count + " bookings deducted today (excluding refunded)");
                 return count;
             }
 
@@ -642,12 +652,12 @@ public class BookingDAO {
                 return rs.getInt("DailyBookingLimit");
             }
 
-            return 2; // Default
+            return 3; // Default limit
         }
     }
 
     /**
-     * Lấy số lần booking còn lại trong ngày
+     * âœ… Láº¥y sá»‘ láº§n booking cÃ²n láº¡i trong ngÃ y
      */
     public int getRemainingBookingsToday(String userId) throws Exception {
         int limit = getUserDailyBookingLimit(userId);
@@ -661,10 +671,9 @@ public class BookingDAO {
     }
 
     /**
-     * Kiểm tra xem user còn được phép booking không
+     * âœ… Kiá»ƒm tra xem user cÃ²n Ä‘Æ°á»£c phÃ©p booking khÃ´ng
      */
     public boolean canUserBookToday(String userId) throws Exception {
         return getRemainingBookingsToday(userId) > 0;
     }
-
 }
