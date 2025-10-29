@@ -591,6 +591,7 @@
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
+                    margin-top: 140px;
                 }
 
                 .info-grid {
@@ -625,6 +626,28 @@
                 .filter-tab {
                     font-size: 13px;
                     padding: 6px 14px;
+                }
+                .filter-row {
+                    /* [Source 22] - Xếp chồng các nhóm filter */
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .date-filters {
+                    /* [Source 229] - Xếp chồng bộ lọc ngày */
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .date-range {
+                    /* [Source 42] - Sắp xếp lại cho đẹp */
+                    margin-bottom: 8px;
+                }
+
+                .transaction-table {
+                    /* [Source 51] - Giúp bẻ từ nếu cột quá hẹp */
+                    table-layout: fixed;
+                    word-break: break-word;
                 }
             }
             .transaction-row.has-sessions {
@@ -755,47 +778,6 @@
                 background: #f9fafb;
             }
 
-            /* Responsive */
-            @media (max-width: 1024px) {
-                .main-content {
-                    margin-left: 0;
-                }
-
-                .info-grid {
-                    grid-template-columns: 1fr;
-                }
-            }
-
-            @media (max-width: 768px) {
-                .content-wrapper {
-                    padding: 20px;
-                }
-
-                .page-header {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 16px;
-                }
-
-                .transaction-table {
-                    font-size: 12px;
-                }
-
-                .transaction-table th,
-                .transaction-table td {
-                    padding: 10px 8px;
-                }
-
-                .filter-tabs {
-                    gap: 8px;
-                }
-
-                .filter-tab {
-                    font-size: 13px;
-                    padding: 6px 14px;
-                }
-
-            }
             /* Toast Notification */
             .toast-container {
                 position: fixed;

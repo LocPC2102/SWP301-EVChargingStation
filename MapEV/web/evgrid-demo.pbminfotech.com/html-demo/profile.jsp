@@ -1187,7 +1187,7 @@
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
-                    margin-top: 100px;
+                    margin-top: 140px;
                 }
 
                 .form-grid {

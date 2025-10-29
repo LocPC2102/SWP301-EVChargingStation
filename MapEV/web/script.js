@@ -999,10 +999,29 @@ document.addEventListener('DOMContentLoaded', () => {
         window.history.replaceState({}, document.title, cleanUrl);
     }
     
-    // ========== INITIALIZE PAGE ==========
+    // ========== NEW LOGIC: CHECK FOR ACCEPTED TERMS ==========
+    const termsAcceptedParam = urlParams.get('terms_accepted');
     
-    // Ensure login form is active by default
-    loginForm.classList.add('active');
+    if (termsAcceptedParam === 'true') {
+        // 1. Check the box
+        const termsCheckbox = document.getElementById('terms');
+        if (termsCheckbox) {
+            termsCheckbox.checked = true;
+        }
+        
+        // 2. Switch to the register form
+        switchToRegister();
+        
+        // 3. Clean the URL
+        const cleanUrl = window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+        
+    } else {
+        // ========== INITIALIZE PAGE ==========
+        
+        // Ensure login form is active by default ONLY if terms were not just accepted
+        loginForm.classList.add('active');
+    }
     
     // Add loading animation
     setTimeout(() => {

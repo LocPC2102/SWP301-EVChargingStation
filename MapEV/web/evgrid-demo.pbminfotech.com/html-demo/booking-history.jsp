@@ -345,6 +345,7 @@
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
+                    margin-top: 140px;
                     width: 100%;
                     padding: 0;
                 }
