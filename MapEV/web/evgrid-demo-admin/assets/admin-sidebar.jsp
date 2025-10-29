@@ -73,6 +73,14 @@
 
             <li class="nav-item ${activePage == 'subscription' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/SubscriptionAdminController?action=list">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" 
+                          d="M5 4h14a2 2 0 0 1 2 2v3H3V6a2 2 0 0 1 2-2z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" 
+                          d="M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" 
+                          d="M8 14h8m-8 4h5"/>
+                    </svg>
                     <span>Subscriptions</span>
                 </a>
             </li>

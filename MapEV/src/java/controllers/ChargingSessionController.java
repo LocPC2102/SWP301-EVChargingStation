@@ -2,10 +2,12 @@ package controllers;
 
 import dao.BookingDAO;
 import dao.ChargingSessionDAO;
+import dao.SubscriptionDAO;
 import dao.TransactionDAO;
 import dao.VehicleDAO;
 import dto.BookingDTO;
 import dto.ChargingSessionDTO;
+import dto.SubscriptionDTO;
 import dto.User;
 import dto.Vehicle;
 import java.io.IOException;
@@ -91,12 +93,27 @@ public class ChargingSessionController extends HttpServlet {
         // kiem tra xe co ton tai khong
         VehicleDAO vehicleDAO = new VehicleDAO();
         BookingDAO bookingDAO = new BookingDAO();
+        SubscriptionDAO subscriptionDAO = new dao.SubscriptionDAO();
         HttpSession session = request.getSession();
 
         try {
+            SubscriptionDTO activeSubscription = subscriptionDAO.getActiveSubscriptionByUser(loginUser.getUserId());
+            double freeKWhRemaining = 0;
+
+            if (activeSubscription != null) {
+                double monthlyFreeKWH = activeSubscription.getMonthlyFreeKWH() != null
+                        ? activeSubscription.getMonthlyFreeKWH().doubleValue() : 0;
+                double usedFreeKWH = activeSubscription.getUsedFreeKWH() != null
+                        ? activeSubscription.getUsedFreeKWH().doubleValue() : 0;
+                freeKWhRemaining = Math.max(0, monthlyFreeKWH - usedFreeKWH);
+
+                System.out.println("[DEBUG] Active subscription: " + activeSubscription.getPlanName());
+                System.out.println("[DEBUG] Free kWh remaining: " + freeKWhRemaining);
+            }
+
             // check wallet balance >= 0
-            if (loginUser.getWalletBalance() <= 0) {
-                System.out.println("[WARN] User has insufficient wallet balance to start session.");
+            if (loginUser.getWalletBalance() <= 0 && freeKWhRemaining <= 0) {
+                System.out.println("[WARN] User has insufficient wallet balance and no free kWh to start session.");
                 request.setAttribute("ERROR", "Wallet balance is 0 VND. Please top up before starting a session.");
                 request.getRequestDispatcher("ViewChargingController").forward(request, response);
                 return;
@@ -260,19 +277,21 @@ public class ChargingSessionController extends HttpServlet {
             // Lấy tham số filter từ request
             String startDate = request.getParameter("startDate");
             String endDate = request.getParameter("endDate");
-            
+
             // Lấy page parameter
             String pageParam = request.getParameter("page");
             int page = 1;
             if (pageParam != null) {
                 try {
                     page = Integer.parseInt(pageParam);
-                    if (page < 1) page = 1;
+                    if (page < 1) {
+                        page = 1;
+                    }
                 } catch (NumberFormatException e) {
                     page = 1;
                 }
             }
-            
+
             int pageSize = 10; // 10 sessions mỗi trang
 
             System.out.println("[DEBUG] Date filter - Start: " + startDate + ", End: " + endDate + ", Page: " + page);
@@ -286,16 +305,16 @@ public class ChargingSessionController extends HttpServlet {
                 // Có filter date
                 totalSessions = sessionDAO.getTotalSessionCountByDateRange(loginUser.getUserId(), startDate, endDate);
                 totalPages = (int) Math.ceil((double) totalSessions / pageSize);
-                
+
                 // Đảm bảo page không vượt quá totalPages
                 if (page > totalPages && totalPages > 0) {
                     page = totalPages;
                 }
-                
+
                 allSessions = sessionDAO.getAllSessionsByUserAndDateRange(
-                    loginUser.getUserId(), startDate, endDate, page, pageSize
+                        loginUser.getUserId(), startDate, endDate, page, pageSize
                 );
-                
+
                 request.setAttribute("isFiltered", true);
                 request.setAttribute("startDate", startDate);
                 request.setAttribute("endDate", endDate);
@@ -303,11 +322,11 @@ public class ChargingSessionController extends HttpServlet {
                 // Không có filter
                 totalSessions = sessionDAO.getTotalSessionCount(loginUser.getUserId());
                 totalPages = (int) Math.ceil((double) totalSessions / pageSize);
-                
+
                 if (page > totalPages && totalPages > 0) {
                     page = totalPages;
                 }
-                
+
                 allSessions = sessionDAO.getAllSessionsByUser(loginUser.getUserId(), page, pageSize);
             }
 

@@ -425,7 +425,7 @@
 
 <!-- Header -->
 <div class="subscription-header">
-    <h2><i class="fas fa-crown"></i> Manage Subscription Plans</h2>
+    <h2>Manage Subscription Plans</h2>
     <button class="btn-create" onclick="openCreateModal()">
         <i class="fas fa-plus"></i>
         Create New Plan
@@ -558,7 +558,7 @@
 
                 <div class="form-group">
                     <label for="features">Features</label>
-                    <textarea id="features" name="features" placeholder="Enter features (one per | )&#10;e.g.,&#10;Priority charging access&#10;24/7 customer support&#10;Mobile app access"></textarea>
+                    <textarea id="features" name="features" placeholder="Enter features (one per | )&#10;e.g.,&#10;Priority charging access&#10;24/7 customer support&#10"></textarea>
                     <small>Enter each feature on a new line</small>
                 </div>
             </div>
