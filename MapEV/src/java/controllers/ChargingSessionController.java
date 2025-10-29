@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.List;
 
 @WebServlet(name = "ChargingSessionController", urlPatterns = {"/ChargingSessionController"})
 public class ChargingSessionController extends HttpServlet {
@@ -87,125 +88,84 @@ public class ChargingSessionController extends HttpServlet {
 
         System.out.println("[DEBUG] QR Session - Station: " + stationId + ", Pole: " + poleId + ", Connector: " + connectorId);
 
-        // Validate parameters
-        if (stationId == null || poleId == null || connectorId == null) {
-            request.setAttribute("ERROR", "Invalid QR code. Please scan again.");
-            request.getRequestDispatcher("ViewChargingController").forward(request, response);
-            return;
-        }
-
         // kiem tra xe co ton tai khong
         VehicleDAO vehicleDAO = new VehicleDAO();
-        try {
-            java.util.List<Vehicle> userVehicles = vehicleDAO.getVehiclesByUserId(loginUser.getUserId());
+        BookingDAO bookingDAO = new BookingDAO();
+        HttpSession session = request.getSession();
 
-            if (userVehicles == null || userVehicles.isEmpty()) {
-                System.out.println("[WARN] User has no registered vehicles");
-                HttpSession session = request.getSession();
-                session.setAttribute("ERROR", "You don't have any registered vehicles. Please add a vehicle first to start charging.");
-                session.setAttribute("CLOSE_MODAL", true);
-                response.sendRedirect("ViewChargingController");
+        try {
+            // check wallet balance >= 0
+            if (loginUser.getWalletBalance() <= 0) {
+                System.out.println("[WARN] User has insufficient wallet balance to start session.");
+                request.setAttribute("ERROR", "Wallet balance is 0 VND. Please top up before starting a session.");
+                request.getRequestDispatcher("ViewChargingController").forward(request, response);
                 return;
             }
-        } catch (Exception e) {
-            System.out.println("[ERROR] Error checking user vehicles: " + e.getMessage());
-            e.printStackTrace();
-            HttpSession session = request.getSession();
-            request.setAttribute("ERROR", "System error. Failed to verify your vehicles. Please try again.");
-            session.setAttribute("CLOSE_MODAL", true);
-            response.sendRedirect("ViewChargingController");
-            return;
-        }
 
-        // Kiểm tra sự tồn tại của StationId, PoleId, ConnectorId
-        if (!sessionDAO.isConnectorExist(stationId, poleId, connectorId)) {
-            System.out.println("[WARN] Connector not available.");
-            request.setAttribute("ERROR", "Connector not available, please try again.");
-            request.getRequestDispatcher("ViewChargingController").forward(request, response);
-            return;
-        }
+            // Kiểm tra sự tồn tại của StationId, PoleId, ConnectorId
+            if (!sessionDAO.isConnectorExist(stationId, poleId, connectorId)) {
+                System.out.println("[WARN] Connector not available.");
+                request.setAttribute("ERROR", "Connector not available, please try again.");
+                request.getRequestDispatcher("ViewChargingController").forward(request, response);
+                return;
+            }
 
-        // Kiểm tra xem cổng sạc có đang được sử dụng không
-        if (sessionDAO.isConnectorInUse(connectorId)) {
-            System.out.println("[WARN] Connector is currently in use by another user.");
-            request.setAttribute("ERROR", "Connector in use. Please select another one.");
-            request.getRequestDispatcher("ViewChargingController").forward(request, response);
-            return;
-        }
+            // Kiểm tra xem cổng sạc có đang được sử dụng không
+            if (sessionDAO.isConnectorInUse(connectorId)) {
+                System.out.println("[WARN] Connector is currently in use by another user.");
+                request.setAttribute("ERROR", "Connector in use. Please select another one.");
+                request.getRequestDispatcher("ViewChargingController").forward(request, response);
+                return;
+            }
 
-        // If user chose a different vehicle, make it default first so DAO picks it
-        if (selectedVehicleId != null && !selectedVehicleId.isEmpty()) {
-            try {
+            //check xem user co book tram nay khong
+            bookingDAO.expireOldBookings(); // Auto-expire old bookings first
+            BookingDTO validBooking = bookingDAO.getValidBookingForConnector(loginUser.getUserId(), connectorId);
+            if (validBooking == null) {
+                // Check if the connector is booked by another user
+                if (bookingDAO.isConnectorBookedByOtherUser(connectorId, loginUser.getUserId())) {
+                    System.out.println("[WARN] Connector is actively booked by another user.");
+                    request.setAttribute("ERROR", "This connector is currently reserved by another user. Please choose another connector or wait until it becomes available.");
+                    request.getRequestDispatcher("ViewChargingController").forward(request, response);
+                    return;
+                }
+            }
+
+            // If user chose a different vehicle, make it default first so DAO picks it
+            if (selectedVehicleId != null && !selectedVehicleId.isEmpty()) {
                 Vehicle v = vehicleDAO.getVehicleById(selectedVehicleId);
                 if (v != null && loginUser.getUserId().equals(v.getUserId())) {
                     vehicleDAO.toggleVehicleDefault(loginUser.getUserId(), selectedVehicleId, true);
                     System.out.println("[INFO] Default vehicle switched to: " + selectedVehicleId);
-                } else {
-                    System.out.println("[WARN] Vehicle not found or not owned by user: " + selectedVehicleId);
                 }
-            } catch (Exception ex) {
-                System.out.println("[WARN] Unable to toggle default vehicle: " + ex.getMessage());
             }
-        }
 
-        // check wallet balance >= 0
-        if (loginUser.getWalletBalance() <= 0) {
-            System.out.println("[WARN] User has insufficient wallet balance to start session.");
-            request.setAttribute("ERROR", "Wallet balance is 0 VND. Please top up before starting a session.");
-            request.getRequestDispatcher("ViewChargingController").forward(request, response);
-            return;
-        }
+            // Check connector compatibility BEFORE starting session
+            String compatibilityError = sessionDAO.checkConnectorCompatibility(loginUser.getUserId(), stationId, poleId, connectorId);
+            if (compatibilityError != null) {
+                System.out.println("[WARN] Connector compatibility issue: " + compatibilityError);
+                request.setAttribute("ERROR", compatibilityError);
+                request.getRequestDispatcher("ViewChargingController").forward(request, response);
+                return;
+            }
 
-        try {
+            // Start charging session
             boolean success = sessionDAO.startQRChargingSession(loginUser.getUserId(), stationId, poleId, connectorId);
             System.out.println("[DEBUG] Session start result: " + success);
 
             if (success) {
-                //  SUCCESS - Redirect with success message
-                System.out.println("[INFO] Session started - redirecting to ViewChargingController");
-                HttpSession session = request.getSession();
-//                session.setAttribute("SUCCESS", "Charging session started successfully!");
                 response.sendRedirect("ViewChargingController");
             } else {
-                //  FAILED - Determine specific error
-                handleStartSessionError(request, response, loginUser.getUserId(), connectorId);
+                request.setAttribute("ERROR", "Failed to start charging session. Please try again.");
+                request.getRequestDispatcher("ViewChargingController").forward(request, response);
             }
+
         } catch (Exception e) {
             System.out.println("[ERROR] Exception in startQRSession: " + e.getMessage());
             e.printStackTrace();
             request.setAttribute("ERROR", "System error. Failed to start charging session. Please try again or contact support.");
             request.getRequestDispatcher("ViewChargingController").forward(request, response);
         }
-    }
-
-    private void handleStartSessionError(HttpServletRequest request, HttpServletResponse response, String userId, String connectorId)
-            throws ServletException, IOException {
-
-        BookingDAO bookingDAO = new BookingDAO();
-        String errorMessage = "Failed to start charging session.";
-
-        try {
-            // Check if connector is booked by another user
-            if (bookingDAO.isConnectorBookedByOtherUser(connectorId, userId)) {
-                errorMessage = "This connector is currently reserved by another user. Please choose another connector or wait until it becomes available.";
-            } // Check if user has valid booking
-            else {
-                BookingDTO validBooking = bookingDAO.getValidBookingForConnector(userId, connectorId);
-                if (validBooking == null) {
-                    errorMessage = "You don't have a valid booking for this connector. Please book this connector first from the map page.";
-                } else {
-                    // Check if connector is in use
-//                    System.out.println("error123 " + errorMessage);
-                    errorMessage = "This connector is currently in use or unavailable. Please try another connector.";
-                }
-            }
-        } catch (Exception e) {
-            System.out.println("[ERROR] Error checking booking: " + e.getMessage());
-            errorMessage = "Unable to verify booking status. Please try again.";
-        }
-
-        request.setAttribute("ERROR", errorMessage);
-        request.getRequestDispatcher("ViewChargingController").forward(request, response);
     }
 
     private void handleStopSession(HttpServletRequest request, HttpServletResponse response, User loginUser)
@@ -300,35 +260,75 @@ public class ChargingSessionController extends HttpServlet {
             // Lấy tham số filter từ request
             String startDate = request.getParameter("startDate");
             String endDate = request.getParameter("endDate");
+            
+            // Lấy page parameter
+            String pageParam = request.getParameter("page");
+            int page = 1;
+            if (pageParam != null) {
+                try {
+                    page = Integer.parseInt(pageParam);
+                    if (page < 1) page = 1;
+                } catch (NumberFormatException e) {
+                    page = 1;
+                }
+            }
+            
+            int pageSize = 10; // 10 sessions mỗi trang
 
-            System.out.println("[DEBUG] Date filter - Start: " + startDate + ", End: " + endDate);
+            System.out.println("[DEBUG] Date filter - Start: " + startDate + ", End: " + endDate + ", Page: " + page);
 
-            // Lấy sessions theo filter hoặc tất cả nếu không có filter
-            java.util.List<ChargingSessionDTO> allSessions;
+            // Lấy sessions và total count
+            List<ChargingSessionDTO> allSessions;
+            int totalSessions;
+            int totalPages;
 
             if ((startDate != null && !startDate.isEmpty()) || (endDate != null && !endDate.isEmpty())) {
-                allSessions = sessionDAO.getAllSessionsByUserAndDateRange(loginUser.getUserId(), startDate, endDate);
+                // Có filter date
+                totalSessions = sessionDAO.getTotalSessionCountByDateRange(loginUser.getUserId(), startDate, endDate);
+                totalPages = (int) Math.ceil((double) totalSessions / pageSize);
+                
+                // Đảm bảo page không vượt quá totalPages
+                if (page > totalPages && totalPages > 0) {
+                    page = totalPages;
+                }
+                
+                allSessions = sessionDAO.getAllSessionsByUserAndDateRange(
+                    loginUser.getUserId(), startDate, endDate, page, pageSize
+                );
+                
+                request.setAttribute("isFiltered", true);
+                request.setAttribute("startDate", startDate);
+                request.setAttribute("endDate", endDate);
             } else {
-                allSessions = sessionDAO.getAllSessionsByUser(loginUser.getUserId());
+                // Không có filter
+                totalSessions = sessionDAO.getTotalSessionCount(loginUser.getUserId());
+                totalPages = (int) Math.ceil((double) totalSessions / pageSize);
+                
+                if (page > totalPages && totalPages > 0) {
+                    page = totalPages;
+                }
+                
+                allSessions = sessionDAO.getAllSessionsByUser(loginUser.getUserId(), page, pageSize);
             }
 
-            // Thống kê theo sessions đã filter
+            // Tính thống kê cho trang hiện tại
             double totalEnergyConsumed = 0;
             double totalAmountSpent = 0;
 
             for (ChargingSessionDTO session : allSessions) {
-                // Tính tổng cho tất cả sessions (không chỉ completed)
                 totalEnergyConsumed += session.getEnergyDeliveredKWH();
                 totalAmountSpent += session.getTotalCost();
             }
 
-            // Set attributes để hiển thị
+            // Set attributes
             request.setAttribute("allSessions", allSessions);
-            request.setAttribute("totalSessions", allSessions.size());
+            request.setAttribute("currentPage", page);
+            request.setAttribute("totalPages", totalPages);
+            request.setAttribute("totalSessions", totalSessions);
             request.setAttribute("totalEnergyConsumed", totalEnergyConsumed);
             request.setAttribute("totalAmountSpent", totalAmountSpent);
 
-            System.out.println("[DEBUG] Found " + allSessions.size() + " sessions for user");
+            System.out.println("[DEBUG] Page " + page + "/" + totalPages + " - Found " + allSessions.size() + " sessions");
             System.out.println("[DEBUG] Total energy: " + totalEnergyConsumed + " kWh, Total cost: " + totalAmountSpent);
 
             // Forward đến session-history.jsp

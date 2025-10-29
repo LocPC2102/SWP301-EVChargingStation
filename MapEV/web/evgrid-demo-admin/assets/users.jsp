@@ -105,7 +105,7 @@
         <input type="hidden" name="searchName" id="hiddenSearchName" value="${currentSearchName}">
         <input type="hidden" name="searchEmail" id="hiddenSearchEmail" value="${currentSearchEmail}">
         <input type="hidden" name="searchPhone" id="hiddenSearchPhone" value="${currentSearchPhone}">
-        
+
         <%-- A. NHÓM SEARCH (Gộp Select + Input) --%>
         <div class="search-group-wrapper">
             <%-- A1. Select chọn loại search --%>
@@ -149,13 +149,13 @@
         <div class="filter-actions-wrapper">
             <%-- B1. Filter theo Status (như yêu cầu) --%>
             <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
-                <option value="" ${empty currentStatusFilter ? 'selected' : ''}><fmt:message key="userList.filter.status"/>...</option>
-                <option value="Pending" ${currentStatusFilter == 'Pending' ? 'selected' : ''}><fmt:message key="status.user.PENDING" /></option>
-                <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}><fmt:message key="status.user.ACTIVE" /></option>
-                <option value="Rejected" ${currentStatusFilter == 'Rejected' ? 'selected' : ''}><fmt:message key="status.user.REJECTED" /></option>
-                <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}><fmt:message key="status.user.INACTIVE" /></option>
-                <option value="Banned" ${currentStatusFilter == 'Banned' ? 'selected' : ''}><fmt:message key="status.user.BANNED" /></option>
-            </select>
+                                <option value="" ${empty currentStatusFilter ? 'selected' : ''}><fmt:message key="userList.filter.status"/>...</option>
+                                <option value="Pending" ${currentStatusFilter == 'Pending' ? 'selected' : ''}><fmt:message key="status.user.PENDING" /></option>
+                                <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}><fmt:message key="status.user.ACTIVE" /></option>
+                                <option value="Rejected" ${currentStatusFilter == 'Rejected' ? 'selected' : ''}><fmt:message key="status.user.REJECTED" /></option>
+                                <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}><fmt:message key="status.user.INACTIVE" /></option>
+                                <option value="Banned" ${currentStatusFilter == 'Banned' ? 'selected' : ''}><fmt:message key="status.user.BANNED" /></option>
+                            </select>
 
             <%-- B2. Nút Filter (giống hình) --%>
             <button type="submit" class="btn btn-filter">

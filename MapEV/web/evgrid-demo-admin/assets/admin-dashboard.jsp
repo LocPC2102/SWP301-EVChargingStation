@@ -232,6 +232,63 @@
                 color: #000;
                 font-weight: 500;
             }
+            
+            .reason-section {
+                display: none;
+                margin-top: 16px;
+                padding: 16px;
+                background: #fef3c7;
+                border-left: 4px solid #f59e0b;
+                border-radius: 8px;
+                animation: slideDown 0.3s ease-out;
+            }
+
+            .reason-section.show {
+                display: block;
+            }
+
+            .reason-section label {
+                display: block;
+                font-weight: 600;
+                color: #92400e;
+                margin-bottom: 8px;
+                font-size: 14px;
+            }
+
+            .reason-section textarea {
+                width: 100%;
+                padding: 12px;
+                border: 2px solid #fbbf24;
+                border-radius: 8px;
+                font-size: 14px;
+                resize: vertical;
+                min-height: 100px;
+                box-sizing: border-box;
+            }
+
+            .reason-section textarea:focus {
+                outline: none;
+                border-color: #f59e0b;
+                box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+            }
+
+            .reason-section small {
+                display: block;
+                margin-top: 6px;
+                color: #92400e;
+                font-size: 13px;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    max-height: 0;
+                }
+                to {
+                    opacity: 1;
+                    max-height: 300px;
+                }
+            }
         </style>
     </head>
     <body>
@@ -271,7 +328,7 @@
                         <input type="hidden" name="action" value="updateUser">
                         <input type="hidden" name="userId" value="${detailedUser.userId}" />
                         <input type="hidden" name="oldStatus" value="${detailedUser.status}" />
-    
+
                         <%-- SECTION 1: THÔNG TIN CƠ BẢN --%>
                         <div class="detail-section">
                             <div class="detail-grid">
@@ -286,14 +343,30 @@
 
                                 <label class="detail-label">Status</label>
                                 <div class="detail-value">
-                                    <select name="status">
-                                        <option value="Pending" ${detailedUser.status == 'Pending' ? 'selected' : ''}>Pending</option>
-                                        <option value="Active" ${detailedUser.status == 'Active' ? 'selected' : ''}>Active</option>
-                                        <option value="Rejected" ${detailedUser.status == 'Rejected' ? 'selected' : ''}>Rejected</option>
-                                        <option value="Inactive" ${detailedUser.status == 'Inactive' ? 'selected' : ''}>Inactive</option>
-                                        <option value="Banned" ${detailedUser.status == 'Banned' ? 'selected' : ''}>Banned</option>
-                                    </select>
-                                </div>
+                                    <select name="status" id="userStatusSelect">
+                                    <option value="Pending" ${detailedUser.status == 'Pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="Active" ${detailedUser.status == 'Active' ? 'selected' : ''}>Active</option>
+                                    <option value="Rejected" ${detailedUser.status == 'Rejected' ? 'selected' : ''}>Rejected</option>
+                                    <option value="Inactive" ${detailedUser.status == 'Inactive' ? 'selected' : ''}>Inactive</option>
+                                    <option value="Banned" ${detailedUser.status == 'Banned' ? 'selected' : ''}>Banned</option>
+                                    </select>
+                                </div>
+                            </div>
+                                    
+                            <div id="reasonSection" class="reason-section ${detailedUser.status == 'Rejected' || detailedUser.status == 'Banned' ? 'show' : ''}">
+                                <label for="rejectionReason">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    Reason for ${detailedUser.status == 'Banned' ? 'Banning' : 'Rejection'} <span style="color: #ef4444;">*</span>
+                                </label>
+                                <textarea 
+                                    id="rejectionReason" 
+                                    name="reason" 
+                                    placeholder="Please provide a clear reason that will be sent to the user via email..."
+                                    required>${not empty param.reason ? param.reason : ''}</textarea>
+                                <small>
+                                    <i class="fas fa-info-circle"></i>
+                                    This reason will be included in the notification email sent to the user.
+                                </small>
                             </div>
                         </div>
 
@@ -311,14 +384,14 @@
                                             <label class="detail-label">Mặt trước</label>
                                             <br/>
                                             <c:url var="frontImgUrl" value="/ViewCCCDController">
-                                            <c:param name="userId" value="${detailedUser.userId}" />
-                                            <c:param name="type" value="front" />
+                                                <c:param name="userId" value="${detailedUser.userId}" />
+                                                <c:param name="type" value="front" />
                                             </c:url>
 
-                                             <%-- 2. Dùng biến boolean 'hasCccdFront' từ Controller --%>
+                                                 <%-- 2. Dùng biến boolean 'hasCccdFront' từ Controller --%>
                                             <c:if test="${hasCccdFront}">
-                                            <%-- 3. Trỏ src và onclick vào URL của servlet --%>
-                                            <img src="${frontImgUrl}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${frontImgUrl}', 'CCCD Mặt trước')">
+                                                <%-- 3. Trỏ src và onclick vào URL của servlet --%>
+                                                <img src="${frontImgUrl}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${frontImgUrl}', 'CCCD Mặt trước')">
                                             </c:if>
                                             <c:if test="${not hasCccdFront}"><em>Chưa có ảnh</em></c:if>
                                             </div>
@@ -326,12 +399,12 @@
                                                 <label class="detail-label">Mặt sau</label>
                                                 <br/>
                                             <c:url var="backImgUrl" value="/ViewCCCDController">
-                                            <c:param name="userId" value="${detailedUser.userId}" />
-                                            <c:param name="type" value="back" />
+                                                <c:param name="userId" value="${detailedUser.userId}" />
+                                                <c:param name="type" value="back" />
                                             </c:url>
                                             <c:if test="${hasCccdBack}">
-                                            <%-- 3. Trỏ src và onclick vào URL của servlet --%>
-                                            <img src="${backImgUrl}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${backImgUrl}', 'CCCD Mặt sau')">
+                                                <%-- 3. Trỏ src và onclick vào URL của servlet --%>
+                                                <img src="${backImgUrl}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${backImgUrl}', 'CCCD Mặt sau')">
                                             </c:if>
                                             <c:if test="${not hasCccdBack}"><em>Chưa có ảnh</em></c:if>
                                             </div>
@@ -394,12 +467,12 @@
                         <div class="detail-value">
                             <input type="text" id="detail_fullName_staff" readonly />
                         </div>
-                        
+
                         <label class="detail-label">Email</label>
                         <div class="detail-value">
                             <input type="email" id="detail_email_staff" readonly />
                         </div>
-                        
+
                         <label class="detail-label">Station Name</label>
                         <div class="detail-value">
                             <input type="text" id="detail_stationName_staff" readonly />
@@ -625,6 +698,68 @@
                         } else {
                             document.body.classList.remove('dark-mode');
                             localStorage.setItem('theme', 'light'); // Lưu lựa chọn
+                        }
+                    });
+                }
+            });
+            
+            document.addEventListener('DOMContentLoaded', function() {
+                const statusSelect = document.getElementById('userStatusSelect');
+                const reasonSection = document.getElementById('reasonSection');
+                const reasonTextarea = document.getElementById('rejectionReason');
+                const saveBtn = document.getElementById('saveUserBtn');
+                const form = document.getElementById('userDetailForm');
+
+                if (statusSelect && reasonSection && reasonTextarea) {
+                    // Update reason section visibility when status changes
+                    statusSelect.addEventListener('change', function() {
+                        const selectedStatus = this.value;
+                        const reasonLabel = reasonSection.querySelector('label');
+
+                        if (selectedStatus === 'Rejected' || selectedStatus === 'Banned') {
+                            reasonSection.classList.add('show');
+                            reasonTextarea.required = true;
+
+                            // Update label text
+                            if (selectedStatus === 'Banned') {
+                                reasonLabel.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Reason for Banning <span style="color: #ef4444;">*</span>';
+                                reasonTextarea.placeholder = 'Please provide a clear reason for banning this user (e.g., violation of terms, fraud, etc.)...';
+                            } else {
+                                reasonLabel.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Reason for Rejection <span style="color: #ef4444;">*</span>';
+                                reasonTextarea.placeholder = 'Please provide a clear reason for rejecting this account (e.g., invalid documents, incomplete information, etc.)...';
+                            }
+                        } else {
+                            reasonSection.classList.remove('show');
+                            reasonTextarea.required = false;
+                            reasonTextarea.value = '';
+                        }
+                    });
+
+                    // Validate form before submit
+                    form.addEventListener('submit', function(e) {
+                        const selectedStatus = statusSelect.value;
+
+                        if ((selectedStatus === 'Rejected' || selectedStatus === 'Banned') && 
+                            (!reasonTextarea.value || reasonTextarea.value.trim().length < 10)) {
+
+                            e.preventDefault();
+                            alert('⚠️ Please provide a detailed reason (at least 10 characters) for ' + 
+                                  (selectedStatus === 'Banned' ? 'banning' : 'rejecting') + ' this user.');
+                            reasonTextarea.focus();
+                            return false;
+                        }
+
+                        // Confirm action
+                        if (selectedStatus === 'Rejected' || selectedStatus === 'Banned') {
+                            const action = selectedStatus === 'Banned' ? 'ban' : 'reject';
+                            const confirmMsg = `Are you sure you want to ${action} this user?\n\n` +
+                                             `An email notification will be sent to: ${form.querySelector('input[name="email"]').value}\n\n` +
+                                             `Reason: ${reasonTextarea.value.substring(0, 100)}${reasonTextarea.value.length > 100 ? '...' : ''}`;
+
+                            if (!confirm(confirmMsg)) {
+                                e.preventDefault();
+                                return false;
+                            }
                         }
                     });
                 }

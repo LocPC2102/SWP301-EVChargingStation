@@ -17,9 +17,9 @@ class ToastManager {
         // Create toast element
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
-
+        
         const iconClass = type === 'success' ? 'bx-check-circle' : 'bx-x-circle';
-
+        
         toast.innerHTML = `
             <div class="toast-icon">
                 <i class='bx ${iconClass}'></i>
@@ -54,9 +54,8 @@ class ToastManager {
     }
 
     remove(toast) {
-        if (!toast || !toast.parentElement)
-            return;
-
+        if (!toast || !toast.parentElement) return;
+        
         toast.classList.add('removing');
         setTimeout(() => {
             if (toast.parentElement) {
@@ -98,25 +97,25 @@ const toast = new ToastManager();
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🚀 DOM loaded - Initializing login/register system');
-
+    
     // ========== DOM ELEMENTS ==========
     const loginForm = document.querySelector('.form-box.login');
     const registerForm = document.querySelector('.form-box.register');
     const forgotPasswordForm = document.querySelector('.form-box.forgot-password');
-
+    
     const registerLink = document.querySelector('.register-link');
     const loginLink = document.querySelector('.login-link');
     const forgotPasswordLink = document.querySelector('.forgot-password-link');
     const backToLoginLink = document.querySelector('.back-to-login-link');
-
+    
     const welcomeTitleLogin = document.querySelector('.welcome-title-login');
     const welcomeTitleRegister = document.querySelector('.welcome-title-register');
     const welcomeTitleForgot = document.querySelector('.welcome-title-forgot');
-
+    
     const welcomeDescriptionLogin = document.querySelector('.welcome-description-login');
     const welcomeDescriptionRegister = document.querySelector('.welcome-description-register');
     const welcomeDescriptionForgot = document.querySelector('.welcome-description-forgot');
-
+    
     const loginPasswordToggle = document.getElementById('loginPasswordToggle');
     const registerPasswordToggle = document.getElementById('registerPasswordToggle');
     const confirmPasswordToggle = document.getElementById('confirmPasswordToggle');
@@ -126,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const registerSubmitForm = document.getElementById('registerUserForm');
     const registerSubmitButton = document.getElementById('registerBtn');
     const registerCaptchaNotice = document.getElementById('registerCaptchaNotice');
-
+    
     // Forgot Password Elements
     const forgotPasswordFormElement = document.getElementById('forgotPasswordForm');
     const resetEmailInput = document.getElementById('resetEmail');
@@ -134,7 +133,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const sendCodeBtn = document.getElementById('sendCodeBtn');
     const otpInputs = document.querySelectorAll('.otp-input');
     const resendCodeBtn = document.querySelector('.resend-code');
-
+    
+    // Modal Elements
+    const openTermsLink = document.getElementById('openTermsModal');
+    const openTermsPopup = document.getElementById('openTermsPopup');
+    const termsModal = document.getElementById('termsModal');
+    const closeTermsBtn = document.getElementById('closeTermsModal');
+    const acceptTermsBtn = document.getElementById('acceptTermsBtn');
+    
+    // Back to Login Fixed Button
+    const backToLoginFixed = document.querySelector('.back-to-login-fixed');
+    const backToLoginFixedBtn = document.getElementById('backToLoginFixed');
+    
     // ========== STATE VARIABLES ==========
     let isRegister = false;
     let isForgotPassword = false;
@@ -142,93 +152,108 @@ document.addEventListener('DOMContentLoaded', () => {
     let resendTimer = null;
     let resendSeconds = 60;
     let registerCaptchaVerified = false;
-
+    
     // ========== FORM SWITCHING FUNCTIONS ==========
-
+    
     function switchToRegister() {
         console.log('Switching to Register form');
         isRegister = true;
         isForgotPassword = false;
-
+        
         // Hide login and forgot password forms
         loginForm.classList.remove('active');
         loginForm.classList.add('hide');
         forgotPasswordForm.classList.remove('show');
         forgotPasswordForm.classList.add('hide');
-
+        
         // Show register form
         registerForm.classList.add('show');
-
+        
         // Update welcome overlays
         welcomeTitleLogin.classList.add('hide');
         welcomeTitleRegister.classList.add('show');
         welcomeTitleForgot.classList.remove('show');
-
+        
         welcomeDescriptionLogin.classList.add('hide');
         welcomeDescriptionRegister.classList.add('show');
         welcomeDescriptionForgot.classList.remove('show');
+        
+        // Show back button
+        if (backToLoginFixed) {
+            backToLoginFixed.classList.add('show');
+        }
     }
-
+    
     function switchToLogin() {
         console.log('Switching to Login form');
         isRegister = false;
         isForgotPassword = false;
-
+        
         // Hide register and forgot password forms
         registerForm.classList.remove('show');
         forgotPasswordForm.classList.remove('show');
         forgotPasswordForm.classList.add('hide');
-
+        
         // Show login form
         loginForm.classList.remove('hide');
         loginForm.classList.add('active');
-
+        
         // Update welcome overlays
         welcomeTitleLogin.classList.remove('hide');
         welcomeTitleRegister.classList.remove('show');
         welcomeTitleForgot.classList.remove('show');
-
+        
         welcomeDescriptionLogin.classList.remove('hide');
         welcomeDescriptionRegister.classList.remove('show');
         welcomeDescriptionForgot.classList.remove('show');
-
+        
+        // Hide back button
+        if (backToLoginFixed) {
+            backToLoginFixed.classList.remove('show');
+        }
+        
         // Reset forgot password form if switching back
         if (emailSubmitted) {
             resetForgotPasswordForm();
         }
     }
-
+    
     function switchToForgotPassword() {
         console.log('🔐 Switching to Forgot Password form');
         isForgotPassword = true;
         isRegister = false;
-
+        
         // Hide login and register forms
         loginForm.classList.remove('active');
         loginForm.classList.add('hide');
         registerForm.classList.remove('show');
-
+        
         // Show forgot password form
         forgotPasswordForm.classList.add('show');
         forgotPasswordForm.classList.remove('hide');
-
+        
         // Update welcome overlays
         welcomeTitleLogin.classList.add('hide');
         welcomeTitleRegister.classList.remove('show');
         welcomeTitleForgot.classList.add('show');
-
+        
         welcomeDescriptionLogin.classList.add('hide');
         welcomeDescriptionRegister.classList.remove('show');
         welcomeDescriptionForgot.classList.add('show');
+        
+        // Show back button
+        if (backToLoginFixed) {
+            backToLoginFixed.classList.add('show');
+        }
     }
-
+    
     // ========== PASSWORD TOGGLE FUNCTION ==========
-
+    
     function togglePassword(passwordInput, toggleIcon) {
         console.log('🔄 togglePassword() called');
         console.log('Current type:', passwordInput.type);
         console.log('Icon classes before:', toggleIcon.className);
-
+        
         if (passwordInput.type === 'password') {
             passwordInput.type = 'text';
             toggleIcon.classList.remove('bx-show');
@@ -240,12 +265,12 @@ document.addEventListener('DOMContentLoaded', () => {
             toggleIcon.classList.add('bx-show');
             console.log('🔒 Changed to PASSWORD (hidden)');
         }
-
+        
         console.log('Icon classes after:', toggleIcon.className);
     }
-
+    
     // ========== EVENT LISTENERS FOR NAVIGATION ==========
-
+    
     if (registerLink) {
         registerLink.addEventListener('click', (e) => {
             e.preventDefault();
@@ -253,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
             switchToRegister();
         });
     }
-
+    
     if (loginLink) {
         loginLink.addEventListener('click', (e) => {
             e.preventDefault();
@@ -261,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
             switchToLogin();
         });
     }
-
+    
     if (forgotPasswordLink) {
         forgotPasswordLink.addEventListener('click', (e) => {
             e.preventDefault();
@@ -269,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
             switchToForgotPassword();
         });
     }
-
+    
     if (backToLoginLink) {
         backToLoginLink.addEventListener('click', (e) => {
             e.preventDefault();
@@ -277,9 +302,104 @@ document.addEventListener('DOMContentLoaded', () => {
             switchToLogin();
         });
     }
-
+    
+    // Back to Login Fixed Button
+    if (backToLoginFixedBtn) {
+        backToLoginFixedBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Back to Login fixed button clicked');
+            switchToLogin();
+        });
+    }
+    
+    // ========== TERMS OF USE MODAL LOGIC ==========
+    
+    function openTermsModal() {
+        if (termsModal) {
+            termsModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    
+    function closeTermsModal() {
+        if (termsModal) {
+            termsModal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+    }
+    
+    // Open terms in modal (overlay)
+    if (openTermsLink) {
+        openTermsLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Opening terms modal...');
+            openTermsModal();
+        });
+    }
+    
+    // Open terms in popup window (new window)
+    if (openTermsPopup) {
+        openTermsPopup.addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Opening terms in popup window...');
+            
+            const width = 900;
+            const height = 700;
+            const left = (window.screen.width - width) / 2;
+            const top = (window.screen.height - height) / 2;
+            
+            const popup = window.open(
+                'terms-of-use.jsp',
+                'TermsOfUse',
+                `width=${width},height=${height},left=${left},top=${top},scrollbars=yes,resizable=yes`
+            );
+            
+            if (popup) {
+                popup.focus();
+            } else {
+                toast.error('Popup Blocked', 'Please allow popups for this site');
+            }
+        });
+    }
+    
+    // Listen for messages from popup window
+    window.addEventListener('message', (event) => {
+        if (event.data && event.data.type === 'TERMS_ACCEPTED') {
+            const termsCheckbox = document.getElementById('terms');
+            if (termsCheckbox) {
+                termsCheckbox.checked = true;
+            }
+            toast.success('Terms Accepted', 'You can now proceed with registration');
+        }
+    });
+    
+    if (closeTermsBtn) {
+        closeTermsBtn.addEventListener('click', closeTermsModal);
+    }
+    
+    if (acceptTermsBtn) {
+        acceptTermsBtn.addEventListener('click', () => {
+            // Auto-check the terms checkbox
+            const termsCheckbox = document.getElementById('terms');
+            if (termsCheckbox) {
+                termsCheckbox.checked = true;
+            }
+            closeTermsModal();
+            toast.success('Terms Accepted', 'You can now proceed with registration');
+        });
+    }
+    
+    // Close modal when clicking outside
+    if (termsModal) {
+        termsModal.addEventListener('click', (e) => {
+            if (e.target === termsModal) {
+                closeTermsModal();
+            }
+        });
+    }
+    
     // ========== PASSWORD TOGGLE EVENT LISTENERS ==========
-
+    
     console.log('🔐 Password Toggle Elements:', {
         loginPasswordToggle,
         registerPasswordToggle,
@@ -288,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
         registerPassword,
         confirmPassword
     });
-
+    
     if (loginPasswordToggle && loginPassword) {
         console.log('✅ Login password toggle attached');
         loginPasswordToggle.addEventListener('click', (e) => {
@@ -299,7 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         console.error('❌ Login password toggle NOT found');
     }
-
+    
     if (registerPasswordToggle && registerPassword) {
         console.log('✅ Register password toggle attached');
         registerPasswordToggle.addEventListener('click', (e) => {
@@ -310,7 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         console.error('❌ Register password toggle NOT found');
     }
-
+    
     if (confirmPasswordToggle && confirmPassword) {
         console.log('✅ Confirm password toggle attached');
         confirmPasswordToggle.addEventListener('click', (e) => {
@@ -323,13 +443,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========== FORGOT PASSWORD FORM LOGIC ==========
-
+    
     // Email validation function
     function isValidEmail(email) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return emailRegex.test(email);
     }
-
+    
     if (forgotPasswordFormElement) {
         forgotPasswordFormElement.addEventListener('submit', (e) => {
             const useMockOtp = forgotPasswordFormElement.dataset.mock === 'true';
@@ -337,53 +457,53 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             e.preventDefault();
-
+            
             if (!emailSubmitted) {
                 // Step 1: Send code to email
                 const email = resetEmailInput.value.trim();
-
+                
                 if (!isValidEmail(email)) {
                     toast.error('Invalid Email', 'Please enter a valid email address');
                     return;
                 }
-
+                
                 console.log('📧 Sending reset code to:', email);
-
+                
                 // Show OTP section with animation
                 emailSubmitted = true;
                 otpSection.style.display = 'block';
                 setTimeout(() => {
                     otpSection.classList.add('show');
                 }, 10);
-
+                
                 // Disable email input
                 resetEmailInput.disabled = true;
                 resetEmailInput.style.opacity = '0.6';
-
+                
                 // Change button text
                 sendCodeBtn.textContent = 'Verify & Reset';
-
+                
                 // Focus first OTP input
                 setTimeout(() => {
                     otpInputs[0].focus();
                 }, 300);
-
+                
                 // Start resend timer
                 startResendTimer();
-
+                
                 // Mock: Generate random 6-digit code
                 const mockCode = Math.floor(100000 + Math.random() * 900000);
                 console.log('🔢 Mock OTP Code:', mockCode);
                 toast.success('OTP Sent', `Code sent to ${email}. Mock code: ${mockCode}`);
-
+                
             } else {
                 // Step 2: Verify OTP
                 const otpCode = Array.from(otpInputs).map(input => input.value).join('');
-
+                
                 if (otpCode.length === 6) {
                     console.log('✅ Verifying OTP:', otpCode);
                     toast.success('OTP Verified', 'Password reset successful! Returning to login...');
-
+                    
                     // Reset form and go back to login
                     setTimeout(() => {
                         resetForgotPasswordForm();
@@ -394,57 +514,57 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-
+    
     // ========== OTP INPUT AUTO-FOCUS LOGIC ==========
-
+    
     otpInputs.forEach((input, index) => {
         // Auto-move to next input on digit entry
         input.addEventListener('input', (e) => {
             const value = e.target.value;
-
+            
             // Only allow numbers
             if (!/^\d$/.test(value)) {
                 e.target.value = '';
                 return;
             }
-
+            
             // Move to next input if value is entered
             if (value && index < otpInputs.length - 1) {
                 otpInputs[index + 1].focus();
             }
         });
-
+        
         // Keyboard navigation
         input.addEventListener('keydown', (e) => {
             // Move to previous input on backspace if current is empty
             if (e.key === 'Backspace' && !e.target.value && index > 0) {
                 otpInputs[index - 1].focus();
             }
-
+            
             // Move to next on arrow right
             if (e.key === 'ArrowRight' && index < otpInputs.length - 1) {
                 otpInputs[index + 1].focus();
             }
-
+            
             // Move to previous on arrow left
             if (e.key === 'ArrowLeft' && index > 0) {
                 otpInputs[index - 1].focus();
             }
         });
-
+        
         // Handle paste
         input.addEventListener('paste', (e) => {
             e.preventDefault();
             const pastedData = e.clipboardData.getData('text').slice(0, 6);
             const digits = pastedData.match(/\d/g);
-
+            
             if (digits) {
                 digits.forEach((digit, i) => {
                     if (otpInputs[i]) {
                         otpInputs[i].value = digit;
                     }
                 });
-
+                
                 // Focus the next empty input or last input
                 const nextEmpty = Array.from(otpInputs).findIndex(inp => !inp.value);
                 if (nextEmpty !== -1) {
@@ -455,45 +575,45 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-
+    
     // ========== RESEND CODE FUNCTIONALITY ==========
-
+    
     if (resendCodeBtn) {
         resendCodeBtn.addEventListener('click', () => {
             if (!resendCodeBtn.disabled) {
                 const email = resetEmailInput.value;
                 console.log('🔄 Resending code to:', email);
-
+                
                 // Mock: Generate new random code
                 const mockCode = Math.floor(100000 + Math.random() * 900000);
                 console.log('🔢 New Mock OTP Code:', mockCode);
                 toast.success('Code Resent', `New code sent to ${email}. Mock code: ${mockCode}`);
-
+                
                 // Clear OTP inputs
                 otpInputs.forEach(input => {
                     input.value = '';
                 });
                 otpInputs[0].focus();
-
+                
                 // Restart timer
                 startResendTimer();
             }
         });
     }
-
+    
     function startResendTimer() {
         resendSeconds = 60;
         resendCodeBtn.disabled = true;
         resendCodeBtn.textContent = `Resend Code (${resendSeconds}s)`;
-
+        
         if (resendTimer) {
             clearInterval(resendTimer);
         }
-
+        
         resendTimer = setInterval(() => {
             resendSeconds--;
             resendCodeBtn.textContent = `Resend Code (${resendSeconds}s)`;
-
+            
             if (resendSeconds <= 0) {
                 clearInterval(resendTimer);
                 resendCodeBtn.disabled = false;
@@ -501,70 +621,73 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, 1000);
     }
-
+    
     function resetForgotPasswordForm() {
         emailSubmitted = false;
-
+        
         if (resetEmailInput) {
             resetEmailInput.disabled = false;
             resetEmailInput.style.opacity = '1';
             resetEmailInput.value = '';
         }
-
+        
         if (otpSection) {
             otpSection.classList.remove('show');
             setTimeout(() => {
                 otpSection.style.display = 'none';
             }, 500);
         }
-
+        
         if (sendCodeBtn) {
             sendCodeBtn.textContent = 'Send Reset Code';
         }
-
+        
         otpInputs.forEach(input => {
             input.value = '';
         });
-
+        
         if (resendTimer) {
             clearInterval(resendTimer);
         }
-
+        
         // Go back to login after a delay
         setTimeout(() => {
             switchToLogin();
         }, 1500);
     }
-
+    
     // ========== INPUT FOCUS EFFECTS ==========
-
+    
     document.querySelectorAll('.input-box input').forEach(input => {
-        input.addEventListener('focus', function () {
+        input.addEventListener('focus', function() {
             this.parentElement.classList.add('focused');
         });
-
-        input.addEventListener('blur', function () {
+        
+        input.addEventListener('blur', function() {
             if (this.value === '') {
                 this.parentElement.classList.remove('focused');
             }
         });
-
+        
         // Check if input has value on page load
         if (input.value !== '') {
             input.parentElement.classList.add('focused');
         }
     });
-
+    
     // ========== KEYBOARD NAVIGATION ==========
-
+    
     document.addEventListener('keydown', (e) => {
         // ESC key to close any active state
         if (e.key === 'Escape') {
-            if (isRegister || isForgotPassword) {
+            // Close modal first if open
+            if (termsModal && termsModal.classList.contains('show')) {
+                closeTermsModal();
+            } else if (isRegister || isForgotPassword) {
                 switchToLogin();
             }
         }
-
+        
         // Enter key to submit forms
         if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
             // Special handling for OTP inputs
@@ -584,15 +707,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
-
+    
     // ========== INPUT VALIDATION EFFECTS ==========
-
+    
     document.querySelectorAll('input[required]').forEach(input => {
-        input.addEventListener('invalid', function () {
+        input.addEventListener('invalid', function() {
             this.style.borderBottomColor = '#ef4444';
         });
-
-        input.addEventListener('input', function () {
+        
+        input.addEventListener('input', function() {
             if (this.validity.valid) {
                 this.style.borderBottomColor = '#10b981';
             } else {
@@ -600,13 +723,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-
+    
     // ========== MOBILE RESPONSIVE ==========
-
+    
     if (window.innerWidth <= 768) {
         document.body.style.overflowX = 'hidden';
     }
-
+    
     window.addEventListener('resize', () => {
         if (window.innerWidth <= 768) {
             document.body.style.overflowX = 'hidden';
@@ -754,24 +877,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (contentType.includes('application/json')) {
                     const data = await res.json();
                     if (data.success) {
-                        toast.success('Registration successful!', 'Redirecting to login page...');
+                        toast.success('Registration Successful!', 'Redirecting to login page...');
                         setTimeout(() => switchToLogin(), 1500);
                     } else {
-                        toast.error('Registration failed', data.message || 'Please try again');
+                        toast.error('Registration Failed', data.message || 'Please try again');
                     }
                 } else {
                     const text = await res.text();
-                    if (res.ok && /Registration successful|Đăng ký thành công|success/i.test(text)) {
-                        toast.success('Registration successful!', 'Redirecting to login page...');
+                    if (res.ok && /Registration successful|success/i.test(text)) {
+                        toast.success('Registration Successful!', 'Redirecting to login page...');
                         setTimeout(() => switchToLogin(), 1500);
                     } else {
-                        toast.error('Registration failed', text || 'Please try again');
+                        toast.error('Registration Failed', text || 'Please try again');
                     }
                 }
-
             } catch (err) {
                 console.error('Register submit error:', err);
-                toast.error('System error', 'Please try again later');
+                toast.error('System Error', 'Please try again later');
             } finally {
                 if (registerSubmitButton) {
                     registerSubmitButton.disabled = false;
@@ -789,16 +911,103 @@ document.addEventListener('DOMContentLoaded', () => {
             registerSubmitButton.disabled = true;
         }
     });
-
+    
+    // ========== CHECK URL PARAMETERS FOR ERRORS ==========
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const errorParam = urlParams.get('error');
+    const successParam = urlParams.get('success');
+    
+    // Handle error messages
+    if (errorParam) {
+        let errorTitle = 'Login Failed';
+        let errorMessage = 'Please try again';
+        
+        switch (errorParam) {
+            case 'invalid_credentials':
+            case 'invalid_email_password':
+                errorTitle = 'Invalid Credentials';
+                errorMessage = 'Email or password is incorrect. Please check and try again.';
+                break;
+            case 'user_not_found':
+                errorTitle = 'User Not Found';
+                errorMessage = 'No account found with this email address.';
+                break;
+            case 'account_disabled':
+                errorTitle = 'Account Disabled';
+                errorMessage = 'Your account has been disabled. Please contact support.';
+                break;
+            case 'missing_fields':
+                errorTitle = 'Missing Information';
+                errorMessage = 'Please enter both email and password.';
+                break;
+            case 'session_expired':
+                errorTitle = 'Session Expired';
+                errorMessage = 'Your session has expired. Please login again.';
+                break;
+            case 'captcha_failed':
+                errorTitle = 'Verification Failed';
+                errorMessage = 'Please complete the reCAPTCHA verification.';
+                break;
+            case 'system_error':
+                errorTitle = 'System Error';
+                errorMessage = 'An unexpected error occurred. Please try again later.';
+                break;
+            default:
+                errorTitle = 'Error';
+                errorMessage = errorParam.replace(/_/g, ' ');
+                break;
+        }
+        
+        // Show error toast
+        toast.error(errorTitle, errorMessage);
+        
+        // Clean URL (remove error parameter)
+        const cleanUrl = window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+    }
+    
+    // Handle success messages
+    if (successParam) {
+        let successTitle = 'Success';
+        let successMessage = 'Operation completed successfully';
+        
+        switch (successParam) {
+            case 'logout':
+                successTitle = 'Logged Out';
+                successMessage = 'You have been successfully logged out.';
+                break;
+            case 'registered':
+                successTitle = 'Registration Successful';
+                successMessage = 'Please login with your new account.';
+                switchToLogin();
+                break;
+            case 'password_reset':
+                successTitle = 'Password Reset';
+                successMessage = 'Your password has been reset successfully.';
+                break;
+            default:
+                successMessage = successParam.replace(/_/g, ' ');
+                break;
+        }
+        
+        // Show success toast
+        toast.success(successTitle, successMessage);
+        
+        // Clean URL (remove success parameter)
+        const cleanUrl = window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+    }
+    
     // ========== INITIALIZE PAGE ==========
-
+    
     // Ensure login form is active by default
     loginForm.classList.add('active');
-
+    
     // Add loading animation
     setTimeout(() => {
         document.body.classList.add('loaded');
     }, 100);
-
+    
     console.log('✅ Login/Register system initialized successfully!');
 });
