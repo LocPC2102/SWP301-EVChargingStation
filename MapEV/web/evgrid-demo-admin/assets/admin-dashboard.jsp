@@ -278,6 +278,41 @@
                 color: #92400e;
                 font-size: 13px;
             }
+            
+            .panel-actions button,
+            .panel-actions a {
+                /* --- Kiểu dáng chung --- */
+                padding: 8px 16px;
+                font-size: 14px;
+                font-weight: 500;
+                border-radius: 6px;
+                cursor: pointer;
+                text-decoration: none;
+                border: 1px solid #d1d5db; /* Viền xám nhạt */
+                transition: background-color 0.2s;
+                margin-right: 8px; /* Thêm khoảng cách */
+            }
+
+            /* --- Nút "Save changes" (Chính) --- */
+            .panel-actions button[type="submit"] {
+                background-color: #3b82f6; /* Màu xanh dương */
+                color: white;
+                border-color: #3b82f6;
+            }
+
+            .panel-actions button[type="submit"]:hover {
+                background-color: #2563eb; /* Xanh đậm hơn khi hover */
+            }
+
+            /* --- Nút "Cancel" (Phụ) --- */
+            .panel-actions a {
+                background-color: #ffffff; /* Nền trắng */
+                color: #374151; /* Chữ màu tối */
+            }
+
+            .panel-actions a:hover {
+                background-color: #f9fafb; /* Xám rất nhạt khi hover */
+            }
 
             @keyframes slideDown {
                 from {
@@ -344,7 +379,6 @@
                                 <label class="detail-label">Status</label>
                                 <div class="detail-value">
                                     <select name="status" id="userStatusSelect">
-                                    <option value="Pending" ${detailedUser.status == 'Pending' ? 'selected' : ''}>Pending</option>
                                     <option value="Active" ${detailedUser.status == 'Active' ? 'selected' : ''}>Active</option>
                                     <option value="Rejected" ${detailedUser.status == 'Rejected' ? 'selected' : ''}>Rejected</option>
                                     <option value="Inactive" ${detailedUser.status == 'Inactive' ? 'selected' : ''}>Inactive</option>
@@ -457,10 +491,10 @@
                 <h3>Staff Details</h3>
                 <form id="staffDetailForm" method="post" action="${pageContext.request.contextPath}/StaffController">
                     <input type="hidden" name="staffId" id="detail_staffId" />
-
+                    
                     <%-- THÊM: Input ẩn để gửi StationId --%>
                     <input type="hidden" name="stationId" id="detail_stationId" />
-
+                    <input type="hidden" name="action" value="" />
                     <div class="detail-grid">
 
                         <label class="detail-label">Full name</label>
@@ -475,7 +509,7 @@
 
                         <label class="detail-label">Station Name</label>
                         <div class="detail-value">
-                            <input type="text" id="detail_stationName_staff" readonly />
+                            <input type="text" id="detail_stationName_staff" name="stationName" />
                         </div>
 
                         <label class="detail-label">Cash Today</label>
@@ -614,8 +648,8 @@
             });
             document.querySelector('#staffDetailForm #detail_save_staff').addEventListener('click', () => {
                 const form = document.getElementById('staffDetailForm');
-                form.querySelector('input[name="action"]').value = 'updateStaff';
-                form.submit();
+                form.querySelector('input[name="action"]').value = 'updateStaff'; 
+                form.submit();
             });
 
             // --- CÀI ĐẶT SỰ KIỆN CHO INCIDENT PANEL ---
