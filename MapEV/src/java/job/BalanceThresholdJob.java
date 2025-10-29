@@ -80,8 +80,6 @@ public class BalanceThresholdJob implements ServletContextListener {
                 e.printStackTrace();
             }
         }, 1, 24 * 60, TimeUnit.MINUTES); // Delay 1 phút, chạy lại mỗi 24 giờ
-//        }, 1, 30, TimeUnit.SECONDS); // Delay 1 phút, chạy lại mỗi 24 giờ
-//        }, 1, 5, TimeUnit.MINUTES); // Delay 1 phút, chạy lại mỗi 24 giờ
 
         System.out.println("[INFO] BalanceThresholdJob started - runs every 24 hours");
     }

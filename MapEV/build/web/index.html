@@ -64,166 +64,167 @@
                         </form>
                     </div>  
 
-                  
-                <!--Register Form--> 
-                <div class="form-box register">
-                    <h2>Sign Up</h2>
 
-                    <form id="registerUserForm" action="MainController?action=register" method="post">
-                        <div class="input-box">
-                            <input type="text" name="fullName" required>
-                            <label>Username</label>
-                            <i class='bx bxs-user'></i>
-                        </div>
+                    <!--Register Form--> 
+                    <div class="form-box register">
+                        <h2>Sign Up</h2>
 
-                        <div class="input-box">
-                            <input type="email" name="email" required>
-                            <label>Email</label>
-                            <i class='bx bx-envelope'></i>
-                        </div>
+                        <form id="registerUserForm" action="MainController?action=register" method="post">
+                            <div class="input-box">
+                                <input type="text" name="fullName" required>
+                                <label>Username</label>
+                                <i class='bx bxs-user'></i>
+                                </div>
 
-                        <div class="input-box">
-                            <input type="tel" name="phone" pattern="^(\+84|0)[0-9]{9,10}$" required>
-                            <label>Phone</label>
-                            <i class='bx bx-phone'></i>
-                        </div>
+                                <div class="input-box">
+                                    <input type="email" name="email" required>
+                                    <label>Email</label>
+                                    <i class='bx bx-envelope'></i>
+                                </div>
 
-                        <div class="input-box">
-                            <input type="password" name="password" id="registerPassword" required minlength="6">
-                            <label>Password</label>
-                            <i class='bx bx-show password-toggle' id="registerPasswordToggle"></i>
-                        </div>
+                                <div class="input-box">
+                                    <input type="tel" name="phone" pattern="^(\+84|0)[0-9]{9,10}$" required>
+                                    <label>Phone</label>
+                                    <i class='bx bx-phone'></i>
+                                </div>
 
-                        <div class="input-box">
-                            <input type="password" name="confirmPassword" id="confirmPassword" required>
-                            <label>Confirm Password</label>
-                            <i class='bx bx-show password-toggle' id="confirmPasswordToggle"></i>
-                        </div>
+                                <div class="input-box">
+                                    <input type="password" name="password" id="registerPassword" required minlength="6">
+                                    <label>Password</label>
+                                    <i class='bx bx-show password-toggle' id="registerPasswordToggle"></i>
+                                </div>
 
-                        <div class="terms-checkbox">
-                            <input type="checkbox" class="form-check-input" id="terms" required>
-                            <label class="form-check-label" for="terms">
-                                I agree to the <a href="#" id="openTermsModal">terms of use</a>                  
-                            </label>
-                            <span class="terms-options">
-                                <a href="#" id="openTermsPopup" class="popup-link" title="Open in new window">
-                                    <i class='bx bx-window-open'></i>
-                                </a>
-                            </span>
-                        </div>
+                                <div class="input-box">
+                                    <input type="password" name="confirmPassword" id="confirmPassword" required>
+                                    <label>Confirm Password</label>
+                                    <i class='bx bx-show password-toggle' id="confirmPasswordToggle"></i>
+                                </div>
 
-                        <div class="recaptcha-container">
-                            <div class="g-recaptcha"
-                                 data-sitekey="6LdL794rAAAAAGXTshrUMW9rKQdc_rp62ClnRNfZ"
-                                 data-callback="onRegisterRecaptchaSuccess"
-                                 data-expired-callback="onRegisterRecaptchaExpired"></div>
-                        </div>
+                                <div class="terms-checkbox">
+                                    <input type="checkbox" class="form-check-input" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#" id="openTermsModal">terms of use</a>                  
+                                    </label>
+                                    <span class="terms-options">
+                                        <a href="#" id="openTermsPopup" class="popup-link" title="Open in new window">
+                                            <i class='bx bx-window-open'></i>
+                                        </a>
+                                    </span>
+                                </div>
 
-                        <p class="captcha-notice" id="registerCaptchaNotice">
-                            <i class='bx bx-shield-alt'></i> Please verify reCAPTCHA to continue
-                        </p>
+                                <div class="recaptcha-container">
+                                    <div class="g-recaptcha"
+                                         data-sitekey="6LdL794rAAAAAGXTshrUMW9rKQdc_rp62ClnRNfZ"
+                                         data-callback="onRegisterRecaptchaSuccess"
+                                         data-expired-callback="onRegisterRecaptchaExpired"></div>
+                                </div>
 
-                        <button type="submit" id="registerBtn" class="btn" disabled>Sign Up</button>
+                                <p class="captcha-notice" id="registerCaptchaNotice">
+                                    <i class='bx bx-shield-alt'></i> Please verify reCAPTCHA to continue
+                                </p>
 
-                        <p class="social-text">or sign up with social platforms</p>
+                                <button type="submit" id="registerBtn" class="btn" disabled>Sign Up</button>
 
-                        <div class="social-icons">
-                            <a href="google-login"><i class='bx bxl-google'></i></a>
-                        </div>
+                                <p class="social-text">or sign up with social platforms</p>
 
-                        <div class="switch-form">
-                            <p>Already have an account? 
-                                <button type="button" class="login-link">Login</button>
-                            </p>
-                        </div>
-                    </form>
-                </div>
+                                <div class="social-icons">
+                                    <a href="google-login"><i class='bx bxl-google'></i></a>
+                                </div>
 
-                <!--Forgot Password Form--> 
-                <div class="form-box forgot-password">
-                    <h2>Forgot Password</h2>
+                                <div class="switch-form">
+                                    <p>Already have an account? 
+                                        <button type="button" class="login-link">Login</button>
+                                    </p>
+                                </div>
+                        </form>
+                    </div>
 
-                    <form id="forgotPasswordForm" action="MainController?action=forgotPassword" method="post">
-                        <div class="input-box">
-                            <input type="email" name="email" id="resetEmail" required>
-                            <label>Email Address</label>
-                            <i class='bx bx-envelope'></i>
-                        </div>
+                    <!--Forgot Password Form--> 
+                    <div class="form-box forgot-password">
+                        <h2>Forgot Password</h2>
 
-                        <!--OTP Input - Hidden initially--> 
-                        <div class="otp-section" id="otpSection">
-                            <p class="otp-info">We've sent a 6-digit code to your email</p>
-                            <div class="otp-inputs">
-                                <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
+                        <form id="forgotPasswordForm" action="MainController?action=forgotPassword" method="post">
+                            <div class="input-box">
+                                <input type="email" name="email" id="resetEmail" required>
+                                <label>Email Address</label>
+                                <i class='bx bx-envelope'></i>
                             </div>
-                            <button type="button" class="resend-code">Resend Code</button>
+
+                            <!--OTP Input - Hidden initially--> 
+                            <div class="otp-section" id="otpSection">
+                                <p class="otp-info">We've sent a 6-digit code to your email</p>
+                                <div class="otp-inputs">
+                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
+                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
+                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
+                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
+                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
+                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
+                                </div>
+                                <button type="button" class="resend-code">Resend Code</button>
+                            </div>
+
+                            <button type="submit" class="btn" id="sendCodeBtn">Send Reset Code</button>
+
+                            <div class="switch-form">
+                                <p>Remember your password? 
+                                    <button type="button" class="back-to-login-link">Back to Login</button>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!--Right Side - Image--> 
+                <div class="image-container">
+
+                    <img src="evgrid-demo.pbminfotech.com/html-demo/images/EV charge.jpg" alt="Login background"/>
+                    <!-- Title overlay - Login -->
+                    <div class="welcome-title welcome-title-login">
+                        <div class="welcome-content">
+                            <h2>Welcome Back!</h2>
                         </div>
+                    </div>
 
-                        <button type="submit" class="btn" id="sendCodeBtn">Send Reset Code</button>
-
-                        <div class="switch-form">
-                            <p>Remember your password? 
-                                <button type="button" class="back-to-login-link">Back to Login</button>
-                            </p>
+                    <!--Title overlay - Register--> 
+                    <div class="welcome-title welcome-title-register">
+                        <div class="welcome-content">
+                            <h2>Join Us Today!</h2>
                         </div>
-                    </form>
-                </div>
-            </div>
-
-            <!--Right Side - Image--> 
-            <div class="image-container">
-
-                <img src="evgrid-demo.pbminfotech.com/html-demo/images/EV charge.jpg" alt="Login background"/>
-                <!-- Title overlay - Login -->
-                <div class="welcome-title welcome-title-login">
-                    <div class="welcome-content">
-                        <h2>Welcome Back!</h2>
                     </div>
-                </div>
 
-                <!--Title overlay - Register--> 
-                <div class="welcome-title welcome-title-register">
-                    <div class="welcome-content">
-                        <h2>Join Us Today!</h2>
+                    <!--Title overlay - Forgot Password--> 
+                    <div class="welcome-title welcome-title-forgot">
+                        <div class="welcome-content">
+                            <h2>Recover Access!</h2>
+                        </div>
                     </div>
-                </div>
 
-                <!--Title overlay - Forgot Password--> 
-                <div class="welcome-title welcome-title-forgot">
-                    <div class="welcome-content">
-                        <h2>Recover Access!</h2>
+                    <!--Description overlay - Login--> 
+                    <div class="welcome-description welcome-description-login">
+                        <div class="welcome-content">
+                            <p>Sign in to continue your amazing journey with us</p>
+                        </div>
                     </div>
-                </div>
 
-                <!--Description overlay - Login--> 
-                <div class="welcome-description welcome-description-login">
-                    <div class="welcome-content">
-                        <p>Sign in to continue your amazing journey with us</p>
+                    <!--Description overlay - Register--> 
+                    <div class="welcome-description welcome-description-register">
+                        <div class="welcome-content">
+                            <p>Start your journey with us and unlock amazing features</p>
+                        </div>
                     </div>
-                </div>
 
-                <!--Description overlay - Register--> 
-                <div class="welcome-description welcome-description-register">
-                    <div class="welcome-content">
-                        <p>Start your journey with us and unlock amazing features</p>
-                    </div>
-                </div>
-
-                <!--Description overlay - Forgot Password--> 
-                <div class="welcome-description welcome-description-forgot">
-                    <div class="welcome-content">
-                        <p>Don't worry! We'll help you reset your password securely</p>
+                    <!--Description overlay - Forgot Password--> 
+                    <div class="welcome-description welcome-description-forgot">
+                        <div class="welcome-content">
+                            <p>Don't worry! We'll help you reset your password securely</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    
+
     <!-- Back to Login Button (Fixed Position) -->
     <div class="back-to-login-fixed">
         <button type="button" class="btn-back-fixed" id="backToLoginFixed">
