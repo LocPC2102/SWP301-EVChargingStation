@@ -1116,6 +1116,11 @@
             }
             /* ===== RESPONSIVE ===== */
             @media (max-width: 1024px) {
+                .main-content {
+                    margin-left: 0;
+                    margin-top: 140px;
+                }
+
                 .two-column-layout {
                     grid-template-columns: 1fr;
                     height: auto;
@@ -1152,6 +1157,34 @@
                 .session-percentage {
                     font-size: 20px;
                     min-width: auto;
+                }
+                .dashboard-content {
+                    /*  Chuyển 3 card thống kê thành 1 cột */
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                }
+
+                .modal-body {
+                    /*  Xếp chồng 2 cột trong modal (QR và Chọn xe) */
+                    flex-direction: column;
+                    overflow-y: auto; /* Cho phép cuộn nội dung modal nếu quá cao */
+                }
+
+                .qr-section {
+                    /*  Bỏ viền phải và thêm viền dưới */
+                    border-right: none;
+                    border-bottom: 1px solid #e5e7eb;
+                    padding: 24px; /* Giảm padding một chút */
+                }
+
+                .vehicle-section {
+                    /*  Giảm padding một chút */
+                    padding: 24px;
+                }
+
+                #reader {
+                    /* [cite: 618] Giảm chiều cao camera trên mobile cho hợp lý */
+                    height: 300px !important;
                 }
             }
 
@@ -1681,6 +1714,25 @@
                                 ${sessionScope.stoppedSessionInfo.SOCSummary}
                             </span>
                         </div>
+                        <c:if test="${not empty sessionScope.activeSubscription}">
+                            <c:if test="${sessionScope.activeSubscription.monthlyFreeKWH gt 0}">
+                                <c:set var="monthlyFreeKWH" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />
+                                <c:set var="usedFreeKWH" value="${sessionScope.activeSubscription.usedFreeKWH}" />
+                                <c:set var="remainingKWH" value="${monthlyFreeKWH - usedFreeKWH}" />
+
+                                <c:if test="${remainingKWH ge 0}">
+                                    <div class="summary-row">
+                                        <span class="summary-label">Subscription kWh Used</span>
+                                        <span class="summary-value">
+                                            <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.freeKWhUsed}"
+                                                              type="number" maxFractionDigits="2" groupingUsed="true" /> kWh
+                                            (<fmt:formatNumber value="${remainingKWH}"
+                                                              type="number" maxFractionDigits="2" groupingUsed="true" /> kWh remain)
+                                        </span>
+                                    </div>
+                                </c:if>
+                            </c:if>
+                        </c:if>
                         <div class="summary-row">
                             <span class="summary-label">Total Cost</span>
                             <span class="summary-value">

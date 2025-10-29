@@ -335,7 +335,7 @@ public class UserAdminController extends HttpServlet {
                "    </div>" +
                "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>" +
                "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>" +
-               "      <p style='margin: 5px 0 0 0;'>© 2024 EV Power. All rights reserved.</p>" +
+               "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>" +
                "    </div>" +
                "  </div>" +
                "</body>" +
@@ -375,7 +375,7 @@ public class UserAdminController extends HttpServlet {
                "    </div>" +
                "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>" +
                "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>" +
-               "      <p style='margin: 5px 0 0 0;'>© 2024 EV Power. All rights reserved.</p>" +
+               "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>" +
                "    </div>" +
                "  </div>" +
                "</body>" +
@@ -421,7 +421,7 @@ public class UserAdminController extends HttpServlet {
                "    </div>" +
                "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>" +
                "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>" +
-               "      <p style='margin: 5px 0 0 0;'>© 2024 EV Power. All rights reserved.</p>" +
+               "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>" +
                "    </div>" +
                "  </div>" +
                "</body>" +

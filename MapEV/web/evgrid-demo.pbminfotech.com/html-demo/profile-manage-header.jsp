@@ -382,6 +382,26 @@
         color: #b71c1c; /* Màu icon đỏ đậm */
         font-size: 14px;
     }
+
+    .sidebar-toggle-btn {
+        display: none; /* Ẩn trên desktop */
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        width: 40px;
+        height: 40px;
+        display: flex; /* Dùng flex để căn giữa icon */
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        font-size: 24px;
+        color: #374151;
+        transition: background 0.2s;
+    }
+
+    .sidebar-toggle-btn:hover {
+        background: #e5e7eb;
+    }
     /* Responsive */
     @media (max-width: 1024px) {
         .page-header-top {
@@ -401,6 +421,15 @@
         .find-station-btn {
             padding: 10px 14px;
         }
+        .sidebar-toggle-btn {
+            display: none; /* Hiện nút burger trên mobile */
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sidebar-toggle-btn {
+            display: flex; /* Hiện nút burger trên điện thoại */
+        }
     }
 </style>
 <fmt:setLocale value="vi_VN" />
@@ -409,6 +438,9 @@
     <div class="page-header-left">
         <p class="page-breadcrumb">Pages / ${pageTitle}</p>
         <div class="page-title-wrapper">
+            <button type="button" class="sidebar-toggle-btn" onclick="toggleMobileSidebar()">
+                <i class='bx bx-menu'></i>
+            </button>
             <h1 class="page-title-main">${pageTitle}</h1>
             <c:if test="${sessionScope.user.status == 'Active'}">
                 <span class="verified-badge">
@@ -419,7 +451,7 @@
             <c:if test="${sessionScope.user.status == 'Pending'}">
                 <span class="pending-badge">
                     <i class='bx bx-time-five'></i>
-                    Pending Account
+                    Please update your ID information in your profile to verify your account.
                 </span>
             </c:if>
             <c:if test="${sessionScope.user.status == 'Rejected'}">
@@ -564,6 +596,13 @@
 </div>
 
 <script>
+    function toggleMobileSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        if (sidebar) {
+            // Thêm/xóa class 'active' để kích hoạt CSS [cite: 1825]
+            sidebar.classList.toggle('active');
+        }
+    }
     function toggleUserMenu() {
         const dropdown = document.getElementById('userMenuDropdown');
         dropdown.classList.toggle('show');

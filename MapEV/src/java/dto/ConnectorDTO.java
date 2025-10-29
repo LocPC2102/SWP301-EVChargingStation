@@ -1,8 +1,12 @@
 package dto;
 
+import java.util.Date;
+
 public class ConnectorDTO {
+
     private String connectorId;
     private String poleId;
+    private String poleName;
     private String chargingType;
     private String chargingLevel;
     private double maxPowerKW;
@@ -10,6 +14,9 @@ public class ConnectorDTO {
     private String typeDescription;
     private String position;
     private String status;
+    private Date startTime;          // For charging session
+    private Date bookingStartTime;   // For booking
+    private Date bookingEndTime;
 
     // Default constructor
     public ConnectorDTO() {
@@ -107,4 +114,38 @@ public class ConnectorDTO {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public String getPoleName() {
+        return poleName;
+    }
+
+    public void setPoleName(String poleName) {
+        this.poleName = poleName;
+    }
+    
+    public Date getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(Date startTime) {
+        this.startTime = startTime;
+    }
+
+    public Date getBookingStartTime() {
+        return bookingStartTime;
+    }
+
+    public void setBookingStartTime(Date bookingStartTime) {
+        this.bookingStartTime = bookingStartTime;
+    }
+
+    public Date getBookingEndTime() {
+        return bookingEndTime;
+    }
+
+    public void setBookingEndTime(Date bookingEndTime) {
+        this.bookingEndTime = bookingEndTime;
+    }
+    
+    
 }

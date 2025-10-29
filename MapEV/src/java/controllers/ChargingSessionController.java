@@ -214,6 +214,42 @@ public class ChargingSessionController extends HttpServlet {
 
                 }
 
+                SubscriptionDAO subscriptionDAO = new SubscriptionDAO();
+                SubscriptionDTO activeSubscription = subscriptionDAO.getActiveSubscriptionByUser(loginUser.getUserId());
+                
+                if (activeSubscription != null && activeSubscription.getMonthlyFreeKWH() != null) {
+                    double energyDelivered = updatedSessionInfo.getEnergyDeliveredKWH();
+                    double sessionCost = updatedSessionInfo.getTotalCost();
+
+                    if (sessionCost == 0 && energyDelivered > 0) {
+                        updatedSessionInfo.setFreeKWhUsed(energyDelivered);
+                    } else {
+                        double freeKWhUsed = 0;
+
+                        try {
+                            java.sql.Connection conn = utils.DBUtils.getConnection();
+                            String sql = "SELECT ISNULL(FreeKWhUsed, 0) as FreeKWhUsed FROM ChargingTransactions WHERE SessionId = ?";
+                            java.sql.PreparedStatement ps = conn.prepareStatement(sql);
+                            ps.setString(1, sessionId);
+                            java.sql.ResultSet rs = ps.executeQuery();
+
+                            if (rs.next()) {
+                                freeKWhUsed = rs.getDouble("FreeKWhUsed");
+                            }
+
+                            rs.close();
+                            ps.close();
+                            conn.close();
+                        } catch (Exception e) {
+                            System.out.println("[WARN] Could not get FreeKWhUsed from transaction: - ChargingSessionController.java:248" + e.getMessage());
+                        }
+
+                        updatedSessionInfo.setFreeKWhUsed(freeKWhUsed);
+                    }
+
+                    System.out.println("[DEBUG] Free kWh used in session: - ChargingSessionController.java:254" + updatedSessionInfo.getFreeKWhUsed());
+                }
+                
                 // NEW: Refresh user wallet balance in session
                 try {
                     dao.UserDAO userDAO = new dao.UserDAO();

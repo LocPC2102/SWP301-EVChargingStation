@@ -39,6 +39,9 @@ public class TransactionDTO {
 
     private Double walletBalanceBefore; // nullable
     private List<ChargingSessionDTO> chargingSessions;
+    
+    private Double freeKWhUsed; //Neww them geter seter
+    private String subscriptionPlanName; //Neww them geter seter
 
     public TransactionDTO() {
     }
@@ -67,6 +70,22 @@ public class TransactionDTO {
         this.vehicleBrand = vehicleBrand;
         this.vehicleModel = vehicleModel;
         this.walletBalanceBefore = walletBalanceBefore;
+    }
+
+    public Double getFreeKWhUsed() {
+        return freeKWhUsed;
+    }
+
+    public void setFreeKWhUsed(Double freeKWhUsed) {
+        this.freeKWhUsed = freeKWhUsed;
+    }
+
+    public String getSubscriptionPlanName() {
+        return subscriptionPlanName;
+    }
+
+    public void setSubscriptionPlanName(String subscriptionPlanName) {
+        this.subscriptionPlanName = subscriptionPlanName;
     }
 
     // Getters and Setters
