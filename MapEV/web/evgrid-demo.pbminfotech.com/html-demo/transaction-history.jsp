@@ -1554,6 +1554,7 @@
             }
 
             // Open modal
+            <%--Neww copy paste open modal--%>
             function openModal(button) {
                 document.getElementById("transactionModal").style.display = "block";
                 switchToDetail();

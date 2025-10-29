@@ -1683,20 +1683,24 @@
                                 </c:choose>
                             </span>
                         </div>
+                        <%--Neww--%>
                         <div class="summary-row">
-                            <span class="summary-label">Start Time</span>
+                            <span class="summary-label">Time</span>
                             <span class="summary-value">
-                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}"
-                                                pattern="dd/MM/yyyy HH:mm:ss" />
+                                <c:choose>
+                                    <c:when test="${sessionScope.stoppedSessionInfo.startTime.time eq sessionScope.stoppedSessionInfo.endTime.time}">
+                                        <!-- same day -->
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" pattern="dd/MM/yyyy HH:mm:ss" /> -
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}" pattern="HH:mm:ss" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" pattern="dd/MM/yyyy HH:mm:ss" /> -
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}" pattern="dd/MM/yyyy HH:mm:ss" />
+                                    </c:otherwise>
+                                </c:choose>
                             </span>
                         </div>
-                        <div class="summary-row">
-                            <span class="summary-label">End Time</span>
-                            <span class="summary-value">
-                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}"
-                                                pattern="dd/MM/yyyy HH:mm:ss" />
-                            </span>
-                        </div>
+
                         <div class="summary-row">
                             <span class="summary-label">Duration</span>
                             <span class="summary-value">${sessionScope.stoppedSessionInfo.chargingDuration}</span>
@@ -1707,7 +1711,7 @@
                                 <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.energyDeliveredKWH}"
                                                   type="number" maxFractionDigits="2" /> kWh
                             </span>
-                        </div>
+                        </div> 
                         <div class="summary-row highlight-row">
                             <span class="summary-label">Battery</span>
                             <span class="summary-value battery-level">
@@ -1727,7 +1731,7 @@
                                             <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.freeKWhUsed}"
                                                               type="number" maxFractionDigits="2" groupingUsed="true" /> kWh
                                             (<fmt:formatNumber value="${remainingKWH}"
-                                                              type="number" maxFractionDigits="2" groupingUsed="true" /> kWh remain)
+                                                               type="number" maxFractionDigits="2" groupingUsed="true" /> kWh remain)
                                         </span>
                                     </div>
                                 </c:if>
@@ -1739,7 +1743,7 @@
                                 <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.totalCost}"
                                                   type="number" groupingUsed="true" maxFractionDigits="0"/> ₫
                             </span>
-                        </div>
+                        </div>                      
                     </div>
                 </c:if>
                 <div class="summary-actions">

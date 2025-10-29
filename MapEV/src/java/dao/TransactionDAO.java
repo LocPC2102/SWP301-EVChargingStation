@@ -153,15 +153,15 @@ public class TransactionDAO {
                 + "cs.SessionId, cs.EnergyDeliveredKWH, cs.StartTime AS SessionStartTime, cs.EndTime AS SessionEndTime, "
                 + "v.LicensePlate, v.BrandName AS VehicleBrand, v.ModelName AS VehicleModel, "
                 + "c.ChargingType, cp.PoleName, st.StationName, st.Address AS StationAddress "
-                + "ct.FreeKWhUsed, " // âœ… Neww: Láº¥y tá»« ChargingTransactions
-                + "sp.PlanName AS SubscriptionPlanName " // âœ… Neww: Láº¥y tÃªn gÃ³i subscription        
+                + "ct.FreeKWhUsed, " // ✅ Neww: Lấy từ ChargingTransactions
+                + "sp.PlanName AS SubscriptionPlanName " // ✅ Neww: Lấy tên gói subscription        
                 + "FROM Transactions t "
                 + "LEFT JOIN UserInvoices ui ON t.UserInvoiceId = ui.UserInvoiceId "
                 + "LEFT JOIN Users u ON COALESCE(ui.UserId, t.UserId) = u.UserId "
                 + "LEFT JOIN ChargingSessions cs ON ui.SessionId = cs.SessionId "
-                + "LEFT JOIN ChargingTransactions ct ON cs.SessionId = ct.SessionId " // âœ… Neww
-                + "LEFT JOIN UserSubscriptions us ON ct.SubscriptionId = us.UserSubscriptionId " // âœ… Neww
-                + "LEFT JOIN SubscriptionPlans sp ON us.PlanId = sp.PlanId " // âœ… Neww       
+                + "LEFT JOIN ChargingTransactions ct ON cs.SessionId = ct.SessionId " // ✅ Neww
+                + "LEFT JOIN UserSubscriptions us ON ct.SubscriptionId = us.UserSubscriptionId " // ✅ Neww
+                + "LEFT JOIN SubscriptionPlans sp ON us.PlanId = sp.PlanId " // ✅ Neww       
                 + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
                 + "LEFT JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
                 + "LEFT JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "

@@ -43,16 +43,16 @@ public class ChargingSessionController extends HttpServlet {
         HttpSession session = request.getSession();
         User loginUser = (User) session.getAttribute("user");
 
-        System.out.println("===== [DEBUG] ChargingSessionController START =====");
-        System.out.println("Action: " + action);
+        System.out.println("===== [DEBUG] ChargingSessionController START ===== - ChargingSessionController.java:46");
+        System.out.println("Action: - ChargingSessionController.java:47" + action);
 
         if (loginUser == null) {
-            System.out.println("[DEBUG] User not logged in");
+            System.out.println("[DEBUG] User not logged in - ChargingSessionController.java:50");
             response.sendRedirect("http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp");
             return;
         }
 
-        System.out.println("[DEBUG] Logged-in UserId: " + loginUser.getUserId());
+        System.out.println("[DEBUG] Loggedin UserId: - ChargingSessionController.java:55" + loginUser.getUserId());
 
         if ("startQRSession".equals(action)) {
             handleStartQRSession(request, response, loginUser);
@@ -73,7 +73,7 @@ public class ChargingSessionController extends HttpServlet {
     private void handleDashboard(HttpServletRequest request, HttpServletResponse response, User loginUser)
             throws ServletException, IOException {
 
-        System.out.println("[DEBUG] Redirecting to dashboard for user: " + loginUser.getUserId());
+        System.out.println("[DEBUG] Redirecting to dashboard for user: - ChargingSessionController.java:76" + loginUser.getUserId());
 
         // Forward đến trang dashboard
         request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp")
@@ -88,7 +88,7 @@ public class ChargingSessionController extends HttpServlet {
         String connectorId = request.getParameter("connectorId");
         String selectedVehicleId = request.getParameter("vehicleId");
 
-        System.out.println("[DEBUG] QR Session - Station: " + stationId + ", Pole: " + poleId + ", Connector: " + connectorId);
+        System.out.println("[DEBUG] QR Session  Station: - ChargingSessionController.java:91" + stationId + ", Pole: " + poleId + ", Connector: " + connectorId);
 
         // kiem tra xe co ton tai khong
         VehicleDAO vehicleDAO = new VehicleDAO();
@@ -107,13 +107,13 @@ public class ChargingSessionController extends HttpServlet {
                         ? activeSubscription.getUsedFreeKWH().doubleValue() : 0;
                 freeKWhRemaining = Math.max(0, monthlyFreeKWH - usedFreeKWH);
 
-                System.out.println("[DEBUG] Active subscription: " + activeSubscription.getPlanName());
-                System.out.println("[DEBUG] Free kWh remaining: " + freeKWhRemaining);
+                System.out.println("[DEBUG] Active subscription: - ChargingSessionController.java:110" + activeSubscription.getPlanName());
+                System.out.println("[DEBUG] Free kWh remaining: - ChargingSessionController.java:111" + freeKWhRemaining);
             }
 
             // check wallet balance >= 0
             if (loginUser.getWalletBalance() <= 0 && freeKWhRemaining <= 0) {
-                System.out.println("[WARN] User has insufficient wallet balance and no free kWh to start session.");
+                System.out.println("[WARN] User has insufficient wallet balance and no free kWh to start session. - ChargingSessionController.java:116");
                 request.setAttribute("ERROR", "Wallet balance is 0 VND. Please top up before starting a session.");
                 request.getRequestDispatcher("ViewChargingController").forward(request, response);
                 return;
@@ -121,7 +121,7 @@ public class ChargingSessionController extends HttpServlet {
 
             // Kiểm tra sự tồn tại của StationId, PoleId, ConnectorId
             if (!sessionDAO.isConnectorExist(stationId, poleId, connectorId)) {
-                System.out.println("[WARN] Connector not available.");
+                System.out.println("[WARN] Connector not available. - ChargingSessionController.java:124");
                 request.setAttribute("ERROR", "Connector not available, please try again.");
                 request.getRequestDispatcher("ViewChargingController").forward(request, response);
                 return;
@@ -129,7 +129,7 @@ public class ChargingSessionController extends HttpServlet {
 
             // Kiểm tra xem cổng sạc có đang được sử dụng không
             if (sessionDAO.isConnectorInUse(connectorId)) {
-                System.out.println("[WARN] Connector is currently in use by another user.");
+                System.out.println("[WARN] Connector is currently in use by another user. - ChargingSessionController.java:132");
                 request.setAttribute("ERROR", "Connector in use. Please select another one.");
                 request.getRequestDispatcher("ViewChargingController").forward(request, response);
                 return;
@@ -141,7 +141,7 @@ public class ChargingSessionController extends HttpServlet {
             if (validBooking == null) {
                 // Check if the connector is booked by another user
                 if (bookingDAO.isConnectorBookedByOtherUser(connectorId, loginUser.getUserId())) {
-                    System.out.println("[WARN] Connector is actively booked by another user.");
+                    System.out.println("[WARN] Connector is actively booked by another user. - ChargingSessionController.java:144");
                     request.setAttribute("ERROR", "This connector is currently reserved by another user. Please choose another connector or wait until it becomes available.");
                     request.getRequestDispatcher("ViewChargingController").forward(request, response);
                     return;
@@ -153,14 +153,14 @@ public class ChargingSessionController extends HttpServlet {
                 Vehicle v = vehicleDAO.getVehicleById(selectedVehicleId);
                 if (v != null && loginUser.getUserId().equals(v.getUserId())) {
                     vehicleDAO.toggleVehicleDefault(loginUser.getUserId(), selectedVehicleId, true);
-                    System.out.println("[INFO] Default vehicle switched to: " + selectedVehicleId);
+                    System.out.println("[INFO] Default vehicle switched to: - ChargingSessionController.java:156" + selectedVehicleId);
                 }
             }
 
             // Check connector compatibility BEFORE starting session
             String compatibilityError = sessionDAO.checkConnectorCompatibility(loginUser.getUserId(), stationId, poleId, connectorId);
             if (compatibilityError != null) {
-                System.out.println("[WARN] Connector compatibility issue: " + compatibilityError);
+                System.out.println("[WARN] Connector compatibility issue: - ChargingSessionController.java:163" + compatibilityError);
                 request.setAttribute("ERROR", compatibilityError);
                 request.getRequestDispatcher("ViewChargingController").forward(request, response);
                 return;
@@ -168,7 +168,7 @@ public class ChargingSessionController extends HttpServlet {
 
             // Start charging session
             boolean success = sessionDAO.startQRChargingSession(loginUser.getUserId(), stationId, poleId, connectorId);
-            System.out.println("[DEBUG] Session start result: " + success);
+            System.out.println("[DEBUG] Session start result: - ChargingSessionController.java:171" + success);
 
             if (success) {
                 response.sendRedirect("ViewChargingController");
@@ -178,18 +178,18 @@ public class ChargingSessionController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Exception in startQRSession: " + e.getMessage());
+            System.out.println("[ERROR] Exception in startQRSession: - ChargingSessionController.java:181" + e.getMessage());
             e.printStackTrace();
             request.setAttribute("ERROR", "System error. Failed to start charging session. Please try again or contact support.");
             request.getRequestDispatcher("ViewChargingController").forward(request, response);
         }
     }
-
+    //Neww sua stop 
     private void handleStopSession(HttpServletRequest request, HttpServletResponse response, User loginUser)
             throws IOException, ServletException {
 
         String sessionId = request.getParameter("sessionId");
-        System.out.println("[DEBUG] Stopping sessionId: " + sessionId);
+        System.out.println("[DEBUG] Stopping sessionId: - ChargingSessionController.java:192" + sessionId);
 
         if (sessionId == null || sessionId.isEmpty()) {
             HttpSession session = request.getSession();
@@ -200,53 +200,57 @@ public class ChargingSessionController extends HttpServlet {
 
         try {
             boolean success = sessionDAO.stopChargingSession(sessionId);
-            System.out.println("[DEBUG] Stop session result: " + success);
+            System.out.println("[DEBUG] Stop session result: - ChargingSessionController.java:203" + success);
 
             if (success) {
                 // Get updated session info after stopping
                 ChargingSessionDTO updatedSessionInfo = sessionDAO.getSessionByIdAfterStop(sessionId);
 
                 if (updatedSessionInfo != null) {
-                    System.out.println("[DEBUG] SOC Summary: " + updatedSessionInfo.getSOCSummary());
-                    System.out.println("[DEBUG] Energy Delivered: " + updatedSessionInfo.getEnergyDeliveredKWH() + " kWh");
-                    System.out.println("[DEBUG] Battery Capacity: " + updatedSessionInfo.getBatteryCapacityKWH() + " kWh");
-                    System.out.println("[DEBUG] Total Cost: " + updatedSessionInfo.getTotalCost() + " VND");
+                    System.out.println("[DEBUG] SOC Summary: - ChargingSessionController.java:210" + updatedSessionInfo.getSOCSummary());
+                    System.out.println("[DEBUG] Energy Delivered: - ChargingSessionController.java:211" + updatedSessionInfo.getEnergyDeliveredKWH() + " kWh");
+                    System.out.println("[DEBUG] Battery Capacity: - ChargingSessionController.java:212" + updatedSessionInfo.getBatteryCapacityKWH() + " kWh");
+                    System.out.println("[DEBUG] Total Cost: - ChargingSessionController.java:213" + updatedSessionInfo.getTotalCost() + " VND");
 
                 }
-
+                //Neww
                 SubscriptionDAO subscriptionDAO = new SubscriptionDAO();
                 SubscriptionDTO activeSubscription = subscriptionDAO.getActiveSubscriptionByUser(loginUser.getUserId());
-                
+
                 if (activeSubscription != null && activeSubscription.getMonthlyFreeKWH() != null) {
                     double energyDelivered = updatedSessionInfo.getEnergyDeliveredKWH();
                     double sessionCost = updatedSessionInfo.getTotalCost();
-
+                    
+                    // Nếu cost = 0 mà có energy delivered -> đã dùng free kWh
                     if (sessionCost == 0 && energyDelivered > 0) {
                         updatedSessionInfo.setFreeKWhUsed(energyDelivered);
                     } else {
+                        // Tính free kWh used từ session cost và pricing
+                        // (Nếu cần logic phức tạp hơn, có thể query từ ChargingTransactions)
                         double freeKWhUsed = 0;
-
+                        
+                        // Query transaction để lấy FreeKWhUsed
                         try {
                             java.sql.Connection conn = utils.DBUtils.getConnection();
                             String sql = "SELECT ISNULL(FreeKWhUsed, 0) as FreeKWhUsed FROM ChargingTransactions WHERE SessionId = ?";
                             java.sql.PreparedStatement ps = conn.prepareStatement(sql);
                             ps.setString(1, sessionId);
                             java.sql.ResultSet rs = ps.executeQuery();
-
+              
                             if (rs.next()) {
                                 freeKWhUsed = rs.getDouble("FreeKWhUsed");
                             }
-
+                            
                             rs.close();
                             ps.close();
                             conn.close();
                         } catch (Exception e) {
                             System.out.println("[WARN] Could not get FreeKWhUsed from transaction: - ChargingSessionController.java:248" + e.getMessage());
                         }
-
+                        
                         updatedSessionInfo.setFreeKWhUsed(freeKWhUsed);
                     }
-
+                    
                     System.out.println("[DEBUG] Free kWh used in session: - ChargingSessionController.java:254" + updatedSessionInfo.getFreeKWhUsed());
                 }
                 
@@ -257,10 +261,10 @@ public class ChargingSessionController extends HttpServlet {
                     if (refreshedUser != null) {
                         HttpSession session = request.getSession();
                         session.setAttribute("user", refreshedUser);
-                        System.out.println("[DEBUG] User wallet balance refreshed: " + refreshedUser.getWalletBalance());
+                        System.out.println("[DEBUG] User wallet balance refreshed: - ChargingSessionController.java:264" + refreshedUser.getWalletBalance());
                     }
                 } catch (Exception e) {
-                    System.out.println("[WARN] Failed to refresh user wallet balance: " + e.getMessage());
+                    System.out.println("[WARN] Failed to refresh user wallet balance: - ChargingSessionController.java:267" + e.getMessage());
                 }
 
                 HttpSession session = request.getSession();
@@ -274,30 +278,30 @@ public class ChargingSessionController extends HttpServlet {
             } else {
                 HttpSession session = request.getSession();
                 // FAILED - Session may already be stopped
-                System.out.println("[WARN] Session stop failed - checking if already stopped");
+                System.out.println("[WARN] Session stop failed  checking if already stopped - ChargingSessionController.java:281");
 
                 // Check if session exists and is already completed
                 ChargingSessionDTO existingSession = sessionDAO.getSessionByIdAfterStop(sessionId);
 
                 if (existingSession != null && "Completed".equals(existingSession.getStatus())) {
                     // Session already stopped - redirect to dashboard gracefully
-                    System.out.println("[INFO] Session already stopped, redirecting to dashboard");
+                    System.out.println("[INFO] Session already stopped, redirecting to dashboard - ChargingSessionController.java:288");
                     session.setAttribute("INFO", "This charging session has already ended.");
                     response.sendRedirect("ViewChargingController");
                 } else if (existingSession != null && "Active".equals(existingSession.getStatus())) {
                     // Session vẫn active - có thể do insufficient balance
-                    System.out.println("[WARN] Cannot stop - possibly insufficient balance");
+                    System.out.println("[WARN] Cannot stop  possibly insufficient balance - ChargingSessionController.java:293");
                     session.setAttribute("ERROR", "Unable to complete payment. Please check your wallet balance and try again.");
                     response.sendRedirect("ViewChargingController");
                 } else {
                     // Unknown error
-                    System.out.println("[ERROR] Unknown error stopping session");
+                    System.out.println("[ERROR] Unknown error stopping session - ChargingSessionController.java:298");
                     session.setAttribute("ERROR", "Unable to stop charging. Please contact support.");
                     response.sendRedirect("ViewChargingController");
                 }
             }
         } catch (Exception e) {
-            System.out.println("[ERROR] Exception in stopSession: " + e.getMessage());
+            System.out.println("[ERROR] Exception in stopSession: - ChargingSessionController.java:304" + e.getMessage());
             e.printStackTrace();
             request.setAttribute("ERROR", "System error. Failed to stop charging session. Please try again.");
             request.getRequestDispatcher("ViewChargingController").forward(request, response);
@@ -308,7 +312,7 @@ public class ChargingSessionController extends HttpServlet {
             throws ServletException, IOException {
 
         try {
-            System.out.println("[DEBUG] Getting session history for user: " + loginUser.getUserId());
+            System.out.println("[DEBUG] Getting session history for user: - ChargingSessionController.java:315" + loginUser.getUserId());
 
             // Lấy tham số filter từ request
             String startDate = request.getParameter("startDate");
@@ -330,7 +334,7 @@ public class ChargingSessionController extends HttpServlet {
 
             int pageSize = 10; // 10 sessions mỗi trang
 
-            System.out.println("[DEBUG] Date filter - Start: " + startDate + ", End: " + endDate + ", Page: " + page);
+            System.out.println("[DEBUG] Date filter  Start: - ChargingSessionController.java:337" + startDate + ", End: " + endDate + ", Page: " + page);
 
             // Lấy sessions và total count
             List<ChargingSessionDTO> allSessions;
@@ -383,14 +387,14 @@ public class ChargingSessionController extends HttpServlet {
             request.setAttribute("totalEnergyConsumed", totalEnergyConsumed);
             request.setAttribute("totalAmountSpent", totalAmountSpent);
 
-            System.out.println("[DEBUG] Page " + page + "/" + totalPages + " - Found " + allSessions.size() + " sessions");
-            System.out.println("[DEBUG] Total energy: " + totalEnergyConsumed + " kWh, Total cost: " + totalAmountSpent);
+            System.out.println("[DEBUG] Page - ChargingSessionController.java:390" + page + "/" + totalPages + " - Found " + allSessions.size() + " sessions");
+            System.out.println("[DEBUG] Total energy: - ChargingSessionController.java:391" + totalEnergyConsumed + " kWh, Total cost: " + totalAmountSpent);
 
             // Forward đến session-history.jsp
             request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/session-history.jsp").forward(request, response);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error getting session history: " + e.getMessage());
+            System.out.println("[ERROR] Error getting session history: - ChargingSessionController.java:397" + e.getMessage());
             e.printStackTrace();
             request.setAttribute("ERROR", "System error. Cannot load charging history. Please try again later.");
             request.getRequestDispatcher("ViewChargingController").forward(request, response);
