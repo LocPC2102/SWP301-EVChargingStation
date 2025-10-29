@@ -1,8 +1,12 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!doctype html>
 <html class="no-js" lang="en">
 
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:27 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:27 GMT -->
 
     <head>
         <meta charset="utf-8">
@@ -71,6 +75,27 @@
 
             .pbmit-avatar-trigger.active i {
                 transform: rotate(180deg);
+            }
+            
+            .pbmit-avatar-trigger img {
+                width: 50px !important; /* Tăng kích thước chiều rộng */
+                height: 50px !important; /* Tăng kích thước chiều cao */
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                box-shadow:
+                    0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
+                    inset 0 0 8px rgba(255, 255, 255, 0.3); /* Hiệu ứng viền bên trong */
+                transition: all 0.3s ease;
+                cursor: pointer; /* Thêm con trỏ khi hover */
+                margin-right: 15px;
+            }
+
+            .pbmit-avatar-trigger img:hover {
+                transform: scale(1.05); /* Hiệu ứng phóng to nhẹ khi hover */
+                box-shadow:
+                    0 0 12px rgba(255, 255, 255, 0.7), /* Tăng ánh sáng bên ngoài khi hover */
+                    inset 0 0 12px rgba(255, 255, 255, 0.5); /* Tăng hiệu ứng viền bên trong khi hover */
             }
 
             .pbmit-dropdown-menu {
@@ -222,123 +247,214 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
-                                                            <li><a href="faq.html">Faq</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
+                                                            <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="services.html">Services</a>
+                                                        <a href="services.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.html">Services</a></li>
-                                                            <li><a href="service-details.html">Service Detail</a></li>
+                                                            <li><a href="services.jsp">Services</a></li>
+                                                            <li><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                         <ul>
                                                             <li class="">
-                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                             </li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
                                                             <li class="dropdown">
                                                                 <a href="#">Vietnam blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                         </ul>
                                                     </li>
-                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
                                     </nav>
                                 </div>
                                 <div class="pbmit-right-box d-flex align-items-center">
-                                    <div class="pbmit-right-box d-flex align-items-center">
+                                    <!-- Check if user is logged in -->
+                                    <% if (session.getAttribute("user") != null) { %>
+                                    <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
-                                            <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
-                                                <i class="pbmit-base-icon-arrow-down"></i>
-                                            </a>
+                                            <div class="pbmit-avatar-trigger" title="User Menu">
+                                                <!-- Hiển thị avatar với logic đồng bộ -->
+                                                <c:choose>
+                                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                        <c:choose>
+                                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                <img src="${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                        <!-- Fallback icon nếu ảnh không load được -->
+                                                        <div style="display: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px; color: white;"></i>
+                                                        </div>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <!-- Default avatar icon nếu chưa có ảnh -->
+                                                        <div style="width: 50px; height: 50px; border-radius: 50%;
+                                                             background: linear-gradient(135deg, #10b981, #059669);
+                                                             display: flex; align-items: center; justify-content: center;
+                                                             border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                                                             box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
+                                                             inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
+                                                             margin-right: 15px;
+                                                             cursor: pointer;">
+                                                            <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                            <circle cx="12" cy="7" r="4"/>
+                                                            </svg>
+                                                        </div>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                                <!--<i class="pbmit-base-icon-arrow-down"></i>-->
+                                            </div>
                                         </div>
                                         <div class="pbmit-dropdown-menu">
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <!-- Avatar trong dropdown cũng đồng bộ -->
+                                                        <c:choose>
+                                                            <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                                <c:choose>
+                                                                    <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                        <img src="${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:when>
+                                                                    <c:otherwise>
+                                                                        <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:otherwise>
+                                                                </c:choose>
+                                                                <!-- Fallback icon -->
+                                                                <div style="display: none; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i>
+                                                                </div>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <div style="width: 40px; height: 40px; border-radius: 50%;
+                                                                     background: linear-gradient(135deg, #10b981, #059669);
+                                                                     display: flex; align-items: center; justify-content: center;">
+                                                                    <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                                    <circle cx="12" cy="7" r="4"/>
+                                                                    </svg>
+                                                                </div>
+                                                            </c:otherwise>
+                                                        </c:choose>
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">Minh béo</h4>
-                                                        <p class="pbmit-user-email">user@example.com</p>
+                                                        <h4 class="pbmit-user-name">
+                                                            <c:choose>
+                                                                <c:when test="${not empty sessionScope.user.fullName}">
+                                                                    ${sessionScope.user.fullName}
+                                                                </c:when>
+                                                                <c:otherwise>
+                                                                    User
+                                                                </c:otherwise>
+                                                            </c:choose>
+                                                        </h4>
+                                                        <p class="pbmit-user-email">${sessionScope.user.email}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
-                                                </a>
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
-                                                    <i class="pbmit-base-icon-settings"></i>
-                                                    <span>Settings</span>
                                                 </a>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
-                                                <a href="#" class="pbmit-dropdown-item pbmit-logout">
-                                                    <i class="pbmit-base-icon-logout"></i>
-                                                    <span>Logout</span>
-                                                </a>
+                                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                                    <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
+                                                        <i class="pbmit-base-icon-logout"></i>
+                                                        <span>Logout</span>
+                                                    </button>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>
+                                    <% } else { %>
+                                    <!-- Not logged in - Show Sign In button -->
+                                    <div class="pbmit-sign-in-btn">
+                                        <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/index.html">
+                                            <span class="pbmit-button-text">
+                                                <i class="pbmit-base-icon-user-3"></i> Sign In
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <% } %>
+
                                     <div class="pbmit-header-search-btn">
                                         <a href="#" title="Search">
                                             <i class="pbmit-base-icon-search-1"></i>
                                         </a>
                                     </div>
                                     <div class="pbmit-button-box-second">
-                                        <a class="pbmit-btn " href="#">
-                                            <span class="pbmit-button-text">Find Station</span>	
+                                        <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp">
+                                            <span class="pbmit-button-text">Find Station</span>
                                             <span class="pbmit-button-icon-wrapper">
                                                 <span class="pbmit-button-icon">
-                                                    <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
                                                 </span>
                                             </span>
                                         </a>
                                         <div class="pbmit-sticky-corner  pbmit-top-right-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill=""
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 16 16 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                         <div class="pbmit-sticky-corner pbmit-bottom-left-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -358,19 +474,19 @@
                             <div class="pbmit-breadcrumb">
                                 <div class="pbmit-breadcrumb-inner">
                                     <span>
-                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/index-2.html" class="home"><span>Evgrid</span></a>
+                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp" class="home"><span>Evgrid</span></a>
                                     </span>
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
                                     <span>
-                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.html" class="home"><span>Portfolio</span></a>
+                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp" class="home"><span>Portfolio</span></a>
                                     </span>
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
                                     <span>
-                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.html" class="home"><span>EV Charging station</span></a>
+                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp" class="home"><span>EV Charging station</span></a>
                                     </span>
                                 </div>
                             </div>
@@ -609,7 +725,7 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
+                fetch('footer.jsp?v=' + new Date().getTime()) 
                     .then(response => response.text())
                     .then(data => {
                         document.querySelector('.site-footer').innerHTML = data;
@@ -764,24 +880,24 @@
                                     switch (itemText) {
                                         case 'Xem thông tin tài khoản':
                                             console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
+                                            // window.location.href = 'account-info.jsp';
                                             break;
                                         case 'Hồ sơ driver':
                                             console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
+                                            // window.location.href = 'driver-profile.jsp';
                                             break;
                                         case 'Cài đặt':
                                             console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
+                                            // window.location.href = 'settings.jsp';
                                             break;
                                         case 'Trợ giúp':
                                             console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
+                                            // window.location.href = 'help.jsp';
                                             break;
                                         case 'Đăng xuất':
                                             console.log('Logout user');
                                             // Add logout logic here
-                                            // window.location.href = 'logout.html';
+                                            // window.location.href = 'logout.jsp';
                                             break;
                                     }
 
@@ -795,6 +911,6 @@
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:27 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:27 GMT -->
 
 </html>

@@ -1,4 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -6,6 +9,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>EV Charging Map - Dropdown Under Search</title>
         <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
         <style>
             :root {
                 --bs-green: #198754; /* primary color requested */
@@ -293,7 +297,17 @@
                 background: #146c43;
                 transform: scale(1.02);
             }
+            .book-btn.disabled {
+                background: #e5e7eb; /* Màu xám nhạt */
+                color: #9ca3af; /* Màu chữ xám */
+                cursor: not-allowed; /* Con trỏ hiển thị không khả dụng */
+                box-shadow: none; /* Loại bỏ hiệu ứng shadow */
+            }
 
+            .book-btn.disabled:hover {
+                transform: none; /* Không có hiệu ứng hover */
+                box-shadow: none;
+            }
             .cancel-btn {
                 background: #dc3545;
                 color: #fff;
@@ -317,7 +331,7 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: rgba(0,0,0,0.6);
+                background: rgba(0,0,0,0.2);
                 display: none;
                 align-items: center;
                 justify-content: center;
@@ -659,9 +673,158 @@
                     left: 8px;
                 }
             }
+            .toast-container {
+                position: fixed;
+                bottom: 24px;
+                left: 24px;
+                z-index: 99999; /* Đảm bảo toast luôn nằm trên modal */
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                pointer-events: none;
+            }
+
+            .toast {
+                pointer-events: auto;
+                background: rgba(255, 255, 255, 0.9); /* Giữ màu trắng rõ ràng hơn */
+                backdrop-filter: blur(10px); /* Làm mờ nền phía sau */
+                border-radius: 12px;
+                padding: 16px 20px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 320px;
+                max-width: 400px;
+                animation: slideIn 0.3s ease-out;
+                border-left: 4px solid #10b981;
+                z-index: 99999; /* Đảm bảo toast luôn nằm trên modal */
+            }
+
+            .toast.toast-error {
+                border-left-color: #ef4444;
+            }
+
+            .toast.toast-hiding {
+                animation: slideOut 0.3s ease-in forwards;
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+
+            .toast-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .toast-icon.error {
+                background: linear-gradient(135deg, #fee2e2, #fecaca);
+            }
+
+            .toast-icon svg {
+                width: 20px;
+                height: 20px;
+                color: #059669;
+            }
+
+            .toast-icon.error svg {
+                color: #dc2626;
+            }
+
+            .toast-content {
+                flex: 1;
+            }
+
+            .toast-title {
+                font-size: 15px;
+                font-weight: 600;
+                color: #1f2937;
+                margin: 0 0 4px 0;
+            }
+
+            .toast-message {
+                font-size: 13px;
+                color: black;
+                margin: 0;
+            }
+
+            .toast-close {
+                width: 28px;
+                height: 28px;
+                border: none;
+                background: #f3f4f6;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+            }
+
+            .toast-close:hover {
+                background: #e5e7eb;
+            }
+
+            .toast-close svg {
+                width: 16px;
+                height: 16px;
+                color: #6b7280;
+            }
+
+            .toast-progress {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 3px;
+                background: #10b981;
+                border-radius: 0 0 12px 12px;
+                animation: progress 8s linear forwards;
+            }
+
+            .toast-progress.error {
+                background: #ef4444;
+            }
+
+            @keyframes progress {
+                from {
+                    width: 100%;
+                }
+                to {
+                    width: 0%;
+                }
+            }
+
         </style>
     </head>
     <body>
+        <div id="toastContainer" class="toast-container"></div>
+        <fmt:setLocale value="vi_VN" />
         <!-- Back Button -->
         <button id="backBtn" class="back-btn" title="Go Back">←</button>
 
@@ -742,10 +905,13 @@
         </div>
 
         <!-- Booking Limit Indicator -->
-        <button id="bookingLimitIndicator" class="booking-limit-indicator" onclick="goToBookingHistory()" title="Click to view booking history">
-            <span>📅 Today's Bookings:</span>
-            <span class="booking-limit-badge" id="bookingLimitBadge">-/-</span>
-        </button>
+        <c:if test="${not empty sessionScope.user}">
+            <button id="bookingLimitIndicator" class="booking-limit-indicator" onclick="goToBookingHistory()" title="Click to view booking history">
+                <i class='bx  bx-calendar-check'  ></i> 
+                <span>Today's Bookings:</span>
+                <span class="booking-limit-badge" id="bookingLimitBadge">-/-</span>
+            </button>
+        </c:if>
         <!-- Map container -->
         <div id="map"></div>
 
@@ -772,7 +938,7 @@
                     <!-- Booking details will be populated here -->
                 </div>
                 <div class="booking-fee">
-                    Booking Fee: 15,000 VND
+                    Booking Fee: 15.000 VND
                 </div>
                 <div class="booking-modal-buttons">
                     <button class="confirm-booking-btn" onclick="confirmBooking()">Confirm Booking</button>
@@ -879,8 +1045,14 @@
                                     const isAvailable = conn.status === 'Available';
                                     const isBooked = conn.status === 'Booking';
 
+                                    const isUserActive = '${sessionScope.user.status}' === 'Active';
+
                                     if (isAvailable) {
-                                        actionButton = '<button class="book-btn" onclick="showBookingConfirmation(\'' + conn.connectorId + '\', \'' + station.name + '\', \'' + (conn.poleName || 'N/A') + '\', \'' + conn.chargingType + '\', ' + conn.maxPowerKW + ', ' + conn.basePricePerKWH + ')">Book Now</button>';
+                                        if (isUserActive) {
+                                            actionButton = '<button class="book-btn" onclick="showBookingConfirmation(\'' + conn.connectorId + '\', \'' + station.name + '\', \'' + (conn.poleName || 'N/A') + '\', \'' + conn.chargingType + '\', ' + conn.maxPowerKW + ', ' + conn.basePricePerKWH + ')">Book Now</button>';
+                                        } else {
+                                            actionButton = '<button class="book-btn disabled" onclick="showStatusError()" style="cursor: not-allowed; opacity: 0.6;">Book Now</button>';
+                                        }
                                     } else if (isBooked) {
                                         // For booked connectors, we'll check ownership and show appropriate button
                                         actionButton = '<button class="cancel-btn" id="btn-' + conn.connectorId + '" onclick="checkAndCancelBooking(\'' + conn.connectorId + '\')" style="display:none;">Cancel Booking</button>' +
@@ -908,7 +1080,7 @@
                                     '<div class="info-item"><div class="info-label">Address</div><div class="info-value">' + station.address + '</div></div>' +
                                     '<div class="info-item" style="margin-top:10px;"><div class="info-label">Service Hours</div><div class="info-value">' + station.serviceHours + '</div></div>' +
                                     '<div class="info-item" style="margin-top:10px;"><div class="info-label">Status</div><div class="info-value">' + station.status + '</div></div>' +
-                                    '<div class="info-item" style="margin-top:10px;"><div class="info-label">Charging Status</div><div class="info-value">' + chargingCount + '/' + totalCount + ' Currently Charging</div></div>' +
+                                    '<div class="info-item" style="margin-top:10px;"><div class="info-label">Charging Status</div><div class="info-value">' + chargingCount + '/' + totalCount + ' Available Connectors</div></div>' +
                                     '<div style="margin-top:12px;"><div class="info-label">Available Connectors</div>' + connectorsHtml + '</div>' +
                                     '<button class="directions-btn" onclick="getDirections(' + station.latitude + ',' + station.longitude + ')">Get Directions</button>';
 
@@ -918,14 +1090,14 @@
                             document.body.classList.add('info-open');
                         }
 
-//            function selectStation(stationId, poleId, connectorId) {
-//
-//                const selectedStation = { stationId, poleId, connectorId };
-//                localStorage.setItem('selectedStation', JSON.stringify(selectedStation));
-//                alert('Đã chọn trạm thành công!');
-//                console.log('Selected Station:', selectedStation);
-//            }
-//            
+                        //            function selectStation(stationId, poleId, connectorId) {
+                        //
+                        //                const selectedStation = { stationId, poleId, connectorId };
+                        //                localStorage.setItem('selectedStation', JSON.stringify(selectedStation));
+                        //                alert('Đã chọn trạm thành công!');
+                        //                console.log('Selected Station:', selectedStation);
+                        //            }
+                        //            
                         function hideInfoPanel() {
                             document.getElementById('infoPanel').classList.remove('show');
                             document.getElementById('infoPanel').setAttribute('aria-hidden', 'true');
@@ -1142,7 +1314,7 @@
                                     '<div class="booking-detail"><span class="booking-detail-label">Pole:</span><span class="booking-detail-value">' + poleName + '</span></div>' +
                                     '<div class="booking-detail"><span class="booking-detail-label">Connector:</span><span class="booking-detail-value">' + connectorType + '</span></div>' +
                                     '<div class="booking-detail"><span class="booking-detail-label">Power:</span><span class="booking-detail-value">' + maxPowerKW + ' kW</span></div>' +
-                                    '<div class="booking-detail"><span class="booking-detail-label">Price:</span><span class="booking-detail-value">' + pricePerKWH + ' VND/kWh</span></div>' +
+                                    '<div class="booking-detail"><span class="booking-detail-label">Price:</span><span class="booking-detail-value">' + pricePerKWH.toLocaleString('vi-VN') + ' VND/kWh</span></div>' +
                                     '<div class="booking-detail"><span class="booking-detail-label">Booking Time:</span><span class="booking-detail-value">' + formatTime(now) + ' - ' + formatTime(endTime) + '</span></div>';
 
                             document.getElementById('bookingDetails').innerHTML = detailsHtml;
@@ -1168,24 +1340,26 @@
                                     .then(response => response.json())
                                     .then(data => {
                                         if (data.success) {
-                                            alert('Booking confirmed successfully! Booking fee of 15,000 VND has been deducted from your wallet. \n' +
-                                                    'Remaining Bookings: ' + (userBookingLimit.remaining - 1) + '/' + userBookingLimit.limit);
+//                                            alert('Booking confirmed successfully! Booking fee of 15.000 VND has been deducted from your wallet. \n' +
+//                                                    'Remaining Bookings: ' + (userBookingLimit.remaining - 1) + '/' + userBookingLimit.limit);
+                                            showToast('Booking Confirmed', 'Your booking has been successfully created. Booking fee of 15,000 VND has been deducted from your wallet.', 'success');
+
                                             closeBookingModal();
-                                            // ✅ Update booking limit immediately
+                                            // Update booking limit immediately
                                             loadUserBookingLimit();
 
-                                            // ✅ Update UI for the specific connector immediately
+                                            // Update UI for the specific connector immediately
                                             updateConnectorUIAfterBooking(connectorId);
 
-                                            // ✅ Refresh all markers to get latest data from server
+                                            // Refresh all markers to get latest data from server
                                             loadStations();
                                         } else {
-                                            alert('Booking failed: ' + data.message);
+                                            showToast('Booking Failed', data.message, 'error');
                                         }
                                     })
                                     .catch(error => {
                                         console.error('Error:', error);
-                                        alert('An error occurred while processing your booking.');
+                                        showToast('Error', 'An error occurred while processing your booking. Please try again later.', 'error');
                                     });
                         }
 
@@ -1231,7 +1405,7 @@
                                     .then(response => response.json())
                                     .then(booking => {
                                         if (booking && booking.bookingId) {
-                                            const confirmCancel = confirm('You have an active booking for this connector.\n\nDo you want to cancel it?\n\n⚠️ Your booking fee (15,000 VND) will NOT be refunded.');
+                                            const confirmCancel = confirm('You have an active booking for this connector.\n\nDo you want to cancel it?\n\n⚠️ Your booking fee (15.000 VND) will NOT be refunded.');
                                             if (confirmCancel) {
                                                 cancelBooking(booking.bookingId, connectorId); // ✅ Pass connectorId
                                             }
@@ -1427,7 +1601,65 @@
                             }
                         }
 
+                        function showStatusError() {
+                            const status = '${sessionScope.user.status}';
+                            let message = '';
 
+                            if (status === 'Pending') {
+                                message = 'Your account is pending verification. Please complete the verification process to use this feature.';
+                            } else if (status === 'Rejected') {
+                                message = 'Your account has been rejected. Please contact support for further assistance.';
+                            } else {
+                                message = 'Your account status does not allow you to use this feature.';
+                            }
+
+                            // Hiển thị thông báo lỗi trong toast
+                            showToast('Access Denied', message, 'error');
+                        }
+
+                        function showToast(title, message, type = 'success') {
+                            const container = document.getElementById('toastContainer');
+                            const toastId = 'toast-' + Date.now();
+
+                            const toast = document.createElement('div');
+                            toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
+                            toast.id = toastId;
+                            toast.style.position = 'relative';
+                            const iconSvg = type === 'success'
+                                    ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                                    : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+                            toast.innerHTML =
+                                    '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                                    iconSvg +
+                                    '</div>' +
+                                    '<div class="toast-content">' +
+                                    '<p class="toast-title">' + title + '</p>' +
+                                    (message ? '<p class="toast-message">' + message + '</p>' : '') +
+                                    '</div>' +
+                                    '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                                    '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                                    '</svg>' +
+                                    '</button>' +
+                                    '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
+                            container.appendChild(toast);
+
+                            // Auto hide after 5 seconds
+                            setTimeout(function () {
+                                hideToast(toastId);
+                            }, 8000);
+
+                        }
+
+                        function hideToast(toastId) {
+                            const toast = document.getElementById(toastId);
+                            if (toast) {
+                                toast.classList.add('toast-hiding');
+                                setTimeout(() => {
+                                    toast.remove();
+                                }, 300);
+                            }
+                        }
         </script>
     </body>
 </html>

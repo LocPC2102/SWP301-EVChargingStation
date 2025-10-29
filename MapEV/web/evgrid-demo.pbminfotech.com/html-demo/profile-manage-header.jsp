@@ -1,8 +1,21 @@
 <!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo.pbminfotech.com\html-demo\profile-manage-header.jsp -->
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
+<!-- ✅ DEBUG: Check session flag -->
+<c:if test="${not empty sessionScope.user}">
+    <script>
+        console.log('=== USER SESSION DEBUG ===');
+        console.log('Email: ${sessionScope.user.email}');
+        console.log('hasPassword flag from session: ${sessionScope.hasPassword}');
+        console.log('Should show Reset Password: ${sessionScope.hasPassword == true}');
+        console.log('========================');
+    </script>
+</c:if>
 <style>
     /* Header */
     .page-header-top {
@@ -88,22 +101,40 @@
         transition: all 0.3s ease;
         cursor: default;
     }
+
     .wallet-balance i {
         font-size: 20px;
         color: #28a745;
         transition: transform 0.3s ease;
     }
+
     .wallet-balance:hover {
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
+
     .wallet-balance:hover i {
         transform: scale(1.2);
     }
+
     .wallet-balance span {
         font-size: 16px;
         color: #111;
     }
 
+    .wallet-balance.disabled {
+        background-color: #e5e7eb; /* Màu xám nhạt */
+        color: #9ca3af; /* Màu chữ xám */
+        box-shadow: none; /* Loại bỏ hiệu ứng shadow */
+        cursor: not-allowed; /* Con trỏ hiển thị không khả dụng */
+    }
+
+    .wallet-balance.disabled i {
+        color: #9ca3af; /* Màu icon xám */
+    }
+
+    .wallet-balance.disabled:hover {
+        box-shadow: none; /* Không có hiệu ứng hover */
+    }
     /* User menu */
     .user-menu {
         position: relative;
@@ -320,6 +351,77 @@
         border-color: #10b981;
     }
 
+
+    .verified-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background: #d1fae5;
+        color: #065f46;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .verified-badge i {
+        color: #10b981;
+        font-size: 14px;
+    }
+    .pending-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background: #fef3c7; /* Màu nền cam nhạt */
+        color: #b45309; /* Màu chữ cam đậm */
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .pending-badge i {
+        color: #f59e0b; /* Màu cam cho icon */
+        font-size: 14px;
+    }
+
+    .rejected-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background: #ffebee; /* Màu nền đỏ nhạt */
+        color: #b71c1c; /* Màu chữ đỏ đậm */
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .rejected-badge i {
+        color: #b71c1c; /* Màu icon đỏ đậm */
+        font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .page-header-top {
+            left: 0;
+            padding: 16px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .page-header-right {
+            width: 100%;
+            justify-content: space-between;
+        }
+        .find-station-btn span {
+            display: none;
+        }
+        .find-station-btn {
+            padding: 10px 14px;
+        }
+    }
     /* ✅ Reset Password Modal */
     .reset-password-modal {
         display: none;
@@ -508,35 +610,108 @@
     .password-toggle:hover {
         color: #10b981;
     }
+    /* ✅ Password Requirements Styles */
+    .password-requirements {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
 
-    /* Responsive */
-    @media (max-width: 1024px) {
-        .page-header-top {
-            left: 0;
-            padding: 16px;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 12px;
-        }
-        .page-header-right {
-            width: 100%;
-            justify-content: space-between;
-        }
-        .find-station-btn span {
-            display: none;
-        }
-        .find-station-btn {
-            padding: 10px 14px;
-        }
+    .password-requirements h4 {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .requirement-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 0;
+        color: #6b7280;
+        transition: all 0.3s;
+    }
+
+    .requirement-item i {
+        font-size: 16px;
+        width: 20px;
+    }
+
+    .requirement-item.valid {
+        color: #10b981;
+    }
+
+    .requirement-item.valid i {
+        color: #10b981;
+    }
+
+    .requirement-item.invalid {
+        color: #ef4444;
+    }
+
+    .requirement-item.invalid i {
+        color: #ef4444;
+    }
+
+    /* Password strength indicator */
+    .password-strength {
+        margin-top: 8px;
+        height: 4px;
+        background: #e5e7eb;
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    .password-strength-bar {
+        height: 100%;
+        transition: all 0.3s;
+        border-radius: 2px;
+    }
+
+    .password-strength-bar.weak {
+        width: 33%;
+        background: #ef4444;
+    }
+
+    .password-strength-bar.medium {
+        width: 66%;
+        background: #f59e0b;
+    }
+
+    .password-strength-bar.strong {
+        width: 100%;
+        background: #10b981;
     }
 </style>
-
+<fmt:setLocale value="vi_VN" />
 <!-- Header -->
 <div class="page-header-top">
     <div class="page-header-left">
         <p class="page-breadcrumb">Pages / ${pageTitle}</p>
         <div class="page-title-wrapper">
             <h1 class="page-title-main">${pageTitle}</h1>
+            <c:if test="${sessionScope.user.status == 'Active'}">
+                <span class="verified-badge">
+                    <i class='bx bx-badge-check'></i>
+                    Verified Account
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'Pending'}">
+                <span class="pending-badge">
+                    <i class='bx bx-time-five'></i>
+                    Pending Account
+                </span>
+            </c:if>
+            <c:if test="${sessionScope.user.status == 'Rejected'}">
+                <span class="rejected-badge">
+                    <i class='bx bx-badge-check'></i>
+                    Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.
+                </span>
+            </c:if>
         </div>
     </div>
 
@@ -547,14 +722,26 @@
         </button>
 
         <!-- Wallet Balance -->
-        <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
-            <i class='bx bx-wallet'></i>
-            <span>
-                <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### VND"/>
-            </span>
-        </div>
 
-        <!-- User Menu -->
+        <c:choose>
+            <c:when test="${sessionScope.user.status == 'Active'}">
+                <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
+                    <i class='bx bx-wallet'></i>
+                    <span>
+                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
+                    </span>
+                </div>
+            </c:when>
+            <c:otherwise>
+                <div class="wallet-balance disabled" onclick="showStatusError('${sessionScope.user.status}')" style="cursor: not-allowed;" title="Your account is not active">
+                    <i class='bx bx-wallet'></i>
+                    <span>
+                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
+                    </span>
+                </div>
+            </c:otherwise>
+        </c:choose>
+
         <div class="user-menu">
             <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
                 <c:choose>
@@ -584,13 +771,14 @@
             </button>
 
             <div class="user-menu-dropdown" id="userMenuDropdown">
-                <!-- ✅ FIXED: Check password (via getter) instead of googleId/facebookId -->
-                <c:if test="${not empty sessionScope.user.password}">
+                <!-- ✅ Show Reset Password ONLY for users WITH password (not Google/Facebook login) -->
+                <c:if test="${sessionScope.hasPassword == true}">
                     <button type="button" class="user-menu-item" onclick="openResetPasswordModal()">
                         <i class='bx bx-lock'></i>
                         <span>Reset Password</span>
                     </button>
                 </c:if>
+
 
                 <!-- Logout Button -->
                 <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
@@ -619,7 +807,7 @@
                         Current Balance
                     </label>
                     <div style="padding: 12px 16px; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 700; color: #10b981;">
-                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,### VND"/>
+                        <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
                     </div>
                 </div>
 
@@ -627,16 +815,16 @@
                     <label for="topupAmount" style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
                         Top-up Amount <span style="color: #ef4444;">*</span>
                     </label>
-                    <input type="number"
+                    <input type="text"
                            id="topupAmount"
                            name="amount"
                            min="10000"
                            step="1000"
-                           placeholder="Enter amount (minimum 10,000 ₫)"
+                           placeholder="Enter amount (minimum 10.000 VND)"
                            required
                            style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;">
                     <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">
-                        Minimum amount: 10,000 ₫
+                        Minimum amount: 10,000 VND
                     </small>
                 </div>
 
@@ -645,12 +833,12 @@
                         Quick Select
                     </label>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1,000,000 ₫</button>
-                        <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2,000,000 ₫</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(50000)">50.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(100000)">100.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(200000)">200.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">500.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">1.000.000 VND</button>
+                        <button type="button" class="quick-amount-btn" onclick="setAmount(2000000)">2.000.000 VND</button>
                     </div>
                 </div>
 
@@ -717,24 +905,51 @@
 
             <!-- Step 3: New Password -->
             <div id="newPasswordSection" class="new-password-section">
+                <!-- ✅ Password Requirements -->
+                <div class="password-requirements">
+                    <h4>Password Requirements:</h4>
+                    <div class="requirement-item" id="req-length">
+                        <i class='bx bx-x-circle'></i>
+                        <span>At least 6 characters long</span>
+                    </div>
+                    <div class="requirement-item" id="req-case">
+                        <i class='bx bx-x-circle'></i>
+                        <span>Contains both uppercase and lowercase letters</span>
+                    </div>
+                    <div class="requirement-item" id="req-number">
+                        <i class='bx bx-x-circle'></i>
+                        <span>Contains at least one number</span>
+                    </div>
+                    <div class="requirement-item" id="req-special">
+                        <i class='bx bx-x-circle'></i>
+                        <span>Contains at least one special character (!@#$%^&*)</span>
+                    </div>
+                </div>
+
                 <div class="reset-input-box">
-                    <input type="password" id="newPassword" required minlength="6">
+                    <input type="password" id="newPassword" required minlength="6" oninput="validatePasswordRequirements()">
                     <label>New Password</label>
                     <i class='bx bx-show password-toggle' onclick="togglePasswordVisibility('newPassword')"></i>
                 </div>
+
+                <!-- ✅ Password Strength Indicator -->
+                <div class="password-strength">
+                    <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                </div>
+
                 <div class="reset-input-box">
                     <input type="password" id="confirmNewPassword" required minlength="6">
                     <label>Confirm New Password</label>
                     <i class='bx bx-show password-toggle' onclick="togglePasswordVisibility('confirmNewPassword')"></i>
                 </div>
-                <button type="button" class="summary-btn primary" style="width: 100%;" onclick="submitNewPassword()">
+
+                <button type="button" class="summary-btn primary" style="width: 100%;" onclick="submitNewPassword()" id="submitPasswordBtn" disabled>
                     Reset Password
                 </button>
             </div>
         </div>
     </div>
 </div>
-
 <script>
     function toggleUserMenu() {
         const dropdown = document.getElementById('userMenuDropdown');
@@ -769,25 +984,55 @@
         modal.style.display = 'none';
     }
 
+    // Hàm định dạng số tiền theo format "50.000"
+    function formatCurrency(value) {
+        return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    // Hàm xóa định dạng (trả về số nguyên)
+    function unformatCurrency(value) {
+        return value.replace(/\./g, '');
+    }
+
+    // Cập nhật giá trị khi người dùng nhập vào ô Top-up Amount
+    document.getElementById('topupAmount').addEventListener('input', function (e) {
+        const input = e.target;
+        const unformattedValue = unformatCurrency(input.value); // Xóa định dạng
+        if (!isNaN(unformattedValue) && unformattedValue !== '') {
+            if (unformattedValue.length <= 8) { // Giới hạn số tiền tối đa 8 chữ số (99.999.999)
+                input.value = formatCurrency(unformattedValue); // Định dạng lại
+            } else {
+                input.value = formatCurrency(unformattedValue.slice(0, 8)); // Cắt bớt nếu vượt quá
+            }
+        } else {
+            input.value = ''; // Xóa giá trị nếu không hợp lệ
+        }
+    });
+
+    // Cập nhật giá trị khi chọn số tiền từ các nút "Quick Select"
     function setAmount(amount) {
         const input = document.getElementById('topupAmount');
         if (!input)
             return;
-        input.value = amount;
+        input.value = formatCurrency(amount); // Định dạng số tiền
 
-        // Update active state for buttons
+        // Cập nhật trạng thái nút
         document.querySelectorAll('.quick-amount-btn').forEach(btn => btn.classList.remove('active'));
         if (event && event.target)
             event.target.classList.add('active');
     }
 
     // Validate form before submit
+    // Validate form before submit
     (function () {
         const form = document.getElementById('topupForm');
         if (!form)
             return;
+
         form.addEventListener('submit', function (e) {
-            const amount = parseInt(document.getElementById('topupAmount').value);
+            const input = document.getElementById('topupAmount');
+            const amount = parseInt(unformatCurrency(input.value)); // Xóa định dạng trước khi gửi
+
             if (isNaN(amount) || amount < 10000) {
                 e.preventDefault();
                 alert('Số tiền nạp tối thiểu là 10,000 VND');
@@ -798,6 +1043,9 @@
                 alert('Số tiền nạp tối đa là 50,000,000 VND');
                 return false;
             }
+
+            // Cập nhật giá trị input thành số nguyên trước khi gửi
+            input.value = amount;
             return true;
         });
     })();
@@ -1015,12 +1263,187 @@
             });
         });
     });
+// ✅ Validate Password Requirements
+    function validatePasswordRequirements() {
+        const password = document.getElementById('newPassword').value;
+        const submitBtn = document.getElementById('submitPasswordBtn');
 
-    // Close reset modal when clicking outside
-    window.addEventListener('click', function (e) {
-        const modal = document.getElementById('resetPasswordModal');
-        if (modal && e.target === modal) {
-            closeResetPasswordModal();
+        // Requirements
+        const requirements = {
+            length: password.length >= 6,
+            case: /[a-z]/.test(password) && /[A-Z]/.test(password),
+            number: /\d/.test(password),
+            special: /[!@#$%^&*]/.test(password)
+        };
+
+        // Update UI for each requirement
+        updateRequirement('req-length', requirements.length);
+        updateRequirement('req-case', requirements.case);
+        updateRequirement('req-number', requirements.number);
+        updateRequirement('req-special', requirements.special);
+
+        // Calculate password strength
+        const validCount = Object.values(requirements).filter(v => v).length;
+        updatePasswordStrength(validCount);
+
+        // Enable/disable submit button
+        const allValid = Object.values(requirements).every(v => v);
+        submitBtn.disabled = !allValid;
+        submitBtn.style.opacity = allValid ? '1' : '0.5';
+        submitBtn.style.cursor = allValid ? 'pointer' : 'not-allowed';
+
+        return allValid;
+    }
+
+    function updateRequirement(id, isValid) {
+        const element = document.getElementById(id);
+        const icon = element.querySelector('i');
+
+        if (isValid) {
+            element.classList.remove('invalid');
+            element.classList.add('valid');
+            icon.classList.remove('bx-x-circle');
+            icon.classList.add('bx-check-circle');
+        } else {
+            element.classList.remove('valid');
+            element.classList.add('invalid');
+            icon.classList.remove('bx-check-circle');
+            icon.classList.add('bx-x-circle');
         }
-    });
+    }
+
+    function updatePasswordStrength(validCount) {
+        const strengthBar = document.getElementById('passwordStrengthBar');
+
+        strengthBar.classList.remove('weak', 'medium', 'strong');
+
+        if (validCount <= 2) {
+            strengthBar.classList.add('weak');
+        } else if (validCount === 3) {
+            strengthBar.classList.add('medium');
+        } else if (validCount === 4) {
+            strengthBar.classList.add('strong');
+        }
+    }
+
+    // ✅ Updated Submit New Password with Validation
+    async function submitNewPassword() {
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmNewPassword').value;
+        const email = document.getElementById('resetEmail').value;
+
+        // Validate password requirements
+        if (!validatePasswordRequirements()) {
+            showResetError('Password does not meet all requirements.');
+            return;
+        }
+
+        // Check password length
+        if (newPassword.length < 6) {
+            showResetError('Password must be at least 6 characters long.');
+            return;
+        }
+
+        // Check uppercase
+        if (!/[A-Z]/.test(newPassword)) {
+            showResetError('Password must contain at least one uppercase letter.');
+            return;
+        }
+
+        // Check lowercase
+        if (!/[a-z]/.test(newPassword)) {
+            showResetError('Password must contain at least one lowercase letter.');
+            return;
+        }
+
+        // Check number
+        if (!/\d/.test(newPassword)) {
+            showResetError('Password must contain at least one number.');
+            return;
+        }
+
+        // Check special character
+        if (!/[!@#$%^&*]/.test(newPassword)) {
+            showResetError('Password must contain at least one special character (!@#$%^&*).');
+            return;
+        }
+
+        // Check password match
+        if (newPassword !== confirmPassword) {
+            showResetError('Passwords do not match. Please try again.');
+            return;
+        }
+
+        try {
+            const response = await fetch('${pageContext.request.contextPath}/ResetPasswordServlet', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'email=' + encodeURIComponent(email) + '&newPassword=' + encodeURIComponent(newPassword)
+            });
+
+            const text = await response.text();
+
+            if (text.includes('Password reset successfully') || response.ok) {
+                showResetSuccess('Password reset successfully! You can now log in with your new password.');
+
+                // Close modal after 2 seconds
+                setTimeout(() => {
+                    closeResetPasswordModal();
+                }, 2000);
+            } else {
+                showResetError('Failed to reset password. Please try again.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showResetError('An error occurred. Please try again.');
+        }
+    }
+
+    // ✅ Updated Open Modal - Reset validation state
+    function openResetPasswordModal() {
+        const modal = document.getElementById('resetPasswordModal');
+        if (!modal)
+            return;
+
+        modal.style.display = 'flex';
+
+        // Reset all sections
+        document.getElementById('emailSection').style.display = 'block';
+        document.getElementById('otpSection').classList.remove('show');
+        document.getElementById('newPasswordSection').classList.remove('show');
+        document.getElementById('resetSuccessMessage').style.display = 'none';
+        document.getElementById('resetErrorMessage').style.display = 'none';
+
+        // Clear inputs
+        document.querySelectorAll('.otp-input').forEach(input => input.value = '');
+        document.getElementById('newPassword').value = '';
+        document.getElementById('confirmNewPassword').value = '';
+
+        // Reset password requirements
+        ['req-length', 'req-case', 'req-number', 'req-special'].forEach(id => {
+            const element = document.getElementById(id);
+            element.classList.remove('valid', 'invalid');
+            const icon = element.querySelector('i');
+            icon.classList.remove('bx-check-circle');
+            icon.classList.add('bx-x-circle');
+        });
+
+        // Reset strength bar
+        const strengthBar = document.getElementById('passwordStrengthBar');
+        strengthBar.classList.remove('weak', 'medium', 'strong');
+
+        // Disable submit button
+        const submitBtn = document.getElementById('submitPasswordBtn');
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.5';
+        submitBtn.style.cursor = 'not-allowed';
+
+        // Close user menu
+        const dropdown = document.getElementById('userMenuDropdown');
+        if (dropdown)
+            dropdown.classList.remove('show');
+    }
+
 </script>

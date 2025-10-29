@@ -1289,7 +1289,7 @@
                 color: #f59e0b;
                 font-weight: 600;
             }
-            
+
             .membership-type {
                 color: #f59e0b;
                 font-weight: 600;
@@ -1430,6 +1430,7 @@
         </style>
     </head>
     <body>
+        <fmt:setLocale value="vi_VN" />
         <!-- Toast Notification Container -->
         <div class="toast-container" id="toastContainer"></div>
 
@@ -1472,7 +1473,6 @@
                                     <i class="fas fa-camera"></i>
                                 </button>
                             </div>
-
                             <div class="user-details">
                                 <h2 id="headerFullName">
                                     <c:choose>
@@ -1480,7 +1480,7 @@
                                             ${sessionScope.user.fullName}
                                         </c:when>
                                         <c:otherwise>
-                                            Nguyễn Văn A
+                                            User
                                         </c:otherwise>
                                     </c:choose>
                                 </h2>
@@ -1507,8 +1507,9 @@
                                                     <i class="fas fa-bolt"></i>
                                                     Monthly Free kWh:
                                                 </span>
-                                                <span class="tooltip-value">
-                                                    ${sessionScope.activeSubscription.monthlyFreeKWH} kWh
+                                                <span class="tooltip-value" >
+                                                    <fmt:setLocale value="vi_VN" />
+                                                    <fmt:formatNumber value="${sessionScope.activeSubscription.monthlyFreeKWH}" pattern="#" /> kWh
                                                 </span>
                                             </div>
 
@@ -1521,11 +1522,11 @@
                                             <div class="tooltip-info-row">
                                                 <span class="tooltip-label">
                                                     <i class="fas fa-battery-half"></i>
-                                                    Used / Remaining:
+                                                    Used / Total:
                                                 </span>
                                                 <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}">
-                                                    <fmt:formatNumber value="${usedKwh}" maxFractionDigits="2" /> / 
-                                                    <fmt:formatNumber value="${remainingKwh}" maxFractionDigits="2" /> kWh
+                                                    <fmt:formatNumber value="${usedKwh}" maxFractionDigits="0" /> / 
+                                                    <fmt:formatNumber value="${totalKwh}" maxFractionDigits="0" /> kWh
                                                 </span>
                                             </div>
 
@@ -1545,7 +1546,7 @@
                                                     </c:choose>
                                                 </div>
                                                 <small style="color: #6b7280; font-size: 11px; display: block; margin-top: 2px;">
-                                                    <fmt:formatNumber value="${usagePercent}" maxFractionDigits="1" />% used
+                                                    <fmt:formatNumber value="${usagePercent}" maxFractionDigits="0" />% used
                                                 </small>
                                             </div>
 
@@ -1557,7 +1558,7 @@
                                                         Charging Discount:
                                                     </span>
                                                     <span class="tooltip-value highlight">
-                                                        ${sessionScope.activeSubscription.priceDiscountPercent}%
+                                                        <fmt:formatNumber value="${sessionScope.activeSubscription.priceDiscountPercent}" maxFractionDigits="0"/>% 
                                                     </span>
                                                 </div>
                                             </c:if>
@@ -1612,9 +1613,6 @@
                                             <c:when test="${not empty sessionScope.user.createdAt}">
                                                 <fmt:formatDate value="${sessionScope.user.createdAt}" pattern="dd/MM/yyyy" />
                                             </c:when>
-                                            <c:otherwise>
-                                                15/03/2023
-                                            </c:otherwise>
                                         </c:choose>
                                     </span>
                                 </div>
@@ -1837,7 +1835,15 @@
                                     <div class="info-block">
                                         <div class="info-text">
                                             <h4>CCCD Number: ${sessionScope.user.cccd}</h4>
-                                            <p>Your identity has not been verified.</p>
+                                            <c:if test="${sessionScope.user.status == 'Active'}">
+                                                <p>Verified Account</p>
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.status == 'Pending'}">
+                                                <p>Your account is pending. Please upload your CCCD and wait for us to check your Citizen Identification Card</p>
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.status == 'Rejected'}">
+                                                <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.</p>
+                                            </c:if>
                                         </div>
                                         <div class="image-gallery">
                                             <c:if test="${sessionScope.user.cccdFront != null}">
@@ -1890,7 +1896,7 @@
                             </div>
                             <div>
                                 <label>Phone Number:</label>
-                                <input type="tel" name="phoneNumber" id="editPhoneNumber" value="${sessionScope.user.phoneNumber}" required>
+                                <input type="tel" name="phoneNumber" id="editPhoneNumber" value="${sessionScope.user.phoneNumber}">
                                 <div id="phoneError" class="error-text"></div>
                             </div>
                             <div>
@@ -2127,26 +2133,26 @@
                 toast.id = toastId;
                 toast.style.position = 'relative';
                 const iconSvg = type === 'success'
-                    ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
-                    : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
-                toast.innerHTML = 
-                    '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+                toast.innerHTML =
+                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
                         iconSvg +
-                    '</div>' +
-                    '<div class="toast-content">' +
+                        '</div>' +
+                        '<div class="toast-content">' +
                         '<p class="toast-title">' + title + '</p>' +
                         (message ? '<p class="toast-message">' + message + '</p>' : '') +
-                    '</div>' +
-                    '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                        '</div>' +
+                        '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
                         '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-                            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
                         '</svg>' +
-                    '</button>' +
-                    '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
+                        '</button>' +
+                        '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
                 container.appendChild(toast);
 
                 // Auto hide after 5 seconds
-                setTimeout(function() {
+                setTimeout(function () {
                     hideToast(toastId);
                 }, 5000);
             }
@@ -2217,13 +2223,13 @@
                     isValid = false;
                 }
 
-                const phoneRegex = /^0\d{9}$/;
-                if (!phone) {
-                    showError('phoneError', 'Please enter your phone number.');
-                    isValid = false;
-                } else if (!phoneRegex.test(phone)) {
-                    showError('phoneError', 'Phone number must have 10 digits and start with 0.');
-                    isValid = false;
+                // Phone validation - only validate if user entered something
+                if (phone) {
+                    const phoneRegex = /^0\d{9}$/;
+                    if (!phoneRegex.test(phone)) {
+                        showError('phoneError', 'Phone number must have 10 digits and start with 0.');
+                        isValid = false;
+                    }
                 }
 
                 return isValid;
@@ -2240,7 +2246,7 @@
                     $editSelect.select2('destroy');
 
                     // Re-initialize with current values
-                    const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+                    const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type1'];
                     const hiddenInput = document.getElementById('edit_supportedConnectors_' + vehicleId);
 
                     // Clear and re-add options
@@ -2575,11 +2581,17 @@
                             value = value.substring(0, 10);
                         }
                         e.target.value = value;
+
+                        // Clear error when user starts typing
+                        const phoneError = document.getElementById('phoneError');
+                        if (phoneError) {
+                            phoneError.style.display = 'none';
+                        }
                     });
                 }
 
                 // SELECT2 initialization for connectors
-                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type11'];
                 const $addSelect = $('#add_connectors_select');
 
                 if ($addSelect.length) {

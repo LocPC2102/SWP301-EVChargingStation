@@ -574,8 +574,8 @@
                                     <label class="filter-label">Connector Type</label>
                                     <select name="filterConnectorType" class="filter-select">
                                         <option value="">All Types</option>
-                                        <option value="Type1" ${filterConnectorType == 'Type1' ? 'selected' : ''}>Type 1</option>
-                                        <option value="Type2" ${filterConnectorType == 'Type2' ? 'selected' : ''}>Type 2</option>
+                                        <option value="Type1" ${filterConnectorType == 'Type1' ? 'selected' : ''}>Type1</option>
+                                        <option value="Type2" ${filterConnectorType == 'Type2' ? 'selected' : ''}>Type2</option>
                                         <option value="CHAdeMO" ${filterConnectorType == 'CHAdeMO' ? 'selected' : ''}>CHAdeMO</option>
                                         <option value="CCS1" ${filterConnectorType == 'CCS1' ? 'selected' : ''}>CCS1</option>
                                         <option value="CCS2" ${filterConnectorType == 'CCS2' ? 'selected' : ''}>CCS2</option>

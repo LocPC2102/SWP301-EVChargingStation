@@ -1,9 +1,11 @@
 package controllers;
 
 import dao.ChargingSessionDAO;
+import dao.SubscriptionDAO;
 import dao.UserDAO;
 import dao.VehicleDAO;
 import dto.ChargingSessionDTO;
+import dto.SubscriptionDTO;
 import dto.User;
 import dto.Vehicle;
 import jakarta.servlet.ServletException;
@@ -21,7 +23,36 @@ public class ViewChargingController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        processRequest(request, response);
+        HttpSession session = request.getSession(false);
+        if (session == null || session.getAttribute("user") == null) {
+            response.sendRedirect(request.getContextPath() + "/index.html");
+            return;
+        }
+
+        User user = (User) session.getAttribute("user");
+        String userId = user.getUserId().toString();
+
+        System.out.println("===== [DEBUG 0] ViewChargingController START =====");
+
+        try {
+
+            // ✅ NEW: ALWAYS reload subscription để đảm bảo data mới nhất
+            SubscriptionDAO subscriptionDAO = new SubscriptionDAO();
+            SubscriptionDTO activeSubscription = subscriptionDAO.getActiveSubscriptionByUser(userId);
+
+            if (activeSubscription != null) {
+                session.setAttribute("activeSubscription", activeSubscription);
+                System.out.println("✅ [SUBSCRIPTION REFRESH] Updated subscription in session");
+                System.out.println("   - Plan: " + activeSubscription.getPlanName());
+                System.out.println("   - Used Free kWh: " + activeSubscription.getUsedFreeKWH() + " / " + activeSubscription.getMonthlyFreeKWH());
+            } else {
+                session.removeAttribute("activeSubscription");
+                System.out.println("⚠️ [SUBSCRIPTION REFRESH] No active subscription found");
+            }
+            processRequest(request, response);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override

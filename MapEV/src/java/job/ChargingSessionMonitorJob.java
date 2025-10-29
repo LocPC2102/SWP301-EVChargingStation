@@ -38,7 +38,7 @@ public class ChargingSessionMonitorJob implements ServletContextListener {
                 System.err.println("[ERROR] ChargingSessionMonitorJob failed: " + e.getMessage());
                 e.printStackTrace();
             }
-        }, 0, 10, TimeUnit.SECONDS);
+        }, 0, 24 * 60, TimeUnit.MINUTES);
     }
 
     @Override

@@ -324,7 +324,9 @@ public class UserDAO {
         user.setFullName(rs.getNString("FullName"));
         user.setEmail(rs.getString("Email"));
         user.setPhoneNumber(rs.getString("PhoneNumber"));
+        String passwordHash = rs.getString("PasswordHash");
         user.setPasswordHash(rs.getString("PasswordHash"));
+        System.out.println("[DEBUG] Mapping user - Email: " + user.getEmail() + ", PasswordHash: " + (passwordHash != null ? "EXISTS (" + passwordHash.substring(0, 10) + "...)" : "NULL"));
         user.setRole(rs.getString("Role"));
         user.setStatus(rs.getString("Status"));
 
@@ -568,11 +570,11 @@ public class UserDAO {
         // Update CCCD and set status if changed
         String sql;
         if (cccdChanged) {
-            sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, Status = 'PENDING', UpdatedAt = GETDATE() WHERE UserId = ?";
-            System.out.println("🔄 CCCD changed detected - setting status to PENDING for user: " + userId);
+            sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, Status = 'Pending', UpdatedAt = GETDATE() WHERE UserId = ?";
+            System.out.println("CCCD changed detected - setting status to Pending for user: " + userId);
         } else {
             sql = "UPDATE Users SET CCCD = ?, CccdFront = ?, CccdBack = ?, UpdatedAt = GETDATE() WHERE UserId = ?";
-            System.out.println("ℹ️ No CCCD changes detected for user: " + userId);
+            System.out.println("No CCCD changes detected for user: " + userId);
         }
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -585,13 +587,13 @@ public class UserDAO {
             int result = ps.executeUpdate();
 
             if (result > 0 && cccdChanged) {
-                System.out.println("✅ User " + userId + " CCCD updated and status set to PENDING");
+                System.out.println("User " + userId + " CCCD updated and status set to Pending");
             }
 
             return result > 0;
 
         } catch (SQLException e) {
-            System.err.println("❌ Error updating CCCD: " + e.getMessage());
+            System.err.println("Error updating CCCD: " + e.getMessage());
             throw new Exception("Error updating CCCD", e);
         }
     }
@@ -669,11 +671,11 @@ public class UserDAO {
                     String status = rs.getString("Status");
 
                     switch (status) {
-                        case "PENDING":
+                        case "Pending":
                             return "CCCD is being reviewed by admin.";
-                        case "ACTIVE":
+                        case "Active":
                             return "CCCD has been verified.";
-                        case "REJECTED":
+                        case "Rejected":
                             return "CCCD was rejected. Please upload again.";
                         default:
                             return "";
@@ -785,8 +787,8 @@ public class UserDAO {
         // Câu SQL này tính toán tất cả 4 giá trị cho user có Role = 'DRIVER'
         String sql = "SELECT "
                 + "    COUNT(*) AS TotalCount, "
-                + "    SUM(CASE WHEN Status = 'PENDING' THEN 1 ELSE 0 END) AS PendingCount, "
-                + "    SUM(CASE WHEN Status = 'ACTIVE' THEN 1 ELSE 0 END) AS ActiveCount, "
+                + "    SUM(CASE WHEN Status = 'Pending' THEN 1 ELSE 0 END) AS PendingCount, "
+                + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveCount, "
                 + "    SUM(CASE WHEN CONVERT(date, CreatedAt) = CONVERT(date, GETDATE()) THEN 1 ELSE 0 END) AS TodayCount "
                 + "FROM Users "
                 + "WHERE Role = 'DRIVER'"; // Chỉ đếm DRIVER

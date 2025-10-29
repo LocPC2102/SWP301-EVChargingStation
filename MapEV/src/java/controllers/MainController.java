@@ -117,6 +117,7 @@ public class MainController extends HttpServlet {
                      "updateIncidentStatus".equalsIgnoreCase(action) || // ADMIN
                      "deleteIncident".equalsIgnoreCase(action) ||
                      "manageStations".equalsIgnoreCase(action) ||// ADMIN
+                     "manageSubscription".equalsIgnoreCase(action) ||
                      "viewSettings".equalsIgnoreCase(action)) {
 
                 // *** BỘ LỌC BẢO MẬT CHO ADMIN/STAFF ***
@@ -179,7 +180,7 @@ public class MainController extends HttpServlet {
                             } else if ("createStaff".equalsIgnoreCase(action)) {
                                 url = "AddStaffController";
                             } else if ("manageStaff".equalsIgnoreCase(action)) {
-                                url = "StaffController";
+                                url = "/StaffController";
                             } else if ("manageUsers".equalsIgnoreCase(action)) {
                                 url = "UserAdminController";
                             } else if ("listIncidents".equalsIgnoreCase(action)) {

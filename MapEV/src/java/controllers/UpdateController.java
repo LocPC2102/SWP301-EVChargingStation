@@ -54,11 +54,10 @@ public class UpdateController extends HttpServlet {
 
             // --- Kiểm tra dữ liệu hợp lệ ---
             if (fullName == null || fullName.trim().isEmpty()
-                    || email == null || email.trim().isEmpty()
-                    || phone == null || phone.trim().isEmpty()) {
+                    || email == null || email.trim().isEmpty()) {
 
                 System.out.println("[ERROR] Missing required fields");
-                request.setAttribute("error", "Vui lòng nhập đầy đủ thông tin.");
+                request.setAttribute("error", "Please fill in all required information.");
                 request.getRequestDispatcher("ViewProfileController").forward(request, response);
                 return;
             }
@@ -66,15 +65,15 @@ public class UpdateController extends HttpServlet {
             // Validate CCCD number if provided
             if (cccdNumber != null && !cccdNumber.trim().isEmpty() && !cccdNumber.matches("\\d{12}")) {
                 System.out.println("[ERROR] Invalid CCCD format: " + cccdNumber);
-                request.setAttribute("error", "Số CCCD phải có đúng 12 chữ số.");
+                request.setAttribute("error", "The ID number must contain exactly 12 digits.");
                 request.getRequestDispatcher("ViewProfileController").forward(request, response);
                 return;
             }
 
             // Kiểm tra định dạng số điện thoại (VN: 10 chữ số, bắt đầu bằng 0)
-            if (!phone.matches("^0\\d{9}$")) {
+            if (phone != null && !phone.trim().isEmpty() && !phone.matches("^0\\d{9}$")) {
                 System.out.println("[ERROR] Invalid phone format: " + phone);
-                request.setAttribute("error", "Số điện thoại không hợp lệ (phải có 10 chữ số và bắt đầu bằng 0).");
+                request.setAttribute("error", "Invalid phone number (must contain 10 digits and start with 0).");
                 request.getRequestDispatcher("ViewProfileController").forward(request, response);
                 return;
             }
@@ -82,7 +81,7 @@ public class UpdateController extends HttpServlet {
             // Kiểm tra định dạng email
             if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
                 System.out.println("[ERROR] Invalid email format: " + email);
-                request.setAttribute("error", "Định dạng email không hợp lệ.");
+                request.setAttribute("error", "Invalid email format.");
                 request.getRequestDispatcher("ViewProfileController").forward(request, response);
                 return;
             }
@@ -90,14 +89,14 @@ public class UpdateController extends HttpServlet {
             // Validate image files if provided
             if (frontImagePart != null && frontImagePart.getSize() > 0 && !isValidImageFile(frontImagePart)) {
                 System.out.println("[ERROR] Invalid front image file");
-                request.setAttribute("error", "Ảnh CCCD mặt trước phải là file JPG, JPEG hoặc PNG.");
+                request.setAttribute("error", "The front side of the ID photo must be a JPG, JPEG, or PNG file.");
                 request.getRequestDispatcher("ViewProfileController").forward(request, response);
                 return;
             }
 
             if (backImagePart != null && backImagePart.getSize() > 0 && !isValidImageFile(backImagePart)) {
                 System.out.println("[ERROR] Invalid back image file");
-                request.setAttribute("error", "Ảnh CCCD mặt sau phải là file JPG, JPEG hoặc PNG.");
+                request.setAttribute("error", "The back side of the ID photo must be a JPG, JPEG, or PNG file.");
                 request.getRequestDispatcher("ViewProfileController").forward(request, response);
                 return;
             }
@@ -105,7 +104,7 @@ public class UpdateController extends HttpServlet {
             // Kiểm tra UserId có hợp lệ không
             if (userId == null || userId.trim().isEmpty()) {
                 System.out.println("[ERROR] Missing userId");
-                request.setAttribute("error", "Không tìm thấy thông tin người dùng.");
+                request.setAttribute("error", "User information not found.");
                 request.getRequestDispatcher("ViewProfileController").forward(request, response);
                 return;
             }
@@ -118,18 +117,18 @@ public class UpdateController extends HttpServlet {
                 System.out.println("[DEBUG] Email changed, checking for duplicates...");
                 if (dao.emailExists(email)) {
                     System.out.println("[ERROR] Email already exists: " + email);
-                    request.setAttribute("error", "Email đã được sử dụng bởi tài khoản khác.");
+                    request.setAttribute("error", "This email is already used by another account.");
                     request.getRequestDispatcher("ViewProfileController").forward(request, response);
                     return;
                 }
             }
 
             // Chỉ kiểm tra trùng nếu phone thay đổi
-            if (!phone.equals(loginUser.getPhoneNumber())) {
+            if (phone != null && !phone.trim().isEmpty() && !phone.equals(loginUser.getPhoneNumber())) {
                 System.out.println("[DEBUG] Phone changed, checking for duplicates...");
                 if (dao.phoneExists(phone)) {
                     System.out.println("[ERROR] Phone already exists: " + phone);
-                    request.setAttribute("error", "Số điện thoại đã được sử dụng bởi tài khoản khác.");
+                    request.setAttribute("error", "This phone number is already used by another account.");
                     request.getRequestDispatcher("ViewProfileController").forward(request, response);
                     return;
                 }
@@ -174,7 +173,7 @@ public class UpdateController extends HttpServlet {
                 // Cập nhật lại session
                 loginUser.setFullName(fullName);
                 loginUser.setEmail(email);
-                loginUser.setPhoneNumber(phone);
+                loginUser.setPhoneNumber(phone != null && !phone.trim().isEmpty() ? phone : null);
 
                 if (cccdUpdated) {
                     // Reload user để lấy CCCD data và status mới
@@ -185,16 +184,15 @@ public class UpdateController extends HttpServlet {
                 }
                 session.setAttribute("user", loginUser);
 
-                String successMessage = "";
+                String successMessage = "Update sucessfully";
                 if (cccdUpdated) {
                     successMessage = cccdStatusMessage;
                 }
 
-                request.setAttribute("SUCCESS", successMessage);
-                request.getRequestDispatcher("ViewProfileController").forward(request, response);
+                response.sendRedirect(request.getContextPath() + "/ViewProfileController?success=profile_updated");
             } else {
                 System.out.println("[ERROR] Update failed - no rows affected");
-                request.setAttribute("error", "Không thể cập nhật thông tin. Có thể UserId không tồn tại hoặc không có thay đổi nào.");
+                request.setAttribute("error", "Unable to update information. The UserId may not exist or no changes were made.");
                 request.getRequestDispatcher("ViewProfileController").forward(request, response);
             }
 
@@ -204,10 +202,10 @@ public class UpdateController extends HttpServlet {
 
             String errorMsg = e.getMessage();
             if (errorMsg == null || errorMsg.trim().isEmpty()) {
-                errorMsg = "Lỗi không xác định trong quá trình cập nhật";
+                errorMsg = "Unknown error occurred during the update process";
             }
 
-            request.setAttribute("error", "Lỗi hệ thống: " + errorMsg);
+            request.setAttribute("error", "System error: " + errorMsg);
             request.getRequestDispatcher("ViewProfileController").forward(request, response);
         }
     }

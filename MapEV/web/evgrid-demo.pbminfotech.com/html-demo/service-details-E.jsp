@@ -1,7 +1,11 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!doctype html>
 <html class="no-js" lang="en">
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
 
     <head>
         <meta charset="utf-8">
@@ -38,7 +42,7 @@
         <link rel="stylesheet" href="css/style.css">
         <!-- Responsive CSS -->
         <link rel="stylesheet" href="css/responsive.css">
-        
+
         <!-- Custom Avatar Dropdown CSS -->
         <style>
             .pbmit-header-avatar-dropdown {
@@ -70,6 +74,27 @@
 
             .pbmit-avatar-trigger.active i {
                 transform: rotate(180deg);
+            }
+            
+            .pbmit-avatar-trigger img {
+                width: 50px !important; /* Tăng kích thước chiều rộng */
+                height: 50px !important; /* Tăng kích thước chiều cao */
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                box-shadow:
+                    0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
+                    inset 0 0 8px rgba(255, 255, 255, 0.3); /* Hiệu ứng viền bên trong */
+                transition: all 0.3s ease;
+                cursor: pointer; /* Thêm con trỏ khi hover */
+                margin-right: 15px;
+            }
+
+            .pbmit-avatar-trigger img:hover {
+                transform: scale(1.05); /* Hiệu ứng phóng to nhẹ khi hover */
+                box-shadow:
+                    0 0 12px rgba(255, 255, 255, 0.7), /* Tăng ánh sáng bên ngoài khi hover */
+                    inset 0 0 12px rgba(255, 255, 255, 0.5); /* Tăng hiệu ứng viền bên trong khi hover */
             }
 
             .pbmit-dropdown-menu {
@@ -220,117 +245,209 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
-                                                            <li><a href="faq.html">Faq</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
+                                                            <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="services.html">Services</a>
+                                                        <a href="services.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.html">Services</a></li>
-                                                            <li class="active"><a href="service-details.html">Service Detail</a></li>
+                                                            <li><a href="services.jsp">Services</a></li>
+                                                            <li class="active"><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                         <ul>
                                                             <li class="">
-                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                             </li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
                                                             <li class="dropdown">
                                                                 <a href="#">Vietnam blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                         </ul>
                                                     </li>
-                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
                                     </nav>
                                 </div>
                                 <div class="pbmit-right-box d-flex align-items-center">
-                                    <div class="pbmit-right-box d-flex align-items-center">
+                                    <!-- Check if user is logged in -->
+                                    <% if (session.getAttribute("user") != null) { %>
+                                    <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
-                                            <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
-                                                <i class="pbmit-base-icon-arrow-down"></i>
-                                            </a>
+                                            <div class="pbmit-avatar-trigger" title="User Menu">
+                                                <!-- Hiển thị avatar với logic đồng bộ -->
+                                                <c:choose>
+                                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                        <c:choose>
+                                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                <img src="${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                        <!-- Fallback icon nếu ảnh không load được -->
+                                                        <div style="display: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px; color: white;"></i>
+                                                        </div>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <!-- Default avatar icon nếu chưa có ảnh -->
+                                                        <div style="width: 50px; height: 50px; border-radius: 50%;
+                                                             background: linear-gradient(135deg, #10b981, #059669);
+                                                             display: flex; align-items: center; justify-content: center;
+                                                             border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                                                             box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
+                                                             inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
+                                                             margin-right: 15px;
+                                                             cursor: pointer;">
+                                                            <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                            <circle cx="12" cy="7" r="4"/>
+                                                            </svg>
+                                                        </div>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                                <!--<i class="pbmit-base-icon-arrow-down"></i>-->
+                                            </div>
                                         </div>
                                         <div class="pbmit-dropdown-menu">
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <!-- Avatar trong dropdown cũng đồng bộ -->
+                                                        <c:choose>
+                                                            <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                                <c:choose>
+                                                                    <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                        <img src="${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:when>
+                                                                    <c:otherwise>
+                                                                        <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:otherwise>
+                                                                </c:choose>
+                                                                <!-- Fallback icon -->
+                                                                <div style="display: none; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i>
+                                                                </div>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <div style="width: 40px; height: 40px; border-radius: 50%;
+                                                                     background: linear-gradient(135deg, #10b981, #059669);
+                                                                     display: flex; align-items: center; justify-content: center;">
+                                                                    <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                                    <circle cx="12" cy="7" r="4"/>
+                                                                    </svg>
+                                                                </div>
+                                                            </c:otherwise>
+                                                        </c:choose>
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">Minh béo</h4>
-                                                        <p class="pbmit-user-email">user@example.com</p>
+                                                        <h4 class="pbmit-user-name">
+                                                            <c:choose>
+                                                                <c:when test="${not empty sessionScope.user.fullName}">
+                                                                    ${sessionScope.user.fullName}
+                                                                </c:when>
+                                                                <c:otherwise>
+                                                                    User
+                                                                </c:otherwise>
+                                                            </c:choose>
+                                                        </h4>
+                                                        <p class="pbmit-user-email">${sessionScope.user.email}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
-                                                </a>
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
-                                                    <i class="pbmit-base-icon-settings"></i>
-                                                    <span>Settings</span>
                                                 </a>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
-                                                <a href="#" class="pbmit-dropdown-item pbmit-logout">
-                                                    <i class="pbmit-base-icon-logout"></i>
-                                                    <span>Logout</span>
-                                                </a>
+                                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                                    <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
+                                                        <i class="pbmit-base-icon-logout"></i>
+                                                        <span>Logout</span>
+                                                    </button>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>
+                                    <% } else { %>
+                                    <!-- Not logged in - Show Sign In button -->
+                                    <div class="pbmit-sign-in-btn">
+                                        <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/index.html">
+                                            <span class="pbmit-button-text">
+                                                <i class="pbmit-base-icon-user-3"></i> Sign In
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <% } %>
+
                                     <div class="pbmit-header-search-btn">
                                         <a href="#" title="Search">
                                             <i class="pbmit-base-icon-search-1"></i>
                                         </a>
                                     </div>
                                     <div class="pbmit-button-box-second">
-                                        <a class="pbmit-btn " href="#">
-                                            <span class="pbmit-button-text">Find Station</span>	
+                                        <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp">
+                                            <span class="pbmit-button-text">Find Station</span>
                                             <span class="pbmit-button-icon-wrapper">
                                                 <span class="pbmit-button-icon">
-                                                    <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
                                                 </span>
                                             </span>
                                         </a>
                                         <div class="pbmit-sticky-corner  pbmit-top-right-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill=""
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 16 16 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                         <div class="pbmit-sticky-corner pbmit-bottom-left-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
@@ -339,7 +456,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
             </header>
             <!-- Header Main Area End Here -->
 
@@ -350,7 +466,7 @@
                         <div class="pbmit-title-bar-content-inner">
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
-                                    <h1 class="pbmit-tbar-title">Ev Component</h1>
+                                    <h1 class="pbmit-tbar-title">E-Commerce</h1>
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">
@@ -362,12 +478,12 @@
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
                                     <span>
-                                        <a title="" href="services.html" class="home"><span>Services</span></a>
+                                        <a title="" href="services.jsp" class="home"><span>Services</span></a>
                                     </span>
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
-                                    <span><span class="post-root post post-post current-item">Ev Component</span></span>
+                                    <span><span class="post-root post post-post current-item">E-Commerce</span></span>
                                 </div>
                             </div>
                         </div>
@@ -379,7 +495,7 @@
             <!-- Page Content -->
             <div class="page-content">
 
-                <!-- Service Details - EV Component -->
+                <!-- Service Details - E-Commerce -->
                 <section class="site-content service-details">
                     <div class="container">
                         <div class="row">
@@ -387,16 +503,35 @@
                                 <div class="pbmit-entry-content">
                                     <div class="pbmit-service_content">
                                         <div class="pbmit-heading animation-style2">
-                                            <h3 class="pbmit-title mb-3">High-Quality EV Components & Integration</h3>
+                                            <h3 class="pbmit-title mb-3">E-Commerce Integration for EV Charging</h3>
                                         </div>
                                         <p class="pbmit-firstletter">
-                                            Behind every reliable charging station and electric vehicle is a set of high-quality
-                                            <span class="pbmit-global-color"> EV components</span> — from cables and connectors to power modules and smart sensors.
-                                            We deliver components designed for safety, efficiency and long-term performance so operators and manufacturers can build
-                                            trustworthy, future-proof infrastructure.
+                                            EV charging isn't just about hardware — it's increasingly a digital service. Through
+                                            <span class="pbmit-global-color"> e-commerce and digital platforms</span>, customers can book, pay, and manage charging sessions online,
+                                            buy charging accessories, and access subscription services. Integrating e-commerce into your charging network creates convenience for users
+                                            and opens new revenue streams for operators and retailers.
                                         </p>
                                         <div class="service-contant">
                                             <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="pbmit-ihbox-style-1">
+                                                        <div class="pbmit-ihbox-headingicon">
+                                                            <div class="pbmit-ihbox-icon">
+                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                                    <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
+                                                                        <i
+                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="pbmit-ihbox-contents">
+                                                                <h2 class="pbmit-element-title">Online Bookings</h2>
+                                                                <div class="pbmit-heading-desc">Reserve charging slots easily via web or mobile apps to guarantee availability.</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
                                                 <div class="col-md-4">
                                                     <div class="pbmit-ihbox-style-1">
                                                         <div class="pbmit-ihbox-headingicon">
@@ -409,8 +544,8 @@
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Cables & Connectors</h2>
-                                                                <div class="pbmit-heading-desc">Durable, safe and compatible with global charging standards.</div>
+                                                                <h2 class="pbmit-element-title">Digital Payments</h2>
+                                                                <div class="pbmit-heading-desc">Support for app payments, cards, wallets and subscription billing for a seamless experience.</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -428,27 +563,8 @@
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Power Modules</h2>
-                                                                <div class="pbmit-heading-desc">High-efficiency modules engineered for stable charging performance.</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-md-4">
-                                                    <div class="pbmit-ihbox-style-1">
-                                                        <div class="pbmit-ihbox-headingicon">
-                                                            <div class="pbmit-ihbox-icon">
-                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
-                                                                    <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Smart Sensors & Controls</h2>
-                                                                <div class="pbmit-heading-desc">Monitoring, safety and diagnostics to keep systems healthy and efficient.</div>
+                                                                <h2 class="pbmit-element-title">Hardware & Accessories</h2>
+                                                                <div class="pbmit-heading-desc">Sell chargers, cables and accessories online — bundled with installation options.</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -459,19 +575,18 @@
                                         <div class="service-wrap">
                                             <div class="row">
                                                 <div class="col-md-12 col-xl-6">
-                                                    <!-- giữ nguyên hình ảnh .service-single-img-first -->
                                                     <div class="service-single-img-first"></div>
                                                 </div>
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-wrapper">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Components that power reliable charging</h3>
+                                                            <h3 class="pbmit-title">Bring EV services online</h3>
                                                         </div>
-                                                        <p>Chất lượng linh kiện quyết định độ an toàn, hiệu suất và tuổi thọ của trạm sạc. Chúng tôi cung cấp thành phần được chứng nhận, thử nghiệm và bảo hành để đảm bảo hoạt động ổn định.</p>
+                                                        <p>By combining charging infrastructure with e-commerce, operators can improve utilization, offer time-based pricing, and create loyalty programs.</p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Tuân thủ tiêu chuẩn quốc tế</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Thiết kế bền bỉ, chịu tải cao</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Hỗ trợ tính năng sạc thông minh</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Reserve & prepay for charging slots</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Sell and ship charging accessories</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Create subscription & corporate plans</span></li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -483,18 +598,17 @@
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-detail-widget-wrap">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Supply, integration & testing</h3>
+                                                            <h3 class="pbmit-title">Digital-first charging ecosystem</h3>
                                                         </div>
-                                                        <p>Chúng tôi cung cấp giải pháp tích hợp toàn diện: chọn linh kiện phù hợp, tích hợp với hệ thống sạc, kiểm tra và hỗ trợ vận hành.</p>
+                                                        <p>We build integrated platforms that connect chargers, users, payments and analytics so you can monetize and scale your network.</p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Linh kiện đã được chứng nhận</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Kiểm tra và hiệu chuẩn trước lắp đặt</span></li>
-                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Hỗ trợ bảo hành & bảo trì</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Custom e-commerce portals & APIs</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Mobile app & wallet integration</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">Reporting, billing & loyalty features</span></li>
                                                         </ul>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-12 col-xl-6">
-                                                    <!-- giữ nguyên hình ảnh .service-single-img-second -->
                                                     <div class="service-single-img-second"></div>
                                                 </div>
                                             </div>
@@ -505,48 +619,48 @@
                                             <div class="pbmit-heading animation-style2">
                                                 <h3 class="pbmit-title mb-3">Frequently Asked Questions</h3>
                                             </div>
-                                            <div class="accordion" id="accordionComponentLocal">
+                                            <div class="accordion" id="accordionEcom">
                                                 <div class="accordion-item active">
-                                                    <h2 class="accordion-header" id="headingComp1">
-                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp1" aria-expanded="true" aria-controls="collapseComp1">
-                                                            <span class="pbmit-accordion-title">Những thành phần nào cần thiết cho một trạm sạc?</span>
+                                                    <h2 class="accordion-header" id="headingE1">
+                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseE1" aria-expanded="true" aria-controls="collapseE1">
+                                                            <span class="pbmit-accordion-title">How can customers book a charging slot online?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseComp1" class="accordion-collapse collapse show" aria-labelledby="headingComp1" data-bs-parent="#accordionComponentLocal">
-                                                        <div class="accordion-body">Cáp & đầu nối, mô-đun công suất, bộ điều khiển và cảm biến an toàn là những phần cốt lõi.</div>
+                                                    <div id="collapseE1" class="accordion-collapse collapse show" aria-labelledby="headingE1" data-bs-parent="#accordionEcom">
+                                                        <div class="accordion-body">Customers can reserve slots via your website or mobile app, choose time, charger type and prepay if required.</div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingComp2">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp2" aria-expanded="false" aria-controls="collapseComp2">
-                                                            <span class="pbmit-accordion-title">Sản phẩm có tương thích với nhiều thương hiệu EV không?</span>
+                                                    <h2 class="accordion-header" id="headingE2">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseE2" aria-expanded="false" aria-controls="collapseE2">
+                                                            <span class="pbmit-accordion-title">Which payment methods are supported?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseComp2" class="accordion-collapse collapse" aria-labelledby="headingComp2" data-bs-parent="#accordionComponentLocal">
-                                                        <div class="accordion-body">Có — các thành phần của chúng tôi được thiết kế để tương thích với tiêu chuẩn sạc phổ biến và nhiều mẫu xe.</div>
+                                                    <div id="collapseE2" class="accordion-collapse collapse" aria-labelledby="headingE2" data-bs-parent="#accordionEcom">
+                                                        <div class="accordion-body">We support card payments, mobile wallets, in-app payments, RFID and corporate billing/ subscription models.</div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingComp3">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp3" aria-expanded="false" aria-controls="collapseComp3">
-                                                            <span class="pbmit-accordion-title">Có hỗ trợ kiểm tra và bảo hành không?</span>
+                                                    <h2 class="accordion-header" id="headingE3">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseE3" aria-expanded="false" aria-controls="collapseE3">
+                                                            <span class="pbmit-accordion-title">Can I sell charging hardware on my site?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseComp3" class="accordion-collapse collapse" aria-labelledby="headingComp3" data-bs-parent="#accordionComponentLocal">
-                                                        <div class="accordion-body">Chúng tôi cung cấp dịch vụ kiểm tra trước lắp đặt, chứng nhận và các gói bảo hành, bảo trì đi kèm.</div>
+                                                    <div id="collapseE3" class="accordion-collapse collapse" aria-labelledby="headingE3" data-bs-parent="#accordionEcom">
+                                                        <div class="accordion-body">Yes — integrate an online store to sell wallboxes, cables and accessories with delivery or installation add-ons.</div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingComp4">
-                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp4" aria-expanded="false" aria-controls="collapseComp4">
-                                                            <span class="pbmit-accordion-title">Làm thế nào để đặt mua linh kiện?</span>
+                                                    <h2 class="accordion-header" id="headingE4">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseE4" aria-expanded="false" aria-controls="collapseE4">
+                                                            <span class="pbmit-accordion-title">Do you provide analytics and billing reports?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseComp4" class="accordion-collapse collapse" aria-labelledby="headingComp4" data-bs-parent="#accordionComponentLocal">
-                                                        <div class="accordion-body">Liên hệ đội sales của chúng tôi qua form hoặc số điện thoại, chúng tôi sẽ tư vấn gói linh kiện phù hợp và thời gian giao hàng.</div>
+                                                    <div id="collapseE4" class="accordion-collapse collapse" aria-labelledby="headingE4" data-bs-parent="#accordionEcom">
+                                                        <div class="accordion-body">Yes — our platform includes dashboards for usage, revenue, and customer behaviour to optimize operations.</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -556,22 +670,22 @@
                                 </div>
                             </div>
 
-                            <!-- Sidebar giữ nguyên nhưng đánh dấu Ev Component active -->
+                            <!-- Sidebar giữ nguyên nhưng đánh dấu E-Commerce active -->
                             <div class="col-md-12 col-xl-3 service-right-col sidebar">
                                 <aside class="service-sidebar">
                                     <aside class="widget post-list">
                                         <h2 class="widget-title">Posts</h2>
                                         <div class="all-post-list">
                                             <ul>
-                                                <li><a href="service-details.html"> Home Charging </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html"> Residential Premises</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.html"> Retail & Hospitality</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.html"> Commercial Area </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.html"> Public Stations </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html"> E-Commerce </a></li>
-                                                <li class="post-active"><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.html"> Ev Component</a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.html"> Potential Buyers </a></li>
-                                                <li><a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.html"> Component Battery </a></li>
+                                                <li><a href="service-details.jsp"> Home Charging </a></li>
+                                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp"> Residential Premises</a></li>
+                                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp"> Retail & Hospitality</a></li>
+                                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp"> Commercial Area </a></li>
+                                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp"> Public Stations </a></li>
+                                                <li class="post-active"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp"> E-Commerce </a></li>
+                                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp"> Ev Component</a></li>
+                                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp"> Potential Buyers </a></li>
+                                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp"> Component Battery </a></li>
                                             </ul>
                                         </div>
                                     </aside>
@@ -586,8 +700,8 @@
                                                             <div class="pbmit-download-wrap">
                                                                 <i class="pbmit-base-icon-pdf"></i>
                                                                 <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">Product Catalog</h3>
-                                                                    <span>Datasheet</span>
+                                                                    <h3 class="pbmit-download-title">Document of Business</h3>
+                                                                    <span>Brochures</span>
                                                                 </div>
                                                             </div>
                                                             <span class="pbmit-download-item">
@@ -619,7 +733,7 @@
                                     <aside class="widget pbmit-service-ad">
                                         <div class="textwidget">
                                             <div class="pbmit-service-ads">
-                                                <h3 class="pbmit-ads-title">Need EV Components & Support?</h3>
+                                                <h3 class="pbmit-ads-title">Need an E-Commerce Charging Solution?</h3>
                                                 <div class="pbmit-ads-desc">
                                                     <a href="tel:+(123)-1234-567-8901">
                                                         <i class="pbmit-base-icon-telephone-call"></i>+(123) 1234-567-8901
@@ -634,7 +748,8 @@
                         </div>
                     </div>
                 </section>
-                <!-- Service Details End - EV Component -->
+                <!-- Service Details End - E-Commerce -->
+
 
 
             </div>
@@ -643,12 +758,12 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
-                    .then(response => response.text())
-                    .then(data => {
-                        document.querySelector('.site-footer').innerHTML = data;
-                    })
-                    .catch(error => console.error('Error loading footer:', error));
+                fetch('footer.jsp?v=' + new Date().getTime())
+                        .then(response => response.text())
+                        .then(data => {
+                            document.querySelector('.site-footer').innerHTML = data;
+                        })
+                        .catch(error => console.error('Error loading footer:', error));
             </script>
             <!-- footer End -->
 
@@ -721,35 +836,37 @@
         <script src="js/scripts.js"></script>
 
         <script>(function () {
-                        function c() {
-                            var b = a.contentDocument || a.contentWindow.document; if (b) {
-                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094ca93aec4e66',t:'MTc1ODExOTQwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
-                                b.getElementsByTagName('head')[0].appendChild(d)
+                    function c() {
+                        var b = a.contentDocument || a.contentWindow.document;
+                        if (b) {
+                            var d = b.createElement('script');
+                            d.innerHTML = "window.__CF$cv$params={r:'98094ca93aec4e66',t:'MTc1ODExOTQwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                            b.getElementsByTagName('head')[0].appendChild(d)
+                        }
+                    }
+                    if (document.body) {
+                        var a = document.createElement('iframe');
+                        a.height = 1;
+                        a.width = 1;
+                        a.style.position = 'absolute';
+                        a.style.top = 0;
+                        a.style.left = 0;
+                        a.style.border = 'none';
+                        a.style.visibility = 'hidden';
+                        document.body.appendChild(a);
+                        if ('loading' !== document.readyState)
+                            c();
+                        else if (window.addEventListener)
+                            document.addEventListener('DOMContentLoaded', c);
+                        else {
+                            var e = document.onreadystatechange || function () { };
+                            document.onreadystatechange = function (b) {
+                                e(b);
+                                'loading' !== document.readyState && (document.onreadystatechange = e, c())
                             }
                         }
-                        if (document.body) {
-                            var a = document.createElement('iframe');
-                            a.height = 1;
-                            a.width = 1;
-                            a.style.position = 'absolute';
-                            a.style.top = 0;
-                            a.style.left = 0;
-                            a.style.border = 'none';
-                            a.style.visibility = 'hidden';
-                            document.body.appendChild(a);
-                            if ('loading' !== document.readyState)
-                                c();
-                            else if (window.addEventListener)
-                                document.addEventListener('DOMContentLoaded', c);
-                            else {
-                                var e = document.onreadystatechange || function () { };
-                                document.onreadystatechange = function (b) {
-                                    e(b);
-                                    'loading' !== document.readyState && (document.onreadystatechange = e, c())
-                                }
-                            }
-                        }
-                    })();</script>
+                    }
+                })();</script>
         <script defer
                 src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
                 integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
@@ -757,78 +874,78 @@
         crossorigin="anonymous"></script>
         <!-- Avatar Dropdown JavaScript -->
         <script>
-                    document.addEventListener('DOMContentLoaded', function () {
-                        const avatarTrigger = document.querySelector('.pbmit-avatar-trigger');
-                        const dropdownMenu = document.querySelector('.pbmit-dropdown-menu');
+                document.addEventListener('DOMContentLoaded', function () {
+                    const avatarTrigger = document.querySelector('.pbmit-avatar-trigger');
+                    const dropdownMenu = document.querySelector('.pbmit-dropdown-menu');
 
-                        if (avatarTrigger && dropdownMenu) {
-                            // Toggle dropdown on click
-                            avatarTrigger.addEventListener('click', function (e) {
-                                e.preventDefault();
-                                e.stopPropagation();
+                    if (avatarTrigger && dropdownMenu) {
+                        // Toggle dropdown on click
+                        avatarTrigger.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            e.stopPropagation();
 
-                                // Toggle dropdown
-                                dropdownMenu.classList.toggle('show');
-                                avatarTrigger.classList.toggle('active');
-                            });
+                            // Toggle dropdown
+                            dropdownMenu.classList.toggle('show');
+                            avatarTrigger.classList.toggle('active');
+                        });
 
-                            // Close dropdown when clicking outside
-                            document.addEventListener('click', function (e) {
-                                if (!avatarTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) {
-                                    dropdownMenu.classList.remove('show');
-                                    avatarTrigger.classList.remove('active');
+                        // Close dropdown when clicking outside
+                        document.addEventListener('click', function (e) {
+                            if (!avatarTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                                dropdownMenu.classList.remove('show');
+                                avatarTrigger.classList.remove('active');
+                            }
+                        });
+
+                        // Close dropdown on escape key
+                        document.addEventListener('keydown', function (e) {
+                            if (e.key === 'Escape') {
+                                dropdownMenu.classList.remove('show');
+                                avatarTrigger.classList.remove('active');
+                            }
+                        });
+
+                        // Handle dropdown item clicks
+                        const dropdownItems = document.querySelectorAll('.pbmit-dropdown-item');
+                        dropdownItems.forEach(function (item) {
+                            item.addEventListener('click', function (e) {
+                                // Add your custom logic here for each menu item
+                                const itemText = this.querySelector('span').textContent;
+
+                                switch (itemText) {
+                                    case 'Xem thông tin tài khoản':
+                                        console.log('Navigate to account info');
+                                        // window.location.href = 'account-info.jsp';
+                                        break;
+                                    case 'Hồ sơ driver':
+                                        console.log('Navigate to driver profile');
+                                        // window.location.href = 'driver-profile.jsp';
+                                        break;
+                                    case 'Cài đặt':
+                                        console.log('Navigate to settings');
+                                        // window.location.href = 'settings.jsp';
+                                        break;
+                                    case 'Trợ giúp':
+                                        console.log('Navigate to help');
+                                        // window.location.href = 'help.jsp';
+                                        break;
+                                    case 'Đăng xuất':
+                                        console.log('Logout user');
+                                        // Add logout logic here
+                                        // window.location.href = 'logout.jsp';
+                                        break;
                                 }
+
+                                // Close dropdown after click
+                                dropdownMenu.classList.remove('show');
+                                avatarTrigger.classList.remove('active');
                             });
-
-                            // Close dropdown on escape key
-                            document.addEventListener('keydown', function (e) {
-                                if (e.key === 'Escape') {
-                                    dropdownMenu.classList.remove('show');
-                                    avatarTrigger.classList.remove('active');
-                                }
-                            });
-
-                            // Handle dropdown item clicks
-                            const dropdownItems = document.querySelectorAll('.pbmit-dropdown-item');
-                            dropdownItems.forEach(function (item) {
-                                item.addEventListener('click', function (e) {
-                                    // Add your custom logic here for each menu item
-                                    const itemText = this.querySelector('span').textContent;
-
-                                    switch (itemText) {
-                                        case 'Xem thông tin tài khoản':
-                                            console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
-                                            break;
-                                        case 'Hồ sơ driver':
-                                            console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
-                                            break;
-                                        case 'Cài đặt':
-                                            console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
-                                            break;
-                                        case 'Trợ giúp':
-                                            console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
-                                            break;
-                                        case 'Đăng xuất':
-                                            console.log('Logout user');
-                                            // Add logout logic here
-                                            // window.location.href = 'logout.html';
-                                            break;
-                                    }
-
-                                    // Close dropdown after click
-                                    dropdownMenu.classList.remove('show');
-                                    avatarTrigger.classList.remove('active');
-                                });
-                            });
-                        }
-                    });
+                        });
+                    }
+                });
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/service-details.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:13 GMT -->
 
 </html>

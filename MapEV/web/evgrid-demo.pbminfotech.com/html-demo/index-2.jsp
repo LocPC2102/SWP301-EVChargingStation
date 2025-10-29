@@ -1,18 +1,16 @@
-<%-- 
-    Document   : index-2
-    Created on : Oct 4, 2025, 10:08:07 PM
-    Author     : Dep Bo
---%>
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!doctype html>
 <html class="no-js" lang="en">
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:31:26 GMT -->
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
         <title>Evgrid Demo1 – EV Charging Station HTML Template</title>
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
         <meta name="robots" content="noindex, follow">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -72,6 +70,26 @@
                 font-size: 12px;
                 color: #fff;
                 transition: transform 0.3s ease;
+            }
+            .pbmit-avatar-trigger img {
+                width: 50px !important; /* Tăng kích thước chiều rộng */
+                height: 50px !important; /* Tăng kích thước chiều cao */
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                box-shadow:
+                    0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
+                    inset 0 0 8px rgba(255, 255, 255, 0.3); /* Hiệu ứng viền bên trong */
+                transition: all 0.3s ease;
+                cursor: pointer; /* Thêm con trỏ khi hover */
+                margin-right: 15px;
+            }
+
+            .pbmit-avatar-trigger img:hover {
+                transform: scale(1.05); /* Hiệu ứng phóng to nhẹ khi hover */
+                box-shadow:
+                    0 0 12px rgba(255, 255, 255, 0.7), /* Tăng ánh sáng bên ngoài khi hover */
+                    inset 0 0 12px rgba(255, 255, 255, 0.5); /* Tăng hiệu ứng viền bên trong khi hover */
             }
 
             .pbmit-avatar-trigger.active i {
@@ -293,54 +311,54 @@
                                                 </span>
                                                 <ul class="navigation clearfix">
                                                     <li class="active">
-                                                        <a href="index-2.html">Home</a>
+                                                        <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
                                                             <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
                                                     </li>
-                                                    <li><a href="faq.html">Faq</a></li>
+                                                    <li><a href="faq.jsp">Faq</a></li>
                                                 </ul>
                                                 </li>
                                                 <li class="dropdown">
-                                                    <a href="services.html">Services</a>
+                                                    <a href="services.jsp">Services</a>
                                                     <ul>
-                                                        <li><a href="services.html">Services</a></li>
-                                                        <li><a href="service-details.html">Service Detail</a></li>
+                                                        <li><a href="services.jsp">Services</a></li>
+                                                        <li><a href="service-details.jsp">Service Detail</a></li>
                                                     </ul>
                                                 </li>
                                                 <li class="dropdown">
-                                                    <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                    <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                     <ul>
                                                         <li class="">
-                                                            <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                            <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                         </li>
                                                     </ul>
                                                 </li>
                                                 <li class="dropdown">
-                                                    <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                    <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                     <ul>
                                                         <li class="dropdown">
                                                             <a href="#">Vietnam blogs</a>
                                                             <ul>
-                                                                <li><a href="blog-classic.html">Overview</a></li>
-                                                                <li><a href="blog-single-details.html">Detail</a>
+                                                                <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                <li><a href="blog-single-details.jsp">Detail</a>
                                                                 </li>
                                                             </ul>
                                                         </li>
                                                         <li class="dropdown">
                                                             <a href="#">World blogs</a>
                                                             <ul>
-                                                                <li><a href="blog-classic.html">Overview</a></li>
-                                                                <li><a href="blog-single-details.html">Detail</a>
+                                                                <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                <li><a href="blog-single-details.jsp">Detail</a>
                                                                 </li>
                                                             </ul>
                                                         </li>
                                                     </ul>
                                                 </li>
-                                                <li><a href="contact-us.html">Contact Us</a></li>
+                                                <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -352,40 +370,117 @@
                                     <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
-                                            <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
-                                                <i class="pbmit-base-icon-arrow-down"></i>
-                                            </a>
+                                            <div class="pbmit-avatar-trigger" title="User Menu">
+                                                <!-- Hiển thị avatar với logic đồng bộ -->
+                                                <c:choose>
+                                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                        <c:choose>
+                                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                <img src="${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                        <!-- Fallback icon nếu ảnh không load được -->
+                                                        <div style="display: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px; color: white;"></i>
+                                                        </div>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <!-- Default avatar icon nếu chưa có ảnh -->
+                                                        <div style="width: 50px; height: 50px; border-radius: 50%;
+                                                             background: linear-gradient(135deg, #10b981, #059669);
+                                                             display: flex; align-items: center; justify-content: center;
+                                                             border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                                                             box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
+                                                             inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
+                                                             margin-right: 15px;
+                                                             cursor: pointer;">
+                                                            <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                            <circle cx="12" cy="7" r="4"/>
+                                                            </svg>
+                                                        </div>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                                <!--<i class="pbmit-base-icon-arrow-down"></i>-->
+                                            </div>
                                         </div>
                                         <div class="pbmit-dropdown-menu">
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="images/avtar/default-avt-2.png" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <!-- Avatar trong dropdown cũng đồng bộ -->
+                                                        <c:choose>
+                                                            <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                                <c:choose>
+                                                                    <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                        <img src="${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:when>
+                                                                    <c:otherwise>
+                                                                        <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:otherwise>
+                                                                </c:choose>
+                                                                <!-- Fallback icon -->
+                                                                <div style="display: none; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i>
+                                                                </div>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <div style="width: 40px; height: 40px; border-radius: 50%;
+                                                                     background: linear-gradient(135deg, #10b981, #059669);
+                                                                     display: flex; align-items: center; justify-content: center;">
+                                                                    <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                                    <circle cx="12" cy="7" r="4"/>
+                                                                    </svg>
+                                                                </div>
+                                                            </c:otherwise>
+                                                        </c:choose>
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">${sessionScope.user.fullName}</h4>
+                                                        <h4 class="pbmit-user-name">
+                                                            <c:choose>
+                                                                <c:when test="${not empty sessionScope.user.fullName}">
+                                                                    ${sessionScope.user.fullName}
+                                                                </c:when>
+                                                                <c:otherwise>
+                                                                    User
+                                                                </c:otherwise>
+                                                            </c:choose>
+                                                        </h4>
                                                         <p class="pbmit-user-email">${sessionScope.user.email}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="${pageContext.request.contextPath}/ViewChargingController" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
                                                 </a>
-<!--                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/page/index.html" class="pbmit-dropdown-item">
-                                                    <i class="pbmit-base-icon-settings"></i>
-                                                    <span>Settings</span>
-                                                </a>-->
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
-                                                <a href="${pageContext.request.contextPath}/LogoutController" class="pbmit-dropdown-item pbmit-logout">                                   
-                                                    <i class="pbmit-base-icon-logout"></i>
-                                                    <span>Logout</span>
-                                                </a>
+                                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                                    <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
+                                                        <i class="pbmit-base-icon-logout"></i>
+                                                        <span>Logout</span>
+                                                    </button>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>
@@ -727,17 +822,17 @@
                                                         </div>
                                                         <div class="pbmit-content-box">
                                                             <div class="pbmit-serv-cat">
-                                                                <a href="service-details.html" rel="tag">Charging</a>
+                                                                <a href="service-details.jsp" rel="tag">Charging</a>
                                                             </div>
                                                             <h3 class="pbmit-service-title">
-                                                                <a href="service-details.html">Home Charging</a>
+                                                                <a href="service-details.jsp">Home Charging</a>
                                                             </h3>
                                                             <div class="pbmit-service-description">
                                                                 <p>Home is Most popular location to charge an EV, with more than 64% of current EV</p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a class="pbmit-service-btn" href="service-details.html" title="Home Charging">
+                                                    <a class="pbmit-service-btn" href="service-details.jsp" title="Home Charging">
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -745,7 +840,7 @@
                                                         </span>
                                                     </a>
                                                 </div>
-                                                <a class="pbmit-link" href="service-details.html"></a>
+                                                <a class="pbmit-link" href="service-details.jsp"></a>
                                             </article>	
                                         </div>
                                         <!-- Slide2 -->
@@ -768,17 +863,17 @@
                                                         </div>
                                                         <div class="pbmit-content-box">
                                                             <div class="pbmit-serv-cat">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html" rel="tag">Corporate</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp" rel="tag">Corporate</a>
                                                             </div>
                                                             <h3 class="pbmit-service-title">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html">Residential Premises</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp">Residential Premises</a>
                                                             </h3>
                                                             <div class="pbmit-service-description">
                                                                 <p>Home is Most popular location to charge an EV, with more than 64% of current EV</p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html" title="Home Charging">
+                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp" title="Home Charging">
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -786,7 +881,7 @@
                                                         </span>
                                                     </a>
                                                 </div>
-                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.html"></a>
+                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp"></a>
                                             </article>
                                         </div>
                                         <!-- Slide3 -->
@@ -809,17 +904,17 @@
                                                         </div>
                                                         <div class="pbmit-content-box">
                                                             <div class="pbmit-serv-cat">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.html" rel="tag">Eco Fuel</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp" rel="tag">Eco Fuel</a>
                                                             </div>
                                                             <h3 class="pbmit-service-title">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.html">Retail & Hospitality</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp">Retail & Hospitality</a>
                                                             </h3>
                                                             <div class="pbmit-service-description">
                                                                 <p>Home is Most popular location to charge an EV, with more than 64% of current EV</p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.html" title="Home Charging">
+                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp" title="Home Charging">
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -827,7 +922,7 @@
                                                         </span>
                                                     </a>
                                                 </div>
-                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.html"></a>
+                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp"></a>
                                             </article>	
                                         </div>
                                         <!-- Slide4 -->
@@ -850,17 +945,17 @@
                                                         </div>
                                                         <div class="pbmit-content-box">
                                                             <div class="pbmit-serv-cat">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.html" rel="tag">Electric</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp" rel="tag">Electric</a>
                                                             </div>
                                                             <h3 class="pbmit-service-title">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.html">Commercial Area</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp">Commercial Area</a>
                                                             </h3>
                                                             <div class="pbmit-service-description">
                                                                 <p>Home is Most popular location to charge an EV, with more than 64% of current EV</p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.html" title="Home Charging">
+                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp" title="Home Charging">
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -868,7 +963,7 @@
                                                         </span>
                                                     </a>
                                                 </div>
-                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.html"></a>
+                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp"></a>
                                             </article>
                                         </div>
                                         <!-- Slide5 -->
@@ -891,17 +986,17 @@
                                                         </div>
                                                         <div class="pbmit-content-box">
                                                             <div class="pbmit-serv-cat">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.html" rel="tag">EV Cars</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp" rel="tag">EV Cars</a>
                                                             </div>
                                                             <h3 class="pbmit-service-title">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.html">Public Stations</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp">Public Stations</a>
                                                             </h3>
                                                             <div class="pbmit-service-description">
                                                                 <p>Home is Most popular location to charge an EV, with more than 64% of current EV</p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.html" title="Home Charging">
+                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp" title="Home Charging">
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -909,7 +1004,7 @@
                                                         </span>
                                                     </a>
                                                 </div>
-                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.html"></a>
+                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp"></a>
                                             </article>
                                         </div>
                                         <!-- Slide6 -->
@@ -932,17 +1027,17 @@
                                                         </div>
                                                         <div class="pbmit-content-box">
                                                             <div class="pbmit-serv-cat">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html" rel="tag">Ev Station</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp" rel="tag">Ev Station</a>
                                                             </div>
                                                             <h3 class="pbmit-service-title">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html">E-Commerce</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp">E-Commerce</a>
                                                             </h3>
                                                             <div class="pbmit-service-description">
                                                                 <p>Home is Most popular location to charge an EV, with more than 64% of current EV</p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html" title="Home Charging">
+                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp" title="Home Charging">
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -950,7 +1045,7 @@
                                                         </span>
                                                     </a>
                                                 </div>
-                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.html"></a>
+                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp"></a>
                                             </article>	
                                         </div>
                                         <!-- Slide7 -->
@@ -973,17 +1068,17 @@
                                                         </div>
                                                         <div class="pbmit-content-box">
                                                             <div class="pbmit-serv-cat">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.html" rel="tag">Solar Energy</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp" rel="tag">Solar Energy</a>
                                                             </div>
                                                             <h3 class="pbmit-service-title">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.html">Ev Component</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp">Ev Component</a>
                                                             </h3>
                                                             <div class="pbmit-service-description">
                                                                 <p>Home is Most popular location to charge an EV, with more than 64% of current EV</p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.html" title="Home Charging">
+                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp" title="Home Charging">
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -991,7 +1086,7 @@
                                                         </span>
                                                     </a>
                                                 </div>
-                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.html"></a>
+                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp"></a>
                                             </article>	
                                         </div>
                                         <!-- Slide8 -->
@@ -1014,17 +1109,17 @@
                                                         </div>
                                                         <div class="pbmit-content-box">
                                                             <div class="pbmit-serv-cat">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.html" rel="tag">Corporate</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp" rel="tag">Corporate</a>
                                                             </div>
                                                             <h3 class="pbmit-service-title">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.html">Potential Buyers</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp">Potential Buyers</a>
                                                             </h3>
                                                             <div class="pbmit-service-description">
                                                                 <p>Home is Most popular location to charge an EV, with more than 64% of current EV</p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.html" title="Home Charging">
+                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp" title="Home Charging">
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -1032,7 +1127,7 @@
                                                         </span>
                                                     </a>
                                                 </div>
-                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.html"></a>
+                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp"></a>
                                             </article>	
                                         </div>
                                         <!-- Slide9 -->
@@ -1055,17 +1150,17 @@
                                                         </div>
                                                         <div class="pbmit-content-box">
                                                             <div class="pbmit-serv-cat">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.html" rel="tag">Electric</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp" rel="tag">Electric</a>
                                                             </div>
                                                             <h3 class="pbmit-service-title">
-                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.html">Component Battery</a>
+                                                                <a href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp">Component Battery</a>
                                                             </h3>
                                                             <div class="pbmit-service-description">
                                                                 <p>Home is Most popular location to charge an EV, with more than 64% of current EV</p>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.html" title="Home Charging">
+                                                    <a class="pbmit-service-btn" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp" title="Home Charging">
                                                         <span class="pbmit-button-icon-wrapper">
                                                             <span class="pbmit-button-icon">
                                                                 <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -1073,7 +1168,7 @@
                                                         </span>
                                                     </a>
                                                 </div>
-                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.html"></a>
+                                                <a class="pbmit-link" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp"></a>
                                             </article>	
                                         </div>
                                     </div>
@@ -1148,7 +1243,7 @@
                                                 <div class="pbmit-ihbox-contents">
                                                     <h2 class="pbmit-element-title">How outgrid Transformed Our Business.</h2>		
                                                     <div class="pbmit-ihbox-btn">
-                                                        <a class="pbmit-btn pbmit-btn-white" href="portfolio-detail-style-02.html">
+                                                        <a class="pbmit-btn pbmit-btn-white" href="portfolio-detail-style-02.jsp">
                                                             <span class="pbmit-button-text">Read Case Study</span>	
                                                             <span class="pbmit-button-icon-wrapper">
                                                                 <span class="pbmit-button-icon">
@@ -1190,7 +1285,7 @@
                                             </div>
                                         </div>
                                         <div class="about-one-button">
-                                            <a class="pbmit-btn pbmit-btn-blackish" href="about-us.html">
+                                            <a class="pbmit-btn pbmit-btn-blackish" href="about-us.jsp">
                                                 <span class="pbmit-button-text">Know More</span>	
                                                 <span class="pbmit-button-icon-wrapper">
                                                     <span class="pbmit-button-icon">
@@ -1911,7 +2006,7 @@
                                 </div>
                                 <div class="col-md-6 blog-detail">
                                     <div class="text-xl-end mb-4 mb-xl-0">
-                                        <a class="pbmit-btn " href="blog-grid-col-3.html">
+                                        <a class="pbmit-btn " href="blog-grid-col-3.jsp">
                                             <span class="pbmit-button-text">See more blogs</span>	
                                             <span class="pbmit-button-icon-wrapper">
                                                 <span class="pbmit-button-icon">
@@ -1934,14 +2029,14 @@
                                                         </div>
                                                     </div>		
                                                     <div class="pbmit-meta-category">
-                                                        <a href="blog-single-details.html" rel="category tag" style="z-index: 1;">Charging</a>
+                                                        <a href="blog-single-details.jsp" rel="category tag" style="z-index: 1;">Charging</a>
                                                     </div>	
-                                                    <a class="pbmit-link" href="blog-single-details.html"></a>
+                                                    <a class="pbmit-link" href="blog-single-details.jsp"></a>
                                                 </div>
                                                 <div class="pbminfotech-box-wrap">
                                                     <div class="pbminfotech-box-content">
                                                         <h3 class="pbmit-post-title">
-                                                            <a href="blog-single-details.html">How to Avoid EV Charger High Temperatures</a>
+                                                            <a href="blog-single-details.jsp">How to Avoid EV Charger High Temperatures</a>
                                                         </h3>
                                                         <div class="pbmit-date-admin-wraper d-flex align-items-center">
                                                             <div class="pbmit-meta-date pbmit-meta-line">
@@ -1979,7 +2074,7 @@
                                                         <div class="pbmit-meta-wraper">
                                                             <div class="pbmit-content-wrapper">
                                                                 <h3 class="pbmit-post-title">
-                                                                    <a href="blog-single-details.html">Top EV Charging Station Companies in 2024</a>
+                                                                    <a href="blog-single-details.jsp">Top EV Charging Station Companies in 2024</a>
                                                                 </h3>
                                                             </div>
                                                             <div class="pbmit-meta-wraper-inner">
@@ -2014,7 +2109,7 @@
                                                         <div class="pbmit-meta-wraper">
                                                             <div class="pbmit-content-wrapper">
                                                                 <h3 class="pbmit-post-title">
-                                                                    <a href="blog-single-details.html">Electric Vehicle Charging: Solutions & Strategies</a>
+                                                                    <a href="blog-single-details.jsp">Electric Vehicle Charging: Solutions & Strategies</a>
                                                                 </h3>
                                                             </div>
                                                             <div class="pbmit-meta-wraper-inner">
@@ -2049,7 +2144,7 @@
                                                         <div class="pbmit-meta-wraper">
                                                             <div class="pbmit-content-wrapper">
                                                                 <h3 class="pbmit-post-title">
-                                                                    <a href="blog-single-details.html">Energy resources and smart energy management</a>
+                                                                    <a href="blog-single-details.jsp">Energy resources and smart energy management</a>
                                                                 </h3>
                                                             </div>
                                                             <div class="pbmit-meta-wraper-inner">
@@ -2084,7 +2179,7 @@
                                                         <div class="pbmit-meta-wraper">
                                                             <div class="pbmit-content-wrapper">
                                                                 <h3 class="pbmit-post-title">
-                                                                    <a href="blog-single-details.html">How impacts EV Cybersecurity build your branded</a>
+                                                                    <a href="blog-single-details.jsp">How impacts EV Cybersecurity build your branded</a>
                                                                 </h3>
                                                             </div>
                                                             <div class="pbmit-meta-wraper-inner">
@@ -2123,7 +2218,7 @@
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime())
+                fetch('footer.jsp?v=' + new Date().getTime())
                         .then(response => response.text())
                         .then(data => {
                             document.querySelector('.site-footer').innerHTML = data;
@@ -2275,24 +2370,24 @@
                                 switch (itemText) {
                                     case 'Xem thông tin tài khoản':
                                         console.log('Navigate to account info');
-                                        // window.location.href = 'account-info.html';
+                                        // window.location.href = 'account-info.jsp';
                                         break;
                                     case 'Hồ sơ driver':
                                         console.log('Navigate to driver profile');
-                                        // window.location.href = 'driver-profile.html';
+                                        // window.location.href = 'driver-profile.jsp';
                                         break;
                                     case 'Cài đặt':
                                         console.log('Navigate to settings');
-                                        // window.location.href = 'settings.html';
+                                        // window.location.href = 'settings.jsp';
                                         break;
                                     case 'Trợ giúp':
                                         console.log('Navigate to help');
-                                        // window.location.href = 'help.html';
+                                        // window.location.href = 'help.jsp';
                                         break;
                                     case 'Đăng xuất':
                                         console.log('Logout user');
                                         // Add logout logic here
-                                        // window.location.href = 'logout.html';
+                                        // window.location.href = 'logout.jsp';
                                         break;
                                 }
 
@@ -2305,6 +2400,4 @@
                 });
         </script>
     </body>
-
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:31:26 GMT -->
 </html>

@@ -1,5 +1,4 @@
-
-
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!-- footer -->
 <footer class="site-footer footer-style-1 pbmit-bg-color-blackish">
     <div class="pbmit-footer-widget-area">
@@ -66,16 +65,16 @@
                         <div class="textwidget">
                             <ul>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">Home</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/about-us.html">About us</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/services.html">Service</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/our-history.html">Our history</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.html">Portfolio</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/our-plans.html">Our plans</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/blog-sortable-grid-view.html">Blogs</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/faq.html">FAQs</a></li>
-                                <!--<li><a href="http://localhost:8084/MapEV/index.html">Sign in</a></li>-->
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/about-us.jsp">About us</a></li>
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></li>
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/our-history.jsp">Our history</a></li>
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a></li>
+                                <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our plans</a></li>
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/blog-sortable-grid-view.jsp">Blogs</a></li>
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/faq.jsp">FAQs</a></li>
+                                <!--<li><a href="http://localhost:8084/MapEV/index.jsp">Sign in</a></li>-->
 
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/contact-us.html">Contact</a></li>
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/contact-us.jsp">Contact</a></li>
                             </ul>
                         </div>
                     </aside>
@@ -87,9 +86,9 @@
                             <ul>
                                 <li><a href="#">Instructions</a></li>
                                 <li><a href="http://localhost:8084/MapEV/map.jsp">Find station</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/privacy.html">Privacy policy</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/sitemap.html">Sitemap</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/comingsoon.html">App mobile</a></li>
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/privacy.jsp">Privacy policy</a></li>
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/sitemap.jsp">Sitemap</a></li>
+                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/comingsoon.jsp">App mobile</a></li>
                             </ul>
                         </div>
                     </div>

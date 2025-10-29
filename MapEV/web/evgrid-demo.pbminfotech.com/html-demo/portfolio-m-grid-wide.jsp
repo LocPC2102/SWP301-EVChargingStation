@@ -1,20 +1,25 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!doctype html>
 <html class="no-js" lang="en">
 
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-grid-col-3.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:25 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:20 GMT -->
 
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Portfolio Grid Col 3 – Evgrid Demo1 HTML Template</title>
+        <title>Portfolio M-Grid Col Wide – Evgrid Demo1 HTML Template</title>
         <meta name="robots" content="noindex, follow">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <!-- Favicon -->
         <link rel="shortcut icon" type="image/x-icon" href="images/fevicon.png">
+
         <!-- CSS
-           ============================================ -->
+        ============================================ -->
         <!-- Bootstrap CSS -->
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <!-- Fontawesome -->
@@ -25,12 +30,10 @@
         <link rel="stylesheet" href="css/pbminfotech-base-icons.css">
         <!-- Themify Icons -->
         <link rel="stylesheet" href="css/themify-icons.css">
-        <!-- Slick -->
+        <!-- Swiper -->
         <link rel="stylesheet" href="css/swiper.min.css">
         <!-- Magnific -->
         <link rel="stylesheet" href="css/magnific-popup.css">
-        <!-- AOS -->
-        <link rel="stylesheet" href="css/aos.css">
         <!-- Shortcode CSS -->
         <link rel="stylesheet" href="css/shortcode.css">
         <!-- Base CSS -->
@@ -71,6 +74,27 @@
 
             .pbmit-avatar-trigger.active i {
                 transform: rotate(180deg);
+            }
+            
+            .pbmit-avatar-trigger img {
+                width: 50px !important; /* Tăng kích thước chiều rộng */
+                height: 50px !important; /* Tăng kích thước chiều cao */
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                box-shadow:
+                    0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
+                    inset 0 0 8px rgba(255, 255, 255, 0.3); /* Hiệu ứng viền bên trong */
+                transition: all 0.3s ease;
+                cursor: pointer; /* Thêm con trỏ khi hover */
+                margin-right: 15px;
+            }
+
+            .pbmit-avatar-trigger img:hover {
+                transform: scale(1.05); /* Hiệu ứng phóng to nhẹ khi hover */
+                box-shadow:
+                    0 0 12px rgba(255, 255, 255, 0.7), /* Tăng ánh sáng bên ngoài khi hover */
+                    inset 0 0 12px rgba(255, 255, 255, 0.5); /* Tăng hiệu ứng viền bên trong khi hover */
             }
 
             .pbmit-dropdown-menu {
@@ -180,6 +204,7 @@
     </head>
 
     <body>
+
         <!-- Page Wrapper -->
         <div class="page-wrapper">
 
@@ -221,123 +246,214 @@
                                                         <a href="index-2.jsp">Home</a>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="about-us.html">About us</a>
+                                                        <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.html">Our History</a></li>
-                                                            <li><a href="our-plans.html">Our Plans</a></li>
-                                                            <li><a href="faq.html">Faq</a></li>
+                                                            <li><a href="our-history.jsp">Our History</a></li>
+                                                            <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
+                                                            <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="services.html">Services</a>
+                                                        <a href="services.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.html">Services</a></li>
-                                                            <li><a href="service-details.html">Service Detail</a></li>
+                                                            <li><a href="services.jsp">Services</a></li>
+                                                            <li><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="portfolio-m-grid-wide.html">Portfolio</a>
+                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
                                                         <ul>
-                                                            <li class="active">
-                                                                <a href="portfolio-grid-col-3.html">EV Charging station</a>
+                                                            <li class="">
+                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
                                                             </li>
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.html">Blogs</a>
+                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
                                                             <li class="dropdown">
                                                                 <a href="#">Vietnam blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
-                                                                    <li><a href="blog-classic.html">Overview</a></li>
-                                                                    <li><a href="blog-single-details.html">Detail</a>
+                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
+                                                                    <li><a href="blog-single-details.jsp">Detail</a>
                                                                     </li>
                                                                 </ul>
                                                             </li>
                                                         </ul>
                                                     </li>
-                                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
                                     </nav>
                                 </div>
                                 <div class="pbmit-right-box d-flex align-items-center">
-                                    <div class="pbmit-right-box d-flex align-items-center">
+                                    <!-- Check if user is logged in -->
+                                    <% if (session.getAttribute("user") != null) { %>
+                                    <!-- Logged in user - Show avatar dropdown -->
                                     <div class="pbmit-header-avatar-dropdown">
                                         <div class="pbmit-avatar-wrapper">
-                                            <a href="#" class="pbmit-avatar-trigger" title="User Menu">
-                                                <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
-                                                <i class="pbmit-base-icon-arrow-down"></i>
-                                            </a>
+                                            <div class="pbmit-avatar-trigger" title="User Menu">
+                                                <!-- Hiển thị avatar với logic đồng bộ -->
+                                                <c:choose>
+                                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                        <c:choose>
+                                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                <img src="${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                     alt="User Avatar" 
+                                                                     style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                        <!-- Fallback icon nếu ảnh không load được -->
+                                                        <div style="display: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                            <i class="pbmit-base-icon-user-3" style="font-size: 20px; color: white;"></i>
+                                                        </div>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <!-- Default avatar icon nếu chưa có ảnh -->
+                                                        <div style="width: 50px; height: 50px; border-radius: 50%;
+                                                             background: linear-gradient(135deg, #10b981, #059669);
+                                                             display: flex; align-items: center; justify-content: center;
+                                                             border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
+                                                             box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
+                                                             inset 0 0 8px rgba(16, 185, 129, 0.3); /* Hiệu ứng viền bên trong màu xanh */
+                                                             margin-right: 15px;
+                                                             cursor: pointer;">
+                                                            <svg width="32" height="32" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                            <circle cx="12" cy="7" r="4"/>
+                                                            </svg>
+                                                        </div>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                                <!--<i class="pbmit-base-icon-arrow-down"></i>-->
+                                            </div>
                                         </div>
                                         <div class="pbmit-dropdown-menu">
                                             <div class="pbmit-dropdown-header">
                                                 <div class="pbmit-user-info">
                                                     <div class="pbmit-user-avatar">
-                                                        <img src="images/avtar/avtar-img-01.jpg" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                        <!-- Avatar trong dropdown cũng đồng bộ -->
+                                                        <c:choose>
+                                                            <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
+                                                                <c:choose>
+                                                                    <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}">
+                                                                        <img src="${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:when>
+                                                                    <c:otherwise>
+                                                                        <img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" 
+                                                                             alt="User Avatar" 
+                                                                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                                    </c:otherwise>
+                                                                </c:choose>
+                                                                <!-- Fallback icon -->
+                                                                <div style="display: none; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;">
+                                                                    <i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i>
+                                                                </div>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <div style="width: 40px; height: 40px; border-radius: 50%;
+                                                                     background: linear-gradient(135deg, #10b981, #059669);
+                                                                     display: flex; align-items: center; justify-content: center;">
+                                                                    <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
+                                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                                    <circle cx="12" cy="7" r="4"/>
+                                                                    </svg>
+                                                                </div>
+                                                            </c:otherwise>
+                                                        </c:choose>
                                                     </div>
                                                     <div class="pbmit-user-details">
-                                                        <h4 class="pbmit-user-name">Minh béo</h4>
-                                                        <p class="pbmit-user-email">user@example.com</p>
+                                                        <h4 class="pbmit-user-name">
+                                                            <c:choose>
+                                                                <c:when test="${not empty sessionScope.user.fullName}">
+                                                                    ${sessionScope.user.fullName}
+                                                                </c:when>
+                                                                <c:otherwise>
+                                                                    User
+                                                                </c:otherwise>
+                                                            </c:choose>
+                                                        </h4>
+                                                        <p class="pbmit-user-email">${sessionScope.user.email}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
+                                                <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
                                                     <i class="pbmit-base-icon-user-3"></i>
                                                     <span>Profile manage</span>
-                                                </a>
-                                                <a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/manage-profile.jsp" class="pbmit-dropdown-item">
-                                                    <i class="pbmit-base-icon-settings"></i>
-                                                    <span>Settings</span>
                                                 </a>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
-                                                <a href="#" class="pbmit-dropdown-item pbmit-logout">
-                                                    <i class="pbmit-base-icon-logout"></i>
-                                                    <span>Logout</span>
-                                                </a>
+                                                <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
+                                                    <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
+                                                        <i class="pbmit-base-icon-logout"></i>
+                                                        <span>Logout</span>
+                                                    </button>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>
+                                    <% } else { %>
+                                    <!-- Not logged in - Show Sign In button -->
+                                    <div class="pbmit-sign-in-btn">
+                                        <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/index.html">
+                                            <span class="pbmit-button-text">
+                                                <i class="pbmit-base-icon-user-3"></i> Sign In
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <% } %>
+
                                     <div class="pbmit-header-search-btn">
                                         <a href="#" title="Search">
                                             <i class="pbmit-base-icon-search-1"></i>
                                         </a>
                                     </div>
                                     <div class="pbmit-button-box-second">
-                                        <a class="pbmit-btn " href="#">
-                                            <span class="pbmit-button-text">Find Station</span>	
+                                        <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp">
+                                            <span class="pbmit-button-text">Find Station</span>
                                             <span class="pbmit-button-icon-wrapper">
                                                 <span class="pbmit-button-icon">
-                                                    <i class="pbmit-base-icon-black-arrow-1"></i>		
+                                                    <i class="pbmit-base-icon-black-arrow-1"></i>
                                                 </span>
                                             </span>
                                         </a>
                                         <div class="pbmit-sticky-corner  pbmit-top-right-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill=""
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 16 16 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                         <div class="pbmit-sticky-corner pbmit-bottom-left-corner">
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
                                             <path d="M20 20V0C20 12 12 20 0 20H20Z" fill="red"></path>
                                             </svg>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -363,10 +479,6 @@
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
                                     <span><span class="post-root post post-post current-item">Portfolio</span></span>
-                                    <span class="sep">
-                                        <i class="pbmit-base-icon-angle-right"></i>
-                                    </span>
-                                    <span><span class="post-root post post-post current-item">EV Charging station</span></span>
                                 </div>
                             </div>
                         </div>
@@ -375,143 +487,147 @@
             </div>
             <!-- Title Bar End-->
 
+            <!-- Page Content -->
             <div class="page-content">
 
-                <!-- Portfolio Grid Col 3 -->
-                <section class="section-xl">
-                    <div class="container">
-                        <div class="row pbmit-element-posts-wrapper">
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-01b.webp" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Charging</a>
+                <!-- Masonry Grid Wide -->
+                <section class="section-xl pbmit-element-viewtype-masonry">
+                    <div class="container-fluid">
+                        <div class="portfolio-wrap p-3">
+                            <div class="row pbmit-element-posts-wrapper">
+                                <article class="pbmit-portfolio-style-1 col-md-6 col-lg-4">
+                                    <div class="pbminfotech-post-content">
+                                        <div class="pbmit-featured-img-wrapper">
+                                            <div class="pbmit-featured-wrapper">
+                                                <img src="images/portfolio/portfolio-img-01.webp" alt="">
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Safety &amp; Privacy</a>
-                                            </h3>
                                         </div>
-                                    </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
-                                </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-02b.jpg" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Corporate</a>
+                                        <div class="pbminfotech-box-content">
+                                            <div class="pbminfotech-titlebox">
+                                                <div class="pbmit-port-cat">
+                                                    <a href="portfolio-detail-style-02.jsp" rel="tag">Charging</a>
+                                                </div>
+                                                <h3 class="pbmit-portfolio-title">
+                                                    <a href="portfolio-detail-style-02.jsp">Safety &amp; Privacy</a>
+                                                </h3>
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Charging Service</a>
-                                            </h3>
                                         </div>
+                                        <a class="pbmit-link" href="portfolio-detail-style-02.jsp"></a>
                                     </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
-                                </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-03b.jpg" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Eco Fuel</a>
+                                </article>
+                                <article class="pbmit-portfolio-style-1 col-md-6 col-lg-4">
+                                    <div class="pbminfotech-post-content">
+                                        <div class="pbmit-featured-img-wrapper">
+                                            <div class="pbmit-featured-wrapper">
+                                                <img src="images/portfolio/portfolio-img-02.webp" alt="">
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Bikes & Cars</a>
-                                            </h3>
                                         </div>
-                                    </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
-                                </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-04b.webp" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Electric</a>
+                                        <div class="pbminfotech-box-content">
+                                            <div class="pbminfotech-titlebox">
+                                                <div class="pbmit-port-cat">
+                                                    <a href="portfolio-detail-style-02.jsp" rel="tag">Corporate</a>
+                                                </div>
+                                                <h3 class="pbmit-portfolio-title">
+                                                    <a href="portfolio-detail-style-02.jsp">Charging Service</a>
+                                                </h3>
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Build Station</a>
-                                            </h3>
                                         </div>
+                                        <a class="pbmit-link" href="portfolio-detail-style-02.jsp"></a>
                                     </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
-                                </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-05b.webp" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">EV Cars</a>
+                                </article>
+                                <article class="pbmit-portfolio-style-1 col-md-6 col-lg-4">
+                                    <div class="pbminfotech-post-content">
+                                        <div class="pbmit-featured-img-wrapper">
+                                            <div class="pbmit-featured-wrapper">
+                                                <img src="images/portfolio/portfolio-img-03.webp" alt="">
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Service & Repair</a>
-                                            </h3>
                                         </div>
-                                    </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
-                                </div>
-                            </article>
-                            <article class="pbmit-portfolio-style-1 col-md-4">
-                                <div class="pbminfotech-post-content">
-                                    <div class="pbmit-featured-img-wrapper">
-                                        <div class="pbmit-featured-wrapper">
-                                            <img src="images/portfolio/portfolio-img-06b.webp" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="pbminfotech-box-content">
-                                        <div class="pbminfotech-titlebox">
-                                            <div class="pbmit-port-cat">
-                                                <a href="portfolio-detail-style-02.html" rel="tag">Ev Station</a>
+                                        <div class="pbminfotech-box-content">
+                                            <div class="pbminfotech-titlebox">
+                                                <div class="pbmit-port-cat">
+                                                    <a href="portfolio-detail-style-02.jsp" rel="tag">Eco Fuel</a>
+                                                </div>
+                                                <h3 class="pbmit-portfolio-title">
+                                                    <a href="portfolio-detail-style-02.jsp">Bikes & Cars</a>
+                                                </h3>
                                             </div>
-                                            <h3 class="pbmit-portfolio-title">
-                                                <a href="portfolio-detail-style-02.html">Benefits EV-Car</a>
-                                            </h3>
                                         </div>
+                                        <a class="pbmit-link" href="portfolio-detail-style-02.jsp"></a>
                                     </div>
-                                    <a class="pbmit-link" href="portfolio-detail-style-02.html"></a>
-                                </div>
-                            </article>
+                                </article>
+                                <article class="pbmit-portfolio-style-1 col-md-6 col-lg-4">
+                                    <div class="pbminfotech-post-content">
+                                        <div class="pbmit-featured-img-wrapper">
+                                            <div class="pbmit-featured-wrapper">
+                                                <img src="images/portfolio/portfolio-img-04.webp" alt="">
+                                            </div>
+                                        </div>
+                                        <div class="pbminfotech-box-content">
+                                            <div class="pbminfotech-titlebox">
+                                                <div class="pbmit-port-cat">
+                                                    <a href="portfolio-detail-style-02.jsp" rel="tag">Electric</a>
+                                                </div>
+                                                <h3 class="pbmit-portfolio-title">
+                                                    <a href="portfolio-detail-style-02.jsp">Build Station</a>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-link" href="portfolio-detail-style-02.jsp"></a>
+                                    </div>
+                                </article>
+                                <article class="pbmit-portfolio-style-1 col-md-6 col-lg-4">
+                                    <div class="pbminfotech-post-content">
+                                        <div class="pbmit-featured-img-wrapper">
+                                            <div class="pbmit-featured-wrapper">
+                                                <img src="images/portfolio/portfolio-img-05.webp" alt="">
+                                            </div>
+                                        </div>
+                                        <div class="pbminfotech-box-content">
+                                            <div class="pbminfotech-titlebox">
+                                                <div class="pbmit-port-cat">
+                                                    <a href="portfolio-detail-style-02.jsp" rel="tag">EV Cars</a>
+                                                </div>
+                                                <h3 class="pbmit-portfolio-title">
+                                                    <a href="portfolio-detail-style-02.jsp">Service & Repair</a>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-link" href="portfolio-detail-style-02.jsp"></a>
+                                    </div>
+                                </article>
+                                <article class="pbmit-portfolio-style-1 col-md-6 col-lg-4">
+                                    <div class="pbminfotech-post-content">
+                                        <div class="pbmit-featured-img-wrapper">
+                                            <div class="pbmit-featured-wrapper">
+                                                <img src="images/portfolio/portfolio-img-06.webp" alt="">
+                                            </div>
+                                        </div>
+                                        <div class="pbminfotech-box-content">
+                                            <div class="pbminfotech-titlebox">
+                                                <div class="pbmit-port-cat">
+                                                    <a href="portfolio-detail-style-02.jsp" rel="tag">Ev Station</a>
+                                                </div>
+                                                <h3 class="pbmit-portfolio-title">
+                                                    <a href="portfolio-detail-style-02.jsp">Benefits EV-Car</a>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <a class="pbmit-link" href="portfolio-detail-style-02.jsp"></a>
+                                    </div>
+                                </article>
+                            </div>
                         </div>
                     </div>
                 </section>
-                <!-- Portfolio Grid Col 3 End -->
+                <!-- Masonry Grid Wide End -->
 
             </div>
+            <!-- Page Content End -->
 
             <!-- footer -->
             <footer class="site-footer"></footer>
             <script>
-                fetch('footer.html?v=' + new Date().getTime()) 
+                fetch('footer.jsp?v=' + new Date().getTime()) 
                     .then(response => response.text())
                     .then(data => {
                         document.querySelector('.site-footer').innerHTML = data;
@@ -549,8 +665,8 @@
         </div>
         <!-- Scroll To Top End -->
 
-        <!-- JS
-                ============================================ -->
+        <!-- JS 
+        ============================================ -->
         <!-- jQuery JS -->
         <script src="js/jquery.min.js"></script>
         <!-- Popper JS -->
@@ -571,10 +687,10 @@
         <script src="js/circle-progress.js"></script>
         <!-- countdown JS -->
         <script src="js/jquery.countdown.min.js"></script>
+        <!-- masonry JS -->
+        <script src="js/masonry.min.js"></script>
         <!-- AOS -->
         <script src="js/aos.js"></script>
-        <!-- Circle Progres -->
-        <script src='js/circle-progress.min.js'></script>
         <!-- GSAP -->
         <script src='js/gsap.js'></script>
         <!-- Scroll Trigger -->
@@ -583,8 +699,8 @@
         <script src='js/SplitText.js'></script>
         <!-- Magnetic -->
         <script src='js/magnetic.js'></script>
-        <!-- Scripts JS -->
-        <script src="js/masonry.min.js"></script>
+        <!-- Isotope JS -->
+        <script src="js/isotope.pkgd.min.js"></script>
         <!-- GSAP Animation -->
         <script src='js/gsap-animation.js'></script>
         <!-- Theia Sticky -->
@@ -595,7 +711,7 @@
         <script>(function () {
                         function c() {
                             var b = a.contentDocument || a.contentWindow.document; if (b) {
-                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094cba8ad4fd02',t:'MTc1ODExOTQwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                                var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98094cb5dd7ffd02',t:'MTc1ODExOTQwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
                                 b.getElementsByTagName('head')[0].appendChild(d)
                             }
                         }
@@ -625,7 +741,7 @@
         <script defer
                 src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
                 integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
-                data-cf-beacon='{"rayId":"98094cba8ad4fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
+                data-cf-beacon='{"rayId":"98094cb5dd7ffd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
         crossorigin="anonymous"></script>
         <!-- Avatar Dropdown JavaScript -->
         <script>
@@ -670,24 +786,24 @@
                                     switch (itemText) {
                                         case 'Xem thông tin tài khoản':
                                             console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.html';
+                                            // window.location.href = 'account-info.jsp';
                                             break;
                                         case 'Hồ sơ driver':
                                             console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.html';
+                                            // window.location.href = 'driver-profile.jsp';
                                             break;
                                         case 'Cài đặt':
                                             console.log('Navigate to settings');
-                                            // window.location.href = 'settings.html';
+                                            // window.location.href = 'settings.jsp';
                                             break;
                                         case 'Trợ giúp':
                                             console.log('Navigate to help');
-                                            // window.location.href = 'help.html';
+                                            // window.location.href = 'help.jsp';
                                             break;
                                         case 'Đăng xuất':
                                             console.log('Logout user');
                                             // Add logout logic here
-                                            // window.location.href = 'logout.html';
+                                            // window.location.href = 'logout.jsp';
                                             break;
                                     }
 
@@ -701,6 +817,6 @@
         </script>
     </body>
 
-    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-grid-col-3.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:25 GMT -->
+    <!-- Mirrored from evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 17 Sep 2025 14:32:20 GMT -->
 
 </html>

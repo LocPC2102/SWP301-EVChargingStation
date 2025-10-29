@@ -2,13 +2,36 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %> 
+<%@ include file="admin-header.jsp" %>
 <fmt:setLocale value="${sessionScope.currentLocale}" /> 
 <fmt:setBundle basename="i18n.messages" /> 
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 <%-- Thêm Font Awesome nếu bạn chưa có trong layout chính --%>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+<style>
+    .filter-bar {
+        border:none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+    }
+    .btn-delete {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .btn-detail-staff {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+        margin-left: 5px;
+    }
+</style>
 
 <h2><fmt:message key="staffList.title" /></h2>
 
@@ -51,13 +74,9 @@
             <div class="stat-main">
                 <%-- Thay thế thẻ formatNumber bằng text cứng --%>
                 <p><fmt:formatNumber value="${totalCashHandledToday}" type="currency" currencyCode="VND" maxFractionDigits="0"/></p>
-                <span class="stat-from">from 2024</span>
             </div>
             
-            <span class="stat-change increase">
-                <i class="fas fa-arrow-up"></i>
-                5.9%
-            </span>
+
         </div>
     </div>
 
@@ -236,51 +255,6 @@
     </tbody>
 </table>
 
-<style>
-    /* --- CSS Nút Bấm Cũ --- */
-    .btn-delete {
-        background-color: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px;
-    }
-    .btn-detail-staff{
-        background-color: #007bff; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; margin-left: 5px;
-    }
-    .filter-bar { background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); transition: all 0.3s; }
-    .new-filter-form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    /* --- A. Nhóm Search (Trái) --- */
-    .search-group-wrapper { display: flex; align-items: center; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; transition: all 0.3s; flex-grow: 1; min-width: 300px; }
-    .search-group-wrapper:focus-within { border-color: var(--dark-accent-color); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
-    .search-type-select { padding: 9px 12px; border: none; border-right: 1px solid #e5e7eb; background-color: #f9fafb; color: #4b5563; font-weight: 500; cursor: pointer; transition: all 0.3s; }
-    .search-type-select:focus { outline: none; }
-    .search-input-wrapper { position: relative; display: flex; align-items: center; flex-grow: 1; }
-    .search-input-wrapper .search-icon { position: absolute; left: 10px; width: 20px; height: 20px; color: #9ca3af; }
-    .search-input-wrapper .search-icon svg { width: 100%; height: 100%; }
-    .search-input-main { width: 100%; padding: 10px 12px 10px 38px; border: none; font-size: 14px; transition: all 0.3s; }
-    .search-input-main:focus { outline: none; }
-    /* --- B. Nhóm Actions (Phải) --- */
-    .filter-actions-wrapper { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .filter-select-dropdown { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; background-color: #ffffff; transition: all 0.3s; min-width: 140px; }
-    .filter-select-dropdown:focus { border-color: var(--dark-accent-color); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); outline: none; }
-    .btn-filter { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 6px; cursor: pointer; text-decoration: none; font-weight: 500; background-color: #111827; color: white; border: 1px solid #111827; transition: all 0.2s; }
-    .btn-filter:hover { background-color: #374151; }
-    .btn-filter svg { width: 16px; height: 16px; }
-    .btn-clear-filter { padding: 8px 12px; color: #4b5563; font-weight: 500; text-decoration: none; border-radius: 6px; transition: all 0.2s; }
-    .btn-clear-filter:hover { background-color: #f3f4f6; color: #111827; }
-    /* --- Dark Mode cho Filter Mới --- */
-    body.dark-mode .filter-bar { background-color: rgba(31, 41, 55, 0.3); border-color: rgba(255, 255, 255, 0.1); box-shadow: none; backdrop-filter: blur(8px); }
-    body.dark-mode .search-group-wrapper { background-color: transparent; border-color: rgba(255, 255, 255, 0.2); }
-    body.dark-mode .search-group-wrapper:focus-within { border-color: var(--dark-accent-color); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); }
-    body.dark-mode .search-type-select { background-color: rgba(31, 41, 55, 0.5); border-right-color: rgba(255, 255, 255, 0.1); color: #c9d1d9; }
-    body.dark-mode .search-input-wrapper .search-icon { color: #8b949e; }
-    body.dark-mode .search-input-main { background-color: transparent; color: #c9d1d9; }
-    body.dark-mode .search-input-main::placeholder { color: #8b949e; }
-    body.dark-mode .filter-select-dropdown { background-color: transparent; border-color: rgba(255, 255, 255, 0.2); color: #c9d1d9; }
-    body.dark-mode .filter-select-dropdown option { background-color: #0D1117; color: #c9d1d9; }
-    body.dark-mode .btn-filter { background-color: var(--dark-accent-color); border-color: var(--dark-accent-color); color: white; }
-    body.dark-mode .btn-filter:hover { filter: brightness(1.15); }
-    body.dark-mode .btn-clear-filter { color: #8b949e; }
-    body.dark-mode .btn-clear-filter:hover { background-color: rgba(255, 255, 255, 0.1); color: #f0f6fc; }
-
-</style>
        
 <script>
     document.addEventListener('DOMContentLoaded', function () {

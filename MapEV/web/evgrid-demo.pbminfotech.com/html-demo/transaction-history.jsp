@@ -665,11 +665,30 @@
                 display: inline-block;
                 text-align: center;
             }
+            .payment-badge.subscription-payment {
+                background: linear-gradient(135deg, #bae6fd, #7dd3fc); /* Xanh pastel nhạt đến đậm */
+                color: #0369a1; /* Xanh đậm */
+                font-weight: 600;
+                padding: 6px 12px;
+                border-radius: 20px;
+                display: inline-block;
+                text-align: center;
+            }
 
             /* Wallet Topup */
             .payment-badge.wallet-topup {
                 background: linear-gradient(135deg, #FFE5D0, #FFC4A3); /* Da pastel nhạt đến đậm */
                 color: #B35C2D; /* Cam đất đậm */
+                font-weight: 600;
+                padding: 6px 12px;
+                border-radius: 20px;
+                display: inline-block;
+                text-align: center;
+            }
+
+            .payment-badge.cash-topup {
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0); /* Pastel xanh lá nhạt -> xanh lá trung tính */
+                color: #065f46; /* Xanh lá đậm cho chữ */
                 font-weight: 600;
                 padding: 6px 12px;
                 border-radius: 20px;
@@ -777,9 +796,285 @@
                 }
 
             }
+            /* Toast Notification */
+            .toast-container {
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                z-index: 9999;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                pointer-events: none;
+            }
+
+            .toast {
+                pointer-events: auto;
+                background: rgba(255, 255, 255, 0.8); /* Màu trắng với độ trong suốt 80% */
+                backdrop-filter: blur(10px); /* Làm mờ nền phía sau */
+                border-radius: 12px;
+                padding: 16px 20px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 320px;
+                max-width: 400px;
+                animation: slideIn 0.3s ease-out;
+                border-left: 4px solid #10b981;
+            }
+
+            .toast.toast-error {
+                border-left-color: #ef4444;
+            }
+
+            .toast.toast-hiding {
+                animation: slideOut 0.3s ease-in forwards;
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+
+            .toast-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .toast-icon.error {
+                background: linear-gradient(135deg, #fee2e2, #fecaca);
+            }
+
+            .toast-icon svg {
+                width: 20px;
+                height: 20px;
+                color: #059669;
+            }
+
+            .toast-icon.error svg {
+                color: #dc2626;
+            }
+
+            .toast-content {
+                flex: 1;
+            }
+
+            .toast-title {
+                font-size: 15px;
+                font-weight: 600;
+                color: #1f2937;
+                margin: 0 0 4px 0;
+            }
+
+            .toast-message {
+                font-size: 13px;
+                color: #6b7280;
+                margin: 0;
+            }
+
+            .toast-close {
+                width: 28px;
+                height: 28px;
+                border: none;
+                background: #f3f4f6;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+            }
+
+            .toast-close:hover {
+                background: #e5e7eb;
+            }
+
+            .toast-close svg {
+                width: 16px;
+                height: 16px;
+                color: #6b7280;
+            }
+
+            .toast-progress {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 3px;
+                background: #10b981;
+                border-radius: 0 0 12px 12px;
+                animation: progress 8s linear forwards;
+            }
+
+            .toast-progress.error {
+                background: #ef4444;
+            }
+
+            @keyframes progress {
+                from {
+                    width: 100%;
+                }
+                to {
+                    width: 0%;
+                }
+            }
+
+            /* Pagination Styles */
+            .pagination-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 24px;
+                padding: 20px 0;
+                border-top: 1px solid #e5e7eb;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .pagination-info {
+                font-size: 14px;
+                color: #6b7280;
+                font-weight: 500;
+            }
+
+            .pagination-controls {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+            }
+
+            .page-btn {
+                min-width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid #d1d5db;
+                background: white;
+                color: #374151;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                padding: 0 12px;
+            }
+
+            .page-btn:hover {
+                background: #f9fafb;
+                border-color: #10b981;
+                color: #10b981;
+            }
+
+            .page-btn.active {
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border-color: #10b981;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+            }
+
+            .page-btn i {
+                font-size: 18px;
+            }
+
+            .jump-to-page {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .jump-to-page span {
+                font-size: 14px;
+                color: #6b7280;
+                font-weight: 500;
+            }
+
+            .jump-to-page input {
+                width: 60px;
+                padding: 8px 12px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                font-size: 14px;
+                text-align: center;
+            }
+
+            .jump-to-page input:focus {
+                outline: none;
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+
+            .jump-btn {
+                padding: 8px 16px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .jump-btn:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+            }
+
+            /* Responsive Pagination */
+            @media (max-width: 768px) {
+                .pagination-container {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .pagination-info,
+                .jump-to-page {
+                    justify-content: center;
+                    text-align: center;
+                }
+
+                .pagination-controls {
+                    justify-content: center;
+                    flex-wrap: wrap;
+                }
+
+                .page-btn {
+                    min-width: 36px;
+                    height: 36px;
+                    font-size: 13px;
+                }
+            }
         </style>
     </head>
+    <fmt:setLocale value="vi_VN" />
     <body>
+        <div class="toast-container" id="toastContainer"></div>
         <div class="app-container">
             <!-- Sidebar -->
             <c:set var="activePage" value="history" scope="request"/>
@@ -798,7 +1093,9 @@
                                 <div class="filter-tabs">
                                     <button class="filter-tab transaction-type active" onclick="filterTransactionsByType('all')">All</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('charge-payment')">Charge Payment</button>
+                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('subscription-payment')">Subsription Payment</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('wallet-topup')">Wallet Topup</button>
+                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('cash-topup')">Cash Topup</button>
                                 </div>
                             </div>
 
@@ -886,10 +1183,14 @@
                                                     <td>
                                                         <span class="payment-badge
                                                               <c:if test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>charge-payment</c:if>
-                                                              <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>">
+                                                              <c:if test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
+                                                              <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
+                                                              <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>">
                                                             <c:choose>
                                                                 <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                                <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
                                                                 <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                                <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash Topup</c:when>
                                                                 <c:otherwise>${t.transactionType}</c:otherwise>
                                                             </c:choose>
                                                         </span>
@@ -907,6 +1208,7 @@
                                                                 data-paymentdetails="${fn:escapeXml(t.paymentDetails)}"
                                                                 data-transactiontype="<c:choose>
                                                                     <c:when test='${fn:toUpperCase(t.transactionType) == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                                    <c:when test='${fn:toUpperCase(t.transactionType) == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
                                                                     <c:when test='${fn:toUpperCase(t.transactionType) == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
                                                                     <c:otherwise>${t.transactionType}</c:otherwise>
                                                                 </c:choose>"
@@ -943,6 +1245,78 @@
                                 </tbody>
                             </table>
                         </div>
+                        <!-- Pagination -->
+                        <c:if test="${totalPages > 1}">
+                            <div class="pagination-container">
+                                <div class="pagination-info">
+                                    Showing page ${currentPage} of ${totalPages} 
+                                    (${totalTransactions} transactions)
+                                </div>
+
+                                <div class="pagination-controls">
+                                    <!-- Xây dựng base URL -->
+                                    <c:choose>
+                                        <c:when test="${isFiltered eq true and not empty fromDate and not empty toDate}">
+                                            <c:set var="baseUrl" value="TransactionController?action=filterByDate&fromDate=${fromDate}&toDate=${toDate}" />
+                                        </c:when>
+                                        <c:otherwise>
+                                            <c:set var="baseUrl" value="TransactionController?action=view" />
+                                        </c:otherwise>
+                                    </c:choose>
+
+                                    <!-- First Page -->
+                                    <c:if test="${currentPage > 1}">
+                                        <a href="${baseUrl}&page=1" class="page-btn">
+                                            <i class='bx bx-chevrons-left'></i>
+                                        </a>
+                                    </c:if>
+
+                                    <!-- Previous Page -->
+                                    <c:if test="${currentPage > 1}">
+                                        <a href="${baseUrl}&page=${currentPage - 1}" class="page-btn">
+                                            <i class='bx bx-chevron-left'></i>
+                                        </a>
+                                    </c:if>
+
+                                    <!-- Page Numbers -->
+                                    <c:forEach begin="${currentPage - 2 < 1 ? 1 : currentPage - 2}" 
+                                               end="${currentPage + 2 > totalPages ? totalPages : currentPage + 2}" 
+                                               var="i">
+                                        <a href="${baseUrl}&page=${i}" 
+                                           class="page-btn ${i == currentPage ? 'active' : ''}">
+                                            ${i}
+                                        </a>
+                                    </c:forEach>
+
+                                    <!-- Next Page -->
+                                    <c:if test="${currentPage < totalPages}">
+                                        <a href="${baseUrl}&page=${currentPage + 1}" class="page-btn">
+                                            <i class='bx bx-chevron-right'></i>
+                                        </a>
+                                    </c:if>
+
+                                    <!-- Last Page -->
+                                    <c:if test="${currentPage < totalPages}">
+                                        <a href="${baseUrl}&page=${totalPages}" class="page-btn">
+                                            <i class='bx bx-chevrons-right'></i>
+                                        </a>
+                                    </c:if>
+                                </div>
+
+                                <!-- Jump to Page -->
+                                <div class="jump-to-page">
+                                    <span>Go to page:</span>
+                                    <input type="number" 
+                                           id="jumpPageInput" 
+                                           min="1" 
+                                           max="${totalPages}" 
+                                           value="${currentPage}"
+                                           onkeypress="if (event.key === 'Enter')
+                               jumpToPage()">
+                                    <button onclick="jumpToPage()" class="jump-btn">Go</button>
+                                </div>
+                            </div>
+                        </c:if>
                     </div>
                 </div>
             </div>
@@ -1059,7 +1433,7 @@
                                 <span class="bill-value amount-highlight" id="billAmount">-</span>
                             </div>
                         </div>
-                        
+
                     </div>
                 </div>
             </div>
@@ -1109,8 +1483,12 @@
 
                 rows.forEach(row => {
                     const rowStatus = row.dataset.status.toLowerCase();
-                    const transactionType = row.querySelector('.payment-badge').classList.contains('charge-payment')
+                    const transactionType = row.querySelector('.payment-badge').classList.contains('cash-topup')
+                            ? 'cash-topup'
+                            : row.querySelector('.payment-badge').classList.contains('charge-payment')
                             ? 'charge-payment'
+                            : row.querySelector('.payment-badge').classList.contains('subscription-payment')
+                            ? 'subscription-payment'
                             : row.querySelector('.payment-badge').classList.contains('wallet-topup')
                             ? 'wallet-topup'
                             : 'all';
@@ -1188,6 +1566,14 @@
                 setInnerText("billAmount", button.dataset.amount);
                 setInnerText("billStatus", button.dataset.status);
                 setInnerText("billTransactionType", button.dataset.transactiontype);
+                const transactionType = button.dataset.transactiontype.toUpperCase().trim();
+                const billInvoiceRow = document.getElementById("billInvoiceNumber").closest(".bill-row");
+
+                if (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP") {
+                    billInvoiceRow.style.display = "none";
+                } else {
+                    billInvoiceRow.style.display = "flex";
+                }
             }
 
             // Helper function to toggle field visibility based on data value
@@ -1268,6 +1654,110 @@
                 if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
                     dropdown.classList.remove('show');
                 }
+            });
+        </script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Check for success/error messages from the server
+            <c:if test="${not empty SUCCESS}">
+                showToast('Success', '${SUCCESS}', 'success');
+            </c:if>
+            <c:if test="${not empty ERROR}">
+                showToast('Error', '${ERROR}', 'error');
+            </c:if>
+            });
+
+            function showToast(title, message, type = 'success') {
+                const container = document.getElementById('toastContainer');
+                const toastId = 'toast-' + Date.now();
+
+                const toast = document.createElement('div');
+                toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
+                toast.id = toastId;
+                toast.style.position = 'relative';
+                const iconSvg = type === 'success'
+                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+                toast.innerHTML =
+                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                        iconSvg +
+                        '</div>' +
+                        '<div class="toast-content">' +
+                        '<p class="toast-title">' + title + '</p>' +
+                        (message ? '<p class="toast-message">' + message + '</p>' : '') +
+                        '</div>' +
+                        '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                        '</svg>' +
+                        '</button>' +
+                        '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
+                container.appendChild(toast);
+
+                // Auto hide after 5 seconds
+                setTimeout(function () {
+                    hideToast(toastId);
+                }, 8000);
+
+            }
+
+            function hideToast(toastId) {
+                const toast = document.getElementById(toastId);
+                if (toast) {
+                    toast.classList.add('toast-hiding');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }
+            }
+
+            function showStatusError(status) {
+                let message = '';
+                if (status === 'Pending') {
+                    message = 'Your account is pending verification. Please complete the verification process to use this feature.';
+                } else if (status === 'Rejected') {
+                    message = 'Your account has been rejected. Please contact support for further assistance.';
+                } else {
+                    message = 'Your account status does not allow you to use this feature.';
+                }
+
+                // Hiển thị thông báo lỗi trong toast
+                showToast('Access Denied', message, 'error');
+            }
+        </script>
+        <script>
+            // Jump to specific page - cập nhật để giữ filter
+            function jumpToPage() {
+                const input = document.getElementById('jumpPageInput');
+                const page = parseInt(input.value);
+                const maxPage = ${totalPages};
+
+                if (page >= 1 && page <= maxPage) {
+                    const isFiltered = ${not empty isFiltered and isFiltered};
+                    const fromDate = '${not empty fromDate ? fromDate : ""}';
+                    const toDate = '${not empty toDate ? toDate : ""}';
+
+                    let url = 'TransactionController?';
+
+                    if (isFiltered && fromDate && toDate) {
+                        url += 'action=filterByDate&fromDate=' + fromDate + '&toDate=' + toDate + '&page=' + page;
+                    } else {
+                        url += 'action=view&page=' + page;
+                    }
+
+                    window.location.href = url;
+                } else {
+                    showToast('Invalid Page', 'Please enter a page number between 1 and ' + maxPage, 'error');
+                }
+            }
+
+            // Debug - log filter status
+            console.log('Filter Status:', {
+                isFiltered: ${not empty isFiltered and isFiltered},
+                fromDate: '${not empty fromDate ? fromDate : ""}',
+                toDate: '${not empty toDate ? toDate : ""}',
+                currentPage: ${currentPage},
+                totalPages: ${totalPages}
             });
         </script>
     </body>

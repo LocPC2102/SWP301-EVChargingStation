@@ -136,81 +136,7 @@ public class ChargingSessionDAO {
         return 0;
     }
 
-    public boolean startChargingSession(String userId, String vehicleId, String connectorId, String bookingId) {
-        System.out.println("===== [DEBUG] Starting Charging Session ===== - ChargingSessionDAO.java:140");
-        System.out.println("UserId: - ChargingSessionDAO.java:141" + userId);
-        System.out.println("VehicleId: - ChargingSessionDAO.java:142" + vehicleId);
-        System.out.println("ConnectorId: - ChargingSessionDAO.java:143" + connectorId);
-        System.out.println("BookingId: - ChargingSessionDAO.java:144" + bookingId);
-
-        String sessionId = UUID.randomUUID().toString();
-
-        String getPriceSQL = "SELECT BasePricePerKWH FROM Connectors WHERE ConnectorId = ?";
-
-        String insertSessionSQL = "INSERT INTO ChargingSessions "
-                + "(SessionId, UserId, VehicleId, ConnectorId, BookingId, "
-                + "BasePricePerKWH, AppliedPricePerKWH, StartTime, Status, EnergyDeliveredKWH, TotalCost) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, GETDATE(), 'Active', 0, 0)";
-
-        String updateConnectorSQL = "UPDATE Connectors SET Status = 'Charging' WHERE ConnectorId = ?";
-
-        try ( Connection conn = DBUtils.getConnection()) {
-            conn.setAutoCommit(false);
-
-            double basePrice = 5000.0;
-
-            try ( PreparedStatement stmt = conn.prepareStatement(getPriceSQL)) {
-                stmt.setString(1, connectorId);
-                ResultSet rs = stmt.executeQuery();
-
-                if (rs.next()) {
-                    basePrice = rs.getDouble("BasePricePerKWH");
-                    System.out.println("[DEBUG] Base price: - ChargingSessionDAO.java:168" + basePrice);
-                } else {
-                    System.out.println("[ERROR] Connector not found: - ChargingSessionDAO.java:170" + connectorId);
-                    conn.rollback();
-                    return false;
-                }
-            }
-
-            try ( PreparedStatement stmt = conn.prepareStatement(insertSessionSQL)) {
-                stmt.setString(1, sessionId);
-                stmt.setString(2, userId);
-                stmt.setString(3, vehicleId);
-                stmt.setString(4, connectorId);
-                stmt.setString(5, bookingId);
-                stmt.setDouble(6, basePrice);
-                stmt.setDouble(7, basePrice);
-
-                int result = stmt.executeUpdate();
-                System.out.println("[DEBUG] Session inserted: - ChargingSessionDAO.java:186" + result + " rows");
-
-                if (result <= 0) {
-                    conn.rollback();
-                    return false;
-                }
-            }
-
-            try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
-                stmt.setString(1, connectorId);
-                stmt.executeUpdate();
-                System.out.println("[DEBUG] Connector status updated to Charging - ChargingSessionDAO.java:197");
-            }
-
-            conn.commit();
-            System.out.println("[DEBUG] ✓ Charging session started successfully - ChargingSessionDAO.java:201");
-            System.out.println("[DEBUG] SessionId: - ChargingSessionDAO.java:202" + sessionId);
-            System.out.println("=========================================== - ChargingSessionDAO.java:203");
-            return true;
-
-        } catch (Exception e) {
-            System.out.println("[ERROR] Error in startChargingSession: - ChargingSessionDAO.java:207" + e.getMessage());
-            e.printStackTrace();
-            return false;
-        }
-    }
-
-public boolean stopChargingSession(String sessionId) {
+    public boolean stopChargingSession(String sessionId) {
         String updateSessionSQL = "UPDATE cs SET "
                 + "cs.EndTime = GETDATE(), "
                 + "cs.Status = 'Completed', "
@@ -250,7 +176,7 @@ public boolean stopChargingSession(String sessionId) {
         String updateSubscriptionUsedKWhSQL = "UPDATE UserSubscriptions SET UsedFreeKWH = UsedFreeKWH + ? "
                 + "WHERE UserId = ? AND Status = 'Active' AND EndDate > GETDATE()";
 
-        try (Connection conn = DBUtils.getConnection()) {
+        try ( Connection conn = DBUtils.getConnection()) {
             conn.setAutoCommit(false);
 
             try {
@@ -260,7 +186,7 @@ public boolean stopChargingSession(String sessionId) {
                 double walletBalanceBefore = 0;
                 double appliedPricePerKWH = 0;
                 String sessionStatus = null;
-                
+
                 // Subscription info
                 String planName = "No Plan";
                 double freeKWhRemaining = 0;
@@ -269,7 +195,7 @@ public boolean stopChargingSession(String sessionId) {
 
                 // STEP 0: Check if session is still active
                 String checkSessionSQL = "SELECT Status, UserId FROM ChargingSessions WHERE SessionId = ?";
-                try (PreparedStatement stmt = conn.prepareStatement(checkSessionSQL)) {
+                try ( PreparedStatement stmt = conn.prepareStatement(checkSessionSQL)) {
                     stmt.setString(1, sessionId);
                     ResultSet rs = stmt.executeQuery();
                     if (rs.next()) {
@@ -289,7 +215,7 @@ public boolean stopChargingSession(String sessionId) {
                 }
 
                 // STEP 1: Update session energy
-                try (PreparedStatement stmt = conn.prepareStatement(updateSessionSQL)) {
+                try ( PreparedStatement stmt = conn.prepareStatement(updateSessionSQL)) {
                     stmt.setString(1, sessionId);
                     int result = stmt.executeUpdate();
                     if (result <= 0) {
@@ -303,7 +229,7 @@ public boolean stopChargingSession(String sessionId) {
                 // STEP 2: Get session info
                 String getSessionSQL = "SELECT cs.EnergyDeliveredKWH, cs.UserId, cs.BasePricePerKWH, cs.AppliedPricePerKWH "
                         + "FROM ChargingSessions cs WHERE cs.SessionId = ?";
-                try (PreparedStatement stmt = conn.prepareStatement(getSessionSQL)) {
+                try ( PreparedStatement stmt = conn.prepareStatement(getSessionSQL)) {
                     stmt.setString(1, sessionId);
                     ResultSet rs = stmt.executeQuery();
                     if (rs.next()) {
@@ -321,18 +247,18 @@ public boolean stopChargingSession(String sessionId) {
                         + "INNER JOIN SubscriptionPlans sp ON us.PlanId = sp.PlanId "
                         + "WHERE us.UserId = ? AND us.Status = 'Active' AND us.EndDate > GETDATE()";
 
-                try (PreparedStatement stmt = conn.prepareStatement(getSubscriptionSQL)) {
+                try ( PreparedStatement stmt = conn.prepareStatement(getSubscriptionSQL)) {
                     stmt.setString(1, userId);
                     ResultSet rs = stmt.executeQuery();
-                    
+
                     if (rs.next()) {
                         planName = rs.getString("PlanName");
                         double monthlyFreeKWH = rs.getDouble("MonthlyFreeKWH");
                         discountPercent = rs.getDouble("PriceDiscountPercent");
                         double usedFreeKWH = rs.getDouble("UsedFreeKWH");
-                        
+
                         freeKWhRemaining = Math.max(0, monthlyFreeKWH - usedFreeKWH);
-                        
+
                         System.out.println("Active subscription: - ChargingSessionDAO.java:336" + planName);
                         System.out.println("Monthly Free kWh: - ChargingSessionDAO.java:337" + monthlyFreeKWH);
                         System.out.println("Used Free kWh: - ChargingSessionDAO.java:338" + usedFreeKWH);
@@ -345,7 +271,7 @@ public boolean stopChargingSession(String sessionId) {
 
                 // STEP 4: CALCULATE COST WITH SUBSCRIPTION
                 double chargableKWh = energyDelivered;
-                
+
                 // Trừ Free kWh trước
                 if (freeKWhRemaining > 0) {
                     if (energyDelivered <= freeKWhRemaining) {
@@ -358,7 +284,7 @@ public boolean stopChargingSession(String sessionId) {
                         System.out.println("✅ Used - ChargingSessionDAO.java:358" + freeKWhUsedInSession + " Free kWh, charging " + chargableKWh + " kWh");
                     }
                 }
-                
+
                 // Áp dụng discount cho phần còn lại
                 if (chargableKWh > 0 && discountPercent > 0) {
                     double discountMultiplier = (100 - discountPercent) / 100.0;
@@ -374,7 +300,7 @@ public boolean stopChargingSession(String sessionId) {
 
                 // STEP 5: UPDATE ChargingSession với TotalCost đã tính
                 String updateCostSQL = "UPDATE ChargingSessions SET TotalCost = ? WHERE SessionId = ?";
-                try (PreparedStatement stmt = conn.prepareStatement(updateCostSQL)) {
+                try ( PreparedStatement stmt = conn.prepareStatement(updateCostSQL)) {
                     stmt.setDouble(1, totalCost);
                     stmt.setString(2, sessionId);
                     stmt.executeUpdate();
@@ -383,7 +309,7 @@ public boolean stopChargingSession(String sessionId) {
 
                 // STEP 6: UPDATE UserSubscriptions UsedFreeKWH
                 if (freeKWhUsedInSession > 0) {
-                    try (PreparedStatement stmt = conn.prepareStatement(updateSubscriptionUsedKWhSQL)) {
+                    try ( PreparedStatement stmt = conn.prepareStatement(updateSubscriptionUsedKWhSQL)) {
                         stmt.setDouble(1, freeKWhUsedInSession);
                         stmt.setString(2, userId);
                         int updated = stmt.executeUpdate();
@@ -395,20 +321,20 @@ public boolean stopChargingSession(String sessionId) {
 
                 // STEP 7: Check wallet balance
                 String checkBalanceSQL = "SELECT WalletBalance FROM Users WHERE UserId = ?";
-                try (PreparedStatement stmt = conn.prepareStatement(checkBalanceSQL)) {
+                try ( PreparedStatement stmt = conn.prepareStatement(checkBalanceSQL)) {
                     stmt.setString(1, userId);
                     ResultSet rs = stmt.executeQuery();
                     if (rs.next()) {
                         walletBalanceBefore = rs.getDouble("WalletBalance");
-                        
+
                         // Adjust totalCost if it exceeds wallet balance
                         if (totalCost > walletBalanceBefore) {
                             System.out.println("[WARN] totalCost exceeds wallet balance. Adjusting... - ChargingSessionDAO.java:406");
                             totalCost = walletBalanceBefore;
-                            
+
                             // Update TotalCost in ChargingSessions if adjusted
                             String adjustSessionCostSQL = "UPDATE ChargingSessions SET TotalCost = ? WHERE SessionId = ?";
-                            try (PreparedStatement stmt2 = conn.prepareStatement(adjustSessionCostSQL)) {
+                            try ( PreparedStatement stmt2 = conn.prepareStatement(adjustSessionCostSQL)) {
                                 stmt2.setDouble(1, totalCost);
                                 stmt2.setString(2, sessionId);
                                 int updated = stmt2.executeUpdate();
@@ -422,7 +348,7 @@ public boolean stopChargingSession(String sessionId) {
 
                 // STEP 8: Deduct wallet balance
                 if (totalCost > 0) {
-                    try (PreparedStatement stmt = conn.prepareStatement(deductWalletSQL)) {
+                    try ( PreparedStatement stmt = conn.prepareStatement(deductWalletSQL)) {
                         stmt.setDouble(1, totalCost);
                         stmt.setDouble(2, totalCost);
                         stmt.setDouble(3, energyDelivered);
@@ -440,7 +366,7 @@ public boolean stopChargingSession(String sessionId) {
                 } else {
                     // Vẫn cập nhật TotalKWhConsumed nhưng không trừ tiền
                     String updateKWhOnlySQL = "UPDATE Users SET TotalKWhConsumed = TotalKWhConsumed + ? WHERE UserId = ?";
-                    try (PreparedStatement stmt = conn.prepareStatement(updateKWhOnlySQL)) {
+                    try ( PreparedStatement stmt = conn.prepareStatement(updateKWhOnlySQL)) {
                         stmt.setDouble(1, energyDelivered);
                         stmt.setString(2, userId);
                         stmt.executeUpdate();
@@ -454,7 +380,7 @@ public boolean stopChargingSession(String sessionId) {
                 String content = String.format("Charging session: %.2f kWh (Plan: %s, Free kWh used: %.2f, Discount: %.0f%%)",
                         energyDelivered, planName, freeKWhUsedInSession, discountPercent);
 
-                try (PreparedStatement stmt = conn.prepareStatement(createInvoiceSQL)) {
+                try ( PreparedStatement stmt = conn.prepareStatement(createInvoiceSQL)) {
                     stmt.setString(1, userInvoiceId);
                     stmt.setString(2, invoiceNumber);
                     stmt.setString(3, userId);
@@ -479,7 +405,7 @@ public boolean stopChargingSession(String sessionId) {
                         + "\"plan\": \"%s\", \"freeKWhUsed\": %.2f, \"discount\": %.0f}",
                         sessionId, planName, freeKWhUsedInSession, discountPercent);
 
-                try (PreparedStatement stmt = conn.prepareStatement(createTransactionSQL)) {
+                try ( PreparedStatement stmt = conn.prepareStatement(createTransactionSQL)) {
                     stmt.setString(1, transactionId);
                     stmt.setString(2, userInvoiceId);
                     stmt.setString(3, userId);
@@ -500,7 +426,7 @@ public boolean stopChargingSession(String sessionId) {
                 }
 
                 // STEP 11: Update connector status
-                try (PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
+                try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
                     stmt.setString(1, sessionId);
                     stmt.executeUpdate();
                     System.out.println("✅ Connector status updated to Available - ChargingSessionDAO.java:506");
@@ -891,37 +817,15 @@ public boolean stopChargingSession(String sessionId) {
     public boolean startQRChargingSession(String userId, String stationId, String poleId, String connectorId) {
         BookingDAO bookingDAO = new BookingDAO();
         String bookingIdToUse = null;
+        String sessionId = UUID.randomUUID().toString();
 
-        try {
+        String getPriceSQL = "SELECT BasePricePerKWH FROM Connectors WHERE ConnectorId = ?";
 
-            // ✅ STEP 0: Auto-expire old bookings first
-            System.out.println("[INFO] Checking for expired bookings... - ChargingSessionDAO.java:898");
-            bookingDAO.expireOldBookings();
-
-            // STEP 1: Check if current user has valid booking for this connector
-            BookingDTO userBooking = bookingDAO.getValidBookingForConnector(userId, connectorId);
-
-            if (userBooking != null) {
-                System.out.println("[INFO] User has valid booking: - ChargingSessionDAO.java:905" + userBooking.getBookingId());
-                bookingIdToUse = userBooking.getBookingId();
-            } else {
-                // No booking - check if someone else has ACTIVE booking
-                boolean isBookedByOther = bookingDAO.isConnectorBookedByOtherUser(connectorId, userId);
-
-                if (isBookedByOther) {
-                    System.out.println("[ERROR] Connector is actively booked by another user - ChargingSessionDAO.java:912");
-                    return false;
-                } else {
-                    System.out.println("[INFO] No active booking  allowing walkin charging - ChargingSessionDAO.java:915");
-                    bookingIdToUse = null;
-                }
-            }
-
-        } catch (Exception e) {
-            System.out.println("[ERROR] Booking validation failed: - ChargingSessionDAO.java:921" + e.getMessage());
-            e.printStackTrace();
-            return false;
-        }
+        String insertSessionSQL = "INSERT INTO ChargingSessions "
+                + "(SessionId, UserId, VehicleId, ConnectorId, BookingId, "
+                + "BasePricePerKWH, AppliedPricePerKWH, StartTime, Status, EnergyDeliveredKWH, TotalCost) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, GETDATE(), 'Active', 0, 0)";
+        String updateConnectorSQL = "UPDATE Connectors SET Status = 'Charging' WHERE ConnectorId = ?";
 
         // Get user's vehicle
         String getUserVehicleSQL = "SELECT TOP 1 VehicleId, SupportedConnectors FROM Vehicles "
@@ -935,71 +839,189 @@ public boolean stopChargingSession(String sessionId) {
                 + "AND c.Status IN ('Available', 'Booking')";
 
         try ( Connection conn = DBUtils.getConnection()) {
+            conn.setAutoCommit(false);
+
+            try {
+                bookingDAO.expireOldBookings();
+                BookingDTO userBooking = bookingDAO.getValidBookingForConnector(userId, connectorId);
+
+                if (userBooking != null) {
+                    System.out.println("[INFO] User has valid booking: " + userBooking.getBookingId());
+                    bookingIdToUse = userBooking.getBookingId();
+                } else if (bookingDAO.isConnectorBookedByOtherUser(connectorId, userId)) {
+                    System.out.println("[ERROR] Connector booked by another user");
+                    return false;
+                } else {
+                    System.out.println("[INFO] No active booking - allowing walk-in charging");
+                }
+            } catch (Exception e) {
+                System.out.println("[ERROR] Booking validation failed: " + e.getMessage());
+                conn.rollback();
+                return false;
+            }
+
             String vehicleId = null;
-            String supportedConnectors = null;
+            String connectorType = null;
 
             // Get user's vehicle
             try ( PreparedStatement stmt = conn.prepareStatement(getUserVehicleSQL)) {
                 stmt.setString(1, userId);
                 ResultSet rs = stmt.executeQuery();
 
+                if (!rs.next()) {
+                    System.out.println("[ERROR] No vehicle found for user");
+                    conn.rollback();
+                    return false;
+                }
+
+                vehicleId = rs.getString("VehicleId");
+                String supportedConnectors = rs.getString("SupportedConnectors");
+
+                // Verify connector availability and compatibility
+                try ( PreparedStatement stmt2 = conn.prepareStatement(verifyConnectorSQL)) {
+                    stmt2.setString(1, stationId);
+                    stmt2.setString(2, poleId);
+                    stmt2.setString(3, connectorId);
+                    ResultSet rs2 = stmt2.executeQuery();
+
+                    if (!rs2.next()) {
+                        System.out.println("[ERROR] Connector not available");
+                        conn.rollback();
+                        return false;
+                    }
+
+                    connectorType = rs2.getString("ChargingType");
+
+                    // Check compatibility
+                    if (supportedConnectors != null) {
+                        String cleanConnectors = supportedConnectors.replace("[", "").replace("]", "").replace("\"", "");
+                        if (!cleanConnectors.contains(connectorType)) {
+                            System.out.println("[ERROR] Vehicle doesn't support connector type: " + connectorType);
+                            conn.rollback();
+                            return false;
+                        }
+                    }
+                }
+            }
+
+            // Get base price
+            double basePrice = 0.0;
+            try ( PreparedStatement stmt = conn.prepareStatement(getPriceSQL)) {
+                stmt.setString(1, connectorId);
+                ResultSet rs = stmt.executeQuery();
                 if (rs.next()) {
-                    vehicleId = rs.getString("VehicleId");
-                    supportedConnectors = rs.getString("SupportedConnectors");
-                    System.out.println("[INFO] Found vehicle: - ChargingSessionDAO.java:949" + vehicleId);
-                } else {
-                    System.out.println("[ERROR] No vehicle found for user: - ChargingSessionDAO.java:951" + userId);
+                    basePrice = rs.getDouble("BasePricePerKWH");
+                }
+            }
+
+            try ( PreparedStatement stmt = conn.prepareStatement(insertSessionSQL)) {
+                stmt.setString(1, sessionId);
+                stmt.setString(2, userId);
+                stmt.setString(3, vehicleId);
+                stmt.setString(4, connectorId);
+                stmt.setString(5, bookingIdToUse);
+                stmt.setDouble(6, basePrice);
+                stmt.setDouble(7, basePrice);
+
+                if (stmt.executeUpdate() <= 0) {
+                    conn.rollback();
                     return false;
                 }
             }
 
-            // Verify connector availability and compatibility
+            // Update connector status
+            try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
+                stmt.setString(1, connectorId);
+                stmt.executeUpdate();
+            }
+
+            // Update booking if exists
+            if (bookingIdToUse != null) {
+                try {
+                    bookingDAO.updateBookingStatus(bookingIdToUse, "Confirmed");
+                    System.out.println("[INFO] Booking confirmed: " + bookingIdToUse);
+                } catch (Exception e) {
+                    System.out.println("[WARN] Failed to update booking: " + e.getMessage());
+                }
+            }
+
+            conn.commit();
+            System.out.println("[DEBUG] ✓ Charging session started successfully");
+            System.out.println("[DEBUG] SessionId: " + sessionId);
+            return true;
+
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error in startQRChargingSession: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public String checkConnectorCompatibility(String userId, String stationId, String poleId, String connectorId) {
+        String getVehicleSQL = "SELECT TOP 1 VehicleId, SupportedConnectors, BrandName, ModelName FROM Vehicles "
+                + "WHERE UserId = ? ORDER BY IsDefault DESC, CreatedAt DESC";
+
+        String getConnectorSQL = "SELECT c.ChargingType FROM Connectors c "
+                + "INNER JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
+                + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
+                + "WHERE cs.StationId = ? AND cp.PoleId = ? AND c.ConnectorId = ?";
+
+        try ( Connection conn = DBUtils.getConnection()) {
+            String vehicleName = "your vehicle";
+            String supportedConnectors = null;
+
+            // Get vehicle info
+            try ( PreparedStatement stmt = conn.prepareStatement(getVehicleSQL)) {
+                stmt.setString(1, userId);
+                ResultSet rs = stmt.executeQuery();
+
+                if (!rs.next()) {
+                    return "No vehicle found for your account.";
+                }
+
+                supportedConnectors = rs.getString("SupportedConnectors");
+                String brandName = rs.getString("BrandName");
+                String modelName = rs.getString("ModelName");
+
+                if (brandName != null && modelName != null) {
+                    vehicleName = brandName + " " + modelName;
+                }
+            }
+
+            // Get connector type
             String connectorType = null;
-            try ( PreparedStatement stmt = conn.prepareStatement(verifyConnectorSQL)) {
+            try ( PreparedStatement stmt = conn.prepareStatement(getConnectorSQL)) {
                 stmt.setString(1, stationId);
                 stmt.setString(2, poleId);
                 stmt.setString(3, connectorId);
                 ResultSet rs = stmt.executeQuery();
 
-                if (rs.next()) {
-                    connectorType = rs.getString("ChargingType");
-                    String status = rs.getString("Status");
+                if (!rs.next()) {
+                    return "Connector not found.";
+                }
 
-                    System.out.println("[INFO] Connector type: - ChargingSessionDAO.java:968" + connectorType + ", Status: " + status);
+                connectorType = rs.getString("ChargingType");
+            }
 
-                    // Check vehicle compatibility
-                    if (supportedConnectors != null) {
-                        String cleanConnectors = supportedConnectors.replace("[", "").replace("]", "").replace("\"", "");
-                        if (!cleanConnectors.contains(connectorType)) {
-                            System.out.println("[ERROR] Vehicle doesn't support connector type: - ChargingSessionDAO.java:974" + connectorType);
-                            return false;
-                        }
-                    }
-                } else {
-                    System.out.println("[ERROR] Connector not available or not found - ChargingSessionDAO.java:979");
-                    return false;
+            // Check compatibility
+            if (supportedConnectors != null && connectorType != null) {
+                String cleanConnectors = supportedConnectors.replace("[", "").replace("]", "").replace("\"", "").trim();
+
+                if (!cleanConnectors.contains(connectorType)) {
+                    System.out.println("[DEBUG] Vehicle connectors: " + cleanConnectors);
+                    System.out.println("[DEBUG] Station connector: " + connectorType);
+                    return String.format("This %s connector is not compatible with %s. Your vehicle supports: %s",
+                            connectorType, vehicleName, cleanConnectors);
                 }
             }
 
-            // Start charging session WITH BookingId
-            boolean sessionStarted = startChargingSession(userId, vehicleId, connectorId, bookingIdToUse);
-
-            if (sessionStarted && bookingIdToUse != null) {
-                // Mark booking as used/confirmed
-                try {
-                    bookingDAO.updateBookingStatus(bookingIdToUse, "Confirmed");
-                    System.out.println("[INFO] Booking marked as confirmed: - ChargingSessionDAO.java:991" + bookingIdToUse);
-                } catch (Exception e) {
-                    System.out.println("[WARN] Failed to update booking status: - ChargingSessionDAO.java:993" + e.getMessage());
-                }
-            }
-
-            return sessionStarted;
+            System.out.println("[DEBUG] Connector compatibility check passed: " + connectorType);
+            return null; // Compatible
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error in startQRChargingSession: - ChargingSessionDAO.java:1000" + e.getMessage());
+            System.out.println("[ERROR] Error checking connector compatibility: " + e.getMessage());
             e.printStackTrace();
-            return false;
+            return "System error checking compatibility. Please try again.";
         }
     }
 
@@ -1083,8 +1105,62 @@ public boolean stopChargingSession(String sessionId) {
         return null;
     }
 
-    public List<ChargingSessionDTO> getAllSessionsByUser(String userId) {
+    public int getTotalSessionCount(String userId) {
+        String sql = "SELECT COUNT(*) FROM ChargingSessions WHERE UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error counting sessions: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    // Thêm method đếm sessions theo date range
+    public int getTotalSessionCountByDateRange(String userId, String startDate, String endDate) {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM ChargingSessions WHERE UserId = ?");
+
+        if (startDate != null && !startDate.isEmpty()) {
+            sql.append(" AND CAST(StartTime AS DATE) >= ?");
+        }
+        if (endDate != null && !endDate.isEmpty()) {
+            sql.append(" AND CAST(StartTime AS DATE) <= ?");
+        }
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            int paramIndex = 1;
+            ps.setString(paramIndex++, userId);
+
+            if (startDate != null && !startDate.isEmpty()) {
+                ps.setString(paramIndex++, startDate);
+            }
+            if (endDate != null && !endDate.isEmpty()) {
+                ps.setString(paramIndex++, endDate);
+            }
+
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error counting sessions by date: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    public List<ChargingSessionDTO> getAllSessionsByUser(String userId, int page, int pageSize) {
         List<ChargingSessionDTO> sessions = new ArrayList<>();
+
+        int offset = (page - 1) * pageSize;
 
         String sql = "SELECT cs.SessionId, cs.UserId, cs.VehicleId, cs.ConnectorId, cs.BookingId, "
                 + "cs.StartTime, cs.EndTime, cs.Status, cs.EnergyDeliveredKWH, cs.TotalCost, "
@@ -1097,11 +1173,15 @@ public boolean stopChargingSession(String sessionId) {
                 + "LEFT JOIN ChargingPoles pole ON c.PoleId = pole.PoleId "
                 + "LEFT JOIN ChargingStations station ON pole.StationId = station.StationId "
                 + "WHERE cs.UserId = ? "
-                + "ORDER BY cs.StartTime DESC"; // Mới nhất trước
+                + "ORDER BY cs.StartTime DESC "
+                + "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, userId);
+            stmt.setInt(2, offset);
+            stmt.setInt(3, pageSize);
+
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
@@ -1121,7 +1201,7 @@ public boolean stopChargingSession(String sessionId) {
                 session.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
                 session.setAppliedPricePerKWH(rs.getDouble("AppliedPricePerKWH"));
 
-                // Vehicle info với null check
+                // Vehicle info
                 String brandName = rs.getString("BrandName");
                 String modelName = rs.getString("ModelName");
                 if (brandName != null && modelName != null) {
@@ -1152,18 +1232,25 @@ public boolean stopChargingSession(String sessionId) {
                 sessions.add(session);
             }
 
-            System.out.println("[DEBUG] Retrieved - ChargingSessionDAO.java:1155" + sessions.size() + " sessions for user: " + userId);
+            System.out.println("[DEBUG] Retrieved " + sessions.size() + " sessions (page " + page + ") for user: " + userId);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error getting all sessions by user: - ChargingSessionDAO.java:1158" + e.getMessage());
+            System.out.println("[ERROR] Error getting sessions by user: " + e.getMessage());
             e.printStackTrace();
         }
 
         return sessions;
     }
 
-    public List<ChargingSessionDTO> getAllSessionsByUserAndDateRange(String userId, String startDate, String endDate) {
+    // Giữ lại method cũ để tương thích
+    public List<ChargingSessionDTO> getAllSessionsByUser(String userId) {
+        return getAllSessionsByUser(userId, 1, 20);
+    }
+
+    public List<ChargingSessionDTO> getAllSessionsByUserAndDateRange(String userId, String startDate, String endDate, int page, int pageSize) {
         List<ChargingSessionDTO> sessions = new ArrayList<>();
+
+        int offset = (page - 1) * pageSize;
 
         StringBuilder sql = new StringBuilder("SELECT cs.SessionId, cs.UserId, cs.VehicleId, cs.ConnectorId, cs.BookingId, "
                 + "cs.StartTime, cs.EndTime, cs.Status, cs.EnergyDeliveredKWH, cs.TotalCost, "
@@ -1177,7 +1264,6 @@ public boolean stopChargingSession(String sessionId) {
                 + "LEFT JOIN ChargingStations station ON pole.StationId = station.StationId "
                 + "WHERE cs.UserId = ?");
 
-        // Add date filters if provided
         if (startDate != null && !startDate.isEmpty()) {
             sql.append(" AND CAST(cs.StartTime AS DATE) >= ?");
         }
@@ -1185,7 +1271,7 @@ public boolean stopChargingSession(String sessionId) {
             sql.append(" AND CAST(cs.StartTime AS DATE) <= ?");
         }
 
-        sql.append(" ORDER BY cs.StartTime DESC");
+        sql.append(" ORDER BY cs.StartTime DESC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY");
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
 
@@ -1198,6 +1284,9 @@ public boolean stopChargingSession(String sessionId) {
             if (endDate != null && !endDate.isEmpty()) {
                 stmt.setString(paramIndex++, endDate);
             }
+
+            stmt.setInt(paramIndex++, offset);
+            stmt.setInt(paramIndex++, pageSize);
 
             ResultSet rs = stmt.executeQuery();
 
@@ -1218,7 +1307,7 @@ public boolean stopChargingSession(String sessionId) {
                 session.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
                 session.setAppliedPricePerKWH(rs.getDouble("AppliedPricePerKWH"));
 
-                // Vehicle info với null check
+                // Vehicle info
                 String brandName = rs.getString("BrandName");
                 String modelName = rs.getString("ModelName");
                 if (brandName != null && modelName != null) {
@@ -1228,15 +1317,12 @@ public boolean stopChargingSession(String sessionId) {
                 }
                 session.setLicensePlate(rs.getString("LicensePlate"));
 
-                // Battery capacity
                 Object batteryCapacity = rs.getObject("BatteryCapacityKWH");
                 session.setBatteryCapacityKWH(batteryCapacity != null ? rs.getDouble("BatteryCapacityKWH") : 75.0);
 
-                // Max charging power
                 Object maxPower = rs.getObject("MaxChargingPowerKW_DC");
                 session.setMaxChargingPowerKW(maxPower != null ? rs.getDouble("MaxChargingPowerKW_DC") : 50.0);
 
-                // Station info
                 String stationName = rs.getString("StationName");
                 session.setStationName(stationName != null ? stationName : "Unknown Station");
 
@@ -1249,15 +1335,19 @@ public boolean stopChargingSession(String sessionId) {
                 sessions.add(session);
             }
 
-            System.out.println("[DEBUG] Retrieved - ChargingSessionDAO.java:1252" + sessions.size() + " sessions for user: " + userId
-                    + " (from: " + startDate + " to: " + endDate + ")");
+            System.out.println("[DEBUG] Retrieved " + sessions.size() + " sessions (page " + page + ", from: " + startDate + " to: " + endDate + ")");
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error getting sessions by user and date range: - ChargingSessionDAO.java:1256" + e.getMessage());
+            System.out.println("[ERROR] Error getting sessions by date range: " + e.getMessage());
             e.printStackTrace();
         }
 
         return sessions;
+    }
+
+    // Giữ lại method cũ
+    public List<ChargingSessionDTO> getAllSessionsByUserAndDateRange(String userId, String startDate, String endDate) {
+        return getAllSessionsByUserAndDateRange(userId, startDate, endDate, 1, 20);
     }
 
     public int expireOldBookings() throws Exception {
