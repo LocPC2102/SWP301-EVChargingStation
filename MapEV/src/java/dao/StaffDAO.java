@@ -126,22 +126,6 @@ public class StaffDAO {
         }
     }
 
-    public boolean deleteStaff(String staffId) throws Exception {
-        // This method should ideally be handled within a transaction,
-        // likely deleting the associated User record first (if ON DELETE CASCADE is set)
-        // or explicitly deleting the User record.
-        // For now, just deleting the staff record.
-        String sql = "DELETE FROM dbo.Staff WHERE StaffId = ?";
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, staffId);
-            return ps.executeUpdate() > 0;
-        } catch (SQLException e) {
-            System.err.println("Error in deleteStaff: " + e.getMessage());
-            e.printStackTrace();
-            throw new Exception("Error deleting staff: " + e.getMessage(), e);
-        }
-    }
-
     // Corrected getFilteredStaff
     public List<StaffDTO> getFilteredStaff(String status, String cashOption, String searchStaffName, String searchStationName) throws Exception {
         String baseSql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes, u.Email " // Email included

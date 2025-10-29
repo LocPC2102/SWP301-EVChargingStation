@@ -153,10 +153,15 @@ public class TransactionDAO {
                 + "cs.SessionId, cs.EnergyDeliveredKWH, cs.StartTime AS SessionStartTime, cs.EndTime AS SessionEndTime, "
                 + "v.LicensePlate, v.BrandName AS VehicleBrand, v.ModelName AS VehicleModel, "
                 + "c.ChargingType, cp.PoleName, st.StationName, st.Address AS StationAddress "
+                + "ct.FreeKWhUsed, " // ✅ Neww: Lấy từ ChargingTransactions
+                + "sp.PlanName AS SubscriptionPlanName " // ✅ Neww: Lấy tên gói subscription        
                 + "FROM Transactions t "
                 + "LEFT JOIN UserInvoices ui ON t.UserInvoiceId = ui.UserInvoiceId "
                 + "LEFT JOIN Users u ON COALESCE(ui.UserId, t.UserId) = u.UserId "
                 + "LEFT JOIN ChargingSessions cs ON ui.SessionId = cs.SessionId "
+                + "LEFT JOIN ChargingTransactions ct ON cs.SessionId = ct.SessionId " // ✅ Neww
+                + "LEFT JOIN UserSubscriptions us ON ct.SubscriptionId = us.UserSubscriptionId " // ✅ Neww
+                + "LEFT JOIN SubscriptionPlans sp ON us.PlanId = sp.PlanId " // ✅ Neww       
                 + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
                 + "LEFT JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
                 + "LEFT JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
@@ -215,7 +220,10 @@ public class TransactionDAO {
                 dto.setPoleName(rs.getString("PoleName"));
                 dto.setStationName(rs.getString("StationName"));
                 dto.setStationAddress(rs.getString("StationAddress"));
-
+                //Neww
+                Double freeKWhUsed = rs.getObject("FreeKWhUsed") != null ? rs.getDouble("FreeKWhUsed") : null;
+                dto.setFreeKWhUsed(freeKWhUsed);
+                dto.setSubscriptionPlanName(rs.getString("SubscriptionPlanName"));
                 list.add(dto);
             }
             System.out.println("[DAO DEBUG] Tổng giao dịch (filter) load được: " + list.size());

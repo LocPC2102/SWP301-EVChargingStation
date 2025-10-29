@@ -83,54 +83,7 @@ public class StaffController extends HttpServlet {
         boolean errorOccurred = false;
 
         try {
-            if ("deleteStaff".equalsIgnoreCase(action)) {
-                String staffId = request.getParameter("staffId");
-                // IMPORTANT: Get the UserId associated with this StaffId to delete the User record
-                String userIdToDelete = null; 
-                try {
-                    StaffDTO staffToDelete = dao.getByStaffId(staffId);
-                    if (staffToDelete != null) {
-                        userIdToDelete = staffToDelete.getUserId();
-                    } else {
-                         throw new Exception("Staff record not found for StaffId: " + staffId);
-                    }
-                } catch (Exception e) {
-                     log("Error finding user ID for staff deletion: " + e.getMessage(), e);
-                     request.getSession().setAttribute("message", "Lỗi: Không tìm thấy nhân viên để xóa.");
-                     request.getSession().setAttribute("messageType", "error");
-                     errorOccurred = true;
-                     // Skip deletion if user ID couldn't be found
-                }
-                
-                // Proceed only if we found the userIdToDelete
-                if (userIdToDelete != null && !errorOccurred) {
-                    try {
-                        // Assuming ON DELETE CASCADE is set on the Staff table's UserId foreign key.
-                        // If so, deleting the User automatically deletes the Staff record.
-                        UserDAO userDAO = new UserDAO();
-                        boolean userDeleted = userDAO.deleteUserById(userIdToDelete);
-
-                        if (userDeleted) {
-                            request.getSession().setAttribute("message", "Đã xóa thành công nhân viên và tài khoản.");
-                            request.getSession().setAttribute("messageType", "success");
-                        } else {
-                             request.getSession().setAttribute("message", "Lỗi: Không thể xóa tài khoản User (ID: " + userIdToDelete + ").");
-                            request.getSession().setAttribute("messageType", "error");
-                             errorOccurred = true;
-                        }
-                    } catch (Exception ex) {
-                        log("Lỗi khi xóa user (cascade staff): " + ex.getMessage(), ex);
-                        request.getSession().setAttribute("message", "Lỗi hệ thống khi xóa nhân viên.");
-                        request.getSession().setAttribute("messageType", "error");
-                        errorOccurred = true;
-                    }
-                } else if (!errorOccurred) { // Only show this if no previous error occurred
-                    request.getSession().setAttribute("message", "Thiếu thông tin StaffId hoặc không tìm thấy UserId liên kết.");
-                    request.getSession().setAttribute("messageType", "error");
-                    errorOccurred = true;
-                }
-
-            } else if ("updateStaff".equalsIgnoreCase(action)) {
+            if ("updateStaff".equalsIgnoreCase(action)) {
                 String staffId = request.getParameter("staffId");
                 String stationId = request.getParameter("stationId"); // ID sent from hidden input
                 String status = request.getParameter("status");

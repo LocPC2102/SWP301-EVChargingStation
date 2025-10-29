@@ -1689,20 +1689,24 @@
                                 </c:choose>
                             </span>
                         </div>
+                        <%--Neww--%>
                         <div class="summary-row">
-                            <span class="summary-label">Start Time</span>
+                            <span class="summary-label">Time</span>
                             <span class="summary-value">
-                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}"
-                                                pattern="dd/MM/yyyy HH:mm:ss" />
+                                <c:choose>
+                                    <c:when test="${sessionScope.stoppedSessionInfo.startTime.time eq sessionScope.stoppedSessionInfo.endTime.time}">
+                                        <!-- same day -->
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" pattern="dd/MM/yyyy HH:mm:ss" /> -
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}" pattern="HH:mm:ss" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" pattern="dd/MM/yyyy HH:mm:ss" /> -
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}" pattern="dd/MM/yyyy HH:mm:ss" />
+                                    </c:otherwise>
+                                </c:choose>
                             </span>
                         </div>
-                        <div class="summary-row">
-                            <span class="summary-label">End Time</span>
-                            <span class="summary-value">
-                                <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}"
-                                                pattern="dd/MM/yyyy HH:mm:ss" />
-                            </span>
-                        </div>
+
                         <div class="summary-row">
                             <span class="summary-label">Duration</span>
                             <span class="summary-value">${sessionScope.stoppedSessionInfo.chargingDuration}</span>
@@ -1713,20 +1717,41 @@
                                 <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.energyDeliveredKWH}"
                                                   type="number" maxFractionDigits="2" /> kWh
                             </span>
-                        </div>
+                        </div> 
                         <div class="summary-row highlight-row">
                             <span class="summary-label">Battery</span>
                             <span class="summary-value battery-level">
                                 ${sessionScope.stoppedSessionInfo.SOCSummary}
                             </span>
                         </div>
+                        <%--Neww--%>
+                        <c:if test="${not empty sessionScope.activeSubscription}">
+                            <!-- Kiểm tra nếu gói có MonthlyFreeKWH -->
+                            <c:if test="${sessionScope.activeSubscription.monthlyFreeKWH gt 0}">
+                                <c:set var="monthlyFreeKWH" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />
+                                <c:set var="usedFreeKWH" value="${sessionScope.activeSubscription.usedFreeKWH}" />
+                                <c:set var="remainingKWH" value="${monthlyFreeKWH - usedFreeKWH}" />
+
+                                <c:if test="${remainingKWH ge 0}">
+                                    <div class="summary-row">
+                                        <span class="summary-label">Subscription kWh Used</span>
+                                        <span class="summary-value">
+                                            <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.freeKWhUsed}"
+                                                              type="number" maxFractionDigits="2" groupingUsed="true" /> kWh
+                                            (<fmt:formatNumber value="${remainingKWH}"
+                                                               type="number" maxFractionDigits="2" groupingUsed="true" /> kWh remain)
+                                        </span>
+                                    </div>
+                                </c:if>
+                            </c:if>
+                        </c:if>
                         <div class="summary-row">
                             <span class="summary-label">Total Cost</span>
                             <span class="summary-value">
                                 <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.totalCost}"
                                                   type="number" groupingUsed="true" maxFractionDigits="0"/> ₫
                             </span>
-                        </div>
+                        </div>                      
                     </div>
                 </c:if>
                 <div class="summary-actions">
@@ -1918,7 +1943,7 @@
                 } catch (e) {
                     console.error("Invalid QR code format:", e.message);
                     document.getElementById("qrStatus").textContent = "Invalid QR code. Please try again.";
-                    
+
                     const errorMessage = encodeURIComponent("Invalid QR code format: " + e.message);
                     // Hiển thị lỗi trong toast
                     showToast('Error', 'Invalid QR Code. Please try again', 'error');
@@ -2131,14 +2156,10 @@
                                 if (data.totalCost !== undefined && data.walletBalance !== undefined) {
                                     const totalCost = parseFloat(data.totalCost);
                                     const walletBalance = parseFloat(data.walletBalance);
+                                    const freeKWhRemaining = parseFloat(data.freeKWhRemaining || 0);
 
-                                    if (totalCost >= walletBalance && data.sessionId) {
-                                        console.log("Cost reached wallet balance, auto-stopping session:", data.sessionId);
-                                        console.log("Total Cost:", totalCost, "Wallet Balance:", walletBalance);
+                                    if (totalCost >= walletBalance && freeKWhRemaining <= 0 && data.sessionId && !window.isStoppingSession) {
                                         window.isStoppingSession = true;
-
-                                        // Show notification before stopping
-//                                        alert("Your charging session has been stopped because the cost has reached your wallet balance.");
 
                                         stopChargingSession(data.sessionId);
 
@@ -2146,6 +2167,8 @@
                                             window.isStoppingSession = false;
                                         }, 5000);
                                     }
+                                } else if (freeKWhRemaining > 0) {
+                                    console.log("Session continues using free kWh. Remaining:", freeKWhRemaining, "kWh");
                                 }
                             } else {
                                 // No active session
@@ -2179,7 +2202,7 @@
             }
 
             updateBatteryAndSessionInfo();
-//            setInterval(updateBatteryAndSessionInfo, 1000);
+            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {

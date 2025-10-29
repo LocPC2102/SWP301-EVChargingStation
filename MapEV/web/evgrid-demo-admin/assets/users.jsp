@@ -228,17 +228,7 @@
                             </span>
                         </td>
                         <td class="action-cell"> 
-                            <fmt:message key="userList.confirm.delete" var="confirmUserDeleteMsg"/>
-                            <fmt:message key="button.delete" var="deleteTitle"/>
                             <fmt:message key="button.detail" var="detailTitle"/>
-
-                            <form method="post" action="${pageContext.request.contextPath}/UserAdminController" style="display:inline" onsubmit="return confirm('${confirmUserDeleteMsg}');">
-                                <input type="hidden" name="action" value="deleteUser" />
-                                <input type="hidden" name="userId" value="${u.userId}" />
-                                <button type="submit" class="btn-icon btn-icon-danger" title="${deleteTitle}">
-                                    <i class="fas fa-trash-alt"></i>
-                                </button>
-                            </form>
                             <button type="button" class="btn-icon btn-icon-secondary"
                                     title="${detailTitle}"
                                     onclick="window.location.href = '${pageContext.request.contextPath}/UserAdminController?action=viewUserDetail&userId=${u.userId}'">
@@ -280,20 +270,6 @@
         font-size: 14px; /* Control icon size */
         vertical-align: middle; /* Align nicely with text if any */
     }
-    .btn-icon:first-child {
-        margin-left: 0;
-    }
-
-    /* Danger color (Delete) */
-    .btn-icon-danger {
-        background-color: #fee2e2; /* Light red background */
-        color: #dc2626; /* Red icon */
-    }
-    .btn-icon-danger:hover {
-        background-color: #fecaca;
-        color: #b91c1c;
-        box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
-    }
 
     /* Secondary color (Detail/View) */
     .btn-icon-secondary {
@@ -306,16 +282,6 @@
         box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
     }
 
-    /* --- Dark Mode Adjustments --- */
-    body.dark-mode .btn-icon-danger {
-        background-color: rgba(239, 68, 68, 0.2);
-        color: #fca5a5;
-    }
-    body.dark-mode .btn-icon-danger:hover {
-        background-color: rgba(239, 68, 68, 0.3);
-        color: #fda4af;
-        box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
-    }
     body.dark-mode .btn-icon-secondary {
         background-color: rgba(99, 102, 241, 0.2);
         color: #a5b4fc;

@@ -21,6 +21,7 @@ public class ChargingSessionDTO {
     private Timestamp startTime;
     private Timestamp endTime;
     private double energyDeliveredKWH;
+    private double freeKWhUsed; //Neww them geter seter
     private double totalCost;
     private String status;
 
@@ -102,6 +103,14 @@ public class ChargingSessionDTO {
         double currentSOC = initialSOC + socFromEnergy;
 
         return Math.min(currentSOC, 100.0);
+    }
+
+    public double getFreeKWhUsed() {
+        return freeKWhUsed;
+    }
+
+    public void setFreeKWhUsed(double freeKWhUsed) {
+        this.freeKWhUsed = freeKWhUsed;
     }
 
     /**
