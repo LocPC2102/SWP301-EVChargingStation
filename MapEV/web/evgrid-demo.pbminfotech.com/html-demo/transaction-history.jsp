@@ -1437,367 +1437,365 @@
                                 <span class="info-value" id="modalFreeKWhUsed" style="color: #10b981; font-weight: 600;">-</span>
                             </div>
                         </div>
-
-                        <!-- Bill Content -->
-                        <div id="billContent" class="bill-content">
-                            <div class="bill-summary">
-                                <div class="bill-row">
-                                    <span class="bill-label">Transaction ID</span>
-                                    <span class="bill-value transaction-id" id="billTransactionId">-</span>
-                                </div>
-                                <div class="bill-row">
-                                    <span class="bill-label">Invoice Number</span>
-                                    <span class="bill-value transaction-id" id="billInvoiceNumber">-</span>
-                                </div>
-                                <div class="bill-row">
-                                    <span class="bill-label">Time</span>
-                                    <span class="bill-value" id="billCreatedAt">-</span>
-                                </div>
-                                <div class="bill-row">
-                                    <span class="bill-label">Payment Method</span>
-                                    <span class="bill-value" id="billTransactionType">-</span>
-                                </div>
-                                <div class="bill-row">
-                                    <span class="bill-label">Status</span>
-                                    <span class="bill-value" id="billStatus">-</span>
-                                </div>
-                                <div class="bill-row">
-                                    <span class="bill-label">Total Amount</span>
-                                    <span class="bill-value amount-highlight" id="billAmount">-</span>
-                                </div>
+                    </div>
+                    <!-- Bill Content -->
+                    <div id="billContent" class="bill-content">
+                        <div class="bill-summary">
+                            <div class="bill-row">
+                                <span class="bill-label">Transaction ID</span>
+                                <span class="bill-value transaction-id" id="billTransactionId">-</span>
                             </div>
-
+                            <div class="bill-row">
+                                <span class="bill-label">Invoice Number</span>
+                                <span class="bill-value transaction-id" id="billInvoiceNumber">-</span>
+                            </div>
+                            <div class="bill-row">
+                                <span class="bill-label">Time</span>
+                                <span class="bill-value" id="billCreatedAt">-</span>
+                            </div>
+                            <div class="bill-row">
+                                <span class="bill-label">Payment Method</span>
+                                <span class="bill-value" id="billTransactionType">-</span>
+                            </div>
+                            <div class="bill-row">
+                                <span class="bill-label">Status</span>
+                                <span class="bill-value" id="billStatus">-</span>
+                            </div>
+                            <div class="bill-row">
+                                <span class="bill-label">Total Amount</span>
+                                <span class="bill-value amount-highlight" id="billAmount">-</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <script>
-                function toggleSessions(transactionRow, sessionId) {
-                    // Kiểm tra xem row có class has-sessions không
-                    if (!transactionRow.classList.contains('has-sessions')) {
-                        return; // Không làm gì nếu không phải CHARGE_PAYMENT
-                    }
-
-                    const sessionTr = transactionRow.nextElementSibling;
-                    const content = document.getElementById(sessionId);
-
-                    if (sessionTr.style.display === 'table-row') {
-                        sessionTr.style.display = 'none';
-                        content.classList.remove('open');
-                        transactionRow.classList.remove('expanded');
-                        setTimeout(() => sessionTr.style.display = 'none', 300);
-
-                    } else {
-                        sessionTr.style.display = 'table-row';
-                        content.classList.add('open');
-                        transactionRow.classList.add('expanded');
-                    }
+        </div>
+        <script>
+            function toggleSessions(transactionRow, sessionId) {
+                // Kiểm tra xem row có class has-sessions không
+                if (!transactionRow.classList.contains('has-sessions')) {
+                    return; // Không làm gì nếu không phải CHARGE_PAYMENT
                 }
-                //
-                let timer;
-                document.querySelectorAll('#startDate, #endDate').forEach(input => {
-                    input.addEventListener('change', function () {
-                        clearTimeout(timer);
-                        timer = setTimeout(() => {
-                            document.getElementById('dateFilterForm').submit();
-                        }, 800); // delay 0.8 giây tránh submit liên tiếp
-                    });
+
+                const sessionTr = transactionRow.nextElementSibling;
+                const content = document.getElementById(sessionId);
+
+                if (sessionTr.style.display === 'table-row') {
+                    sessionTr.style.display = 'none';
+                    content.classList.remove('open');
+                    transactionRow.classList.remove('expanded');
+                    setTimeout(() => sessionTr.style.display = 'none', 300);
+
+                } else {
+                    sessionTr.style.display = 'table-row';
+                    content.classList.add('open');
+                    transactionRow.classList.add('expanded');
+                }
+            }
+            //
+            let timer;
+            document.querySelectorAll('#startDate, #endDate').forEach(input => {
+                input.addEventListener('change', function () {
+                    clearTimeout(timer);
+                    timer = setTimeout(() => {
+                        document.getElementById('dateFilterForm').submit();
+                    }, 800); // delay 0.8 giây tránh submit liên tiếp
                 });
+            });
 
-                let currentView = 'detail';
-                // Lưu trạng thái của các bộ lọc
-                let currentStatusFilter = 'all';
-                let currentTransactionTypeFilter = 'all';
+            let currentView = 'detail';
+            // Lưu trạng thái của các bộ lọc
+            let currentStatusFilter = 'all';
+            let currentTransactionTypeFilter = 'all';
 
-                // Hàm lọc bảng dựa trên cả status và transaction type
-                function applyFilters() {
-                    const rows = document.querySelectorAll('.transaction-row');
+            // Hàm lọc bảng dựa trên cả status và transaction type
+            function applyFilters() {
+                const rows = document.querySelectorAll('.transaction-row');
 
-                    rows.forEach(row => {
-                        const rowStatus = row.dataset.status.toLowerCase();
-                        const transactionType = row.querySelector('.payment-badge').classList.contains('cash-topup')
-                                ? 'cash-topup'
-                                : row.querySelector('.payment-badge').classList.contains('charge-payment')
-                                ? 'charge-payment'
-                                : row.querySelector('.payment-badge').classList.contains('subscription-payment')
-                                ? 'subscription-payment'
-                                : row.querySelector('.payment-badge').classList.contains('wallet-topup')
-                                ? 'wallet-topup'
-                                : 'all';
+                rows.forEach(row => {
+                    const rowStatus = row.dataset.status.toLowerCase();
+                    const transactionType = row.querySelector('.payment-badge').classList.contains('cash-topup')
+                            ? 'cash-topup'
+                            : row.querySelector('.payment-badge').classList.contains('charge-payment')
+                            ? 'charge-payment'
+                            : row.querySelector('.payment-badge').classList.contains('subscription-payment')
+                            ? 'subscription-payment'
+                            : row.querySelector('.payment-badge').classList.contains('wallet-topup')
+                            ? 'wallet-topup'
+                            : 'all';
 
-                        // Kiểm tra điều kiện lọc
-                        const matchesStatus = currentStatusFilter === 'all' || rowStatus === currentStatusFilter;
-                        const matchesTransactionType = currentTransactionTypeFilter === 'all' || transactionType === currentTransactionTypeFilter;
+                    // Kiểm tra điều kiện lọc
+                    const matchesStatus = currentStatusFilter === 'all' || rowStatus === currentStatusFilter;
+                    const matchesTransactionType = currentTransactionTypeFilter === 'all' || transactionType === currentTransactionTypeFilter;
 
-                        // Hiển thị hoặc ẩn dòng dựa trên điều kiện
-                        if (matchesStatus && matchesTransactionType) {
-                            row.style.display = '';
-                        } else {
-                            row.style.display = 'none';
-                        }
-                    });
-                }
-
-                // Hàm lọc theo status
-                function filterTransactions(status) {
-                    currentStatusFilter = status; // Cập nhật trạng thái bộ lọc status
-                    document.querySelectorAll('.filter-tab.status').forEach(tab => tab.classList.remove('active'));
-                    event.target.classList.add('active');
-                    applyFilters(); // Áp dụng bộ lọc
-                }
-
-                // Hàm lọc theo transaction type
-                function filterTransactionsByType(type) {
-                    currentTransactionTypeFilter = type; // Cập nhật trạng thái bộ lọc transaction type
-                    document.querySelectorAll('.filter-tab.transaction-type').forEach(tab => tab.classList.remove('active'));
-                    event.target.classList.add('active');
-                    applyFilters(); // Áp dụng bộ lọc
-                }
-
-                // Open modal
-                function openModal(button) {
-                    document.getElementById("transactionModal").style.display = "block";
-                    switchToDetail();
-
-                    // Basic transaction info
-                    setInnerText("modalTransactionId", button.dataset.id.substring(0, 8));
-                    setInnerText("modalCreatedAt", button.dataset.createdat);
-                    setInnerText("modalAmount", button.dataset.amount);
-                    setInnerText("modalTransactionType", button.dataset.transactiontype);
-                    setInnerText("modalStatus", button.dataset.status);
-
-                    // Invoice & User info
-                    toggleField("modalInvoiceP", "modalInvoiceNumber", button.dataset.invoicenumber);
-                    toggleField("modalUserP", "modalUserFullName", button.dataset.userfullname);
-
-                    // Wallet balance
-                    toggleField("modalWalletBeforeP", "modalWalletBefore", button.dataset.walletbalancebefore);
-                    toggleField("modalWalletAfterP", "modalWalletAfter", button.dataset.walletbalanceafter);
-
-                    // Charging session info
-                    toggleField("modalStationP", "modalStationName", button.dataset.stationname);
-                    toggleField("modalStationAddressP", "modalStationAddress", button.dataset.stationaddress);
-                    toggleField("modalPoleP", "modalPoleChargingType", button.dataset.polechargingtype);
-                    toggleField("modalLicenseP", "modalLicensePlate", button.dataset.licenseplate);
-                    toggleField("modalVehicleP", "modalVehicleInfo", button.dataset.vehicleinfo);
-                    toggleField("modalKwhP", "modalEnergyDeliveredKWH", button.dataset.energydeliveredkwh);
-
-                    // Subscription kWh info
-                    const freeKWhUsed = button.dataset.freekwhused;
-                    const subscriptionName = button.dataset.subscriptionname;
-                    console.log('[DEBUG] freeKWhUsed:', freeKWhUsed); // ✅ Debug log
-                    console.log('[DEBUG] subscriptionName:', subscriptionName);
-                    if (freeKWhUsed && freeKWhUsed.trim() !== '' && parseFloat(freeKWhUsed) > 0) {
-                        const displayText = freeKWhUsed + ' kWh' +
-                                (subscriptionName ? ' (' + subscriptionName + ')' : '');
-                        document.getElementById("modalFreeKWhUsed").innerText = displayText;
-                        document.getElementById("modalFreeKWhUsedP").style.display = "flex";
+                    // Hiển thị hoặc ẩn dòng dựa trên điều kiện
+                    if (matchesStatus && matchesTransactionType) {
+                        row.style.display = '';
                     } else {
-                        document.getElementById("modalFreeKWhUsedP").style.display = "none";
-                    }
-
-                    // Bill info
-                    setInnerText("billTransactionId", button.dataset.id.substring(0, 8));
-                    setInnerText("billInvoiceNumber", button.dataset.invoicenumber);
-                    setInnerText("billCreatedAt", button.dataset.createdat);
-                    setInnerText("billAmount", button.dataset.amount);
-                    setInnerText("billStatus", button.dataset.status);
-                    setInnerText("billTransactionType", button.dataset.transactiontype);
-
-                    const transactionType = button.dataset.transactiontype.toUpperCase().trim();
-                    const billInvoiceRow = document.getElementById("billInvoiceNumber").closest(".bill-row");
-
-                    if (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP") {
-                        billInvoiceRow.style.display = "none";
-                    } else {
-                        billInvoiceRow.style.display = "flex";
-                    }
-                }
-
-                // Helper function to toggle field visibility based on data value
-                function toggleFieldByValue(elementId, data) {
-                    const element = document.getElementById(elementId);
-                    const parentElement = element.closest('.info-item');
-
-                    if (data && data.trim() !== '' && data !== '-' && data !== 'null' && data !== 'undefined') {
-                        const cleanData = data.replace(/\s+/g, ' ').trim();
-                        element.innerText = cleanData;
-                        parentElement.style.display = "flex";
-                    } else {
-                        parentElement.style.display = "none";
-                    }
-                }
-
-                function toggleField(parentId, valueId, data) {
-                    const parent = document.getElementById(parentId);
-                    const valueElement = document.getElementById(valueId);
-
-                    if (data && data.trim() !== '' && data !== '-' && data !== 'null' && data !== 'undefined') {
-                        const cleanData = data.replace(/\s+/g, ' ').trim();
-                        valueElement.innerText = cleanData;
-                        parent.style.display = "flex";
-                    } else {
-                        parent.style.display = "none";
-                    }
-                }
-
-                function setInnerText(id, value) {
-                    document.getElementById(id).innerText = (value || '-').trim();
-                }
-
-                // Close modal
-                function closeModal() {
-                    document.getElementById("transactionModal").style.display = "none";
-                }
-
-                // Switch to detail view
-                function switchToDetail() {
-                    currentView = 'detail';
-                    document.getElementById('detailBtn').classList.add('active');
-                    document.getElementById('billBtn').classList.remove('active');
-                    document.getElementById('switchSlider').classList.remove('bill');
-                    document.getElementById('detailContent').classList.add('active');
-                    document.getElementById('billContent').classList.remove('active');
-                }
-
-                // Switch to bill view
-                function switchToBill() {
-                    currentView = 'bill';
-                    document.getElementById('detailBtn').classList.remove('active');
-                    document.getElementById('billBtn').classList.add('active');
-                    document.getElementById('switchSlider').classList.add('bill');
-                    document.getElementById('detailContent').classList.remove('active');
-                    document.getElementById('billContent').classList.add('active');
-                }
-
-                // Close modal when clicking outside
-                window.onclick = function (event) {
-                    const modal = document.getElementById('transactionModal');
-                    if (event.target == modal) {
-                        closeModal();
-                    }
-                }
-
-                // ===== USER MENU TOGGLE =====
-                function toggleUserMenu() {
-                    const dropdown = document.getElementById('userMenuDropdown');
-                    dropdown.classList.toggle('show');
-                }
-
-                // Close dropdown when clicking outside
-                document.addEventListener('click', function (event) {
-                    const userMenu = document.querySelector('.user-menu');
-                    const dropdown = document.getElementById('userMenuDropdown');
-
-                    if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
-                        dropdown.classList.remove('show');
+                        row.style.display = 'none';
                     }
                 });
-            </script>
-            <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    // Check for success/error messages from the server
-                <c:if test="${not empty SUCCESS}">
-                    showToast('Success', '${SUCCESS}', 'success');
-                </c:if>
-                <c:if test="${not empty ERROR}">
-                    showToast('Error', '${ERROR}', 'error');
-                </c:if>
-                });
+            }
 
-                function showToast(title, message, type = 'success') {
-                    const container = document.getElementById('toastContainer');
-                    const toastId = 'toast-' + Date.now();
+            // Hàm lọc theo status
+            function filterTransactions(status) {
+                currentStatusFilter = status; // Cập nhật trạng thái bộ lọc status
+                document.querySelectorAll('.filter-tab.status').forEach(tab => tab.classList.remove('active'));
+                event.target.classList.add('active');
+                applyFilters(); // Áp dụng bộ lọc
+            }
 
-                    const toast = document.createElement('div');
-                    toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
-                    toast.id = toastId;
-                    toast.style.position = 'relative';
-                    const iconSvg = type === 'success'
-                            ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
-                            : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
-                    toast.innerHTML =
-                            '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
-                            iconSvg +
-                            '</div>' +
-                            '<div class="toast-content">' +
-                            '<p class="toast-title">' + title + '</p>' +
-                            (message ? '<p class="toast-message">' + message + '</p>' : '') +
-                            '</div>' +
-                            '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
-                            '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-                            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
-                            '</svg>' +
-                            '</button>' +
-                            '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
-                    container.appendChild(toast);
+            // Hàm lọc theo transaction type
+            function filterTransactionsByType(type) {
+                currentTransactionTypeFilter = type; // Cập nhật trạng thái bộ lọc transaction type
+                document.querySelectorAll('.filter-tab.transaction-type').forEach(tab => tab.classList.remove('active'));
+                event.target.classList.add('active');
+                applyFilters(); // Áp dụng bộ lọc
+            }
 
-                    // Auto hide after 5 seconds
-                    setTimeout(function () {
-                        hideToast(toastId);
-                    }, 8000);
+            // Open modal
+            function openModal(button) {
+                document.getElementById("transactionModal").style.display = "block";
+                switchToDetail();
 
+                // Basic transaction info
+                setInnerText("modalTransactionId", button.dataset.id.substring(0, 8));
+                setInnerText("modalCreatedAt", button.dataset.createdat);
+                setInnerText("modalAmount", button.dataset.amount);
+                setInnerText("modalTransactionType", button.dataset.transactiontype);
+                setInnerText("modalStatus", button.dataset.status);
+
+                // Invoice & User info
+                toggleField("modalInvoiceP", "modalInvoiceNumber", button.dataset.invoicenumber);
+                toggleField("modalUserP", "modalUserFullName", button.dataset.userfullname);
+
+                // Wallet balance
+                toggleField("modalWalletBeforeP", "modalWalletBefore", button.dataset.walletbalancebefore);
+                toggleField("modalWalletAfterP", "modalWalletAfter", button.dataset.walletbalanceafter);
+
+                // Charging session info
+                toggleField("modalStationP", "modalStationName", button.dataset.stationname);
+                toggleField("modalStationAddressP", "modalStationAddress", button.dataset.stationaddress);
+                toggleField("modalPoleP", "modalPoleChargingType", button.dataset.polechargingtype);
+                toggleField("modalLicenseP", "modalLicensePlate", button.dataset.licenseplate);
+                toggleField("modalVehicleP", "modalVehicleInfo", button.dataset.vehicleinfo);
+                toggleField("modalKwhP", "modalEnergyDeliveredKWH", button.dataset.energydeliveredkwh);
+
+                // Subscription kWh info
+                const freeKWhUsed = button.dataset.freekwhused;
+                const subscriptionName = button.dataset.subscriptionname;
+                console.log('[DEBUG] freeKWhUsed:', freeKWhUsed); // ✅ Debug log
+                console.log('[DEBUG] subscriptionName:', subscriptionName);
+                if (freeKWhUsed && freeKWhUsed.trim() !== '' && parseFloat(freeKWhUsed) > 0) {
+                    const displayText = freeKWhUsed + ' kWh' +
+                            (subscriptionName ? ' (' + subscriptionName + ')' : '');
+                    document.getElementById("modalFreeKWhUsed").innerText = displayText;
+                    document.getElementById("modalFreeKWhUsedP").style.display = "flex";
+                } else {
+                    document.getElementById("modalFreeKWhUsedP").style.display = "none";
                 }
 
-                function hideToast(toastId) {
-                    const toast = document.getElementById(toastId);
-                    if (toast) {
-                        toast.classList.add('toast-hiding');
-                        setTimeout(() => {
-                            toast.remove();
-                        }, 300);
-                    }
+                // Bill info
+                setInnerText("billTransactionId", button.dataset.id.substring(0, 8));
+                setInnerText("billInvoiceNumber", button.dataset.invoicenumber);
+                setInnerText("billCreatedAt", button.dataset.createdat);
+                setInnerText("billAmount", button.dataset.amount);
+                setInnerText("billStatus", button.dataset.status);
+                setInnerText("billTransactionType", button.dataset.transactiontype);
+
+                const transactionType = button.dataset.transactiontype.toUpperCase().trim();
+                const billInvoiceRow = document.getElementById("billInvoiceNumber").closest(".bill-row");
+
+                if (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP") {
+                    billInvoiceRow.style.display = "none";
+                } else {
+                    billInvoiceRow.style.display = "flex";
+                }
+            }
+
+            // Helper function to toggle field visibility based on data value
+            function toggleFieldByValue(elementId, data) {
+                const element = document.getElementById(elementId);
+                const parentElement = element.closest('.info-item');
+
+                if (data && data.trim() !== '' && data !== '-' && data !== 'null' && data !== 'undefined') {
+                    const cleanData = data.replace(/\s+/g, ' ').trim();
+                    element.innerText = cleanData;
+                    parentElement.style.display = "flex";
+                } else {
+                    parentElement.style.display = "none";
+                }
+            }
+
+            function toggleField(parentId, valueId, data) {
+                const parent = document.getElementById(parentId);
+                const valueElement = document.getElementById(valueId);
+
+                if (data && data.trim() !== '' && data !== '-' && data !== 'null' && data !== 'undefined') {
+                    const cleanData = data.replace(/\s+/g, ' ').trim();
+                    valueElement.innerText = cleanData;
+                    parent.style.display = "flex";
+                } else {
+                    parent.style.display = "none";
+                }
+            }
+
+            function setInnerText(id, value) {
+                document.getElementById(id).innerText = (value || '-').trim();
+            }
+
+            // Close modal
+            function closeModal() {
+                document.getElementById("transactionModal").style.display = "none";
+            }
+
+            // Switch to detail view
+            function switchToDetail() {
+                currentView = 'detail';
+                document.getElementById('detailBtn').classList.add('active');
+                document.getElementById('billBtn').classList.remove('active');
+                document.getElementById('switchSlider').classList.remove('bill');
+                document.getElementById('detailContent').classList.add('active');
+                document.getElementById('billContent').classList.remove('active');
+            }
+
+            // Switch to bill view
+            function switchToBill() {
+                currentView = 'bill';
+                document.getElementById('detailBtn').classList.remove('active');
+                document.getElementById('billBtn').classList.add('active');
+                document.getElementById('switchSlider').classList.add('bill');
+                document.getElementById('detailContent').classList.remove('active');
+                document.getElementById('billContent').classList.add('active');
+            }
+
+            // Close modal when clicking outside
+            window.onclick = function (event) {
+                const modal = document.getElementById('transactionModal');
+                if (event.target == modal) {
+                    closeModal();
+                }
+            }
+
+            // ===== USER MENU TOGGLE =====
+            function toggleUserMenu() {
+                const dropdown = document.getElementById('userMenuDropdown');
+                dropdown.classList.toggle('show');
+            }
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function (event) {
+                const userMenu = document.querySelector('.user-menu');
+                const dropdown = document.getElementById('userMenuDropdown');
+
+                if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
+                    dropdown.classList.remove('show');
+                }
+            });
+        </script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Check for success/error messages from the server
+            <c:if test="${not empty SUCCESS}">
+                showToast('Success', '${SUCCESS}', 'success');
+            </c:if>
+            <c:if test="${not empty ERROR}">
+                showToast('Error', '${ERROR}', 'error');
+            </c:if>
+            });
+
+            function showToast(title, message, type = 'success') {
+                const container = document.getElementById('toastContainer');
+                const toastId = 'toast-' + Date.now();
+
+                const toast = document.createElement('div');
+                toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
+                toast.id = toastId;
+                toast.style.position = 'relative';
+                const iconSvg = type === 'success'
+                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+                toast.innerHTML =
+                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                        iconSvg +
+                        '</div>' +
+                        '<div class="toast-content">' +
+                        '<p class="toast-title">' + title + '</p>' +
+                        (message ? '<p class="toast-message">' + message + '</p>' : '') +
+                        '</div>' +
+                        '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                        '</svg>' +
+                        '</button>' +
+                        '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
+                container.appendChild(toast);
+
+                // Auto hide after 5 seconds
+                setTimeout(function () {
+                    hideToast(toastId);
+                }, 8000);
+
+            }
+
+            function hideToast(toastId) {
+                const toast = document.getElementById(toastId);
+                if (toast) {
+                    toast.classList.add('toast-hiding');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }
+            }
+
+            function showStatusError(status) {
+                let message = '';
+                if (status === 'Pending') {
+                    message = 'Your account is pending verification. Please complete the verification process to use this feature.';
+                } else if (status === 'Rejected') {
+                    message = 'Your account has been rejected. Please contact support for further assistance.';
+                } else {
+                    message = 'Your account status does not allow you to use this feature.';
                 }
 
-                function showStatusError(status) {
-                    let message = '';
-                    if (status === 'Pending') {
-                        message = 'Your account is pending verification. Please complete the verification process to use this feature.';
-                    } else if (status === 'Rejected') {
-                        message = 'Your account has been rejected. Please contact support for further assistance.';
+                // Hiển thị thông báo lỗi trong toast
+                showToast('Access Denied', message, 'error');
+            }
+        </script>
+        <script>
+            // Jump to specific page - cập nhật để giữ filter
+            function jumpToPage() {
+                const input = document.getElementById('jumpPageInput');
+                const page = parseInt(input.value);
+                const maxPage = ${totalPages};
+
+                if (page >= 1 && page <= maxPage) {
+                    const isFiltered = ${not empty isFiltered and isFiltered};
+                    const fromDate = '${not empty fromDate ? fromDate : ""}';
+                    const toDate = '${not empty toDate ? toDate : ""}';
+
+                    let url = 'TransactionController?';
+
+                    if (isFiltered && fromDate && toDate) {
+                        url += 'action=filterByDate&fromDate=' + fromDate + '&toDate=' + toDate + '&page=' + page;
                     } else {
-                        message = 'Your account status does not allow you to use this feature.';
+                        url += 'action=view&page=' + page;
                     }
 
-                    // Hiển thị thông báo lỗi trong toast
-                    showToast('Access Denied', message, 'error');
+                    window.location.href = url;
+                } else {
+                    showToast('Invalid Page', 'Please enter a page number between 1 and ' + maxPage, 'error');
                 }
-            </script>
-            <script>
-                // Jump to specific page - cập nhật để giữ filter
-                function jumpToPage() {
-                    const input = document.getElementById('jumpPageInput');
-                    const page = parseInt(input.value);
-                    const maxPage = ${totalPages};
+            }
 
-                    if (page >= 1 && page <= maxPage) {
-                        const isFiltered = ${not empty isFiltered and isFiltered};
-                        const fromDate = '${not empty fromDate ? fromDate : ""}';
-                        const toDate = '${not empty toDate ? toDate : ""}';
-
-                        let url = 'TransactionController?';
-
-                        if (isFiltered && fromDate && toDate) {
-                            url += 'action=filterByDate&fromDate=' + fromDate + '&toDate=' + toDate + '&page=' + page;
-                        } else {
-                            url += 'action=view&page=' + page;
-                        }
-
-                        window.location.href = url;
-                    } else {
-                        showToast('Invalid Page', 'Please enter a page number between 1 and ' + maxPage, 'error');
-                    }
-                }
-
-                // Debug - log filter status
-                console.log('Filter Status:', {
-                    isFiltered: ${not empty isFiltered and isFiltered},
-                    fromDate: '${not empty fromDate ? fromDate : ""}',
-                    toDate: '${not empty toDate ? toDate : ""}',
-                    currentPage: ${currentPage},
-                    totalPages: ${totalPages}
-                });
-            </script>
+            // Debug - log filter status
+            console.log('Filter Status:', {
+                isFiltered: ${not empty isFiltered and isFiltered},
+                fromDate: '${not empty fromDate ? fromDate : ""}',
+                toDate: '${not empty toDate ? toDate : ""}',
+                currentPage: ${currentPage},
+                totalPages: ${totalPages}
+            });
+        </script>
     </body>
 </html>
