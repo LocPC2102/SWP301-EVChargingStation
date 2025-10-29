@@ -815,56 +815,67 @@ public class ChargingSessionDAO {
     }
 
     public boolean startQRChargingSession(String userId, String stationId, String poleId, String connectorId) {
-        BookingDAO bookingDAO = new BookingDAO();
-        String bookingIdToUse = null;
-        String sessionId = UUID.randomUUID().toString();
+    BookingDAO bookingDAO = new BookingDAO();
+    String bookingIdToUse = null;
+    String sessionId = UUID.randomUUID().toString();
+    boolean shouldRefundBookingLimit = false; // ✅ FLAG để tracking
 
-        String getPriceSQL = "SELECT BasePricePerKWH FROM Connectors WHERE ConnectorId = ?";
+    String getPriceSQL = "SELECT BasePricePerKWH FROM Connectors WHERE ConnectorId = ?";
 
-        String insertSessionSQL = "INSERT INTO ChargingSessions "
-                + "(SessionId, UserId, VehicleId, ConnectorId, BookingId, "
-                + "BasePricePerKWH, AppliedPricePerKWH, StartTime, Status, EnergyDeliveredKWH, TotalCost) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, GETDATE(), 'Active', 0, 0)";
-        String updateConnectorSQL = "UPDATE Connectors SET Status = 'Charging' WHERE ConnectorId = ?";
+    String insertSessionSQL = "INSERT INTO ChargingSessions "
+            + "(SessionId, UserId, VehicleId, ConnectorId, BookingId, "
+            + "BasePricePerKWH, AppliedPricePerKWH, StartTime, Status, EnergyDeliveredKWH, TotalCost) "
+            + "VALUES (?, ?, ?, ?, ?, ?, ?, GETDATE(), 'Active', 0, 0)";
+    String updateConnectorSQL = "UPDATE Connectors SET Status = 'Charging' WHERE ConnectorId = ?";
 
-        // Get user's vehicle
-        String getUserVehicleSQL = "SELECT TOP 1 VehicleId, SupportedConnectors FROM Vehicles "
-                + "WHERE UserId = ? ORDER BY IsDefault DESC, CreatedAt DESC";
+    // Get user's vehicle
+    String getUserVehicleSQL = "SELECT TOP 1 VehicleId, SupportedConnectors FROM Vehicles "
+            + "WHERE UserId = ? ORDER BY IsDefault DESC, CreatedAt DESC";
 
-        String verifyConnectorSQL = "SELECT c.ConnectorId, c.ChargingType, c.BasePricePerKWH, c.Status "
-                + "FROM Connectors c "
-                + "INNER JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
-                + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
-                + "WHERE cs.StationId = ? AND cp.PoleId = ? AND c.ConnectorId = ? "
-                + "AND c.Status IN ('Available', 'Booking')";
+    String verifyConnectorSQL = "SELECT c.ConnectorId, c.ChargingType, c.BasePricePerKWH, c.Status "
+            + "FROM Connectors c "
+            + "INNER JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
+            + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
+            + "WHERE cs.StationId = ? AND cp.PoleId = ? AND c.ConnectorId = ? "
+            + "AND c.Status IN ('Available', 'Booking')";
 
-        try ( Connection conn = DBUtils.getConnection()) {
-            conn.setAutoCommit(false);
+    try (Connection conn = DBUtils.getConnection()) {
+        conn.setAutoCommit(false);
 
-            try {
-                bookingDAO.expireOldBookings();
-                BookingDTO userBooking = bookingDAO.getValidBookingForConnector(userId, connectorId);
+        try {
+            // ✅ STEP 1: Expire old bookings first
+            System.out.println("[DEBUG] ===== STARTING CHARGING SESSION =====");
+            bookingDAO.expireOldBookings();
+            
+            // ✅ STEP 2: Check if user has valid booking
+            BookingDTO userBooking = bookingDAO.getValidBookingForConnector(userId, connectorId);
 
-                if (userBooking != null) {
-                    System.out.println("[INFO] User has valid booking: " + userBooking.getBookingId());
-                    bookingIdToUse = userBooking.getBookingId();
-                } else if (bookingDAO.isConnectorBookedByOtherUser(connectorId, userId)) {
-                    System.out.println("[ERROR] Connector booked by another user");
-                    return false;
+            if (userBooking != null) {
+                System.out.println("[INFO] ✓ User has valid booking: " + userBooking.getBookingId());
+                System.out.println("[INFO] Booking status: " + userBooking.getStatus());
+                bookingIdToUse = userBooking.getBookingId();
+                
+                // ✅ Chỉ hoàn trả khi booking đang Active (chưa được refund)
+                if ("Active".equals(userBooking.getStatus())) {
+                    shouldRefundBookingLimit = true;
+                    System.out.println("[INFO] ✓ User arrived on time! Will refund booking limit.");
                 } else {
-                    System.out.println("[INFO] No active booking - allowing walk-in charging");
+                    System.out.println("[INFO] Booking already confirmed/used, no refund needed.");
                 }
-            } catch (Exception e) {
-                System.out.println("[ERROR] Booking validation failed: " + e.getMessage());
+                
+            } else if (bookingDAO.isConnectorBookedByOtherUser(connectorId, userId)) {
+                System.out.println("[ERROR] ✗ Connector booked by another user");
                 conn.rollback();
                 return false;
+            } else {
+                System.out.println("[INFO] No active booking - allowing walk-in charging");
             }
 
             String vehicleId = null;
             String connectorType = null;
 
             // Get user's vehicle
-            try ( PreparedStatement stmt = conn.prepareStatement(getUserVehicleSQL)) {
+            try (PreparedStatement stmt = conn.prepareStatement(getUserVehicleSQL)) {
                 stmt.setString(1, userId);
                 ResultSet rs = stmt.executeQuery();
 
@@ -878,7 +889,7 @@ public class ChargingSessionDAO {
                 String supportedConnectors = rs.getString("SupportedConnectors");
 
                 // Verify connector availability and compatibility
-                try ( PreparedStatement stmt2 = conn.prepareStatement(verifyConnectorSQL)) {
+                try (PreparedStatement stmt2 = conn.prepareStatement(verifyConnectorSQL)) {
                     stmt2.setString(1, stationId);
                     stmt2.setString(2, poleId);
                     stmt2.setString(3, connectorId);
@@ -906,7 +917,7 @@ public class ChargingSessionDAO {
 
             // Get base price
             double basePrice = 0.0;
-            try ( PreparedStatement stmt = conn.prepareStatement(getPriceSQL)) {
+            try (PreparedStatement stmt = conn.prepareStatement(getPriceSQL)) {
                 stmt.setString(1, connectorId);
                 ResultSet rs = stmt.executeQuery();
                 if (rs.next()) {
@@ -914,7 +925,8 @@ public class ChargingSessionDAO {
                 }
             }
 
-            try ( PreparedStatement stmt = conn.prepareStatement(insertSessionSQL)) {
+            // ✅ STEP 3: Insert charging session
+            try (PreparedStatement stmt = conn.prepareStatement(insertSessionSQL)) {
                 stmt.setString(1, sessionId);
                 stmt.setString(2, userId);
                 stmt.setString(3, vehicleId);
@@ -927,35 +939,59 @@ public class ChargingSessionDAO {
                     conn.rollback();
                     return false;
                 }
+                System.out.println("[DEBUG] ✓ Charging session created: " + sessionId);
             }
 
-            // Update connector status
-            try ( PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
+            // ✅ STEP 4: Update connector status
+            try (PreparedStatement stmt = conn.prepareStatement(updateConnectorSQL)) {
                 stmt.setString(1, connectorId);
                 stmt.executeUpdate();
+                System.out.println("[DEBUG] ✓ Connector status updated to Charging");
             }
 
-            // Update booking if exists
+            // ✅ STEP 5: Update booking status to Confirmed & HOÀN TRẢ BOOKING LIMIT
             if (bookingIdToUse != null) {
                 try {
+                    // Update booking status
                     bookingDAO.updateBookingStatus(bookingIdToUse, "Confirmed");
-                    System.out.println("[INFO] Booking confirmed: " + bookingIdToUse);
+                    System.out.println("[DEBUG] ✓ Booking status updated to Confirmed: " + bookingIdToUse);
+                    
+                    // ✅ HOÀN TRẢ BOOKING LIMIT (chỉ khi user đến đúng giờ)
+                    if (shouldRefundBookingLimit) {
+                        boolean refunded = bookingDAO.refundBookingLimitWhenUsed(bookingIdToUse, userId);
+                        if (refunded) {
+                            System.out.println("[SUCCESS] ✓✓✓ BOOKING LIMIT REFUNDED! User arrived on time.");
+                        } else {
+                            System.out.println("[WARN] Booking limit refund failed (may already be refunded)");
+                        }
+                    }
+                    
                 } catch (Exception e) {
                     System.out.println("[WARN] Failed to update booking: " + e.getMessage());
+                    // Don't rollback - charging session is more important
                 }
             }
 
             conn.commit();
-            System.out.println("[DEBUG] ✓ Charging session started successfully");
+            System.out.println("[SUCCESS] ===== CHARGING SESSION STARTED SUCCESSFULLY =====");
             System.out.println("[DEBUG] SessionId: " + sessionId);
+            System.out.println("[DEBUG] BookingId: " + bookingIdToUse);
+            System.out.println("[DEBUG] Refunded: " + shouldRefundBookingLimit);
             return true;
 
         } catch (Exception e) {
+            conn.rollback();
             System.out.println("[ERROR] Error in startQRChargingSession: " + e.getMessage());
             e.printStackTrace();
             return false;
         }
+
+    } catch (Exception e) {
+        System.out.println("[ERROR] Database connection error: " + e.getMessage());
+        e.printStackTrace();
+        return false;
     }
+}
 
     public String checkConnectorCompatibility(String userId, String stationId, String poleId, String connectorId) {
         String getVehicleSQL = "SELECT TOP 1 VehicleId, SupportedConnectors, BrandName, ModelName FROM Vehicles "

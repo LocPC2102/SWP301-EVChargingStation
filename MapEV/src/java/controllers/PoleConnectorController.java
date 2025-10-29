@@ -1,6 +1,5 @@
 package controllers;
 
-import dao.StaffDAO;
 import dto.User;
 import dto.PoleDTO;
 import dto.ConnectorWithUserDTO;
@@ -192,7 +191,6 @@ public class PoleConnectorController extends HttpServlet {
                         connector.setLicensePlate(rs.getString("LicensePlate"));
                         connector.setEnergy(rs.getDouble("EnergyDeliveredKWH"));
                         connector.setStartTime(rs.getTimestamp("StartTime"));
-//                        connector.setEndTime(rs.getTimestamp("EndTime"));
                     } // Priority 2: Active Booking
                     else if ("Booking".equals(connStatus)) {
                         String bookingId = rs.getString("BookingId");
