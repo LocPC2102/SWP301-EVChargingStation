@@ -69,13 +69,13 @@
                     <div class="form-box register">
                         <h2>Sign Up</h2>
 
-                        <<<<<<< HEAD
                         <form id="registerUserForm" action="MainController?action=register" method="post">
                             <div class="input-box">
                                 <input type="text" name="fullName" required>
                                 <label>Username</label>
                                 <i class='bx bxs-user'></i>
-                                =======
+                                </div>
+
                                 <div class="input-box">
                                     <input type="email" name="email" required>
                                     <label>Email</label>
@@ -110,91 +110,6 @@
                                             <i class='bx bx-window-open'></i>
                                         </a>
                                     </span>
-                                </div>
-
-                                <div class="recaptcha-container">
-                                    <div class="g-recaptcha"
-                                         data-sitekey="6LdL794rAAAAAGXTshrUMW9rKQdc_rp62ClnRNfZ"
-                                         data-callback="onRegisterRecaptchaSuccess"
-                                         data-expired-callback="onRegisterRecaptchaExpired"></div>
-                                </div>
-
-                                <p class="captcha-notice" id="registerCaptchaNotice">
-                                    <i class='bx bx-shield-alt'></i> Please verify reCAPTCHA to continue
-                                </p>
-
-                                <button type="submit" id="registerBtn" class="btn" disabled>Sign Up</button>
-
-                                <p class="social-text">or sign up with social platforms</p>
-
-                                <div class="social-icons">
-                                    <a href="google-login"><i class='bx bxl-google'></i></a>
-                                </div>
-
-                                <div class="switch-form">
-                                    <p>Already have an account? 
-                                        <button type="button" class="login-link">Login</button>
-                                    </p>
-                                </div>
-                        </form>
-                    </div>
-
-                    <!--Forgot Password Form--> 
-                    <div class="form-box forgot-password">
-                        <h2>Forgot Password</h2>
-
-                        <form id="forgotPasswordForm" action="MainController?action=forgotPassword" method="post">
-                            <div class="input-box">
-                                <input type="email" name="email" id="resetEmail" required>
-                                <label>Email Address</label>
-                                <i class='bx bx-envelope'></i>
-                            </div>
-
-                            <!--OTP Input - Hidden initially--> 
-                            <div class="otp-section" id="otpSection">
-                                <p class="otp-info">We've sent a 6-digit code to your email</p>
-                                <div class="otp-inputs">
-                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" >
-                                    >>>>>>> origin/main
-                                </div>
-
-                                <div class="input-box">
-                                    <input type="email" name="email" required>
-                                    <label>Email</label>
-                                    <i class='bx bx-envelope'></i>
-                                </div>
-
-                                <div class="input-box">
-                                    <input type="tel" name="phone" pattern="^(\+84|0)[0-9]{9,10}$" required>
-                                    <label>Phone</label>
-                                    <i class='bx bx-phone'></i>
-                                </div>
-
-                                <div class="input-box">
-                                    <input type="password" name="password" id="registerPassword" required minlength="6">
-                                    <label>Password</label>
-                                    <i class='bx bx-show password-toggle' id="registerPasswordToggle"></i>
-                                </div>
-
-                                <div class="input-box">
-                                    <input type="password" name="confirmPassword" id="confirmPassword" required>
-                                    <label>Confirm Password</label>
-                                    <i class='bx bx-show password-toggle' id="confirmPasswordToggle"></i>
-                                </div>
-
-                                <div>
-                                    <input type="checkbox" class="form-check-input" id="terms" required>
-                                    <label class="form-check-label" for="terms">
-                                        I agree to the
-                                        <a href="terms-of-service.jsp" target="_blank">
-                                            Terms of Service
-                                        </a>
-                                    </label>
                                 </div>
 
                                 <div class="recaptcha-container">
