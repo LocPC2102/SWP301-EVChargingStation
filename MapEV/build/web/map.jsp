@@ -940,7 +940,7 @@
 
         <!-- Info panel: image on top + details below -->
         <div id="infoPanel" class="info-panel" aria-hidden="true">
-            <img id="stationImage" class="info-image" src="https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg" alt="Station image" />
+<!--            <img id="stationImage" class="info-image" src="https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg" alt="Station image" />-->
             <div class="info-header">
                 <div style="font-weight:800;">Station Info</div>
                 <button id="closeInfo" class="dropdown-close">×</button>
@@ -956,7 +956,7 @@
         <!-- Booking Confirmation Modal -->
         <div id="bookingModal" class="booking-modal">
             <div class="booking-modal-content">
-                <h3>🔌 Confirm Booking</h3>
+                <h3> Confirm Booking</h3>
                 <div id="bookingDetails">
                     <!-- Booking details will be populated here -->
                 </div>
@@ -1045,11 +1045,11 @@
                          */
                         function showStationInfo(station) {
                             // set image (if available) - otherwise keep placeholder
-                            const img = document.getElementById('stationImage');
-                            if (station.image)
-                                img.src = station.image;
-                            else
-                                img.src = 'https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg';
+//                            const img = document.getElementById('stationImage');
+//                            if (station.image)
+//                                img.src = station.image;
+//                            else
+//                                img.src = 'https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg';
 
                             const summaryParts = (station.connectorSummary || '0/0').split('/');
                             const chargingCount = summaryParts[0] || '0';
@@ -1142,7 +1142,7 @@
                             } else
                                 connectorsHtml = '<div style="color:#999;padding:18px;text-align:center;">No connector info</div>';
 
-                            const html = '<div style="font-size:18px;font-weight:800;margin-bottom:8px;">⚡ ' + station.name + '</div>' +
+                            const html = '<div style="font-size:18px;font-weight:800;margin-bottom:8px;"> ' + station.name + '</div>' +
                                     '<div class="info-item"><div class="info-label">Address</div><div class="info-value">' + station.address + '</div></div>' +
                                     '<div class="info-item" style="margin-top:10px;"><div class="info-label">Service Hours</div><div class="info-value">' + station.serviceHours + '</div></div>' +
                                     '<div class="info-item" style="margin-top:10px;"><div class="info-label">Status</div><div class="info-value">' + station.status + '</div></div>' +
