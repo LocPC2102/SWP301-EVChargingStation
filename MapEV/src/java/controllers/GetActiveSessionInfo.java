@@ -1,8 +1,10 @@
 package controllers;
 
 import dao.ChargingSessionDAO;
+import dao.SubscriptionDAO;
 import dto.ChargingSessionDTO;
 import dao.WalletDAO;
+import dto.SubscriptionDTO;
 import dto.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -45,6 +47,32 @@ public class GetActiveSessionInfo extends HttpServlet {
             String sessionId = activeSession.getSessionId();
             double totalCost = activeSession.getTotalCost();
             double walletBalance = walletDAO.getWalletBalance(loginUser.getUserId());
+            double freeKWhRemaining = 0;
+
+            try {
+                SubscriptionDAO subscriptionDAO = new dao.SubscriptionDAO();
+                SubscriptionDTO activeSubscription = subscriptionDAO.getActiveSubscriptionByUser(loginUser.getUserId());
+
+                if (activeSubscription != null) {
+                    double monthlyFreeKWH = activeSubscription.getMonthlyFreeKWH() != null
+                            ? activeSubscription.getMonthlyFreeKWH().doubleValue() : 0;
+                    double usedFreeKWH = activeSubscription.getUsedFreeKWH() != null
+                            ? activeSubscription.getUsedFreeKWH().doubleValue() : 0;
+
+                    double currentSessionEnergy = activeSession.getEnergyDeliveredKWH();
+                    double realTimeUsedKWh = usedFreeKWH + currentSessionEnergy;
+
+                    freeKWhRemaining = Math.max(0, monthlyFreeKWH - realTimeUsedKWh);
+
+                    System.out.println("[GetActiveSessionInfo] Monthly Free kWh: " + monthlyFreeKWH);
+                    System.out.println("[GetActiveSessionInfo] Used Free kWh (DB): " + usedFreeKWH);
+                    System.out.println("[GetActiveSessionInfo] Current Session Energy: " + currentSessionEnergy);
+                    System.out.println("[GetActiveSessionInfo] Real-time Free kWh remaining: " + freeKWhRemaining);
+                }
+            } catch (Exception e) {
+                System.out.println("[WARN] Failed to get subscription info: " + e.getMessage());
+            }
+
             System.out.println("[GetActiveSessionInfo] Wallet balance from DB: " + walletBalance);
 
             System.out.println("[GetActiveSessionInfo] Returning SOC: " + soc + ", Time: " + timeRemaining + ", Cost: " + totalCost);
@@ -56,6 +84,7 @@ public class GetActiveSessionInfo extends HttpServlet {
                     + "\"stationName\":\"" + stationName + "\","
                     + "\"totalCost\":" + totalCost + "," // Trả về TotalCost
                     + "\"walletBalance\":" + walletBalance + ","
+                    + "\"freeKWhRemaining\":" + freeKWhRemaining + ","
                     + "\"hasActiveSession\":true"
                     + "}");
         } else {
@@ -68,6 +97,7 @@ public class GetActiveSessionInfo extends HttpServlet {
                     + "\"stationName\":null,"
                     + "\"totalCost\":0," // Nếu không có phiên sạc, TotalCost là 0
                     + "\"walletBalance\":" + walletBalance + ","
+                    + "\"freeKWhRemaining\":0,"
                     + "\"hasActiveSession\":false"
                     + "}");
         }
