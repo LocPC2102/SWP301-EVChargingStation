@@ -14,14 +14,6 @@
         border:none;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
     }
-    .btn-delete {
-        background-color: #dc3545;
-        color: white;
-        border: none;
-        padding: 5px 10px;
-        cursor: pointer;
-        border-radius: 4px;
-    }
     .btn-detail-staff {
         background-color: #007bff;
         color: white;
@@ -234,13 +226,9 @@
                     </span>
                 </td>
                 <td>
-                    <fmt:message key="staffList.confirm.delete" var="confirmDeleteMsg"/>
                     <form method="post" action="${pageContext.request.contextPath}/StaffController" style="display:inline"
                           onsubmit="return confirm('${confirmDeleteMsg}');">
-                        <input type="hidden" name="action" value="deleteStaff" />
                         <input type="hidden" name="staffId" value="${s.staffId}" />
-                        <%-- Không cần userIdToDelete ở đây nữa vì Controller sẽ tự lấy --%>
-                        <button type="submit" class="btn-delete"><fmt:message key="button.delete" /></button>
                     </form>
                     <%-- Nút Detail sẽ mở Modal (cần thêm JS nếu chưa có) --%>
                     <button type="button" class="btn-detail-staff"><fmt:message key="button.detail" /></button> 
@@ -249,7 +237,7 @@
         </c:forEach>
          <c:if test="${count == 0}">
              <tr>
-                 <td colspan="6" style="text-align: center;"><fmt:message key="staffList.noStaffFound" /></td> <%-- Cập nhật colspan --%>
+                 <td colspan="6" style="text-align: center;"><fmt:message key="staffList.noStaffFound" /></td> 
              </tr>
          </c:if>
     </tbody>

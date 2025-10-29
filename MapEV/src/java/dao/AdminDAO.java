@@ -47,48 +47,6 @@ public class AdminDAO {
         }
     }
 
-    // Thêm vào AdminDAO.java
-    public boolean deleteUserByAdmin(String userId) throws Exception {
-        // First delete related records
-        String deleteVehiclesSql = "DELETE FROM Vehicles WHERE UserId = ?";
-        String deleteUserSql = "DELETE FROM Users WHERE UserId = ?";
-
-        try ( Connection conn = DBUtils.getConnection()) {
-            conn.setAutoCommit(false); // Start transaction
-
-            try {
-                // Delete vehicles first
-                try ( PreparedStatement ps1 = conn.prepareStatement(deleteVehiclesSql)) {
-                    ps1.setString(1, userId);
-                    ps1.executeUpdate();
-                }
-
-                // Delete user
-                try ( PreparedStatement ps2 = conn.prepareStatement(deleteUserSql)) {
-                    ps2.setString(1, userId);
-                    int result = ps2.executeUpdate();
-
-                    if (result > 0) {
-                        conn.commit();
-                        System.out.println("✅ AdminDAO: Successfully deleted user " + userId);
-                        return true;
-                    } else {
-                        conn.rollback();
-                        return false;
-                    }
-                }
-
-            } catch (SQLException e) {
-                conn.rollback();
-                throw e;
-            }
-
-        } catch (SQLException e) {
-            System.err.println("❌ AdminDAO Error deleting user: " + e.getMessage());
-            throw new Exception("Error deleting user", e);
-        }
-    }
-
     
     public List<User> getFilteredUsers(String statusFilter, String searchName, String searchEmail, String searchPhone) throws Exception {
         

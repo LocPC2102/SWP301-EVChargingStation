@@ -163,11 +163,6 @@ public class UserAdminController extends HttpServlet {
                 } else {
                     errorMessage = "Failed to update user status.";
                 }
-            } else if ("deleteUser".equals(action)) {
-                String userId = request.getParameter("userId");
-                success = adminDAO.deleteUserByAdmin(userId);
-                 if (success) successMessage = "User deleted successfully!";
-                 else errorMessage = "Failed to delete user.";
             }
 
             if (!successMessage.isEmpty()) request.setAttribute("SUCCESS", successMessage);
