@@ -779,47 +779,6 @@
                 background: #f9fafb;
             }
 
-            /* Responsive */
-            @media (max-width: 1024px) {
-                .main-content {
-                    margin-left: 0;
-                }
-
-                .info-grid {
-                    grid-template-columns: 1fr;
-                }
-            }
-
-            @media (max-width: 768px) {
-                .content-wrapper {
-                    padding: 20px;
-                }
-
-                .page-header {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 16px;
-                }
-
-                .transaction-table {
-                    font-size: 12px;
-                }
-
-                .transaction-table th,
-                .transaction-table td {
-                    padding: 10px 8px;
-                }
-
-                .filter-tabs {
-                    gap: 8px;
-                }
-
-                .filter-tab {
-                    font-size: 13px;
-                    padding: 6px 14px;
-                }
-
-            }
             /* Toast Notification */
             .toast-container {
                 position: fixed;

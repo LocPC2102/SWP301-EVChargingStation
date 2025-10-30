@@ -51,7 +51,6 @@ public class StaffDAO {
         }
     }
 
-    // Corrected getByStaffId
     public StaffDTO getByStaffId(String staffId) throws Exception {
         String sql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes, u.Email "
                 + "FROM dbo.Staff s "
@@ -95,16 +94,15 @@ public class StaffDAO {
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            if (stationId == null || stationId.trim().isEmpty() || stationId.equalsIgnoreCase("null")) { // Added "null" check
+            if (stationId == null || stationId.trim().isEmpty() || stationId.equalsIgnoreCase("null")) {
                 ps.setNull(1, Types.VARCHAR);
             } else {
                 try {
-                    // Check if it's a valid UUID before setting
                     java.util.UUID.fromString(stationId.trim());
                     ps.setString(1, stationId.trim());
                 } catch (IllegalArgumentException ex) {
                     System.err.println("Invalid StationId format provided for staff update: " + stationId);
-                    ps.setNull(1, Types.VARCHAR); // Set to NULL if invalid format
+                    ps.setNull(1, Types.VARCHAR); 
                 }
             }
 
@@ -126,9 +124,13 @@ public class StaffDAO {
         }
     }
 
-    // Corrected getFilteredStaff
-    public List<StaffDTO> getFilteredStaff(String status, String cashOption, String searchStaffName, String searchStationName) throws Exception {
-        String baseSql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes, u.Email " // Email included
+    // =========================================================================
+    // THAY ĐỔI 1: CẬP NHẬT HÀM getFilteredStaff
+    // Thêm 2 tham số: int limit, int offset
+    // Thêm SQL: OFFSET ? ROWS FETCH NEXT ? ROWS ONLY (Cú pháp của SQL Server)
+    // =========================================================================
+    public List<StaffDTO> getFilteredStaff(String status, String cashOption, String searchStaffName, String searchStationName, int limit, int offset) throws Exception {
+        String baseSql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes, u.Email "
                 + "FROM dbo.Staff s "
                 + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
                 + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId ";
@@ -160,7 +162,10 @@ public class StaffDAO {
             params.add("%" + searchStationName.trim() + "%");
         }
 
-        sql.append(" ORDER BY u.FullName ");
+        // Thêm logic phân trang
+        sql.append(" ORDER BY u.FullName OFFSET ? ROWS FETCH NEXT ? ROWS ONLY ");
+        params.add(offset);
+        params.add(limit);
 
         List<StaffDTO> list = new ArrayList<>();
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
@@ -169,7 +174,6 @@ public class StaffDAO {
                 ps.setObject(i + 1, params.get(i));
             }
 
-            // System.out.println("Executing SQL (StaffDAO - Filtered): " + ps.toString()); // Uncomment for deep debugging if needed
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 StaffDTO sd = new StaffDTO();
@@ -186,7 +190,7 @@ public class StaffDAO {
                 sd.setStatus(rs.getString("Status"));
                 sd.setFullName(rs.getNString("FullName"));
                 sd.setNotes(rs.getNString("Notes"));
-                sd.setEmail(rs.getString("Email")); // <-- *** FIXED: Added missing mapping ***
+                sd.setEmail(rs.getString("Email"));
                 list.add(sd);
             }
             return list;
@@ -195,6 +199,65 @@ public class StaffDAO {
             e.printStackTrace();
             throw new Exception("Error retrieving filtered staff", e);
         }
+    }
+
+    // =========================================================================
+    // THAY ĐỔI 2: THÊM HÀM MỚI getTotalStaffCount
+    // Dùng để đếm tổng số nhân viên (đã lọc) cho việc tính toán số trang
+    // =========================================================================
+    public int getTotalStaffCount(String status, String cashOption, String searchStaffName, String searchStationName) throws Exception {
+        // Câu SQL cơ sở để ĐẾM
+        String baseSql = "SELECT COUNT(*) "
+                + "FROM dbo.Staff s "
+                + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
+                + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId ";
+
+        StringBuilder sql = new StringBuilder(baseSql);
+        sql.append(" WHERE 1=1 ");
+        List<Object> params = new ArrayList<>();
+
+        // *** SAO CHÉP Y HỆT LOGIC LỌC (WHERE) TỪ HÀM getFilteredStaff ***
+        if (status != null && !status.trim().isEmpty()) {
+            sql.append(" AND s.Status = ? ");
+            params.add(status.trim());
+        }
+
+        if (cashOption != null && !cashOption.trim().isEmpty()) {
+            if ("hasCash".equals(cashOption)) {
+                sql.append(" AND s.CashHandledToday > 0 ");
+            } else if ("noCash".equals(cashOption)) {
+                sql.append(" AND (s.CashHandledToday = 0 OR s.CashHandledToday IS NULL) ");
+            }
+        }
+
+        if (searchStaffName != null && !searchStaffName.trim().isEmpty()) {
+            sql.append(" AND u.FullName LIKE ? ");
+            params.add("%" + searchStaffName.trim() + "%");
+        }
+
+        if (searchStationName != null && !searchStationName.trim().isEmpty()) {
+            sql.append(" AND cs.StationName IS NOT NULL AND cs.StationName LIKE ? ");
+            params.add("%" + searchStationName.trim() + "%");
+        }
+        // *** KẾT THÚC SAO CHÉP ***
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+
+            try ( ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1); // Trả về tổng số lượng
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("StaffDAO Error in getTotalStaffCount: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error retrieving staff count", e);
+        }
+        return 0; // Trả về 0 nếu có lỗi
     }
 
     public String getStaffIdByUserId(String userId) throws Exception {

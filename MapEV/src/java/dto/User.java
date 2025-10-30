@@ -231,4 +231,13 @@ public class User {
     public void setDailyBookingLimit(int dailyBookingLimit) {
         this.dailyBookingLimit = dailyBookingLimit;
     }
+    
+     public String getPassword() {
+        return passwordHash;
+    }
+    
+    public void setPassword(String password) {
+        this.passwordHash = password;
+    }
+
 }

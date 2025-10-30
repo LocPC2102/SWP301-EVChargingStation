@@ -1028,5 +1028,5 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('loaded');
     }, 100);
     
-    console.log('âœ… Login/Register system initialized successfully!');
+    console.log('✅ Login/Register system initialized successfully!');
 });

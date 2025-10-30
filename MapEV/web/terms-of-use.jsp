@@ -549,13 +549,12 @@
         function acceptAndClose() {
             // If opened as popup from parent window
             if (window.opener && !window.opener.closed) {
-                // Send message to parent window
+                // This logic remains for any popup functionality
                 window.opener.postMessage({ type: 'TERMS_ACCEPTED' }, '*');
                 window.close();
             } else {
-                // If opened directly, redirect to registration
-                alert('Terms accepted! Redirecting to registration...');
-                window.location.href = 'index.html';
+                // THAY ĐỔI: If opened directly, redirect back with a URL parameter
+                window.location.href = 'index.html?terms_accepted=true';
             }
         }
         

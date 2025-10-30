@@ -245,6 +245,74 @@
             </c:if>
         </tbody>
     </table>
+            <c:if test="${totalPages > 1}">
+                <div class="pagination-container">
+                    <div class="pagination-info">
+                        Showing page ${currentPage} of ${totalPages}
+                        (${totalFilteredDrivers} users) <%-- Sử dụng biến mới --%>
+                    </div>
+
+                    <div class="pagination-controls">
+                        <c:set var="baseUrl" value="UserAdminController?action=manageUsers" />
+                        <c:if test="${not empty currentSearchName}">
+                            <c:set var="baseUrl" value="${baseUrl}&searchName=${currentSearchName}" />
+                        </c:if>
+                        <c:if test="${not empty currentSearchEmail}">
+                            <c:set var="baseUrl" value="${baseUrl}&searchEmail=${currentSearchEmail}" />
+                        </c:if>
+                        <c:if test="${not empty currentSearchPhone}">
+                            <c:set var="baseUrl" value="${baseUrl}&searchPhone=${currentSearchPhone}" />
+                        </c:if>
+                        <c:if test="${not empty currentStatusFilter}">
+                            <c:set var="baseUrl" value="${baseUrl}&statusFilter=${currentStatusFilter}" />
+                        </c:if>
+
+                        <c:if test="${currentPage > 1}">
+                            <a href="${baseUrl}&page=1" class="page-btn">
+                                <i class="fas fa-angle-double-left"></i>
+                            </a>
+                        </c:if>
+
+                        <c:if test="${currentPage > 1}">
+                            <a href="${baseUrl}&page=${currentPage - 1}" class="page-btn">
+                                <i class="fas fa-angle-left"></i>
+                            </a>
+                        </c:if>
+
+                        <c:forEach begin="${currentPage - 2 < 1 ? 1 : currentPage - 2}"
+                                   end="${currentPage + 2 > totalPages ? totalPages : currentPage + 2}"
+                                   var="i">
+                            <a href="${baseUrl}&page=${i}"
+                               class="page-btn ${i == currentPage ? 'active' : ''}">
+                                ${i}
+                            </a>
+                        </c:forEach>
+
+                        <c:if test="${currentPage < totalPages}">
+                            <a href="${baseUrl}&page=${currentPage + 1}" class="page-btn">
+                                <i class="fas fa-angle-right"></i>
+                            </a>
+                        </c:if>
+
+                        <c:if test="${currentPage < totalPages}">
+                            <a href="${baseUrl}&page=${totalPages}" class="page-btn">
+                                <i class="fas fa-angle-double-right"></i>
+                            </a>
+                        </c:if>
+                    </div>
+
+                    <div class="jump-to-page">
+                        <span>Go to page:</span>
+                        <input type="number"
+                               id="jumpPageInput"
+                               min="1"
+                               max="${totalPages}"
+                               value="${currentPage}"
+                               onkeypress="if (event.key === 'Enter') jumpToPage()">
+                        <button onclick="jumpToPage()" class="jump-btn">Go</button>
+                    </div>
+                </div>
+            </c:if>
 </div>
 
 <%-- ============================================= --%>
@@ -295,6 +363,122 @@
     .filter-bar {
         border:none;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+    }
+    .pagination-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 24px;
+        padding: 20px 0;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .pagination-info {
+        font-size: 14px;
+        color: #6b7280;
+        font-weight: 500;
+    }
+    .pagination-controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+    .page-btn {
+        min-width: 36px;  
+        height: 36px;   
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #d1d5db;
+        background: white;
+        color: #374151;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        padding: 0 10px;
+    }
+    .page-btn:hover {
+        background: #f9fafb;
+        border-color: #10b981; 
+        color: #10b981;
+    }
+    .page-btn.active {
+        background: #007bff;
+        color: white;
+        border-color: #007bff;
+    }
+    .page-btn i {
+        font-size: 16px; 
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+    }
+    .jump-to-page {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .jump-to-page span {
+        font-size: 14px;
+        color: #6b7280;
+        font-weight: 500;
+    }
+    .jump-to-page input {
+        width: 55px;
+        height: 36px; 
+        padding: 0 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 13px;
+        text-align: center;
+        box-sizing: border-box; 
+    }
+    .jump-to-page input:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    }
+    .jump-btn {
+        height: 36px;
+        padding: 0 14px;
+        background: #007bff; 
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .jump-btn:hover {
+        background: #0056b3; 
+    }
+    /* Dark Mode */
+    body.dark-mode .pagination-info,
+    body.dark-mode .jump-to-page span {
+        color: #9ca3af;
+    }
+    body.dark-mode .page-btn {
+        background-color: #374151; 
+        color: #e5e7eb;
+        border-color: #4b5563;
+    }
+    body.dark-mode .page-btn:hover {
+        background-color: #4b5563; 
+        color: white;
+        border-color: #007bff;
+    }
+    body.dark-mode .jump-to-page input {
+        background-color: #374151; 
+        color: #e5e7eb;
+        border-color: #4b5563;
+    }
+    body.dark-mode .jump-to-page input:focus {
+        background-color: #4b5563;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3);
     }
 </style>
 
@@ -399,4 +583,32 @@
         }
 
     });
+    function jumpToPage() {
+        const input = document.getElementById('jumpPageInput');
+        const page = parseInt(input.value);
+
+        // Lấy các giá trị từ biến JSTL mà servlet đã truyền qua
+        const maxPage = ${not empty totalPages ? totalPages : 1};
+        const searchName = '${currentSearchName}';
+        const searchEmail = '${currentSearchEmail}';
+        const searchPhone = '${currentSearchPhone}';
+        const statusFilter = '${currentStatusFilter}';
+
+        if (page >= 1 && page <= maxPage) {
+            // Xây dựng URL động với các filter
+            let url = 'UserAdminController?action=manageUsers';
+
+            if (searchName) url += '&searchName=' + encodeURIComponent(searchName);
+            if (searchEmail) url += '&searchEmail=' + encodeURIComponent(searchEmail);
+            if (searchPhone) url += '&searchPhone=' + encodeURIComponent(searchPhone);
+            if (statusFilter) url += '&statusFilter=' + encodeURIComponent(statusFilter);
+
+            url += '&page=' + page; // Thêm trang muốn nhảy đến
+
+            window.location.href = url;
+        } else {
+            // Cảnh báo nếu số trang không hợp lệ
+            alert('Please enter a page number between 1 and ' + maxPage);
+        }
+    }
 </script>

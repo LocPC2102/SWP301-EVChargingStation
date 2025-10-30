@@ -10,18 +10,18 @@ public class ConnectorDAO {
     public List<ConnectorDTO> getConnectorsByStation(String stationId) throws Exception {
         List<ConnectorDTO> connectors = new ArrayList<>();
         
-        // âœ… THÃŠM JOIN vá»›i ChargingSessions vÃ  Bookings
+        // ✅ THÊM JOIN với ChargingSessions và Bookings
         String sql = "SELECT " +
                     "c.ConnectorId, c.PoleId, p.PoleName, c.ChargingType, c.ChargingLevel, " +
                     "c.MaxPowerKW, c.BasePricePerKWH, c.TypeDescription, " +
                     "c.Position, c.Status, " +
-                    // âœ… ThÃ´ng tin charging session
+                    // ✅ Thông tin charging session
                     "cs.StartTime as ChargingStartTime, " +
-                    // âœ… ThÃ´ng tin booking
+                    // ✅ Thông tin booking
                     "b.StartTime as BookingStartTime, b.EndTime as BookingEndTime " +
                     "FROM Connectors c " +
                     "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId " +
-                    // LEFT JOIN Ä‘á»ƒ láº¥y thÃ´ng tin náº¿u cÃ³
+                    // LEFT JOIN để lấy thông tin nếu có
                     "LEFT JOIN ChargingSessions cs ON c.ConnectorId = cs.ConnectorId AND cs.Status = 'Active' " +
                     "LEFT JOIN Bookings b ON c.ConnectorId = b.ConnectorId " +
                     "    AND b.Status IN ('Active', 'Booking') " +
@@ -47,7 +47,7 @@ public class ConnectorDAO {
                 connector.setPosition(rs.getString("Position"));
                 connector.setStatus(rs.getString("Status"));
                 
-                // âœ… SET THá»œI GIAN
+                // ✅ SET THỜI GIAN
                 connector.setStartTime(rs.getTimestamp("ChargingStartTime"));
                 connector.setBookingStartTime(rs.getTimestamp("BookingStartTime"));
                 connector.setBookingEndTime(rs.getTimestamp("BookingEndTime"));
