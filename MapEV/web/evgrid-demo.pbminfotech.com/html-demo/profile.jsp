@@ -716,6 +716,8 @@
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
                 padding: 4px 8px;
+                        background-color: #f9fafb !important; /* Match readonly input background */
+                cursor: not-allowed !important; /* Match readonly input cursor */
             }
 
             .edit-vehicle-form .select2-container--focus .select2-selection--multiple {
@@ -1780,7 +1782,7 @@
                                             </div>
                                         </div>
 
-                                        <div id="editForm_${vehicle.vehicleId}" class="edit-vehicle-form">
+                                       <div id="editForm_${vehicle.vehicleId}" class="edit-vehicle-form">
                                             <form action="${pageContext.request.contextPath}/MainController" method="post">
                                                 <input type="hidden" name="action" value="updateVehicle">
                                                 <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
@@ -1795,33 +1797,33 @@
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Brand:</label>
-                                                        <input type="text" name="brandName" value="${vehicle.brandName}" required>
+                                                        <input type="text" name="brandName" value="${vehicle.brandName}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Model:</label>
-                                                        <input type="text" name="modelName" value="${vehicle.modelName}" required>
+                                                        <input type="text" name="modelName" value="${vehicle.modelName}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Battery Capacity (kWh):</label>
-                                                        <input type="number" step="0.01" name="batteryCapacityKWH" value="${vehicle.batteryCapacityKWH}" required>
+                                                        <input type="number" step="0.01" name="batteryCapacityKWH" value="${vehicle.batteryCapacityKWH}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Max AC Charging Power (kW):</label>
-                                                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" value="${vehicle.maxChargingPowerKW_AC}">
+                                                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" value="${vehicle.maxChargingPowerKW_AC}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Max DC Charging Power (kW):</label>
-                                                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" value="${vehicle.maxChargingPowerKW_DC}">
+                                                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" value="${vehicle.maxChargingPowerKW_DC}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
                                                     <label>Supported Connectors:</label>
                                                     <input type="hidden" name="supportedConnectors" id="edit_supportedConnectors_${vehicle.vehicleId}" value="${vehicle.supportedConnectors}" />
-                                                    <select id="edit_connectors_select_${vehicle.vehicleId}" class="connectors-select-edit" multiple="multiple" style="width:100%;" aria-label="Edit supported connectors" data-vehicle-id="${vehicle.vehicleId}"></select>
-                                                    <small style="color:#6b7280; display:block; margin-top:6px;">Type and press Enter to add, or select from the list.</small>
+                                                    <select id="edit_connectors_select_${vehicle.vehicleId}" class="connectors-select-edit" multiple="multiple" style="width:100%; background-color: #f9fafb;" disabled aria-label="Supported connectors (read-only)" data-vehicle-id="${vehicle.vehicleId}"></select>
+                                                    <small style="color:#6b7280; display:block; margin-top:6px;">These fields are read-only. Only License Plate can be edited.</small>
                                                 </div>
                                                 <div class="form-actions">
-                                                    <button type="submit" class="btn-primary">Update</button>
+                                                    <button type="submit" class="btn-primary">Update License Plate</button>
                                                     <button type="button" class="btn-secondary" onclick="hideEditForm('${vehicle.vehicleId}')">Cancel</button>
                                                 </div>
                                             </form>
