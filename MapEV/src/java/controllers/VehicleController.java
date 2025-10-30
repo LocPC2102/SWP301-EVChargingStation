@@ -97,7 +97,7 @@ public class VehicleController extends HttpServlet {
                 // Kiểm tra biển số tồn tại
                 if (dao.licensePlateExists(licensePlate)) {
                     request.setAttribute("error", "This license plate already in use.");
-                    request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
+                    request.getRequestDispatcher("ViewProfileController").forward(request, response);
                     return;
                 }
 
