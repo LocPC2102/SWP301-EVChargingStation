@@ -549,8 +549,8 @@
                                                         to find your inner you.
                                                     </div>
                                                     <div class="pbmit-button transform-bottom transform-delay-5">
-                                                        <a class="pbmit-btn" href="#">
-                                                            <span class="pbmit-button-text">Talk to an expert</span>
+                                                        <a class="pbmit-btn" href="${pageContext.request.contextPath}/index.html">
+                                                            <span class="pbmit-button-text">Become a member</span>
                                                             <span class="pbmit-button-icon-wrapper">
                                                                 <span class="pbmit-button-icon">
                                                                     <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -585,8 +585,8 @@
                                                         gradually get better.
                                                     </div>
                                                     <div class="pbmit-button transform-bottom transform-delay-5">
-                                                        <a class="pbmit-btn" href="#">
-                                                            <span class="pbmit-button-text">Talk to an expert</span>
+                                                        <a class="pbmit-btn" href="${pageContext.request.contextPath}/index.html">
+                                                            <span class="pbmit-button-text">Become a member</span>
                                                             <span class="pbmit-button-icon-wrapper">
                                                                 <span class="pbmit-button-icon">
                                                                     <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -621,8 +621,8 @@
                                                         the shift, and it must be sustainable.
                                                     </div>
                                                     <div class="pbmit-button transform-bottom transform-delay-5">
-                                                        <a class="pbmit-btn" href="#">
-                                                            <span class="pbmit-button-text">Talk to an expert</span>
+                                                        <a class="pbmit-btn" href="${pageContext.request.contextPath}/index.html">
+                                                            <span class="pbmit-button-text">Become a member</span>
                                                             <span class="pbmit-button-icon-wrapper">
                                                                 <span class="pbmit-button-icon">
                                                                     <i class="pbmit-base-icon-black-arrow-1"></i>
@@ -1384,190 +1384,11 @@
                 </section>
                 <!-- Sidebar End -->
 
-                <!-- Pricing Plan Start --> 
-                <section class="pricing-plan section-md">
-                    <div class="pricing-plan-wrap">
-                        <div class="container">
-                            <div class=" pbminfotech-ele-ptable-style-1">
-                                <div class="pbmit-heading-subheading text-center animation-style2">
-                                    <h4 class="pbmit-subtitle">
-                                        <span></span>
-                                        Smart EV Charging Pack
-                                    </h4>
-                                    <h2 class="pbmit-title">Choose your way of packages</h2>
-                                </div>
-                                <div class="row">
-                                    <div class="pbmit-ptable-col col-lg-4 col-md-6 col-sm-12">
-                                        <div class="pbmit-pricing-table-box">
-                                            <div class="pbmit-head-wrap">
-                                                <h3 class="pbminfotech-ptable-heading">Standard</h3>
-                                                <div class="pbmit-price-wrapper">
-                                                    <div class="pbmit-ptable-price-w">
-                                                        <div class="pbminfotech-ptable-symbol">$</div>
-                                                        <div class="pbminfotech-ptable-price">27</div>
-                                                    </div>
-                                                    <div class="pbminfotech-ptable-frequency">/mo</div>
-                                                </div>
-                                            </div>
-                                            <div class="pbmit-ptable-inner">
-                                                <div class="pbmit-ptable-lines-w">
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Individuals & small business
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        100 kWh included
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Access to AC (~ 22 kW) stations
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Email support
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Monthly updates
-                                                    </div>
-                                                </div>
-                                                <div class="pbmit-button">
-                                                    <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans">
-                                                        <span class="pbmit-button-text">Get Started</span>	
-                                                        <span class="pbmit-button-icon-wrapper">
-                                                            <span class="pbmit-button-icon">
-                                                                <i class="pbmit-base-icon-black-arrow-1"></i>		
-                                                            </span>
-                                                        </span>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="pbmit-pricing-table-featured-col pbmit-ptable-col col-lg-4 col-md-6 col-sm-12">
-                                        <div class="pbmit-pricing-table-box">
-                                            <div class="pbmit-head-wrap">
-                                                <h3 class="pbminfotech-ptable-heading">Premium</h3>
-                                                <div class="pbmit-price-wrapper">
-                                                    <div class="pbmit-ptable-price-w">
-                                                        <div class="pbminfotech-ptable-symbol">$</div> 
-                                                        <div class="pbminfotech-ptable-price">67</div>			
-                                                    </div>
-                                                    <div class="pbminfotech-ptable-frequency">/mo</div>		
-                                                </div>
-                                                <div class="pbmit-ptablebox-featured-w">Most Popular</div>	
-                                            </div>
-                                            <div class="pbmit-ptable-inner">
-                                                <div class="pbmit-ptable-lines-w">
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Individuals &amp; small business
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        300 kWh included
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done" style="color: orange"></i>
-                                                        Access to AC + DC (50-60 kW) stations
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done" style="color: orange"></i>
-                                                        Ability to reserve a charger
-                                                    </div>			
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done" style="color: orange"></i>
-                                                        Detailed analytics & cost optimization
-                                                    </div>		
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Email support (24/7)
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Monthly updates
-                                                    </div>		
-                                                </div>
-                                                <div class="pbmit-button">
-                                                    <a class="pbmit-btn" href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans">
-                                                        <span class="pbmit-button-text">Get Started</span>	
-                                                        <span class="pbmit-button-icon-wrapper">
-                                                            <span class="pbmit-button-icon">
-                                                                <i class="pbmit-base-icon-black-arrow-1"></i>		
-                                                            </span>
-                                                        </span>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="pbmit-ptable-col col-lg-4 col-md-6 col-sm-12">
-                                        <div class="pbmit-pricing-table-box">
-                                            <div class="pbmit-head-wrap">
-                                                <h3 class="pbminfotech-ptable-heading">Business Plus</h3>
-                                                <div class="pbmit-price-wrapper">
-                                                    <div class="pbmit-ptable-price-w">
-                                                        <div class="pbminfotech-ptable-symbol">$</div>
-                                                        <div class="pbminfotech-ptable-price">137</div>
-                                                    </div>
-                                                    <div class="pbminfotech-ptable-frequency">/mo</div>
-                                                </div>
-                                            </div>
-                                            <div class="pbmit-ptable-inner">
-                                                <div class="pbmit-ptable-lines-w">
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Business
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        800 kWh included
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Full access
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Unlimited use
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Priority maintenance & on-site support
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Email support
-                                                    </div>
-                                                    <div class="pbmit-ptable-line">
-                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-done"></i>
-                                                        Monthly updates
-                                                    </div>
-                                                </div>
-                                                <div class="pbmit-button">
-                                                    <a class="pbmit-btn pbmit-btn-outline" href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans">
-                                                        <span class="pbmit-button-text">Get Started</span>	
-                                                        <span class="pbmit-button-icon-wrapper">
-                                                            <span class="pbmit-button-icon">
-                                                                <i class="pbmit-base-icon-black-arrow-1"></i>		
-                                                            </span>
-                                                        </span>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- Pricing Plan End --> 
+                
 
 
                 <!-- Static-box Start -->
-                <section class="static-box-section-three pbmit-element-static-box-style-1">
+                <section class="static-box-section-three pbmit-element-static-box-style-1" style="margin-top: 80px">
                     <div class="container-fluid">
                         <div class="row g-0">
                             <article class="pbmit-static-box-style-1">
