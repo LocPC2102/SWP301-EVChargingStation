@@ -967,7 +967,30 @@
                     width: 0%;
                 }
             }
+            .booking-warning {
+                background: #fff3cd;
+                border-left: 4px solid #ffc107;
+                padding: 12px;
+                border-radius: 8px;
+                margin-top: 12px;
+                font-size: 13px;
+                color: #856404;
+            }
 
+            .booking-warning strong {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 14px;
+            }
+
+            .booking-warning ul {
+                margin: 8px 0 0 0;
+                padding-left: 20px;
+            }
+
+            .booking-warning li {
+                margin: 4px 0;
+            }
         </style>
     </head>
     <body>
@@ -1065,7 +1088,7 @@
 
         <!-- Info panel: image on top + details below -->
         <div id="infoPanel" class="info-panel" aria-hidden="true">
-            <img id="stationImage" class="info-image" src="https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg" alt="Station image" />
+<!--            <img id="stationImage" class="info-image" src="https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg" alt="Station image" />-->
             <div class="info-header">
                 <div style="font-weight:800;">Station Info</div>
                 <button id="closeInfo" class="dropdown-close">×</button>
@@ -1081,7 +1104,7 @@
         <!-- Booking Confirmation Modal -->
         <div id="bookingModal" class="booking-modal">
             <div class="booking-modal-content">
-                <h3>🔌 Confirm Booking</h3>
+                <h3> Confirm Booking</h3>
                 <div id="bookingDetails">
                     <!-- Booking details will be populated here -->
                 </div>
@@ -1170,11 +1193,11 @@
                          */
                         function showStationInfo(station) {
                             // set image (if available) - otherwise keep placeholder
-                            const img = document.getElementById('stationImage');
-                            if (station.image)
-                                img.src = station.image;
-                            else
-                                img.src = 'https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg';
+//                            const img = document.getElementById('stationImage');
+//                            if (station.image)
+//                                img.src = station.image;
+//                            else
+//                                img.src = 'https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg';
 
                             const summaryParts = (station.connectorSummary || '0/0').split('/');
                             const chargingCount = summaryParts[0] || '0';
@@ -1186,7 +1209,49 @@
 
                                     const power = conn.maxPowerKW ? (' (' + conn.maxPowerKW + 'kW)') : '';
                                     const price = conn.basePricePerKWH ? (conn.basePricePerKWH + ' VND/kWh') : 'N/A';
-                                    const level = conn.chargingLevel ? (' - ' + conn.chargingLevel) : '';
+                                    const poleName = conn.poleName ? ('-' + conn.poleName) : ' N/A ';
+
+                                    let timeInfo = '';
+                                    const now = new Date();
+
+                                    if (conn.status === 'Charging' && conn.startTime) {
+                                        // Charging: Hiển thị thời gian đã sạc
+                                        const startTime = new Date(conn.startTime);
+                                        const chargingMinutes = Math.floor((now - startTime) / (1000 * 60));
+                                        const hours = Math.floor(chargingMinutes / 60);
+                                        const minutes = chargingMinutes % 60;
+
+                                        if (hours > 0) {
+                                            timeInfo = '<div style="color:#dc3545;font-size:12px;margin-top:4px;"> Charging for: ' + hours + 'h ' + minutes + 'm</div>';
+                                        } else {
+                                            timeInfo = '<div style="color:#dc3545;font-size:12px;margin-top:4px;"> Charging for: ' + minutes + ' minutes</div>';
+                                        }
+                                    } else if (conn.status === 'Booking' && conn.bookingStartTime && conn.bookingEndTime) {
+                                        // Booking: Hiển thị thời gian booking
+                                        const startTime = new Date(conn.bookingStartTime);
+                                        const endTime = new Date(conn.bookingEndTime);
+
+                                        const formatTime = (date) => {
+                                            return date.toLocaleTimeString('en-US', {
+                                                hour: '2-digit',
+                                                minute: '2-digit',
+                                                hour12: false
+                                            });
+                                        };
+
+                                        // Tính thời gian còn lại
+                                        const remainingMinutes = Math.floor((endTime - now) / (1000 * 60));
+
+                                        timeInfo = '<div style="color:#fd7e14;font-size:12px;margin-top:4px;"> Reserved: ' + formatTime(startTime) + ' - ' + formatTime(endTime);
+
+                                        if (remainingMinutes > 0) {
+                                            timeInfo += ' (' + remainingMinutes + ' min left)';
+                                        } else {
+                                            timeInfo += ' (Expired)';
+                                        }
+
+                                        timeInfo += '</div>';
+                                    }
 
                                     // Determine button based on connector status and user session
                                     let actionButton = '';
@@ -1211,20 +1276,22 @@
 
                                     // ✅ ADD data-connector-id attribute and connector-box class for styling
                                     connectorsHtml += '<div data-connector-id="' + conn.connectorId + '" class="connector-box" style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;">' +
+
                                             '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">' +
-                                            (conn.chargingType || 'Unknown') + level + power +
+                                            (conn.chargingType || 'Unknown') + poleName + power +
                                             '<span class="status-badge" style="font-size:12px;padding:4px 8px;border-radius:9px;background:' + getStatusColor(conn.status) + ';color:#fff;">' +
                                             (conn.status || 'Available') + '</span></div>' +
                                             '<div style="color:#666;margin-top:6px;">' + (conn.typeDescription || 'No description') + '</div>' +
                                             '<div style="color:#666;margin-top:6px;">Price: ' + price + '</div>' +
                                             (conn.position ? '<div style="color:#888;font-size:12px;margin-top:4px;">Position: ' + conn.position + '</div>' : '') +
+                                            timeInfo + // ✅ THÊM DÒNG NÀY
                                             '<div style="margin-top:8px;">' + actionButton + '</div>' +
                                             '</div>';
                                 });
                             } else
                                 connectorsHtml = '<div style="color:#999;padding:18px;text-align:center;">No connector info</div>';
 
-                            const html = '<div style="font-size:18px;font-weight:800;margin-bottom:8px;">⚡ ' + station.name + '</div>' +
+                            const html = '<div style="font-size:18px;font-weight:800;margin-bottom:8px;"> ' + station.name + '</div>' +
                                     '<div class="info-item"><div class="info-label">Address</div><div class="info-value">' + station.address + '</div></div>' +
                                     '<div class="info-item" style="margin-top:10px;"><div class="info-label">Service Hours</div><div class="info-value">' + station.serviceHours + '</div></div>' +
                                     '<div class="info-item" style="margin-top:10px;"><div class="info-label">Status</div><div class="info-value">' + station.status + '</div></div>' +
@@ -1434,6 +1501,7 @@
                                 alert('❌ You have reached your daily booking limit\n\n' +
                                         'Limit: ' + userBookingLimit.limit + ' times per day\n' +
                                         'Used: ' + userBookingLimit.used + ' times\n\n' +
+                                        'Tip: Your booking limit will be refunded when you arrive on time and charge.\n' +
                                         'Please try again tomorrow.');
                                 return;
                             }
@@ -1456,6 +1524,12 @@
                                     '<div class="booking-detail"><span class="booking-detail-label">Power:</span><span class="booking-detail-value">' + maxPowerKW + ' kW</span></div>' +
                                     '<div class="booking-detail"><span class="booking-detail-label">Price:</span><span class="booking-detail-value">' + pricePerKWH.toLocaleString('vi-VN') + ' VND/kWh</span></div>' +
                                     '<div class="booking-detail"><span class="booking-detail-label">Booking Time:</span><span class="booking-detail-value">' + formatTime(now) + ' - ' + formatTime(endTime) + '</span></div>';
+                            '<div style="background:#fff3cd;padding:12px;border-radius:8px;margin-top:12px;font-size:13px;color:#856404;">' +
+                                    '<strong> Important Notes:</strong><br>' +
+                                    'You can only have ONE active booking at a time<br>' +
+                                    'Arrive within 30 minutes to get your booking limit refunded<br>' +
+                                    'Cancel or miss the time window = NO refund' +
+                                    '</div>';
 
                             document.getElementById('bookingDetails').innerHTML = detailsHtml;
                             document.getElementById('bookingModal').classList.add('show');
@@ -1482,7 +1556,12 @@
                                         if (data.success) {
 //                                            alert('Booking confirmed successfully! Booking fee of 15.000 VND has been deducted from your wallet. \n' +
 //                                                    'Remaining Bookings: ' + (userBookingLimit.remaining - 1) + '/' + userBookingLimit.limit);
-                                            showToast('Booking Confirmed', 'Your booking has been successfully created. Booking fee of 15,000 VND has been deducted from your wallet.', 'success');
+                                            showToast('Booking Confirmed',
+                                                    'Your booking has been successfully created.<br>' +
+                                                    ' Booking fee: 15,000 VND deducted <br>' +
+                                                    ' Valid for: 30 minutes <br>' +
+                                                    ' Arrive on time and charge to get your limit refunded!',
+                                                    'success');
 
                                             closeBookingModal();
                                             // Update booking limit immediately

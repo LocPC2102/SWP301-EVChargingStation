@@ -2,17 +2,17 @@ package servlet;
 
 import dao.UserDAO;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Reset Password Servlet
- */
+@WebServlet(name = "ResetPasswordServlet", urlPatterns = {"/ResetPasswordServlet"})
 public class ResetPasswordServlet extends HttpServlet {
 
     private UserDAO userDAO;
@@ -30,10 +30,17 @@ public class ResetPasswordServlet extends HttpServlet {
         // Set encoding
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
-
+        
         HttpSession session = request.getSession();
-        String action = request.getParameter("action");
+            String action = request.getParameter("action");
 
+        // ✅ NEW: Handle reset from profile header (AJAX call)
+        if (action == null || action.isEmpty()) {
+            handleResetPasswordAjax(request, response);
+            return;
+        }
+
+        // Existing actions for JSP pages
         if ("verifyOTP".equals(action)) {
             handleVerifyOTP(request, response, session);
         } else if ("resetPassword".equals(action)) {
@@ -48,7 +55,73 @@ public class ResetPasswordServlet extends HttpServlet {
     }
 
     /**
-     * Handle OTP verification
+     * ✅ NEW: Handle password reset from profile header (AJAX)
+     */
+    private void handleResetPasswordAjax(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("text/plain; charset=UTF-8");
+        PrintWriter out = response.getWriter();
+
+        HttpSession session = request.getSession();
+        Boolean otpVerified = (Boolean) session.getAttribute("otpVerified");
+
+        System.out.println("=== RESET PASSWORD AJAX DEBUG ===");
+        System.out.println("OTP Verified: " + otpVerified);
+
+        // Check if OTP was verified
+        if (otpVerified == null || !otpVerified) {
+            System.out.println("❌ OTP not verified");
+            out.write("Please verify OTP first.");
+            return;
+        }
+
+        String email = request.getParameter("email");
+        String newPassword = request.getParameter("newPassword");
+
+        System.out.println("Email: " + email);
+        System.out.println("New Password length: " + (newPassword != null ? newPassword.length() : 0));
+
+        // Validate input
+        if (newPassword == null || newPassword.trim().isEmpty()) {
+            System.out.println("❌ Empty password");
+            out.write("Please enter a new password.");
+            return;
+        }
+
+        if (newPassword.length() < 6) {
+            System.out.println("❌ Password too short");
+            out.write("Password must be at least 6 characters long.");
+            return;
+        }
+
+        // Update password
+        try {
+            boolean updated = userDAO.updatePassword(email, newPassword);
+
+            if (updated) {
+                System.out.println("✅ Password reset successfully for: " + email);
+                
+                // Clear session data
+                session.removeAttribute("resetEmail");
+                session.removeAttribute("resetOTP");
+                session.removeAttribute("otpGeneratedTime");
+                session.removeAttribute("otpVerified");
+
+                out.write("Password reset successfully");
+            } else {
+                System.out.println("❌ Failed to update password");
+                out.write("Failed to reset password. Please try again.");
+            }
+        } catch (Exception e) {
+            System.err.println("❌ Error resetting password: " + e.getMessage());
+            e.printStackTrace();
+            out.write("An error occurred. Please try again later.");
+        }
+    }
+
+    /**
+     * Handle OTP verification (for JSP flow)
      */
     private void handleVerifyOTP(HttpServletRequest request, HttpServletResponse response, HttpSession session)
             throws ServletException, IOException {
@@ -89,7 +162,7 @@ public class ResetPasswordServlet extends HttpServlet {
     }
 
     /**
-     * Handle password reset
+     * Handle password reset (for JSP flow)
      */
     private void handleResetPassword(HttpServletRequest request, HttpServletResponse response, HttpSession session)
             throws ServletException, IOException, Exception {

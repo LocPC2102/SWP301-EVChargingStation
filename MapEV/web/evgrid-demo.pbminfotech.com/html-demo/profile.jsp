@@ -2261,7 +2261,7 @@
                     $editSelect.select2('destroy');
 
                     // Re-initialize with current values
-                    const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+                    const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type1'];
                     const hiddenInput = document.getElementById('edit_supportedConnectors_' + vehicleId);
 
                     // Clear and re-add options
@@ -2606,7 +2606,7 @@
                 }
 
                 // SELECT2 initialization for connectors
-                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type 1'];
+                const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type11'];
                 const $addSelect = $('#add_connectors_select');
 
                 if ($addSelect.length) {

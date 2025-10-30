@@ -149,8 +149,6 @@
                 </a>
             </li>
             
-           
-            
             <li class="nav-item ${activePage == 'money' ? 'active' : ''}">
                 <a href="${pageContext.request.contextPath}/CashTopupController">
                     <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -168,6 +166,7 @@
                     Poles & Connectors
                 </a>
             </li> 
+
             
             <li class="nav-item">
                 <a href="${pageContext.request.contextPath}/MainController?action=logout">
