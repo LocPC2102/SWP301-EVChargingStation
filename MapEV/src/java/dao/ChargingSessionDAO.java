@@ -859,11 +859,11 @@ public class ChargingSessionDAO {
                 if ("Active".equals(userBooking.getStatus())) {
                     shouldRefundBookingLimit = true;
                     System.out.println("[INFO] ✓ User arrived on time! Will refund booking limit.");
-                } else {
-                    System.out.println("[INFO] Booking already confirmed/used, no refund needed.");
-                }
-                
-            } else if (bookingDAO.isConnectorBookedByOtherUser(connectorId, userId)) {
+                    } else {
+                        System.out.println("[INFO] Booking already confirmed/used, no refund needed.");
+                    }
+
+                } else if (bookingDAO.isConnectorBookedByOtherUser(connectorId, userId)) {
                 System.out.println("[ERROR] ✗ Connector booked by another user");
                 conn.rollback();
                 return false;
@@ -871,8 +871,8 @@ public class ChargingSessionDAO {
                 System.out.println("[INFO] No active booking - allowing walk-in charging");
             }
 
-            String vehicleId = null;
-            String connectorType = null;
+                String vehicleId = null;
+                String connectorType = null;
 
             // Get user's vehicle
             try (PreparedStatement stmt = conn.prepareStatement(getUserVehicleSQL)) {
@@ -901,19 +901,19 @@ public class ChargingSessionDAO {
                         return false;
                     }
 
-                    connectorType = rs2.getString("ChargingType");
+                        connectorType = rs2.getString("ChargingType");
 
-                    // Check compatibility
-                    if (supportedConnectors != null) {
-                        String cleanConnectors = supportedConnectors.replace("[", "").replace("]", "").replace("\"", "");
-                        if (!cleanConnectors.contains(connectorType)) {
-                            System.out.println("[ERROR] Vehicle doesn't support connector type: " + connectorType);
-                            conn.rollback();
-                            return false;
+                        // Check compatibility
+                        if (supportedConnectors != null) {
+                            String cleanConnectors = supportedConnectors.replace("[", "").replace("]", "").replace("\"", "");
+                            if (!cleanConnectors.contains(connectorType)) {
+                                System.out.println("[ERROR] Vehicle doesn't support connector type: " + connectorType);
+                                conn.rollback();
+                                return false;
+                            }
                         }
                     }
                 }
-            }
 
             // Get base price
             double basePrice = 0.0;
@@ -922,8 +922,8 @@ public class ChargingSessionDAO {
                 ResultSet rs = stmt.executeQuery();
                 if (rs.next()) {
                     basePrice = rs.getDouble("BasePricePerKWH");
+                    }
                 }
-            }
 
             // ✅ STEP 3: Insert charging session
             try (PreparedStatement stmt = conn.prepareStatement(insertSessionSQL)) {
@@ -935,10 +935,10 @@ public class ChargingSessionDAO {
                 stmt.setDouble(6, basePrice);
                 stmt.setDouble(7, basePrice);
 
-                if (stmt.executeUpdate() <= 0) {
-                    conn.rollback();
-                    return false;
-                }
+                    if (stmt.executeUpdate() <= 0) {
+                        conn.rollback();
+                        return false;
+                    }
                 System.out.println("[DEBUG] ✓ Charging session created: " + sessionId);
             }
 
@@ -970,28 +970,28 @@ public class ChargingSessionDAO {
                     System.out.println("[WARN] Failed to update booking: " + e.getMessage());
                     // Don't rollback - charging session is more important
                 }
+                            }
+
+                conn.commit();
+                System.out.println("[SUCCESS] ===== CHARGING SESSION STARTED SUCCESSFULLY =====");
+                System.out.println("[DEBUG] SessionId: " + sessionId);
+                System.out.println("[DEBUG] BookingId: " + bookingIdToUse);
+                System.out.println("[DEBUG] Refunded: " + shouldRefundBookingLimit);
+                return true;
+
+            } catch (Exception e) {
+                conn.rollback();
+                System.out.println("[ERROR] Error in startQRChargingSession: " + e.getMessage());
+                e.printStackTrace();
+                return false;
             }
 
-            conn.commit();
-            System.out.println("[SUCCESS] ===== CHARGING SESSION STARTED SUCCESSFULLY =====");
-            System.out.println("[DEBUG] SessionId: " + sessionId);
-            System.out.println("[DEBUG] BookingId: " + bookingIdToUse);
-            System.out.println("[DEBUG] Refunded: " + shouldRefundBookingLimit);
-            return true;
-
         } catch (Exception e) {
-            conn.rollback();
-            System.out.println("[ERROR] Error in startQRChargingSession: " + e.getMessage());
+            System.out.println("[ERROR] Database connection error: " + e.getMessage());
             e.printStackTrace();
             return false;
         }
-
-    } catch (Exception e) {
-        System.out.println("[ERROR] Database connection error: " + e.getMessage());
-        e.printStackTrace();
-        return false;
     }
-}
 
     public String checkConnectorCompatibility(String userId, String stationId, String poleId, String connectorId) {
         String getVehicleSQL = "SELECT TOP 1 VehicleId, SupportedConnectors, BrandName, ModelName FROM Vehicles "

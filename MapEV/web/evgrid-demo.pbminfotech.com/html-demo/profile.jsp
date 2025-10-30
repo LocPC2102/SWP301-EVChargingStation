@@ -625,7 +625,9 @@
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
                 font-size: 14px;
+                color: #1f2937;
                 transition: all 0.3s ease;
+                width: 100%;
             }
 
             #addVehicleForm input:focus,
@@ -638,6 +640,8 @@
             #addVehicleForm label {
                 font-size: 14px;
                 font-weight: 500;
+                color: #374151;
+                margin-bottom: 6px;
                 color: #374151;
             }
 
@@ -1187,7 +1191,7 @@
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
-                    margin-top: 100px;
+                    margin-top: 140px;
                 }
 
                 .form-grid {
@@ -1270,7 +1274,6 @@
                 }
 
             }
-
             /*subscription*/
             .membership-badge {
                 display: inline-flex;
@@ -1426,6 +1429,13 @@
                     right: 20px;
                     transform: none;
                 }
+            }
+
+            input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+                accent-color: #10b981; /* Màu xanh lá */
+                cursor: pointer;
             }
         </style>
     </head>
@@ -1993,56 +2003,61 @@
                                pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
                                title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
                     </div>
-                    <!-- Brand -->
+
+                    <!-- Brand Dropdown -->
                     <div>
-                        <label>Brand:</label>
-                        <input type="text" name="brandName" required>
+                        <label for="brandSelect">Brand:</label>
+                        <select name="brandName" id="brandSelect" required>
+                            <option value="">-- Select Brand --</option>
+                            <c:forEach var="brand" items="${brandList}">
+                                <option value="${brand}">${brand}</option>
+                            </c:forEach>
+                        </select>
                     </div>
 
-                    <!-- Model -->
+                    <!-- Model Dropdown -->
                     <div>
-                        <label>Model:</label>
-                        <input type="text" name="modelName" required>
+                        <label for="modelSelect">Model:</label>
+                        <select name="modelName" id="modelSelect" required>
+                            <option value="">-- Select Model --</option>
+                            <c:forEach var="models" items="${brandModelMap}">
+                                <c:forEach var="model" items="${models.value}">
+                                    <option value="${model}">${model}</option>
+                                </c:forEach>
+                            </c:forEach>
+                        </select>
                     </div>
+
                     <!-- Battery Capacity -->
                     <div>
-                        <label>Battery Capacity (kWh):</label>
-                        <input type="number" step="0.01" name="batteryCapacityKWH" required>
+                        <label for="batteryCapacity">Battery Capacity (kWh):</label>
+                        <input type="number" step="0.01" name="batteryCapacity" id="batteryCapacity" readonly>
                     </div>
 
                     <!-- Max AC Power -->
                     <div>
-                        <label>Max AC Power (kW):</label>
-                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" placeholder="AC charging power">
-                    </div>
-                    <!-- Max DC Power -->
-                    <div>
-                        <label>Max DC Power (kW):</label>
-                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" placeholder="DC charging power">
+                        <label for="maxACPower">Max AC Power (kW):</label>
+                        <input type="number" step="0.01" name="maxACPower" id="maxACPower" readonly>
                     </div>
 
-                    <!-- Supported Connectors (Full width) -->
-                    <div class="full-width">
-                        <label>Supported Connectors:</label>
-                        <input type="hidden" name="supportedConnectors" id="add_supportedConnectors" value="" />
-                        <select id="add_connectors_select" class="connectors-select" multiple="multiple" style="width:100%;" aria-label="Add supported connectors"></select>
-                        <small style="color:#6b7280; display:block; margin-top:6px;">Type and press Enter to add, or select from the list.</small>
+                    <!-- Max DC Power -->
+                    <div>
+                        <label for="maxDCPower">Max DC Power (kW):</label>
+                        <input type="number" step="0.01" name="maxDCPower" id="maxDCPower" readonly>
                     </div>
+
+                    <!-- Supported Connectors -->
+                    <div>
+                        <label for="supportedConnectors">Supported Connectors:</label>
+                        <input type="text" name="supportedConnectors" id="supportedConnectors" readonly>
+                    </div>
+
                     <!-- Vehicle Status (Full width) -->
                     <div class="full-width">
-                        <label>Vehicle Status:</label>
-                        <div class="radio-group" style="display: flex; gap: 20px; margin-top: 8px;">
-                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="radio" name="isDefault" value="1" style="margin: 0;">
-                                <span>Default Vehicle</span>
-                            </label>
-                            <label class="radio-option" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                                <input type="radio" name="isDefault" value="0" checked style="margin: 0;">
-                                <span>Non-default Vehicle</span>
-                            </label>
-                        </div>
+                        <label for="isDefaultCheckbox">Set as Default Vehicle:</label>
+                        <input type="checkbox" id="isDefaultCheckbox" name="isDefault" value="1">
                         <small style="color:#6b7280; display:block; margin-top:6px;">
-                            Only one vehicle can be default. Setting a new default will change your current one.
+                            Only one vehicle can be default. Checking this will set this vehicle as default.
                         </small>
                     </div>
                     <button type="submit" class="modal-submit-btn full-width-button">Add Vehicle</button>
@@ -2296,7 +2311,7 @@
 
                 const form = document.createElement('form');
                 form.method = 'POST';
-                form.action = '${pageContext.request.contextPath}/MainController';
+                form.action = '${pageContext.request.contextPath}/VehicleController';
                 form.style.display = 'none';
 
                 const inputs = {
@@ -2709,6 +2724,116 @@
                         toggleEditPreviewVisibility();
                     });
                 }
+            });
+
+
+            // ===== XU LY SELECT BRAND MODEL TEMPALTE =====
+            document.addEventListener('DOMContentLoaded', function () {
+                const brandSelect = document.getElementById('brandSelect');
+                const modelSelect = document.getElementById('modelSelect');
+
+                const batteryCapacityInput = document.getElementById('batteryCapacity');
+                const maxACPowerInput = document.getElementById('maxACPower');
+                const maxDCPowerInput = document.getElementById('maxDCPower');
+                const supportedConnectorsInput = document.getElementById('supportedConnectors');
+
+                // Lấy dữ liệu brand-model từ JSP
+                const brandModelMap = JSON.parse('${brandModelJson}');
+
+                // Hàm reset các trường auto-fill
+                function resetVehicleFields() {
+                    batteryCapacityInput.value = '';
+                    maxACPowerInput.value = '';
+                    maxDCPowerInput.value = '';
+                    supportedConnectorsInput.value = '';
+                }
+
+                // Xử lý khi thay đổi Brand
+                brandSelect.addEventListener('change', function () {
+                    const selectedBrand = this.value;
+
+                    // Xóa các option cũ trong Model
+                    modelSelect.innerHTML = '<option value="">-- Select Model --</option>';
+
+                    if (selectedBrand && brandModelMap[selectedBrand]) {
+                        // Thêm các model tương ứng với brand đã chọn
+                        brandModelMap[selectedBrand].forEach(model => {
+                            const option = document.createElement('option');
+                            option.value = model;
+                            option.textContent = model;
+                            modelSelect.appendChild(option);
+                        });
+                    } else {
+                        // Nếu chưa chọn brand, hiển thị tất cả model
+                        Object.keys(brandModelMap).forEach(brand => {
+                            brandModelMap[brand].forEach(model => {
+                                const option = document.createElement('option');
+                                option.value = model;
+                                option.textContent = model;
+                                modelSelect.appendChild(option);
+                            });
+                        });
+                    }
+                    // Reset các trường auto-fill
+                    resetVehicleFields();
+                });
+
+                // Xử lý khi thay đổi Model
+                modelSelect.addEventListener('change', function () {
+                    const selectedModel = this.value;
+                    const selectedBrand = brandSelect.value;
+
+                    if (!selectedModel) {
+                        resetVehicleFields();
+                        return;
+                    }
+
+                    let correspondingBrand = null;
+                    // Tìm brand tương ứng với model đã chọn
+                    Object.keys(brandModelMap).forEach(brand => {
+                        if (brandModelMap[brand].includes(selectedModel)) {
+                            correspondingBrand = brand;
+                        }
+                    });
+
+                    if (selectedModel) {
+
+
+                        // Nếu tìm thấy brand, tự động chọn brand
+                        if (correspondingBrand) {
+                            brandSelect.value = correspondingBrand;
+
+                            // Gọi sự kiện "change" để cập nhật lại danh sách model
+                            brandSelect.dispatchEvent(new Event('change'));
+
+                            // Đặt lại giá trị của dropdown Model
+                            modelSelect.value = selectedModel;
+                        }
+                    }
+
+                    fetch("ViewProfileController?action=getVehicleTemplate"
+                            + "&brandName=" + encodeURIComponent(correspondingBrand)
+                            + "&modelName=" + encodeURIComponent(selectedModel))
+                            .then(response => {
+                                if (!response.ok)
+                                    throw new Error("Không tìm thấy template");
+                                return response.json();
+                            })
+                            .then(data => {
+                                // Tự động điền dữ liệu vào input
+                                batteryCapacityInput.value = data.batteryCapacityKWH || '';
+                                maxACPowerInput.value = data.maxChargingPowerKW_AC || '';
+                                maxDCPowerInput.value = data.maxChargingPowerKW_DC || '';
+                                supportedConnectorsInput.value = data.supportedConnectors || '';
+                            })
+                            .catch(err => {
+                                console.error("Lỗi khi lấy VehicleTemplate:", err);
+                                resetVehicleFields();
+                            });
+                });
+
+                // Nếu cần, có thể tự động load tất cả model khi trang được tải
+                brandSelect.dispatchEvent(new Event('change'));
             });
         </script>
     </body>

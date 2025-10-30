@@ -12,7 +12,11 @@ public class BookingDAO {
     public static final double BOOKING_FEE = 15000.0;
 
     /**
+<<<<<<< HEAD
      * ✅ UPDATED: Kiểm tra user có booking ACTIVE không (đơn giản hơn)
+=======
+     * âœ… UPDATED: Kiá»ƒm tra user cÃ³ booking ACTIVE khÃ´ng (Ä‘Æ¡n giáº£n hÆ¡n)
+>>>>>>> origin/main
      */
     public boolean hasActiveBooking(String userId) throws Exception {
         String sql = "SELECT COUNT(*) as count FROM Bookings "
@@ -469,7 +473,7 @@ public class BookingDAO {
                     booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
                     booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
 
-                    System.out.println("[DEBUG] ✓ Valid booking found: " + booking.getBookingId());
+                    System.out.println("[DEBUG] âœ“ Valid booking found: " + booking.getBookingId());
                     System.out.println("[DEBUG] Status: " + booking.getStatus());
                     System.out.println("[DEBUG] Time window: " + booking.getStartTime() + " to " + booking.getEndTime());
                     System.out.println("[DEBUG] ===========================");

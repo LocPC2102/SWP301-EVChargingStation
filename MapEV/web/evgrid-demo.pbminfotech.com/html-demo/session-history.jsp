@@ -288,6 +288,7 @@
             @media (max-width: 1024px) {
                 .main-content {
                     margin-left: 0;
+                    margin-top: 140px;
                 }
 
                 .stats-grid {
@@ -307,6 +308,14 @@
             @media (max-width: 768px) {
                 .stats-grid {
                     grid-template-columns: 1fr;
+                }
+                .session-details {
+                    grid-template-columns: 1fr; /* [Source 1165] */
+                }
+
+                .filter-controls {
+                    flex-direction: column; /* [Source 1166] */
+                    align-items: stretch;
                 }
             }
             /* Toast Notification */

@@ -6,6 +6,8 @@
 
 <fmt:setLocale value="${sessionScope.currentLocale}" />
 <fmt:setBundle basename="i18n.messages" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 <style>
     /* =================================
@@ -35,13 +37,12 @@
         transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
     
-    /* === FIX 3: SỬA DARK MODE HEADER (THEO CHỦ ĐỀ KÍNH MỜ) === */
     body.dark-mode .admin-header {
-        background-color: #f0fdf4; /* Lấy từ styleadmin.css */
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Lấy từ styleadmin.css */
+        background-color: rgba(59, 130, 246, 0.2); 
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
         box-shadow: none; /* Tắt bóng đổ */
-        backdrop-filter: blur(8px); /* Hiệu ứng kính mờ */
-        color: white; /* Reset màu chữ về trắng */
+        backdrop-filter: blur(8px); 
+        color: white; 
     }
     .header-search { display: none; }
 
@@ -92,10 +93,10 @@
     }
     /* FIX 3: Reset màu icon cho Dark Mode */
     body.dark-mode .header-icon-btn {
-        color: rgba(0, 0, 0, 0.85);
+        color: #047857;
     }
     body.dark-mode .header-icon-btn:hover {
-        background-color: rgba(0, 0, 0, 0.1); 
+        background-color: rgba(6, 95, 70, 0.1); 
         color: white;
     }
     
@@ -110,21 +111,12 @@
          /* FIX 1: Border xanh đậm */
         border: 2px solid #065f46;
     }
-    /* FIX 3: Reset border avatar cho Dark Mode */
-    body.dark-mode .pbmit-avatar-wrapper img,
-    body.dark-mode .pbmit-avatar-wrapper div {
-        border: 2px solid rgba(255, 255, 255, 0.5);
-    }
     
     /* Mũi tên dropdown avatar */
     .pbmit-avatar-wrapper .pbmit-base-icon-arrow-down { 
         font-size: 12px; 
         margin-left: 4px; 
         color: #047857; /* FIX 1: Màu xanh đậm */
-    }
-    /* FIX 3: Reset màu mũi tên cho Dark Mode */
-    body.dark-mode .pbmit-avatar-wrapper .pbmit-base-icon-arrow-down { 
-        color: rgba(255, 255, 255, 0.7);
     }
     
     /* =================================
@@ -133,61 +125,6 @@
     #fullscreen-toggle-btn .fullscreen-icon-exit { display: none; }
     #fullscreen-toggle-btn.fullscreen-active .fullscreen-icon-enter { display: none; }
     #fullscreen-toggle-btn.fullscreen-active .fullscreen-icon-exit { display: block; }
-
-    /* =================================
-       FIX 2: THU NHỎ NÚT GẠT SÁNG/TỐI
-    ==================================== */
-    .theme-switch-wrapper {
-        display: flex;
-        align-items: center;
-        height: 40px; /* Căn giữa với các icon 40px khác */
-    }
-    .theme-switch {
-        position: relative;
-        display: inline-block;
-        width: 34px;  /* Thu nhỏ */
-        height: 18px; /* Thu nhỏ */
-    }
-    .theme-switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #a7f3d0; /* Nền xanh lá nhạt hơn */
-        transition: .3s;
-        border-radius: 18px; /* Thu nhỏ */
-    }
-    .slider:before {
-        position: absolute;
-        content: "";
-        height: 14px; /* Thu nhỏ */
-        width: 14px;  /* Thu nhỏ */
-        left: 2px;    /* Thu nhỏ */
-        bottom: 2px;  /* Thu nhỏ */
-        background-color: white;
-        transition: .3s;
-        border-radius: 50%;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-    }
-    /* BẬT (Dark Mode) */
-    input:checked + .slider {
-        background-color: #10b981; /* Màu xanh lá đậm khi BẬT */
-    }
-    input:checked + .slider:before {
-        transform: translateX(16px); /* Thu nhỏ */
-    }
-    
-    /* Nút gạt khi ở dark mode (đã có trong styleadmin.css nhưng an toàn hơn) */
-    body.dark-mode .slider {
-        background-color: #4a5568; 
-    }
-    body.dark-mode input:checked + .slider {
-        background-color: #10b981; 
-    }
-
     /* =================================
        DROPDOWN CHUNG (User)
        (CSS này sẽ dùng style từ styleadmin.css cho dropdown)
@@ -198,9 +135,8 @@
         position: absolute;
         top: calc(100% + 10px); 
         right: 0;
-        min-width: 220px;
-        /* Nền dropdown sẽ tự đổi theo Sáng/Tối (lấy từ CSS chính) */
-        background-color: var(--card-bg-color);
+        min-width: 160px;
+        background-color: #fff;
         border: 1px solid var(--border-color);
         border-radius: 8px;
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -218,12 +154,7 @@
         transform: translateY(0);
     }
     .pbmit-avatar-wrapper { cursor: pointer; }
-    .pbmit-dropdown-header { padding: 16px; }
-    .pbmit-user-info { display: flex; align-items: center; gap: 12px; }
-    .pbmit-user-name { font-size: 15px; font-weight: 600; color: var(--text-color); margin: 0; }
-    .pbmit-user-email { font-size: 13px; color: var(--text-color-secondary); margin: 0; word-break: break-all; }
-    .pbmit-dropdown-divider { height: 1px; background-color: var(--border-color); margin: 0; }
-    .pbmit-dropdown-body, .pbmit-dropdown-footer { padding: 8px 0; }
+    .pbmit-dropdown-footer { padding: 8px 0; }
     .pbmit-dropdown-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-size: 14px; color: var(--text-color); text-decoration: none; transition: background-color 0.2s; }
     .pbmit-dropdown-item:hover { background-color: var(--hover-bg-color); }
     .pbmit-dropdown-item i { font-size: 16px; width: 20px; text-align: center; color: var(--text-color-secondary); }
@@ -244,21 +175,6 @@
         color: white; 
     }
     .pbmit-sign-in-btn .pbmit-button-text i { margin-right: 6px; }
-    
-    /* Nút Sign In - Dark Mode */
-    body.dark-mode .pbmit-sign-in-btn .pbmit-btn {
-        border-color: white;
-        color: white;
-    }
-    body.dark-mode .pbmit-sign-in-btn .pbmit-btn:hover {
-        background-color: white;
-        color: #1f2937;
-    }
-    
-    /* Các style override dark mode khác (đã có trong file CSS chính) */
-    body.dark-mode .pbmit-dropdown-item:hover { background-color: rgba(255, 255, 255, 0.1); }
-    body.dark-mode .pbmit-logout:hover { background-color: rgba(239, 68, 68, 0.2); }
-
 </style>
 
 <header class="admin-header">
@@ -282,14 +198,6 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L4.5 4.5M9 15v4.5M9 15H4.5M9 15l-4.5 4.5M15 9V4.5M15 9h4.5M15 9l4.5-4.5M15 15v4.5M15 15h4.5M15 15l4.5 4.5" />
             </svg>
         </button>
-
-        <fmt:message key="header.tooltip.theme" var="themeTitle"/>
-        <div class="theme-switch-wrapper" title="${themeTitle}">
-            <label class="theme-switch" for="theme-toggle-input">
-                <input type="checkbox" id="theme-toggle-input">
-                <span class="slider"></span>
-            </label>
-        </div>
         
         <% if (session.getAttribute("user") != null) { %>
             <div class="pbmit-header-avatar-dropdown header-dropdown-wrapper" id="user-dropdown-wrapper">
@@ -323,46 +231,10 @@
                 </div>
                 
                 <div class="pbmit-dropdown-menu"> 
-                    <%-- Dropdown content (giữ nguyên) --%>
-                    <div class="pbmit-dropdown-header">
-                        <div class="pbmit-user-info">
-                            <div class="pbmit-user-avatar">
-                                <c:choose>
-                                    <c:when test="${not empty sessionScope.user.avatarUrl and sessionScope.user.avatarUrl ne '[]'}">
-                                        <c:choose>
-                                            <c:when test="${fn:startsWith(sessionScope.user.avatarUrl, 'http')}"><img src="${sessionScope.user.avatarUrl}" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></c:when>
-                                            <c:otherwise><img src="${pageContext.request.contextPath}/${sessionScope.user.avatarUrl}" alt="User Avatar" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></c:otherwise>
-                                        </c:choose>
-                                        <div style="display: none; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center; justify-content: center;"><i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i></div>
-                                    </c:when>
-                                    <c:otherwise><div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); display: flex; align-items: center; justify-content: center;"><i class="pbmit-base-icon-user-3" style="font-size: 24px; color: white;"></i></div></c:otherwise>
-                                </c:choose>
-                            </div>
-                            <div class="pbmit-user-details">
-                                <h4 class="pbmit-user-name">
-                                    <c:choose>
-                                        <c:when test="${not empty sessionScope.user.fullName}">${sessionScope.user.fullName}</c:when>
-                                        <c:otherwise>User</c:otherwise>
-                                    </c:choose>
-                                </h4>
-                                <p class="pbmit-user-email">${sessionScope.user.email}</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="pbmit-dropdown-divider"></div>
-                    <div class="pbmit-dropdown-body">
-                        <fmt:message key="header.profile" var="profileText"/>
-                        <a href="${pageContext.request.contextPath}/ViewProfileController" class="pbmit-dropdown-item">
-                            <i class="pbmit-base-icon-user-3"></i>
-                            <span>${profileText}</span>
-                        </a>
-                    </div>
-                    <div class="pbmit-dropdown-divider"></div>
                     <div class="pbmit-dropdown-footer">
                         <fmt:message key="header.logout" var="logoutText"/>
                         <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
                             <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
-                                <i class="pbmit-base-icon-logout"></i>
                                 <span>${logoutText}</span>
                             </button>
                         </form>
@@ -385,44 +257,6 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        
-
-
-        /* =================================
-           2. LOGIC CHUYỂN ĐỔI SÁNG/TỐI (Giữ nguyên)
-        ==================================== */
-        const themeToggleInput = document.getElementById('theme-toggle-input');
-        const body = document.body;
-
-        const applyTheme = (theme) => {
-            if (theme === 'dark') {
-                body.classList.add('dark-mode');
-            } else {
-                body.classList.remove('dark-mode');
-            }
-        };
-
-        const toggleTheme = () => {
-            let currentTheme = localStorage.getItem('theme');
-            let newTheme = (currentTheme === 'dark') ? 'light' : 'dark';
-            localStorage.setItem('theme', newTheme);
-            applyTheme(newTheme);
-            if(themeToggleInput) {
-                themeToggleInput.checked = (newTheme === 'dark');
-            }
-        };
-
-        let savedTheme = localStorage.getItem('theme');
-        if (!savedTheme) {
-            savedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        applyTheme(savedTheme);
-
-        if (themeToggleInput) {
-            themeToggleInput.checked = (savedTheme === 'dark');
-            themeToggleInput.addEventListener('change', toggleTheme);
-        }
-
         /* =================================
            3. LOGIC BẬT/TẮT DROPDOWN (User Dropdown) (Giữ nguyên)
         ==================================== */

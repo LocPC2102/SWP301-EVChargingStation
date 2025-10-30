@@ -62,11 +62,23 @@ public class VehicleController extends HttpServlet {
                 String licensePlate = request.getParameter("licensePlate");
                 String brandName = request.getParameter("brandName");
                 String modelName = request.getParameter("modelName");
-                double batteryCapacityKWH = Double.parseDouble(request.getParameter("batteryCapacityKWH"));
-                Double maxChargingPowerKW_AC = request.getParameter("maxChargingPowerKW_AC") != null && !request.getParameter("maxChargingPowerKW_AC").isEmpty()
-                        ? Double.parseDouble(request.getParameter("maxChargingPowerKW_AC")) : null;
-                Double maxChargingPowerKW_DC = request.getParameter("maxChargingPowerKW_DC") != null && !request.getParameter("maxChargingPowerKW_DC").isEmpty()
-                        ? Double.parseDouble(request.getParameter("maxChargingPowerKW_DC")) : null;
+
+                String batteryCapacityStr = request.getParameter("batteryCapacity");
+                if (batteryCapacityStr == null || batteryCapacityStr.trim().isEmpty()) {
+                    request.setAttribute("error", "Battery Capacity is required.");
+                    request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
+                    return;
+                }
+                double batteryCapacityKWH = Double.parseDouble(batteryCapacityStr);
+
+                String maxACPowerStr = request.getParameter("maxACPower");
+                Double maxChargingPowerKW_AC = (maxACPowerStr != null && !maxACPowerStr.trim().isEmpty())
+                        ? Double.parseDouble(maxACPowerStr) : null;
+
+                String maxDCPowerStr = request.getParameter("maxDCPower");
+                Double maxChargingPowerKW_DC = (maxDCPowerStr != null && !maxDCPowerStr.trim().isEmpty())
+                        ? Double.parseDouble(maxDCPowerStr) : null;
+
                 String supportedConnectors = request.getParameter("supportedConnectors");
 
                 // NEW: Get isDefault from radio button
@@ -77,14 +89,14 @@ public class VehicleController extends HttpServlet {
                         || brandName == null || brandName.trim().isEmpty()
                         || modelName == null || modelName.trim().isEmpty()
                         || batteryCapacityKWH <= 0) {
-                    request.setAttribute("error", "Vui lòng nhập đầy đủ và hợp lệ thông tin xe.");
+                    request.setAttribute("error", "Please enter complete and valid vehicle information.");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
                     return;
                 }
 
                 // Kiểm tra biển số tồn tại
                 if (dao.licensePlateExists(licensePlate)) {
-                    request.setAttribute("error", "Biển số xe đã được sử dụng.");
+                    request.setAttribute("error", "This license plate already in use.");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
                     return;
                 }
@@ -99,10 +111,12 @@ public class VehicleController extends HttpServlet {
                 newVehicle.setMaxChargingPowerKW_DC(maxChargingPowerKW_DC);
                 newVehicle.setSupportedConnectors(supportedConnectors != null ? supportedConnectors : "[]");
                 newVehicle.setIsDefault(isDefault);
-                
+
                 boolean added = dao.addVehicle(newVehicle);
                 if (added) {
-                    response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles&success=true");
+                    response.sendRedirect(request.getContextPath() + "/ViewProfileController?success=vehicle_added");
+                    return;
+//                    response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles&success=true");
 //                    request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
                 } else {
                     request.setAttribute("error", "Không thể thêm xe. Vui lòng thử lại!");
@@ -155,7 +169,7 @@ public class VehicleController extends HttpServlet {
 
                 boolean updated = dao.updateVehicle(existingVehicle);
                 if (updated) {
-                    response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles&success=true");
+                    response.sendRedirect(request.getContextPath() + "/ViewProfileController?success=vehicle_updated");
                 } else {
                     request.setAttribute("error", "Không thể cập nhật xe. Vui lòng thử lại!");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
@@ -173,7 +187,7 @@ public class VehicleController extends HttpServlet {
 
                 boolean deleted = dao.deleteVehicle(vehicleId);
                 if (deleted) {
-                    response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles&success=true");
+                    response.sendRedirect(request.getContextPath() + "/ViewProfileController?success=vehicle_deleted");
                 } else {
                     request.setAttribute("error", "Không thể xóa xe. Vui lòng thử lại!");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
@@ -198,7 +212,7 @@ public class VehicleController extends HttpServlet {
                     }
                 }
 
-                response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles");
+                response.sendRedirect(request.getContextPath() + "/ViewProfileController");
                 return;
             }
 

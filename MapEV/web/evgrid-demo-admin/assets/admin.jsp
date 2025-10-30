@@ -140,7 +140,7 @@
         }
     }
 </style>
-<div class="form-container" style="max-width: 800px; margin: 0 auto;">
+<div class="form-container" style="max-width: 800px; margin: 0">
     <h2><fmt:message key="addStaff.title" /></h2>
 
     <c:if test="${not empty message}">

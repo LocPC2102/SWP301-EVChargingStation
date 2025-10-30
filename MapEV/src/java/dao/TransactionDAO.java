@@ -153,10 +153,15 @@ public class TransactionDAO {
                 + "cs.SessionId, cs.EnergyDeliveredKWH, cs.StartTime AS SessionStartTime, cs.EndTime AS SessionEndTime, "
                 + "v.LicensePlate, v.BrandName AS VehicleBrand, v.ModelName AS VehicleModel, "
                 + "c.ChargingType, cp.PoleName, st.StationName, st.Address AS StationAddress "
+                + "ct.FreeKWhUsed, " // ✅ Neww: Lấy từ ChargingTransactions
+                + "sp.PlanName AS SubscriptionPlanName " // ✅ Neww: Lấy tên gói subscription        
                 + "FROM Transactions t "
                 + "LEFT JOIN UserInvoices ui ON t.UserInvoiceId = ui.UserInvoiceId "
                 + "LEFT JOIN Users u ON COALESCE(ui.UserId, t.UserId) = u.UserId "
                 + "LEFT JOIN ChargingSessions cs ON ui.SessionId = cs.SessionId "
+                + "LEFT JOIN ChargingTransactions ct ON cs.SessionId = ct.SessionId " // ✅ Neww
+                + "LEFT JOIN UserSubscriptions us ON ct.SubscriptionId = us.UserSubscriptionId " // ✅ Neww
+                + "LEFT JOIN SubscriptionPlans sp ON us.PlanId = sp.PlanId " // ✅ Neww       
                 + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
                 + "LEFT JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
                 + "LEFT JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
@@ -171,7 +176,7 @@ public class TransactionDAO {
 
         try ( Connection conn = DBUtils.getConnection()) {
             if (conn == null) {
-                System.out.println("[DAO DEBUG] Không thể kết nối DB!");
+                System.out.println("[DAO DEBUG] KhÃ´ng thá»ƒ káº¿t ná»‘i DB!");
                 return list;
             }
 
@@ -215,17 +220,20 @@ public class TransactionDAO {
                 dto.setPoleName(rs.getString("PoleName"));
                 dto.setStationName(rs.getString("StationName"));
                 dto.setStationAddress(rs.getString("StationAddress"));
-
+                //Neww
+                Double freeKWhUsed = rs.getObject("FreeKWhUsed") != null ? rs.getDouble("FreeKWhUsed") : null;
+                dto.setFreeKWhUsed(freeKWhUsed);
+                dto.setSubscriptionPlanName(rs.getString("SubscriptionPlanName"));
                 list.add(dto);
             }
-            System.out.println("[DAO DEBUG] Tổng giao dịch (filter) load được: " + list.size());
+            System.out.println("[DAO DEBUG] Tá»•ng giao dá»‹ch (filter) load Ä‘Æ°á»£c: " + list.size());
         } catch (Exception e) {
             System.out.println("[DAO ERROR] " + e.getMessage());
             e.printStackTrace();
         }
         return list;
     }
-
+    
     public List<ChargingSessionDTO> getChargingSessionsByTransactionId(String transactionId) {
         List<ChargingSessionDTO> sessions = new ArrayList<>();
         String sql = "SELECT DISTINCT "

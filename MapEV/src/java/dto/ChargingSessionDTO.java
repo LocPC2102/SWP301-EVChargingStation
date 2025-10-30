@@ -21,6 +21,7 @@ public class ChargingSessionDTO {
     private Timestamp startTime;
     private Timestamp endTime;
     private double energyDeliveredKWH;
+    private double freeKWhUsed; //Neww them geter seter
     private double totalCost;
     private String status;
 
@@ -104,6 +105,14 @@ public class ChargingSessionDTO {
         return Math.min(currentSOC, 100.0);
     }
 
+    public double getFreeKWhUsed() {
+        return freeKWhUsed;
+    }
+
+    public void setFreeKWhUsed(double freeKWhUsed) {
+        this.freeKWhUsed = freeKWhUsed;
+    }
+
     /**
      * Get consistent initial SOC for each session (15-35%) Uses sessionId hash
      * to ensure same initial SOC for same session
@@ -169,11 +178,11 @@ public class ChargingSessionDTO {
         double initialSOC = getInitialSOCForSession();
         double finalSOC = getCurrentSOC();
 
-        // Làm tròn gọn gàng
+        // LÃ m trÃ²n gá»�n gÃ ng
         int start = (int) Math.round(initialSOC);
         int end = (int) Math.round(finalSOC);
 
-        return start + "% → " + end + "%";
+        return start + " - " + end + "%";
     }
 
     /**
@@ -213,7 +222,7 @@ public class ChargingSessionDTO {
     public void setUserId(String userId) {
         this.userId = userId;
     }
-    
+
     public String getVehicleId() {
         return vehicleId;
     }
@@ -286,7 +295,7 @@ public class ChargingSessionDTO {
         this.energyDeliveredKWH = energyDeliveredKWH;
     }
 
-    // ✅ Backward compatibility (old naming convention)
+    // âœ… Backward compatibility (old naming convention)
     public double getEnergyDeliveredkWh() {
         return energyDeliveredKWH;
     }
