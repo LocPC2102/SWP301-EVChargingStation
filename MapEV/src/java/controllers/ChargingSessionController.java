@@ -236,7 +236,7 @@ public class ChargingSessionController extends HttpServlet {
                             java.sql.PreparedStatement ps = conn.prepareStatement(sql);
                             ps.setString(1, sessionId);
                             java.sql.ResultSet rs = ps.executeQuery();
-                            
+              
                             if (rs.next()) {
                                 freeKWhUsed = rs.getDouble("FreeKWhUsed");
                             }

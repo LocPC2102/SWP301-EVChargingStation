@@ -13,7 +13,7 @@ public class MainController extends HttpServlet {
 
     private static final String WELCOME_PAGE = "/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp";
     // Giả sử index.html là trang login
-    private static final String LOGIN_PAGE = "index.html"; 
+    private static final String LOGIN_PAGE = "index.html";
     private static final String MAP_PAGE = "map.jsp";
 
     @Override
@@ -30,19 +30,18 @@ public class MainController extends HttpServlet {
 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String url = WELCOME_PAGE; // mặc định
         String action = request.getParameter("action");
-        
+
         // Biến kiểm soát việc forward, tránh lỗi khi đã dùng sendRedirect
-        boolean isRedirected = false; 
+        boolean isRedirected = false;
 
         try {
             if (action == null) {
                 // Nếu không có action, về trang chủ
                 url = WELCOME_PAGE;
-            } 
-            // --- CÁC ACTION CÔNG KHAI (PUBLIC) ---
+            } // --- CÁC ACTION CÔNG KHAI (PUBLIC) ---
             else if ("findStation".equals(action)) {
                 url = MAP_PAGE;
             } else if ("login".equalsIgnoreCase(action)) {
@@ -53,19 +52,17 @@ public class MainController extends HttpServlet {
                 url = "ForgotPasswordServlet";
             } else if ("logout".equalsIgnoreCase(action)) {
                 url = "LogoutController";
-            } 
-            
-            // --- CÁC ACTION CỦA USER ĐÃ ĐĂNG NHẬP (DRIVER) ---
-            else if ("updateUserInfo".equalsIgnoreCase(action) ||
-                     "viewProfile".equalsIgnoreCase(action) ||
-                     "updateProfile".equalsIgnoreCase(action) ||
-                     "addVehicle".equalsIgnoreCase(action) ||
-                     "listVehicles".equalsIgnoreCase(action) ||
-                     "updateVehicle".equalsIgnoreCase(action) ||
-                     "deleteVehicle".equalsIgnoreCase(action) ||
-                     "manageVehicles".equalsIgnoreCase(action) ||
-                     "toggleVehicleDefault".equalsIgnoreCase(action) ||
-                     "updateAvt".equalsIgnoreCase(action)) {
+            } // --- CÁC ACTION CỦA USER ĐÃ ĐĂNG NHẬP (DRIVER) ---
+            else if ("updateUserInfo".equalsIgnoreCase(action)
+                    || "viewProfile".equalsIgnoreCase(action)
+                    || "updateProfile".equalsIgnoreCase(action)
+                    || "addVehicle".equalsIgnoreCase(action)
+                    || "listVehicles".equalsIgnoreCase(action)
+                    || "updateVehicle".equalsIgnoreCase(action)
+                    || "deleteVehicle".equalsIgnoreCase(action)
+                    || "manageVehicles".equalsIgnoreCase(action)
+                    || "toggleVehicleDefault".equalsIgnoreCase(action)
+                    || "updateAvt".equalsIgnoreCase(action)) {
 
                 // **KIỂM TRA ĐĂNG NHẬP CỦA USER**
                 HttpSession session = request.getSession(false);
@@ -92,33 +89,31 @@ public class MainController extends HttpServlet {
                     } else if ("deleteVehicle".equalsIgnoreCase(action)) {
                         url = "VehicleController";
                     } else if ("manageVehicles".equalsIgnoreCase(action)) {
-                        // Load danh sách xe cho người dùng hiện tại
-                        String userId = loginUser.getUserId();
-                        VehicleDAO dao = new VehicleDAO();
-                        List<Vehicle> vehicles = dao.getVehiclesByUserId(userId);
-                        request.setAttribute("vehicles", vehicles);
-                        url = "/evgrid-demo.pbminfotech.com/html-demo/profile.jsp";
-                    } else if ("toggleVehicleDefault".equalsIgnoreCase(action)) {
-                        url = "VehicleController";
+                        // FIXED: Redirect to ViewProfileController to load all data
+                        response.sendRedirect(request.getContextPath() + "/ViewProfileController");
+                        isRedirected = true;
                     } else if (action.equalsIgnoreCase("updateAvt")) {
                         url = "UpdateAvtController";
                     }
                 }
-            } 
-            
-            // --- CÁC ACTION CỦA ADMIN / STAFF (CẦN BẢO MẬT) ---
-            else if ("showAddStaff".equalsIgnoreCase(action) ||
-                     "createStaff".equalsIgnoreCase(action) ||
-                     "manageStaff".equalsIgnoreCase(action) ||
-                     "manageUsers".equalsIgnoreCase(action) ||
-                     "showReportForm".equalsIgnoreCase(action) || // STAFF
-                     "submitIncident".equalsIgnoreCase(action) || // STAFF
-                     "listIncidents".equalsIgnoreCase(action) || // ADMIN
-                     "updateIncidentStatus".equalsIgnoreCase(action) || // ADMIN
-                     "deleteIncident".equalsIgnoreCase(action) ||
-                     "manageStations".equalsIgnoreCase(action) ||// ADMIN
-                     "manageSubscription".equalsIgnoreCase(action) ||
-                     "viewSettings".equalsIgnoreCase(action)) {
+            } // --- CÁC ACTION CỦA ADMIN / STAFF (CẦN BẢO MẬT) ---
+            else if ("showAddStaff".equalsIgnoreCase(action)
+                    || "createStaff".equalsIgnoreCase(action)
+                    || "manageStaff".equalsIgnoreCase(action)
+                    || "manageUsers".equalsIgnoreCase(action)
+                    || "showReportForm".equalsIgnoreCase(action)
+                    || // STAFF
+                    "submitIncident".equalsIgnoreCase(action)
+                    || // STAFF
+                    "listIncidents".equalsIgnoreCase(action)
+                    || // ADMIN
+                    "updateIncidentStatus".equalsIgnoreCase(action)
+                    || // ADMIN
+                    "deleteIncident".equalsIgnoreCase(action)
+                    || "manageStations".equalsIgnoreCase(action)
+                    ||// ADMIN
+                    "manageSubscription".equalsIgnoreCase(action)
+                    || "viewSettings".equalsIgnoreCase(action)) {
 
                 // *** BỘ LỌC BẢO MẬT CHO ADMIN/STAFF ***
                 HttpSession session = request.getSession(false);
@@ -141,37 +136,37 @@ public class MainController extends HttpServlet {
                         isRedirected = true;
                     } else {
                         // 4. Đã đăng nhập + Đúng vai trò -> Phân luồng
-                       
+
                         // --- KIỂM TRA QUYỀN ADMIN ---
-                        if (("showAddStaff".equalsIgnoreCase(action) ||
-                             "createStaff".equalsIgnoreCase(action) ||
-                             "manageStaff".equalsIgnoreCase(action) ||
-                             "manageUsers".equalsIgnoreCase(action) ||
-                             "listIncidents".equalsIgnoreCase(action) ||
-                             "updateIncidentStatus".equalsIgnoreCase(action) ||
-                             "deleteIncident".equalsIgnoreCase(action) ||
-                             "manageStations".equalsIgnoreCase(action) ||
-                             "viewSettings".equalsIgnoreCase(action)) && !isAdmin) {
-                           
+                        if (("showAddStaff".equalsIgnoreCase(action)
+                                || "createStaff".equalsIgnoreCase(action)
+                                || "manageStaff".equalsIgnoreCase(action)
+                                || "manageUsers".equalsIgnoreCase(action)
+                                || "listIncidents".equalsIgnoreCase(action)
+                                || "updateIncidentStatus".equalsIgnoreCase(action)
+                                || "deleteIncident".equalsIgnoreCase(action)
+                                || "manageStations".equalsIgnoreCase(action)
+                                || "viewSettings".equalsIgnoreCase(action)) && !isAdmin) {
+
                             // Là STAFF nhưng cố vào trang ADMIN
                             log("SECURITY (Admin): Staff '" + loginUser.getEmail() + "' attempted ADMIN-ONLY action '" + action + "'.");
                             // Trả về trang chủ Staff (Giả sử là /staff-home.jsp)
-                            response.sendRedirect(request.getContextPath() + "/staff-home.jsp"); 
+                            response.sendRedirect(request.getContextPath() + "/staff-home.jsp");
                             isRedirected = true;
-                       
-                        // --- KIỂM TRA QUYỀN STAFF ---
-                        } else if (("showReportForm".equalsIgnoreCase(action) ||
-                                    "submitIncident".equalsIgnoreCase(action)) && !isStaff) {
-                           
+
+                            // --- KIỂM TRA QUYỀN STAFF ---
+                        } else if (("showReportForm".equalsIgnoreCase(action)
+                                || "submitIncident".equalsIgnoreCase(action)) && !isStaff) {
+
                             // Là ADMIN nhưng cố vào trang STAFF
                             log("SECURITY (Staff): Admin '" + loginUser.getEmail() + "' attempted STAFF-ONLY action '" + action + "'.");
                             // Trả về trang chủ Admin
-                            response.sendRedirect(request.getContextPath() + "/MainController?action=listIncidents"); 
+                            response.sendRedirect(request.getContextPath() + "/MainController?action=listIncidents");
                             isRedirected = true;
-                       
+
                         } else {
                             // --- OK, TẤT CẢ CHECK ĐÃ QUA (Đúng vai trò) ---
-                            
+
                             // --- Xử lý ADMIN actions ---
                             if ("showAddStaff".equalsIgnoreCase(action)) {
                                 request.setAttribute("view", "/evgrid-demo-admin/assets/admin.jsp");
@@ -189,15 +184,13 @@ public class MainController extends HttpServlet {
                                 url = "IncidentController";
                             } else if ("deleteIncident".equalsIgnoreCase(action)) {
                                 url = "IncidentController";
-                            } else if ("manageStations".equalsIgnoreCase(action)) {     
+                            } else if ("manageStations".equalsIgnoreCase(action)) {
                                 url = "/ManageStationController";
                             } else if ("viewSettings".equalsIgnoreCase(action)) {
                                 request.setAttribute("view", "/evgrid-demo-admin/assets/setting.jsp");
                                 request.setAttribute("activePage", "settings");
                                 url = "/evgrid-demo-admin/assets/admin-dashboard.jsp";
-                            }
-                            
-                            // --- Xử lý STAFF actions ---
+                            } // --- Xử lý STAFF actions ---
                             else if ("showReportForm".equalsIgnoreCase(action)) {
                                 // Kiểm tra xem có thông báo thành công không
                                 String success = request.getParameter("success");
@@ -211,19 +204,18 @@ public class MainController extends HttpServlet {
                         }
                     }
                 }
-            }
-            // --------------------------------------------------------
+            } // --------------------------------------------------------
             else {
                 // Action lạ, không xác định
                 log("WARN: Unknown action '" + action + "'. Redirecting to welcome page.");
                 url = WELCOME_PAGE;
             }
-            
+
         } catch (Exception e) {
             log("Error at MainController: " + e.toString(), e); // Log cả stack trace
         } finally {
             // Chỉ forward nếu chúng ta CHƯA sendRedirect
-            if (!isRedirected) { 
+            if (!isRedirected) {
                 request.getRequestDispatcher(url).forward(request, response);
             }
         }

@@ -463,12 +463,6 @@
 
             /* Hover effect for booking box */
             .connector-box.booking-active:hover {
-                transform: scale(1.03);
-                box-shadow: 
-                    0 12px 32px rgba(253, 126, 20, 0.35),
-                    0 0 0 6px rgba(253, 126, 20, 0.15),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-            }
 
             /* ========== END BOOKING HIGHLIGHT STYLES ========== */
 
@@ -1238,14 +1232,6 @@
                             document.body.classList.add('info-open');
                         }
 
-                        //            function selectStation(stationId, poleId, connectorId) {
-                        //
-                        //                const selectedStation = { stationId, poleId, connectorId };
-                        //                localStorage.setItem('selectedStation', JSON.stringify(selectedStation));
-                        //                alert('Đã chọn trạm thành công!');
-                        //                console.log('Selected Station:', selectedStation);
-                        //            }
-                        //            
                         function hideInfoPanel() {
                             document.getElementById('infoPanel').classList.remove('show');
                             document.getElementById('infoPanel').setAttribute('aria-hidden', 'true');

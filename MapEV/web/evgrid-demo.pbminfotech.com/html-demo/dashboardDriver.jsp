@@ -1724,9 +1724,7 @@
                                 ${sessionScope.stoppedSessionInfo.SOCSummary}
                             </span>
                         </div>
-                        <%--Neww--%>
                         <c:if test="${not empty sessionScope.activeSubscription}">
-                            <!-- Kiểm tra nếu gói có MonthlyFreeKWH -->
                             <c:if test="${sessionScope.activeSubscription.monthlyFreeKWH gt 0}">
                                 <c:set var="monthlyFreeKWH" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />
                                 <c:set var="usedFreeKWH" value="${sessionScope.activeSubscription.usedFreeKWH}" />
@@ -2202,7 +2200,7 @@
             }
 
             updateBatteryAndSessionInfo();
-            setInterval(updateBatteryAndSessionInfo, 1000);
+//            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {

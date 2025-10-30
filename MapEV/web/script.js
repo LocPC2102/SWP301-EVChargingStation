@@ -96,7 +96,7 @@ const toast = new ToastManager();
 
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('🚀 DOM loaded - Initializing login/register system');
+    console.log('ðŸš€ DOM loaded - Initializing login/register system');
     
     // ========== DOM ELEMENTS ==========
     const loginForm = document.querySelector('.form-box.login');
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     function switchToForgotPassword() {
-        console.log('🔐 Switching to Forgot Password form');
+        console.log('ðŸ”� Switching to Forgot Password form');
         isForgotPassword = true;
         isRegister = false;
         
@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========== PASSWORD TOGGLE FUNCTION ==========
     
     function togglePassword(passwordInput, toggleIcon) {
-        console.log('🔄 togglePassword() called');
+        console.log('ðŸ”„ togglePassword() called');
         console.log('Current type:', passwordInput.type);
         console.log('Icon classes before:', toggleIcon.className);
         
@@ -258,12 +258,12 @@ document.addEventListener('DOMContentLoaded', () => {
             passwordInput.type = 'text';
             toggleIcon.classList.remove('bx-show');
             toggleIcon.classList.add('bx-hide');
-            console.log('✅ Changed to TEXT (visible)');
+            console.log('âœ… Changed to TEXT (visible)');
         } else {
             passwordInput.type = 'password';
             toggleIcon.classList.remove('bx-hide');
             toggleIcon.classList.add('bx-show');
-            console.log('🔒 Changed to PASSWORD (hidden)');
+            console.log('ðŸ”’ Changed to PASSWORD (hidden)');
         }
         
         console.log('Icon classes after:', toggleIcon.className);
@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (forgotPasswordLink) {
         forgotPasswordLink.addEventListener('click', (e) => {
             e.preventDefault();
-            console.log('🔐 Forgot Password link clicked!');
+            console.log('ðŸ”� Forgot Password link clicked!');
             switchToForgotPassword();
         });
     }
@@ -400,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // ========== PASSWORD TOGGLE EVENT LISTENERS ==========
     
-    console.log('🔐 Password Toggle Elements:', {
+    console.log('ðŸ”� Password Toggle Elements:', {
         loginPasswordToggle,
         registerPasswordToggle,
         confirmPasswordToggle,
@@ -410,36 +410,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     if (loginPasswordToggle && loginPassword) {
-        console.log('✅ Login password toggle attached');
+        console.log('âœ… Login password toggle attached');
         loginPasswordToggle.addEventListener('click', (e) => {
-            console.log('👆 Login password toggle clicked');
+            console.log('ðŸ‘† Login password toggle clicked');
             e.preventDefault();
             togglePassword(loginPassword, loginPasswordToggle);
         });
     } else {
-        console.error('❌ Login password toggle NOT found');
+        console.error('â�Œ Login password toggle NOT found');
     }
     
     if (registerPasswordToggle && registerPassword) {
-        console.log('✅ Register password toggle attached');
+        console.log('âœ… Register password toggle attached');
         registerPasswordToggle.addEventListener('click', (e) => {
-            console.log('👆 Register password toggle clicked');
+            console.log('ðŸ‘† Register password toggle clicked');
             e.preventDefault();
             togglePassword(registerPassword, registerPasswordToggle);
         });
     } else {
-        console.error('❌ Register password toggle NOT found');
+        console.error('â�Œ Register password toggle NOT found');
     }
     
     if (confirmPasswordToggle && confirmPassword) {
-        console.log('✅ Confirm password toggle attached');
+        console.log('âœ… Confirm password toggle attached');
         confirmPasswordToggle.addEventListener('click', (e) => {
-            console.log('👆 Confirm password toggle clicked');
+            console.log('ðŸ‘† Confirm password toggle clicked');
             e.preventDefault();
             togglePassword(confirmPassword, confirmPasswordToggle);
         });
     } else {
-        console.error('❌ Confirm password toggle NOT found');
+        console.error('â�Œ Confirm password toggle NOT found');
     }
 
     // ========== FORGOT PASSWORD FORM LOGIC ==========
@@ -467,7 +467,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
                 
-                console.log('📧 Sending reset code to:', email);
+                console.log('ðŸ“§ Sending reset code to:', email);
                 
                 // Show OTP section with animation
                 emailSubmitted = true;
@@ -493,7 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 // Mock: Generate random 6-digit code
                 const mockCode = Math.floor(100000 + Math.random() * 900000);
-                console.log('🔢 Mock OTP Code:', mockCode);
+                console.log('ðŸ”¢ Mock OTP Code:', mockCode);
                 toast.success('OTP Sent', `Code sent to ${email}. Mock code: ${mockCode}`);
                 
             } else {
@@ -501,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const otpCode = Array.from(otpInputs).map(input => input.value).join('');
                 
                 if (otpCode.length === 6) {
-                    console.log('✅ Verifying OTP:', otpCode);
+                    console.log('âœ… Verifying OTP:', otpCode);
                     toast.success('OTP Verified', 'Password reset successful! Returning to login...');
                     
                     // Reset form and go back to login
@@ -582,11 +582,11 @@ document.addEventListener('DOMContentLoaded', () => {
         resendCodeBtn.addEventListener('click', () => {
             if (!resendCodeBtn.disabled) {
                 const email = resetEmailInput.value;
-                console.log('🔄 Resending code to:', email);
+                console.log('ðŸ”„ Resending code to:', email);
                 
                 // Mock: Generate new random code
                 const mockCode = Math.floor(100000 + Math.random() * 900000);
-                console.log('🔢 New Mock OTP Code:', mockCode);
+                console.log('ðŸ”¢ New Mock OTP Code:', mockCode);
                 toast.success('Code Resent', `New code sent to ${email}. Mock code: ${mockCode}`);
                 
                 // Clear OTP inputs
@@ -1028,5 +1028,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('loaded');
     }, 100);
     
+<<<<<<< HEAD
     console.log('✅ Login/Register system initialized successfully!');
+=======
+    console.log('âœ… Login/Register system initialized successfully!');
+>>>>>>> ad76b10b090dff1a05edd156407059914d4df6b2
 });
