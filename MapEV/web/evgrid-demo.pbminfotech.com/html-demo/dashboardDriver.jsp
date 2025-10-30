@@ -2194,7 +2194,7 @@
             }
 
             updateBatteryAndSessionInfo();
-//            setInterval(updateBatteryAndSessionInfo, 1000);
+            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
