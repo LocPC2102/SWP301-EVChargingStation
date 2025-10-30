@@ -1,9 +1,21 @@
+<!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo.pbminfotech.com\html-demo\profile-manage-header.jsp -->
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<!-- ✅ DEBUG: Check session flag -->
+<c:if test="${not empty sessionScope.user}">
+    <script>
+        console.log('=== USER SESSION DEBUG ===');
+        console.log('Email: ${sessionScope.user.email}');
+        console.log('hasPassword flag from session: ${sessionScope.hasPassword}');
+        console.log('Should show Reset Password: ${sessionScope.hasPassword == true}');
+        console.log('========================');
+    </script>
+</c:if>
 <style>
     /* Header */
     .page-header-top {
@@ -262,6 +274,12 @@
         transition: color 0.2s;
         background: none;
         border: none;
+        padding: 0;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     .close-btn:hover {
         color: #111827;
@@ -333,6 +351,7 @@
         border-color: #10b981;
     }
 
+
     .verified-badge {
         display: inline-flex;
         align-items: center;
@@ -382,6 +401,7 @@
         color: #b71c1c; /* Màu icon đỏ đậm */
         font-size: 14px;
     }
+    
     .sidebar-toggle-btn {
         display: none; /* Ẩn trên desktop */
         background: #f3f4f6;
@@ -401,6 +421,7 @@
     .sidebar-toggle-btn:hover {
         background: #e5e7eb;
     }
+
     /* Responsive */
     @media (max-width: 1024px) {
         .page-header-top {
@@ -425,6 +446,277 @@
             display: none; /* Hiện nút burger trên mobile */
         }
     }
+
+    @media (max-width: 768px) {
+        .sidebar-toggle-btn {
+            display: flex; /* Hiện nút burger trên điện thoại */
+        }
+    }
+    /* ✅ Reset Password Modal */
+    .reset-password-modal {
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .reset-modal-content {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        width: 90%;
+        max-width: 500px;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .reset-modal-header {
+        padding: 24px 32px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .reset-modal-header h3 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .reset-modal-body {
+        padding: 32px;
+    }
+
+    .reset-input-box {
+        position: relative;
+        margin-bottom: 24px;
+    }
+
+    .reset-input-box input {
+        width: 100%;
+        padding: 12px 40px 12px 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.3s;
+        box-sizing: border-box;
+    }
+
+    .reset-input-box input:focus {
+        border-color: #10b981;
+    }
+
+    .reset-input-box label {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6b7280;
+        font-size: 14px;
+        pointer-events: none;
+        transition: all 0.3s;
+        background: white;
+        padding: 0 4px;
+    }
+
+    .reset-input-box input:focus ~ label,
+    .reset-input-box input:valid ~ label,
+    .reset-input-box input:not(:placeholder-shown) ~ label {
+        top: -10px;
+        left: 12px;
+        font-size: 12px;
+        color: #10b981;
+    }
+
+    .reset-input-box i {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6b7280;
+        font-size: 18px;
+    }
+
+    /* OTP Section */
+    .otp-section {
+        display: none;
+        margin-top: 0;
+    }
+
+    .otp-section.show {
+        display: block;
+    }
+
+    .otp-info {
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 16px;
+        text-align: center;
+    }
+
+    .otp-inputs {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-bottom: 16px;
+    }
+
+    .otp-input {
+        width: 50px;
+        height: 50px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        outline: none;
+        transition: all 0.3s;
+    }
+
+    .otp-input:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    .resend-code {
+        background: none;
+        border: none;
+        color: #10b981;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        width: 100%;
+        padding: 8px;
+    }
+
+    .resend-code:hover {
+        text-decoration: underline;
+    }
+
+    /* New Password Section */
+    .new-password-section {
+        display: none;
+    }
+
+    .new-password-section.show {
+        display: block;
+    }
+
+    .success-message {
+        background: #ecfdf5;
+        border: 1px solid #10b981;
+        color: #065f46;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .error-message {
+        background: #fef2f2;
+        border: 1px solid #ef4444;
+        color: #991b1b;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .password-toggle {
+        cursor: pointer;
+    }
+
+    .password-toggle:hover {
+        color: #10b981;
+    }
+    /* ✅ Password Requirements Styles */
+    .password-requirements {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .password-requirements h4 {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .requirement-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 0;
+        color: #6b7280;
+        transition: all 0.3s;
+    }
+
+    .requirement-item i {
+        font-size: 16px;
+        width: 20px;
+    }
+
+    .requirement-item.valid {
+        color: #10b981;
+    }
+
+    .requirement-item.valid i {
+        color: #10b981;
+    }
+
+    .requirement-item.invalid {
+        color: #ef4444;
+    }
+
+    .requirement-item.invalid i {
+        color: #ef4444;
+    }
+
+    /* Password strength indicator */
+    .password-strength {
+        margin-top: 8px;
+        height: 4px;
+        background: #e5e7eb;
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    .password-strength-bar {
+        height: 100%;
+        transition: all 0.3s;
+        border-radius: 2px;
+    }
+
+    .password-strength-bar.weak {
+        width: 33%;
+        background: #ef4444;
+    }
+
+    .password-strength-bar.medium {
+        width: 66%;
+        background: #f59e0b;
+    }
+
+    .password-strength-bar.strong {
+        width: 100%;
+        background: #10b981;
+    }
+
 </style>
 <fmt:setLocale value="vi_VN" />
 <!-- Header -->
@@ -462,7 +754,9 @@
             <i class='bx bx-map'></i>
             <span>Find Station</span>
         </button>
+
         <!-- Wallet Balance -->
+
         <c:choose>
             <c:when test="${sessionScope.user.status == 'Active'}">
                 <div class="wallet-balance" onclick="openTopupModal()" style="cursor: pointer;" title="Click to top up">
@@ -481,6 +775,7 @@
                 </div>
             </c:otherwise>
         </c:choose>
+
         <div class="user-menu">
             <button type="button" class="user-menu-trigger" onclick="toggleUserMenu()">
                 <c:choose>
@@ -508,7 +803,18 @@
                 </span>
                 <i class='bx bx-chevron-down'></i>
             </button>
+
             <div class="user-menu-dropdown" id="userMenuDropdown">
+                <!-- ✅ Show Reset Password ONLY for users WITH password (not Google/Facebook login) -->
+                <c:if test="${sessionScope.hasPassword == true}">
+                    <button type="button" class="user-menu-item" onclick="openResetPasswordModal()">
+                        <i class='bx bx-lock'></i>
+                        <span>Reset Password</span>
+                    </button>
+                </c:if>
+
+
+                <!-- Logout Button -->
                 <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
                     <button type="submit" class="user-menu-item logout">
                         <i class='bx bx-log-out'></i>
@@ -589,6 +895,95 @@
     </div>
 </div>
 
+<!-- ✅ Reset Password Modal -->
+<div id="resetPasswordModal" class="reset-password-modal">
+    <div class="reset-modal-content">
+        <div class="reset-modal-header">
+            <h3 id="resetModalTitle">Reset Password</h3>
+            <button class="close-btn" onclick="closeResetPasswordModal()">&times;</button>
+        </div>
+
+        <div class="reset-modal-body">
+            <!-- Success/Error Messages -->
+            <div id="resetSuccessMessage" class="success-message" style="display: none;"></div>
+            <div id="resetErrorMessage" class="error-message" style="display: none;"></div>
+
+            <!-- Step 1: Email Input -->
+            <div id="emailSection">
+                <div class="reset-input-box">
+                    <input type="email" id="resetEmail" required readonly value="${sessionScope.user.email}">
+                    <label>Email Address</label>
+                    <i class='bx bx-envelope'></i>
+                </div>
+                <button type="button" class="summary-btn primary" style="width: 100%;" onclick="sendResetOTP()">
+                    Send Reset Code
+                </button>
+            </div>
+
+            <!-- Step 2: OTP Verification -->
+            <div id="otpSection" class="otp-section">
+                <p class="otp-info">We've sent a 6-digit code to your email</p>
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" id="otp1">
+                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" id="otp2">
+                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" id="otp3">
+                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" id="otp4">
+                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" id="otp5">
+                    <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" id="otp6">
+                </div>
+                <button type="button" class="resend-code" onclick="resendOTP()">Resend Code</button>
+                <button type="button" class="summary-btn primary" style="width: 100%; margin-top: 16px;" onclick="verifyOTP()">
+                    Verify Code
+                </button>
+            </div>
+
+            <!-- Step 3: New Password -->
+            <div id="newPasswordSection" class="new-password-section">
+                <!-- ✅ Password Requirements -->
+                <div class="password-requirements">
+                    <h4>Password Requirements:</h4>
+                    <div class="requirement-item" id="req-length">
+                        <i class='bx bx-x-circle'></i>
+                        <span>At least 6 characters long</span>
+                    </div>
+                    <div class="requirement-item" id="req-case">
+                        <i class='bx bx-x-circle'></i>
+                        <span>Contains both uppercase and lowercase letters</span>
+                    </div>
+                    <div class="requirement-item" id="req-number">
+                        <i class='bx bx-x-circle'></i>
+                        <span>Contains at least one number</span>
+                    </div>
+                    <div class="requirement-item" id="req-special">
+                        <i class='bx bx-x-circle'></i>
+                        <span>Contains at least one special character (!@#$%^&*)</span>
+                    </div>
+                </div>
+
+                <div class="reset-input-box">
+                    <input type="password" id="newPassword" required minlength="6" oninput="validatePasswordRequirements()">
+                    <label>New Password</label>
+                    <i class='bx bx-show password-toggle' onclick="togglePasswordVisibility('newPassword')"></i>
+                </div>
+
+                <!-- ✅ Password Strength Indicator -->
+                <div class="password-strength">
+                    <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                </div>
+
+                <div class="reset-input-box">
+                    <input type="password" id="confirmNewPassword" required minlength="6">
+                    <label>Confirm New Password</label>
+                    <i class='bx bx-show password-toggle' onclick="togglePasswordVisibility('confirmNewPassword')"></i>
+                </div>
+
+                <button type="button" class="summary-btn primary" style="width: 100%;" onclick="submitNewPassword()" id="submitPasswordBtn" disabled>
+                    Reset Password
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 <script>
     function toggleMobileSidebar() {
         const sidebar = document.querySelector('.sidebar');
@@ -703,4 +1098,393 @@
             closeTopupModal();
         }
     });
+
+    // ✅ Reset Password Functions
+    function openResetPasswordModal() {
+        const modal = document.getElementById('resetPasswordModal');
+        if (!modal)
+            return;
+
+        modal.style.display = 'flex';
+
+        // Reset all sections
+        document.getElementById('emailSection').style.display = 'block';
+        document.getElementById('otpSection').classList.remove('show');
+        document.getElementById('newPasswordSection').classList.remove('show');
+        document.getElementById('resetSuccessMessage').style.display = 'none';
+        document.getElementById('resetErrorMessage').style.display = 'none';
+
+        // Clear inputs
+        document.querySelectorAll('.otp-input').forEach(input => input.value = '');
+        document.getElementById('newPassword').value = '';
+        document.getElementById('confirmNewPassword').value = '';
+
+        // Close user menu
+        const dropdown = document.getElementById('userMenuDropdown');
+        if (dropdown)
+            dropdown.classList.remove('show');
+    }
+
+    function closeResetPasswordModal() {
+        const modal = document.getElementById('resetPasswordModal');
+        if (modal)
+            modal.style.display = 'none';
+    }
+
+    function showResetSuccess(message) {
+        const successDiv = document.getElementById('resetSuccessMessage');
+        if (!successDiv)
+            return;
+        successDiv.textContent = message;
+        successDiv.style.display = 'block';
+        document.getElementById('resetErrorMessage').style.display = 'none';
+    }
+
+    function showResetError(message) {
+        const errorDiv = document.getElementById('resetErrorMessage');
+        if (!errorDiv)
+            return;
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+        document.getElementById('resetSuccessMessage').style.display = 'none';
+    }
+
+    async function sendResetOTP() {
+        const email = document.getElementById('resetEmail').value;
+
+        try {
+            const response = await fetch('${pageContext.request.contextPath}/ForgotPasswordServlet', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'email=' + encodeURIComponent(email)
+            });
+
+            const text = await response.text();
+
+            if (text.includes('OTP code has been sent')) {
+                showResetSuccess('OTP code has been sent to your email!');
+                document.getElementById('emailSection').style.display = 'none';
+                document.getElementById('otpSection').classList.add('show');
+            } else {
+                showResetError('Failed to send OTP. Please try again.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showResetError('An error occurred. Please try again.');
+        }
+    }
+
+    async function resendOTP() {
+        await sendResetOTP();
+    }
+
+    async function verifyOTP() {
+        const otp = getOTPValue();
+
+        if (otp.length !== 6) {
+            showResetError('Please enter all 6 digits of the OTP code.');
+            return;
+        }
+
+        try {
+            const response = await fetch('${pageContext.request.contextPath}/VerifyOTPServlet', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'otp=' + encodeURIComponent(otp)
+            });
+
+            const text = await response.text();
+
+            if (text.includes('OTP verified successfully') || response.ok) {
+                showResetSuccess('OTP verified successfully!');
+                document.getElementById('otpSection').classList.remove('show');
+                document.getElementById('newPasswordSection').classList.add('show');
+            } else {
+                showResetError('Invalid or expired OTP code. Please try again.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showResetError('An error occurred. Please try again.');
+        }
+    }
+
+    async function submitNewPassword() {
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmNewPassword').value;
+        const email = document.getElementById('resetEmail').value;
+
+        if (newPassword.length < 6) {
+            showResetError('Password must be at least 6 characters long.');
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            showResetError('Passwords do not match. Please try again.');
+            return;
+        }
+
+        try {
+            const response = await fetch('${pageContext.request.contextPath}/ResetPasswordServlet', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'email=' + encodeURIComponent(email) + '&newPassword=' + encodeURIComponent(newPassword)
+            });
+
+            const text = await response.text();
+
+            if (text.includes('Password reset successfully') || response.ok) {
+                showResetSuccess('Password reset successfully! You can now log in with your new password.');
+
+                // Close modal after 2 seconds
+                setTimeout(() => {
+                    closeResetPasswordModal();
+                }, 2000);
+            } else {
+                showResetError('Failed to reset password. Please try again.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showResetError('An error occurred. Please try again.');
+        }
+    }
+
+    function getOTPValue() {
+        let otp = '';
+        for (let i = 1; i <= 6; i++) {
+            const input = document.getElementById('otp' + i);
+            if (input)
+                otp += input.value;
+        }
+        return otp;
+    }
+
+    function togglePasswordVisibility(inputId) {
+        const input = document.getElementById(inputId);
+        if (!input)
+            return;
+
+        const icon = input.parentElement.querySelector('.password-toggle');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('bx-show');
+            icon.classList.add('bx-hide');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('bx-hide');
+            icon.classList.add('bx-show');
+        }
+    }
+
+    // OTP Input Auto-focus
+    document.addEventListener('DOMContentLoaded', function () {
+        const otpInputs = document.querySelectorAll('.otp-input');
+
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', function (e) {
+                if (this.value.length === 1) {
+                    if (index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                }
+            });
+
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value === '') {
+                    if (index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                }
+            });
+        });
+    });
+// ✅ Validate Password Requirements
+    function validatePasswordRequirements() {
+        const password = document.getElementById('newPassword').value;
+        const submitBtn = document.getElementById('submitPasswordBtn');
+
+        // Requirements
+        const requirements = {
+            length: password.length >= 6,
+            case: /[a-z]/.test(password) && /[A-Z]/.test(password),
+            number: /\d/.test(password),
+            special: /[!@#$%^&*]/.test(password)
+        };
+
+        // Update UI for each requirement
+        updateRequirement('req-length', requirements.length);
+        updateRequirement('req-case', requirements.case);
+        updateRequirement('req-number', requirements.number);
+        updateRequirement('req-special', requirements.special);
+
+        // Calculate password strength
+        const validCount = Object.values(requirements).filter(v => v).length;
+        updatePasswordStrength(validCount);
+
+        // Enable/disable submit button
+        const allValid = Object.values(requirements).every(v => v);
+        submitBtn.disabled = !allValid;
+        submitBtn.style.opacity = allValid ? '1' : '0.5';
+        submitBtn.style.cursor = allValid ? 'pointer' : 'not-allowed';
+
+        return allValid;
+    }
+
+    function updateRequirement(id, isValid) {
+        const element = document.getElementById(id);
+        const icon = element.querySelector('i');
+
+        if (isValid) {
+            element.classList.remove('invalid');
+            element.classList.add('valid');
+            icon.classList.remove('bx-x-circle');
+            icon.classList.add('bx-check-circle');
+        } else {
+            element.classList.remove('valid');
+            element.classList.add('invalid');
+            icon.classList.remove('bx-check-circle');
+            icon.classList.add('bx-x-circle');
+        }
+    }
+
+    function updatePasswordStrength(validCount) {
+        const strengthBar = document.getElementById('passwordStrengthBar');
+
+        strengthBar.classList.remove('weak', 'medium', 'strong');
+
+        if (validCount <= 2) {
+            strengthBar.classList.add('weak');
+        } else if (validCount === 3) {
+            strengthBar.classList.add('medium');
+        } else if (validCount === 4) {
+            strengthBar.classList.add('strong');
+        }
+    }
+
+    // ✅ Updated Submit New Password with Validation
+    async function submitNewPassword() {
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmNewPassword').value;
+        const email = document.getElementById('resetEmail').value;
+
+        // Validate password requirements
+        if (!validatePasswordRequirements()) {
+            showResetError('Password does not meet all requirements.');
+            return;
+        }
+
+        // Check password length
+        if (newPassword.length < 6) {
+            showResetError('Password must be at least 6 characters long.');
+            return;
+        }
+
+        // Check uppercase
+        if (!/[A-Z]/.test(newPassword)) {
+            showResetError('Password must contain at least one uppercase letter.');
+            return;
+        }
+
+        // Check lowercase
+        if (!/[a-z]/.test(newPassword)) {
+            showResetError('Password must contain at least one lowercase letter.');
+            return;
+        }
+
+        // Check number
+        if (!/\d/.test(newPassword)) {
+            showResetError('Password must contain at least one number.');
+            return;
+        }
+
+        // Check special character
+        if (!/[!@#$%^&*]/.test(newPassword)) {
+            showResetError('Password must contain at least one special character (!@#$%^&*).');
+            return;
+        }
+
+        // Check password match
+        if (newPassword !== confirmPassword) {
+            showResetError('Passwords do not match. Please try again.');
+            return;
+        }
+
+        try {
+            const response = await fetch('${pageContext.request.contextPath}/ResetPasswordServlet', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'email=' + encodeURIComponent(email) + '&newPassword=' + encodeURIComponent(newPassword)
+            });
+
+            const text = await response.text();
+
+            if (text.includes('Password reset successfully') || response.ok) {
+                showResetSuccess('Password reset successfully! You can now log in with your new password.');
+
+                // Close modal after 2 seconds
+                setTimeout(() => {
+                    closeResetPasswordModal();
+                }, 2000);
+            } else {
+                showResetError('Failed to reset password. Please try again.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showResetError('An error occurred. Please try again.');
+        }
+    }
+
+    // ✅ Updated Open Modal - Reset validation state
+    function openResetPasswordModal() {
+        const modal = document.getElementById('resetPasswordModal');
+        if (!modal)
+            return;
+
+        modal.style.display = 'flex';
+
+        // Reset all sections
+        document.getElementById('emailSection').style.display = 'block';
+        document.getElementById('otpSection').classList.remove('show');
+        document.getElementById('newPasswordSection').classList.remove('show');
+        document.getElementById('resetSuccessMessage').style.display = 'none';
+        document.getElementById('resetErrorMessage').style.display = 'none';
+
+        // Clear inputs
+        document.querySelectorAll('.otp-input').forEach(input => input.value = '');
+        document.getElementById('newPassword').value = '';
+        document.getElementById('confirmNewPassword').value = '';
+
+        // Reset password requirements
+        ['req-length', 'req-case', 'req-number', 'req-special'].forEach(id => {
+            const element = document.getElementById(id);
+            element.classList.remove('valid', 'invalid');
+            const icon = element.querySelector('i');
+            icon.classList.remove('bx-check-circle');
+            icon.classList.add('bx-x-circle');
+        });
+
+        // Reset strength bar
+        const strengthBar = document.getElementById('passwordStrengthBar');
+        strengthBar.classList.remove('weak', 'medium', 'strong');
+
+        // Disable submit button
+        const submitBtn = document.getElementById('submitPasswordBtn');
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.5';
+        submitBtn.style.cursor = 'not-allowed';
+
+        // Close user menu
+        const dropdown = document.getElementById('userMenuDropdown');
+        if (dropdown)
+            dropdown.classList.remove('show');
+    }
+
 </script>
