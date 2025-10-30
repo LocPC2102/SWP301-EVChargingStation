@@ -401,8 +401,7 @@
         color: #b71c1c; /* Màu icon đỏ đậm */
         font-size: 14px;
     }
-
-
+    
     .sidebar-toggle-btn {
         display: none; /* Ẩn trên desktop */
         background: #f3f4f6;
@@ -443,6 +442,7 @@
             padding: 10px 14px;
         }
         .sidebar-toggle-btn {
+            display: flex; /* Hiện nút burger trên mobile */
             display: none; /* Hiện nút burger trên mobile */
         }
     }
@@ -716,6 +716,7 @@
         width: 100%;
         background: #10b981;
     }
+
 </style>
 <fmt:setLocale value="vi_VN" />
 <!-- Header -->
