@@ -382,6 +382,7 @@
         color: #b71c1c; /* Màu icon đỏ đậm */
         font-size: 14px;
     }
+    
     .sidebar-toggle-btn {
         display: none; /* Ẩn trên desktop */
         background: #f3f4f6;
@@ -422,7 +423,6 @@
         }
         .sidebar-toggle-btn {
             display: flex; /* Hiện nút burger trên mobile */
-            display: none; /* Hiện nút burger trên mobile */
         }
     }
 </style>
@@ -445,7 +445,7 @@
             <c:if test="${sessionScope.user.status == 'Pending'}">
                 <span class="pending-badge">
                     <i class='bx bx-time-five'></i>
-                    Please update your ID information in your profile to verify your account.
+                    Pending Account
                 </span>
             </c:if>
             <c:if test="${sessionScope.user.status == 'Rejected'}">
@@ -591,12 +591,12 @@
 
 <script>
     function toggleMobileSidebar() {
-        const sidebar = document.querySelector('.sidebar');
-        if (sidebar) {
-            // Thêm/xóa class 'active' để kích hoạt CSS [cite: 1825]
-            sidebar.classList.toggle('active');
-        }
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+        // Thêm/xóa class 'active' để kích hoạt CSS [cite: 1825]
+        sidebar.classList.toggle('active'); 
     }
+}
     function toggleUserMenu() {
         const dropdown = document.getElementById('userMenuDropdown');
         dropdown.classList.toggle('show');
