@@ -409,7 +409,7 @@
         border-radius: 8px;
         width: 40px;
         height: 40px;
-        display: flex; /* Dùng flex để căn giữa icon */
+        /*display: flex;  Dùng flex để căn giữa icon */
         justify-content: center;
         align-items: center;
         cursor: pointer;
@@ -440,10 +440,6 @@
         }
         .find-station-btn {
             padding: 10px 14px;
-        }
-        .sidebar-toggle-btn {
-            display: flex; /* Hiện nút burger trên mobile */
-            display: none; /* Hiện nút burger trên mobile */
         }
     }
 
