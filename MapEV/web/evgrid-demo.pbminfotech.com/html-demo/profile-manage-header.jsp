@@ -591,21 +591,12 @@
 
 <script>
     function toggleMobileSidebar() {
-<<<<<<< HEAD
-    const sidebar = document.querySelector('.sidebar');
-    if (sidebar) {
-        // Thêm/xóa class 'active' để kích hoạt CSS [cite: 1825]
-        sidebar.classList.toggle('active'); 
-    }
-}
-=======
         const sidebar = document.querySelector('.sidebar');
         if (sidebar) {
             // Thêm/xóa class 'active' để kích hoạt CSS [cite: 1825]
             sidebar.classList.toggle('active');
         }
     }
->>>>>>> ad76b10b090dff1a05edd156407059914d4df6b2
     function toggleUserMenu() {
         const dropdown = document.getElementById('userMenuDropdown');
         dropdown.classList.toggle('show');

@@ -462,7 +462,13 @@
             }
 
             /* Hover effect for booking box */
-            .connector-box.booking-active:hover {
+/*            .connector-box.booking-active:hover {
+                transform: scale(1.03);
+                box-shadow: 
+                    0 12px 32px rgba(253, 126, 20, 0.35),
+                    0 0 0 6px rgba(253, 126, 20, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            }*/
 
             /* ========== END BOOKING HIGHLIGHT STYLES ========== */
 
