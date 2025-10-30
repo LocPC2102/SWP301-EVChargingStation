@@ -35,7 +35,7 @@ body {
 }
 .content-wrapper { max-width: 1400px; margin: 0 auto; }
 .content-card {
-    margin-top: 40px;
+    margin-top: 60px;
     border-radius: 16px; padding: 24px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); border: 1px solid #e5e7eb;
     transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
@@ -181,7 +181,7 @@ tbody tr:hover { background-color: #f3f4f6; } /* Slightly different hover */
 .btn-clear-filter:hover { background-color: #f3f4f6; color: #111827; }
 
 /* --- Stats Cards --- */
-.stat-container { display: flex; flex-wrap: wrap; gap: 24px; margin: 120px 0 60px 0; /* Consistent margin */}
+.stat-container { display: flex; flex-wrap: wrap; gap: 24px; margin: 60px 0 60px 0; /* Consistent margin */}
 .stat-card { flex-grow: 1; flex-basis: 200px; /* Adjusted basis */ background-color: #ffffff; border-radius: 12px; /* Smoother radius */ padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07); transition: all 0.2s ease-in-out; }
 .stat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09); }
 .stat-card h4 { font-size: 13px; font-weight: 600; color: #6c757d; text-transform: uppercase; margin: 0 0 10px 0; }
@@ -264,7 +264,7 @@ body.dark-mode .app-container {
 }
 
 body.dark-mode .content-card {
-    margin-top: 40px;
+    margin-top: 60px;
     background-color: rgba(31, 41, 55, 0.3);
     border: none;
 }

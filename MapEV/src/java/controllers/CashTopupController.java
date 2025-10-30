@@ -56,7 +56,7 @@ public class CashTopupController extends HttpServlet {
             e.printStackTrace();
             request.setAttribute("errorMessage", "Error loading page: " + e.getMessage());
             request.setAttribute("view", "/evgrid-demo-staff/assets/Staff-money-management.jsp");
-            request.getRequestDispatcher("/evgrid-demo-staff/assets/staff-layout.jsp").forward(request, response);
+            request.getRequestDispatcher("/evgrid-demo-staff/assets/Staff-money-management.jsp").forward(request, response);
         }
     }
     

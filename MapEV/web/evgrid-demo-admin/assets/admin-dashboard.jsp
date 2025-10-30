@@ -380,6 +380,9 @@
                                 <div class="detail-value">
                                     <select name="status" id="userStatusSelect">
                                     <option value="Active" ${detailedUser.status == 'Active' ? 'selected' : ''}>Active</option>
+                                    <c:if test="${detailedUser.status != 'Active'}">
+                                        <option value="Pending" ${detailedUser.status == 'Pending' ? 'selected' : ''}>Pending</option>
+                                    </c:if>
                                     <option value="Rejected" ${detailedUser.status == 'Rejected' ? 'selected' : ''}>Rejected</option>
                                     <option value="Inactive" ${detailedUser.status == 'Inactive' ? 'selected' : ''}>Inactive</option>
                                     <option value="Banned" ${detailedUser.status == 'Banned' ? 'selected' : ''}>Banned</option>
@@ -487,7 +490,7 @@
         </div>
         <div id="staffDetailModal">
             <div id="staffDetailPanel" class="detail-panel" aria-hidden="true">
-                <button id="detail_close_top_staff" style="float:right; background:transparent; border:0; font-size:22px; line-height:1;">&times;</button>
+                <button id="detail_close_top_staff" style="color:green;float:right; background:transparent; border:0; font-size:30px; line-height:1;">&times;</button>
                 <h3>Staff Details</h3>
                 <form id="staffDetailForm" method="post" action="${pageContext.request.contextPath}/StaffController">
                     <input type="hidden" name="staffId" id="detail_staffId" />

@@ -26,6 +26,9 @@ public class UserAdminController extends HttpServlet {
     private VehicleDAO vehicleDAO = new VehicleDAO();
     private SubscriptionDAO subscriptionDAO = new SubscriptionDAO();
 
+    // 1. Đặt kích thước trang
+    private static final int ITEMS_PER_PAGE = 5; // Hiển thị 5 user mỗi trang
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String action = request.getParameter("action");
@@ -33,39 +36,55 @@ public class UserAdminController extends HttpServlet {
             action = "manageUsers";
         }
 
-        // --- ĐỌC CÁC THAM SỐ FILTER MỚI ---
+        // --- ĐỌC CÁC THAM SỐ FILTER ---
         String statusFilter = request.getParameter("statusFilter");
         String searchName = request.getParameter("searchName");
         String searchEmail = request.getParameter("searchEmail");
         String searchPhone = request.getParameter("searchPhone");
-
-        // Đảm bảo giá trị không bị null
-        if (statusFilter == null) {
-            statusFilter = "";
+        if (statusFilter == null) statusFilter = "";
+        if (searchName == null) searchName = "";
+        if (searchEmail == null) searchEmail = "";
+        if (searchPhone == null) searchPhone = "";
+        
+        // --- ĐỌC THAM SỐ TRANG ---
+        String pageParam = request.getParameter("page");
+        int currentPage = 1; // Mặc định là trang 1
+        if (pageParam != null && !pageParam.isEmpty()) {
+            try {
+                currentPage = Integer.parseInt(pageParam);
+            } catch (NumberFormatException e) {
+                currentPage = 1; // Lỗi thì về trang 1
+            }
         }
-        if (searchName == null) {
-            searchName = "";
-        }
-        if (searchEmail == null) {
-            searchEmail = "";
-        }
-        if (searchPhone == null) {
-            searchPhone = "";
-        }
-        // --- KẾT THÚC ĐỌC THAM SỐ ---
 
         try {
-            // --- MODIFIED: Gọi hàm DAO mới với các tham số chi tiết ---
-            List<User> filteredUsers = adminDAO.getFilteredUsers(statusFilter, searchName, searchEmail, searchPhone);
+            
+            // --- LOGIC PHÂN TRANG MỚI ---
+            // 3. Lấy tổng số user (đã lọc)
+            int totalFilteredDrivers = adminDAO.getTotalDriverCount(statusFilter, searchName, searchEmail, searchPhone);
+
+            // 4. Tính toán số trang
+            int totalPages = (int) Math.ceil((double) totalFilteredDrivers / ITEMS_PER_PAGE);
+            if (currentPage > totalPages && totalPages > 0) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+            
+            // 5. Tính offset
+            int offset = (currentPage - 1) * ITEMS_PER_PAGE;
+
+            // 6. Lấy danh sách user (đã lọc VÀ phân trang)
+            List<User> filteredUsers = adminDAO.getFilteredUsers(statusFilter, searchName, searchEmail, searchPhone, ITEMS_PER_PAGE, offset);
             request.setAttribute("users", filteredUsers);
-            // --- End MODIFIED ---
+            
+            // 7. Gửi thông tin phân trang về JSP
+            request.setAttribute("currentPage", currentPage);
+            request.setAttribute("totalPages", totalPages);
+            request.setAttribute("totalFilteredDrivers", totalFilteredDrivers); // Dùng cho (X users)
 
             // --- GỬI TRẢ LẠI TẤT CẢ FILTER VỀ JSP ---
             request.setAttribute("currentStatusFilter", statusFilter);
             request.setAttribute("currentSearchName", searchName);
             request.setAttribute("currentSearchEmail", searchEmail);
             request.setAttribute("currentSearchPhone", searchPhone);
-            // --- KẾT THÚC GỬI TRẢ ---
 
             // --- LẤY THỐNG KÊ (Giữ nguyên) ---
             try {
@@ -76,6 +95,7 @@ public class UserAdminController extends HttpServlet {
                 request.setAttribute("todaySignups", stats.get("todaySignups"));
             } catch (Exception e) {
                 log("Lỗi khi tải thống kê user: " + e.getMessage(), e);
+                // Set mặc định
                 request.setAttribute("totalDrivers", 0);
                 request.setAttribute("pendingDrivers", 0);
                 request.setAttribute("activeDrivers", 0);
@@ -125,19 +145,14 @@ public class UserAdminController extends HttpServlet {
         String searchName = request.getParameter("searchName");
         String searchEmail = request.getParameter("searchEmail");
         String searchPhone = request.getParameter("searchPhone");
-        if (statusFilter == null) {
-            statusFilter = "";
-        }
-        if (searchName == null) {
-            searchName = "";
-        }
-        if (searchEmail == null) {
-            searchEmail = "";
-        }
-        if (searchPhone == null) {
-            searchPhone = "";
-        }
-        // --- KẾT THÚC ĐỌC FILTER ---
+        if (statusFilter == null) statusFilter = "";
+        if (searchName == null) searchName = "";
+        if (searchEmail == null) searchEmail = "";
+        if (searchPhone == null) searchPhone = "";
+        
+        // --- XỬ LÝ TRANG HIỆN TẠI KHI POST ---
+        // Sau khi update, ta sẽ tải lại trang 1
+        int currentPage = 1; 
 
         try {
             boolean success = false;
@@ -153,66 +168,26 @@ public class UserAdminController extends HttpServlet {
                 String newStatus = request.getParameter("status");
                 String reason = request.getParameter("reason");
 
+                // (Giữ nguyên logic update, send email...)
                 System.out.println(" Updating user: " + userId);
-                System.out.println("   Old Status: " + oldStatus);
-                System.out.println("   New Status: " + newStatus);
-
-                if (reason != null && !reason.trim().isEmpty()) {
-                    System.out.println("   Reason: " + reason);
-                }
-
                 success = adminDAO.updateUserStatus(userId, newStatus);
-
                 if (success) {
                     successMessage = "User updated successfully!";
-
+                    // (Giữ nguyên logic gửi mail Active/Rejected/Banned...)
                     if ("Pending".equalsIgnoreCase(oldStatus) && "Active".equalsIgnoreCase(newStatus)) {
-                        System.out.println("User verified! Assigning Free Plan...");
                         sendVerificationEmail(email, fullName);
-                        try {
-                            boolean planAssigned = subscriptionDAO.assignFreePlanToUser(userId);
-                            if (planAssigned) {
-                                successMessage += " Free Plan has been assigned to this user.";
-                                System.out.println("Free Plan assigned successfully!");
-                            } else {
-                                System.out.println("Free Plan assignment failed or user already has a plan.");
-                            }
-                        } catch (Exception e) {
-                            System.err.println("Error assigning Free Plan: " + e.getMessage());
-                            e.printStackTrace();
-                        }
+                        subscriptionDAO.assignFreePlanToUser(userId);
+                        successMessage += " Free Plan has been assigned.";
                     } else if ("Rejected".equalsIgnoreCase(newStatus)) {
-                        if (reason != null && !reason.trim().isEmpty()) {
-                            try {
-                                sendRejectionEmail(email, fullName, reason);
-                                successMessage += "Rejection notification has been sent to user.";
-                                System.out.println(" Rejection email sent to: " + email);
-                            } catch (Exception e) {
-                                System.err.println(" Failed to send rejection email: " + e.getMessage());
-                                e.printStackTrace();
-                            }
-                        } else {
-                            System.out.println("No reason provided for rejection, email not sent.");
-                        }
+                        sendRejectionEmail(email, fullName, reason);
+                        successMessage += " Rejection notification sent.";
                     } else if ("Banned".equalsIgnoreCase(newStatus)) {
-                        if (reason != null && !reason.trim().isEmpty()) {
-                            try {
-                                sendBannedEmail(email, fullName, reason);
-                                successMessage += " Ban notification has been sent to user.";
-                                System.out.println(" Ban email sent to: " + email);
-                            } catch (Exception e) {
-                                System.err.println(" Failed to send ban email: " + e.getMessage());
-                                e.printStackTrace();
-                            }
-                        } else {
-                            System.out.println("⚠️ No reason provided for ban, email not sent.");
-                        }
+                        sendBannedEmail(email, fullName, reason);
+                        successMessage += " Ban notification sent.";
                     }
-
                 } else {
                     errorMessage = "Failed to update user status.";
                 }
-
             }
 
             if (!successMessage.isEmpty()) {
@@ -222,15 +197,30 @@ public class UserAdminController extends HttpServlet {
                 request.setAttribute("error", errorMessage);
             }
 
-            // --- MODIFIED: Tải lại danh sách dùng hàm DAO mới ---
-            List<User> users = adminDAO.getFilteredUsers(statusFilter, searchName, searchEmail, searchPhone);
+            // --- TẢI LẠI DỮ LIỆU (SAO CHÉP TỪ DOGET) ---
+            // 3. Lấy tổng số user (đã lọc)
+            int totalFilteredDrivers = adminDAO.getTotalDriverCount(statusFilter, searchName, searchEmail, searchPhone);
+            // 4. Tính toán số trang
+            int totalPages = (int) Math.ceil((double) totalFilteredDrivers / ITEMS_PER_PAGE);
+            if (currentPage > totalPages && totalPages > 0) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+            // 5. Tính offset (luôn là 0 vì về trang 1)
+            int offset = (currentPage - 1) * ITEMS_PER_PAGE; 
+            // 6. Lấy danh sách user
+            List<User> users = adminDAO.getFilteredUsers(statusFilter, searchName, searchEmail, searchPhone, ITEMS_PER_PAGE, offset);
             request.setAttribute("users", users);
-            // --- End MODIFIED ---
-
+            // 7. Gửi thông tin phân trang
+            request.setAttribute("currentPage", currentPage);
+            request.setAttribute("totalPages", totalPages);
+            request.setAttribute("totalFilteredDrivers", totalFilteredDrivers);
+            
+            // Gửi lại filter
             request.setAttribute("currentStatusFilter", statusFilter);
             request.setAttribute("currentSearchName", searchName);
             request.setAttribute("currentSearchEmail", searchEmail);
             request.setAttribute("currentSearchPhone", searchPhone);
+            
+            // Tải lại Stats
             try {
                 Map<String, Integer> stats = userDAO.getUserStatistics();
                 request.setAttribute("totalDrivers", stats.get("totalDrivers"));
@@ -239,11 +229,9 @@ public class UserAdminController extends HttpServlet {
                 request.setAttribute("todaySignups", stats.get("todaySignups"));
             } catch (Exception e) {
                 log("Lỗi khi tải thống kê user: " + e.getMessage(), e);
-                request.setAttribute("totalDrivers", 0);
-                request.setAttribute("pendingDrivers", 0);
-                request.setAttribute("activeDrivers", 0);
-                request.setAttribute("todaySignups", 0);
             }
+            // --- KẾT THÚC TẢI LẠI DỮ LIỆU ---
+
             request.setAttribute("view", "/evgrid-demo-admin/assets/users.jsp");
             request.setAttribute("activePage", "users");
             request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp")
@@ -253,8 +241,12 @@ public class UserAdminController extends HttpServlet {
             e.printStackTrace();
             request.setAttribute("error", "Error processing request: " + e.getMessage());
             try {
-                List<User> users = adminDAO.getFilteredUsers("", "", "", ""); // Fallback
+                // Tải lại trang 1 nếu có lỗi
+                List<User> users = adminDAO.getFilteredUsers("", "", "", "", ITEMS_PER_PAGE, 0); // Fallback
                 request.setAttribute("users", users);
+                request.setAttribute("currentPage", 1);
+                request.setAttribute("totalPages", 1);
+                request.setAttribute("totalFilteredDrivers", 0);
             } catch (Exception ex) {
                 log("Error loading users after POST error: " + ex.getMessage());
             }

@@ -23,10 +23,246 @@
         border-radius: 4px;
         margin-left: 5px;
     }
+    /* Pagination Styles */
+    .pagination-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 24px;
+        padding: 20px 0;
+        /* Giữ lại border-top nếu tệp gốc của bạn có */
+        /* border-top: 1px solid #e5e7eb; */
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .pagination-info {
+        font-size: 14px;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .pagination-controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .page-btn {
+        min-width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #d1d5db;
+        background: white;
+        color: #374151;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        padding: 0 12px;
+    }
+
+    .page-btn:hover {
+        background: #f9fafb;
+        border-color: #10b981; /* Màu xanh chủ đạo của bạn */
+        color: #10b981;
+    }
+
+    .page-btn.active {
+        /* Bạn có thể dùng màu xanh dương của admin hoặc xanh lá của transaction */
+        /* Dùng màu xanh dương của admin: */
+        background: #007bff;
+        color: white;
+        border-color: #007bff;
+        /* Dùng màu xanh lá của transaction: 
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border-color: #10b981;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+        */
+    }
+
+    .page-btn i {
+        font-size: 18px;
+        /* Cần Boxicons hoặc FontAwesome. Nếu dùng FontAwesome: */
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+    }
+
+    .jump-to-page {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .jump-to-page span {
+        font-size: 14px;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .jump-to-page input {
+        width: 60px;
+        padding: 8px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .jump-to-page input:focus {
+        outline: none;
+        border-color: #007bff; /* Màu xanh admin */
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    }
+
+    .jump-btn {
+        padding: 8px 16px;
+        background: #007bff; /* Màu xanh admin */
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .jump-btn:hover {
+        background: #0056b3; /* Màu xanh admin đậm hơn */
+    }
+    body.dark-mode .pagination-info,
+    body.dark-mode .jump-to-page span {
+        color: #9ca3af; /* Chữ xám sáng */
+    }
+
+    body.dark-mode .page-btn {
+        background-color: #374151; /* Nền tối (gray-700) */
+        color: #e5e7eb;           /* Chữ sáng (gray-200) */
+        border-color: #4b5563;   /* Viền tối (gray-600) */
+    }
+
+    body.dark-mode .page-btn:hover {
+        background-color: #4b5563; /* Nền tối hơn khi hover (gray-600) */
+        color: white;
+        border-color: #007bff;     /* Giữ màu nhấn xanh dương khi hover */
+    }
+
+    /* Nút .active (màu xanh dương) đã tương phản tốt, không cần đổi */
+
+    body.dark-mode .jump-to-page input {
+        background-color: #374151; /* Nền tối */
+        color: #e5e7eb;           /* Chữ sáng */
+        border-color: #4b5563;   /* Viền tối */
+    }
+
+    body.dark-mode .jump-to-page input:focus {
+        background-color: #4b5563; /* Nền tối hơn khi focus */
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3); /* Tăng độ sáng shadow */
+    }
+    .action-cell {
+        white-space: nowrap; /* Giữ các nút trên một hàng */
+    }
+
+    .btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: none;
+        border-radius: 50%; /* Bo tròn */
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-left: 4px;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    /* Màu xanh dương cho nút Detail/View */
+    .btn-icon-secondary {
+        background-color: #eef2ff; /* Nền xanh nhạt */
+        color: #4f46e5; /* Icon màu xanh đậm */
+    }
+
+    .btn-icon-secondary:hover {
+        background-color: #e0e7ff;
+        color: #4338ca;
+        box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+    }
+    .page-header-container {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-bottom: 24px; /* Khoảng cách với khối stat bên dưới */
+        flex-wrap: wrap; /* Cho phép xuống hàng trên màn hình nhỏ */
+        gap: 16px;
+    }
+
+    .btn-add-staff {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px; 
+        padding: 10px 16px;
+        background-color: #007bff; 
+        color: white;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none; 
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-add-staff:hover {
+        background-color: #0056b3; 
+    }
+
+    .btn-add-staff i {
+        font-size: 13px;
+    }
+    /* Responsive Pagination */
+    @media (max-width: 768px) {
+        .pagination-container {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .pagination-info,
+        .jump-to-page {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .pagination-controls {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            font-size: 13px;
+        }
+    }
 </style>
 
 <h2><fmt:message key="staffList.title" /></h2>
-
+<div class="page-header-container">
+    <%-- NÚT THÊM MỚI --%>
+    <a href="${pageContext.request.contextPath}/MainController?action=showAddStaff" class="btn-add-staff">
+        <i class="fas fa-plus"></i>
+        <fmt:message key="staffList.button.addStaff" />
+    </a>
+</div>
+    
 <div class="stat-container">
     <%-- Card 1: Total Staff (Mô phỏng Tăng) --%>
     <div class="stat-card">
@@ -225,13 +461,19 @@
                         </c:choose>
                     </span>
                 </td>
-                <td>
+                <td class="action-cell">
                     <form method="post" action="${pageContext.request.contextPath}/StaffController" style="display:inline"
                           onsubmit="return confirm('${confirmDeleteMsg}');">
                         <input type="hidden" name="staffId" value="${s.staffId}" />
                     </form>
-                    <%-- Nút Detail sẽ mở Modal (cần thêm JS nếu chưa có) --%>
-                    <button type="button" class="btn-detail-staff"><fmt:message key="button.detail" /></button> 
+                    <fmt:message key="button.detail" var="detailTitle"/>
+
+                    <%-- Nút bấm mới --%>
+                    <button type="button" 
+                            class="btn-detail-staff btn-icon btn-icon-secondary" 
+                            title="${detailTitle}">
+                        <i class="fas fa-edit"></i>
+                    </button>
                 </td>
             </tr>
         </c:forEach>
@@ -242,7 +484,75 @@
          </c:if>
     </tbody>
 </table>
+<c:if test="${totalPages > 1}">
+    <div class="pagination-container">
+        <div class="pagination-info">
+            <%-- Giả sử servlet trả về totalStaffs (tổng số nhân viên) --%>
+            Showing page ${currentPage} of ${totalPages}
+            (${totalStaffs} staffs)
+        </div>
 
+        <div class="pagination-controls">
+            <c:set var="baseUrl" value="MainController?action=manageStaff" />
+            <c:if test="${not empty currentSearchStaffName}">
+                <c:set var="baseUrl" value="${baseUrl}&searchStaffName=${currentSearchStaffName}" />
+            </c:if>
+            <c:if test="${not empty currentSearchStationName}">
+                <c:set var="baseUrl" value="${baseUrl}&searchStationName=${currentSearchStationName}" />
+            </c:if>
+            <c:if test="${not empty currentStatusFilter}">
+                <c:set var="baseUrl" value="${baseUrl}&statusFilter=${currentStatusFilter}" />
+            </c:if>
+            <c:if test="${not empty currentCashFilter}">
+                <c:set var="baseUrl" value="${baseUrl}&cashFilter=${currentCashFilter}" />
+            </c:if>
+
+            <c:if test="${currentPage > 1}">
+                <a href="${baseUrl}&page=1" class="page-btn">
+                    <i class="fas fa-angle-double-left"></i> <%-- Dùng icon FontAwesome --%>
+                </a>
+            </c:if>
+
+            <c:if test="${currentPage > 1}">
+                <a href="${baseUrl}&page=${currentPage - 1}" class="page-btn">
+                    <i class="fas fa-angle-left"></i> <%-- Dùng icon FontAwesome --%>
+                </a>
+            </c:if>
+
+            <c:forEach begin="${currentPage - 2 < 1 ? 1 : currentPage - 2}"
+                       end="${currentPage + 2 > totalPages ? totalPages : currentPage + 2}"
+                       var="i">
+                <a href="${baseUrl}&page=${i}"
+                   class="page-btn ${i == currentPage ? 'active' : ''}">
+                    ${i}
+                </a>
+            </c:forEach>
+
+            <c:if test="${currentPage < totalPages}">
+                <a href="${baseUrl}&page=${currentPage + 1}" class="page-btn">
+                    <i class="fas fa-angle-right"></i> <%-- Dùng icon FontAwesome --%>
+                </a>
+            </c:if>
+
+            <c:if test="${currentPage < totalPages}">
+                <a href="${baseUrl}&page=${totalPages}" class="page-btn">
+                    <i class="fas fa-angle-double-right"></i> <%-- Dùng icon FontAwesome --%>
+                </a>
+            </c:if>
+        </div>
+
+        <div class="jump-to-page">
+            <span>Go to page:</span>
+            <input type="number"
+                   id="jumpPageInput"
+                   min="1"
+                   max="${totalPages}"
+                   value="${currentPage}"
+                   onkeypress="if (event.key === 'Enter') jumpToPage()">
+            <button onclick="jumpToPage()" class="jump-btn">Go</button>
+        </div>
+    </div>
+</c:if>
        
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -307,4 +617,32 @@
 
 
     });
+    function jumpToPage() {
+        const input = document.getElementById('jumpPageInput');
+        const page = parseInt(input.value);
+
+        // Lấy các giá trị từ biến JSTL mà servlet đã truyền qua
+        const maxPage = ${not empty totalPages ? totalPages : 1};
+        const searchStaffName = '${currentSearchStaffName}';
+        const searchStationName = '${currentSearchStationName}';
+        const statusFilter = '${currentStatusFilter}';
+        const cashFilter = '${currentCashFilter}';
+
+        if (page >= 1 && page <= maxPage) {
+            // Xây dựng URL động với các filter
+            let url = 'MainController?action=manageStaff';
+
+            if (searchStaffName) url += '&searchStaffName=' + encodeURIComponent(searchStaffName);
+            if (searchStationName) url += '&searchStationName=' + encodeURIComponent(searchStationName);
+            if (statusFilter) url += '&statusFilter=' + encodeURIComponent(statusFilter);
+            if (cashFilter) url += '&cashFilter=' + encodeURIComponent(cashFilter);
+
+            url += '&page=' + page; // Thêm trang muốn nhảy đến
+
+            window.location.href = url;
+        } else {
+            // Cảnh báo nếu số trang không hợp lệ
+            alert('Please enter a page number between 1 and ' + maxPage);
+        }
+    }
 </script>
