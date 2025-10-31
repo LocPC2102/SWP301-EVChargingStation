@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,8 +20,13 @@ public class StationDTO {
     private String serviceHours;
     private String status;
     private String connectorSummary;
+    private Timestamp createdAt;
+    private Timestamp updatedAt;
     private List<ConnectorDTO> connectors;
     private double bookingFee;
+
+    public StationDTO() {
+    }
 
     public StationDTO(String stationId, String name, String address,
             double latitude, double longitude, String serviceHours, List<ConnectorDTO> connectors) {
@@ -33,7 +39,7 @@ public class StationDTO {
         this.connectors = connectors;
         this.bookingFee = 0; // Default
     }
-    
+
     public String getStationId() {
         return stationId;
     }
@@ -90,6 +96,22 @@ public class StationDTO {
         this.status = status;
     }
 
+    public Timestamp getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Timestamp createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Timestamp getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Timestamp updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+    
     public String getConnectorSummary() {
         return connectorSummary;
     }
@@ -126,6 +148,8 @@ public class StationDTO {
                 + ", status='" + status + '\''
                 + ", connectorSummary='" + connectorSummary + '\''
                 + ", connectors=" + connectors
+                + ", createdAt=" + createdAt
+                + ", updatedAt=" + updatedAt
                 + '}';
     }
 

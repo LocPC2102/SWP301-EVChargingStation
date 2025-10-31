@@ -1274,6 +1274,20 @@
                         let map, markers = [], userMarker = null;
                         let currentBookingData = null; // Store current booking data for confirmation
                         let userBookingLimit = {remaining: 2, limit: 2, used: 0}; // ✅ Track booking limit
+                        // ✅ Function to clear coordinates from URL
+                        function clearCoordinatesFromURL() {
+                            const newUrl = window.location.origin + window.location.pathname;
+                            window.history.replaceState(null, '', newUrl);
+                        }
+
+                        // ✅ Function to remove temp markers
+                        function removeTempMarkers() {
+                            map.eachLayer(function (layer) {
+                                if (layer instanceof L.CircleMarker && layer.options.fillColor === '#fd7e14') {
+                                    map.removeLayer(layer);
+                                }
+                            });
+                        }
                         let currentCancelData = {
                             bookingId: null,
                             connectorId: null,
@@ -1288,8 +1302,35 @@
                             loadUserBookingLimit(); // ✅ Load booking limit on init
                             // clicking on map closes info panel
                             map.on('click', function (e) {
-                                if (!e.originalEvent.target.closest('.leaflet-marker-icon')) {
+                                const clickedMarker = e.originalEvent.target.closest('.leaflet-marker-icon');
+
+                                if (!clickedMarker) {
+                                    // Click on empty map area
                                     hideInfoPanel();
+
+                                    const lat = e.latlng.lat.toFixed(6);
+                                    const lng = e.latlng.lng.toFixed(6);
+
+                                    // Update URL with replaceState instead of pushState
+                                    const newUrl = window.location.origin + window.location.pathname +
+                                            '?lat=' + lat + '&lng=' + lng;
+                                    window.history.replaceState({lat: lat, lng: lng}, '', newUrl);
+
+                                    // Remove old temp markers
+                                    removeTempMarkers();
+
+//                                    // Add new temp marker
+//                                    const tempMarker = L.circleMarker([lat, lng], {
+//                                        radius: 8,
+//                                        fillColor: '#fd7e14',
+//                                        color: '#fff',
+//                                        weight: 2,
+//                                        fillOpacity: 0.8
+//                                    }).addTo(map);
+//
+//                                    tempMarker.bindPopup('📍 Selected Location<br>Lat: ' + lat + '<br>Lng: ' + lng).openPopup();
+
+                                    console.log('[MAP CLICK] Coordinates:', lat, lng);
                                 }
                             });
                         }
@@ -2149,16 +2190,19 @@
                             function updateBookingHighlights() {
                                 // Get all connector boxes
                                 const connectorBoxes = document.querySelectorAll('.connector-box');
+
                                 connectorBoxes.forEach(function (box) {
                                     // Find status badge inside this box
                                     const statusBadge = box.querySelector('.status-badge');
 
                                     if (statusBadge) {
                                         const bgColor = statusBadge.style.background || statusBadge.style.backgroundColor || '';
+
                                         // Check if background is orange (#fd7e14 or rgb(253, 126, 20))
                                         const isBooking = bgColor.includes('#fd7e14') ||
                                                 bgColor.includes('rgb(253, 126, 20)') ||
                                                 bgColor.includes('253, 126, 20');
+
                                         // Add or remove highlight class
                                         if (isBooking) {
                                             if (!box.classList.contains('booking-active')) {
@@ -2196,7 +2240,7 @@
 
                             // Also run every 500ms as backup (in case observer misses something)
                             setInterval(updateBookingHighlights, 500);
-       console.log('[HIGHLIGHT] Booking highlight observer initialized');
+                            console.log('[HIGHLIGHT] Booking highlight observer initialized');
                         }
 
                         // Initialize booking highlight when DOM is ready
