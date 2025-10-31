@@ -1,0 +1,269 @@
+[33mcec47bd[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mTran-Minh-Nhut-2[m[33m)[m backup admin manage station
+[33m2126e17[m Backup url map.jsp
+[33m0d0046d[m Backup map.jsp
+[33m8ab428c[m demo responsive staff, admin(not completed)
+[33md46da5f[m responsive admin 2
+[33ma542ce2[m responsive admin
+[33m9ea04ca[m Merge pull request #72 from LocPC2102/PhamLeNhatMinh2
+[33m3cc6d13[m Merge remote-tracking branch 'origin/main' into PhamLeNhatMinh2
+[33m3e7141f[m check
+[33m8e255f5[m Merge pull request #71 from LocPC2102/PhamLeNhatMinh2
+[33mb1e2db0[m check
+[33m3608e97[m Merge pull request #70 from LocPC2102/PhamLeNhatMinh2
+[33m87b99c6[m check
+[33ma17c9ac[m resolve conflict
+[33mdee6eb3[m check
+[33m9456a2b[m Finish merge
+[33ma63a54b[m them load trang, toi uu code
+[33mf3cf40d[m Merge pull request #69 from LocPC2102/Phan-Tri-Dung
+[33m2d6e507[m Megre main 2
+[33m03396cf[m merge main
+[33m0fe7c16[m Merge pull request #68 from LocPC2102/Tran-Thien-Nhan
+[33mf256389[m[33m ([m[1;31morigin/Tran-Thien-Nhan[m[33m)[m Chay tren mobile
+[33m23d182f[m Conflict
+[33m2fbcf9d[m Resolve conflict
+[33mad76b10[m Merge pull request #67 from LocPC2102/PhamLeNhatMinh2
+[33m9a12119[m Save before pull
+[33mefb6f66[m resolve conflict
+[33m86fae01[m check
+[33mc64b45e[m Merge pull request #66 from LocPC2102/Tran-Minh-Nhut-2
+[33md68595f[m[33m ([m[1;31morigin/Tran-Minh-Nhut-2[m[33m)[m update sub
+[33m00e4330[m backup them sub vao session
+[33m602b77a[m check
+[33m25e1747[m Merge remote-tracking branch 'origin/main' into PhamLeNhatMinh2
+[33m136951e[m checkpoint
+[33m6427ddb[m fix confliict
+[33ma7b0219[m delete pending, toi uu code
+[33m613798c[m xoa anh
+[33m176990b[m fix booking in map
+[33m26cbb3c[m merge conflic
+[33m8876b8b[m checkpoint 2
+[33m9c6936c[m Merge pull request #65 from LocPC2102/PhamLeNhatMinh2
+[33m37c6c48[m checkpoint
+[33mb26d196[m fix conflict
+[33m02371ca[m toi uu admin
+[33m48c91de[m checkpoint
+[33m0c8d0e7[m checkpoint
+[33m0e06609[m Merge pull request #64 from LocPC2102/Tran-Thien-Nhan
+[33mb03ac4a[m Thêm term of use
+[33md5779ff[m Reset password 1
+[33m125fc5d[m Update subscription
+[33me30b55c[m Resolve conflict
+[33ma07d050[m Save before pull
+[33m08b0b8b[m Merge pull request #63 from LocPC2102/Tran-Minh-Nhut-2
+[33m042d9c3[m Update web quang cao - them avatar drop down, update chuc nang subscription cho admin
+[33mdbd94ad[m Save local changes before merge main
+[33m0a7459c[m Resolve conflict
+[33m08f83a5[m Save before pull
+[33m1aa04db[m Merge pull request #62 from LocPC2102/PhamLeNhatMinh2
+[33m4d78c79[m checkpoint
+[33mff45205[m Merge pull request #61 from LocPC2102/PhamLeNhatMinh2
+[33m803358c[m 27/10/2025
+[33m943ec64[m Resolve conflict
+[33m8805eac[m fix update user
+[33m829ba46[m demo gd, fix status user
+[33m4d398b6[m fix gd
+[33md70e4fd[m Merge pull request #60 from LocPC2102/PhamLeNhatMinh2
+[33mc26d95f[m check
+[33md39764b[m Resolve conflict
+[33mdebeec6[m Save before pull
+[33m52bbcbf[m Merge pull request #59 from LocPC2102/PhamLeNhatMinh2
+[33me208d6e[m Resolve conflict
+[33m0335a5b[m Update UI files before merging main
+[33m72cb904[m Merge pull request #58 from LocPC2102/Tran-Minh-Nhut-2
+[33me8ba7ac[m Update Avatar cho full web
+[33m05744b5[m Backup sua trang quang cao
+[33m5a4c42a[m Merge pull request #57 from LocPC2102/PhamLeNhatMinh2
+[33m89b8956[m check
+[33m7dcf2db[m Merge pull request #56 from LocPC2102/PhamLeNhatMinh2
+[33m04a96a7[m resolve conflict
+[33m518c952[m check
+[33mfccf9ce[m Merge pull request #55 from LocPC2102/Tran-Minh-Nhut-2
+[33m737c1ae[m Merge branch 'main' into Tran-Minh-Nhut-2
+[33mc56866f[m Merge pull request #54 from LocPC2102/PhamLeNhatMinh2
+[33m9faaee5[m Merge remote-tracking branch 'origin/main' into Tran-Minh-Nhut-2
+[33mc4b0687[m Convert html to jsp in html-demo folder and update ViewChargingController
+[33m6493243[m ehe
+[33m86ee122[m fix link nuoc hoa minh beo
+[33m2617a0d[m Merge remote-tracking branch 'origin/main' into Phan-Tri-Dung
+[33mc48ed9a[m smol thing
+[33m26a40b9[m luu tam
+[33me3e9949[m Merge pull request #53 from LocPC2102/Tran-Minh-Nhut-2
+[33m8f47d0c[m Merge pull request #52 from LocPC2102/Tran-Thien-Nhan
+[33m4a76235[m Cập nhật LoginServlet, SubscriptionDAO, ViewCCCDController, our-plans.jsp, profile.jsp
+[33mcfd1057[m Resolve merge conflict in stopChargingSession() - combined Subscription & Wallet logic
+[33m5c8e132[m Thieu code
+[33m9226384[m Update css for staff page
+[33m4f16f70[m Backup Subscription
+[33md0677fe[m Merge pull request #51 from LocPC2102/PhamLeNhatMinh2
+[33m1304223[m commit job
+[33m2f0e20a[m Resolve conflict
+[33mc9fa428[m Save before pull
+[33m503cd93[m Merge branch 'main' into PhamLeNhatMinh2
+[33m193b4c9[m checkpoint
+[33mbcdefbb[m Merge pull request #50 from LocPC2102/Phan-Tri-Dung
+[33mc2793b5[m Merge remote-tracking branch 'origin/main' into Phan-Tri-Dung
+[33mac69467[m gd admin
+[33m4327519[m Merge pull request #49 from LocPC2102/PhamLeNhatMinh2
+[33md808cc2[m xoa sql:v
+[33me22710b[m Staff pole-connector-management
+[33m163b0d6[m 8:06 10/24/2025
+[33mdcfac34[m 8:06 10/24/2025
+[33md912f2a[m luu tam
+[33m39a7a6e[m Finish merge main with remote
+[33m66e7427[m fix statics
+[33mce6c4ee[m Merge pull request #48 from LocPC2102/PhamLeNhatMinh2
+[33m862e2fc[m checkpoint
+[33mee94504[m resolve conflict in DBUtils.java
+[33m579b0a4[m Save before pull
+[33me14b0fc[m Merge remote-tracking branch 'origin/main' into Phan-Tri-Dung
+[33m84aa173[m merge lan 1
+[33m922f927[m Merge pull request #47 from LocPC2102/PhamLeNhatMinh2
+[33md8401a2[m Resolve conflict SubscriptionDAO, admin-sidebar.jsp, profile.jsp
+[33madf7260[m checkpoint
+[33m2d8d70f[m Small commit
+[33mbb418c4[m Merge pull request #46 from LocPC2102/Tran-Minh-Nhut-2
+[33mcda7aaa[m Add subscription
+[33m18158ba[m Add subscription
+[33m0877bb5[m fix darkmode
+[33maf40208[m Resolve conflict
+[33mb3ab43b[m Save before pull
+[33mf73083f[m Merge pull request #45 from LocPC2102/Phan-Tri-Dung
+[33m4227eac[m fix station
+[33m68054f5[m Conflic
+[33mb61118d[m Staff booking and cash top up
+[33m84a9853[m add email staff
+[33mb054185[m Merge pull request #44 from LocPC2102/Phan-Tri-Dung
+[33m32e44c0[m fix conflic
+[33m7649077[m del vscode
+[33mf1808ac[m more booking fix
+[33mc07c70d[m statistic, interface admin
+[33mf66e75b[m admin station
+[33m83b4ef6[m CONFLICT
+[33m2979ec0[m Small fix
+[33m3206319[m merge
+[33m0dadf81[m checkpoint
+[33m6a07a65[m Resolve conflict
+[33m8377ec3[m Save before pull
+[33m65b7a93[m Merge pull request #43 from LocPC2102/PhamLeNhatMinh2
+[33m57a6f1e[m style dashboardDriver
+[33maac5204[m Resolve merge conflict transaction
+[33m7696f1f[m transaction
+[33mdb73a59[m Merge pull request #42 from LocPC2102/Tran-Minh-Nhut-2
+[33mc9ece62[m[33m ([m[1;31morigin/Nhut-DashboardDriver-Backend[m[33m, [m[1;32mNhut-DashboardDriver-Backend[m[33m)[m Add watermark lan 4
+[33m3344839[m Add watermark lan 3
+[33m4a5014b[m Merge pull request #38 from LocPC2102/Tran-Thien-Nhan
+[33m7e62f8d[m Resolve conflict
+[33ma0849fa[m dashboardDriver.jsp, profile,jsp
+[33m973dbe1[m[33m ([m[1;32mmain[m[33m)[m Add watermark 2
+[33m6386dd7[m loc incident
+[33m8d46b6f[m fix dbunit
+[33mab575a6[m chore: update .gitignore to ignore IDE/build files
+[33m6615bbb[m Add watermakark
+[33m635a28a[m Lưu thay đổi DBUtils trước khi pull
+[33m47a4520[m Merge pull request #36 from LocPC2102/Phan-Tri-Dung
+[33ma67d7e3[m Add VNPay API
+[33m1f6ac4c[m resolve conflict
+[33m3e09c49[m Save before pull
+[33m6f2712f[m Resolve merge conflict: remove temporary NetBeans backup file
+[33m7e26b25[m IDK
+[33m53c879b[m Merge pull request #35 from LocPC2102/PhamLeNhatMinh2
+[33m80f7eab[m Auto thanh toan
+[33m594aa72[m Merge pull request #34 from LocPC2102/PhamLeNhatMinh2
+[33m9863516[m Resolve merge conflicts 12 files
+[33m215a272[m Save current changes b4 merge
+[33m66fb7e0[m Merge pull request #33 from LocPC2102/Tran-Thien-Nhan
+[33m9f4476b[m Merge branch 'main' into Tran-Thien-Nhan
+[33m3fef624[m fix ui user
+[33m1a316dd[m fix admin
+[33me9b4936[m update ui user
+[33mdc01dfc[m giao dien admin
+[33m31c4df9[m giao dien admin
+[33m7027b0c[m Xu ly conflict
+[33m402dc16[m Tong hop
+[33m9af899c[m Merge pull request #29 from LocPC2102/Phan-Tri-Dung
+[33m68d8c5c[m Booking + start charging
+[33m81717e6[m fix conflix
+[33m3867b42[m Merge pull request #28 from LocPC2102/PhamLeNhatMinh
+[33md81c18e[m Xu ly comflict
+[33mfe4eb72[m Update Transactions
+[33m2422844[m Merge ban cu va fix conflic
+[33m9439bd6[m chinh giao dien sau khi merge vs nhut
+[33m379ba0c[m Merge pull request #27 from LocPC2102/Nhut-DashboardDriver-Backend
+[33m3345b0a[m Merge branch 'main' into Nhut-DashboardDriver-Backend
+[33m68048b4[m Update controllers and DAO, modify profile.jsp
+[33mf16fa30[m update detail user
+[33mbd40076[m Update controller UserAdminController, save changes, delete, add funtion delete user in AdminDAO
+[33ma3d0740[m Booking + start charging session
+[33md77fee9[m Merge pull request #25 from LocPC2102/Tran-Thien-Nhan
+[33mc7c7b36[m Update giao dien nguoi dung
+[33mfc67b55[m Resolve conflict: keep local private.properties
+[33mfb7fa55[m express cccd in manage users detail
+[33m7c6b63e[m Resolve conflicts
+[33m4e520fd[m Merge pull request #24 from LocPC2102/Nhut-DashboardDriver-Backend
+[33md7e539c[m Update controllers and add ViewCCCD.java
+[33m84c8f1e[m Merge pull request #23 from LocPC2102/PhamLeNhatMinh
+[33m9eb7a00[m Xu ly conflict
+[33m48a40a7[m Local changes before merge
+[33m75a1612[m Resolve conflict in NetBeans private.xml after pull
+[33m865f640[m Cập nhật thêm tính năng admin
+[33m0cbfbac[m Resolve merge conflicts
+[33m882b3fb[m Save local changes before merge
+[33mf496dba[m select add vehicle
+[33m5262adb[m Merge pull request #22 from LocPC2102/PhamLeNhatMinh
+[33mf27b8f0[m Fix login
+[33m2bbbfc8[m Merge pull request #21 from LocPC2102/PhamLeNhatMinh
+[33m149406e[m Merge branch 'main' into PhamLeNhatMinh
+[33m797e0cf[m Update UserDTO
+[33mee5c373[m Merge pull request #20 from LocPC2102/Tran-Thien-Nhan
+[33mc23fc5d[m Merge branch 'main' into Tran-Thien-Nhan
+[33m024805c[m Update style.css form sign up
+[33m3ad245d[m Merge pull request #19 from LocPC2102/PhamLeNhatMinh
+[33mbe88e49[m Dang fix charging - chua hoan thanh
+[33m41205bb[m Picture Error
+[33m9312213[m Resolve merge cònliicts
+[33m8ed1250[m Save local changes before merge
+[33m6e0bc53[m Save my local changes before merge
+[33m657c664[m Save my local changes
+[33me2c8089[m Merge pull request #16 from LocPC2102/Nhut-DashboardDriver-Backend
+[33m7e58db8[m Update English, fix ViewProfileController, add button back in dashboarchDriver
+[33maf057d5[m Merge pull request #15 from LocPC2102/Tran-Thien-Nhan
+[33m24e9a5f[m Fix UI
+[33m3a21a53[m Merge pull request #14 from LocPC2102/PhamLeNhatMinh
+[33ma0c4a5f[m Merge pull request #13 from LocPC2102/Tran-Thien-Nhan
+[33m674cb62[m Merge button sign in
+[33mfac3c17[m Fix đường dẫn jsp
+[33m29d589f[m Chuan hoa UI profile, transaction,dashboard
+[33m4b58a3c[m Merge pull request #12 from LocPC2102/loc
+[33m5ad547e[m[33m ([m[1;31morigin/loc[m[33m)[m Merge branch 'main' into loc
+[33mf048f4d[m Save changes
+[33m62052fa[m Merge pull request #11 from LocPC2102/Tran-Thien-Nhan
+[33mdfe9887[m Frontend SOC
+[33m4fdcec8[m Frontend SOC
+[33m83953b9[m Merge pull request #10 from LocPC2102/PhamLeNhatMinh
+[33m0ca91fa[m Checkpoint
+[33ma4cab4e[m Resolve merge conflicts in LogoutController and UserDAO
+[33mb48dba8[m Update UserDAO and LogoutController
+[33mb55a63d[m Merge pull request #9 from LocPC2102/minh-transactionHistory
+[33m534ef7e[m[33m ([m[1;31morigin/minh-transactionHistory[m[33m)[m Resolve merge conflicts: remove .class file
+[33mee1600d[m Lưu tất cả thay đổi trước khi merge main
+[33m46bd7f3[m[33m ([m[1;31morigin/frontend-profile[m[33m)[m Resolve merge conflicts in NetBeans environment files
+[33mff15bb4[m update frontend SOC
+[33md3b3ed7[m phan quyen staff - incident
+[33m8c1c0b8[m Merge pull request #8 from LocPC2102/Nhut-DashboardDriver-Backend
+[33m8208147[m Merge pull request #7 from LocPC2102/fix-login-and-google-and-del-unused-files
+[33m057cb13[m Resolved conflict in dashboardDriver.jsp and merged ChargingSessionDAO
+[33mc13ab25[m[33m ([m[1;31morigin/fix-login-and-google-and-del-unused-files[m[33m)[m Del fa and gg user, fix login
+[33m2542892[m Update Nhut-DashboardDriver-Backend 15h21
+[33m9757166[m phân quyền staff
+[33m1440a9c[m Update Nhut-SOC, them chuc nang 7/10/2025
+[33mbdc404f[m Merge pull request #6 from LocPC2102/minh-transactionHistory
+[33mdbb049a[m Add transaction history feature + update trang index-2.jsp + UIUX forgot password + 1 vai class khac
+[33m7682120[m Merge pull request #5 from LocPC2102/gop-code-vehicle-voi-frontend
+[33mcc96116[m[33m ([m[1;31morigin/gop-code-vehicle-voi-frontend[m[33m)[m Push code lên cho Nhân mang về code frontend
+[33m942f801[m Merge pull request #4 from LocPC2102/otp-and-captcha-dung
+[33mc03e7e0[m[33m ([m[1;31morigin/otp-and-captcha-dung[m[33m)[m Resolve conflicts between main and branch otpdung
+[33mc76d44e[m Add captcha and fix otp
+[33m9a3dcc9[m Them giao dien map
+[33m3e9fa64[m Merge pull request #3 from LocPC2102/gop-code-vehicle
+[33me285346[m[33m ([m[1;31morigin/gop-code-vehicle[m[33m)[m Gop code vehicle cua Loc vao Profile, hien thi them 1 so thong tin cua driver
