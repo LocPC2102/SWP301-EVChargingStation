@@ -289,13 +289,13 @@ public class ChargingSessionDAO {
                 if (chargableKWh > 0 && discountPercent > 0) {
                     double discountMultiplier = (100 - discountPercent) / 100.0;
                     totalCost = chargableKWh * appliedPricePerKWH * discountMultiplier;
-                    System.out.println("💰 Cost after - ChargingSessionDAO.java:366" + discountPercent + "% discount: " + totalCost + " VND");
+                    System.out.println(" Cost after - ChargingSessionDAO.java:366" + discountPercent + "% discount: " + totalCost + " VND");
                 } else if (chargableKWh > 0) {
                     totalCost = chargableKWh * appliedPricePerKWH;
-                    System.out.println("💰 Cost (no discount): - ChargingSessionDAO.java:369" + totalCost + " VND");
+                    System.out.println(" Cost (no discount): - ChargingSessionDAO.java:369" + totalCost + " VND");
                 } else {
                     totalCost = 0;
-                    System.out.println("💰 Total cost: 0 VND (covered by Free kWh) - ChargingSessionDAO.java:372");
+                    System.out.println(" Total cost: 0 VND (covered by Free kWh) - ChargingSessionDAO.java:372");
                 }
 
                 // STEP 5: UPDATE ChargingSession với TotalCost đã tính
