@@ -358,6 +358,267 @@
                     grid-template-columns: repeat(2, 1fr);
                 }
             }
+
+
+            /* ===== TOAST CONTAINER ===== */
+            #toastContainer {
+                position: fixed;
+                top: 100px;
+                right: 24px;
+                z-index: 10000;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .toast {
+                background: white;
+                border-radius: 12px;
+                padding: 16px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 320px;
+                max-width: 480px;
+                animation: toastSlideIn 0.3s ease-out;
+            }
+
+            .toast.toast-error {
+                border-left: 4px solid #dc2626;
+            }
+
+            .toast.toast-hiding {
+                animation: toastSlideOut 0.3s ease-out forwards;
+            }
+
+            @keyframes toastSlideIn {
+                from {
+                    opacity: 0;
+                    transform: translateX(100%);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            @keyframes toastSlideOut {
+                to {
+                    opacity: 0;
+                    transform: translateX(100%);
+                }
+            }
+
+            .toast-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: #d1fae5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .toast-icon.error {
+                background: #fee2e2;
+            }
+
+            .toast-icon svg {
+                width: 20px;
+                height: 20px;
+                color: #10b981;
+            }
+
+            .toast-icon.error svg {
+                color: #dc2626;
+            }
+
+            .toast-content {
+                flex: 1;
+            }
+
+            .toast-title {
+                font-weight: 600;
+                color: #111827;
+                margin: 0 0 4px 0;
+                font-size: 14px;
+            }
+
+            .toast-message {
+                font-size: 13px;
+                color: #6b7280;
+                margin: 0;
+            }
+
+            .toast-close {
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 4px;
+                color: #9ca3af;
+                transition: color 0.2s;
+            }
+
+            .toast-close:hover {
+                color: #374151;
+            }
+
+            .toast-close svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .toast-progress {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 3px;
+                background: #10b981;
+                border-radius: 0 0 12px 12px;
+                animation: progressShrink 8s linear forwards;
+            }
+
+            .toast-progress.error {
+                background: #dc2626;
+            }
+
+            @keyframes progressShrink {
+                from {
+                    width: 100%;
+                }
+                to {
+                    width: 0%;
+                }
+            }
+
+            /* ===== CONFIRMATION MODAL ===== */
+            .confirm-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 9999;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .confirm-modal.show {
+                display: flex;
+            }
+
+            .confirm-modal-content {
+                background: white;
+                border-radius: 16px;
+                padding: 32px;
+                max-width: 480px;
+                width: 90%;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                animation: modalSlideIn 0.3s ease-out;
+            }
+
+            @keyframes modalSlideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .confirm-modal-header {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .confirm-modal-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                background: #fee2e2;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+            }
+
+            .confirm-modal-title {
+                font-size: 20px;
+                font-weight: 700;
+                color: #111827;
+                margin: 0;
+            }
+
+            .confirm-modal-body {
+                margin-bottom: 24px;
+                color: #6b7280;
+                line-height: 1.6;
+            }
+
+            .confirm-modal-warning {
+                background: #fff3cd;
+                border: 1px solid #ffc107;
+                border-radius: 10px;
+                padding: 12px 16px;
+                margin-top: 16px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 14px;
+                color: #856404;
+                font-weight: 500;
+            }
+
+            .confirm-modal-fee {
+                color: #dc2626;
+                font-weight: 700;
+                font-size: 18px;
+            }
+
+            .confirm-modal-buttons {
+                display: flex;
+                gap: 12px;
+                margin-top: 24px;
+            }
+
+            .confirm-modal-btn {
+                flex: 1;
+                padding: 12px 24px;
+                border: none;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .confirm-btn-cancel {
+                background: #dc2626;
+                color: white;
+            }
+
+            .confirm-btn-cancel:hover {
+                background: #b91c1c;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+            }
+
+            .confirm-btn-back {
+                background: #f3f4f6;
+                color: #374151;
+            }
+
+            .confirm-btn-back:hover {
+                background: #e5e7eb;
+            }
         </style>
     </head>
     <body>
@@ -496,7 +757,7 @@
 
                                         <c:if test="${booking.status == 'Active'}">
                                             <div class="booking-actions">
-                                                <button class="action-btn btn-cancel" onclick="cancelBooking('${booking.bookingId}')">
+                                                <button class="action-btn btn-cancel" onclick="cancelBooking('${booking.bookingId}', ${booking.bookingFee})">
                                                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                                     <line x1="18" y1="6" x2="6" y2="18"/>
                                                     <line x1="6" y1="6" x2="18" y2="18"/>
@@ -525,36 +786,224 @@
                 </div>
             </div>
         </div>
+        <!-- Toast Container -->
+        <div id="toastContainer"></div>
 
+        <!-- Confirmation Modal -->
+        <div id="confirmModal" class="confirm-modal">
+            <div class="confirm-modal-content">
+                <div class="confirm-modal-header">
+                    <div class="confirm-modal-icon">⚠️</div>
+                    <h3 class="confirm-modal-title">Cancel Booking?</h3>
+                </div>
+                <div class="confirm-modal-body">
+                    <p>Are you sure you want to cancel this booking?</p>
+                    <div class="confirm-modal-warning">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        <span>Your booking fee of <span class="confirm-modal-fee" id="modalBookingFee">0 VND</span> will be lost.</span>
+                    </div>
+                </div>
+                <div class="confirm-modal-buttons">
+                    <button class="confirm-modal-btn confirm-btn-back" onclick="closeConfirmModal()">
+                        Keep Booking
+                    </button>
+                    <button class="confirm-modal-btn confirm-btn-cancel" onclick="confirmCancellation()">
+                        Yes, Cancel Booking
+                    </button>
+                </div>
+            </div>
+        </div>
         <script>
-            function cancelBooking(bookingId) {
-                if (confirm('⚠️ Are you sure you want to cancel this booking?\n\nYour booking fee (15.000 VND) will be lost.')) {
-                    fetch('${pageContext.request.contextPath}/BookingController', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: 'action=cancel&bookingId=' + encodeURIComponent(bookingId)
-                    })
-                            .then(response => response.json())
-                            .then(data => {
+            let currentCancelBookingId = null;
+            let currentBookingFee = 0;
+
+            /**
+             * ✅ Show confirmation modal with dynamic booking fee
+             */
+            function cancelBooking(bookingId, bookingFee) {
+                currentCancelBookingId = bookingId;
+                currentBookingFee = parseFloat(bookingFee) || 15000;
+
+                console.log('[DEBUG] cancelBooking - bookingId:', bookingId, 'bookingFee:', currentBookingFee);
+
+                // Update modal with booking fee
+                const feeElement = document.getElementById('modalBookingFee');
+                feeElement.textContent = currentBookingFee.toLocaleString('vi-VN') + ' VND';
+
+                // Show modal
+                document.getElementById('confirmModal').classList.add('show');
+            }
+
+            /**
+             * ✅ Close confirmation modal
+             */
+            function closeConfirmModal() {
+                document.getElementById('confirmModal').classList.remove('show');
+            }
+
+            /**
+             * ✅ Confirm cancellation and send request
+             */
+            function confirmCancellation() {
+                const bookingIdToCancel = currentCancelBookingId;
+                const bookingFeeToShow = currentBookingFee;
+
+                if (!currentCancelBookingId) {
+                    console.error('[ERROR] No booking ID to cancel');
+                    showToast('Error', 'No booking selected', 'error');
+                    return;
+                }
+
+                // Close modal first
+                closeConfirmModal();
+
+                // ✅ BUILD REQUEST URL
+                const requestBody = 'action=cancel&bookingId=' + encodeURIComponent(currentCancelBookingId);
+                console.log('[DEBUG] Request body:', requestBody);
+
+                // Send cancel request
+                fetch('${pageContext.request.contextPath}/BookingController', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: requestBody
+                })
+                        .then(response => {
+                            return response.text();
+                        })
+                        .then(text => {
+                            console.log('[DEBUG] Raw response:', text);
+                            try {
+                                const data = JSON.parse(text);
+
                                 if (data.success) {
-                                    alert('✅ Booking cancelled successfully!');
+                                    // ✅ LƯU TOAST DATA VÀO SESSIONSTORAGE TRƯỚC KHI RELOAD
+                                    const toastData = {
+                                        title: 'Booking Cancelled',
+                                        message: 'Your booking has been cancelled successfully. Booking fee of ' +
+                                                bookingFeeToShow.toLocaleString('vi-VN') + ' VND has been deducted.',
+                                        type: 'success'
+                                    };
+                                    sessionStorage.setItem('pendingToast', JSON.stringify(toastData));
+                                    console.log('[DEBUG] Toast data saved to sessionStorage:', toastData);
+
+                                    // Reload page
                                     location.reload();
                                 } else {
-                                    alert('❌ Cancellation failed: ' + data.message);
+                                    showToast(
+                                            'Cancellation Failed',
+                                            data.message || 'An error occurred while cancelling your booking.',
+                                            'error'
+                                            );
                                 }
-                            })
-                            .catch(error => {
-                                console.error('Error:', error);
-                                alert('❌ An error occurred while cancelling your booking.');
-                            });
+                            } catch (e) {
+                                showToast('Error', 'Invalid response from server', 'error');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('[ERROR] Cancel booking failed:', error);
+                            showToast(
+                                    'Error',
+                                    'An error occurred while cancelling your booking. Please try again later.',
+                                    'error'
+                                    );
+                        });
+            }
+
+
+            /**
+             * ✅ Show toast notification
+             */
+            function showToast(title, message, type = 'success') {
+                const container = document.getElementById('toastContainer');
+                const toastId = 'toast-' + Date.now();
+
+                const toast = document.createElement('div');
+                toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
+                toast.id = toastId;
+                toast.style.position = 'relative';
+
+                const iconSvg = type === 'success'
+                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+
+                toast.innerHTML =
+                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                        iconSvg +
+                        '</div>' +
+                        '<div class="toast-content">' +
+                        '<p class="toast-title">' + title + '</p>' +
+                        (message ? '<p class="toast-message">' + message + '</p>' : '') +
+                        '</div>' +
+                        '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                        '</svg>' +
+                        '</button>' +
+                        '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
+
+                container.appendChild(toast);
+
+                // Auto hide after 8 seconds
+                setTimeout(function () {
+                    hideToast(toastId);
+                }, 8000);
+            }
+
+            /**
+             * ✅ Hide toast notification
+             */
+            function hideToast(toastId) {
+                const toast = document.getElementById(toastId);
+                if (toast) {
+                    toast.classList.add('toast-hiding');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
                 }
             }
 
-            // Auto-refresh every 30 seconds to check for expired bookings
+            /**
+             * ✅ Check for pending toast on page load
+             */
+            document.addEventListener('DOMContentLoaded', function () {
+                // Check if there's a pending toast from previous action
+                const pendingToastData = sessionStorage.getItem('pendingToast');
+
+                if (pendingToastData) {
+                    console.log('[DEBUG] Found pending toast data:', pendingToastData);
+
+                    try {
+                        const toastData = JSON.parse(pendingToastData);
+
+                        // Wait a bit for page to fully render before showing toast
+                        setTimeout(function () {
+                            showToast(toastData.title, toastData.message, toastData.type);
+                            console.log('[DEBUG] Pending toast displayed');
+                        }, 300);
+
+                        // Clear the pending toast data
+                        sessionStorage.removeItem('pendingToast');
+                        console.log('[DEBUG] Pending toast data cleared from sessionStorage');
+                    } catch (e) {
+                        console.error('[ERROR] Failed to parse pending toast data:', e);
+                        sessionStorage.removeItem('pendingToast');
+                    }
+                }
+            });
+
+// Auto-refresh every 30 seconds to check for expired bookings
+// ✅ BUT: Don't reload if there's a pending toast
             setInterval(() => {
-                location.reload();
+                const hasPendingToast = sessionStorage.getItem('pendingToast');
+                if (!hasPendingToast) {
+                    location.reload();
+                } else {
+                    console.log('[DEBUG] Skipping auto-reload due to pending toast');
+                }
             }, 30000);
         </script>
     </body>
