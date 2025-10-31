@@ -720,6 +720,26 @@
                 text-align: center;
             }
 
+            .payment-badge.subscription-payment {
+                background: linear-gradient(135deg, #f3e8ff, #c4b5fd); /* Purple pastel gradient */
+                color: #5b21b6; /* Darker purple for text */
+                font-weight: 600;
+                padding: 6px 12px;
+                border-radius: 20px;
+                display: inline-block;
+                text-align: center;
+            }
+
+            .payment-badge.booking {
+                background: linear-gradient(135deg, #FFDAD6, #FFB7B2); /* Cam pastel nhạt đến đậm */
+                color: #B23A2E; /* Cam đậm cho chữ */
+                font-weight: 600;
+                padding: 6px 12px;
+                border-radius: 20px;
+                display: inline-block;
+                text-align: center;
+            }
+
             /* Session content animation */
             .session-row {
                 display: none;
@@ -1079,6 +1099,8 @@
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('subscription-payment')">Subsription Payment</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('wallet-topup')">Wallet Topup</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('cash-topup')">Cash Topup</button>
+                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('booking')">Booking</button>
+
                                 </div>
                             </div>
 
@@ -1168,11 +1190,13 @@
                                                               <c:if test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>charge-payment</c:if>
                                                               <c:if test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
                                                               <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
+                                                              <c:if test='${t.transactionType == "Booking"}'>booking</c:if>
                                                               <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>">
                                                             <c:choose>
                                                                 <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
                                                                 <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
                                                                 <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                                <c:when test='${t.transactionType == "Booking"}'>Booking</c:when>
                                                                 <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash Topup</c:when>
                                                                 <c:otherwise>${t.transactionType}</c:otherwise>
                                                             </c:choose>
@@ -1481,6 +1505,8 @@
                             ? 'subscription-payment'
                             : row.querySelector('.payment-badge').classList.contains('wallet-topup')
                             ? 'wallet-topup'
+                            : row.querySelector('.payment-badge').classList.contains('booking')
+                            ? 'booking'
                             : 'all';
 
                     // Kiểm tra điều kiện lọc

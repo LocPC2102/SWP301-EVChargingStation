@@ -104,18 +104,18 @@ public class BookingDAO {
                     throw new Exception("Không thể trừ phí booking từ ví");
                 }
             }
-            
-            String insertTransactionSql = 
-                "INSERT INTO Transactions (UserId, TransactionType, Amount, " +
-                "WalletBalanceBefore, WalletBalanceAfter, Status) " +
-                "VALUES (?, 'Booking', ?, ?, ?, 'Completed')";
-                            try ( PreparedStatement stmt = conn.prepareStatement(insertTransactionSql)) {
-            stmt.setString(1, userId);
-            stmt.setDouble(2, BOOKING_FEE);
-            stmt.setDouble(3, currentBalance);
-            stmt.setDouble(4, currentBalance - BOOKING_FEE);
-            stmt.executeUpdate();
-                            }
+
+            String insertTransactionSql
+                    = "INSERT INTO Transactions (UserId, TransactionType, Amount, "
+                    + "WalletBalanceBefore, WalletBalanceAfter, Status) "
+                    + "VALUES (?, 'Booking', ?, ?, ?, 'Completed')";
+            try ( PreparedStatement stmt = conn.prepareStatement(insertTransactionSql)) {
+                stmt.setString(1, userId);
+                stmt.setDouble(2, BOOKING_FEE);
+                stmt.setDouble(3, currentBalance);
+                stmt.setDouble(4, currentBalance - BOOKING_FEE);
+                stmt.executeUpdate();
+            }
             // Create booking
             try ( PreparedStatement bookingPs = conn.prepareStatement(insertBookingSql)) {
                 bookingPs.setString(1, userId);
@@ -248,7 +248,7 @@ public class BookingDAO {
         List<BookingDTO> bookings = new ArrayList<>();
 
         String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, b.Status, b.CreatedAt, "
-                + "s.StationName, p.PoleName, c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH "
+                + "s.StationName, p.PoleName, c.Position, c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH "
                 + "FROM Bookings b "
                 + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
                 + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
@@ -272,6 +272,7 @@ public class BookingDAO {
                 booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
                 booking.setStationName(rs.getString("StationName"));
                 booking.setPoleName(rs.getString("PoleName"));
+                booking.setPosition(rs.getString("Position"));
                 booking.setConnectorType(rs.getString("ChargingType"));
                 booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
                 booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));

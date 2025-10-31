@@ -315,7 +315,7 @@ public class VNPayController extends HttpServlet {
                 }
             } else {
                 String errorMessage = getErrorMessage(vnp_ResponseCode);
-                session.setAttribute("error", "Giao dịch không thành công. " + errorMessage);
+//                session.setAttribute("error", "Giao dịch không thành công. " + errorMessage);
                 System.out.println("[ERROR] Transaction failed: " + vnp_ResponseCode);
             }
         } else {
