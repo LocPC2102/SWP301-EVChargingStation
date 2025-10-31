@@ -432,7 +432,8 @@
                                             <div class="detail-item">
                                                 <span class="detail-label">
                                                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                                    <circle cx="12" cy="12" r="10"/>
+                                                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
                                                     </svg>
                                                     Position
                                                 </span>
