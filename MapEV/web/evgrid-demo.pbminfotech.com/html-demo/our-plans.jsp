@@ -33,12 +33,12 @@
       
         <style>
             /* ========================================================================= */
-            /* === CSS MỚI: CHỦ ĐỀ XANH LÁ & TRẮNG CHO MODAL THANH TOÁN === */
+                /* === NEW CSS: GREEN & WHITE THEME FOR PAYMENT MODAL === */
             /* ========================================================================= */
 
-            /* 1. Đồng bộ Font chữ cho toàn bộ Modal */
+                /* 1. Synchronize Font for entire Modal */
             .payment-modal-content {
-                /* Áp dụng font body chung của trang (từ base.css) */
+                    /* Apply common body font from base.css */
                 font-family: "Raleway", sans-serif !important; 
             }
             .payment-modal-content h3, 
@@ -59,9 +59,9 @@
                 color: #ef4444; /* changed to red */
             }
 
-            /* 2. Wallet Card (Thẻ Ví) - Trạng thái mặc định */
+            /* 2. Wallet Card - Default state */
             #walletCard {
-                /* Chuyển sang nền trắng/xanh lá */
+                /* Switch to white/green background */
                 background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important; /* Nền xanh lá rất nhạt */
                 border: 2px solid #a7f3d0 !important; /* Viền xanh lá nhạt */
                 border-radius: 12px;
@@ -71,32 +71,32 @@
                 overflow: hidden;
             }
             
-            /* 3. Wallet Balance (Số dư) */
+            /* 3. Wallet Balance */
             #walletBalanceDisplay {
-                /* Ghi đè inline style (màu xanh dương) sang xanh lá đậm */
+                /* Override inline blue color to dark green */
                 color: #047857 !important; 
                 font-size: 20px;
                 font-weight: 700;
                 margin: 10px 0;
             }
 
-            /* 4. Balance Status (Trạng thái "Sufficient") */
+            /* 4. Balance Status ("Sufficient") */
             #balanceStatus div {
-                background: #d1fae5 !important; /* Nền xanh lá nhạt */
+                background: #d1fae5 !important; /* Light green background */
                 padding: 8px 15px;
                 border-radius: 6px;
             }
             #balanceStatus div p {
                 margin: 0;
-                color: #065f46 !important; /* Chữ xanh lá đậm */
+                color: #065f46 !important; /* Dark green text */
                 font-weight: 600;
                 font-size: 14px;
                 font-family: "Inter", sans-serif !important;
             }
 
-            /* 5. Current Plan Card (Gói Hiện Tại) */
+            /* 5. Current Plan Card */
             #currentPlanSection > div {
-                /* Ghi đè inline style (màu vàng) sang xanh lá */
+                /* Override inline yellow style to green */
                 background: #f0fdf4 !important; /* Nền xanh lá rất nhạt */
                 border-left: 4px solid #10b981 !important; /* Viền xanh lá đậm hơn */
                 padding: 15px;
@@ -120,13 +120,26 @@
                 font-size: 18px;
             }
 
-            /* 6. Invoice Style Summary (Hóa Đơn) */
+            /* 6. Invoice Style Summary */
+            .invoice-table th, .invoice-table td {
+                padding: 6px 12px; /* Thu nhỏ padding */
+                font-size: 12px; /* Thu nhỏ font size */
+                line-height: 1.2; /* Thu nhỏ line height */
+            }
+            
+            /* Thêm style cho text align */
+            .invoice-table td.text-right {
+                text-align: right;
+                white-space: nowrap; /* Prevent amount from wrapping */
+            }
             .plan-summary-card {
                 background: #fff !important;
                 border: 2px solid #e5e7eb;
                 border-radius: 12px;
                 box-shadow: 0 2px 12px rgba(0,0,0,0.07);
                 padding: 0;
+                max-width: 100%; /* Đảm bảo không bị overflow */
+                overflow: hidden; /* Ẩn nội dung bị overflow */
                 margin: 18px 0;
                 min-width: 480px; /* Tăng kích thước tối thiểu */
                 font-family: "Inter", sans-serif;
@@ -134,18 +147,18 @@
             .invoice-header {
                 background: #f3f4f6;
                 border-bottom: 1px solid #e5e7eb;
-                padding: 18px 24px 12px 24px;
+                padding: 12px 16px; /* Giảm padding */
                 display: flex;
                 align-items: center;
-                gap: 10px;
+                gap: 8px; /* Giảm gap */
                 border-radius: 12px 12px 0 0;
             }
             .invoice-header i {
-                font-size: 22px;
+                font-size: 18px; /* Giảm font size */
                 color: #059669;
             }
             .invoice-header span {
-                font-size: 18px;
+                font-size: 16px; /* Giảm font size */
                 font-weight: 700;
                 color: #059669;
             }
@@ -157,14 +170,15 @@
             }
             .invoice-table th, .invoice-table td {
                 text-align: left;
-                padding: 12px 24px;
-                font-size: 15px;
+                padding: 8px 16px; /* Giảm padding */
+                font-size: 13px; /* Giảm font size */
                 color: #374151;
-                white-space: nowrap; /* Giữ text trên 1 dòng */
+                white-space: nowrap;
+                line-height: 1.3; /* Thu nhỏ line-height */
             }
             .invoice-table td:last-child {
-                min-width: 180px; /* Đảm bảo cột giá trị đủ rộng */
-                padding-right: 32px; /* Thêm padding bên phải */
+                min-width: 150px; /* Giảm min-width */
+                padding-right: 20px; /* Giảm padding */
             }
             .invoice-table th {
                 font-weight: 600;
@@ -184,10 +198,11 @@
             .invoice-footer {
                 background: #f9fafb;
                 border-top: 1px solid #e5e7eb;
-                padding: 14px 24px;
-                font-size: 13px;
+                padding: 10px 16px;
+                font-size: 12px;
                 color: #6b7280;
-                border-radius: 0 0 12px 12px;
+                border-radius: 0 0 16px 16px; /* Tăng border radius */
+                line-height: 1.3;
             }
 
             /* 7. Summary Highlights (Điểm nổi bật) */
@@ -1456,43 +1471,42 @@
                                        font-size: 13px; color: #92400e;">
                                         Expires on: <span id="currentPlanExpiry"></span>
                                     </p>
-                  
                                 </div>
                             </div>
 
                             <div class="plan-summary-card">
                                 <div class="invoice-header">
                                     <i class='bx bx-receipt'></i>
-                                    <span>Hóa Đơn</span>
+                                    <span>Invoice</span>
                                 </div>
                                 <table class="invoice-table">
                                     <tr>
-                                        <th>Mục</th>
-                                        <th>Chi Tiết</th>
+                                        <th>Item</th>
+                                        <th>Details</th>
                                     </tr>
                                     <tr>
-                                        <td>Gói Đăng Ký</td>
+                                        <td>Subscription Plan</td>
                                         <td id="newPlanName"></td>
                                     </tr>
                                     <tr>
-                                        <td>Phí Hàng Tháng</td>
+                                        <td>Monthly Fee</td>
                                         <td id="planFeeDisplay"></td>
                                     </tr>
                                     <tr>
-                                        <td>Số kWh Được Cấp</td>
+                                        <td>Free kWh Allocated</td>
                                         <td id="planKwhDisplay"></td>
                                     </tr>
                                     <tr id="discountRow" style="display: none;">
-                                        <td>Giảm Giá</td>
+                                        <td>Discount</td>
                                         <td id="planDiscountDisplay"></td>
                                     </tr>
                                     <tr class="invoice-total-row">
-                                        <td>Tổng Thanh Toán</td>
+                                        <td>Total Payment</td>
                                         <td id="planFeeDisplay"></td>
                                     </tr>
                                 </table>
                                 <div class="invoice-footer">
-                                    Vui lòng kiểm tra chi tiết gói và xác nhận thanh toán để kích hoạt đăng ký của bạn.
+                                    Please review your plan details and confirm payment to activate your subscription.
                                 </div>
                             </div>
 
@@ -1758,14 +1772,17 @@
                     event.preventDefault();
 
                     const modal = document.getElementById('subscriptionAlertModal');
-                    const 
-                            message = document.getElementById('alertMessage');
+                    const message = document.getElementById('alertMessage');
 
-                    message.innerHTML = 'You are currently using <strong>' + currentPlan + '</strong> plan.<br><br>' +
-                            'Please register for a new plan on <strong>' + endDate + '</strong> when your current plan expires.';
+                    message.innerHTML = `
+                        <div style="text-align: center;">
+                            <h3 style="color: #f59e0b; margin-bottom: 15px;">Active Subscription Notice</h3>
+                            <p style="margin-bottom: 15px;">You currently have an active subscription to the <strong>${currentPlan}</strong> plan.</p>
+                            <p>Your current plan will expire on <strong>${endDate}</strong>. You can upgrade to a new plan after this date.</p>
+                        </div>
+                    `;
 
-                    modal.style.display = 
-                            'block';
+                    modal.style.display = 'block';
                 }
 
                 function closeSubscriptionAlert() {

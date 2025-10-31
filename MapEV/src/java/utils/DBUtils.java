@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 
 public class DBUtils {
     public static Connection getConnection() throws Exception {
-    String url = "jdbc:sqlserver://localhost:1433;databaseName=EVPower_20;encrypt=true;trustServerCertificate=true;sendStringParametersAsUnicode=true";
+    String url = "jdbc:sqlserver://localhost:1433;databaseName=EVPower_19;encrypt=true;trustServerCertificate=true;sendStringParametersAsUnicode=true";
 
         String user = "sa";
         String password = "12345";
