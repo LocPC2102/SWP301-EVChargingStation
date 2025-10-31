@@ -23,8 +23,11 @@ public class StationDAO {
             String chargingSpeed, Double minPrice, Double maxPrice) throws Exception {
         List<StationDTO> stations = new ArrayList<>();
 
+        // ✅ THÊM BookingFee vào SELECT
         StringBuilder sql = new StringBuilder(
-                "SELECT DISTINCT s.StationId, s.StationName AS Name, s.Address, s.Latitude, s.Longitude, s.ServiceHours, s.Status "
+
+                "SELECT DISTINCT s.StationId, s.StationName AS Name, s.Address, s.Latitude, s.Longitude, "
+                + "s.ServiceHours, s.Status, s.BookingFee "
                 + "FROM ChargingStations s "
                 + "LEFT JOIN ChargingPoles p ON s.StationId = p.StationId "
                 + "LEFT JOIN Connectors c ON p.PoleId = c.PoleId "
@@ -100,6 +103,8 @@ public class StationDAO {
                 double longitude = rs.getDouble("Longitude");
                 String serviceHours = rs.getString("ServiceHours");
                 String stationStatus = rs.getString("Status"); // Station status
+                Double bookingfee = rs.getDouble("BookingFee");
+            
 
                 // Fetch connectors separately for accuracy after filtering stations
                 List<ConnectorDTO> connectors = connectorDao.getConnectorsByStation(stationId);
@@ -119,6 +124,8 @@ public class StationDAO {
                         stationId, name, address, latitude, longitude, serviceHours, connectors
                 );
                 station.setStatus(stationStatus); // Set the station's status
+                station.setBookingFee(bookingfee);
+                System.out.println("[DEBUG] StationDAO - Station: " + station.getName() + ", BookingFee: " + bookingfee);
                 station.setConnectorSummary(summary);
 
                 stations.add(station);

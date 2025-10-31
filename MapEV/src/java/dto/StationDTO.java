@@ -12,7 +12,7 @@ import utils.DBUtils;
 
 public class StationDTO {
 
-    private String stationId;  
+    private String stationId;
     private String name;
     private String address;
     private double latitude;
@@ -23,6 +23,7 @@ public class StationDTO {
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private List<ConnectorDTO> connectors;
+    private double bookingFee;
 
     public StationDTO() {
     }
@@ -34,8 +35,9 @@ public class StationDTO {
         this.address = address;
         this.latitude = latitude;
         this.longitude = longitude;
-        this.serviceHours = serviceHours;   
+        this.serviceHours = serviceHours;
         this.connectors = connectors;
+        this.bookingFee = 0; // Default
     }
 
     public String getStationId() {
@@ -122,11 +124,18 @@ public class StationDTO {
         return connectors;
     }
 
-    // getters & setters
-    public void setConnectors(List<ConnectorDTO> connectors) {    
+    public void setConnectors(List<ConnectorDTO> connectors) {
         this.connectors = connectors;
     }
-   
+    
+    public double getBookingFee() {
+        return bookingFee;
+    }
+
+    public void setBookingFee(double bookingFee) {
+        this.bookingFee = bookingFee;
+    }
+
     @Override
     public String toString() {
         return "StationDTO{"
@@ -135,7 +144,7 @@ public class StationDTO {
                 + ", address='" + address + '\''
                 + ", latitude=" + latitude
                 + ", longitude=" + longitude
-        + ", serviceHours='" + serviceHours + '\''
+                + ", serviceHours='" + serviceHours + '\''
                 + ", status='" + status + '\''
                 + ", connectorSummary='" + connectorSummary + '\''
                 + ", connectors=" + connectors

@@ -11,8 +11,6 @@ import java.util.UUID;
 
 public class ChargingSessionDAO {
 
-    public static final double BOOKING_FEE = 15000.0;
-
     // Statistics methods
     public double getTotalKWhByUser(String userId) throws SQLException, Exception {
         String sql = "SELECT SUM(EnergyDeliveredKWH) AS TotalKWh FROM ChargingSessions "
@@ -1446,7 +1444,7 @@ public class ChargingSessionDAO {
         List<BookingDTO> bookings = new ArrayList<>();
 
         String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, b.Status, b.CreatedAt, "
-                + "s.StationName, p.PoleName, c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH "
+                + "s.StationName, p.PoleName, c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH, s.BookingFee "
                 + "FROM Bookings b "
                 + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
                 + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
@@ -1475,7 +1473,7 @@ public class ChargingSessionDAO {
                 booking.setConnectorType(rs.getString("ChargingType"));
                 booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
                 booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
-                booking.setBookingFee(BOOKING_FEE);
+                booking.setBookingFee(rs.getDouble("BookingFee"));
 
                 bookings.add(booking);
             }

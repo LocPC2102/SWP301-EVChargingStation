@@ -529,7 +529,7 @@
                                     </div>
                                 </c:when>
                                 <c:otherwise>
-                                    <form action="${pageContext.request.contextPath}/CashTopupController" method="POST" 
+                                    <form action="${pageContext.request.contextPath}/CashTopupController" method="POST" id="topupForm"
                                           onsubmit="return confirm('Confirm top-up for ${sessionScope.foundUser.fullName}?');">
                                         <input type="hidden" name="action" value="processTopup">
                                         <input type="hidden" name="userId" value="${sessionScope.foundUser.userId}">
@@ -537,8 +537,8 @@
                                         <div class="form-grid">
                                             <div class="form-group">
                                                 <label class="form-label">Top-up Amount (VND) <span style="color: red;">*</span></label>
-                                                <input type="number" name="amount" class="form-input" 
-                                                       placeholder="Enter Amount" min="1000" step="1000" required>
+                                                <input type="text" name="amount" id="topupAmount" class="form-input" 
+                                                       placeholder="Enter Amount" min="10000" step="1000" required>
                                             </div>
 
                                             <div class="form-group">
