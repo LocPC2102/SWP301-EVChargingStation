@@ -1060,7 +1060,6 @@
     }
 
     // Validate form before submit
-    // Validate form before submit
     (function () {
         const form = document.getElementById('topupForm');
         if (!form)
