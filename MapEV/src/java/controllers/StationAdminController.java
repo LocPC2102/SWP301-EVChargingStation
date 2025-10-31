@@ -4,10 +4,12 @@ import com.google.gson.Gson;
 import dao.StationDAO;
 import dao.PoleDAO;
 import dao.ConnectorDAO;
+import dto.StationDTO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 
 @WebServlet("/StationAdminController")
@@ -25,6 +27,8 @@ public class StationAdminController extends HttpServlet {
 
         if ("getStationDetail".equals(action)) {
             handleGetStationDetail(request, response);
+        } else if ("getStationForEdit".equals(action)) {  // ✅ NEW
+            handleGetStationForEdit(request, response);
         }
     }
 
@@ -36,8 +40,8 @@ public class StationAdminController extends HttpServlet {
 
         if ("createStation".equals(action)) {
             handleCreateStation(request, response);
-        } else if ("updateStation".equals(action)) {
-            handleUpdateStation(request, response);
+        } else if ("updateStationFull".equals(action)) {
+            handleUpdateStationFull(request, response);
         } else if ("updateStationStatus".equals(action)) {
             handleUpdateStationStatus(request, response);
         } else if ("deleteStation".equals(action)) {
@@ -413,6 +417,116 @@ public class StationAdminController extends HttpServlet {
 
         } catch (Exception e) {
             System.out.println("[ERROR] handleCreateConnector: " + e.getMessage());
+            e.printStackTrace();
+            response.setContentType("application/json");
+            response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
+        }
+    }
+
+    private void handleGetStationForEdit(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String stationId = request.getParameter("stationId");
+
+        try {
+            StationDTO station = stationDAO.getStationByIdWithBookingFee(stationId);
+
+            if (station == null) {
+                response.setContentType("application/json");
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                response.getWriter().write("{\"error\":\"Station not found\"}");
+                return;
+            }
+
+            // Convert to JSON
+            Map<String, Object> data = new HashMap<>();
+            data.put("stationId", station.getStationId());
+            data.put("stationName", station.getName());
+            data.put("address", station.getAddress());
+            data.put("latitude", station.getLatitude());
+            data.put("longitude", station.getLongitude());
+            data.put("serviceHours", station.getServiceHours());
+            data.put("status", station.getStatus());
+            data.put("bookingFee", station.getBookingFee());
+
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+
+            Gson gson = new Gson();
+            response.getWriter().write(gson.toJson(data));
+
+            System.out.println("[INFO] Loaded station for edit: " + stationId);
+
+        } catch (Exception e) {
+            System.out.println("[ERROR] handleGetStationForEdit: " + e.getMessage());
+            e.printStackTrace();
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            response.getWriter().write("{\"error\":\"Failed to load station\"}");
+        }
+    }
+
+// ✅ NEW METHOD: Update station with full info including BookingFee
+    private void handleUpdateStationFull(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        try {
+            String stationId = request.getParameter("stationId");
+            String stationName = request.getParameter("stationName");
+            String address = request.getParameter("address");
+            String latitudeStr = request.getParameter("latitude");
+            String longitudeStr = request.getParameter("longitude");
+            String serviceHours = request.getParameter("serviceHours");
+            String status = request.getParameter("status");
+            String bookingFeeStr = request.getParameter("bookingFee");
+
+            // Validate
+            if (stationId == null || stationName == null || stationName.trim().isEmpty()
+                    || address == null || address.trim().isEmpty()
+                    || latitudeStr == null || longitudeStr == null
+                    || status == null || bookingFeeStr == null) {
+
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\":false,\"message\":\"All required fields must be filled\"}");
+                return;
+            }
+
+            double latitude = Double.parseDouble(latitudeStr);
+            double longitude = Double.parseDouble(longitudeStr);
+            double bookingFee = Double.parseDouble(bookingFeeStr);
+
+            // Validate ranges
+            if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\":false,\"message\":\"Invalid coordinates range\"}");
+                return;
+            }
+
+            if (bookingFee < 0) {
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\":false,\"message\":\"Booking fee cannot be negative\"}");
+                return;
+            }
+
+            // Update
+            boolean success = stationDAO.updateStationWithBookingFee(
+                    stationId, stationName, address, latitude, longitude,
+                    serviceHours, status, bookingFee
+            );
+
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+
+            if (success) {
+                response.getWriter().write("{\"success\":true,\"message\":\"Station updated successfully\"}");
+            } else {
+                response.getWriter().write("{\"success\":false,\"message\":\"Failed to update station\"}");
+            }
+
+        } catch (NumberFormatException e) {
+            response.setContentType("application/json");
+            response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
+        } catch (Exception e) {
+            System.out.println("[ERROR] handleUpdateStationFull: " + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");

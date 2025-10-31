@@ -966,6 +966,85 @@
         </form>
     </div>
 </div>
+
+<!-- Edit Station Modal -->
+<div id="editStationModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <form id="editStationForm">
+            <input type="hidden" id="editStationId" name="stationId">
+
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Station Information</h3>
+                <button type="button" class="modal-close" onclick="closeEditStationModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="editStationName">Station Name <span class="required">*</span></label>
+                    <input type="text" id="editStationName" name="stationName" required 
+                           placeholder="e.g., Gigamall Thủ Đức Charging Station">
+                </div>
+
+                <div class="form-group">
+                    <label for="editAddress">Address <span class="required">*</span></label>
+                    <textarea id="editAddress" name="address" required rows="3"
+                              placeholder="Enter full address..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editLatitude">Latitude <span class="required">*</span></label>
+                        <input type="number" id="editLatitude" name="latitude" required 
+                               step="0.00000001" min="-90" max="90"
+                               placeholder="e.g., 10.850769">
+                        <small>Decimal format (e.g., 10.850769)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editLongitude">Longitude <span class="required">*</span></label>
+                        <input type="number" id="editLongitude" name="longitude" required 
+                               step="0.00000001" min="-180" max="180"
+                               placeholder="e.g., 106.771922">
+                        <small>Decimal format (e.g., 106.771922)</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editServiceHours">Service Hours</label>
+                        <input type="text" id="editServiceHours" name="serviceHours" 
+                               placeholder="e.g., 7h-21h, 24/7, 24/24">
+                        <small>Operating hours of the station</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editBookingFee">Booking Fee (VND) <span class="required">*</span></label>
+                        <input type="number" id="editBookingFee" name="bookingFee" required 
+                               step="1000" min="0" placeholder="e.g., 15000">
+                        <small>Fee charged for making a booking</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editStatus">Status <span class="required">*</span></label>
+                    <select id="editStatus" name="status" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal btn-cancel" onclick="closeEditStationModal()">Cancel</button>
+                <button type="submit" class="btn-modal btn-submit">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 <script>
 // ✅ Open create modal
     function openCreateModal() {
@@ -1064,6 +1143,10 @@
                     infoHtml += '<div class="info-row"><span class="info-label">Address:</span><span class="info-value">' + data.address + '</span></div>';
                     infoHtml += '<div class="info-row"><span class="info-label">Coordinates:</span><span class="info-value">' + data.latitude + ', ' + data.longitude + '</span></div>';
                     infoHtml += '<div class="info-row"><span class="info-label">Service Hours:</span><span class="info-value">' + (data.serviceHours || 'N/A') + '</span></div>';
+                    if (data.bookingFee !== undefined) {
+                        infoHtml += '<div class="info-row"><span class="info-label">Booking Fee:</span><span class="info-value">' +
+                                data.bookingFee.toLocaleString('vi-VN') + ' VND</span></div>';
+                    }
 
                     // Status dropdown
                     infoHtml += '<div class="info-row">';
@@ -1488,6 +1571,127 @@
             closeDetailModal();
             closeAddPoleModal();
             closeAddConnectorModal();
+        }
+    });
+
+    function openEditStationModal(stationId) {
+        console.log('[DEBUG] Opening edit modal for station:', stationId);
+
+        // Show modal with loading state
+        document.getElementById('editStationModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+
+        // Disable form while loading
+        const form = document.getElementById('editStationForm');
+        form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = true);
+
+        // Fetch station data
+        fetch('${pageContext.request.contextPath}/StationAdminController?action=getStationForEdit&stationId=' + stationId)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch station data');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('[DEBUG] Station data loaded:', data);
+
+                    // Populate form
+                    document.getElementById('editStationId').value = data.stationId;
+                    document.getElementById('editStationName').value = data.stationName;
+                    document.getElementById('editAddress').value = data.address;
+                    document.getElementById('editLatitude').value = data.latitude;
+                    document.getElementById('editLongitude').value = data.longitude;
+                    document.getElementById('editServiceHours').value = data.serviceHours || '';
+                    document.getElementById('editBookingFee').value = data.bookingFee;
+                    document.getElementById('editStatus').value = data.status;
+
+                    // Re-enable form
+                    form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = false);
+                })
+                .catch(error => {
+                    console.error('[ERROR] Loading station for edit:', error);
+                    alert('❌ Failed to load station data: ' + error.message);
+                    closeEditStationModal();
+                });
+    }
+
+    function closeEditStationModal() {
+        document.getElementById('editStationModal').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+// Handle edit station form submission
+    document.getElementById('editStationForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        formData.append('action', 'updateStationFull');
+
+        // Disable submit button
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Station updated successfully!');
+                        closeEditStationModal();
+                        location.reload(); // Reload to see changes
+                    } else {
+                        alert('❌ Failed to update station: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error updating station: ' + error.message);
+                })
+                .finally(() => {
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                });
+    });
+
+// Update editStation function (thay thế placeholder cũ)
+    function editStation(stationId) {
+        openEditStationModal(stationId);
+    }
+
+// Close edit modal when clicking outside
+    window.onclick = function (event) {
+        const createModal = document.getElementById('createStationModal');
+        const detailModal = document.getElementById('stationDetailModal');
+        const poleModal = document.getElementById('addPoleModal');
+        const connectorModal = document.getElementById('addConnectorModal');
+        const editModal = document.getElementById('editStationModal'); // ✅ ADD
+
+        if (event.target === createModal)
+            closeCreateModal();
+        if (event.target === detailModal)
+            closeDetailModal();
+        if (event.target === poleModal)
+            closeAddPoleModal();
+        if (event.target === connectorModal)
+            closeAddConnectorModal();
+        if (event.target === editModal)
+            closeEditStationModal(); // ✅ ADD
+    }
+
+// Close with ESC
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeCreateModal();
+            closeDetailModal();
+            closeAddPoleModal();
+            closeAddConnectorModal();
+            closeEditStationModal(); // ✅ ADD
         }
     });
 </script>

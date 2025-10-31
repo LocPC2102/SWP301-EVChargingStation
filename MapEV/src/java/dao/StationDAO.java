@@ -25,7 +25,6 @@ public class StationDAO {
 
         // ✅ THÊM BookingFee vào SELECT
         StringBuilder sql = new StringBuilder(
-
                 "SELECT DISTINCT s.StationId, s.StationName AS Name, s.Address, s.Latitude, s.Longitude, "
                 + "s.ServiceHours, s.Status, s.BookingFee "
                 + "FROM ChargingStations s "
@@ -104,7 +103,6 @@ public class StationDAO {
                 String serviceHours = rs.getString("ServiceHours");
                 String stationStatus = rs.getString("Status"); // Station status
                 Double bookingfee = rs.getDouble("BookingFee");
-            
 
                 // Fetch connectors separately for accuracy after filtering stations
                 List<ConnectorDTO> connectors = connectorDao.getConnectorsByStation(stationId);
@@ -259,14 +257,11 @@ public class StationDAO {
         }
     }
 
-    /**
-     * Get station with all poles and connectors
-     */
     public Map<String, Object> getStationWithPolesAndConnectors(String stationId) throws SQLException {
         Map<String, Object> result = new HashMap<>();
 
-        // 1. Get station basic info
-        StationDTO station = getStationById(stationId);
+        // 1. Get station basic info with BookingFee
+        StationDTO station = getStationByIdWithBookingFee(stationId); // ✅ CHANGE
         if (station == null) {
             throw new SQLException("Station not found: " + stationId);
         }
@@ -278,6 +273,7 @@ public class StationDAO {
         result.put("longitude", station.getLongitude());
         result.put("serviceHours", station.getServiceHours());
         result.put("status", station.getStatus());
+        result.put("bookingFee", station.getBookingFee()); // ✅ ADD
 
         // 2. Get poles and connectors
         List<Map<String, Object>> poles = getPolesWithConnectors(stationId);
@@ -479,6 +475,72 @@ public class StationDAO {
 
         } catch (Exception e) {
             System.out.println("[DAO ERROR] updateStationStatus: " + e.getMessage());
+            e.printStackTrace();
+            throw new SQLException(e);
+        }
+    }
+
+    public boolean updateStationWithBookingFee(String stationId, String stationName, String address,
+            double latitude, double longitude, String serviceHours,
+            String status, double bookingFee) throws SQLException {
+
+        String sql = "UPDATE ChargingStations SET "
+                + "StationName = ?, Address = ?, Latitude = ?, Longitude = ?, "
+                + "ServiceHours = ?, Status = ?, BookingFee = ?, UpdatedAt = CURRENT_TIMESTAMP "
+                + "WHERE StationId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, stationName);
+            ps.setString(2, address);
+            ps.setDouble(3, latitude);
+            ps.setDouble(4, longitude);
+            ps.setString(5, serviceHours);
+            ps.setString(6, status);
+            ps.setDouble(7, bookingFee);
+            ps.setString(8, stationId);
+
+            int rows = ps.executeUpdate();
+            System.out.println("[DAO] Updated station with BookingFee: " + stationId + ", rows affected: " + rows);
+
+            return rows > 0;
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] updateStationWithBookingFee: " + e.getMessage());
+            e.printStackTrace();
+            throw new SQLException(e);
+        }
+    }
+
+    public StationDTO getStationByIdWithBookingFee(String stationId) throws SQLException {
+        String sql = "SELECT StationId, StationName, Address, Latitude, Longitude, ServiceHours, Status, BookingFee, CreatedAt, UpdatedAt "
+                + "FROM ChargingStations WHERE StationId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, stationId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                StationDTO station = new StationDTO();
+                station.setStationId(rs.getString("StationId"));
+                station.setName(rs.getString("StationName"));
+                station.setAddress(rs.getString("Address"));
+                station.setLatitude(rs.getDouble("Latitude"));
+                station.setLongitude(rs.getDouble("Longitude"));
+                station.setServiceHours(rs.getString("ServiceHours"));
+                station.setStatus(rs.getString("Status"));
+                station.setBookingFee(rs.getDouble("BookingFee"));
+                station.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                station.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+
+                return station;
+            }
+
+            return null;
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] getStationByIdWithBookingFee: " + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
