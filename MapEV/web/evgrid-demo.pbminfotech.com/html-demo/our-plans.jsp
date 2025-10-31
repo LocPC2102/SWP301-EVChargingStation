@@ -33,12 +33,12 @@
       
         <style>
             /* ========================================================================= */
-                /* === NEW CSS: GREEN & WHITE THEME FOR PAYMENT MODAL === */
+            /* === CSS MỚI: CHỦ ĐỀ XANH LÁ & TRẮNG CHO MODAL THANH TOÁN === */
             /* ========================================================================= */
 
-                /* 1. Synchronize Font for entire Modal */
+            /* 1. Đồng bộ Font chữ cho toàn bộ Modal */
             .payment-modal-content {
-                    /* Apply common body font from base.css */
+                /* Áp dụng font body chung của trang (từ base.css) */
                 font-family: "Raleway", sans-serif !important; 
             }
             .payment-modal-content h3, 
@@ -59,49 +59,50 @@
                 color: #ef4444; /* changed to red */
             }
 
-            /* 2. Wallet Card - Default state */
+            /* 2. Wallet Card (Thẻ Ví) - Trạng thái mặc định */
             #walletCard {
-                /* Switch to white/green background */
+                /* Chuyển sang nền trắng/xanh lá */
                 background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important; /* Nền xanh lá rất nhạt */
                 border: 2px solid #a7f3d0 !important; /* Viền xanh lá nhạt */
                 border-radius: 12px;
                 padding: 20px;
-                margin-bottom: 25px;
+                margin: -10px 0 20px 0; /* Margin âm phía trên để kéo lên */
                 position: relative;
                 overflow: hidden;
             }
             
-            /* 3. Wallet Balance */
+            /* 3. Wallet Balance (Số dư) */
             #walletBalanceDisplay {
-                /* Override inline blue color to dark green */
+                /* Ghi đè inline style (màu xanh dương) sang xanh lá đậm */
                 color: #047857 !important; 
                 font-size: 20px;
                 font-weight: 700;
                 margin: 10px 0;
             }
 
-            /* 4. Balance Status ("Sufficient") */
+            /* 4. Balance Status (Trạng thái "Sufficient") */
             #balanceStatus div {
-                background: #d1fae5 !important; /* Light green background */
+                background: #d1fae5 !important; /* Nền xanh lá nhạt */
                 padding: 8px 15px;
                 border-radius: 6px;
             }
             #balanceStatus div p {
                 margin: 0;
-                color: #065f46 !important; /* Dark green text */
+                color: #065f46 !important; /* Chữ xanh lá đậm */
                 font-weight: 600;
                 font-size: 14px;
                 font-family: "Inter", sans-serif !important;
             }
 
-            /* 5. Current Plan Card */
+            /* 5. Current Plan Card (Gói Hiện Tại) */
             #currentPlanSection > div {
-                /* Override inline yellow style to green */
+                /* Ghi đè inline style (màu vàng) sang xanh lá */
                 background: #f0fdf4 !important; /* Nền xanh lá rất nhạt */
                 border-left: 4px solid #10b981 !important; /* Viền xanh lá đậm hơn */
                 padding: 15px;
                 border-radius: 8px;
-                margin-bottom: 20px;
+                margin-top: -5px; /* Margin âm để kéo lên gần hơn với wallet card */
+                margin-bottom: 15px;
             }
             #currentPlanSection h4 {
                 color: #065f46 !important; /* Chữ xanh lá đậm */
@@ -120,45 +121,32 @@
                 font-size: 18px;
             }
 
-            /* 6. Invoice Style Summary */
-            .invoice-table th, .invoice-table td {
-                padding: 6px 12px; /* Thu nhỏ padding */
-                font-size: 12px; /* Thu nhỏ font size */
-                line-height: 1.2; /* Thu nhỏ line height */
-            }
-            
-            /* Thêm style cho text align */
-            .invoice-table td.text-right {
-                text-align: right;
-                white-space: nowrap; /* Prevent amount from wrapping */
-            }
+            /* 6. Invoice Style Summary (Hóa Đơn) */
             .plan-summary-card {
                 background: #fff !important;
                 border: 2px solid #e5e7eb;
                 border-radius: 12px;
                 box-shadow: 0 2px 12px rgba(0,0,0,0.07);
                 padding: 0;
-                max-width: 100%; /* Đảm bảo không bị overflow */
-                overflow: hidden; /* Ẩn nội dung bị overflow */
-                margin: 18px 0;
+                margin: 15px 0;
                 min-width: 480px; /* Tăng kích thước tối thiểu */
                 font-family: "Inter", sans-serif;
             }
             .invoice-header {
                 background: #f3f4f6;
                 border-bottom: 1px solid #e5e7eb;
-                padding: 12px 16px; /* Giảm padding */
+                padding: 15px 24px; /* Giảm padding để thu gọn header */
                 display: flex;
                 align-items: center;
-                gap: 8px; /* Giảm gap */
+                gap: 10px;
                 border-radius: 12px 12px 0 0;
             }
             .invoice-header i {
-                font-size: 18px; /* Giảm font size */
+                font-size: 22px;
                 color: #059669;
             }
             .invoice-header span {
-                font-size: 16px; /* Giảm font size */
+                font-size: 18px;
                 font-weight: 700;
                 color: #059669;
             }
@@ -170,16 +158,40 @@
             }
             .invoice-table th, .invoice-table td {
                 text-align: left;
-                padding: 8px 16px; /* Giảm padding */
+                padding: 6px 16px; /* Giảm padding của cells */
                 font-size: 13px; /* Giảm font size */
                 color: #374151;
                 white-space: nowrap;
                 line-height: 1.3; /* Thu nhỏ line-height */
             }
-            .invoice-table td:last-child {
-                min-width: 150px; /* Giảm min-width */
-                padding-right: 20px; /* Giảm padding */
+            /* Điều chỉnh căn chỉnh cho tất cả các cell trong bảng */
+            .invoice-table td {
+                text-align: left;
+                padding: 6px 16px;
+                font-size: 13px;
+                color: #374151;
+                white-space: nowrap;
+                line-height: 1.3;
             }
+
+            /* Điều chỉnh cụ thể cho cột Details */
+            .invoice-table td:last-child {
+                min-width: 150px;
+                padding-right: 20px;
+                text-align: left; /* Đảm bảo text align left */
+            }
+
+            /* Điều chỉnh cho hàng discount */
+            #discountRow td {
+                display: table-cell; /* Đảm bảo hiển thị dạng table cell */
+            }
+
+            /* Xóa bỏ bất kỳ style float hoặc flex nào có thể ảnh hưởng */
+            #planDiscountDisplay {
+                float: none;
+                display: inline;
+            }
+
             .invoice-table th {
                 font-weight: 600;
                 color: #6b7280;
@@ -198,11 +210,10 @@
             .invoice-footer {
                 background: #f9fafb;
                 border-top: 1px solid #e5e7eb;
-                padding: 10px 16px;
-                font-size: 12px;
+                padding: 14px 24px;
+                font-size: 13px;
                 color: #6b7280;
-                border-radius: 0 0 16px 16px; /* Tăng border radius */
-                line-height: 1.3;
+                border-radius: 0 0 12px 12px;
             }
 
             /* 7. Summary Highlights (Điểm nổi bật) */
@@ -220,7 +231,7 @@
                 border-left: 4px solid #10b981 !important;
                 padding: 15px;
                 border-radius: 8px;
-                margin-top: 20px;
+                margin-top: 15px;
             }
             #paymentNote p {
                 color: #065f46 !important;
@@ -261,7 +272,7 @@
                 background: #fef2f2 !important;
                 padding: 15px;
                 border-radius: 8px;
-                margin-top: 20px;
+                margin-top: 12px; /* Giảm margin */
             }
             .insufficient-notice p {
                 color: #991b1b !important;
@@ -380,11 +391,11 @@
                 font-size: 32px;
                 font-weight: bold;
                 color: #aaa; /* Đổi màu nút X thành màu xám cho dễ thấy trên nền trắng */
-                cursor: pointer;
-                transition: color 0.2s;
-                z-index: 100; 
-            }
-             .payment-close:hover {
+                    top: 50%;
+                    transform: translate(-50%, -50%); /* perfectly center modal */
+                    max-height: calc(100vh - 120px); /* equal gap above and below for breathing room */
+                    padding-top: 32px; /* more top padding for distance from url bar */
+                    padding-bottom: 32px; /* more bottom padding for distance from taskbar */
                 color: #000;
             }
 
@@ -495,10 +506,10 @@
                 color: #495057;
                 text-decoration: none;
                 transition: all 0.2s ease;
-                font-size: 14px;
-            }
-            .pbmit-dropdown-item:hover {
-                background: #f8f9fa;
+                    padding: 20px 24px 24px 24px; /* more bottom padding for info */
+                    font-size: 13px;
+                    color: #6b7280;
+                    border-radius: 0 0 20px 20px; /* more pronounced bottom corners */
                 color: #2c3e50;
             }
             .pbmit-dropdown-item i {
@@ -548,30 +559,28 @@
                 position: fixed;
                 left: 50%;
                 top: 50%;
+                /* ✅ THAY ĐỔI 1: Căn giữa tuyệt đối theo chiều dọc */
                 transform: translate(-50%, -50%);
                 margin: 0;
-                /* ensure a comfortable side gap so modal never touches browser chrome */
-                width: calc(100% - 80px); /* 40px on each side */
-                max-width: 580px; /* Tăng kích thước tối đa */
-                min-width: 520px; /* Thêm kích thước tối thiểu */
-                /* leave a clearer frame above/below so it doesn't sit flush to url bar / taskbar */
-                /* slightly reduce the top/bottom gap so the bottom border sits a bit lower */
-                /* make the modal a little taller to visually balance with the top */
-                max-height: calc(100vh - 60px); /* smaller gap -> taller modal */
+                width: calc(100% - 80px);
+                max-width: 580px;
+                min-width: 520px;
+                /* ✅ THAY ĐỔI 2: Đảm bảo khoảng cách trên/dưới bằng nhau (40px) */
+                max-height: calc(100vh - 60px);
                 border-radius: 12px;
                 box-shadow: 0 12px 48px rgba(0,0,0,0.22);
                 animation: slideDown 0.28s ease-out;
-                overflow: hidden; /* keep no visible scrollbars on the modal container */
+                overflow: hidden;
                 box-sizing: border-box;
-                /* subtle internal padding so top/bottom frame is visually clearer */
-                padding-top: 12px; /* slightly more top padding to balance */
-                padding-bottom: 16px; /* slightly more bottom padding for balance */
+                /* ✅ THAY ĐỔI 3: Tăng padding trên/dưới cho "khung" modal */
+                padding-top: 24px;
+                padding-bottom: 24px;
             }
 
             /* Modal body styling: make content compact so it fits without internal scrollbar */
             .payment-body {
                 /* make the inner content feel a bit taller and less cramped */
-                padding: 24px 20px; /* increased inner vertical padding for a taller visual content area */
+                padding: 24px 20px 24px 20px; /* increased inner vertical padding for a taller visual content area */
                 box-sizing: border-box;
                 /* remove internal cap and keep overflow hidden so no internal scrollbar appears
                    the outer .payment-modal-content controls overall height */
@@ -631,7 +640,46 @@
                 display: flex;
                 gap: 15px;
                 justify-content: center;
-                margin-top: 30px;
+                margin-top: 20px;
+                margin-top: 20px; /* Giảm margin-top */
+            }
+
+            /* Điều chỉnh padding của modal content */
+            .payment-modal-content {
+                padding: 20px 24px 32px 24px; /* Giảm padding-top để nội dung lên cao hơn */
+            }
+
+            /* Điều chỉnh vị trí các phần tử bên trong */
+            #walletCard {
+                margin: -10px 0 20px 0; /* Margin âm phía trên để kéo lên */
+            }
+
+            #currentPlanSection {
+                margin-top: -5px; /* Margin âm để kéo lên gần hơn với wallet card */
+            }
+
+            .plan-summary-card {
+                margin: 15px 0; /* Giữ nguyên margin để tạo khoảng cách với các phần khác */
+            }
+
+            /* Điều chỉnh khoảng cách giữa các phần tử trong invoice */
+            .invoice-header {
+                padding: 15px 24px; /* Giảm padding để thu gọn header */
+            }
+
+            .invoice-table th, 
+            .invoice-table td {
+                padding: 6px 16px; /* Giảm padding của cells */
+            }
+
+            /* Điều chỉnh footer */
+            .payment-footer {
+                margin-top: 20px; /* Giảm margin-top */
+            }
+
+            /* Điều chỉnh notice */
+            .insufficient-notice {
+                margin-top: 12px; /* Giảm margin */
             }
         </style>
     </head>
@@ -1471,6 +1519,7 @@
                                        font-size: 13px; color: #92400e;">
                                         Expires on: <span id="currentPlanExpiry"></span>
                                     </p>
+                  
                                 </div>
                             </div>
 
@@ -1493,29 +1542,27 @@
                                         <td id="planFeeDisplay"></td>
                                     </tr>
                                     <tr>
-                                        <td>Free kWh Allocated</td>
+                                        <td>Free kWh Included</td>
                                         <td id="planKwhDisplay"></td>
                                     </tr>
-                                    <tr id="discountRow" style="display: none;">
+                                    <tr id="discountRow">
                                         <td>Discount</td>
                                         <td id="planDiscountDisplay"></td>
                                     </tr>
                                     <tr class="invoice-total-row">
                                         <td>Total Payment</td>
-                                        <td id="planFeeDisplay"></td>
+                                        <td id="totalPaymentDisplay"></td> <!-- Changed ID -->
                                     </tr>
                                 </table>
                                 <div class="invoice-footer">
-                                    Please review your plan details and confirm payment to activate your subscription.
+                                    Please review plan details and confirm payment to activate your subscription.
                                 </div>
                             </div>
 
                            
                                 <div id="insufficientNotice" class="insufficient-notice" style="display: none;">
-                                    <p style="margin: 0;
-                                       color: #991b1b; font-weight: 600;">
-                                        <i class="pbmit-base-icon-close" style="color: #ef4444;
-                                           margin-right: 8px;"></i>
+                                    <p>
+                                        <i class="pbmit-base-icon-close"></i>
                                         Insufficient wallet balance. Please top up your wallet to continue.
                                     </p>
               
@@ -1523,10 +1570,8 @@
 
                                 <div id="paymentNote" class="payment-note">
              
-                                    <p style="margin: 0;
-                                       color: #92400e; font-size: 14px;">
-                                        <i class="pbmit-base-icon-info" style="color: #f59e0b;
-                                           margin-right: 8px;"></i>
+                                    <p>
+                                        <i class="pbmit-base-icon-info"></i>
                                         <strong>Note:</strong> The payment will be deducted from your wallet immediately upon confirmation.
                                     </p>
             
@@ -1772,17 +1817,14 @@
                     event.preventDefault();
 
                     const modal = document.getElementById('subscriptionAlertModal');
-                    const message = document.getElementById('alertMessage');
+                    const 
+                            message = document.getElementById('alertMessage');
 
-                    message.innerHTML = `
-                        <div style="text-align: center;">
-                            <h3 style="color: #f59e0b; margin-bottom: 15px;">Active Subscription Notice</h3>
-                            <p style="margin-bottom: 15px;">You currently have an active subscription to the <strong>${currentPlan}</strong> plan.</p>
-                            <p>Your current plan will expire on <strong>${endDate}</strong>. You can upgrade to a new plan after this date.</p>
-                        </div>
-                    `;
+                    message.innerHTML = 'You are currently using <strong>' + currentPlan + '</strong> plan.<br><br>' +
+                            'Please register for a new plan on <strong>' + endDate + '</strong> when your current plan expires.';
 
-                    modal.style.display = 'block';
+                    modal.style.display = 
+                            'block';
                 }
 
                 function closeSubscriptionAlert() {
@@ -1848,12 +1890,15 @@
                     // Set plan details
                     document.getElementById('selectedPlanId').value = planId;
                     document.getElementById('newPlanName').textContent = planName;
-                    document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' VND';
+                    // Use Vietnamese locale so thousands separator is '.' (dot)
+                    document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('vi-VN', {minimumFractionDigits: 0}) + ' VND';
                     document.getElementById('planKwhDisplay').textContent = planKwh.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' kWh';
+                    document.getElementById('totalPaymentDisplay').textContent = planFee.toLocaleString('vi-VN', {minimumFractionDigits: 0}) + ' VND'; // Added this line
+
                     // Show discount if > 0
                     const discountRow = document.getElementById('discountRow');
                     if (planDiscount > 0) {
-                        discountRow.style.display = 'flex';
+                        discountRow.style.display = 'table-row'; // Changed to table-row
                         document.getElementById('planDiscountDisplay').textContent = planDiscount + '%';
                     } else {
                         discountRow.style.display = 'none';
@@ -1871,15 +1916,13 @@
                     // Check if user has enough balance
                     const hasEnoughBalance = userWalletBalance >= planFee;
                     if (hasEnoughBalance) {
-                        walletCard.classList.remove('wallet-insufficient');
-                        balanceStatus.innerHTML = '<div style="background: #d1fae5; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #065f46; font-weight: 600; font-size: 14px;">✓ Sufficient Balance</p></div>';
+                        balanceStatus.innerHTML = '<div><p>✓ Sufficient Balance</p></div>';
                         confirmBtn.disabled = false;
                         confirmBtn.style.opacity = '1';
                         insufficientNotice.style.display = 'none';
                         paymentNote.style.display = 'block';
                     } else {
-                        walletCard.classList.add('wallet-insufficient');
-                        balanceStatus.innerHTML = '<div style="background: #fecaca; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #ef4444; font-weight: 600; font-size: 14px;"><i class="bxd bx-alert-triangle" style="color:#ef4444; font-size:18px; margin-right:8px;"></i> Insufficient</p></div>';
+                        balanceStatus.innerHTML = '<div><p><i class="bxd bx-alert-triangle"></i> Insufficient</p></div>';
                         confirmBtn.disabled = true;
                         confirmBtn.style.opacity = '0.5';
                         insufficientNotice.style.display = 'block';
