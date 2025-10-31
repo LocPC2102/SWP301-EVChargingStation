@@ -11,13 +11,6 @@ public class BookingDAO {
 
     public static final double BOOKING_FEE = 15000.0;
 
-    /**
-<<<<<<< HEAD
-     * ✅ UPDATED: Kiểm tra user có booking ACTIVE không (đơn giản hơn)
-=======
-     * âœ… UPDATED: Kiá»ƒm tra user cÃ³ booking ACTIVE khÃ´ng (Ä‘Æ¡n giáº£n hÆ¡n)
->>>>>>> origin/main
-     */
     public boolean hasActiveBooking(String userId) throws Exception {
         String sql = "SELECT COUNT(*) as count FROM Bookings "
                 + "WHERE UserId = ? "
@@ -42,7 +35,7 @@ public class BookingDAO {
      */
     public boolean createBooking(String userId, String connectorId, Date startTime, Date endTime) throws Exception {
 
-        // ✅ KIỂM TRA 1: Giới hạn booking trong ngày
+        // KIỂM TRA 1: Giới hạn booking trong ngày
         if (!canUserBookToday(userId)) {
             int limit = getUserDailyBookingLimit(userId);
             int used = getTodayBookingCount(userId);
@@ -89,6 +82,17 @@ public class BookingDAO {
                 }
             }
 
+            // get current balance
+            double currentBalance = 0;
+            String getBalanceSql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(getBalanceSql)) {
+                ps.setString(1, userId);
+                ResultSet rs = ps.executeQuery();
+                if (rs.next()) {
+                    currentBalance = rs.getDouble("WalletBalance");
+                }
+            }
+
             // Deduct booking fee
             try ( PreparedStatement walletPs = conn.prepareStatement(updateWalletSql)) {
                 walletPs.setDouble(1, BOOKING_FEE);
@@ -100,7 +104,18 @@ public class BookingDAO {
                     throw new Exception("Không thể trừ phí booking từ ví");
                 }
             }
-
+            
+            String insertTransactionSql = 
+                "INSERT INTO Transactions (UserId, TransactionType, Amount, " +
+                "WalletBalanceBefore, WalletBalanceAfter, Status) " +
+                "VALUES (?, 'Booking', ?, ?, ?, 'Completed')";
+                            try ( PreparedStatement stmt = conn.prepareStatement(insertTransactionSql)) {
+            stmt.setString(1, userId);
+            stmt.setDouble(2, BOOKING_FEE);
+            stmt.setDouble(3, currentBalance);
+            stmt.setDouble(4, currentBalance - BOOKING_FEE);
+            stmt.executeUpdate();
+                            }
             // Create booking
             try ( PreparedStatement bookingPs = conn.prepareStatement(insertBookingSql)) {
                 bookingPs.setString(1, userId);
