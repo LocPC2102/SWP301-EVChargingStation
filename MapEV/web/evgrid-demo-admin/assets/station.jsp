@@ -9,39 +9,581 @@
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
 <style>
     /* --- CSS specific to Station Cards --- */
-    .station-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-    .station-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); transition: all 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
-    body.dark-mode .station-card { background-color: rgba(31, 41, 55, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); }
-    .station-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08); }
-    body.dark-mode .station-card:hover { background-color: rgba(255, 255, 255, 0.07); box-shadow: none; }
-    .station-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .station-icon { font-size: 28px; line-height: 1; text-align: center; width: 36px; flex-shrink: 0; color: #10b981; }
-    body.dark-mode .station-icon { color: #34d399; }
-    .station-card-header h3 { margin: 0; font-size: 1.1rem; font-weight: 600; flex-grow: 1; }
-    .station-menu-btn { width: 24px; height: 24px; flex-shrink: 0; color: #9ca3af; cursor: pointer; }
-    body.dark-mode .station-menu-btn { color: #8b949e; }
-    .station-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid #e5e7eb; }
-    body.dark-mode .station-card-footer { border-top-color: rgba(255, 255, 255, 0.1); }
-    .station-info-item { text-align: left; }
-    .station-info-item span { display: block; font-size: 0.8rem; color: #6b7280; margin-bottom: 2px; text-transform: uppercase; }
-    body.dark-mode .station-info-item span { color: #8b949e; }
-    .station-info-item strong { font-size: 1rem; font-weight: 600; }
-    body.dark-mode .station-info-item strong { color: #e0e0e0; }
-    .station-info-item strong.status-badge { font-size: 0.85rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
-    .status-active { background-color: #d1fae5; color: #065f46; }
-    .status-inactive, .status-maintenance { background-color: #e5e7eb; color: #4b5563; }
-    body.dark-mode .status-active { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
-    body.dark-mode .status-inactive, body.dark-mode .status-maintenance { background-color: rgba(107, 114, 128, 0.2); color: #9ca3af; }
+    .station-card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+    }
+    .station-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    body.dark-mode .station-card {
+        background-color: rgba(31, 41, 55, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+    }
+    .station-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    }
+    body.dark-mode .station-card:hover {
+        background-color: rgba(255, 255, 255, 0.07);
+        box-shadow: none;
+    }
+    .station-card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .station-icon {
+        font-size: 28px;
+        line-height: 1;
+        text-align: center;
+        width: 36px;
+        flex-shrink: 0;
+        color: #10b981;
+    }
+    body.dark-mode .station-icon {
+        color: #34d399;
+    }
+    .station-card-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        flex-grow: 1;
+    }
+    .station-menu-btn {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        color: #9ca3af;
+        cursor: pointer;
+    }
+    body.dark-mode .station-menu-btn {
+        color: #8b949e;
+    }
+    .station-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        border-top: 1px solid #e5e7eb;
+    }
+    body.dark-mode .station-card-footer {
+        border-top-color: rgba(255, 255, 255, 0.1);
+    }
+    .station-info-item {
+        text-align: left;
+    }
+    .station-info-item span {
+        display: block;
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+    }
+    body.dark-mode .station-info-item span {
+        color: #8b949e;
+    }
+    .station-info-item strong {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    body.dark-mode .station-info-item strong {
+        color: #e0e0e0;
+    }
+    .station-info-item strong.status-badge {
+        font-size: 0.85rem;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+    .status-active {
+        background-color: #d1fae5;
+        color: #065f46;
+    }
+    .status-inactive, .status-maintenance {
+        background-color: #e5e7eb;
+        color: #4b5563;
+    }
+    body.dark-mode .status-active {
+        background-color: rgba(16, 185, 129, 0.2);
+        color: #34d399;
+    }
+    body.dark-mode .status-inactive, body.dark-mode .status-maintenance {
+        background-color: rgba(107, 114, 128, 0.2);
+        color: #9ca3af;
+    }
 
     .filter-bar {
         border:none;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
     }
 
+    .btn-create {
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-create:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: 16px;
+        width: 100%;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+        animation: slideDown 0.3s ease-out;
+    }
+
+    body.dark-mode .modal-content {
+        background: #1f2937;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 28px;
+        cursor: pointer;
+        line-height: 1;
+        padding: 0;
+        width: 32px;
+        height: 32px;
+    }
+
+    .modal-body {
+        padding: 32px;
+    }
+
+    body.dark-mode .modal-body {
+        color: #e0e0e0;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    body.dark-mode .form-group label {
+        color: #e0e0e0;
+    }
+
+    .form-group label .required {
+        color: #ef4444;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.3s;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body.dark-mode .form-group input,
+    body.dark-mode .form-group textarea,
+    body.dark-mode .form-group select {
+        background: #374151;
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #e0e0e0;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .form-group small {
+        display: block;
+        margin-top: 6px;
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    body.dark-mode .form-group small {
+        color: #9ca3af;
+    }
+
+    .modal-footer {
+        padding: 16px 32px;
+        background: #f9fafb;
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        border-top: 1px solid #e5e7eb;
+        border-radius: 0 0 16px 16px;
+    }
+
+    body.dark-mode .modal-footer {
+        background: #111827;
+        border-top-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-modal {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+    }
+
+    .btn-cancel {
+        background: #e5e7eb;
+        color: #374151;
+    }
+
+    body.dark-mode .btn-cancel {
+        background: #374151;
+        color: #e0e0e0;
+    }
+
+    .btn-cancel:hover {
+        background: #d1d5db;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Info Section */
+    .info-section {
+        margin-bottom: 24px;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    body.dark-mode .info-row {
+        border-bottom-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 500;
+        color: #6b7280;
+    }
+
+    body.dark-mode .info-label {
+        color: #9ca3af;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #1f2937;
+        text-align: right;
+    }
+
+    body.dark-mode .info-value {
+        color: #e0e0e0;
+    }
+
+    /* Pole Card in Modal */
+    .pole-card-modal {
+        background: #f9fafb;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+    }
+
+    body.dark-mode .pole-card-modal {
+        background: #374151;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .pole-header-modal {
+        background: #1f2937;
+        color: white;
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    body.dark-mode .pole-header-modal {
+        background: #111827;
+    }
+
+    .pole-name-modal {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .pole-status-modal {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        background: rgba(255,255,255,0.15);
+        font-weight: 600;
+    }
+
+    .connector-item-modal {
+        padding: 16px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        background: white;
+    }
+
+    body.dark-mode .connector-item-modal {
+        background: #1f2937;
+        border-bottom-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .connector-item-modal:last-child {
+        border-bottom: none;
+    }
+
+    .connector-header-modal {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .connector-info-modal {
+        font-weight: 600;
+        color: #1f2937;
+        font-size: 15px;
+    }
+
+    body.dark-mode .connector-info-modal {
+        color: #e0e0e0;
+    }
+
+    .connector-specs-modal {
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 4px;
+    }
+
+    body.dark-mode .connector-specs-modal {
+        color: #9ca3af;
+    }
+
+    .empty-state-modal {
+        text-align: center;
+        padding: 40px;
+        color: #6b7280;
+    }
+
+    body.dark-mode .empty-state-modal {
+        color: #9ca3af;
+    }
+
+    .status-select,
+    .status-select-inline {
+        padding: 4px 8px;
+        border-radius: 6px;
+        border: 1px solid #e5e7eb;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: white;
+    }
+
+    body.dark-mode .status-select,
+    body.dark-mode .status-select-inline {
+        background: #374151;
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #e0e0e0;
+    }
+
+    .status-select-inline {
+        padding: 3px 6px;
+        font-size: 12px;
+    }
+
+    .status-select:focus,
+    .status-select-inline:focus {
+        outline: none;
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    .btn-action {
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: none;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-edit {
+        background: #3b82f6;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+    }
+
+    .btn-delete {
+        background: #ef4444;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+    }
+
+    .btn-icon-delete {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border: none;
+        padding: 6px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-icon-delete:hover {
+        background: #ef4444;
+        color: white;
+    }
+
+    .price-editable {
+        cursor: pointer;
+        padding: 2px 6px;
+        border-radius: 4px;
+        transition: all 0.3s;
+    }
+
+    .price-editable:hover {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
 </style>
 <div>
     <h2><fmt:message key="sidebar.station" /> (${stationList.size()})</h2>
-
+    <button class="btn-create" onclick="openCreateModal()">
+        <i class="fas fa-plus"></i>
+        Create New Station
+    </button>
     <div class="stat-container">
 
         <%-- Card 1: Total Stations (Mô phỏng Tăng) --%>
@@ -95,9 +637,9 @@
         <div class="stat-card stat-card-link">
             <h4><fmt:message key="station.stats.viewMap" /></h4>
             <p style="font-size: 2rem; text-align: center; margin-top: 10px;">
-                 <a href="/MapEV/map.jsp" title="View Station Map">
+                <a href="/MapEV/map.jsp" title="View Station Map">
                     <i class="fas fa-map-location-dot"></i>
-                 </a>
+                </a>
             </p>
         </div>
     </div>
@@ -128,24 +670,24 @@
             <div class="filter-actions-wrapper">
                 <%-- B1. Status Filter --%>
                 <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
-                     <option value="" ${empty currentStatusFilter || currentStatusFilter == 'all' ? 'selected' : ''}>
-                         <fmt:message key="stationList.filter.status"/>... <%-- Added ... --%>
-                     </option>
-                     <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}>
-                         <fmt:message key="status.active"/>
-                     </option>
-                      <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}>
-                          <fmt:message key="status.inactive"/>
-                      </option>
-                      <option value="Maintenance" ${currentStatusFilter == 'Maintenance' ? 'selected' : ''}>
-                          Maintenance
-                      </option>
+                    <option value="" ${empty currentStatusFilter || currentStatusFilter == 'all' ? 'selected' : ''}>
+                        <fmt:message key="stationList.filter.status"/>... <%-- Added ... --%>
+                    </option>
+                    <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}>
+                        <fmt:message key="status.active"/>
+                    </option>
+                    <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}>
+                        <fmt:message key="status.inactive"/>
+                    </option>
+                    <option value="Maintenance" ${currentStatusFilter == 'Maintenance' ? 'selected' : ''}>
+                        Maintenance
+                    </option>
                 </select>
 
                 <%-- B2. Filter Button --%>
                 <button type="submit" class="btn btn-filter">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                      <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
+                    <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
                     </svg>
                     <fmt:message key="button.filter" />
                 </button>
@@ -165,12 +707,12 @@
         <c:when test="${not empty stationList}">
             <div class="station-card-grid">
                 <c:forEach var="station" items="${stationList}">
-                    <div class="station-card">
+                    <div class="station-card" data-station-id="${station.stationId}">
                         <div class="station-card-header">
                             <i class="fa-solid fa-charging-station station-icon"></i>
                             <h3>${station.name}</h3>
                             <svg class="station-menu-btn" fill="currentColor" viewBox="0 0 20 20">
-                               <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
+                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
                             </svg>
                         </div>
                         <div class="station-card-footer">
@@ -196,3 +738,962 @@
     </c:choose>
 
 </div>
+<!-- Create Station Modal -->
+<div id="createStationModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <form method="POST" action="${pageContext.request.contextPath}/StationAdminController" id="createStationForm">
+            <input type="hidden" name="action" value="createStation">
+
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Create New Station</h3>
+                <button type="button" class="modal-close" onclick="closeCreateModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="stationName">Station Name <span class="required">*</span></label>
+                    <input type="text" id="stationName" name="stationName" required 
+                           placeholder="e.g., Gigamall Thủ Đức Charging Station">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address <span class="required">*</span></label>
+                    <textarea id="address" name="address" required rows="3"
+                              placeholder="Enter full address..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="latitude">Latitude <span class="required">*</span></label>
+                        <input type="number" id="latitude" name="latitude" required 
+                               step="0.00000001" min="-90" max="90"
+                               placeholder="e.g., 10.850769">
+                        <small>Decimal format (e.g., 10.850769)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="longitude">Longitude <span class="required">*</span></label>
+                        <input type="number" id="longitude" name="longitude" required 
+                               step="0.00000001" min="-180" max="180"
+                               placeholder="e.g., 106.771922">
+                        <small>Decimal format (e.g., 106.771922)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceHours">Service Hours</label>
+                    <input type="text" id="serviceHours" name="serviceHours" 
+                           placeholder="e.g., 7h-21h, 24/7, 24/24">
+                    <small>Operating hours of the station</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status <span class="required">*</span></label>
+                    <select id="status" name="status" required>
+                        <option value="Active" selected>Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal btn-cancel" onclick="closeCreateModal()">Cancel</button>
+                <button type="submit" class="btn-modal btn-submit">
+                    <i class="fas fa-save"></i>
+                    Create Station
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Station Detail Modal (Poles & Connectors) -->
+<div id="stationDetailModal" class="modal">
+    <div class="modal-content" style="max-width: 1200px; max-height: 90vh; overflow-y: auto;">
+        <div class="modal-header">
+            <h3 id="stationDetailTitle"><i class="fas fa-charging-station"></i> Station Details</h3>
+            <button type="button" class="modal-close" onclick="closeDetailModal()">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <!-- Station Info Section -->
+            <div class="info-section" id="stationInfoSection">
+                <h4 style="color: #10b981; font-size: 16px; font-weight: 600; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <i class="fas fa-info-circle"></i> Station Information
+                </h4>
+                <div id="stationInfoContent"></div>
+            </div>
+
+            <!-- Poles & Connectors Section -->
+            <div class="info-section" style="margin-top: 32px;">
+                <h4 style="color: #10b981; font-size: 16px; font-weight: 600; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <i class="fas fa-plug"></i> Poles & Connectors
+                </h4>
+                <div id="polesConnectorsContent"></div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn-modal btn-cancel" onclick="closeDetailModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<div id="addPoleModal" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <form id="addPoleForm">
+            <input type="hidden" id="poleStationId" name="stationId">
+
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Add New Pole</h3>
+                <button type="button" class="modal-close" onclick="closeAddPoleModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="poleName">Pole Name <span class="required">*</span></label>
+                    <input type="text" id="poleName" name="poleName" required 
+                           placeholder="e.g., Pole A, Pole 01">
+                </div>
+
+                <div class="form-group">
+                    <label for="poleStatus">Status <span class="required">*</span></label>
+                    <select id="poleStatus" name="status" required>
+                        <option value="Active" selected>Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal btn-cancel" onclick="closeAddPoleModal()">Cancel</button>
+                <button type="submit" class="btn-modal btn-submit">
+                    <i class="fas fa-save"></i>
+                    Add Pole
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Connector Modal - FIXED CHARGING LEVEL -->
+<div id="addConnectorModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <form id="addConnectorForm">
+            <input type="hidden" id="connectorPoleId" name="poleId">
+            <input type="hidden" id="connectorStationId" name="stationId">
+
+            <div class="modal-header">
+                <h3><i class="fas fa-plug"></i> Add New Connector</h3>
+                <button type="button" class="modal-close" onclick="closeAddConnectorModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="chargingType">Charging Type <span class="required">*</span></label>
+                        <select id="chargingType" name="chargingType" required>
+                            <option value="Type1">Type1</option>
+                            <option value="Type2" selected>Type2</option>
+                            <option value="CHAdeMO">CHAdeMO</option>
+                            <option value="CCS1">CCS1</option>
+                            <option value="CCS2">CCS2</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chargingLevel">Charging Level <span class="required">*</span></label>
+                        <select id="chargingLevel" name="chargingLevel" required>
+                            <option value="AC" selected>AC</option>
+                            <option value="DC">DC</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="maxPowerKW">Max Power (kW) <span class="required">*</span></label>
+                        <input type="number" id="maxPowerKW" name="maxPowerKW" required 
+                               step="0.1" min="0" placeholder="e.g., 7.4, 22, 50, 150">
+                        <small id="powerHint">
+                            • AC: 3.7-22 kW (slow/medium)<br>
+                            • DC: 50-500 kW (fast)
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="basePricePerKWH">Price (VND/kWh) <span class="required">*</span></label>
+                        <input type="number" id="basePricePerKWH" name="basePricePerKWH" required 
+                               step="100" min="0" placeholder="e.g., 3000, 3500, 4000">
+                        <small>Typical range: 2,500-4,500 VND/kWh</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="position">Position <span class="required">*</span></label>
+                        <select id="position" name="position" required>
+                            <option value="Left" selected>Left</option>
+                            <option value="Right">Right</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="connectorStatus">Status <span class="required">*</span></label>
+                        <select id="connectorStatus" name="status" required>
+                            <option value="Available" selected>Available</option>
+                            <option value="Unavailable">Unavailable</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="typeDescription">Description</label>
+                    <textarea id="typeDescription" name="typeDescription" rows="2"
+                              placeholder="Optional: Additional notes about this connector..."></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal btn-cancel" onclick="closeAddConnectorModal()">Cancel</button>
+                <button type="submit" class="btn-modal btn-submit">
+                    <i class="fas fa-save"></i>
+                    Add Connector
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Station Modal -->
+<div id="editStationModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <form id="editStationForm">
+            <input type="hidden" id="editStationId" name="stationId">
+
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Station Information</h3>
+                <button type="button" class="modal-close" onclick="closeEditStationModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="editStationName">Station Name <span class="required">*</span></label>
+                    <input type="text" id="editStationName" name="stationName" required 
+                           placeholder="e.g., Gigamall Thủ Đức Charging Station">
+                </div>
+
+                <div class="form-group">
+                    <label for="editAddress">Address <span class="required">*</span></label>
+                    <textarea id="editAddress" name="address" required rows="3"
+                              placeholder="Enter full address..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editLatitude">Latitude <span class="required">*</span></label>
+                        <input type="number" id="editLatitude" name="latitude" required 
+                               step="0.00000001" min="-90" max="90"
+                               placeholder="e.g., 10.850769">
+                        <small>Decimal format (e.g., 10.850769)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editLongitude">Longitude <span class="required">*</span></label>
+                        <input type="number" id="editLongitude" name="longitude" required 
+                               step="0.00000001" min="-180" max="180"
+                               placeholder="e.g., 106.771922">
+                        <small>Decimal format (e.g., 106.771922)</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editServiceHours">Service Hours</label>
+                        <input type="text" id="editServiceHours" name="serviceHours" 
+                               placeholder="e.g., 7h-21h, 24/7, 24/24">
+                        <small>Operating hours of the station</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editBookingFee">Booking Fee (VND) <span class="required">*</span></label>
+                        <input type="number" id="editBookingFee" name="bookingFee" required 
+                               step="1000" min="0" placeholder="e.g., 15000">
+                        <small>Fee charged for making a booking</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editStatus">Status <span class="required">*</span></label>
+                    <select id="editStatus" name="status" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal btn-cancel" onclick="closeEditStationModal()">Cancel</button>
+                <button type="submit" class="btn-modal btn-submit">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// ✅ Open create modal
+    function openCreateModal() {
+        document.getElementById('createStationForm').reset();
+        document.getElementById('createStationModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+// ✅ Close create modal
+    function closeCreateModal() {
+        document.getElementById('createStationModal').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+// ✅ Close detail modal
+    function closeDetailModal() {
+        document.getElementById('stationDetailModal').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+// ✅ Close modals when clicking outside
+    window.onclick = function (event) {
+        const createModal = document.getElementById('createStationModal');
+        const detailModal = document.getElementById('stationDetailModal');
+
+        if (event.target === createModal) {
+            closeCreateModal();
+        }
+        if (event.target === detailModal) {
+            closeDetailModal();
+        }
+    }
+
+// ✅ Close modals with ESC key
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeCreateModal();
+            closeDetailModal();
+        }
+    });
+
+// ✅ ADD CLICK EVENT TO STATION CARDS (SAO THIẾU CÁI NÀY!)
+    document.addEventListener('DOMContentLoaded', function () {
+        console.log('[INIT] Setting up station card click handlers...');
+
+        document.querySelectorAll('.station-card').forEach(card => {
+            card.style.cursor = 'pointer';
+
+            card.addEventListener('click', function (e) {
+                // Prevent opening if clicking on menu button
+                if (e.target.closest('.station-menu-btn')) {
+                    console.log('[DEBUG] Menu button clicked, ignoring card click');
+                    return;
+                }
+
+                const stationId = this.getAttribute('data-station-id');
+                console.log('[DEBUG] Station card clicked:', stationId);
+
+                if (stationId) {
+                    openStationDetail(stationId);
+                } else {
+                    console.error('[ERROR] No stationId found on card');
+                }
+            });
+        });
+
+        console.log('[INIT] Station cards initialized:', document.querySelectorAll('.station-card').length);
+    });
+
+    function openStationDetail(stationId) {
+        console.log('[DEBUG] Opening station detail for:', stationId);
+
+        const modal = document.getElementById('stationDetailModal');
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+
+        document.getElementById('stationInfoContent').innerHTML = '<p style="text-align:center; color:#6b7280;"><i class="fas fa-spinner fa-spin"></i> Loading...</p>';
+        document.getElementById('polesConnectorsContent').innerHTML = '';
+
+        fetch('${pageContext.request.contextPath}/StationAdminController?action=getStationDetail&stationId=' + stationId)
+                .then(response => {
+                    console.log('[DEBUG] Response status:', response.status);
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('[DEBUG] Station data:', data);
+
+                    document.getElementById('stationDetailTitle').innerHTML =
+                            '<i class="fas fa-charging-station"></i> ' + data.stationName;
+
+                    // ========== RENDER STATION INFO ==========
+                    let infoHtml = '';
+                    infoHtml += '<div class="info-row"><span class="info-label">Address:</span><span class="info-value">' + data.address + '</span></div>';
+                    infoHtml += '<div class="info-row"><span class="info-label">Coordinates:</span><span class="info-value">' + data.latitude + ', ' + data.longitude + '</span></div>';
+                    infoHtml += '<div class="info-row"><span class="info-label">Service Hours:</span><span class="info-value">' + (data.serviceHours || 'N/A') + '</span></div>';
+                    if (data.bookingFee !== undefined) {
+                        infoHtml += '<div class="info-row"><span class="info-label">Booking Fee:</span><span class="info-value">' +
+                                data.bookingFee.toLocaleString('vi-VN') + ' VND</span></div>';
+                    }
+
+                    // Status dropdown
+                    infoHtml += '<div class="info-row">';
+                    infoHtml += '  <span class="info-label">Status:</span>';
+                    infoHtml += '  <span class="info-value">';
+                    infoHtml += '    <select class="status-select" onchange="updateStationStatus(\'' + data.stationId + '\', this.value)">';
+                    infoHtml += '      <option value="Active" ' + (data.status === 'Active' ? 'selected' : '') + '>Active</option>';
+                    infoHtml += '      <option value="Inactive" ' + (data.status === 'Inactive' ? 'selected' : '') + '>Inactive</option>';
+                    infoHtml += '      <option value="Maintenance" ' + (data.status === 'Maintenance' ? 'selected' : '') + '>Maintenance</option>';
+                    infoHtml += '    </select>';
+                    infoHtml += '  </span>';
+                    infoHtml += '</div>';
+
+                    // Action buttons
+                    infoHtml += '<div class="info-row" style="padding-top:16px; gap:8px; justify-content:flex-end; display:flex;">';
+                    infoHtml += '  <button class="btn-action btn-edit" onclick="editStation(\'' + data.stationId + '\')"><i class="fas fa-edit"></i> Edit Info</button>';
+                    infoHtml += '  <button class="btn-action btn-delete" onclick="deleteStation(\'' + data.stationId + '\')"><i class="fas fa-trash"></i> Delete Station</button>';
+                    infoHtml += '</div>';
+
+                    document.getElementById('stationInfoContent').innerHTML = infoHtml;
+
+                    // ========== RENDER POLES & CONNECTORS ==========
+                    let polesHtml = '';
+
+                    // ✅ Add Pole Button (ĐẶT Ở ĐẦU)
+                    polesHtml += '<button class="btn-action btn-edit" onclick="openAddPoleModal(\'' + data.stationId + '\')" style="margin-bottom:16px;">';
+                    polesHtml += '  <i class="fas fa-plus"></i> Add New Pole';
+                    polesHtml += '</button>';
+
+                    if (data.poles && data.poles.length > 0) {
+                        data.poles.forEach(pole => {
+                            polesHtml += '<div class="pole-card-modal">';
+
+                            // ✅ POLE HEADER (CHỈ MỞ 1 LẦN!)
+                            polesHtml += '  <div class="pole-header-modal">';
+                            polesHtml += '    <div class="pole-name-modal">⚡ ' + pole.poleName + '</div>';
+                            polesHtml += '    <div style="display:flex; gap:8px; align-items:center;">';
+
+                            // Add Connector Button
+                            polesHtml += '      <button class="btn-action btn-edit" onclick="openAddConnectorModal(\'' + pole.poleId + '\', \'' + data.stationId + '\')" style="padding:4px 8px; font-size:12px;">';
+                            polesHtml += '        <i class="fas fa-plus"></i> Add Connector';
+                            polesHtml += '      </button>';
+
+                            // Pole Status Dropdown
+                            polesHtml += '      <select class="status-select-inline" onchange="updatePoleStatus(\'' + pole.poleId + '\', this.value)">';
+                            polesHtml += '        <option value="Active" ' + (pole.status === 'Active' ? 'selected' : '') + '>Active</option>';
+                            polesHtml += '        <option value="Inactive" ' + (pole.status === 'Inactive' ? 'selected' : '') + '>Inactive</option>';
+                            polesHtml += '        <option value="Maintenance" ' + (pole.status === 'Maintenance' ? 'selected' : '') + '>Maintenance</option>';
+                            polesHtml += '      </select>';
+
+                            // Delete Pole Button
+                            polesHtml += '      <button class="btn-icon-delete" onclick="deletePole(\'' + pole.poleId + '\', \'' + data.stationId + '\')" title="Delete Pole">';
+                            polesHtml += '        <i class="fas fa-trash"></i>';
+                            polesHtml += '      </button>';
+
+                            polesHtml += '    </div>';
+                            polesHtml += '  </div>'; // ✅ ĐÓNG pole-header-modal
+
+                            // ✅ CONNECTOR LIST
+                            if (pole.connectors && pole.connectors.length > 0) {
+                                pole.connectors.forEach(conn => {
+                                    polesHtml += '  <div class="connector-item-modal">';
+                                    polesHtml += '    <div class="connector-header-modal">';
+                                    polesHtml += '      <div>';
+                                    polesHtml += '        <div class="connector-info-modal">' + conn.type + ' - ' + conn.position + '</div>';
+                                    polesHtml += '        <div class="connector-specs-modal">';
+                                    polesHtml += '          ' + conn.power.toFixed(1) + ' kW • ' + conn.level + ' • ';
+
+                                    // Editable Price
+                                    polesHtml += '          <span class="price-editable" onclick="editConnectorPrice(\'' + conn.connectorId + '\', ' + conn.price + ')">';
+                                    polesHtml += '            ' + conn.price.toLocaleString('vi-VN') + ' VND/kWh';
+                                    polesHtml += '            <i class="fas fa-edit" style="font-size:10px; margin-left:4px; opacity:0.6;"></i>';
+                                    polesHtml += '          </span>';
+
+                                    polesHtml += '        </div>';
+                                    polesHtml += '      </div>';
+                                    polesHtml += '      <div style="display:flex; gap:8px; align-items:center;">';
+
+                                    // Connector Status Dropdown
+                                    polesHtml += '        <select class="status-select-inline" onchange="updateConnectorStatus(\'' + conn.connectorId + '\', this.value)">';
+                                    polesHtml += '          <option value="Available" ' + (conn.status === 'Available' ? 'selected' : '') + '>Available</option>';
+                                    polesHtml += '          <option value="Charging" ' + (conn.status === 'Charging' ? 'selected' : '') + '>Charging</option>';
+                                    polesHtml += '          <option value="Booking" ' + (conn.status === 'Booking' ? 'selected' : '') + '>Booking</option>';
+                                    polesHtml += '          <option value="Unavailable" ' + (conn.status === 'Unavailable' ? 'selected' : '') + '>Unavailable</option>';
+                                    polesHtml += '          <option value="Maintenance" ' + (conn.status === 'Maintenance' ? 'selected' : '') + '>Maintenance</option>';
+                                    polesHtml += '        </select>';
+
+                                    // Delete Connector Button
+                                    polesHtml += '        <button class="btn-icon-delete" onclick="deleteConnector(\'' + conn.connectorId + '\', \'' + data.stationId + '\')" title="Delete Connector">';
+                                    polesHtml += '          <i class="fas fa-trash"></i>';
+                                    polesHtml += '        </button>';
+
+                                    polesHtml += '      </div>';
+                                    polesHtml += '    </div>'; // Close connector-header-modal
+                                    polesHtml += '  </div>'; // Close connector-item-modal
+                                });
+                            } else {
+                                polesHtml += '  <div class="empty-state-modal">No connectors in this pole</div>';
+                            }
+
+                            polesHtml += '</div>'; // ✅ ĐÓNG pole-card-modal
+                        });
+
+                        document.getElementById('polesConnectorsContent').innerHTML = polesHtml;
+                    } else {
+                        // ✅ Khi KHÔNG có poles
+                        polesHtml += '<div class="empty-state-modal">';
+                        polesHtml += '  <i class="fas fa-plug" style="font-size:48px; opacity:0.3; margin-bottom:16px;"></i>';
+                        polesHtml += '  <p>No poles found in this station</p>';
+                        polesHtml += '</div>';
+
+                        document.getElementById('polesConnectorsContent').innerHTML = polesHtml;
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR] Loading station detail:', error);
+                    document.getElementById('stationInfoContent').innerHTML =
+                            '<p style="text-align:center; color:#ef4444;">❌ Failed to load station details<br><small>' + error.message + '</small></p>';
+                });
+    }
+
+// Update station status
+    function updateStationStatus(stationId, newStatus) {
+        if (!confirm('Update station status to ' + newStatus + '?')) {
+            // Reset select if canceled
+            location.reload();
+            return;
+        }
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=updateStationStatus&stationId=' + stationId + '&status=' + newStatus
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Station status updated successfully!');
+                        location.reload();
+                    } else {
+                        alert('❌ Failed to update status: ' + data.message);
+                        location.reload();
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error updating status');
+                    location.reload();
+                });
+    }
+
+// Delete station
+    function deleteStation(stationId) {
+        if (!confirm('⚠️ Delete this station?\n\nThis will set status to Inactive (Soft Delete).\n\nPoles and connectors will remain.')) {
+            return;
+        }
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=deleteStation&stationId=' + stationId + '&deleteType=soft'
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Station deleted successfully!');
+                        closeDetailModal();
+                        location.reload();
+                    } else {
+                        alert('❌ Failed to delete station: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error deleting station');
+                });
+    }
+
+// Update pole status
+    function updatePoleStatus(poleId, newStatus) {
+        console.log('[DEBUG] Updating pole status:', poleId, newStatus);
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=updatePoleStatus&poleId=' + poleId + '&status=' + newStatus
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('[INFO] Pole status updated');
+                        alert('✅ Pole status updated!');
+                    } else {
+                        alert('❌ Failed to update pole status: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error updating pole status');
+                });
+    }
+
+// Delete pole
+    function deletePole(poleId, stationId) {
+        if (!confirm('⚠️ Delete this pole and all its connectors?')) {
+            return;
+        }
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=deletePole&poleId=' + poleId
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Pole deleted successfully!');
+                        openStationDetail(stationId); // Reload detail
+                    } else {
+                        alert('❌ Failed to delete pole: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error deleting pole');
+                });
+    }
+
+// Edit connector price
+    function editConnectorPrice(connectorId, currentPrice) {
+        const newPrice = prompt('Enter new price (VND/kWh):', currentPrice);
+
+        if (newPrice === null || newPrice.trim() === '') {
+            return;
+        }
+
+        const priceValue = parseFloat(newPrice);
+        if (isNaN(priceValue) || priceValue < 0) {
+            alert('❌ Invalid price value');
+            return;
+        }
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=updateConnectorPrice&connectorId=' + connectorId + '&price=' + priceValue
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Price updated successfully!');
+                        location.reload();
+                    } else {
+                        alert('❌ Failed to update price: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error updating price');
+                });
+    }
+
+// Update connector status
+    function updateConnectorStatus(connectorId, newStatus) {
+        console.log('[DEBUG] Updating connector status:', connectorId, newStatus);
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=updateConnectorStatus&connectorId=' + connectorId + '&status=' + newStatus
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('[INFO] Connector status updated');
+                        alert('✅ Connector status updated!');
+                    } else {
+                        alert('❌ Failed to update connector status: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error updating connector status');
+                });
+    }
+
+// Delete connector
+    function deleteConnector(connectorId, stationId) {
+        if (!confirm('⚠️ Delete this connector?')) {
+            return;
+        }
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=deleteConnector&connectorId=' + connectorId
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Connector deleted successfully!');
+                        openStationDetail(stationId); // Reload detail
+                    } else {
+                        alert('❌ Failed to delete connector: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error deleting connector');
+                });
+    }
+
+// Placeholder for edit station
+    function editStation(stationId) {
+        alert('🚧 Edit station feature - coming soon!\nStation ID: ' + stationId);
+    }
+
+    function openAddPoleModal(stationId) {
+        document.getElementById('poleStationId').value = stationId;
+        document.getElementById('addPoleForm').reset();
+        document.getElementById('poleStationId').value = stationId; // Reset lại sau khi form reset
+        document.getElementById('addPoleModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAddPoleModal() {
+        document.getElementById('addPoleModal').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('addPoleForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        formData.append('action', 'createPole');
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Pole created successfully!');
+                        closeAddPoleModal();
+                        const stationId = document.getElementById('poleStationId').value;
+                        openStationDetail(stationId); // Reload station detail
+                    } else {
+                        alert('❌ Failed to create pole: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error creating pole');
+                });
+    });
+
+// ========== ADD CONNECTOR FUNCTIONS ==========
+    function openAddConnectorModal(poleId, stationId) {
+        document.getElementById('connectorPoleId').value = poleId;
+        document.getElementById('connectorStationId').value = stationId;
+        document.getElementById('addConnectorForm').reset();
+        document.getElementById('connectorPoleId').value = poleId; // Reset lại
+        document.getElementById('connectorStationId').value = stationId;
+        document.getElementById('addConnectorModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAddConnectorModal() {
+        document.getElementById('addConnectorModal').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('addConnectorForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        formData.append('action', 'createConnector');
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Connector created successfully!');
+                        closeAddConnectorModal();
+                        const stationId = document.getElementById('connectorStationId').value;
+                        openStationDetail(stationId); // Reload station detail
+                    } else {
+                        alert('❌ Failed to create connector: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error creating connector');
+                });
+    });
+
+// Close modals when clicking outside
+    window.onclick = function (event) {
+        const createModal = document.getElementById('createStationModal');
+        const detailModal = document.getElementById('stationDetailModal');
+        const poleModal = document.getElementById('addPoleModal');
+        const connectorModal = document.getElementById('addConnectorModal');
+
+        if (event.target === createModal)
+            closeCreateModal();
+        if (event.target === detailModal)
+            closeDetailModal();
+        if (event.target === poleModal)
+            closeAddPoleModal();
+        if (event.target === connectorModal)
+            closeAddConnectorModal();
+    }
+
+// Close with ESC
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeCreateModal();
+            closeDetailModal();
+            closeAddPoleModal();
+            closeAddConnectorModal();
+        }
+    });
+
+    function openEditStationModal(stationId) {
+        console.log('[DEBUG] Opening edit modal for station:', stationId);
+
+        // Show modal with loading state
+        document.getElementById('editStationModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+
+        // Disable form while loading
+        const form = document.getElementById('editStationForm');
+        form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = true);
+
+        // Fetch station data
+        fetch('${pageContext.request.contextPath}/StationAdminController?action=getStationForEdit&stationId=' + stationId)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch station data');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('[DEBUG] Station data loaded:', data);
+
+                    // Populate form
+                    document.getElementById('editStationId').value = data.stationId;
+                    document.getElementById('editStationName').value = data.stationName;
+                    document.getElementById('editAddress').value = data.address;
+                    document.getElementById('editLatitude').value = data.latitude;
+                    document.getElementById('editLongitude').value = data.longitude;
+                    document.getElementById('editServiceHours').value = data.serviceHours || '';
+                    document.getElementById('editBookingFee').value = data.bookingFee;
+                    document.getElementById('editStatus').value = data.status;
+
+                    // Re-enable form
+                    form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = false);
+                })
+                .catch(error => {
+                    console.error('[ERROR] Loading station for edit:', error);
+                    alert('❌ Failed to load station data: ' + error.message);
+                    closeEditStationModal();
+                });
+    }
+
+    function closeEditStationModal() {
+        document.getElementById('editStationModal').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+// Handle edit station form submission
+    document.getElementById('editStationForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        formData.append('action', 'updateStationFull');
+
+        // Disable submit button
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Station updated successfully!');
+                        closeEditStationModal();
+                        location.reload(); // Reload to see changes
+                    } else {
+                        alert('❌ Failed to update station: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error updating station: ' + error.message);
+                })
+                .finally(() => {
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                });
+    });
+
+// Update editStation function (thay thế placeholder cũ)
+    function editStation(stationId) {
+        openEditStationModal(stationId);
+    }
+
+// Close edit modal when clicking outside
+    window.onclick = function (event) {
+        const createModal = document.getElementById('createStationModal');
+        const detailModal = document.getElementById('stationDetailModal');
+        const poleModal = document.getElementById('addPoleModal');
+        const connectorModal = document.getElementById('addConnectorModal');
+        const editModal = document.getElementById('editStationModal'); // ✅ ADD
+
+        if (event.target === createModal)
+            closeCreateModal();
+        if (event.target === detailModal)
+            closeDetailModal();
+        if (event.target === poleModal)
+            closeAddPoleModal();
+        if (event.target === connectorModal)
+            closeAddConnectorModal();
+        if (event.target === editModal)
+            closeEditStationModal(); // ✅ ADD
+    }
+
+// Close with ESC
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeCreateModal();
+            closeDetailModal();
+            closeAddPoleModal();
+            closeAddConnectorModal();
+            closeEditStationModal(); // ✅ ADD
+        }
+    });
+</script>
