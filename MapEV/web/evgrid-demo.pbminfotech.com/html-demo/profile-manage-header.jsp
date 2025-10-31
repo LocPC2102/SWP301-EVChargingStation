@@ -441,13 +441,12 @@
         .find-station-btn {
             padding: 10px 14px;
         }
-    }
-
-    @media (max-width: 768px) {
         .sidebar-toggle-btn {
             display: flex; /* Hiện nút burger trên điện thoại */
         }
     }
+
+        
     /* ✅ Reset Password Modal */
     .reset-password-modal {
         display: none;
