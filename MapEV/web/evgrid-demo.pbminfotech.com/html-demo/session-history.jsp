@@ -697,6 +697,10 @@
                                                 <i class='bx bx-hourglass'></i>
                                                 <span>${session.chargingDuration}</span>
                                             </div>
+                                            <div class="detail-item">
+                                                <i class='bx bx-dollar'></i>
+                                                <span><fmt:formatNumber value="${session.appliedPricePerKWH}" pattern="#,###" /> VND/kWh</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </c:forEach>
@@ -887,24 +891,24 @@
             function clearFilter() {
                 window.location.href = 'ChargingSessionController?action=history';
             }
-            
+
             // Jump to specific page
             function jumpToPage() {
                 const input = document.getElementById('jumpPageInput');
                 const page = parseInt(input.value);
                 const maxPage = ${totalPages};
-                
+
                 if (page >= 1 && page <= maxPage) {
                     const isFiltered = ${not empty isFiltered and isFiltered};
                     const startDate = '${not empty startDate ? startDate : ""}';
                     const endDate = '${not empty endDate ? endDate : ""}';
-                    
+
                     let url = 'ChargingSessionController?action=history';
-                    
+
                     if (isFiltered && startDate && endDate) {
                         url += '&startDate=' + startDate + '&endDate=' + endDate;
                     }
-                    
+
                     url += '&page=' + page;
                     window.location.href = url;
                 } else {
