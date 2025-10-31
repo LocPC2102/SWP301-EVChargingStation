@@ -25,6 +25,8 @@ public class BookingDTO {
     private String userPhone;
     private String customerName;
     private String customerEmail;
+    
+    private String position;
 
     public BookingDTO() {
     }
@@ -209,4 +211,14 @@ public class BookingDTO {
     public void setCustomerEmail(String customerEmail) {
         this.customerEmail = customerEmail;
     }
+
+    public String getPosition() {
+        return position;
+    }
+
+    public void setPosition(String position) {
+        this.position = position;
+    }
+    
+    
 }

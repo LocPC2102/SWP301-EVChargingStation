@@ -609,9 +609,19 @@
             /* Full width items in Add Vehicle form - Supported Connectors & Vehicle Status */
             #addVehicleForm > div.full-width { /* Changed to use class for better specificity */
                 grid-column: span 2;
+                 display: flex !important; /* Ghi đè flex-direction */
+    flex-direction: row !important; /* Hiển thị theo chiều ngang */
+                align-items: center;
+                justify-content: flex-start; 
+                gap: 8px;
             }
 
-            /* Form groups in Add Vehicle */
+            #addVehicleForm > div.full-width label {
+                margin: 0;
+                white-space: nowrap;
+            }
+
+            /*Form groups in Add Vehicle*/
             #addVehicleForm > div {
                 display: flex;
                 flex-direction: column;
@@ -627,7 +637,7 @@
                 font-size: 14px;
                 color: #1f2937;
                 transition: all 0.3s ease;
-                width: 100%;
+                /*width: 100%;*/
             }
 
             #addVehicleForm input:focus,
@@ -716,6 +726,8 @@
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
                 padding: 4px 8px;
+                background-color: #f9fafb !important; /* Match readonly input background */
+                cursor: not-allowed !important; /* Match readonly input cursor */
             }
 
             .edit-vehicle-form .select2-container--focus .select2-selection--multiple {
@@ -1795,33 +1807,33 @@
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Brand:</label>
-                                                        <input type="text" name="brandName" value="${vehicle.brandName}" required>
+                                                        <input type="text" name="brandName" value="${vehicle.brandName}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Model:</label>
-                                                        <input type="text" name="modelName" value="${vehicle.modelName}" required>
+                                                        <input type="text" name="modelName" value="${vehicle.modelName}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Battery Capacity (kWh):</label>
-                                                        <input type="number" step="0.01" name="batteryCapacityKWH" value="${vehicle.batteryCapacityKWH}" required>
+                                                        <input type="number" step="0.01" name="batteryCapacityKWH" value="${vehicle.batteryCapacityKWH}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Max AC Charging Power (kW):</label>
-                                                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" value="${vehicle.maxChargingPowerKW_AC}">
+                                                        <input type="number" step="0.01" name="maxChargingPowerKW_AC" value="${vehicle.maxChargingPowerKW_AC}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                     <div class="form-group">
                                                         <label>Max DC Charging Power (kW):</label>
-                                                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" value="${vehicle.maxChargingPowerKW_DC}">
+                                                        <input type="number" step="0.01" name="maxChargingPowerKW_DC" value="${vehicle.maxChargingPowerKW_DC}" readonly style="background-color: #f9fafb; cursor: not-allowed;">
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
                                                     <label>Supported Connectors:</label>
                                                     <input type="hidden" name="supportedConnectors" id="edit_supportedConnectors_${vehicle.vehicleId}" value="${vehicle.supportedConnectors}" />
-                                                    <select id="edit_connectors_select_${vehicle.vehicleId}" class="connectors-select-edit" multiple="multiple" style="width:100%;" aria-label="Edit supported connectors" data-vehicle-id="${vehicle.vehicleId}"></select>
-                                                    <small style="color:#6b7280; display:block; margin-top:6px;">Type and press Enter to add, or select from the list.</small>
+                                                    <select id="edit_connectors_select_${vehicle.vehicleId}" class="connectors-select-edit" multiple="multiple" style="width:100%; background-color: #f9fafb;" disabled aria-label="Supported connectors (read-only)" data-vehicle-id="${vehicle.vehicleId}"></select>
+                                                    <small style="color:#6b7280; display:block; margin-top:6px;">These fields are read-only. Only License Plate can be edited.</small>
                                                 </div>
                                                 <div class="form-actions">
-                                                    <button type="submit" class="btn-primary">Update</button>
+                                                    <button type="submit" class="btn-primary">Update License Plate</button>
                                                     <button type="button" class="btn-secondary" onclick="hideEditForm('${vehicle.vehicleId}')">Cancel</button>
                                                 </div>
                                             </form>
@@ -2056,10 +2068,10 @@
                     <div class="full-width">
                         <label for="isDefaultCheckbox">Set as Default Vehicle:</label>
                         <input type="checkbox" id="isDefaultCheckbox" name="isDefault" value="1">
-                        <small style="color:#6b7280; display:block; margin-top:6px;">
-                            Only one vehicle can be default. Checking this will set this vehicle as default.
-                        </small>
                     </div>
+                    <small style="color:#6b7280; display:block; margin-top:6px;">
+                        Only one vehicle can be default. Checking this will set this vehicle as default.
+                    </small>
                     <button type="submit" class="modal-submit-btn full-width-button">Add Vehicle</button>
                 </form>
             </div>

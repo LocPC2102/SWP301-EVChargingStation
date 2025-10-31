@@ -1694,13 +1694,16 @@
                             <span class="summary-label">Time</span>
                             <span class="summary-value">
                                 <c:choose>
-                                    <c:when test="${sessionScope.stoppedSessionInfo.startTime.time eq sessionScope.stoppedSessionInfo.endTime.time}">
+                                    <c:when test="${fn:substring(sessionScope.stoppedSessionInfo.startTime, 0, 10) eq fn:substring(sessionScope.stoppedSessionInfo.endTime, 0, 10)}">
                                         <!-- same day -->
-                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" pattern="dd/MM/yyyy HH:mm:ss" /> -
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" pattern="dd/MM/yyyy HH:mm:ss" />
+                                        -
                                         <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}" pattern="HH:mm:ss" />
                                     </c:when>
                                     <c:otherwise>
-                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" pattern="dd/MM/yyyy HH:mm:ss" /> -
+                                        <!-- different day -->
+                                        <fmt:formatDate value="${sessionScope.stoppedSessionInfo.startTime}" pattern="dd/MM/yyyy HH:mm:ss" />
+                                        -
                                         <fmt:formatDate value="${sessionScope.stoppedSessionInfo.endTime}" pattern="dd/MM/yyyy HH:mm:ss" />
                                     </c:otherwise>
                                 </c:choose>
@@ -1737,7 +1740,7 @@
                                             <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.freeKWhUsed}"
                                                               type="number" maxFractionDigits="2" groupingUsed="true" /> kWh
                                             (<fmt:formatNumber value="${remainingKWH}"
-                                                               type="number" maxFractionDigits="2" groupingUsed="true" /> kWh remain)
+                                                              type="number" maxFractionDigits="2" groupingUsed="true" /> kWh remain)
                                         </span>
                                     </div>
                                 </c:if>
@@ -1746,8 +1749,18 @@
                         <div class="summary-row">
                             <span class="summary-label">Total Cost</span>
                             <span class="summary-value">
-                                <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.totalCost}"
-                                                  type="number" groupingUsed="true" maxFractionDigits="0"/> ₫
+                                <c:choose>
+                                    <c:when test="${sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                        <span style="text-decoration: line-through; color: #9ca3af;">
+                                            <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.originalCost}" type="number" groupingUsed="true" maxFractionDigits="0" /> VND
+                                        </span>
+                                        →
+                                        <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.totalCost}" type="number" groupingUsed="true" maxFractionDigits="0" /> VND
+                                    </c:when>
+                                    <c:otherwise>
+                                        <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.totalCost}" type="number" groupingUsed="true" maxFractionDigits="0" /> VND
+                                    </c:otherwise>
+                                </c:choose>
                             </span>
                         </div>                      
                     </div>
@@ -2200,7 +2213,7 @@
             }
 
             updateBatteryAndSessionInfo();
-//            setInterval(updateBatteryAndSessionInfo, 1000);
+            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {

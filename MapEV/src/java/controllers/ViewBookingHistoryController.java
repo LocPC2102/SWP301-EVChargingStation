@@ -1,6 +1,7 @@
 package controllers;
 
 import dao.BookingDAO;
+import dao.UserDAO;
 import dto.BookingDTO;
 import dto.User;
 import jakarta.servlet.ServletException;
@@ -27,11 +28,16 @@ public class ViewBookingHistoryController extends HttpServlet {
             return;
         }
 
-        User user = (User) session.getAttribute("user");
 
         try {
+            User user = (User) session.getAttribute("user");
+            String userId = user.getUserId();
+            UserDAO userDAO = new UserDAO();
+            User updatedUser = userDAO.getUserById(userId);
+            if (updatedUser != null) {
+                session.setAttribute("user", updatedUser);
+            }
             // Get user's booking history
-            List<BookingDTO> bookingHistory = bookingDAO.getUserBookings(user.getUserId());
 
 //            // ✅ THÊM DEBUG LOG
 //            System.out.println("[DEBUG] ===== ViewBookingHistoryController =====");
@@ -46,6 +52,9 @@ public class ViewBookingHistoryController extends HttpServlet {
 //                System.out.println("  status: " + b.getStatus());
 //                System.out.println("  bookingFee: " + b.getBookingFee());
 //            }
+
+            List<BookingDTO> bookingHistory = bookingDAO.getUserBookings(userId);
+
 
             // Set attributes for JSP
             request.setAttribute("bookings", bookingHistory);

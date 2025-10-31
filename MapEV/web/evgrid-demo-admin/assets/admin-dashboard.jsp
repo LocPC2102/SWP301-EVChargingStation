@@ -6,6 +6,7 @@
 <fmt:setBundle basename="i18n.messages" />
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
 <!DOCTYPE html>
 <html lang="${sessionScope.currentLocale.language}">
     <head>
@@ -328,9 +329,10 @@
     </head>
     <body>
         <div class="app-container">
-
-            <%-- 1. Include the Sidebar --%>
             <%@ include file="admin-sidebar.jsp" %>
+            
+            <div id="sidebar-backdrop" class="sidebar-backdrop hide-on-pc"></div>
+            
 
             <div class="main-content">
                 <div class="content-wrapper">
@@ -718,6 +720,30 @@
 
             // Gắn sự kiện sau khi toàn bộ trang đã tải xong
             document.addEventListener('DOMContentLoaded', () => {
+                const body = document.body;
+                const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+                const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
+                const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+
+                const openSidebar = () => {
+                    body.classList.add('sidebar-open');
+                };
+
+                const closeSidebar = () => {
+                    body.classList.remove('sidebar-open');
+                };
+
+                if (sidebarToggleBtn) {
+                    sidebarToggleBtn.addEventListener('click', openSidebar);
+                }
+
+                if (sidebarCloseBtn) {
+                    sidebarCloseBtn.addEventListener('click', closeSidebar);
+                }
+
+                if (sidebarBackdrop) {
+                    sidebarBackdrop.addEventListener('click', closeSidebar);
+                }
                 const toggle = document.getElementById('theme-toggle');
 
                 // Chỉ chạy code này nếu đang ở trang Settings (có nút toggle)

@@ -1467,8 +1467,9 @@
                                             '<span class="status-badge" style="font-size:12px;padding:4px 8px;border-radius:9px;background:' + getStatusColor(conn.status) + ';color:#fff;">' +
                                             (conn.status || 'Available') + '</span></div>' +
                                             '<div style="color:#666;margin-top:6px;">' + (conn.typeDescription || 'No description') + '</div>' +
-                                            '<div style="color:#666;margin-top:6px;">Price: ' + price + '</div>' +
+                                            '<div style="color:#666;margin-top:6px;">Price: ' + (conn.basePricePerKWH ? conn.basePricePerKWH.toLocaleString('vi-VN') : 'N/A') + ' VND/kWh</div>' + // ✅ Định dạng giá
                                             (conn.position ? '<div style="color:#888;font-size:12px;margin-top:4px;">Position: ' + conn.position + '</div>' : '') +
+                                            timeInfo +
                                             '<div style="margin-top:8px;">' + actionButton + '</div>' +
                                             '</div>';
                                 });
@@ -2151,6 +2152,7 @@
                                 connectorBoxes.forEach(function (box) {
                                     // Find status badge inside this box
                                     const statusBadge = box.querySelector('.status-badge');
+
                                     if (statusBadge) {
                                         const bgColor = statusBadge.style.background || statusBadge.style.backgroundColor || '';
                                         // Check if background is orange (#fd7e14 or rgb(253, 126, 20))
@@ -2175,10 +2177,12 @@
 
                             // Run immediately
                             updateBookingHighlights();
+
                             // Setup MutationObserver to watch for DOM changes
                             const observer = new MutationObserver(function (mutations) {
                                 updateBookingHighlights();
                             });
+
                             // Observe the info panel for changes
                             const infoPanel = document.getElementById('infoContent');
                             if (infoPanel) {
@@ -2192,7 +2196,7 @@
 
                             // Also run every 500ms as backup (in case observer misses something)
                             setInterval(updateBookingHighlights, 500);
-                            console.log('[HIGHLIGHT] Booking highlight observer initialized');
+       console.log('[HIGHLIGHT] Booking highlight observer initialized');
                         }
 
                         // Initialize booking highlight when DOM is ready

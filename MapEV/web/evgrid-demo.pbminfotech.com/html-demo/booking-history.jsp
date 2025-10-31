@@ -693,6 +693,15 @@
                                             <div class="detail-item">
                                                 <span class="detail-label">
                                                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                                    </svg>
+                                                    Position
+                                                </span>
+                                                <span class="detail-value">${booking.position}</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <span class="detail-label">
+                                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                                                     </svg>
                                                     Connector Type

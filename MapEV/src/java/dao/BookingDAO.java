@@ -36,7 +36,7 @@ public class BookingDAO {
      */
     public boolean createBooking(String userId, String connectorId, Date startTime, Date endTime) throws Exception {
 
-        // ✅ KIỂM TRA 1: Giới hạn booking trong ngày
+        // KIỂM TRA 1: Giới hạn booking trong ngày
         if (!canUserBookToday(userId)) {
             int limit = getUserDailyBookingLimit(userId);
             int used = getTodayBookingCount(userId);
@@ -100,6 +100,17 @@ public class BookingDAO {
                 }
             }
 
+            // get current balance
+            double currentBalance = 0;
+            String getBalanceSql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(getBalanceSql)) {
+                ps.setString(1, userId);
+                ResultSet rs = ps.executeQuery();
+                if (rs.next()) {
+                    currentBalance = rs.getDouble("WalletBalance");
+                }
+            }
+
             // Deduct booking fee
             try ( PreparedStatement walletPs = conn.prepareStatement(updateWalletSql)) {
                 
@@ -113,6 +124,17 @@ public class BookingDAO {
                 }
             }
 
+            String insertTransactionSql
+                    = "INSERT INTO Transactions (UserId, TransactionType, Amount, "
+                    + "WalletBalanceBefore, WalletBalanceAfter, Status) "
+                    + "VALUES (?, 'Booking', ?, ?, ?, 'Completed')";
+            try ( PreparedStatement stmt = conn.prepareStatement(insertTransactionSql)) {
+                stmt.setString(1, userId);
+                stmt.setDouble(2, bookingFee);
+                stmt.setDouble(3, currentBalance);
+                stmt.setDouble(4, currentBalance - bookingFee);
+                stmt.executeUpdate();
+            }
             // Create booking
             try ( PreparedStatement bookingPs = conn.prepareStatement(insertBookingSql)) {
                 bookingPs.setString(1, userId);
@@ -245,9 +267,8 @@ public class BookingDAO {
         List<BookingDTO> bookings = new ArrayList<>();
 
         String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, b.Status, "
-                + "b.CreatedAt, b.BookingFee, "
-                + // ✅ LẤY BookingFee từ booking record
-                "s.StationName, p.PoleName, c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH "
+                + "b.CreatedAt, b.BookingFee, " +
+                "s.StationName, p.PoleName, c.Position, c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH "
                 + "FROM Bookings b "
                 + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
                 + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
@@ -271,6 +292,7 @@ public class BookingDAO {
                 booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
                 booking.setStationName(rs.getString("StationName"));
                 booking.setPoleName(rs.getString("PoleName"));
+                booking.setPosition(rs.getString("Position"));
                 booking.setConnectorType(rs.getString("ChargingType"));
                 booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
                 booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
