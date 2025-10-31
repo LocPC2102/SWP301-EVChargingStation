@@ -19,6 +19,7 @@
         <meta charset="UTF-8">
         <title>Report Incident - EVGrid Staff</title>
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/css/responsive.css">
         <style>
             * {
                 margin: 0;
@@ -217,8 +218,15 @@
     </head>
     <body>
         <div class="app-container">
+            <div class="staff-mobile-header hide-on-pc">
+                <button type="button" id="staff-sidebar-toggle" class="staff-hamburger-btn" title="Open Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
             <%@ include file="staff-sidebar.jsp" %>
-
+            <div id="sidebar-backdrop" class="sidebar-backdrop hide-on-pc"></div>
             <div class="main-content">
                 
                 <div class="page-header-top">
@@ -313,5 +321,33 @@
                 </div>
             </div>
         </div>
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('staff-sidebar');
+            const toggleBtn = document.getElementById('staff-sidebar-toggle');
+            const closeBtn = document.getElementById('staff-sidebar-close');
+            const backdrop = document.getElementById('sidebar-backdrop');
+
+            if (sidebar && toggleBtn && closeBtn && backdrop) {
+                // Mở sidebar
+                toggleBtn.addEventListener('click', () => {
+                    sidebar.classList.add('open');
+                    backdrop.classList.add('show');
+                });
+
+                // Đóng sidebar (bằng nút X)
+                closeBtn.addEventListener('click', () => {
+                    sidebar.classList.remove('open');
+                    backdrop.classList.remove('show');
+                });
+
+                // Đóng sidebar (bằng cách click vào backdrop)
+                backdrop.addEventListener('click', () => {
+                    sidebar.classList.remove('open');
+                    backdrop.classList.remove('show');
+                });
+            }
+        });
+    </script>
     </body>
 </html>

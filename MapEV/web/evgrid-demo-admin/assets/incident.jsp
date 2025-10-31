@@ -6,6 +6,7 @@
 <fmt:setBundle basename="i18n.messages" />
 <%@ include file="admin-header.jsp" %>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 
 <%-- MỚI: Dịch tiêu đề --%>

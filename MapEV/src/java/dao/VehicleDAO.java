@@ -39,6 +39,9 @@ public class VehicleDAO {
             conn.setAutoCommit(false);
 
             try {
+                if (licensePlateExists(vehicle.getLicensePlate())) {
+                    throw new Exception("Biển số xe đã được sử dụng");
+                }
                 // If this vehicle is being set as default, reset other vehicles first
                 if (vehicle.isIsDefault()) {
                     try ( PreparedStatement resetPs = conn.prepareStatement(
@@ -142,7 +145,7 @@ public class VehicleDAO {
 
     public List<Vehicle> getVehiclesByUserId(String userId) throws Exception {
         List<Vehicle> vehicles = new ArrayList<>();
-        String sql = "SELECT * FROM Vehicles WHERE UserId = ? ORDER BY IsDefault DESC, CreatedAt DESC";
+        String sql = "SELECT * FROM Vehicles WHERE UserId = ? AND IsDeleted = 0 ORDER BY IsDefault DESC, CreatedAt DESC";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -161,48 +164,47 @@ public class VehicleDAO {
     }
 
     public Vehicle getDefaultVehicleByUserId(String userId) throws Exception {
-    String sql = "SELECT VehicleId, UserId, LicensePlate, BrandName, ModelName, "
-               + "BatteryCapacityKWH, MaxChargingPowerKW_AC, MaxChargingPowerKW_DC, SupportedConnectors "
-               + "FROM Vehicles WHERE UserId = ? AND IsDefault = 1";
+        String sql = "SELECT VehicleId, UserId, LicensePlate, BrandName, ModelName, "
+                + "BatteryCapacityKWH, MaxChargingPowerKW_AC, MaxChargingPowerKW_DC, SupportedConnectors "
+                + "FROM Vehicles WHERE UserId = ? AND IsDefault = 1 AND IsDeleted = 0";
 
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        ps.setString(1, userId);
-        ResultSet rs = ps.executeQuery();
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
 
-        if (rs.next()) {
-            Vehicle vehicle = new Vehicle();
-            vehicle.setVehicleId(rs.getString("VehicleId"));
-            vehicle.setUserId(rs.getString("UserId"));
-            vehicle.setLicensePlate(rs.getString("LicensePlate"));
-            vehicle.setBrandName(rs.getNString("BrandName"));
-            vehicle.setModelName(rs.getNString("ModelName"));
-            vehicle.setBatteryCapacityKWH(rs.getDouble("BatteryCapacityKWH"));
+            if (rs.next()) {
+                Vehicle vehicle = new Vehicle();
+                vehicle.setVehicleId(rs.getString("VehicleId"));
+                vehicle.setUserId(rs.getString("UserId"));
+                vehicle.setLicensePlate(rs.getString("LicensePlate"));
+                vehicle.setBrandName(rs.getNString("BrandName"));
+                vehicle.setModelName(rs.getNString("ModelName"));
+                vehicle.setBatteryCapacityKWH(rs.getDouble("BatteryCapacityKWH"));
 
-            Object acPowerObj = rs.getObject("MaxChargingPowerKW_AC");
-            vehicle.setMaxChargingPowerKW_AC(acPowerObj == null ? null : rs.getDouble("MaxChargingPowerKW_AC"));
+                Object acPowerObj = rs.getObject("MaxChargingPowerKW_AC");
+                vehicle.setMaxChargingPowerKW_AC(acPowerObj == null ? null : rs.getDouble("MaxChargingPowerKW_AC"));
 
-            Object dcPowerObj = rs.getObject("MaxChargingPowerKW_DC");
-            vehicle.setMaxChargingPowerKW_DC(dcPowerObj == null ? null : rs.getDouble("MaxChargingPowerKW_DC"));
+                Object dcPowerObj = rs.getObject("MaxChargingPowerKW_DC");
+                vehicle.setMaxChargingPowerKW_DC(dcPowerObj == null ? null : rs.getDouble("MaxChargingPowerKW_DC"));
 
-            vehicle.setSupportedConnectors(rs.getNString("SupportedConnectors"));
+                vehicle.setSupportedConnectors(rs.getNString("SupportedConnectors"));
 
-            System.out.println("✅ Retrieved default vehicle for user: " + userId);
-            return vehicle;
+                System.out.println("✅ Retrieved default vehicle for user: " + userId);
+                return vehicle;
+            }
+
+            System.out.println("❌ No default vehicle found for user: " + userId);
+            return null;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error retrieving default vehicle for user ID", e);
         }
-
-        System.out.println("❌ No default vehicle found for user: " + userId);
-        return null;
-
-    } catch (SQLException e) {
-        e.printStackTrace();
-        throw new Exception("Error retrieving default vehicle for user ID", e);
     }
-}
 
     public Vehicle getVehicleById(String vehicleId) throws Exception {
-        String sql = "SELECT * FROM Vehicles WHERE VehicleId = ?";
+        String sql = "SELECT * FROM Vehicles WHERE VehicleId = ? AND IsDeleted = 0";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -225,7 +227,7 @@ public class VehicleDAO {
     public boolean updateVehicle(Vehicle vehicle) throws Exception {
         String sql = "UPDATE Vehicles SET LicensePlate = ?, BrandName = ?, ModelName = ?, "
                 + "BatteryCapacityKWH = ?, MaxChargingPowerKW_AC = ?, MaxChargingPowerKW_DC = ?, "
-                + "SupportedConnectors = ? WHERE VehicleId = ?";
+                + "SupportedConnectors = ? WHERE VehicleId = ? AND IsDeleted = 0";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -262,55 +264,25 @@ public class VehicleDAO {
     }
 
     public boolean deleteVehicle(String vehicleId) throws Exception {
-        String sql = "DELETE FROM Vehicles WHERE VehicleId = ?";
+        String sql = "UPDATE Vehicles SET IsDeleted = 1 WHERE VehicleId = ?";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, vehicleId);
             int result = ps.executeUpdate();
             if (result > 0) {
-                System.out.println("Deleted vehicle: " + vehicleId);
+                System.out.println("Soft deleted vehicle: " + vehicleId);
                 return true;
             }
             return false;
         } catch (SQLException e) {
             e.printStackTrace();
-            throw new Exception("Error deleting vehicle", e);
+            throw new Exception("Error soft deleting vehicle", e);
         }
     }
 
-//    public boolean setDefaultVehicle(String userId, String vehicleId) throws Exception {
-//        try ( Connection conn = DBUtils.getConnection()) {
-//            conn.setAutoCommit(false);
-//
-//            try ( PreparedStatement resetPs = conn.prepareStatement("UPDATE Vehicles SET IsDefault = 0 WHERE UserId = ?");  PreparedStatement setPs = conn.prepareStatement("UPDATE Vehicles SET IsDefault = 1 WHERE VehicleId = ?")) {
-//
-//                // Reset all vehicles for this user to non-default
-//                resetPs.setString(1, userId);
-//                resetPs.executeUpdate();
-//
-//                // Set the specified vehicle as default
-//                setPs.setString(1, vehicleId);
-//                int result = setPs.executeUpdate();
-//
-//                conn.commit();
-//                if (result > 0) {
-//                    System.out.println("✅ Set default vehicle: " + vehicleId + " for user: " + userId);
-//                    return true;
-//                }
-//                return false;
-//            } catch (SQLException e) {
-//                conn.rollback();
-//                throw e;
-//            }
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//            throw new Exception("Error setting default vehicle", e);
-//        }
-//    }
-
     public boolean licensePlateExists(String licensePlate) throws Exception {
-        String sql = "SELECT COUNT(*) FROM Vehicles WHERE LicensePlate = ?";
+        String sql = "SELECT COUNT(*) FROM Vehicles WHERE LicensePlate = ? AND IsDeleted = 0";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -325,28 +297,27 @@ public class VehicleDAO {
         }
         return false;
     }
-    
+
     public double getTotalEnergyByVehicle(String vehicleId) {
-    double totalEnergy = 0.0;
-    String sql = "SELECT ISNULL(SUM(EnergyDeliveredKWH), 0) AS TotalKwh " +
-                 "FROM ChargingSessions " +
-                 "WHERE VehicleId = ? AND Status = 'Completed'";
+        double totalEnergy = 0.0;
+        String sql = "SELECT ISNULL(SUM(EnergyDeliveredKWH), 0) AS TotalKwh "
+                + "FROM ChargingSessions "
+                + "WHERE VehicleId = ? AND Status = 'Completed'";
 
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        ps.setString(1, vehicleId);
+            ps.setString(1, vehicleId);
 
-        try (ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                totalEnergy = rs.getDouble("TotalKwh");
+            try ( ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    totalEnergy = rs.getDouble("TotalKwh");
+                }
             }
-        }
 
-    } catch (Exception e) {
-        e.printStackTrace();
-        System.out.println("[DEBUG ERROR] getTotalEnergyByVehicle failed for VehicleId: " + vehicleId);
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("[DEBUG ERROR] getTotalEnergyByVehicle failed for VehicleId: " + vehicleId);
+        }
+        return totalEnergy;
     }
-    return totalEnergy;
-}
 }

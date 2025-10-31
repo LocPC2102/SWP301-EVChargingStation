@@ -8,7 +8,7 @@
 <fmt:setBundle basename="i18n.messages" />
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+<link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
 <style>
     /* =================================
        MAIN ADMIN HEADER (Layout MỚI)
@@ -180,8 +180,12 @@
 <header class="admin-header">
     
     <div class="header-left">
-
-        
+        <button type="button" id="sidebar-toggle-btn" class="header-icon-btn hide-on-pc" title="Open Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+            
         <a href="/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">
             <img class="header-logo" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid Admin">
         </a>

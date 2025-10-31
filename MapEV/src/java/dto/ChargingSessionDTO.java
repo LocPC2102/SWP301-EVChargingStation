@@ -38,6 +38,7 @@ public class ChargingSessionDTO {
     private double batteryCapacityKWH;
     private double maxChargingPowerKW;
 
+    private double originalCost; 
     // Random generator for initial SOC
     private static final Random random = new Random();
 
@@ -46,24 +47,42 @@ public class ChargingSessionDTO {
     }
 
     // Constructor with core fields (updated to use double)
-    public ChargingSessionDTO(String sessionId, String userId, String vehicleId,
-            String connectorId, double basePricePerKWH, double appliedPricePerKWH,
-            String subscriptionId, Timestamp startTime, Timestamp endTime,
-            double energyDeliveredKWH, double totalCost, String status, Timestamp createdAt) {
+
+    public ChargingSessionDTO(String sessionId, String userId, String vehicleId, String connectorId, String bookingId, double basePricePerKWH, double appliedPricePerKWH, String subscriptionId, Timestamp startTime, Timestamp endTime, double energyDeliveredKWH, double freeKWhUsed, double totalCost, String status, String userInvoiceId, Timestamp createdAt, String stationName, String poleName, String connectorType, String vehicleName, String licensePlate, double batteryCapacityKWH, double maxChargingPowerKW, double originalCost) {
         this.sessionId = sessionId;
         this.userId = userId;
         this.vehicleId = vehicleId;
         this.connectorId = connectorId;
+        this.bookingId = bookingId;
         this.basePricePerKWH = basePricePerKWH;
         this.appliedPricePerKWH = appliedPricePerKWH;
         this.subscriptionId = subscriptionId;
         this.startTime = startTime;
         this.endTime = endTime;
         this.energyDeliveredKWH = energyDeliveredKWH;
+        this.freeKWhUsed = freeKWhUsed;
         this.totalCost = totalCost;
         this.status = status;
+        this.userInvoiceId = userInvoiceId;
         this.createdAt = createdAt;
+        this.stationName = stationName;
+        this.poleName = poleName;
+        this.connectorType = connectorType;
+        this.vehicleName = vehicleName;
+        this.licensePlate = licensePlate;
+        this.batteryCapacityKWH = batteryCapacityKWH;
+        this.maxChargingPowerKW = maxChargingPowerKW;
+        this.originalCost = originalCost;
     }
+
+    public double getOriginalCost() {
+        return originalCost;
+    }
+
+    public void setOriginalCost(double originalCost) {
+        this.originalCost = originalCost;
+    }
+
 
     // ===== BUSINESS LOGIC METHODS =====
     /**
