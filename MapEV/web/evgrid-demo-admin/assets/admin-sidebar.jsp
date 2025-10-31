@@ -2,6 +2,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
 <style>
     .sidebar-content {
         padding: 24px;
@@ -25,12 +26,51 @@
         height: 20px;
         flex-shrink: 0;
     }
-
+    .sidebar-close-btn {
+        position: absolute;
+        top: 10px;
+        right: 16px;
+        z-index: 10;
+        /* Tái sử dụng style .header-icon-btn từ header */
+        display: none; /* Sẽ được @media 'hide-on-pc' bật lại */
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background-color: transparent;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+        color: #6b7280; /* Màu icon xám */
+    }
+    .sidebar-close-btn:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+        color: #111827;
+    }
+    .sidebar-close-btn svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    body.dark-mode .sidebar-close-btn {
+        color: #8b949e;
+    }
+    body.dark-mode .sidebar-close-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #f0f6fc;
+    }
 </style>
 
 <div class="sidebar">
     <div class="sidebar-content">
-
+        <button type="button" id="sidebar-close-btn" class="sidebar-close-btn hide-on-pc" title="Close Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        
+        
         <ul class="nav-menu">
             <li class="nav-item ${activePage == 'dashboard' ? 'active' : ''}">
                 <a href="">
