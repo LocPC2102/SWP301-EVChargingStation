@@ -28,6 +28,7 @@ public class ViewBookingHistoryController extends HttpServlet {
             return;
         }
 
+
         try {
             User user = (User) session.getAttribute("user");
             String userId = user.getUserId();
@@ -37,7 +38,23 @@ public class ViewBookingHistoryController extends HttpServlet {
                 session.setAttribute("user", updatedUser);
             }
             // Get user's booking history
+
+//            // ✅ THÊM DEBUG LOG
+//            System.out.println("[DEBUG] ===== ViewBookingHistoryController =====");
+//            System.out.println("[DEBUG] User ID: " + user.getUserId());
+//            System.out.println("[DEBUG] Total bookings loaded: " + bookingHistory.size());
+//
+//            for (int i = 0; i < bookingHistory.size(); i++) {
+//                BookingDTO b = bookingHistory.get(i);
+//                System.out.println("[DEBUG] Booking " + (i + 1) + ":");
+//                System.out.println("  bookingId: " + b.getBookingId());
+//                System.out.println("  stationName: " + b.getStationName());
+//                System.out.println("  status: " + b.getStatus());
+//                System.out.println("  bookingFee: " + b.getBookingFee());
+//            }
+
             List<BookingDTO> bookingHistory = bookingDAO.getUserBookings(userId);
+
 
             // Set attributes for JSP
             request.setAttribute("bookings", bookingHistory);
