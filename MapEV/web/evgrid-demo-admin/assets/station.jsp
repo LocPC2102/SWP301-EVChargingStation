@@ -878,7 +878,7 @@
     </div>
 </div>
 
-<!-- Add Connector Modal -->
+<!-- Add Connector Modal - FIXED CHARGING LEVEL -->
 <div id="addConnectorModal" class="modal">
     <div class="modal-content" style="max-width: 700px;">
         <form id="addConnectorForm">
@@ -895,21 +895,19 @@
                     <div class="form-group">
                         <label for="chargingType">Charging Type <span class="required">*</span></label>
                         <select id="chargingType" name="chargingType" required>
-                            <option value="Type 1">Type 1 (SAE J1772)</option>
-                            <option value="Type 2" selected>Type 2 (IEC 62196)</option>
-                            <option value="CCS">CCS (Combined Charging System)</option>
+                            <option value="Type1">Type1</option>
+                            <option value="Type2" selected>Type2</option>
                             <option value="CHAdeMO">CHAdeMO</option>
-                            <option value="Tesla">Tesla Supercharger</option>
-                            <option value="GB/T">GB/T (Chinese Standard)</option>
+                            <option value="CCS1">CCS1</option>
+                            <option value="CCS2">CCS2</option>
                         </select>
                     </div>
 
                     <div class="form-group">
                         <label for="chargingLevel">Charging Level <span class="required">*</span></label>
                         <select id="chargingLevel" name="chargingLevel" required>
-                            <option value="Level 1">Level 1 (Slow)</option>
-                            <option value="Level 2" selected>Level 2 (Medium)</option>
-                            <option value="Level 3">Level 3 (Fast/DC)</option>
+                            <option value="AC" selected>AC</option>
+                            <option value="DC">DC</option>
                         </select>
                     </div>
                 </div>
@@ -918,13 +916,18 @@
                     <div class="form-group">
                         <label for="maxPowerKW">Max Power (kW) <span class="required">*</span></label>
                         <input type="number" id="maxPowerKW" name="maxPowerKW" required 
-                               step="0.1" min="0" placeholder="e.g., 7.4, 22, 50">
+                               step="0.1" min="0" placeholder="e.g., 7.4, 22, 50, 150">
+                        <small id="powerHint">
+                            • AC: 3.7-22 kW (slow/medium)<br>
+                            • DC: 50-500 kW (fast)
+                        </small>
                     </div>
 
                     <div class="form-group">
                         <label for="basePricePerKWH">Price (VND/kWh) <span class="required">*</span></label>
                         <input type="number" id="basePricePerKWH" name="basePricePerKWH" required 
-                               step="1" min="0" placeholder="e.g., 3000, 4000">
+                               step="100" min="0" placeholder="e.g., 3000, 3500, 4000">
+                        <small>Typical range: 2,500-4,500 VND/kWh</small>
                     </div>
                 </div>
 
@@ -932,10 +935,8 @@
                     <div class="form-group">
                         <label for="position">Position <span class="required">*</span></label>
                         <select id="position" name="position" required>
-                            <option value="Left">Left</option>
+                            <option value="Left" selected>Left</option>
                             <option value="Right">Right</option>
-                            <option value="Front">Front</option>
-                            <option value="Back">Back</option>
                         </select>
                     </div>
 
@@ -952,7 +953,7 @@
                 <div class="form-group">
                     <label for="typeDescription">Description</label>
                     <textarea id="typeDescription" name="typeDescription" rows="2"
-                              placeholder="Optional description about this connector..."></textarea>
+                              placeholder="Optional: Additional notes about this connector..."></textarea>
                 </div>
             </div>
 
