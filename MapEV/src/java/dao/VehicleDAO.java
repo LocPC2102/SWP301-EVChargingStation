@@ -13,6 +13,7 @@ public class VehicleDAO {
         vehicle.setVehicleId(rs.getString("VehicleId"));
         vehicle.setUserId(rs.getString("UserId"));
         vehicle.setLicensePlate(rs.getString("LicensePlate"));
+        vehicle.setTemplateId(rs.getString("TemplateId"));
         vehicle.setBrandName(rs.getNString("BrandName"));
         vehicle.setModelName(rs.getNString("ModelName"));
         vehicle.setBatteryCapacityKWH(rs.getDouble("BatteryCapacityKWH"));
@@ -30,10 +31,30 @@ public class VehicleDAO {
         return vehicle;
     }
 
+    // THÊM METHOD LẤY TEMPLATEID TỪ BRANDNAME VÀ MODELNAME
+    public String getTemplateIdByBrandModel(String brandName, String modelName) throws Exception {
+        String sql = "SELECT TemplateId FROM VehicleTemplates WHERE BrandName = ? AND ModelName = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setNString(1, brandName);
+            ps.setNString(2, modelName);
+
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getString("TemplateId");
+            }
+            return null; // Không tìm thấy template
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error getting TemplateId", e);
+        }
+    }
+
     public boolean addVehicle(Vehicle vehicle) throws Exception {
-        String sql = "INSERT INTO Vehicles (UserId, LicensePlate, BrandName, ModelName, BatteryCapacityKWH, "
+        String sql = "INSERT INTO Vehicles (UserId, LicensePlate, TemplateId, BrandName, ModelName, BatteryCapacityKWH, "
                 + "MaxChargingPowerKW_AC, MaxChargingPowerKW_DC, SupportedConnectors, IsDefault) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try ( Connection conn = DBUtils.getConnection()) {
             conn.setAutoCommit(false);
@@ -55,24 +76,31 @@ public class VehicleDAO {
                 try ( PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                     ps.setString(1, vehicle.getUserId());
                     ps.setString(2, vehicle.getLicensePlate());
-                    ps.setNString(3, vehicle.getBrandName());
-                    ps.setNString(4, vehicle.getModelName());
-                    ps.setDouble(5, vehicle.getBatteryCapacityKWH());
 
-                    if (vehicle.getMaxChargingPowerKW_AC() != null) {
-                        ps.setDouble(6, vehicle.getMaxChargingPowerKW_AC());
+                    if (vehicle.getTemplateId() != null && !vehicle.getTemplateId().trim().isEmpty()) {
+                        ps.setString(3, vehicle.getTemplateId());
                     } else {
-                        ps.setNull(6, Types.DOUBLE);
+                        ps.setNull(3, Types.VARCHAR);
                     }
 
-                    if (vehicle.getMaxChargingPowerKW_DC() != null) {
-                        ps.setDouble(7, vehicle.getMaxChargingPowerKW_DC());
+                    ps.setNString(4, vehicle.getBrandName());
+                    ps.setNString(5, vehicle.getModelName());
+                    ps.setDouble(6, vehicle.getBatteryCapacityKWH());
+
+                    if (vehicle.getMaxChargingPowerKW_AC() != null) {
+                        ps.setDouble(7, vehicle.getMaxChargingPowerKW_AC());
                     } else {
                         ps.setNull(7, Types.DOUBLE);
                     }
 
-                    ps.setNString(8, vehicle.getSupportedConnectors());
-                    ps.setBoolean(9, vehicle.isIsDefault());
+                    if (vehicle.getMaxChargingPowerKW_DC() != null) {
+                        ps.setDouble(8, vehicle.getMaxChargingPowerKW_DC());
+                    } else {
+                        ps.setNull(8, Types.DOUBLE);
+                    }
+
+                    ps.setNString(9, vehicle.getSupportedConnectors());
+                    ps.setBoolean(10, vehicle.isIsDefault());
 
                     int result = ps.executeUpdate();
                     if (result > 0) {
@@ -178,6 +206,7 @@ public class VehicleDAO {
                 vehicle.setVehicleId(rs.getString("VehicleId"));
                 vehicle.setUserId(rs.getString("UserId"));
                 vehicle.setLicensePlate(rs.getString("LicensePlate"));
+                vehicle.setTemplateId(rs.getString("TemplateId"));
                 vehicle.setBrandName(rs.getNString("BrandName"));
                 vehicle.setModelName(rs.getNString("ModelName"));
                 vehicle.setBatteryCapacityKWH(rs.getDouble("BatteryCapacityKWH"));
