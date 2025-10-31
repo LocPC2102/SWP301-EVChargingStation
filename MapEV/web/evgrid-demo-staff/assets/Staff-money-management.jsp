@@ -19,6 +19,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Cash Topup - Staff Dashboard</title>
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/css/responsive.css">
         <style>
             * {
                 margin: 0;
@@ -395,8 +396,15 @@
     </head>
     <body>
         <div class="app-container">
+            <div class="staff-mobile-header hide-on-pc">
+                <button type="button" id="staff-sidebar-toggle" class="staff-hamburger-btn" title="Open Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
             <jsp:include page="staff-sidebar.jsp" />
-
+            <div id="sidebar-backdrop" class="sidebar-backdrop hide-on-pc"></div>
             <div class="main-content">
                 <div class="money-container">
                     <div class="page-header-top">
@@ -521,7 +529,7 @@
                                     </div>
                                 </c:when>
                                 <c:otherwise>
-                                    <form action="${pageContext.request.contextPath}/CashTopupController" method="POST" 
+                                    <form action="${pageContext.request.contextPath}/CashTopupController" method="POST" id="topupForm"
                                           onsubmit="return confirm('Confirm top-up for ${sessionScope.foundUser.fullName}?');">
                                         <input type="hidden" name="action" value="processTopup">
                                         <input type="hidden" name="userId" value="${sessionScope.foundUser.userId}">
@@ -529,8 +537,8 @@
                                         <div class="form-grid">
                                             <div class="form-group">
                                                 <label class="form-label">Top-up Amount (VND) <span style="color: red;">*</span></label>
-                                                <input type="number" name="amount" class="form-input" 
-                                                       placeholder="Enter Amount" min="1000" step="1000" required>
+                                                <input type="text" name="amount" id="topupAmount" class="form-input" 
+                                                       placeholder="Enter Amount" min="10000" step="1000" required>
                                             </div>
 
                                             <div class="form-group">
@@ -596,5 +604,6 @@
                 </div>
             </div>
         </div>
+        <script src="${pageContext.request.contextPath}/evgrid-demo-staff/assets/js/staff-scripts.js"></script>
     </body>
 </html>

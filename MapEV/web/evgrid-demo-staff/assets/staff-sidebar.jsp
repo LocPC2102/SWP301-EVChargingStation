@@ -1,5 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-
+<link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/css/responsive.css">
 <style>
     /* Sidebar Styles */
     .sidebar {
@@ -115,14 +115,49 @@
             transition: transform 0.3s ease;
         }
 
-        .sidebar.active {
+        .sidebar.open { 
             transform: translateX(0);
         }
     }
+    .sidebar-close-btn {
+        position: absolute;
+        top: 10px;
+        right: 16px;
+        z-index: 10;
+        
+        /* Chỉ hiển thị trên mobile/tablet */
+        display: none; 
+        
+        /* Style cơ bản */
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background-color: transparent;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+        color: #6b7280;
+    }
+    .sidebar-close-btn:hover {
+        background-color: #f3f4f6;
+        color: #10b981;
+    }
+    .sidebar-close-btn svg {
+        width: 24px;
+        height: 24px;
+    }
 </style>
 
-<div class="sidebar">
+<div class="sidebar" id="staff-sidebar">
     <div class="sidebar-content">
+        
+        <button type="button" id="staff-sidebar-close" class="sidebar-close-btn hide-on-pc" title="Close Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
         <a href="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">
             <img class="logo-img" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid Staff">
         </a>

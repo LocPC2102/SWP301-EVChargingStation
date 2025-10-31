@@ -610,9 +610,19 @@
             /* Full width items in Add Vehicle form - Supported Connectors & Vehicle Status */
             #addVehicleForm > div.full-width { /* Changed to use class for better specificity */
                 grid-column: span 2;
+                 display: flex !important; /* Ghi đè flex-direction */
+    flex-direction: row !important; /* Hiển thị theo chiều ngang */
+                align-items: center;
+                justify-content: flex-start; 
+                gap: 8px;
             }
 
-            /* Form groups in Add Vehicle */
+            #addVehicleForm > div.full-width label {
+                margin: 0;
+                white-space: nowrap;
+            }
+
+            /*Form groups in Add Vehicle*/
             #addVehicleForm > div {
                 display: flex;
                 flex-direction: column;
@@ -628,7 +638,7 @@
                 font-size: 14px;
                 color: #1f2937;
                 transition: all 0.3s ease;
-                width: 100%;
+                /*width: 100%;*/
             }
 
             #addVehicleForm input:focus,
@@ -717,7 +727,7 @@
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
                 padding: 4px 8px;
-                        background-color: #f9fafb !important; /* Match readonly input background */
+                background-color: #f9fafb !important; /* Match readonly input background */
                 cursor: not-allowed !important; /* Match readonly input cursor */
             }
 
@@ -1783,7 +1793,7 @@
                                             </div>
                                         </div>
 
-                                       <div id="editForm_${vehicle.vehicleId}" class="edit-vehicle-form">
+                                        <div id="editForm_${vehicle.vehicleId}" class="edit-vehicle-form">
                                             <form action="${pageContext.request.contextPath}/MainController" method="post">
                                                 <input type="hidden" name="action" value="updateVehicle">
                                                 <input type="hidden" name="vehicleId" value="${vehicle.vehicleId}">
@@ -2059,10 +2069,10 @@
                     <div class="full-width">
                         <label for="isDefaultCheckbox">Set as Default Vehicle:</label>
                         <input type="checkbox" id="isDefaultCheckbox" name="isDefault" value="1">
-                        <small style="color:#6b7280; display:block; margin-top:6px;">
-                            Only one vehicle can be default. Checking this will set this vehicle as default.
-                        </small>
                     </div>
+                    <small style="color:#6b7280; display:block; margin-top:6px;">
+                        Only one vehicle can be default. Checking this will set this vehicle as default.
+                    </small>
                     <button type="submit" class="modal-submit-btn full-width-button">Add Vehicle</button>
                 </form>
             </div>

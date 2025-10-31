@@ -31,6 +31,7 @@ public class StationController extends HttpServlet {
             String minPriceStr = request.getParameter("minPrice");
             String maxPriceStr = request.getParameter("maxPrice");
             
+            
             Double minPrice = null;
             Double maxPrice = null;
             
@@ -49,9 +50,27 @@ public class StationController extends HttpServlet {
             System.out.println("Search params - text:" + searchText + ", connectorType:" + connectorType + 
                              ", status:" + status + ", speed:" + chargingSpeed);
             System.out.println("Found stations: " + stations.size());
+            
+            // ✅ THÊM DEBUG ĐỂ KIỂM TRA BOOKING FEE
+            for (StationDTO station : stations) {
+                System.out.println("[DEBUG] Controller - Station: " + station.getName() + 
+                                 ", BookingFee: " + station.getBookingFee());
+            }
 
             Gson gson = new Gson();
             String json = gson.toJson(stations);
+            
+            // ✅ THÊM DEBUG ĐỂ XEM JSON OUTPUT
+            System.out.println("[DEBUG] JSON sample (first 500 chars): " + 
+                             (json.length() > 500 ? json.substring(0, 500) + "..." : json));
+            
+            // ✅ KIỂM TRA XEM JSON CÓ CHỨA "bookingFee" KHÔNG
+            if (json.contains("\"bookingFee\"")) {
+                System.out.println("[SUCCESS] JSON contains 'bookingFee' field");
+            } else {
+                System.err.println("[ERROR] JSON does NOT contain 'bookingFee' field!");
+            }
+            
             response.getWriter().print(json);
             
         } catch (Exception e) {
@@ -60,4 +79,4 @@ public class StationController extends HttpServlet {
             response.getWriter().print("[]");
         }
     }
-}
+}       
