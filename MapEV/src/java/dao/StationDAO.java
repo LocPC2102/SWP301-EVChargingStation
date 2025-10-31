@@ -25,6 +25,7 @@ public class StationDAO {
 
         // ✅ THÊM BookingFee vào SELECT
         StringBuilder sql = new StringBuilder(
+
                 "SELECT DISTINCT s.StationId, s.StationName AS Name, s.Address, s.Latitude, s.Longitude, "
                 + "s.ServiceHours, s.Status, s.BookingFee "
                 + "FROM ChargingStations s "
@@ -262,6 +263,7 @@ public class StationDAO {
 
         // 1. Get station basic info with BookingFee
         StationDTO station = getStationByIdWithBookingFee(stationId); // ✅ CHANGE
+
         if (station == null) {
             throw new SQLException("Station not found: " + stationId);
         }
