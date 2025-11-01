@@ -121,7 +121,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" 
                                       d="M8 14h8m-8 4h5"/>
                             </svg>
-                            <span>Subscriptions</span>
+                            <span>Manage Subscriptions</span>
                         </a>
                     </li>
 
