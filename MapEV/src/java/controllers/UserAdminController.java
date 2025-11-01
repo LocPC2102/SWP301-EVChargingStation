@@ -174,7 +174,7 @@ public class UserAdminController extends HttpServlet {
                 if (success) {
                     successMessage = "User updated successfully!";
                     // (Giữ nguyên logic gửi mail Active/Rejected/Banned...)
-                    if ("Pending".equalsIgnoreCase(oldStatus) && "Active".equalsIgnoreCase(newStatus)) {
+                    if (("Pending".equalsIgnoreCase(oldStatus)||"Rejected".equalsIgnoreCase(oldStatus)) && "Active".equalsIgnoreCase(newStatus)) {
                         sendVerificationEmail(email, fullName);
                         subscriptionDAO.assignFreePlanToUser(userId);
                         successMessage += " Free Plan has been assigned.";
