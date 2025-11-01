@@ -441,13 +441,12 @@
         .find-station-btn {
             padding: 10px 14px;
         }
-    }
-
-    @media (max-width: 768px) {
         .sidebar-toggle-btn {
             display: flex; /* Hiện nút burger trên điện thoại */
         }
     }
+
+        
     /* ✅ Reset Password Modal */
     .reset-password-modal {
         display: none;
@@ -733,7 +732,7 @@
             <c:if test="${sessionScope.user.status == 'Pending'}">
                 <span class="pending-badge">
                     <i class='bx bx-time-five'></i>
-                    Please update your ID information in your profile to verify your account.
+                    Pending Account
                 </span>
             </c:if>
             <c:if test="${sessionScope.user.status == 'Rejected'}">
@@ -982,12 +981,12 @@
 </div>
 <script>
     function toggleMobileSidebar() {
-        const sidebar = document.querySelector('.sidebar');
-        if (sidebar) {
-            // Thêm/xóa class 'active' để kích hoạt CSS [cite: 1825]
-            sidebar.classList.toggle('active');
-        }
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+        // Thêm/xóa class 'active' để kích hoạt CSS [cite: 1825]
+        sidebar.classList.toggle('active'); 
     }
+}
     function toggleUserMenu() {
         const dropdown = document.getElementById('userMenuDropdown');
         dropdown.classList.toggle('show');
