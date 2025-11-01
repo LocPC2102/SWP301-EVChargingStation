@@ -33,41 +33,60 @@
 
         <style>
             /* ========================================================================= */
-            /* === CSS ĐÃ CẬP NHẬT CHO YÊU CẦU: KÍCH THƯỚC GIÁ, BỎ VÀNG, BO TRÒN NÚT === */
+            /* === CSS MỚI: CHỦ ĐỀ XANH LÁ & TRẮNG CHO MODAL THANH TOÁN === */
             /* ========================================================================= */
 
             /* 1. Điều chỉnh kích thước giá tiền trong Pricing Table */
             .pbmit-pricing-table-box .pbminfotech-ptable-price {
-                /* Giảm kích thước phông chữ của số tiền */
-                font-size: 60px; /* Ban đầu khoảng 100px */
+                font-size: 60px;
                 line-height: 1;
             }
 
             .pbmit-pricing-table-box .pbminfotech-ptable-symbol {
-                /* Giảm kích thước phông chữ của đơn vị tiền tệ (VND) */
-                font-size: 30px; /* Ban đầu khoảng 50px */
+                font-size: 30px;
                 line-height: 1.2;
             }
 
             .pbmit-pricing-table-box .pbminfotech-ptable-frequency {
-                /* Điều chỉnh kích thước "/mo" */
                 font-size: 16px;
             }
 
-            /* 2. Điều chỉnh màu sắc cho Wallet Card (chuyển sang tông xanh lá nhạt) */
-            .wallet-card {
-                /* Xanh lá nhạt (Lime/Emerald) */
-                background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-                border: 2px solid #a7f3d0; /* Viền xanh lá */
+            /* 2. Đồng bộ Font chữ cho toàn bộ Modal */
+            .payment-modal-content {
+                font-family: "Raleway", sans-serif !important;
+            }
+
+            .payment-modal-content h3,
+            .payment-modal-content h4,
+            .payment-modal-content strong,
+            .wallet-balance,
+            .btn-payment-confirm,
+            .btn-payment-cancel {
+                font-family: "Inter", sans-serif !important;
+            }
+
+            /* 3. Wallet icon */
+            .wallet-balance-icon {
+                margin-right: 8px;
+                font-size: 18px;
+                vertical-align: middle;
+                color: #ef4444;
+            }
+
+            /* 4. Wallet Card - Trạng thái mặc định */
+            #walletCard {
+                background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+                border: 2px solid #a7f3d0 !important;
                 border-radius: 12px;
                 padding: 20px;
-                margin-bottom: 25px;
+                margin: -10px 0 20px 0;
                 position: relative;
                 overflow: hidden;
             }
 
-            .wallet-balance {
-                color: #047857; /* Màu xanh lá đậm cho số tiền */
+            /* 5. Wallet Balance */
+            #walletBalanceDisplay {
+                color: #047857 !important;
                 font-size: 20px;
                 font-weight: 700;
                 margin: 10px 0;
@@ -75,17 +94,203 @@
                 font-variant-numeric: tabular-nums;
             }
 
+            /* 6. Balance Status - Sufficient */
             #balanceStatus > div {
-                background: #d1fae5 !important; /* Xanh lá nhạt cho trạng thái Sufficient */
+                background: #d1fae5 !important;
+                padding: 8px 15px;
+                border-radius: 6px;
             }
 
-            #balanceStatus > div p {
-                color: #065f46 !important; /* Xanh lá đậm cho chữ trạng thái */
+            #balanceStatus div p {
+                margin: 0;
+                color: #065f46 !important;
+                font-weight: 600;
+                font-size: 14px;
+                font-family: "Inter", sans-serif !important;
             }
 
-            /* 3. Nút Upgrade Now (pbmit-btn-outline) - điều chỉnh tông màu viền và chữ */
+            /* 7. Current Plan Card */
+            #currentPlanSection > div {
+                background: #f0fdf4 !important;
+                border-left: 4px solid #10b981 !important;
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: -5px;
+                margin-bottom: 15px;
+            }
+
+            #currentPlanSection h4 {
+                color: #065f46 !important;
+                margin: 0 0 5px 0;
+                font-size: 14px;
+            }
+
+            #currentPlanSection p {
+                color: #065f46 !important;
+                margin: 5px 0 0 0;
+                font-size: 13px;
+            }
+
+            #currentPlanName {
+                color: #065f46 !important;
+                font-weight: 700;
+                margin: 0;
+                font-size: 18px;
+            }
+
+            /* 8. Invoice Style Summary */
+            .plan-summary-card {
+                background: #fff !important;
+                border: 2px solid #e5e7eb;
+                border-radius: 12px;
+                box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+                padding: 0;
+                margin: 15px 0;
+                min-width: 480px;
+                font-family: "Inter", sans-serif;
+            }
+
+            .invoice-header {
+                background: #f3f4f6;
+                border-bottom: 1px solid #e5e7eb;
+                padding: 15px 24px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                border-radius: 12px 12px 0 0;
+            }
+
+            .invoice-header i {
+                font-size: 22px;
+                color: #059669;
+            }
+
+            .invoice-header span {
+                font-size: 18px;
+                font-weight: 700;
+                color: #059669;
+            }
+
+            .invoice-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 0;
+                padding: 12px 24px;
+            }
+
+            .invoice-table th,
+            .invoice-table td {
+                text-align: left;
+                padding: 6px 16px;
+                font-size: 13px;
+                color: #374151;
+                white-space: nowrap;
+                line-height: 1.3;
+            }
+
+            .invoice-table th {
+                font-weight: 600;
+                color: #6b7280;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .invoice-table tr:last-child td {
+                border-bottom: none;
+            }
+
+            .invoice-total-row td {
+                font-size: 18px;
+                font-weight: 700;
+                color: #059669;
+                padding-top: 16px;
+                border-top: 2px solid #e5e7eb;
+            }
+
+            .invoice-footer {
+                background: #f9fafb;
+                border-top: 1px solid #e5e7eb;
+                padding: 14px 24px;
+                font-size: 13px;
+                color: #6b7280;
+                border-radius: 0 0 12px 12px;
+            }
+
+            /* 9. Summary Highlights */
+            #planKwhDisplay,
+            #planDiscountDisplay {
+                color: #059669 !important;
+                font-weight: 700 !important;
+            }
+
+            /* 10. Payment Note */
+            #paymentNote,
+            .payment-note {
+                background: #f0fdf4 !important;
+                border-left: 4px solid #10b981 !important;
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 15px;
+            }
+
+            #paymentNote p,
+            .payment-note p {
+                color: #065f46 !important;
+                font-size: 14px;
+                margin: 0;
+            }
+
+            #paymentNote i,
+            .payment-note i {
+                color: #10b981 !important;
+                margin-right: 8px;
+            }
+
+            /* 11. Trạng thái LỖI - Insufficient Balance */
+            #walletCard.wallet-insufficient {
+                background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%) !important;
+                border-color: #fca5a5 !important;
+            }
+
+            .wallet-insufficient #walletBalanceDisplay {
+                color: #991b1b !important;
+            }
+
+            .wallet-insufficient #balanceStatus div {
+                background: #fecaca !important;
+                padding: 8px 15px;
+                border-radius: 6px;
+            }
+
+            .wallet-insufficient #balanceStatus div p {
+                margin: 0;
+                color: #991b1b !important;
+                font-weight: 600;
+                font-size: 14px;
+            }
+
+            .insufficient-notice {
+                display: none;
+                border-left: 4px solid #ef4444 !important;
+                background: #fef2f2 !important;
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 12px;
+            }
+
+            .insufficient-notice p {
+                color: #991b1b !important;
+                margin: 0;
+                font-weight: 600;
+            }
+
+            .insufficient-notice i {
+                color: #ef4444 !important;
+                margin-right: 8px;
+            }
+
+            /* 12. Button Styles */
             .pbmit-btn-outline {
-                border: 2px solid #059669; /* Màu xanh lá đậm */
+                border: 2px solid #059669;
                 color: #059669;
                 background: transparent;
             }
@@ -95,13 +300,11 @@
                 color: #fff;
             }
 
-            /* 4. Bo tròn nút Confirm & Pay */
             .btn-payment-confirm {
                 background: linear-gradient(135deg, #10b981 0%, #059669 100%);
                 color: white;
                 padding: 15px 40px;
                 border: none;
-                /* Cập nhật: Bo tròn cực đại */
                 border-radius: 9999px;
                 font-size: 18px;
                 font-weight: 600;
@@ -122,13 +325,11 @@
                 box-shadow: none;
             }
 
-            /* 5. Bo tròn nút Cancel */
             .btn-payment-cancel {
                 background: #6b7280;
                 color: white;
                 padding: 15px 40px;
                 border: none;
-                /* Cập nhật: Bo tròn cực đại */
                 border-radius: 9999px;
                 font-size: 18px;
                 font-weight: 600;
@@ -140,113 +341,204 @@
                 background: #4b5563;
             }
 
-            /* 6. Loại bỏ màu vàng khỏi các thành phần còn lại trong Payment Modal */
-
-            /* Current Plan (Header vàng -> Đổi thành xanh lá nhạt) */
-            #currentPlanSection > div {
-                background: linear-gradient(135deg, #e0ffe0 0%, #c8f0c8 100%);
-                border-left: 4px solid #4CAF50;
-            }
-
-            #currentPlanSection h4 {
-                color: #047857;
-            }
-
-            #currentPlanName {
-                color: #047857;
-            }
-
-            #currentPlanSection p {
-                color: #047857;
-            }
-
-            /* Discount Row (Màu chữ cam/vàng -> Đổi thành xanh lá đậm) */
-            #planDiscountDisplay {
-                color: #047857 !important;
-            }
-
-            /* Payment Note (Vàng -> Đổi thành xanh lá) */
-            .payment-note {
-                background: #e0ffe0;
-                border-left: 4px solid #4CAF50;
-            }
-
-            .payment-note p {
-                color: #047857;
-            }
-
-            .payment-note i {
-                color: #047857 !important;
-            }
-
-            /* 7. Icon Khiên và Icon Cảnh báo mới trong CCCD Verification Modal */
-
-            /* Cấu trúc chứa icon trong CCCD Modal (Cho icon Khiên) */
+            /* 13. CCCD Verification Modal */
             .cccd-status-icon-wrapper {
-                background: #d1fae5; /* Nền xanh lá nhạt */
+                background: #d1fae5;
                 border-radius: 12px;
                 padding: 20px;
                 margin-bottom: 20px;
                 text-align: center;
-                display: flex; /* Căn giữa nội dung */
+                display: flex;
                 justify-content: center;
                 align-items: center;
             }
 
             .cccd-status-icon-wrapper .bx-check-shield {
                 font-size: 48px;
-                color: #10b981; /* Màu xanh lá đậm cho icon khiên */
+                color: #10b981;
             }
 
-            /* Header Icon (Icon Cảnh báo tam giác) */
             .cccd-header-icon {
                 font-size: 42px;
                 color: #fff;
             }
 
-            /* Note trong modal CCCD (Vàng -> Đổi thành xanh lá) */
             #cccdVerificationModal .payment-note {
                 background: #e0ffe0 !important;
                 border-left-color: #4CAF50 !important;
             }
+
             #cccdVerificationModal .payment-note p {
                 color: #047857 !important;
             }
+
             #cccdVerificationModal .payment-note i {
                 color: #047857 !important;
             }
 
-            /* ========================================================================= */
-            /* === ĐIỀU CHỈNH GỐC CHO NÚT TẮT MODAL === */
-            /* ========================================================================= */
-
-            /* Vấn đề 1: Nút tắt không nằm trong Modal Content */
-            /* Đặt lại thuộc tính absolute cho nút tắt, nhưng relative cho Modal Content */
-
-            /* Modal Content: Giữ nguyên để nút tắt bên trong định vị tương đối */
-            .payment-modal-content {
-                /* ... giữ nguyên các thuộc tính cũ ... */
-                position: relative; /* Cần có để nút tắt absolute hoạt động đúng */
-            }
-
-            /* Nút tắt: Định vị lại bên trong Modal Content */
+            /* 14. Modal Close Button */
             .payment-close {
                 position: absolute;
                 top: 15px;
                 right: 20px;
                 font-size: 32px;
                 font-weight: bold;
-                color: #fff; /* Màu trắng cho header đỏ */
+                color: #aaa;
                 cursor: pointer;
                 transition: color 0.2s;
-                z-index: 100; /* Đảm bảo nó luôn nằm trên cùng */
             }
 
+            .payment-close:hover {
+                color: #000;
+            }
 
-            /* ========================================================================= */
-            /* === CSS GỐC CỦA AVATAR VÀ MODAL (GIỮ NGUYÊN) === */
-            /* ========================================================================= */
+            /* 15. Modal Structure */
+            .payment-modal {
+                display: none;
+                position: fixed;
+                z-index: 9999;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0,0,0,0.6);
+                overflow: auto;
+                animation: fadeIn 0.3s ease;
+            }
 
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+
+            .payment-modal-content {
+                background-color: #f7fafc;
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                margin: 0;
+                width: calc(100% - 80px);
+                max-width: 580px;
+                min-width: 520px;
+                max-height: calc(100vh - 60px);
+                border-radius: 12px;
+                box-shadow: 0 12px 48px rgba(0,0,0,0.22);
+                animation: slideDown 0.28s ease-out;
+                overflow: hidden;
+                box-sizing: border-box;
+                padding-top: 24px;
+                padding-bottom: 24px;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translate(-50%, -60%);
+                }
+                to {
+                    opacity: 1;
+                    transform: translate(-50%, -50%);
+                }
+            }
+
+            .payment-body {
+                padding: 24px 20px 24px 20px;
+                box-sizing: border-box;
+                max-height: none;
+                overflow-y: hidden;
+                font-size: 13px;
+                line-height: 1.22;
+            }
+
+            .payment-body h3,
+            .payment-body h4 {
+                font-size: 0.98em;
+                margin: 8px 0;
+            }
+
+            .payment-body p,
+            .payment-body label,
+            .payment-body span {
+                font-size: 0.9em;
+                margin: 4px 0;
+            }
+
+            .payment-body .plan-summary-card,
+            .payment-body #walletCard,
+            .payment-body .payment-note {
+                padding: 10px 12px;
+                border-radius: 8px;
+            }
+
+            .payment-body .btn-payment-confirm,
+            .payment-body .btn-payment-cancel {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+
+            .payment-footer {
+                display: flex;
+                gap: 15px;
+                justify-content: center;
+                margin-top: 30px;
+            }
+
+            /* 16. Wallet Card Animation */
+            .wallet-card::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                right: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            }
+
+            /* 17. Free Plan Tooltip */
+            .free-plan-tooltip {
+                position: absolute;
+                bottom: -60px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #1f2937;
+                color: white;
+                padding: 10px 15px;
+                border-radius: 8px;
+                font-size: 13px;
+                white-space: nowrap;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s;
+                z-index: 1000;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            }
+
+            .free-plan-tooltip::before {
+                content: '';
+                position: absolute;
+                top: -6px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-left: 6px solid transparent;
+                border-right: 6px solid transparent;
+                border-bottom: 6px solid #1f2937;
+            }
+
+            .pbmit-button:hover .free-plan-tooltip {
+                opacity: 1;
+            }
+
+            .free-plan-tooltip i {
+                margin-right: 6px;
+                color: #fbbf24;
+            }
+
+            /* 18. Avatar Dropdown */
             .pbmit-header-avatar-dropdown {
                 position: relative;
                 margin-left: 15px;
@@ -283,23 +575,16 @@
                 height: 50px !important;
                 border-radius: 50%;
                 object-fit: cover;
-                border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
-                box-shadow:
-                    0 0 8px rgba(255, 255, 255, 0.5), /* Ánh sáng bên ngoài */
-                    inset 0 0 8px rgba(255, 255, 255, 0.3);
-                /* Hiệu ứng viền bên trong */
+                border: 2px solid rgba(255, 255, 255, 0.5);
+                box-shadow: 0 0 8px rgba(255, 255, 255, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.3);
                 transition: all 0.3s ease;
-                cursor: pointer; /* Thêm con trỏ khi hover */
+                cursor: pointer;
                 margin-right: 15px;
             }
 
             .pbmit-avatar-trigger img:hover {
                 transform: scale(1.05);
-                /* Hiệu ứng phóng to nhẹ khi hover */
-                box-shadow:
-                    0 0 12px rgba(255, 255, 255, 0.7), /* Tăng ánh sáng bên ngoài khi hover */
-                    inset 0 0 12px rgba(255, 255, 255, 0.5);
-                /* Tăng hiệu ứng viền bên trong khi hover */
+                box-shadow: 0 0 12px rgba(255, 255, 255, 0.7), inset 0 0 12px rgba(255, 255, 255, 0.5);
             }
 
             .pbmit-dropdown-menu {
@@ -374,12 +659,11 @@
                 color: #495057;
                 text-decoration: none;
                 transition: all 0.2s ease;
-                font-size: 14px;
+                cursor: pointer;
             }
 
             .pbmit-dropdown-item:hover {
                 background: #f8f9fa;
-                color: #2c3e50;
             }
 
             .pbmit-dropdown-item i {
@@ -398,170 +682,21 @@
                 color: #721c24;
             }
 
-            /* Responsive */
+            /* 19. Responsive */
             @media (max-width: 768px) {
                 .pbmit-dropdown-menu {
                     right: -50px;
                     min-width: 250px;
                 }
-            }
 
-            .payment-modal {
-                display: none;
-                position: fixed;
-                z-index: 9999;
-                left: 0;
-                top: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0,0,0,0.6);
-                overflow: auto;
-                animation: fadeIn 0.3s ease;
-            }
-
-            @keyframes fadeIn {
-                from {
-                    opacity: 0;
+                .payment-modal-content {
+                    width: calc(100% - 40px);
+                    min-width: 300px;
                 }
-                to {
-                    opacity: 1;
+
+                .invoice-table {
+                    font-size: 11px;
                 }
-            }
-
-            .payment-modal-content {
-                background-color: #fff;
-                margin: 5% auto;
-                padding: 0;
-                width: 90%;
-                max-width: 600px;
-                border-radius: 16px;
-                box-shadow: 0 12px 48px rgba(0,0,0,0.3);
-                animation: slideDown 0.3s ease-out;
-            }
-
-            @keyframes slideDown {
-                from {
-                    opacity: 0;
-                    transform: translateY(-50px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-
-
-            .payment-close {
-                position: absolute;
-                top: 15px;
-                right: 20px;
-                font-size: 32px;
-                font-weight: bold;
-                color: rgba(255,255,255,0.9);
-                cursor: pointer;
-                transition: color 0.2s;
-            }
-
-            .payment-close:hover {
-                color: #fff;
-            }
-
-            .payment-body {
-                padding: 30px;
-            }
-
-            /* .wallet-card: đã chỉnh sửa bên trên */
-
-            .wallet-card::before {
-                content: '';
-                position: absolute;
-                top: -50%;
-                right: -50%;
-                width: 200%;
-                height: 200%;
-                background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
-            }
-
-            .wallet-insufficient {
-                background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-                border-color: #fca5a5;
-            }
-
-            /* .wallet-balance: đã chỉnh sửa bên trên */
-
-            .plan-summary-card {
-                background: #f9fafb;
-                border-radius: 12px;
-                padding: 20px;
-                margin: 20px 0;
-            }
-
-            .plan-summary-row {
-                display: flex;
-                justify-content: space-between;
-                padding: 12px 0;
-                border-bottom: 1px solid #e5e7eb;
-            }
-
-            .plan-summary-row:last-child {
-                border-bottom: none;
-                padding-top: 15px;
-                font-size: 20px;
-                font-weight: 700;
-            }
-
-            .payment-footer {
-                display: flex;
-                gap: 15px;
-                justify-content: center;
-                margin-top: 30px;
-            }
-
-            /* .btn-payment-confirm: đã chỉnh sửa bên trên */
-
-            .insufficient-notice {
-                background: #fef2f2;
-                border-left: 4px solid #ef4444;
-                padding: 15px;
-                border-radius: 8px;
-                margin-top: 20px;
-            }
-            .free-plan-tooltip {
-                position: absolute;
-                bottom: -60px;
-                left: 50%;
-                transform: translateX(-50%);
-                background: #1f2937;
-                color: white;
-                padding: 10px 15px;
-                border-radius: 8px;
-                font-size: 13px;
-                white-space: nowrap;
-                opacity: 0;
-                pointer-events: none;
-                transition: opacity 0.3s;
-                z-index: 1000;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            }
-
-            .free-plan-tooltip::before {
-                content: '';
-                position: absolute;
-                top: -6px;
-                left: 50%;
-                transform: translateX(-50%);
-                border-left: 6px solid transparent;
-                border-right: 6px solid transparent;
-                border-bottom: 6px solid #1f2937;
-            }
-
-            .pbmit-button:hover .free-plan-tooltip {
-                opacity: 1;
-            }
-
-            .free-plan-tooltip i {
-                margin-right: 6px;
-                color: #fbbf24;
             }
         </style>
     </head>
@@ -719,7 +854,9 @@
 
                                                                      alt="User Avatar" 
                                                                      style="width: 40px;
-                                                                     height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     height: 40px;
+                                                                     border-radius: 50%;
+                                                                     object-fit: cover;"
                                                                      onerror="this.style.display='none';
                                                                      this.nextElementSibling.style.display='flex';">
                                                             </c:when>
@@ -730,14 +867,20 @@
                                                                      alt="User Avatar" 
 
                                                                      style="width: 40px;
-                                                                     height: 40px; border-radius: 50%; object-fit: cover;"
+                                                                     height: 40px;
+                                                                     border-radius: 50%;
+                                                                     object-fit: cover;"
                                                                      onerror="this.style.display='none';
                                                                      this.nextElementSibling.style.display='flex';">
                                                             </c:otherwise>
 
                                                         </c:choose>
                                                         <div style="display: none;
-                                                             width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center;
+                                                             width: 40px;
+                                                             height: 40px;
+                                                             border-radius: 50%;
+                                                             background: linear-gradient(135deg, #10b981, #059669);
+                                                             align-items: center;
                                                              justify-content: center;">
                                                             <i class="pbmit-base-icon-user-3" style="font-size: 20px;
                                                                color: white;"></i>
@@ -747,9 +890,12 @@
                                                     <c:otherwise>
 
                                                         <div style="width: 50px;
-                                                             height: 50px; border-radius: 50%;
+                                                             height: 50px;
+                                                             border-radius: 50%;
                                                              background: linear-gradient(135deg, #10b981, #059669);
-                                                             display: flex; align-items: center; justify-content: center;
+                                                             display: flex;
+                                                             align-items: center;
+                                                             justify-content: center;
                                                              border: 2px solid rgba(255, 255, 255, 0.5); /* Border mờ */
                                                              box-shadow: 0 0 8px rgba(16, 185, 129, 0.5), /* Ánh sáng bên ngoài màu xanh */
 
@@ -787,7 +933,9 @@
 
                                                                              alt="User Avatar" 
                                                                              style="width: 50px;
-                                                                             height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             height: 50px;
+                                                                             border-radius: 50%;
+                                                                             object-fit: cover;"
                                                                              onerror="this.style.display='none';
                                                                              this.nextElementSibling.style.display='flex';">
                                                                     </c:when>
@@ -798,14 +946,20 @@
                                                                              alt="User Avatar" 
 
                                                                              style="width: 50px;
-                                                                             height: 50px; border-radius: 50%; object-fit: cover;"
+                                                                             height: 50px;
+                                                                             border-radius: 50%;
+                                                                             object-fit: cover;"
                                                                              onerror="this.style.display='none';
                                                                              this.nextElementSibling.style.display='flex';">
                                                                     </c:otherwise>
 
                                                                 </c:choose>
                                                                 <div style="display: none;
-                                                                     width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); align-items: center;
+                                                                     width: 50px;
+                                                                     height: 50px;
+                                                                     border-radius: 50%;
+                                                                     background: linear-gradient(135deg, #10b981, #059669);
+                                                                     align-items: center;
                                                                      justify-content: center;">
                                                                     <i class="pbmit-base-icon-user-3" style="font-size: 24px;
                                                                        color: white;"></i>
@@ -815,9 +969,11 @@
                                                             <c:otherwise>
 
                                                                 <div style="width: 40px;
-                                                                     height: 40px; border-radius: 50%;
+                                                                     height: 40px;
+                                                                     border-radius: 50%;
                                                                      background: linear-gradient(135deg, #10b981, #059669);
-                                                                     display: flex; align-items: center;
+                                                                     display: flex;
+                                                                     align-items: center;
                                                                      justify-content: center;">
                                                                     <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.3" viewBox="0 0 24 24">
 
@@ -872,7 +1028,10 @@
                                                 <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
 
                                                     <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%;
-                                                            text-align: left; background: none; border: none; cursor: pointer;">
+                                                            text-align: left;
+                                                            background: none;
+                                                            border: none;
+                                                            cursor: pointer;">
                                                         <i class="pbmit-base-icon-logout"></i>
 
                                                         <span>Logout</span>
@@ -1079,7 +1238,9 @@
                                                                         <c:choose>
                                                                             <c:when test="${not empty sessionScope.activeSubscription && 
                                                                                             fn:toLowerCase(fn:trim(sessionScope.activeSubscription.planName)) == fn:toLowerCase(fn:trim(plan.planName))}">
-                                                                                    <button class="pbmit-btn" style="background: #28a745; cursor: default; pointer-events: none;" disabled>
+                                                                                    <button class="pbmit-btn" style="background: #28a745;
+                                                                                            cursor: default;
+                                                                                            pointer-events: none;" disabled>
                                                                                         <span class="pbmit-button-text">Using</span>	
                                                                                         <span class="pbmit-button-icon-wrapper">
                                                                                             <span class="pbmit-button-icon">
@@ -1091,7 +1252,9 @@
 
                                                                             <c:when test="${hasUsedFreePlan}">
                                                                                 <a href="#" class="pbmit-btn pbmit-btn-outline" 
-                                                                                   style="opacity: 0.6; cursor: not-allowed; pointer-events: none;"
+                                                                                   style="opacity: 0.6;
+                                                                                   cursor: not-allowed;
+                                                                                   pointer-events: none;"
                                                                                    onclick="return false;">
                                                                                     <span class="pbmit-button-text">Not Available</span>	
                                                                                     <span class="pbmit-button-icon-wrapper">
@@ -1207,12 +1370,19 @@
                             <div style="text-align: center;">
 
                                 <div style="background: rgba(255,255,255,0.2);
-                                     width: 80px; height: 80px; margin: 0 auto 15px; border-radius: 50%; display: flex; align-items: center;
+                                     width: 80px;
+                                     height: 80px;
+                                     margin: 0 auto 15px;
+                                     border-radius: 50%;
+                                     display: flex;
+                                     align-items: center;
                                      justify-content: center;">
                                     <i class='bxr bx-alert-triangle cccd-header-icon'></i>
                                 </div>
                                 <h3 style="color: #fff;
-                                    margin: 0; font-size: 24px; font-weight: 600;">CCCD Verification Required</h3>
+                                    margin: 0;
+                                    font-size: 24px;
+                                    font-weight: 600;">CCCD Verification Required</h3>
                             </div>
                         </div>
 
@@ -1225,18 +1395,24 @@
                                 </div>
 
                                 <h4 id="cccdModalTitle" style="color: #1f2937;
-                                    margin-bottom: 10px; font-size: 18px;">CCCD Update Required</h4>
+                                    margin-bottom: 10px;
+                                    font-size: 18px;">CCCD Update Required</h4>
                                 <p id="cccdModalMessage" style="color: #6b7280;
-                                   line-height: 1.6; margin: 0;">
+                                   line-height: 1.6;
+                                   margin: 0;">
                                     You need to update your CCCD information before subscribing to a plan.
                                 </p>
 
                             </div>
 
                             <div style="background: #fef3c7;
-                                 border-left: 4px solid #fbbf24; padding: 15px; border-radius: 8px; margin-bottom: 25px;">
+                                 border-left: 4px solid #fbbf24;
+                                 padding: 15px;
+                                 border-radius: 8px;
+                                 margin-bottom: 25px;">
                                 <p style="margin: 0;
-                                   color: #92400e; font-size: 14px;">
+                                   color: #92400e;
+                                   font-size: 14px;">
                                     <i class="pbmit-base-icon-info" style="color: #f59e0b;
                                        margin-right: 8px;"></i>
                                     <strong>Note:</strong> Your CCCD information will be reviewed by admin before you can subscribe.
@@ -1249,7 +1425,9 @@
                                 <a href="${pageContext.request.contextPath}/ViewProfileController" 
                                    class="btn-payment-confirm" 
 
-                                   style="width: 100%; text-decoration: none; text-align: center;
+                                   style="width: 100%;
+                                   text-decoration: none;
+                                   text-align: center;
                                    display: block;">
                                     <i class="pbmit-base-icon-edit" style="margin-right: 8px;"></i>
                                     Update CCCD Now
@@ -1276,10 +1454,15 @@
                         <div class="payment-body">
                             <div id="walletCard" class="wallet-card">
                                 <div style="display: flex;
-                                     justify-content: space-between; align-items: center; position: relative; z-index: 1;">
+                                     justify-content: space-between;
+                                     align-items: center;
+                                     position: relative;
+                                     z-index: 1;">
                                     <div>
                                         <h4 style="margin: 0 0 5px 0;
-                                            color: #64748b; font-size: 14px; font-weight: 600;">💳 WALLET BALANCE</h4>
+                                            color: #64748b;
+                                            font-size: 14px;
+                                            font-weight: 600;"><i class='bx bxs-wallet wallet-balance-icon'></i> WALLET BALANCE</h4>
                                         <div id="walletBalanceDisplay" class="wallet-balance" style="color: #0ea5e9;">
                                             <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,##0" /> VND
 
@@ -1293,13 +1476,20 @@
 
                             <div id="currentPlanSection" style="display: none;">
                                 <div style="background: #fef3c7;
-                                     border-left: 4px solid #fbbf24; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                                     border-left: 4px solid #fbbf24;
+                                     padding: 15px;
+                                     border-radius: 8px;
+                                     margin-bottom: 20px;">
                                     <h4 style="margin: 0 0 5px 0;
-                                        font-size: 14px; color: #92400e;">Current Plan</h4>
+                                        font-size: 14px;
+                                        color: #92400e;">Current Plan</h4>
                                     <p id="currentPlanName" style="margin: 0;
-                                       font-size: 18px; font-weight: 700; color: #f59e0b;"></p>
+                                       font-size: 18px;
+                                       font-weight: 700;
+                                       color: #f59e0b;"></p>
                                     <p style="margin: 5px 0 0 0;
-                                       font-size: 13px; color: #92400e;">
+                                       font-size: 13px;
+                                       color: #92400e;">
                                         Expires on: <span id="currentPlanExpiry"></span>
                                     </p>
 
@@ -1307,556 +1497,586 @@
                             </div>
 
                             <div class="plan-summary-card">
-                                <h4 style="margin: 0 0 15px 0;
-                                    font-size: 18px; color: #1e293b;">Payment Summary</h4>
-
-                                <div class="plan-summary-card">
-
-                                    <h4 style="margin: 0 0 15px 0; font-size: 18px;
-                                        color: #1e293b;">Payment Summary</h4>
-
-                                    <div class="plan-summary-row">
-                                        <span style="color: #64748b;">New Plan:</span>
-
-                                        <strong id="newPlanName" style="color: #1e293b;"></strong>
-                                    </div>
-
-                                    <div class="plan-summary-row">
-
-                                        <span style="color: #64748b;">Monthly Fee:</span>
-                                        <strong id="planFeeDisplay" style="color: #1e293b;"></strong>
-
-                                    </div>
-
-                                    <div class="plan-summary-row">
-                                        <span style="color: #64748b;">Included 
-                                            kWh:</span>
-                                        <strong id="planKwhDisplay" style="color: #10b981;"></strong>
-                                    </div>
-
-
-                                    <div id="discountRow" class="plan-summary-row" style="display: none;">
-                                        <span style="color: #64748b;">Charging Discount:</span>
-
-                                        <strong id="planDiscountDisplay" style="color: #f59e0b;"></strong>
-                                    </div>
+                                <div class="invoice-header">
+                                    <i class='bx bx-receipt'></i>
+                                    <span>Invoice</span>
                                 </div>
-
-
-                                <div id="insufficientNotice" class="insufficient-notice" style="display: none;">
-                                    <p style="margin: 0;
-                                       color: #991b1b; font-weight: 600;">
-                                        <i class="pbmit-base-icon-close" style="color: #ef4444;
-                                           margin-right: 8px;"></i>
-                                        Insufficient wallet balance. Please top up your wallet to continue.
-                                    </p>
-
-                                </div>
-
-                                <div id="paymentNote" class="payment-note">
-
-                                    <p style="margin: 0;
-                                       color: #92400e; font-size: 14px;">
-                                        <i class="pbmit-base-icon-info" style="color: #f59e0b;
-                                           margin-right: 8px;"></i>
-                                        <strong>Note:</strong> The payment will be deducted from your wallet immediately upon confirmation.
-                                    </p>
-
-                                </div>
-
-                                <div class="payment-footer">
-
-                                    <form id="paymentForm" method="post" action="${pageContext.request.contextPath}/SubscribeController" style="display: inline;">
-                                        <input type="hidden" name="action" value="confirmSubscribe">
-
-                                        <input type="hidden" id="selectedPlanId" name="planId" value="">
-                                        <button type="submit" id="confirmPaymentBtn" class="btn-payment-confirm">
-
-                                            Confirm & Pay
-                                        </button>
-                                    </form>
-
-
-                                    <button type="button" class="btn-payment-cancel" onclick="closePaymentModal()">
-                                        Cancel
-                                    </button>
-
+                                <table class="invoice-table">
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Details</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Subscription Plan</td>
+                                        <td id="newPlanName"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monthly Fee</td>
+                                        <td id="planFeeDisplay"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Free kWh Included</td>
+                                        <td id="planKwhDisplay"></td>
+                                    </tr>
+                                    <tr id="discountRow">
+                                        <td>Discount</td>
+                                        <td id="planDiscountDisplay"></td>
+                                    </tr>
+                                    <tr class="invoice-total-row">
+                                        <td>Total Payment</td>
+                                        <td id="totalPaymentDisplay"></td> <!-- Changed ID -->
+                                    </tr>
+                                </table>
+                                <div class="invoice-footer">
+                                    Please review plan details and confirm payment to activate your subscription.
                                 </div>
                             </div>
+
+
+                            <div id="insufficientNotice" class="insufficient-notice" style="display: none;">
+                                <p>
+                                    <i class="pbmit-base-icon-close"></i>
+                                    Insufficient wallet balance. Please top up your wallet to continue.
+                                </p>
+
+                            </div>
+
+                            <div id="paymentNote" class="payment-note">
+
+
+                                <p>
+                                    <i class="pbmit-base-icon-info"></i>
+                                    <strong>Note:</strong> The payment will be deducted from your wallet immediately upon confirmation.
+                                </p>
+
+                            </div>
+
+                            <div class="payment-footer">
+
+                                <form id="paymentForm" method="post" action="${pageContext.request.contextPath}/SubscribeController" style="display: inline;">
+                                    <input type="hidden" name="action" value="confirmSubscribe">
+
+                                    <input type="hidden" id="selectedPlanId" name="planId" value="">
+                                    <button type="submit" id="confirmPaymentBtn" class="btn-payment-confirm">
+
+                                        Confirm & Pay
+                                    </button>
+                                </form>
+
+
+                                <button type="button" class="btn-payment-cancel" onclick="closePaymentModal()">
+                                    Cancel
+                                </button>
+
+                            </div>
                         </div>
-
-                    </div>
-
-
-                </div>
-                <footer class="site-footer"></footer>
-                <script>
-
-                    fetch('${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/footer.jsp?v=' + new Date().getTime())
-                            .then(response => response.text())
-                            .then(data => {
-
-                                document.querySelector('.site-footer').innerHTML = data;
-                            })
-                            .catch(error => console.error('Error loading footer:', error));
-                </script>
-                <div class="pbmit-search-overlay">
-                    <div class="pbmit-icon-close">
-
-                        <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="28.163" height="28.163"
-                             viewBox="0 0 26.163 26.163">
-                        <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
-                        <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
-
-                        </svg>
-                    </div>
-                    <div class="pbmit-search-outer">
-                        <form class="pbmit-site-searchform">
-
-                            <input type="search" class="form-control field searchform-s" name="s" placeholder="Search …">
-                            <button type="submit"></button>
-                        </form>
                     </div>
 
                 </div>
-                <div class="pbmit-progress-wrap">
-                    <svg class="pbmit-progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
 
-                    <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"></path>
+
+            </div>
+            <footer class="site-footer"></footer>
+            <script>
+
+                fetch('${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/footer.jsp?v=' + new Date().getTime())
+                        .then(response => response.text())
+                        .then(data => {
+
+                            document.querySelector('.site-footer').innerHTML = data;
+                        })
+                        .catch(error => console.error('Error loading footer:', error));
+            </script>
+            <div class="pbmit-search-overlay">
+                <div class="pbmit-icon-close">
+
+                    <svg class="qodef-svg--close qodef-m" xmlns="http://www.w3.org/2000/svg" width="28.163" height="28.163"
+                         viewBox="0 0 26.163 26.163">
+                    <rect width="36" height="1" transform="translate(0.707) rotate(45)"></rect>
+                    <rect width="36" height="1" transform="translate(0 25.456) rotate(-45)"></rect>
+
                     </svg>
                 </div>
-            </div>
+                <div class="pbmit-search-outer">
+                    <form class="pbmit-site-searchform">
 
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.min.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/popper.min.js"></script>
-
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/bootstrap.min.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.waypoints.min.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.appear.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/numinate.min.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/swiper.min.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.magnific-popup.min.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/circle-progress.js"></script>
-
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.countdown.min.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/aos.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/ScrollTrigger.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/SplitText.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/magnetic.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap-animation.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/theia-sticky-sidebar.js"></script>
-            <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/scripts.js"></script>
-
-            <script>(function () {
-                        function c() {
-
-                            var b = a.contentDocument || a.contentWindow.document;
-                            if (b) {
-                                var d = b.createElement('script');
-                                d.innerHTML = "window.__CF$cv$params={r:'98094c9c48c4fd02',t:'MTc1ODExOTQwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
-                                b.getElementsByTagName('head')[0].appendChild(d)
-                            }
-                        }
-                        if (document.body) {
-
-                            var a = document.createElement('iframe');
-                            a.height = 1;
-                            a.width = 1;
-                            a.style.position = 'absolute';
-                            a.style.top = 0;
-                            a.style.left = 0;
-                            a.style.border = 'none';
-                            a.style.visibility = 'hidden';
-                            document.body.appendChild(a);
-                            if ('loading' !== document.readyState)
-                                c();
-                            else if (window.addEventListener)
-                                document.addEventListener('DOMContentLoaded', c);
-                            else {
-                                var e = document.onreadystatechange ||
-                                        function () { };
-                                document.onreadystatechange = function (b) {
-                                    e(b);
-                                    'loading' !== document.readyState && (document.onreadystatechange = e, c())
-                                }
-                            }
-                        }
-
-                    })();</script>
-            <script defer
-                    src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
-                    integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
-                    data-cf-beacon='{"rayId":"98094c9c48c4fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
-            crossorigin="anonymous"></script>
-
-            <script>
-                    document.addEventListener('DOMContentLoaded', function () {
-                        const avatarTrigger = document.querySelector('.pbmit-avatar-trigger');
-                        const dropdownMenu = document.querySelector('.pbmit-dropdown-menu');
-
-                        if (avatarTrigger && dropdownMenu) {
-                            // Toggle dropdown on click
-                            avatarTrigger.addEventListener('click', function (e) {
-
-                                e.preventDefault();
-                                e.stopPropagation();
-
-                                // Toggle dropdown
-
-                                dropdownMenu.classList.toggle('show');
-                                avatarTrigger.classList.toggle('active');
-                            });
-                            // Close dropdown when clicking outside
-                            document.addEventListener('click', function (e) {
-                                if (!avatarTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) {
-
-                                    dropdownMenu.classList.remove('show');
-                                    avatarTrigger.classList.remove('active');
-                                }
-
-                            });
-
-                            // Close dropdown on escape key
-                            document.addEventListener('keydown', function (e) {
-                                if (e.key === 'Escape') {
-
-                                    dropdownMenu.classList.remove('show');
-                                    avatarTrigger.classList.remove('active');
-                                }
-
-                            });
-                            // Handle dropdown item clicks
-                            const dropdownItems = document.querySelectorAll('.pbmit-dropdown-item');
-                            dropdownItems.forEach(function (item) {
-                                item.addEventListener('click', function (e) {
-                                    // Add your custom logic here for each menu item
-
-                                    const itemText = this.querySelector('span').textContent;
-
-                                    switch (itemText) {
-                                        case
-                                                'Xem thông tin tài khoản':
-                                            console.log('Navigate to account info');
-                                            // window.location.href = 'account-info.jsp';
-
-                                            break;
-                                        case 'Hồ sơ driver':
-
-                                            console.log('Navigate to driver profile');
-                                            // window.location.href = 'driver-profile.jsp';
-
-                                            break;
-                                        case 'Cài đặt':
-
-                                            console.log('Navigate to settings');
-                                            // window.location.href = 'settings.jsp';
-                                            break;
-                                        case 'Trợ giúp':
-                                            console.log('Navigate to help');
-                                            // window.location.href = 'help.jsp';
-                                            break;
-                                        case 'Đăng xuất':
-                                            console.log('Logout user');
-                                            // Add logout logic here
-                                            // window.location.href = 'logout.jsp';
-                                            break;
-                                    }
-
-                                    // Close dropdown after click
-                                    dropdownMenu.classList.remove('show');
-                                    avatarTrigger.classList.remove('active');
-                                });
-                            });
-                        }
-                    });
-            </script>
-            <div id="subscriptionAlertModal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
-                <div style="position: relative; background-color: #fff; margin: 10% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
-
-                    <span onclick="closeSubscriptionAlert()" style="position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer;">&times;</span>
-
-                    <div style="text-align: center; margin-bottom: 20px;">
-                        <i class="pbmit-base-icon-info" style="font-size: 48px; color: #ffc107;"></i>
-                    </div>
-
-
-                    <h3 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Active Subscription</h3>
-
-                    <p id="alertMessage" style="text-align: center;
-                       color: #6c757d; line-height: 1.6; margin-bottom: 25px;">
-                    </p>
-
-                    <div style="text-align: center;">
-
-                        <button onclick="closeSubscriptionAlert()" style="background: #10b981; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-size: 16px; cursor: pointer;
-                                transition: all 0.3s;">
-                            OK, Got it
-                        </button>
-                    </div>
+                        <input type="search" class="form-control field searchform-s" name="s" placeholder="Search …">
+                        <button type="submit"></button>
+                    </form>
                 </div>
 
             </div>
+            <div class="pbmit-progress-wrap">
+                <svg class="pbmit-progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
 
+                <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"></path>
+                </svg>
+            </div>
+        </div>
 
-            <script>
-                function showSubscriptionAlert(event, currentPlan, endDate) {
-                    event.preventDefault();
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.min.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/popper.min.js"></script>
 
-                    const modal = document.getElementById('subscriptionAlertModal');
-                    const
-                            message = document.getElementById('alertMessage');
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/bootstrap.min.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.waypoints.min.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.appear.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/numinate.min.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/swiper.min.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.magnific-popup.min.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/circle-progress.js"></script>
 
-                    message.innerHTML = 'You are currently using <strong>' + currentPlan + '</strong> plan.<br><br>' +
-                            'Please register for a new plan on <strong>' + endDate + '</strong> when your current plan expires.';
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/jquery.countdown.min.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/aos.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/ScrollTrigger.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/SplitText.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/magnetic.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/gsap-animation.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/theia-sticky-sidebar.js"></script>
+        <script src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/js/scripts.js"></script>
 
-                    modal.style.display =
-                            'block';
-                }
+        <script>(function () {
+                    function c() {
 
-                function closeSubscriptionAlert() {
-                    document.getElementById('subscriptionAlertModal').style.display = 'none';
-                }
-
-                // Close modal when clicking outside
-
-                window.onclick = function (event) {
-                    const modal = document.getElementById('subscriptionAlertModal');
-                    if (event.target == modal) {
-                        modal.style.display = 'none';
+                        var b = a.contentDocument || a.contentWindow.document;
+                        if (b) {
+                            var d = b.createElement('script');
+                            d.innerHTML = "window.__CF$cv$params={r:'98094c9c48c4fd02',t:'MTc1ODExOTQwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='../cdn-cgi/challenge-platform/h/g/scripts/jsd/f78657f80e4b/maind41d.js';document.getElementsByTagName('head')[0].appendChild(a);";
+                            b.getElementsByTagName('head')[0].appendChild(d)
+                        }
                     }
-                }
+                    if (document.body) {
 
-                // Close modal on escape key
-                document.addEventListener('keydown', function (event) {
-                    if (event.key === 'Escape') {
+                        var a = document.createElement('iframe');
+                        a.height = 1;
+                        a.width = 1;
+                        a.style.position = 'absolute';
+                        a.style.top = 0;
+                        a.style.left = 0;
+                        a.style.border = 'none';
+                        a.style.visibility = 'hidden';
+                        document.body.appendChild(a);
+                        if ('loading' !== document.readyState)
+                            c();
+                        else if (window.addEventListener)
+                            document.addEventListener('DOMContentLoaded', c);
+                        else {
+                            var e = document.onreadystatechange ||
+                                    function () { };
+                            document.onreadystatechange = function (b) {
+                                e(b);
+                                'loading' !== document.readyState && (document.onreadystatechange = e, c())
+                            }
+                        }
+                    }
 
-                        closeSubscriptionAlert();
+                })();</script>
+        <script defer
+                src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
+                integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
+                data-cf-beacon='{"rayId":"98094c9c48c4fd02","version":"2025.8.0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"125856bf84ab44059737e93b01aa0fef","b":1}'
+        crossorigin="anonymous"></script>
+
+        <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    const avatarTrigger = document.querySelector('.pbmit-avatar-trigger');
+                    const dropdownMenu = document.querySelector('.pbmit-dropdown-menu');
+
+                    if (avatarTrigger && dropdownMenu) {
+                        // Toggle dropdown on click
+                        avatarTrigger.addEventListener('click', function (e) {
+
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            // Toggle dropdown
+
+                            dropdownMenu.classList.toggle('show');
+                            avatarTrigger.classList.toggle('active');
+                        });
+                        // Close dropdown when clicking outside
+                        document.addEventListener('click', function (e) {
+                            if (!avatarTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) {
+
+                                dropdownMenu.classList.remove('show');
+                                avatarTrigger.classList.remove('active');
+                            }
+
+                        });
+
+                        // Close dropdown on escape key
+                        document.addEventListener('keydown', function (e) {
+                            if (e.key === 'Escape') {
+
+                                dropdownMenu.classList.remove('show');
+                                avatarTrigger.classList.remove('active');
+                            }
+
+                        });
+                        // Handle dropdown item clicks
+                        const dropdownItems = document.querySelectorAll('.pbmit-dropdown-item');
+                        dropdownItems.forEach(function (item) {
+                            item.addEventListener('click', function (e) {
+                                // Add your custom logic here for each menu item
+
+                                const itemText = this.querySelector('span').textContent;
+
+                                switch (itemText) {
+                                    case
+                                            'Xem thông tin tài khoản':
+                                        console.log('Navigate to account info');
+                                        // window.location.href = 'account-info.jsp';
+
+                                        break;
+                                    case 'Hồ sơ driver':
+
+                                        console.log('Navigate to driver profile');
+                                        // window.location.href = 'driver-profile.jsp';
+
+                                        break;
+                                    case 'Cài đặt':
+
+                                        console.log('Navigate to settings');
+                                        // window.location.href = 'settings.jsp';
+                                        break;
+                                    case 'Trợ giúp':
+                                        console.log('Navigate to help');
+                                        // window.location.href = 'help.jsp';
+                                        break;
+                                    case 'Đăng xuất':
+                                        console.log('Logout user');
+                                        // Add logout logic here
+                                        // window.location.href = 'logout.jsp';
+                                        break;
+                                }
+
+                                // Close dropdown after click
+                                dropdownMenu.classList.remove('show');
+                                avatarTrigger.classList.remove('active');
+                            });
+                        });
                     }
                 });
-                // Get user info from session
-                const userWalletBalance = ${not empty sessionScope.user.walletBalance ?
-                                            sessionScope.user.walletBalance : 0};
-                const userCccd = '${not empty sessionScope.user.cccd ? sessionScope.user.cccd : ""}';
-                const userStatus = '${not empty sessionScope.user.status ?
-                                      sessionScope.user.status : ""}';
+        </script>
+        <div id="subscriptionAlertModal" style="display: none;
+             position: fixed;
+             z-index: 9999;
+             left: 0;
+             top: 0;
+             width: 100%;
+             height: 100%;
+             background-color: rgba(0,0,0,0.5);">
+            <div style="position: relative;
+                 background-color: #fff;
+                 margin: 10% auto;
+                 padding: 30px;
+                 width: 90%;
+                 max-width: 500px;
+                 border-radius: 12px;
+                 box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
 
-                console.log('=== User Info ===');
-                console.log('Wallet Balance:', userWalletBalance);
-                console.log('CCCD:', userCccd);
-                console.log('Status:', userStatus);
-                function showPaymentModal(event, planId, planName, planFee, planKwh, planDiscount, currentPlan, currentExpiry) {
-                    event.preventDefault();
-                    console.log('=== showPaymentModal called ===');
-                    console.log('Plan:', planName);
-                    console.log('Checking CCCD:', userCccd);
-                    console.log('Checking Status:', userStatus);
-                    // ✅ KIỂM TRA CCCD TRƯỚC
-                    if (!userCccd || userCccd.trim() === '') {
-                        console.log('>>> ❌ User has no CCCD, showing modal');
-                        showCccdModal('CCCD Update Required',
-                                'You need to update your CCCD information before subscribing to a plan.');
-                        return false;
-                    }
+                <span onclick="closeSubscriptionAlert()" style="position: absolute;
+                      top: 15px;
+                      right: 20px;
+                      font-size: 28px;
+                      font-weight: bold;
+                      color: #aaa;
+                      cursor: pointer;">&times;</span>
 
-                    if (userStatus !== 'Active') {
-                        console.log('>>> ❌ User not verified, status:', userStatus);
-                        showCccdModal('Account Not Verified',
-                                'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
-                        return false;
-                    }
+                <div style="text-align: center;
+                     margin-bottom: 20px;">
+                    <i class="pbmit-base-icon-info" style="font-size: 48px;
+                       color: #ffc107;"></i>
+                </div>
 
-                    console.log('>>> ✅ User is valid, showing payment modal');
-                    // Existing payment modal logic...
-                    const modal = document.getElementById('paymentModal');
-                    const walletCard = document.getElementById('walletCard');
-                    const balanceStatus = document.getElementById('balanceStatus');
-                    const confirmBtn = document.getElementById('confirmPaymentBtn');
-                    const insufficientNotice = document.getElementById('insufficientNotice');
-                    const paymentNote = document.getElementById('paymentNote');
-                    // Set plan details
-                    document.getElementById('selectedPlanId').value = planId;
-                    document.getElementById('newPlanName').textContent = planName;
-                    document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' VND';
-                    document.getElementById('planKwhDisplay').textContent = planKwh.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' kWh';
-                    // Show discount if > 0
-                    const discountRow = document.getElementById('discountRow');
-                    if (planDiscount > 0) {
-                        discountRow.style.display = 'flex';
-                        document.getElementById('planDiscountDisplay').textContent = planDiscount + '%';
-                    } else {
-                        discountRow.style.display = 'none';
-                    }
 
-                    // Show current plan if exists
-                    if (currentPlan) {
-                        document.getElementById('currentPlanSection').style.display = 'block';
-                        document.getElementById('currentPlanName').textContent = currentPlan;
-                        document.getElementById('currentPlanExpiry').textContent = currentExpiry;
-                    } else {
-                        document.getElementById('currentPlanSection').style.display = 'none';
-                    }
+                <h3 style="text-align: center;
+                    margin-bottom: 15px;
+                    color: #2c3e50;">Active Subscription</h3>
 
-                    // Check if user has enough balance
-                    const hasEnoughBalance = userWalletBalance >= planFee;
-                    if (hasEnoughBalance) {
-                        walletCard.classList.remove('wallet-insufficient');
-                        balanceStatus.innerHTML = '<div style="background: #d1fae5; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #065f46; font-weight: 600; font-size: 14px;">✓ Sufficient Balance</p></div>';
-                        confirmBtn.disabled = false;
-                        confirmBtn.style.opacity = '1';
-                        insufficientNotice.style.display = 'none';
-                        paymentNote.style.display = 'block';
-                    } else {
-                        walletCard.classList.add('wallet-insufficient');
-                        balanceStatus.innerHTML = '<div style="background: #fecaca; padding: 8px 15px; border-radius: 6px;"><p style="margin: 0; color: #991b1b; font-weight: 600; font-size: 14px;">⚠️ Insufficient</p></div>';
-                        confirmBtn.disabled = true;
-                        confirmBtn.style.opacity = '0.5';
-                        insufficientNotice.style.display = 'block';
-                        paymentNote.style.display = 'none';
-                    }
+                <p id="alertMessage" style="text-align: center;
+                   color: #6c757d;
+                   line-height: 1.6;
+                   margin-bottom: 25px;">
+                </p>
 
-                    // Show modal
-                    modal.style.display = 'block';
-                    document.body.style.overflow = 'hidden';
+                <div style="text-align: center;">
 
+                    <button onclick="closeSubscriptionAlert()" style="background: #10b981;
+                            color: white;
+                            border: none;
+                            padding: 12px 30px;
+                            border-radius: 8px;
+                            font-size: 16px;
+                            cursor: pointer;
+                            transition: all 0.3s;">
+                        OK, Got it
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <script>
+            function showSubscriptionAlert(event, currentPlan, endDate) {
+                event.preventDefault();
+
+                const modal = document.getElementById('subscriptionAlertModal');
+                const
+                        message = document.getElementById('alertMessage');
+
+                message.innerHTML = 'You are currently using <strong>' + currentPlan + '</strong> plan.<br><br>' +
+                        'Please register for a new plan on <strong>' + endDate + '</strong> when your current plan expires.';
+
+                modal.style.display =
+                        'block';
+            }
+
+            function closeSubscriptionAlert() {
+                document.getElementById('subscriptionAlertModal').style.display = 'none';
+            }
+
+            // Close modal when clicking outside
+
+            window.onclick = function (event) {
+                const modal = document.getElementById('subscriptionAlertModal');
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            }
+
+            // Close modal on escape key
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+
+                    closeSubscriptionAlert();
+                }
+            });
+            // Get user info from session
+            const userWalletBalance = ${not empty sessionScope.user.walletBalance ?
+                                        sessionScope.user.walletBalance : 0};
+            const userCccd = '${not empty sessionScope.user.cccd ? sessionScope.user.cccd : ""}';
+            const userStatus = '${not empty sessionScope.user.status ?
+                                  sessionScope.user.status : ""}';
+
+            console.log('=== User Info ===');
+            console.log('Wallet Balance:', userWalletBalance);
+            console.log('CCCD:', userCccd);
+            console.log('Status:', userStatus);
+            function showPaymentModal(event, planId, planName, planFee, planKwh, planDiscount, currentPlan, currentExpiry) {
+                event.preventDefault();
+                console.log('=== showPaymentModal called ===');
+                console.log('Plan:', planName);
+                console.log('Checking CCCD:', userCccd);
+                console.log('Checking Status:', userStatus);
+                // ✅ KIỂM TRA CCCD TRƯỚC
+                if (!userCccd || userCccd.trim() === '') {
+                    console.log('>>> ❌ User has no CCCD, showing modal');
+                    showCccdModal('CCCD Update Required',
+                            'You need to update your CCCD information before subscribing to a plan.');
                     return false;
                 }
 
-                function closePaymentModal() {
-                    const modal = document.getElementById('paymentModal');
-                    modal.style.display = 'none';
-                    document.body.style.overflow = 'auto';
+                if (userStatus !== 'Active') {
+                    console.log('>>> ❌ User not verified, status:', userStatus);
+                    showCccdModal('Account Not Verified',
+                            'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
+                    return false;
                 }
 
-                // Close modal when clicking outside
-                window.onclick = function (event) {
-                    const modal = document.getElementById('paymentModal');
-                    if (event.target === modal) {
-                        closePaymentModal();
-                    }
+                console.log('>>> ✅ User is valid, showing payment modal');
+                // Existing payment modal logic...
+                const modal = document.getElementById('paymentModal');
+                const walletCard = document.getElementById('walletCard');
+                const balanceStatus = document.getElementById('balanceStatus');
+                const confirmBtn = document.getElementById('confirmPaymentBtn');
+                const insufficientNotice = document.getElementById('insufficientNotice');
+                const paymentNote = document.getElementById('paymentNote');
+                // Set plan details
+                document.getElementById('selectedPlanId').value = planId;
+                document.getElementById('newPlanName').textContent = planName;
+                // Use Vietnamese locale so thousands separator is '.' (dot)
+                document.getElementById('planFeeDisplay').textContent = planFee.toLocaleString('vi-VN', {minimumFractionDigits: 0}) + ' VND';
+                document.getElementById('planKwhDisplay').textContent = planKwh.toLocaleString('en-US', {minimumFractionDigits: 0}) + ' kWh';
+                document.getElementById('totalPaymentDisplay').textContent = planFee.toLocaleString('vi-VN', {minimumFractionDigits: 0}) + ' VND'; // Added this line
+
+                // Show discount if > 0
+                const discountRow = document.getElementById('discountRow');
+                if (planDiscount > 0) {
+                    discountRow.style.display = 'table-row'; // Changed to table-row
+                    document.getElementById('planDiscountDisplay').textContent = planDiscount + '%';
+                } else {
+                    discountRow.style.display = 'none';
                 }
 
-                // Close modal on Escape key
-                document.addEventListener('keydown', function (event) {
-                    if (event.key === 'Escape') {
-
-                        closePaymentModal();
-                    }
-                });
-                // Check URL parameters for CCCD/verification errors
-                document.addEventListener('DOMContentLoaded', function () {
-                    const urlParams = new URLSearchParams(window.location.search);
-                    const cccdRequired = urlParams.get('cccd_required');
-                    const notVerified = urlParams.get('not_verified');
-
-
-                    if (cccdRequired === 'true') {
-                        showCccdModal('CCCD Update Required',
-                                'You need to update your CCCD information before subscribing to a plan.');
-
-
-                        // Clean URL
-                        window.history.replaceState({}, document.title, window.location.pathname);
-                    }
-
-                    if (notVerified === 'true') {
-
-                        showCccdModal('Account Not Verified',
-                                'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
-                        // Clean URL
-                        window.history.replaceState({}, document.title, window.location.pathname);
-                    }
-                });
-                function showCccdModal(title, message) {
-                    document.getElementById('cccdModalTitle').textContent = title;
-                    document.getElementById('cccdModalMessage').textContent = message;
-                    document.getElementById('cccdVerificationModal').style.display = 'block';
-                    document.body.style.overflow = 'hidden';
+                // Show current plan if exists
+                if (currentPlan) {
+                    document.getElementById('currentPlanSection').style.display = 'block';
+                    document.getElementById('currentPlanName').textContent = currentPlan;
+                    document.getElementById('currentPlanExpiry').textContent = currentExpiry;
+                } else {
+                    document.getElementById('currentPlanSection').style.display = 'none';
                 }
 
-                function closeCccdModal() {
-                    document.getElementById('cccdVerificationModal').style.display = 'none';
-                    document.body.style.overflow = 'auto';
+                // Check if user has enough balance
+                const hasEnoughBalance = userWalletBalance >= planFee;
+                if (hasEnoughBalance) {
+                    balanceStatus.innerHTML = '<div><p>✓ Sufficient Balance</p></div>';
+                    confirmBtn.disabled = false;
+                    confirmBtn.style.opacity = '1';
+                    insufficientNotice.style.display = 'none';
+                    paymentNote.style.display = 'block';
+                } else {
+                    balanceStatus.innerHTML = '<div><p><i class="bxd bx-alert-triangle"></i> Insufficient</p></div>';
+                    confirmBtn.disabled = true;
+                    confirmBtn.style.opacity = '0.5';
+                    insufficientNotice.style.display = 'block';
+                    paymentNote.style.display = 'none';
                 }
 
-                // Close modal when clicking outside
-                window.addEventListener('click', function (event) {
-                    const modal = document.getElementById('cccdVerificationModal');
-                    if (event.target === modal) {
+                // Show modal
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
 
-                        closeCccdModal();
-                    }
-                });
-                // Close modal on Escape key
-                document.addEventListener('keydown', function (event) {
-                    if (event.key === 'Escape') {
-                        closeCccdModal();
-                    }
+                return false;
+            }
 
-                });
-                document.addEventListener('DOMContentLoaded', function () {
-                    // Init AOS nếu có
+            function closePaymentModal() {
+                const modal = document.getElementById('paymentModal');
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            // Close modal when clicking outside
+            window.onclick = function (event) {
+                const modal = document.getElementById('paymentModal');
+                if (event.target === modal) {
+                    closePaymentModal();
+                }
+            }
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+
+                    closePaymentModal();
+                }
+            });
+            // Check URL parameters for CCCD/verification errors
+            document.addEventListener('DOMContentLoaded', function () {
+                const urlParams = new URLSearchParams(window.location.search);
+                const cccdRequired = urlParams.get('cccd_required');
+                const notVerified = urlParams.get('not_verified');
+
+
+                if (cccdRequired === 'true') {
+                    showCccdModal('CCCD Update Required',
+                            'You need to update your CCCD information before subscribing to a plan.');
+
+
+                    // Clean URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+
+                if (notVerified === 'true') {
+
+                    showCccdModal('Account Not Verified',
+                            'Your CCCD has been submitted but is pending admin approval. Please wait for verification before subscribing.');
+                    // Clean URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            });
+            function showCccdModal(title, message) {
+                document.getElementById('cccdModalTitle').textContent = title;
+                document.getElementById('cccdModalMessage').textContent = message;
+                document.getElementById('cccdVerificationModal').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeCccdModal() {
+                document.getElementById('cccdVerificationModal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function (event) {
+                const modal = document.getElementById('cccdVerificationModal');
+                if (event.target === modal) {
+
+                    closeCccdModal();
+                }
+            });
+            // Close modal on Escape key
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeCccdModal();
+                }
+
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+                // Init AOS nếu có
+                try {
+                    if (window.AOS && typeof AOS.init === 'function') {
+
+                        AOS.init();
+                        // small refresh after resources settle
+                        setTimeout(function () {
+
+                            AOS.refresh();
+                        }, 300);
+                    }
+                } catch (e) {
+
+                    console.warn('AOS init error', e);
+                }
+
+                // Force reflow/refresh UI after full load
+                window.addEventListener('load', function () {
+
                     try {
-                        if (window.AOS && typeof AOS.init === 'function') {
+                        if (window.AOS && typeof AOS.refresh === 'function')
+                            AOS.refresh();
+                    } catch
+                            (e) {
+                    }
+                    // trigger resize so any lazy scripts recalc visibility
+                    window.dispatchEvent(new Event('resize'));
+                });
 
-                            AOS.init();
-                            // small refresh after resources settle
-                            setTimeout(function () {
-
+                // When payment modal opens/closes, refresh AOS (modal may change layout)
+                var paymentModal = document.getElementById('paymentModal');
+                if (paymentModal) {
+                    var refreshAos = function () {
+                        try {
+                            if (window.AOS && typeof AOS.refresh === 'function')
                                 AOS.refresh();
-                            }, 300);
+                        } catch (e) {
                         }
+                    };
+                    // refresh when modal shown/hidden
+                    var observer = new MutationObserver(function () {
+                        refreshAos();
+                    });
+                    observer.observe(paymentModal, {attributes: true, attributeFilter: ['style', 'class']});
+
+                    // also refresh after close (safeguard)
+                    paymentModal.addEventListener('transitionend', refreshAos);
+                }
+
+                // small repeated refreshs (safety) in case of late assets
+                setTimeout(function () {
+                    try {
+
+                        if (window.AOS && typeof AOS.refresh === 'function')
+                            AOS.refresh();
+                        window.dispatchEvent(new Event('resize'));
                     } catch (e) {
 
-                        console.warn('AOS init error', e);
                     }
-
-                    // Force reflow/refresh UI after full load
-                    window.addEventListener('load', function () {
-
-                        try {
-                            if (window.AOS && typeof AOS.refresh === 'function')
-                                AOS.refresh();
-                        } catch
-                                (e) {
-                        }
-                        // trigger resize so any lazy scripts recalc visibility
-                        window.dispatchEvent(new Event('resize'));
-                    });
-
-                    // When payment modal opens/closes, refresh AOS (modal may change layout)
-                    var paymentModal = document.getElementById('paymentModal');
-                    if (paymentModal) {
-                        var refreshAos = function () {
-                            try {
-                                if (window.AOS && typeof AOS.refresh === 'function')
-                                    AOS.refresh();
-                            } catch (e) {
-                            }
-                        };
-                        // refresh when modal shown/hidden
-                        var observer = new MutationObserver(function () {
-                            refreshAos();
-                        });
-                        observer.observe(paymentModal, {attributes: true, attributeFilter: ['style', 'class']});
-
-                        // also refresh after close (safeguard)
-                        paymentModal.addEventListener('transitionend', refreshAos);
-                    }
-
-                    // small repeated refreshs (safety) in case of late assets
-                    setTimeout(function () {
-                        try {
-
-                            if (window.AOS && typeof AOS.refresh === 'function')
-                                AOS.refresh();
-                            window.dispatchEvent(new Event('resize'));
-                        } catch (e) {
-
-                        }
-                    }, 1200);
-                });
-            </script>
+                }, 1200);
+            });
+        </script>
     </body>
 
 </html>
