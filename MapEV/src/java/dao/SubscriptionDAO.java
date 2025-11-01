@@ -380,7 +380,8 @@ public class SubscriptionDAO {
                 + "PriceDiscountPercent, Description, Features, IsActive, "
                 + "CreatedAt, UpdatedAt "
                 + "FROM SubscriptionPlans "
-                + "ORDER BY IsActive DESC, CreatedAt DESC";
+                + "ORDER BY IsActive DESC,MonthlyFee ASC, CreatedAt DESC";
+        
 
         List<SubscriptionPlanDTO> plans = new ArrayList<>();
 

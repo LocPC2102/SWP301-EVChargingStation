@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -11,7 +12,7 @@ import utils.DBUtils;
 
 public class StationDTO {
 
-    private String stationId;  
+    private String stationId;
     private String name;
     private String address;
     private double latitude;
@@ -19,7 +20,13 @@ public class StationDTO {
     private String serviceHours;
     private String status;
     private String connectorSummary;
+    private Timestamp createdAt;
+    private Timestamp updatedAt;
     private List<ConnectorDTO> connectors;
+    private double bookingFee;
+
+    public StationDTO() {
+    }
 
     public StationDTO(String stationId, String name, String address,
             double latitude, double longitude, String serviceHours, List<ConnectorDTO> connectors) {
@@ -28,10 +35,11 @@ public class StationDTO {
         this.address = address;
         this.latitude = latitude;
         this.longitude = longitude;
-        this.serviceHours = serviceHours;   
+        this.serviceHours = serviceHours;
         this.connectors = connectors;
+        this.bookingFee = 0; // Default
     }
-    
+
     public String getStationId() {
         return stationId;
     }
@@ -88,6 +96,22 @@ public class StationDTO {
         this.status = status;
     }
 
+    public Timestamp getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Timestamp createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public Timestamp getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Timestamp updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+    
     public String getConnectorSummary() {
         return connectorSummary;
     }
@@ -100,11 +124,18 @@ public class StationDTO {
         return connectors;
     }
 
-    // getters & setters
-    public void setConnectors(List<ConnectorDTO> connectors) {    
+    public void setConnectors(List<ConnectorDTO> connectors) {
         this.connectors = connectors;
     }
-   
+    
+    public double getBookingFee() {
+        return bookingFee;
+    }
+
+    public void setBookingFee(double bookingFee) {
+        this.bookingFee = bookingFee;
+    }
+
     @Override
     public String toString() {
         return "StationDTO{"
@@ -113,10 +144,12 @@ public class StationDTO {
                 + ", address='" + address + '\''
                 + ", latitude=" + latitude
                 + ", longitude=" + longitude
-        + ", serviceHours='" + serviceHours + '\''
+                + ", serviceHours='" + serviceHours + '\''
                 + ", status='" + status + '\''
                 + ", connectorSummary='" + connectorSummary + '\''
                 + ", connectors=" + connectors
+                + ", createdAt=" + createdAt
+                + ", updatedAt=" + updatedAt
                 + '}';
     }
 
