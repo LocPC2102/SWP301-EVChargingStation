@@ -79,7 +79,7 @@
                 background: white;
                 border-radius: 16px;
                 padding: 32px;
-                margin-bottom: 32px;
+                margin-bottom: 16px;
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
                 border: 1px solid #e5e7eb;
                 display: flex;
@@ -201,7 +201,7 @@
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
                 gap: 24px;
-                margin-bottom: 32px;
+                margin-bottom: 16px;
             }
 
             .stat-card {
@@ -259,6 +259,16 @@
                 line-height: 1.2;
             }
 
+            /*cccd*/
+            .id-section {
+                background: white;
+                border-radius: 16px;
+                padding: 28px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                border: 1px solid #e5e7eb;
+                margin-bottom: 16px;
+            }
+            
             /* Vehicle Section */
             .vehicle-section {
                 background: white;
@@ -1661,6 +1671,54 @@
                         </button>
                     </div>
 
+                    <div class="id-section">
+                        <div class="section-header">
+                            <h3 class="section-title">CCCD Information</h3>
+                        </div>
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.user.cccd}">
+                                <div class="cccd-info">
+                                    <div class="info-block">
+                                        <div class="info-text">
+                                            <h4>CCCD Number: ${sessionScope.user.cccd}</h4>
+                                            <c:if test="${sessionScope.user.status == 'Active'}">
+                                                <p>Verified Account</p>
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.status == 'Pending'}">
+                                                <p>Your account is pending. Please upload your CCCD and wait for us to check your Citizen Identification Card.</p>
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.status == 'Rejected'}">
+                                                <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see detail.</p>
+                                            </c:if>
+                                        </div>
+                                        <div class="image-gallery">
+                                            <c:if test="${sessionScope.user.cccdFront != null}">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front" 
+                                                     alt="CCCD Front" 
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front', 'CCCD Front')"
+                                                     title="Click to view full size">
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.cccdBack != null}">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back" 
+                                                     alt="CCCD Back" 
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back', 'CCCD Back')"
+                                                     title="Click to view full size">
+                                            </c:if>
+                                        </div>
+                                    </div>
+                                </div>
+                            </c:when>
+                            <c:otherwise>
+                                <div class="no-vehicles" style="text-align: center; padding: 40px; color: #6b7280;">
+                                    📄 No CCCD uploaded yet. <br>
+                                    <small>Use the "Edit Profile" button to upload your CCCD for verification.</small>
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
+
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-icon energy">
@@ -1857,55 +1915,6 @@
                             </c:choose>
                         </div>
                     </div>
-
-                    <div class="vehicle-section" style="margin-top: 24px;">
-                        <div class="section-header">
-                            <h3 class="section-title">CCCD Information</h3>
-                        </div>
-                        <c:choose>
-                            <c:when test="${not empty sessionScope.user.cccd}">
-                                <div class="cccd-info">
-                                    <div class="info-block">
-                                        <div class="info-text">
-                                            <h4>CCCD Number: ${sessionScope.user.cccd}</h4>
-                                            <c:if test="${sessionScope.user.status == 'Active'}">
-                                                <p>Verified Account</p>
-                                            </c:if>
-                                            <c:if test="${sessionScope.user.status == 'Pending'}">
-                                                <p>Your account is pending. Please upload your CCCD and wait for us to check your Citizen Identification Card.</p>
-                                            </c:if>
-                                            <c:if test="${sessionScope.user.status == 'Rejected'}">
-                                                <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see detail.</p>
-                                            </c:if>
-                                        </div>
-                                        <div class="image-gallery">
-                                            <c:if test="${sessionScope.user.cccdFront != null}">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front" 
-                                                     alt="CCCD Front" 
-                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
-                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front', 'CCCD Front')"
-                                                     title="Click to view full size">
-                                            </c:if>
-                                            <c:if test="${sessionScope.user.cccdBack != null}">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back" 
-                                                     alt="CCCD Back" 
-                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
-                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back', 'CCCD Back')"
-                                                     title="Click to view full size">
-                                            </c:if>
-                                        </div>
-                                    </div>
-                                </div>
-                            </c:when>
-                            <c:otherwise>
-                                <div class="no-vehicles" style="text-align: center; padding: 40px; color: #6b7280;">
-                                    📄 No CCCD uploaded yet. <br>
-                                    <small>Use the "Edit Profile" button to upload your CCCD for verification.</small>
-                                </div>
-                            </c:otherwise>
-                        </c:choose>
-                    </div>
-
                 </div>
             </div>
         </div>
@@ -2860,7 +2869,7 @@
             });
         </script>
         <script>
-        // Real-time subscription info update
+            // Real-time subscription info update
             function updateSubscriptionTooltip() {
                 fetch('${pageContext.request.contextPath}/getSubscriptionInfo')
                         .then(res => {
@@ -2928,7 +2937,7 @@
                         });
             }
 
-        // Initialize real-time updates when page loads
+            // Initialize real-time updates when page loads
             document.addEventListener('DOMContentLoaded', function () {
                 // Check if subscription exists before starting updates
                 const subscriptionTooltip = document.querySelector('.subscription-tooltip-wrapper');
