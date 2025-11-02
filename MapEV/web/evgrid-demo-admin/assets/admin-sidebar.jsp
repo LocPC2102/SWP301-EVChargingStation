@@ -52,7 +52,6 @@
                 width: 24px;
                 height: 24px;
             }
-
             body.dark-mode .sidebar-close-btn {
                 color: #8b949e;
             }
@@ -61,7 +60,6 @@
                 color: #f0f6fc;
             }
         </style>
-
         <div class="sidebar">
             <div class="sidebar-content">
                 <button type="button" id="sidebar-close-btn" class="sidebar-close-btn hide-on-pc" title="Close Menu">
@@ -71,6 +69,8 @@
                 </button>
 
 
+
+              
                 <ul class="nav-menu">
                     <li class="nav-item ${activePage == 'dashboard' ? 'active' : ''}">
                         <a href="">
@@ -121,7 +121,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" 
                                       d="M8 14h8m-8 4h5"/>
                             </svg>
-                            <span>Subscriptions</span>
+                            <span>Manage Subscriptions</span>
                         </a>
                     </li>
                     <li class="nav-item ${activePage == 'vehicleTemplates' ? 'active' : ''}">

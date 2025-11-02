@@ -128,7 +128,14 @@
         border:none;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
     }
-
+    .page-header-container {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-bottom: 24px; /* Khoảng cách với khối stat bên dưới */
+        flex-wrap: wrap; /* Cho phép xuống hàng trên màn hình nhỏ */
+        gap: 16px;
+    }
     .btn-create {
         padding: 12px 24px;
         background: linear-gradient(135deg, #10b981, #059669);
@@ -580,10 +587,12 @@
 </style>
 <div>
     <h2><fmt:message key="sidebar.station" /> (${stationList.size()})</h2>
-    <button class="btn-create" onclick="openCreateModal()">
+    <div class="page-header-container">
+        <button class="btn-create" onclick="openCreateModal()">
         <i class="fas fa-plus"></i>
         Create New Station
     </button>
+    </div>
     <div class="stat-container">
 
         <%-- Card 1: Total Stations (Mô phỏng Tăng) --%>

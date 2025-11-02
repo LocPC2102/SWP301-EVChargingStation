@@ -7,6 +7,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>User information</title>
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -609,10 +610,10 @@
             /* Full width items in Add Vehicle form - Supported Connectors & Vehicle Status */
             #addVehicleForm > div.full-width { /* Changed to use class for better specificity */
                 grid-column: span 2;
-                 display: flex !important; /* Ghi đè flex-direction */
-    flex-direction: row !important; /* Hiển thị theo chiều ngang */
+                display: flex !important; /* Ghi đè flex-direction */
+                flex-direction: row !important; /* Hiển thị theo chiều ngang */
                 align-items: center;
-                justify-content: flex-start; 
+                justify-content: flex-start;
                 gap: 8px;
             }
 
@@ -1861,7 +1862,7 @@
                                                 <p>Verified Account</p>
                                             </c:if>
                                             <c:if test="${sessionScope.user.status == 'Pending'}">
-                                                <p>Your account is pending. Please upload your CCCD and wait for us to check your Citizen Identification Card</p>
+                                                <p>Your account is pending. Please upload your CCCD and wait for us to check your Citizen Identification Card.</p>
                                             </c:if>
                                             <c:if test="${sessionScope.user.status == 'Rejected'}">
                                                 <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.</p>
@@ -2547,7 +2548,7 @@
                     if (success === 'avatar_updated')
                         message = 'Avatar updated successfully!';
                     else if (success === 'profile_updated')
-                        message = 'Profile updated successfully!';
+                        message = `Profile updated successfully!<br>(If you upload the same information, no changes will be made.)`;
                     else if (success === 'vehicle_added')
                         message = 'Vehicle added successfully!';
                     else if (success === 'vehicle_updated')

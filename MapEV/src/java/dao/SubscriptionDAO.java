@@ -85,7 +85,7 @@ public class SubscriptionDAO {
     public boolean assignFreePlanToUser(String userId) throws SQLException, Exception {
         System.out.println("assignFreePlanToUser called for userId: " + userId);
 
-        // ✅ CHECK: User đã từng dùng Free Plan chưa?
+        //  CHECK: User đã từng dùng Free Plan chưa?
         if (hasUsedFreePlan(userId)) {
             System.out.println("User has already used Free Plan before. Cannot assign again.");
             return false;
@@ -148,7 +148,7 @@ public class SubscriptionDAO {
             System.out.println(">>> Rows affected: " + rowsAffected);
 
             if (rowsAffected > 0) {
-                System.out.println(">>> REE PLAN ASSIGNED SUCCESSFULLY to user: " + userId);
+                System.out.println(">>> FREE PLAN ASSIGNED SUCCESSFULLY to user: " + userId);
                 return true;
             }
         } catch (SQLException e) {
@@ -242,10 +242,10 @@ public class SubscriptionDAO {
                         return false;
                     }
 
-                    System.out.println("✅ Deducted " + planFee + " from wallet");
+                    System.out.println(" Deducted " + planFee + " from wallet");
                 }
 
-                // ✅ 4.1 CREATE INVOICE for subscription upgrade
+                //  4.1 CREATE INVOICE for subscription upgrade
                 userInvoiceId = java.util.UUID.randomUUID().toString();
                 String invoiceNumber = "SUB-" + System.currentTimeMillis() + "-" + (int) (Math.random() * 1000);
                 String content = String.format("Subscription upgrade to %s plan (Monthly fee)", newPlanName);
@@ -267,10 +267,10 @@ public class SubscriptionDAO {
                         System.err.println("❌ Failed to create invoice");
                         return false;
                     }
-                    System.out.println("✅ Invoice created: " + invoiceNumber);
+                    System.out.println(" Invoice created: " + invoiceNumber);
                 }
 
-                // ✅ 4.2 CREATE TRANSACTION for subscription upgrade
+                //  4.2 CREATE TRANSACTION for subscription upgrade
                 String transactionId = java.util.UUID.randomUUID().toString();
                 double walletBalanceAfter = walletBalanceBefore - planFee;
                 String paymentDetails = String.format(
@@ -299,7 +299,7 @@ public class SubscriptionDAO {
                         System.err.println("❌ Failed to create transaction");
                         return false;
                     }
-                    System.out.println("✅ Transaction created: " + transactionId);
+                    System.out.println(" Transaction created: " + transactionId);
                     System.out.println("   Wallet Before: " + walletBalanceBefore + " → After: " + walletBalanceAfter);
                 }
             }
@@ -332,7 +332,7 @@ public class SubscriptionDAO {
                     conn.commit();
 
                     System.out.println("========================================");
-                    System.out.println("✅ SUBSCRIPTION UPGRADED SUCCESSFULLY");
+                    System.out.println(" SUBSCRIPTION UPGRADED SUCCESSFULLY");
                     System.out.println("   User ID: " + userId);
                     System.out.println("   New Plan: " + newPlanName);
                     System.out.println("   Monthly Fee: " + planFee + " VND");
@@ -381,7 +381,6 @@ public class SubscriptionDAO {
                 + "CreatedAt, UpdatedAt "
                 + "FROM SubscriptionPlans "
                 + "ORDER BY IsActive DESC,MonthlyFee ASC, CreatedAt DESC";
-        
 
         List<SubscriptionPlanDTO> plans = new ArrayList<>();
 
@@ -396,7 +395,7 @@ public class SubscriptionDAO {
                 plan.setPriceDiscountPercent(rs.getBigDecimal("PriceDiscountPercent"));
                 plan.setDescription(rs.getString("Description"));
                 plan.setFeatures(rs.getString("Features"));
-                plan.setIsActive(rs.getBoolean("IsActive")); // ✅ setIsActive
+                plan.setIsActive(rs.getBoolean("IsActive")); //  setIsActive
                 plan.setCreatedAt(rs.getTimestamp("CreatedAt"));
                 plan.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
                 plans.add(plan);
@@ -440,6 +439,34 @@ public class SubscriptionDAO {
         return null;
     }
 
+    public boolean hasUserUsedFreePlan(String userId) throws SQLException {
+        String sql = "SELECT COUNT(*) as total "
+                + "FROM UserSubscriptions s "
+                + "INNER JOIN SubscriptionPlans sp ON s.PlanId = sp.PlanId "
+                + "WHERE s.UserId = ? AND sp.PlanName = 'Free Plan'";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                int count = rs.getInt("total");
+                boolean hasUsed = count > 0;
+
+                System.out.println("[DAO] User " + userId + " Free Plan history count: " + count);
+                return hasUsed;
+            }
+
+            return false;
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] hasUserUsedFreePlan: " + e.getMessage());
+            e.printStackTrace();
+            throw new SQLException(e);
+        }
+    }
+
     /**
      * Create new subscription plan
      */
@@ -457,7 +484,7 @@ public class SubscriptionDAO {
             ps.setBigDecimal(4, plan.getPriceDiscountPercent());
             ps.setString(5, plan.getDescription());
             ps.setString(6, plan.getFeatures());
-            ps.setBoolean(7, plan.getIsActive()); // ✅ getIsActive()
+            ps.setBoolean(7, plan.getIsActive()); //  getIsActive()
 
             int rows = ps.executeUpdate();
             return rows > 0;
