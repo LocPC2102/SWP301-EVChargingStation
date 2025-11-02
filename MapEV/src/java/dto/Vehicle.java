@@ -3,6 +3,7 @@ package dto;
 import java.sql.Timestamp;
 
 public class Vehicle {
+
     private String vehicleId;  // UNIQUEIDENTIFIER
     private String userId;     // UNIQUEIDENTIFIER
     private String licensePlate;
@@ -14,9 +15,11 @@ public class Vehicle {
     private String supportedConnectors;
     private boolean isDefault;
     private Timestamp createdAt;
+    private String templateId;
 
     // Constructors
-    public Vehicle() {}
+    public Vehicle() {
+    }
 
     public Vehicle(String userId, String licensePlate, String brandName, String modelName, double batteryCapacityKWH, String supportedConnectors) {
         this.userId = userId;
@@ -44,7 +47,7 @@ public class Vehicle {
     public void setUserId(String userId) {
         this.userId = userId;
     }
-    
+
     public String getLicensePlate() {
         return licensePlate;
     }
@@ -116,4 +119,13 @@ public class Vehicle {
     public void setCreatedAt(Timestamp createdAt) {
         this.createdAt = createdAt;
     }
+
+    public String getTemplateId() {
+        return templateId;
+    }
+
+    public void setTemplateId(String templateId) {
+        this.templateId = templateId;
+    }
+
 }

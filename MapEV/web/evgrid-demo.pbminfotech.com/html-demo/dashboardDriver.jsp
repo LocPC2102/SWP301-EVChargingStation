@@ -737,14 +737,38 @@
                 border-bottom: 1px solid #f3f4f6;
             }
 
+            .summary-row:nth-last-child(2) {
+                border-bottom: none;
+            }
+
             .summary-row:last-child {
                 border-bottom: none;
-                font-weight: 700;
-                font-size: 18px;
-                color: #10b981;
                 padding-top: 16px;
                 margin-top: 8px;
-                border-top: 2px solid #f3f4f6;
+                border-top: 2px solid #10b981;
+                background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+                padding: 16px 12px;
+                border-radius: 8px;
+            }
+
+            .summary-row:last-child .summary-label {
+                font-size: 16px;
+                font-weight: 700;
+                color: #047857;
+            }
+
+            .summary-row:last-child .summary-value {
+                font-size: 18px;
+                font-weight: 700;
+                color: #10b981;
+            }
+
+            /* Style cho membership badge trong Total Cost row */
+            .summary-row:last-child .membership-badge {
+                font-size: 11px;
+                padding: 4px 8px;
+                margin-right: 8px;
+                box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
             }
 
             .summary-label {
@@ -856,25 +880,24 @@
 
             /* Overlay text đè lên ảnh */
             .vehicle-header-info {
-                position: absolute; /* Đè lên ảnh */
-                top: 20px; /* Khoảng cách từ trên xuống */
+                position: static;
+                top: 20px;
                 left: 0;
                 right: 0;
                 display: flex;
                 align-items: center;
-                justify-content: space-between;
-                padding: 0 24px;
-                z-index: 2; /* Đảm bảo text nằm trên ảnh */
+                padding: 0 0;
+                gap: 12px;
             }
 
             .vehicle-name-card {
                 font-size: 16px;
                 font-weight: 600;
-                color: #111827;
+                color: #1f2937;
                 text-align: left;
                 text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8); /* Đổ bóng nhẹ để dễ đọc */
                 /*background: rgba(255, 255, 255, 0.7);  Nền mờ để text dễ đọc hơn */
-                padding: 6px 12px;
+                /*padding: 6px 12px;*/
                 border-radius: 6px;
                 /*backdrop-filter: blur(4px);  Hiệu ứng làm mờ nền */
             }
@@ -885,7 +908,7 @@
                 font-weight: 500;
                 text-align: right;
                 /*background: rgba(255, 255, 255, 0.7);*/
-                padding: 6px 12px;
+                /*padding: 6px 12px;*/
                 border-radius: 6px;
                 /*backdrop-filter: blur(4px);*/
                 /*text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);*/
@@ -893,13 +916,13 @@
             }
 
             .vehicle-info-content {
-                padding: 16px 24px 24px 24px;
+                padding: 0px 24px 24px 24px;
                 text-align: left;
                 width: 100%;
                 display: flex;
                 flex-direction: column;
                 gap: 12px;
-                overflow-y: auto;
+                /*overflow-y: auto;*/
             }
 
             .vehicle-detail-row {
@@ -1341,6 +1364,19 @@
                 }
             }
 
+            .membership-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: linear-gradient(135deg, #f59e0b, #d97706);
+                color: white;
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 14px;
+                font-weight: 600;
+                margin: 5px 0px 0px ;
+            }
+
         </style>
     </head>
     <body>
@@ -1471,8 +1507,9 @@
                                 <div class="card vehicles-card">
                                     <div class="vehicle-image">
                                         <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/EVCar1-removebg-preview.png" alt="Vehicles">
-
-                                        <!-- Overlay text đè lên ảnh -->
+                                    </div>
+                                    <!-- Thông tin chi tiết -->
+                                    <div class="vehicle-info-content">
                                         <div class="vehicle-header-info">
                                             <div class="vehicle-name-card">
                                                 ${sessionScope.defaultVehicle.brandName} ${sessionScope.defaultVehicle.modelName}
@@ -1481,9 +1518,6 @@
                                                 ${sessionScope.defaultVehicle.licensePlate}
                                             </div>
                                         </div>
-                                    </div>
-                                    <!-- Thông tin chi tiết -->
-                                    <div class="vehicle-info-content">
                                         <div class="vehicle-detail-row">
                                             <i class='bx bx-battery'></i>
                                             <span>Battery Capacity: <strong>${sessionScope.defaultVehicle.batteryCapacityKWH} kWh</strong></span>
@@ -1749,6 +1783,12 @@
                         <div class="summary-row">
                             <span class="summary-label">Total Cost</span>
                             <span class="summary-value">
+                                <c:if test="${not empty sessionScope.activeSubscription and sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                    <span class="membership-badge" style="font-size: 12px; padding: 4px 10px; margin-right: 8px;">
+                                        <i class='bx bxs-crown'></i>
+                                        ${sessionScope.activeSubscription.planName}
+                                    </span>
+                                </c:if>
                                 <c:choose>
                                     <c:when test="${sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
                                         <span style="text-decoration: line-through; color: #9ca3af;">
@@ -2098,6 +2138,24 @@
                     qrStatus.textContent = "Point camera at QR code";
                 }
             }
+
+//            function openPendingStatusModal() {
+//                const modal = document.getElementById('pendingStatusModal');
+//                modal.style.display = 'flex';
+//            }
+//
+//            function closePendingStatusModal() {
+//                const modal = document.getElementById('pendingStatusModal');
+//                modal.style.display = 'none';
+//            }
+//
+//            // Đóng modal khi nhấn ra ngoài nội dung modal
+//            window.onclick = function (event) {
+//                const modal = document.getElementById('pendingStatusModal');
+//                if (event.target === modal) {
+//                    closePendingStatusModal();
+//                }
+//            };
         </script>
         <script>
             function updateBatteryAndSessionInfo() {
@@ -2213,7 +2271,7 @@
             }
 
             updateBatteryAndSessionInfo();
-            setInterval(updateBatteryAndSessionInfo, 1000);
+//            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
@@ -2223,10 +2281,6 @@
             </c:if>
             <c:if test="${not empty ERROR}">
                 showToast('Error', '${ERROR}', 'error');
-//                <c:if test="${not empty CLOSE_MODAL}">
-//                closeCombinedModal();
-//                    <c:remove var="CLOSE_MODAL" scope="session" />
-//                </c:if>
             </c:if>
             <c:if test="${not empty SUCCESS}">
                 <c:remove var="SUCCESS" scope="session" />
@@ -2280,19 +2334,6 @@
                 }
             }
 
-            function showStatusError(status) {
-                let message = '';
-                if (status === 'Pending') {
-                    message = 'Your account is pending verification. Please complete the verification process to use this feature.';
-                } else if (status === 'Rejected') {
-                    message = 'Your account has been rejected. Please contact support for further assistance.';
-                } else {
-                    message = 'Your account status does not allow you to use this feature.';
-                }
-
-                // Hiển thị thông báo lỗi trong toast
-                showToast('Access Denied', message, 'error');
-            }
         </script>
     </body>
 </html>

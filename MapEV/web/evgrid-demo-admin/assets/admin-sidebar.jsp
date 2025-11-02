@@ -52,7 +52,6 @@
                 width: 24px;
                 height: 24px;
             }
-
             body.dark-mode .sidebar-close-btn {
                 color: #8b949e;
             }
@@ -61,7 +60,6 @@
                 color: #f0f6fc;
             }
         </style>
-
         <div class="sidebar">
             <div class="sidebar-content">
                 <button type="button" id="sidebar-close-btn" class="sidebar-close-btn hide-on-pc" title="Close Menu">
@@ -71,6 +69,8 @@
                 </button>
 
 
+
+              
                 <ul class="nav-menu">
                     <li class="nav-item ${activePage == 'dashboard' ? 'active' : ''}">
                         <a href="">
@@ -121,10 +121,22 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" 
                                       d="M8 14h8m-8 4h5"/>
                             </svg>
-                            <span>Subscriptions</span>
+                            <span>Manage Subscriptions</span>
                         </a>
                     </li>
-
+                    <li class="nav-item ${activePage == 'vehicleTemplates' ? 'active' : ''}">
+                        <a href="${pageContext.request.contextPath}/VehicleTemplateController?action=view">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M9 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM19 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M5 17H3.5A1.5 1.5 0 0 1 2 15.5v-4.667a1 1 0 0 1 .553-.894l2-1A1 1 0 0 1 5 8.833V17zM19 17h1.5a1.5 1.5 0 0 0 1.5-1.5v-4.667a1 1 0 0 0-.553-.894l-2-1A1 1 0 0 0 19 8.833V17z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M5 8.833V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1.833M5 17h14"/>
+                            </svg>
+                            <span>Vehicle Templates</span>
+                        </a>
+                    </li>
                     <li class="nav-item ${activePage == 'settings' ? 'active' : ''}">
                         <a href="${pageContext.request.contextPath}/MainController?action=viewSettings">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>

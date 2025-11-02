@@ -211,7 +211,7 @@
         align-items: center;
         gap: 8px; 
         padding: 10px 16px;
-        background-color: #007bff; 
+        background: linear-gradient(135deg, #10b981, #059669);
         color: white;
         border: none;
         border-radius: 6px;
@@ -219,11 +219,12 @@
         font-size: 14px;
         font-weight: 500;
         cursor: pointer;
-        transition: background-color 0.3s ease;
+        transition: all 0.3s;
     }
 
     .btn-add-staff:hover {
-        background-color: #0056b3; 
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);background-color: #0056b3; 
     }
 
     .btn-add-staff i {
