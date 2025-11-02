@@ -3,8 +3,10 @@ package controllers;
 import com.google.gson.Gson;
 import dao.BookingDAO;
 import dao.StaffDAO;
+import dao.WalletDAO;
 import dto.BookingDTO;
 import dto.StaffDTO;
+import dto.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -55,6 +57,18 @@ public class BookingController extends HttpServlet {
                     break;
                 case "expireOld":  // ✅ NEW: Manual trigger to expire old bookings
                     handleExpireOldBookings(request, response);
+                    break;
+                case "setTopupReferrer":
+                    handleSetTopupReferrer(request, response);
+                    break;
+                // ✅ NEW: Clear topup message
+                case "clearTopupMessage":
+                    handleClearTopupMessage(request, response);
+                    break;
+
+                // ✅ NEW: Get wallet balance
+                case "getWalletBalance":
+                    handleGetWalletBalance(request, response, userId);
                     break;
                 default:
                     writeErrorResponse(response, "Invalid action");
@@ -165,7 +179,6 @@ public class BookingController extends HttpServlet {
 //        System.out.println("[DEBUG] bookingId type: " + (bookingId != null ? bookingId.getClass().getName() : "null"));
 //        System.out.println("[DEBUG] bookingId length: " + (bookingId != null ? bookingId.length() : 0));
 //        System.out.println("[DEBUG] userId: " + userId);
-
         if (bookingId == null || bookingId.trim().isEmpty()) {
             System.err.println("[ERROR] Booking ID is null or empty");
             writeErrorResponse(response, "Booking ID is required");
@@ -182,7 +195,6 @@ public class BookingController extends HttpServlet {
 //            writeErrorResponse(response, "Invalid booking ID format");
 //            return;
 //        }
-
         System.out.println("[DEBUG] Calling bookingDAO.cancelBooking()");
 
         try {
@@ -346,4 +358,50 @@ public class BookingController extends HttpServlet {
         List<BookingDTO> bookings = bookingDAO.getActiveBookingsForStation(stationId);
         response.getWriter().write(gson.toJson(bookings));
     }
+
+    /**
+     * ✅ NEW: Save topup referrer to session
+     */
+    private void handleSetTopupReferrer(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+
+        String referrer = request.getParameter("referrer");
+        HttpSession session = request.getSession();
+
+        System.out.println("[DEBUG] ===== SAVE TOPUP REFERRER =====");
+        System.out.println("[DEBUG] Referrer URL: " + referrer);
+
+        if (referrer != null && !referrer.isEmpty()) {
+            session.setAttribute("topupReferrer", referrer);
+            System.out.println("[DEBUG] Topup referrer saved to session");
+        }
+
+        response.setContentType("application/json");
+        response.getWriter().write("{\"success\": true, \"message\": \"Referrer saved\"}");
+    }
+
+    /**
+     * ✅ Clear topup message from session
+     */
+    private void handleClearTopupMessage(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        HttpSession session = request.getSession();
+        session.removeAttribute("topupSuccess");
+
+        response.setContentType("application/json");
+        response.getWriter().write("{\"success\": true}");
+    }
+
+    /**
+     * ✅ Get current wallet balance
+     */
+    private void handleGetWalletBalance(HttpServletRequest request, HttpServletResponse response, String userId) // ✅ FIXED: userid → userId
+        throws Exception, IOException {
+
+    WalletDAO walletDAO = new WalletDAO();
+    double balance = walletDAO.getWalletBalance(userId); // ✅ FIXED: userid → userId
+
+    response.setContentType("application/json");
+    response.getWriter().write("{\"success\": true, \"balance\": " + balance + "}");
+}
 }
