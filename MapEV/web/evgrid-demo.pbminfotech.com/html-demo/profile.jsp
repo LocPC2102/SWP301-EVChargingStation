@@ -1547,7 +1547,7 @@
                                                     <i class="fas fa-battery-half"></i>
                                                     Used / Total:
                                                 </span>
-                                                <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}">
+                                                <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}" id="tooltip-used-kwh">
                                                     <fmt:formatNumber value="${usedKwh}" maxFractionDigits="0" /> / 
                                                     <fmt:formatNumber value="${totalKwh}" maxFractionDigits="0" /> kWh
                                                 </span>
@@ -1558,19 +1558,29 @@
                                                 <div class="tooltip-progress-bar">
                                                     <c:choose>
                                                         <c:when test="${usagePercent >= 90}">
-                                                            <div class="tooltip-progress-fill danger" style="width: ${usagePercent}%"></div>
+                                                            <div class="tooltip-progress-fill danger" id="tooltip-progress-fill" style="width: ${usagePercent}%"></div>
                                                         </c:when>
                                                         <c:when test="${usagePercent >= 70}">
-                                                            <div class="tooltip-progress-fill warning" style="width: ${usagePercent}%"></div>
+                                                            <div class="tooltip-progress-fill warning" id="tooltip-progress-fill" style="width: ${usagePercent}%"></div>
                                                         </c:when>
                                                         <c:otherwise>
-                                                            <div class="tooltip-progress-fill" style="width: ${usagePercent}%"></div>
+                                                            <div class="tooltip-progress-fill" id="tooltip-progress-fill" style="width: ${usagePercent}%"></div>
                                                         </c:otherwise>
                                                     </c:choose>
                                                 </div>
-                                                <small style="color: #6b7280; font-size: 11px; display: block; margin-top: 2px;">
+                                                <small style="color: #6b7280; font-size: 11px; display: block; margin-top: 2px;" id="tooltip-percentage">
                                                     <fmt:formatNumber value="${usagePercent}" maxFractionDigits="0" />% used
                                                 </small>
+                                            </div>
+
+                                            <div class="tooltip-info-row">
+                                                <span class="tooltip-label">
+                                                    <i class="fas fa-battery"></i>
+                                                    Remaining:
+                                                </span>
+                                                <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}" id="tooltip-remaining-kwh">
+                                                    <fmt:formatNumber value="${remainingKwh}" maxFractionDigits="2" /> kWh
+                                                </span>
                                             </div>
 
                                             <!-- Discount -->
@@ -2847,6 +2857,88 @@
 
                 // Nếu cần, có thể tự động load tất cả model khi trang được tải
                 brandSelect.dispatchEvent(new Event('change'));
+            });
+        </script>
+        <script>
+        // Real-time subscription info update
+            function updateSubscriptionTooltip() {
+                fetch('${pageContext.request.contextPath}/getSubscriptionInfo')
+                        .then(res => {
+                            if (!res.ok)
+                                throw new Error('Network response was not ok');
+                            return res.json();
+                        })
+                        .then(data => {
+                            console.log('Subscription data received:', data);
+
+                            if (data.hasSubscription) {
+                                // Update Used / Total kWh
+                                const usedKwhElement = document.getElementById('tooltip-used-kwh');
+                                if (usedKwhElement) {
+                                    usedKwhElement.textContent = data.usedFreeKWH.toFixed(2) + ' / ' + data.monthlyFreeKWH.toFixed(0) + ' kWh';
+
+                                    // Update color based on remaining
+                                    if (data.freeKWhRemaining <= 0) {
+                                        usedKwhElement.classList.add('warning');
+                                        usedKwhElement.classList.remove('highlight');
+                                    } else {
+                                        usedKwhElement.classList.add('highlight');
+                                        usedKwhElement.classList.remove('warning');
+                                    }
+                                }
+
+                                // Update Remaining kWh
+                                const remainingKwhElement = document.getElementById('tooltip-remaining-kwh');
+                                if (remainingKwhElement) {
+                                    remainingKwhElement.textContent = data.freeKWhRemaining.toFixed(2) + ' kWh';
+
+                                    // Update color based on remaining
+                                    if (data.freeKWhRemaining <= 0) {
+                                        remainingKwhElement.classList.add('warning');
+                                        remainingKwhElement.classList.remove('highlight');
+                                    } else {
+                                        remainingKwhElement.classList.add('highlight');
+                                        remainingKwhElement.classList.remove('warning');
+                                    }
+                                }
+
+                                // Update Usage Percentage
+                                const percentageElement = document.getElementById('tooltip-percentage');
+                                if (percentageElement) {
+                                    percentageElement.textContent = data.usagePercentage.toFixed(1) + '% used';
+                                }
+
+                                // Update Progress Bar
+                                const progressFillElement = document.getElementById('tooltip-progress-fill');
+                                if (progressFillElement) {
+                                    progressFillElement.style.width = data.usagePercentage + '%';
+
+                                    // Update progress bar color
+                                    progressFillElement.classList.remove('warning', 'danger');
+                                    if (data.usagePercentage >= 90) {
+                                        progressFillElement.classList.add('danger');
+                                    } else if (data.usagePercentage >= 70) {
+                                        progressFillElement.classList.add('warning');
+                                    }
+                                }
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error fetching subscription info:', err);
+                        });
+            }
+
+        // Initialize real-time updates when page loads
+            document.addEventListener('DOMContentLoaded', function () {
+                // Check if subscription exists before starting updates
+                const subscriptionTooltip = document.querySelector('.subscription-tooltip-wrapper');
+                if (subscriptionTooltip) {
+                    // Update immediately on load
+                    updateSubscriptionTooltip();
+
+                    // Update every 5 seconds
+                    setInterval(updateSubscriptionTooltip, 1000);
+                }
             });
         </script>
     </body>
