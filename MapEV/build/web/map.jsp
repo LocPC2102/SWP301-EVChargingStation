@@ -1914,6 +1914,7 @@
                             // ✅ VALIDATE parameters
                             if (!bookingId || !connectorId) {
                                 console.error('[ERROR] Missing bookingId or connectorId in cancelBooking');
+                                console.log('Bookingid: ' + bookingId)
                                 showToast('[ERROR]', 'Invalid booking data.', 'error')
                                 return;
                             }

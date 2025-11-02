@@ -101,9 +101,22 @@ public class VehicleController extends HttpServlet {
                     return;
                 }
 
+                String templateId = null;
+                try {
+                    templateId = dao.getTemplateIdByBrandModel(brandName, modelName);
+                    if (templateId == null) {
+                        System.out.println("No template found for: " + brandName + " " + modelName);
+                    } else {
+                        System.out.println("Found TemplateId: " + templateId + " for " + brandName + " " + modelName);
+                    }
+                } catch (Exception e) {
+                    System.out.println("Error getting TemplateId: " + e.getMessage());
+                }
+
                 Vehicle newVehicle = new Vehicle();
                 newVehicle.setUserId(userId);
                 newVehicle.setLicensePlate(licensePlate);
+                newVehicle.setTemplateId(templateId);
                 newVehicle.setBrandName(brandName);
                 newVehicle.setModelName(modelName);
                 newVehicle.setBatteryCapacityKWH(batteryCapacityKWH);
