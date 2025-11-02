@@ -1376,6 +1376,7 @@
                 font-weight: 600;
                 margin: 5px 0px 0px ;
             }
+
         </style>
     </head>
     <body>
@@ -1816,22 +1817,6 @@
             </div>
         </div>
 
-        <div id="pendingStatusModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3>Account Pending Verification</h3>
-                    <button class="close-btn" onclick="closePendingStatusModal()">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p>Your account is currently pending verification. Please upload your Citizen Identification Card (CCCD) to complete the verification process.</p>
-                </div>
-                <div class="modal-footer">
-                    <button class="summary-btn secondary" onclick="closePendingStatusModal()">Cancel</button>
-                    <a href="ViewProfileController" class="summary-btn primary">Go to Profile</a>
-                </div>
-            </div>
-        </div>
-
         <div id="errorPopup" class="popup-message">
             <span id="errorText"></span>
             <button onclick="closeErrorPopup()">OK</button>
@@ -2153,6 +2138,24 @@
                     qrStatus.textContent = "Point camera at QR code";
                 }
             }
+
+//            function openPendingStatusModal() {
+//                const modal = document.getElementById('pendingStatusModal');
+//                modal.style.display = 'flex';
+//            }
+//
+//            function closePendingStatusModal() {
+//                const modal = document.getElementById('pendingStatusModal');
+//                modal.style.display = 'none';
+//            }
+//
+//            // Đóng modal khi nhấn ra ngoài nội dung modal
+//            window.onclick = function (event) {
+//                const modal = document.getElementById('pendingStatusModal');
+//                if (event.target === modal) {
+//                    closePendingStatusModal();
+//                }
+//            };
         </script>
         <script>
             function updateBatteryAndSessionInfo() {
@@ -2331,19 +2334,6 @@
                 }
             }
 
-            function showStatusError(status) {
-                let message = '';
-                if (status === 'Pending') {
-                   document.getElementById('pendingStatusModal').style.display = 'flex';
-                } else if (status === 'Rejected') {
-                    message = 'Your account has been rejected. Please contact support for further assistance.';
-                } else {
-                    message = 'Your account status does not allow you to use this feature.';
-                }
-
-                // Hiển thị thông báo lỗi trong toast
-                showToast('Access Denied', message, 'error');
-            }
         </script>
     </body>
 </html>
