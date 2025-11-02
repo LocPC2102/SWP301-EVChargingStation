@@ -192,7 +192,7 @@ public class VehicleDAO {
     }
 
     public Vehicle getDefaultVehicleByUserId(String userId) throws Exception {
-        String sql = "SELECT VehicleId, UserId, LicensePlate, BrandName, ModelName, "
+        String sql = "SELECT VehicleId, UserId, LicensePlate, TemplateId, BrandName, ModelName, "
                 + "BatteryCapacityKWH, MaxChargingPowerKW_AC, MaxChargingPowerKW_DC, SupportedConnectors "
                 + "FROM Vehicles WHERE UserId = ? AND IsDefault = 1 AND IsDeleted = 0";
 

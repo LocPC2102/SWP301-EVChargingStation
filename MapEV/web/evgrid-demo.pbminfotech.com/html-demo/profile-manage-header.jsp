@@ -176,6 +176,13 @@
         text-overflow: ellipsis;
         white-space: nowrap;
     }
+    .user-menu-role {
+        font-size: 12px;
+        color: #6b7280; /* Màu xám nhạt */
+        margin-top: 2px;
+        margin-left: auto; /* Đẩy role sang bên phải */
+        text-transform: capitalize; /* Viết hoa chữ cái đầu */
+    }
 
     .user-menu-dropdown {
         display: none;
@@ -401,7 +408,7 @@
         color: #b71c1c; /* Màu icon đỏ đậm */
         font-size: 14px;
     }
-    
+
     .sidebar-toggle-btn {
         display: none; /* Ẩn trên desktop */
         background: #f3f4f6;
@@ -791,12 +798,22 @@
                         </div>
                     </c:otherwise>
                 </c:choose>
-                <span class="user-menu-name">
-                    <c:choose>
-                        <c:when test="${not empty sessionScope.user.fullName}">${sessionScope.user.fullName}</c:when>
-                        <c:otherwise>User</c:otherwise>
-                    </c:choose>
-                </span>
+                <div style="display: flex; flex-direction: column; align-items: flex-start;">
+                    <span class="user-menu-name">
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.user.fullName}">${sessionScope.user.fullName}</c:when>
+                            <c:otherwise>User</c:otherwise>
+                        </c:choose>
+                    </span>
+                    <span class="user-menu-role">
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.user.role}">
+                                ${fn:toUpperCase(fn:substring(sessionScope.user.role, 0, 1))}${fn:toLowerCase(fn:substring(sessionScope.user.role, 1, fn:length(sessionScope.user.role)))}
+                            </c:when>
+                            <c:otherwise>User</c:otherwise>
+                        </c:choose>
+                    </span>
+                </div>
                 <i class='bx bx-chevron-down'></i>
             </button>
 

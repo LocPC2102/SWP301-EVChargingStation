@@ -908,11 +908,65 @@
             </div>
         </div>
 
+        <!-- Edit Template Modal -->
+        <div id="editTemplateModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('editTemplateModal')">&times;</span>
+                <h3>Edit Vehicle Template</h3>
+                <form id="editTemplateForm" action="${pageContext.request.contextPath}/VehicleTemplateController" method="post">
+                    <input type="hidden" name="action" value="updateTemplate">
+                    <input type="hidden" id="editTemplateId" name="templateId">
+
+                    <!-- Brand Name -->
+                    <div class="form-group">
+                        <label for="editBrandName">Brand Name: <span style="color: red;">*</span></label>
+                        <input type="text" id="editBrandName" name="brandName" placeholder="Enter brand name" required>
+                    </div>
+
+                    <!-- Model Name -->
+                    <div class="form-group">
+                        <label for="editModelName">Model Name: <span style="color: red;">*</span></label>
+                        <input type="text" id="editModelName" name="modelName" placeholder="Enter model name" required>
+                    </div>
+
+                    <!-- Battery Capacity -->
+                    <div class="form-group">
+                        <label for="editBatteryCapacity">Battery Capacity (kWh): <span style="color: red;">*</span></label>
+                        <input type="number" id="editBatteryCapacity" name="batteryCapacityKWH" step="0.01" min="0.01" placeholder="Enter battery capacity" required>
+                    </div>
+
+                    <!-- Max AC Power -->
+                    <div class="form-group">
+                        <label for="editMaxACPower">Max AC Power (kW):</label>
+                        <input type="number" id="editMaxACPower" name="maxChargingPowerKW_AC" step="0.01" min="0" placeholder="Enter max AC power">
+                    </div>
+
+                    <!-- Max DC Power -->
+                    <div class="form-group">
+                        <label for="editMaxDCPower">Max DC Power (kW):</label>
+                        <input type="number" id="editMaxDCPower" name="maxChargingPowerKW_DC" step="0.01" min="0" placeholder="Enter max DC power">
+                    </div>
+
+                    <!-- Supported Connectors -->
+                    <div class="form-group">
+                        <label for="editSupportedConnectors">Supported Connectors: <span style="color: red;">*</span></label>
+                        <input type="text" id="editSupportedConnectors" name="supportedConnectors" placeholder="e.g., Type 2, CCS2, CHAdeMO" required>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Update Template</button>
+                        <button type="button" class="btn-secondary" onclick="closeModal('editTemplateModal')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
-
+        
         <script>
                             $(document).ready(function () {
                                 $('#dataTable').DataTable({
@@ -961,64 +1015,6 @@
                                 });
                             };
 
-                            // Check for success/error messages from URL params
-            <c:if test="${not empty sessionScope.SUCCESS}">
-                            showToast('Success', '${sessionScope.SUCCESS}', 'success');
-                <c:remove var="SUCCESS" scope="session" />
-            </c:if>
-
-            <c:if test="${not empty sessionScope.ERROR}">
-                            showToast('Error', '${sessionScope.ERROR}', 'error');
-                <c:remove var="ERROR" scope="session" />
-            </c:if>
-
-                            // Toast notification function - GIỐNG DASHBOARDDRIVER.JSP
-                            function showToast(title, message, type = 'success') {
-                                const container = document.getElementById('toastContainer');
-                                const toastId = 'toast-' + Date.now();
-
-                                const toast = document.createElement('div');
-                                toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
-                                toast.id = toastId;
-                                toast.style.position = 'relative';
-
-                                const iconSvg = type === 'success'
-                                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
-                                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
-
-                                toast.innerHTML =
-                                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
-                                        iconSvg +
-                                        '</div>' +
-                                        '<div class="toast-content">' +
-                                        '<p class="toast-title">' + title + '</p>' +
-                                        (message ? '<p class="toast-message">' + message + '</p>' : '') +
-                                        '</div>' +
-                                        '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
-                                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-                                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
-                                        '</svg>' +
-                                        '</button>' +
-                                        '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
-
-                                container.appendChild(toast);
-
-                                // Auto hide after 8 seconds
-                                setTimeout(function () {
-                                    hideToast(toastId);
-                                }, 8000);
-                            }
-
-                            function hideToast(toastId) {
-                                const toast = document.getElementById(toastId);
-                                if (toast) {
-                                    toast.classList.add('toast-hiding');
-                                    setTimeout(() => {
-                                        toast.remove();
-                                    }, 300);
-                                }
-                            }
-
                             // Form validation
                             document.getElementById('addTemplateForm').addEventListener('submit', function (e) {
                                 const brandName = document.getElementById('brandName').value.trim();
@@ -1040,6 +1036,156 @@
 
                                 return true;
                             });
+
+                            function updateTemplate(templateId) {
+                                // Gọi API để lấy thông tin template
+                                fetch('${pageContext.request.contextPath}/VehicleTemplateController?action=getTemplateById&templateId=' + templateId)
+                                        .then(response => {
+                                            if (!response.ok) {
+                                                throw new Error('Network response was not ok');
+                                            }
+                                            return response.json();
+                                        })
+                                        .then(data => {
+                                            if (data.success) {
+                                                // Điền dữ liệu vào form edit
+                                                document.getElementById('editTemplateId').value = data.template.templateId;
+                                                document.getElementById('editBrandName').value = data.template.brandName;
+                                                document.getElementById('editModelName').value = data.template.modelName;
+                                                document.getElementById('editBatteryCapacity').value = data.template.batteryCapacityKWH;
+
+                                                // Xử lý giá trị null cho AC/DC Power
+                                                if (data.template.maxChargingPowerKW_AC !== null && data.template.maxChargingPowerKW_AC !== undefined) {
+                                                    document.getElementById('editMaxACPower').value = data.template.maxChargingPowerKW_AC;
+                                                } else {
+                                                    document.getElementById('editMaxACPower').value = '';
+                                                }
+
+                                                if (data.template.maxChargingPowerKW_DC !== null && data.template.maxChargingPowerKW_DC !== undefined) {
+                                                    document.getElementById('editMaxDCPower').value = data.template.maxChargingPowerKW_DC;
+                                                } else {
+                                                    document.getElementById('editMaxDCPower').value = '';
+                                                }
+
+                                                document.getElementById('editSupportedConnectors').value = data.template.supportedConnectors;
+
+                                                // Hiển thị modal
+                                                openModal('editTemplateModal');
+                                            } else {
+                                                showToast('Error', data.message || 'Failed to load template data', 'error');
+                                            }
+                                        })
+                                        .catch(error => {
+                                            console.error('Error:', error);
+                                            showToast('Error', 'Failed to load template data: ' + error.message, 'error');
+                                        });
+                            }
+
+                            function deleteTemplate(templateId) {
+                                if (confirm('Are you sure you want to delete this template?')) {
+                                    window.location.href = '${pageContext.request.contextPath}/VehicleTemplateController?action=deleteTemplate&templateId=' + templateId;
+                                }
+                            }
+
+                            // Form validation cho edit form
+                            document.getElementById('editTemplateForm').addEventListener('submit', function (e) {
+                                const brandName = document.getElementById('editBrandName').value.trim();
+                                const modelName = document.getElementById('editModelName').value.trim();
+                                const batteryCapacity = document.getElementById('editBatteryCapacity').value.trim();
+                                const supportedConnectors = document.getElementById('editSupportedConnectors').value.trim();
+
+                                if (!brandName || !modelName || !batteryCapacity || !supportedConnectors) {
+                                    e.preventDefault();
+                                    showToast('Error', 'Please fill in all required fields.', 'error');
+                                    return false;
+                                }
+
+                                if (parseFloat(batteryCapacity) <= 0) {
+                                    e.preventDefault();
+                                    showToast('Error', 'Battery capacity must be greater than 0.', 'error');
+                                    return false;
+                                }
+
+                                // Kiểm tra AC/DC power nếu có nhập
+                                const acPower = document.getElementById('editMaxACPower').value.trim();
+                                const dcPower = document.getElementById('editMaxDCPower').value.trim();
+
+                                if (acPower && parseFloat(acPower) < 0) {
+                                    e.preventDefault();
+                                    showToast('Error', 'AC Power must be greater than or equal to 0.', 'error');
+                                    return false;
+                                }
+
+                                if (dcPower && parseFloat(dcPower) < 0) {
+                                    e.preventDefault();
+                                    showToast('Error', 'DC Power must be greater than or equal to 0.', 'error');
+                                    return false;
+                                }
+
+                                return true;
+                            });
+        </script>
+        
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Check for success/error messages from the server
+            <c:if test="${not empty sessionScope.SUCCESS}">
+                showToast('Success', '${sessionScope.SUCCESS}', 'success');
+            </c:if>
+            <c:if test="${not empty sessionScope.ERROR}">
+                showToast('Error', '${sessionScope.ERROR}', 'error');
+            </c:if>
+            <c:if test="${not empty sessionScope.SUCCESS}">
+                <c:remove var="SUCCESS" scope="session" />
+            </c:if>
+            <c:if test="${not empty sessionScope.ERROR}">
+                <c:remove var="ERROR" scope="session" />
+            </c:if>
+            });
+
+            function showToast(title, message, type = 'success') {
+                const container = document.getElementById('toastContainer');
+                const toastId = 'toast-' + Date.now();
+
+                const toast = document.createElement('div');
+                toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
+                toast.id = toastId;
+                toast.style.position = 'relative';
+                const iconSvg = type === 'success'
+                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+                toast.innerHTML =
+                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                        iconSvg +
+                        '</div>' +
+                        '<div class="toast-content">' +
+                        '<p class="toast-title">' + title + '</p>' +
+                        (message ? '<p class="toast-message">' + message + '</p>' : '') +
+                        '</div>' +
+                        '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                        '</svg>' +
+                        '</button>' +
+                        '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
+                container.appendChild(toast);
+
+                // Auto hide after 5 seconds
+                setTimeout(function () {
+                    hideToast(toastId);
+                }, 8000);
+
+            }
+
+            function hideToast(toastId) {
+                const toast = document.getElementById(toastId);
+                if (toast) {
+                    toast.classList.add('toast-hiding');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }
+            }
         </script>
     </body>
 </html>
