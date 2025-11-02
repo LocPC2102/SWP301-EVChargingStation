@@ -738,8 +738,8 @@
             }
 
             .summary-row:nth-last-child(2) {
-    border-bottom: none;
-}
+                border-bottom: none;
+            }
 
             .summary-row:last-child {
                 border-bottom: none;
@@ -1816,6 +1816,22 @@
             </div>
         </div>
 
+        <div id="pendingStatusModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Account Pending Verification</h3>
+                    <button class="close-btn" onclick="closePendingStatusModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Your account is currently pending verification. Please upload your Citizen Identification Card (CCCD) to complete the verification process.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="summary-btn secondary" onclick="closePendingStatusModal()">Cancel</button>
+                    <a href="ViewProfileController" class="summary-btn primary">Go to Profile</a>
+                </div>
+            </div>
+        </div>
+
         <div id="errorPopup" class="popup-message">
             <span id="errorText"></span>
             <button onclick="closeErrorPopup()">OK</button>
@@ -2252,7 +2268,7 @@
             }
 
             updateBatteryAndSessionInfo();
-            setInterval(updateBatteryAndSessionInfo, 1000);
+//            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
@@ -2318,7 +2334,7 @@
             function showStatusError(status) {
                 let message = '';
                 if (status === 'Pending') {
-                    message = 'Your account is pending verification. Please complete the verification process to use this feature.';
+                   document.getElementById('pendingStatusModal').style.display = 'flex';
                 } else if (status === 'Rejected') {
                     message = 'Your account has been rejected. Please contact support for further assistance.';
                 } else {

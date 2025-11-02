@@ -41,7 +41,7 @@ public class GetSubscriptionInfo extends HttpServlet {
                 double usedFreeKWH = activeSubscription.getUsedFreeKWH() != null 
                     ? activeSubscription.getUsedFreeKWH().doubleValue() : 0;
                 
-                // ✅ TÍNH REAL-TIME: Cộng thêm kWh của session đang active (giống GetActiveSessionInfo)
+                //TÍNH REAL-TIME: Cộng thêm kWh của session đang active (giống GetActiveSessionInfo)
                 ChargingSessionDAO sessionDAO = new ChargingSessionDAO();
                 List<ChargingSessionDTO> activeSessions = sessionDAO.getActiveSessionsByUser(loginUser.getUserId());
                 
