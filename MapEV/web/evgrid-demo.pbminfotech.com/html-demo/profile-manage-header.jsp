@@ -745,7 +745,7 @@
             <c:if test="${sessionScope.user.status == 'Rejected'}">
                 <span class="rejected-badge">
                     <i class='bx bx-badge-check'></i>
-                    Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.
+                    Your CCCD is rejected. Please upload CCCD again. Check your mail to see detail.
                 </span>
             </c:if>
         </div>

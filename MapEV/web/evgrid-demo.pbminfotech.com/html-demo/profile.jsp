@@ -1865,7 +1865,7 @@
                                                 <p>Your account is pending. Please upload your CCCD and wait for us to check your Citizen Identification Card.</p>
                                             </c:if>
                                             <c:if test="${sessionScope.user.status == 'Rejected'}">
-                                                <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see the reason.</p>
+                                                <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see detail.</p>
                                             </c:if>
                                         </div>
                                         <div class="image-gallery">

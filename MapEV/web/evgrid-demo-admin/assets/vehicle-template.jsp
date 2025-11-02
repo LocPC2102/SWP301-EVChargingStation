@@ -754,7 +754,6 @@
                                     <th class="col-power">AC Power</th>
                                     <th class="col-power">DC Power</th>
                                     <th class="col-connectors">Connectors</th>
-                                    <th class="col-status">Status</th>
                                     <th class="col-date">Created</th>
                                     <th class="col-action">Action</th> <!-- Cột Action -->
                                 </tr>
@@ -763,7 +762,7 @@
                                 <c:choose>
                                     <c:when test="${empty templates}">
                                         <tr>
-                                            <td colspan="10" class="empty-state">
+                                            <td colspan="9" class="empty-state">
                                                 <i class="fas fa-inbox"></i>
                                                 <p>No vehicle templates found</p>
                                             </td>
@@ -810,20 +809,6 @@
                                                             ${connector.trim()}
                                                         </span>
                                                     </c:forEach>
-                                                </td>
-                                                <td class="col-status">
-                                                    <c:choose>
-                                                        <c:when test="${template.active}">
-                                                            <span class="badge badge-success">
-                                                                Active
-                                                            </span>
-                                                        </c:when>
-                                                        <c:otherwise>
-                                                            <span class="badge badge-danger">
-                                                                Inactive
-                                                            </span>
-                                                        </c:otherwise>
-                                                    </c:choose>
                                                 </td>
                                                 <td class="col-date">
                                                     <fmt:formatDate value="${template.createdAt}" pattern="dd/MM/yyyy"/>
@@ -966,7 +951,7 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
-        
+
         <script>
                             $(document).ready(function () {
                                 $('#dataTable').DataTable({
@@ -1125,7 +1110,7 @@
                                 return true;
                             });
         </script>
-        
+
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 // Check for success/error messages from the server
