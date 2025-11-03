@@ -12,6 +12,7 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
         <style>
             /* Layout chính */
@@ -114,6 +115,12 @@
             }
 
             /* Table Styling */
+            table.dataTable tbody td,
+            table.dataTable thead th {
+                text-align: center; /* Căn giữa nội dung */
+                vertical-align: middle; /* Căn giữa theo chiều dọc */
+            }
+
             .table-container {
                 padding: 0;
                 /*margin-bottom: 50px;*/
@@ -178,42 +185,34 @@
             }
 
             /* Column Widths */
-            .col-no {
-                width: 60px;
-                text-align: center;
-                font-weight: 600;
-                color: #10b981;
-            }
             .col-brand {
-                width: 130px;
-                font-size: 16px !important;
+                width: 120px;
+                font-size: 15px !important;
                 font-weight: 400 !important;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
             .col-model {
-                width: 60px;
+                width: 80px;
                 font-size: 16px !important;
                 font-weight: 400 !important;
             }
             .col-battery {
-                width: 110px;
-                text-align: center;
+                width: 130px;
             }
             .col-power {
-                width: 110px;
-                text-align: center;
+                width: 130px;
             }
             .col-connectors {
-                width: 200px;
-            }
-            .col-status {
-                width: 100px;
-                text-align: center;
+                width: 180px;
             }
             .col-date {
-                width: 140px;
-                text-align: center;
+                width: 100px;
             }
-
+            .col-action {
+                width: 80px; /* Giảm từ mặc định xuống 80px */
+            }
             /* Badges - Màu xanh lá, đen, trắng */
             .badge {
                 /*padding: 7px 14px;*/
@@ -682,6 +681,147 @@
             .btn-action.btn-delete:hover {
                 color: #ef4444;
             }
+
+            /* Connectors Display */
+            .connectors-container {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                flex-wrap: wrap;
+                position: relative;
+            }
+
+            .connector-more {
+                background-color: #10b981; /* Màu xanh lá nổi bật */
+                color: white;
+                padding: 4px 10px; /* Giảm padding để nhỏ gọn hơn */
+                border-radius: 12px; /* Bo góc mềm mại hơn */
+                font-size: 12px; /* Giảm font-size */
+                font-weight: 500; /* Font-weight vừa phải */
+                cursor: pointer;
+                position: relative;
+                display: inline-block;
+                transition: all 0.3s ease; /* Hiệu ứng khi hover */
+                box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3); /* Thêm shadow nhẹ */
+            }
+
+            .connector-more:hover {
+                background-color: #059669; /* Màu xanh đậm hơn khi hover */
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); /* Shadow đậm hơn khi hover */
+                transform: translateY(-2px); /* Hiệu ứng nổi lên khi hover */
+            }
+
+            /* Tooltip Styles */
+            .connector-tooltip {
+                visibility: hidden;
+                opacity: 0;
+                position: absolute;
+                bottom: calc(100% + 8px);
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #1f2937;
+                color: white;
+                padding: 12px 16px;
+                border-radius: 8px;
+                font-size: 13px;
+                white-space: nowrap;
+                z-index: 1000;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+                pointer-events: none;
+            }
+
+            .connector-tooltip::after {
+                content: '';
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                border: 6px solid transparent;
+                border-top-color: #1f2937;
+            }
+
+            .connector-more:hover .connector-tooltip {
+                visibility: visible;
+                opacity: 1;
+            }
+
+            .connector-tooltip .badge {
+                margin: 2px;
+                background-color: #374151;
+                color: white;
+                border: 1px solid #4b5563;
+            }
+
+            /* FIX: Select2 dropdown trong modal */
+            .select2-container {
+                z-index: 9999 !important; /* Cao hơn modal z-index */
+            }
+
+            .select2-dropdown {
+                z-index: 9999 !important;
+            }
+
+            /* Select2 custom styling cho Add Template Modal */
+            .select2-container--default .select2-selection--multiple {
+                min-height: 42px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                padding: 4px 8px;
+                background-color: white;
+            }
+
+            .select2-container--default.select2-container--focus .select2-selection--multiple {
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+
+            /* Style cho các tag đã chọn */
+            .select2-container--default .select2-selection--multiple .select2-selection__choice {
+                background-color: #e5e7eb !important;
+                border: 1px solid #d1d5db !important;
+                border-radius: 6px !important;
+                padding: 4px 8px !important;
+                margin: 4px 4px 0 0 !important;
+                color: #374151 !important;
+                font-size: 14px !important;
+            }
+
+            /* Style cho nút X xóa tag */
+            .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+                color: #6b7280 !important;
+                font-weight: bold !important;
+                margin-right: 6px !important;
+                transition: color 0.2s ease !important;
+            }
+
+            .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+                color: #1f2937 !important;
+            }
+
+            /* Style cho input field bên trong Select2 */
+            .select2-container--default .select2-search--inline .select2-search__field {
+                margin-top: 4px !important;
+                padding: 4px !important;
+                font-size: 14px !important;
+            }
+
+            /* Style cho dropdown */
+            .select2-container--default .select2-results__option--highlighted[aria-selected] {
+                background-color: #10b981 !important;
+                color: white !important;
+            }
+
+            .select2-container--default .select2-results__option[aria-selected=true] {
+                background-color: #d1fae5 !important;
+                color: #065f46 !important;
+            }
+
+            /* Style cho dropdown list */
+            .select2-results__option {
+                padding: 8px 12px !important;
+                font-size: 14px !important;
+            }
         </style>
     </head>
     <body>
@@ -747,7 +887,6 @@
                         <table class="table table-hover" id="dataTable">
                             <thead>
                                 <tr>
-                                    <th class="col-no">No.</th>
                                     <th class="col-brand">Brand</th>
                                     <th class="col-model">Model</th>
                                     <th class="col-battery">Battery</th>
@@ -771,7 +910,6 @@
                                     <c:otherwise>
                                         <c:forEach items="${templates}" var="template" varStatus="status">
                                             <tr>
-                                                <td class="col-no">${status.index + 1}</td>
                                                 <td class="col-brand"><strong>${template.brandName}</strong></td>
                                                 <td class="col-model">${template.modelName}</td>
                                                 <td class="col-battery">
@@ -804,11 +942,33 @@
                                                     </c:choose>
                                                 </td>
                                                 <td class="col-connectors">
-                                                    <c:forEach items="${template.supportedConnectors.split(',')}" var="connector">
-                                                        <span class="badge badge-connector">
-                                                            ${connector.trim()}
-                                                        </span>
-                                                    </c:forEach>
+                                                    <div class="connectors-container">
+                                                        <c:set var="connectorList" value="${fn:split(template.supportedConnectors, ',')}" />
+                                                        <c:set var="totalConnectors" value="${fn:length(connectorList)}" />
+
+                                                        <c:forEach items="${connectorList}" var="connector" varStatus="connStatus">
+                                                            <c:if test="${connStatus.index < 2}">
+                                                                <span class="badge badge-connector">
+                                                                    ${fn:trim(connector)}
+                                                                </span>
+                                                            </c:if>
+                                                        </c:forEach>
+
+                                                        <c:if test="${totalConnectors > 2}">
+                                                            <span class="connector-more">
+                                                                +${totalConnectors - 2}
+                                                                <div class="connector-tooltip">
+                                                                    <c:forEach items="${connectorList}" var="connector" varStatus="connStatus">
+                                                                        <c:if test="${connStatus.index >= 2}">
+                                                                            <span class="badge badge-connector">
+                                                                                ${fn:trim(connector)}
+                                                                            </span>
+                                                                        </c:if>
+                                                                    </c:forEach>
+                                                                </div>
+                                                            </span>
+                                                        </c:if>
+                                                    </div>
                                                 </td>
                                                 <td class="col-date">
                                                     <fmt:formatDate value="${template.createdAt}" pattern="dd/MM/yyyy"/>
@@ -879,7 +1039,14 @@
                     <!-- Supported Connectors -->
                     <div class="form-group">
                         <label for="supportedConnectors">Supported Connectors: <span style="color: red;">*</span></label>
-                        <input type="text" id="supportedConnectors" name="supportedConnectors" placeholder="e.g., Type 2, CCS2, CHAdeMO" required>
+                        <input type="hidden" name="supportedConnectors" id="supportedConnectorsHidden" required>
+                        <select id="supportedConnectorsSelect" class="form-control" multiple="multiple" style="width: 100%;">
+                            <option value="Type 1">Type 1</option>
+                            <option value="Type 2">Type 2</option>
+                            <option value="CCS1">CCS1</option>
+                            <option value="CCS2">CCS2</option>
+                            <option value="CHAdeMO">CHAdeMO</option>
+                        </select>
                     </div>
 
                     <input type="hidden" name="isActive" value="1">
@@ -951,6 +1118,7 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
         <script>
                             $(document).ready(function () {
@@ -974,12 +1142,64 @@
                                         }
                                     }
                                 });
+// KHỞI TẠO SELECT2 KHI CLICK VÀO FIELD
+                                let select2Initialized = false;
+
+                                $('#supportedConnectorsSelect').on('click focus', function () {
+                                    if (!select2Initialized) {
+                                        initializeSelect2();
+                                        select2Initialized = true;
+                                    }
+                                });
+
+                                // Hàm khởi tạo Select2
+                                function initializeSelect2() {
+                                    $('#supportedConnectorsSelect').select2({
+                                        placeholder: "Select or type connectors (e.g., CCS2, CHAdeMO)",
+                                        allowClear: true,
+                                        tags: true,
+                                        tokenSeparators: [','],
+                                        width: '100%',
+                                        dropdownParent: $('#addTemplateModal')
+                                    });
+                                }
+
+                                // Khi form submit, chuyển giá trị từ Select2 sang hidden input
+                                $('#addTemplateForm').on('submit', function (e) {
+                                    const selectedValues = $('#supportedConnectorsSelect').val();
+                                    if (selectedValues && selectedValues.length > 0) {
+                                        $('#supportedConnectorsHidden').val(selectedValues.join(', '));
+                                    } else {
+                                        e.preventDefault();
+                                        showToast('Error', 'Please select at least one connector type.', 'error');
+                                        return false;
+                                    }
+                                });
                             });
 
                             function openModal(modalId) {
                                 const modal = document.getElementById(modalId);
                                 if (modal) {
                                     modal.style.display = 'block';
+                                    // Khởi tạo Select2 cho Add Template Modal sau khi modal được hiển thị
+                                    if (modalId === 'addTemplateModal') {
+                                        // Destroy Select2 cũ nếu có
+                                        if ($('#supportedConnectorsSelect').hasClass("select2-hidden-accessible")) {
+                                            $('#supportedConnectorsSelect').select2('destroy');
+                                        }
+
+                                        // Khởi tạo Select2 mới
+                                        setTimeout(function () {
+                                            $('#supportedConnectorsSelect').select2({
+                                                placeholder: "Select or type connectors (e.g., CCS2, CHAdeMO)",
+                                                allowClear: true,
+                                                tags: true,
+                                                tokenSeparators: [','],
+                                                width: '100%',
+                                                dropdownParent: $('#addTemplateModal') // Quan trọng: Set parent là modal
+                                            });
+                                        }, 100);
+                                    }
                                 }
                             }
 
@@ -987,6 +1207,14 @@
                                 const modal = document.getElementById(modalId);
                                 if (modal) {
                                     modal.style.display = 'none';
+                                    // Destroy Select2 khi đóng modal để tránh conflict
+                                    if (modalId === 'addTemplateModal') {
+                                        if ($('#supportedConnectorsSelect').hasClass("select2-hidden-accessible")) {
+                                            $('#supportedConnectorsSelect').select2('destroy');
+                                        }
+                                        // Reset form
+                                        $('#addTemplateForm')[0].reset();
+                                    }
                                 }
                             }
 

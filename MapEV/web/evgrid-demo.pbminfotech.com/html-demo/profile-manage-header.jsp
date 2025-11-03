@@ -310,6 +310,7 @@
         background: linear-gradient(135deg, #10b981, #34d399);
         color: white;
         box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        margin-top: 32px;
     }
 
     .summary-btn.primary:hover {
@@ -503,7 +504,7 @@
 
     .reset-input-box {
         position: relative;
-        margin-bottom: 24px;
+        /*margin-bottom: 10px;*/
     }
 
     .reset-input-box input {
@@ -696,11 +697,13 @@
 
     /* Password strength indicator */
     .password-strength {
-        margin-top: 8px;
+        /*margin-top: 8px;*/
         height: 4px;
         background: #e5e7eb;
         border-radius: 2px;
         overflow: hidden;
+        margin-top: 10px;
+        margin-bottom: 32px;
     }
 
     .password-strength-bar {
@@ -1782,7 +1785,7 @@
         if (status === 'Pending') {
             openPendingStatusModal(); // ✅ Gọi hàm mở modal
         } else if (status === 'Rejected') {
-            message = 'Your account has been rejected. Please contact support for further assistance.';
+            message = 'Your account has been rejected. Check your mail to see detail.';
             showToast('Access Denied', message, 'error');
         } else {
             message = 'Your account status does not allow you to use this feature.';
