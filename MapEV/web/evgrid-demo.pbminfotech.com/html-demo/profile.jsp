@@ -2214,19 +2214,6 @@
                 }
             }
 
-//            function showStatusError(status) {
-//                let message = '';
-//                if (status === 'Pending') {
-//                    document.getElementById('pendingStatusModal').style.display = 'flex';
-//                } else if (status === 'Rejected') {
-//                    message = 'Your account has been rejected. Please contact support for further assistance.';
-//                } else {
-//                    message = 'Your account status does not allow you to use this feature.';
-//                }
-//
-//                // Hiển thị thông báo lỗi trong toast
-////                showToast('Access Denied', message, 'error');
-//            }
             // ===== MODAL FUNCTIONS =====
             function openModal(modalId) {
                 const modal = document.getElementById(modalId);

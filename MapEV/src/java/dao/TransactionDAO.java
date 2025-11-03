@@ -28,7 +28,7 @@ public class TransactionDAO {
                 return rs.getInt(1);
             }
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] getTotalTransactionCount: " + e.getMessage());
+            System.out.println("[DAO ERROR] getTotalTransactionCount: - TransactionDAO.java:31" + e.getMessage());
             e.printStackTrace();
         }
         return 0;
@@ -81,7 +81,7 @@ public class TransactionDAO {
 
         try ( Connection conn = DBUtils.getConnection()) {
             if (conn == null) {
-                System.out.println("[DAO DEBUG] Không thể kết nối DB!");
+                System.out.println("[DAO DEBUG] Không thể kết nối DB! - TransactionDAO.java:84");
                 return list;
             }
 
@@ -125,9 +125,9 @@ public class TransactionDAO {
 
                 list.add(dto);
             }
-            System.out.println("[DAO DEBUG] Trang " + page + " load được: " + list.size() + " giao dịch");
+            System.out.println("[DAO DEBUG] Trang - TransactionDAO.java:128" + page + " load được: " + list.size() + " giao dịch");
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] " + e.getMessage());
+            System.out.println("[DAO ERROR] - TransactionDAO.java:130" + e.getMessage());
             e.printStackTrace();
         }
         return list;
@@ -171,7 +171,7 @@ public class TransactionDAO {
 
         try ( Connection conn = DBUtils.getConnection()) {
             if (conn == null) {
-                System.out.println("[DAO DEBUG] Khong the ket noi voi db!");
+                System.out.println("[DAO DEBUG] Khong the ket noi voi db! - TransactionDAO.java:174");
                 return list;
             }
 
@@ -218,9 +218,9 @@ public class TransactionDAO {
 
                 list.add(dto);
             }
-            System.out.println("[DAO DEBUG] Tổng giao dịch (filter) load được: " + list.size());
+            System.out.println("[DAO DEBUG] Tổng giao dịch (filter) load được: - TransactionDAO.java:221" + list.size());
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] " + e.getMessage());
+            System.out.println("[DAO ERROR] - TransactionDAO.java:223" + e.getMessage());
             e.printStackTrace();
         }
         return list;
@@ -251,12 +251,12 @@ public class TransactionDAO {
                 + "AND cs.SessionId IS NOT NULL "
                 + "ORDER BY cs.StartTime DESC";
 
-        System.out.println("[DAO DEBUG] getChargingSessionsByTransactionId SQL: " + sql);
-        System.out.println("[DAO DEBUG] transactionId = " + transactionId);
+        System.out.println("[DAO DEBUG] getChargingSessionsByTransactionId SQL: - TransactionDAO.java:254" + sql);
+        System.out.println("[DAO DEBUG] transactionId = - TransactionDAO.java:255" + transactionId);
 
         try ( Connection conn = DBUtils.getConnection()) {
             if (conn == null) {
-                System.out.println("[DAO DEBUG] Không thể kết nối DB!");
+                System.out.println("[DAO DEBUG] Không thể kết nối DB! - TransactionDAO.java:259");
                 return sessions;
             }
 
@@ -294,16 +294,16 @@ public class TransactionDAO {
 
                 sessions.add(session);
 
-                System.out.println("[DAO DEBUG] Session loaded: ID=" + session.getSessionId()
+                System.out.println("[DAO DEBUG] Session loaded: ID= - TransactionDAO.java:297" + session.getSessionId()
                         + ", Station=" + session.getStationName()
                         + ", Energy=" + session.getEnergyDeliveredkWh() + "kWh"
                         + ", Cost=" + session.getTotalCost());
             }
 
-            System.out.println("[DAO DEBUG] Total sessions loaded: " + sessions.size());
+            System.out.println("[DAO DEBUG] Total sessions loaded: - TransactionDAO.java:303" + sessions.size());
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] getChargingSessionsByTransactionId: " + e.getMessage());
+            System.out.println("[DAO ERROR] getChargingSessionsByTransactionId: - TransactionDAO.java:306" + e.getMessage());
             e.printStackTrace();
         }
 
@@ -339,10 +339,10 @@ public class TransactionDAO {
                 int result = ps.executeUpdate();
                 if (result <= 0) {
                     conn.rollback();
-                    System.out.println("[ERROR] Failed to insert transaction record");
+                    System.out.println("[ERROR] Failed to insert transaction record - TransactionDAO.java:342");
                     return false;
                 }
-                System.out.println("[DEBUG] Transaction record inserted: " + transactionId);
+                System.out.println("[DEBUG] Transaction record inserted: - TransactionDAO.java:345" + transactionId);
             }
 
             // Update user wallet balance
@@ -353,23 +353,23 @@ public class TransactionDAO {
                 int result = ps.executeUpdate();
                 if (result <= 0) {
                     conn.rollback();
-                    System.out.println("[ERROR] Failed to update wallet balance");
+                    System.out.println("[ERROR] Failed to update wallet balance - TransactionDAO.java:356");
                     return false;
                 }
 
-                System.out.println("[DEBUG] Wallet balance updated: " + newWalletBalance);
+                System.out.println("[DEBUG] Wallet balance updated: - TransactionDAO.java:360" + newWalletBalance);
             }
 
             conn.commit();
-            System.out.println("[DEBUG] Charging payment processed successfully");
-            System.out.println("[DEBUG] Transaction ID: " + transactionId);
-            System.out.println("[DEBUG] Amount: " + amount);
-            System.out.println("[DEBUG] New wallet balance: " + newWalletBalance);
+            System.out.println("[DEBUG] Charging payment processed successfully - TransactionDAO.java:364");
+            System.out.println("[DEBUG] Transaction ID: - TransactionDAO.java:365" + transactionId);
+            System.out.println("[DEBUG] Amount: - TransactionDAO.java:366" + amount);
+            System.out.println("[DEBUG] New wallet balance: - TransactionDAO.java:367" + newWalletBalance);
 
             return true;
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error processing charging payment: " + e.getMessage());
+            System.out.println("[ERROR] Error processing charging payment: - TransactionDAO.java:372" + e.getMessage());
             e.printStackTrace();
             return false;
         }
@@ -381,7 +381,7 @@ public class TransactionDAO {
                 + "WalletBalanceBefore, WalletBalanceAfter, CreatedAt, UpdatedAt) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, GETDATE(), GETDATE())";
 
-        System.out.println("[DAO DEBUG] Creating transaction: Type=" + transaction.getTransactionType()
+        System.out.println("[DAO DEBUG] Creating transaction: Type= - TransactionDAO.java:384" + transaction.getTransactionType()
                 + ", Amount=" + transaction.getAmount()
                 + ", Status=" + transaction.getStatus()
                 + ", UserId=" + transaction.getUserId());
@@ -416,15 +416,15 @@ public class TransactionDAO {
 
             if (result > 0) {
                 transaction.setTransactionId(transactionId);
-                System.out.println("[DAO DEBUG] Transaction created successfully with ID: " + transactionId);
+                System.out.println("[DAO DEBUG] Transaction created successfully with ID: - TransactionDAO.java:419" + transactionId);
                 return true;
             }
 
-            System.out.println("[DAO DEBUG] Failed to create transaction");
+            System.out.println("[DAO DEBUG] Failed to create transaction - TransactionDAO.java:423");
             return false;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] createTransaction: " + e.getMessage());
+            System.out.println("[DAO ERROR] createTransaction: - TransactionDAO.java:427" + e.getMessage());
             e.printStackTrace();
             return false;
         }

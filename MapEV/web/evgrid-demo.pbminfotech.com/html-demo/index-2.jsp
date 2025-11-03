@@ -164,11 +164,12 @@
             .pbmit-dropdown-item {
                 display: flex;
                 align-items: center;
-                padding: 12px 20px;
+                padding: 12px 30px;
                 color: #495057;
                 text-decoration: none;
                 transition: all 0.2s ease;
-                font-size: 14px;
+                font-size: 15px;
+                 font-weight: 600;
             }
 
             .pbmit-dropdown-item:hover {
@@ -469,15 +470,15 @@
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-body">
                                                 <a href="${pageContext.request.contextPath}/ViewChargingController" class="pbmit-dropdown-item">
-                                                    <i class="pbmit-base-icon-user-3"></i>
-                                                    <span>Profile manage</span>
+                                                    <i class='bx bx-user'></i>
+                                                    <span>Profile</span>
                                                 </a>
                                             </div>
                                             <div class="pbmit-dropdown-divider"></div>
                                             <div class="pbmit-dropdown-footer">
                                                 <form action="${pageContext.request.contextPath}/LogoutController" method="post" style="margin: 0;">
                                                     <button type="submit" class="pbmit-dropdown-item pbmit-logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
-                                                        <i class="pbmit-base-icon-logout"></i>
+                                                       <i class='bx bx-log-out'></i> 
                                                         <span>Logout</span>
                                                     </button>
                                                 </form>

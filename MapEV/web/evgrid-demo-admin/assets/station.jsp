@@ -567,6 +567,77 @@
         color: #10b981;
     }
 
+    .cascading-update {
+        animation: pulse 1.5s ease-in-out infinite;
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        border-left: 4px solid #10b981;
+        padding: 16px 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 600;
+        color: #065f46;
+    }
+
+    .cascading-update i {
+        color: #10b981;
+        margin-right: 10px;
+        font-size: 18px;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.8;
+            transform: scale(1.02);
+        }
+    }
+
+    /* Status badge colors */
+    .status-badge.status-active {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .status-badge.status-inactive {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .status-badge.status-maintenance {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .connector-box {
+        transition: all 0.2s ease;
+    }
+
+    .connector-box:hover {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Dark mode */
+    body.dark-mode .connector-box {
+        background: #374151 !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    body.dark-mode .connector-box span,
+    body.dark-mode .connector-box div {
+        color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .connector-box .status-select-inline {
+        background: #1f2937;
+        color: #e0e0e0;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
     @keyframes slideDown {
         from {
             opacity: 0;
@@ -584,14 +655,62 @@
         }
     }
 
+    /* Edit Connector Warning */
+    #editConnectorWarning {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-left: 4px solid #f59e0b;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-top: 12px;
+        animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    #editConnectorWarning p {
+        margin: 0;
+        color: #92400e;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    #editConnectorWarning i {
+        color: #f59e0b;
+        margin-right: 8px;
+    }
+
+    #editCurrentStatus {
+        color: #dc2626;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    /* Dark mode */
+    body.dark-mode #editConnectorWarning {
+        background: rgba(251, 191, 36, 0.15);
+        border-color: #fbbf24;
+    }
+
+    body.dark-mode #editConnectorWarning p {
+        color: #fbbf24;
+    }
 </style>
 <div>
     <h2><fmt:message key="sidebar.station" /> (${stationList.size()})</h2>
     <div class="page-header-container">
         <button class="btn-create" onclick="openCreateModal()">
-        <i class="fas fa-plus"></i>
-        Create New Station
-    </button>
+            <i class="fas fa-plus"></i>
+            Create New Station
+        </button>
     </div>
     <div class="stat-container">
 
@@ -1055,7 +1174,103 @@
         </form>
     </div>
 </div>
+<!-- Edit Connector Modal -->
+<div id="editConnectorModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <form id="editConnectorForm">
+            <input type="hidden" id="editConnectorId" name="connectorId">
+            <input type="hidden" id="editConnectorStationId" name="stationId">
 
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Connector</h3>
+                <button type="button" class="modal-close" onclick="closeEditConnectorModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editChargingType">Charging Type <span class="required">*</span></label>
+                        <select id="editChargingType" name="chargingType" required>
+                            <option value="Type1">Type1</option>
+                            <option value="Type2">Type2</option>
+                            <option value="CHAdeMO">CHAdeMO</option>
+                            <option value="CCS1">CCS1</option>
+                            <option value="CCS2">CCS2</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editChargingLevel">Charging Level <span class="required">*</span></label>
+                        <select id="editChargingLevel" name="chargingLevel" required>
+                            <option value="AC">AC</option>
+                            <option value="DC">DC</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editMaxPowerKW">Max Power (kW) <span class="required">*</span></label>
+                        <input type="number" id="editMaxPowerKW" name="maxPowerKW" required 
+                               step="0.1" min="0" placeholder="e.g., 7.4, 22, 50, 150">
+                        <small id="editPowerHint">
+                            • AC: 3.7-22 kW (slow/medium)<br>
+                            • DC: 50-500 kW (fast)
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editBasePricePerKWH">Price (VND/kWh) <span class="required">*</span></label>
+                        <input type="number" id="editBasePricePerKWH" name="basePricePerKWH" required 
+                               step="100" min="0" placeholder="e.g., 3000, 3500, 4000">
+                        <small>Typical range: 2,500-4,500 VND/kWh</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPosition">Position <span class="required">*</span></label>
+                        <select id="editPosition" name="position" required>
+                            <option value="Left">Left</option>
+                            <option value="Right">Right</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editConnectorStatus">Status <span class="required">*</span></label>
+                        <select id="editConnectorStatus" name="status" required>
+                            <option value="Available">Available</option>
+                            <option value="Unavailable">Unavailable</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editTypeDescription">Description</label>
+                    <textarea id="editTypeDescription" name="typeDescription" rows="2"
+                              placeholder="Optional: Additional notes about this connector..."></textarea>
+                </div>
+
+                <div id="editConnectorWarning" style="display:none; background:#fef3c7; border-left:4px solid #f59e0b; padding:12px; border-radius:6px; margin-top:12px;">
+                    <p style="margin:0; color:#92400e; font-size:13px;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Warning:</strong> This connector is currently <span id="editCurrentStatus" style="font-weight:700;"></span>.
+                        You can only change it to Available/Unavailable/Maintenance.
+                    </p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal btn-cancel" onclick="closeEditConnectorModal()">Cancel</button>
+                <button type="submit" class="btn-modal btn-submit">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 <script>
 // ✅ Open create modal
     function openCreateModal() {
@@ -1146,14 +1361,17 @@
                 .then(data => {
                     console.log('[DEBUG] Station data:', data);
 
-                    document.getElementById('stationDetailTitle').innerHTML =
-                            '<i class="fas fa-charging-station"></i> ' + data.stationName;
+                    // ✅ LƯU stationId vào title attribute
+                    const titleElement = document.getElementById('stationDetailTitle');
+                    titleElement.innerHTML = '<i class="fas fa-charging-station"></i> ' + data.stationName;
+                    titleElement.setAttribute('data-station-id', stationId);
 
                     // ========== RENDER STATION INFO ==========
                     let infoHtml = '';
                     infoHtml += '<div class="info-row"><span class="info-label">Address:</span><span class="info-value">' + data.address + '</span></div>';
                     infoHtml += '<div class="info-row"><span class="info-label">Coordinates:</span><span class="info-value">' + data.latitude + ', ' + data.longitude + '</span></div>';
                     infoHtml += '<div class="info-row"><span class="info-label">Service Hours:</span><span class="info-value">' + (data.serviceHours || 'N/A') + '</span></div>';
+
                     if (data.bookingFee !== undefined) {
                         infoHtml += '<div class="info-row"><span class="info-label">Booking Fee:</span><span class="info-value">' +
                                 data.bookingFee.toLocaleString('vi-VN') + ' VND</span></div>';
@@ -1182,7 +1400,6 @@
                     // ========== RENDER POLES & CONNECTORS ==========
                     let polesHtml = '';
 
-                    // ✅ Add Pole Button (ĐẶT Ở ĐẦU)
                     polesHtml += '<button class="btn-action btn-edit" onclick="openAddPoleModal(\'' + data.stationId + '\')" style="margin-bottom:16px;">';
                     polesHtml += '  <i class="fas fa-plus"></i> Add New Pole';
                     polesHtml += '</button>';
@@ -1191,7 +1408,7 @@
                         data.poles.forEach(pole => {
                             polesHtml += '<div class="pole-card-modal">';
 
-                            // ✅ POLE HEADER (CHỈ MỞ 1 LẦN!)
+                            // POLE HEADER
                             polesHtml += '  <div class="pole-header-modal">';
                             polesHtml += '    <div class="pole-name-modal">⚡ ' + pole.poleName + '</div>';
                             polesHtml += '    <div style="display:flex; gap:8px; align-items:center;">';
@@ -1214,56 +1431,72 @@
                             polesHtml += '      </button>';
 
                             polesHtml += '    </div>';
-                            polesHtml += '  </div>'; // ✅ ĐÓNG pole-header-modal
+                            polesHtml += '  </div>'; // Close pole-header-modal
 
-                            // ✅ CONNECTOR LIST
+                            // ========== CONNECTORS ==========
                             if (pole.connectors && pole.connectors.length > 0) {
                                 pole.connectors.forEach(conn => {
-                                    polesHtml += '  <div class="connector-item-modal">';
-                                    polesHtml += '    <div class="connector-header-modal">';
-                                    polesHtml += '      <div>';
-                                    polesHtml += '        <div class="connector-info-modal">' + conn.type + ' - ' + conn.position + '</div>';
-                                    polesHtml += '        <div class="connector-specs-modal">';
-                                    polesHtml += '          ' + conn.power.toFixed(1) + ' kW • ' + conn.level + ' • ';
+                                    // Safe data extraction
+                                    const chargingType = conn.type || 'Unknown Type';
+                                    const power = conn.power && conn.power > 0 ? (' (' + conn.power + ' kW)') : '';
+                                    const price = conn.price && conn.price > 0
+                                            ? conn.price.toLocaleString('vi-VN') + ' VND/kWh'
+                                            : 'N/A';
+                                    const position = conn.position || 'N/A';
 
-                                    // Editable Price
-                                    polesHtml += '          <span class="price-editable" onclick="editConnectorPrice(\'' + conn.connectorId + '\', ' + conn.price + ')">';
-                                    polesHtml += '            ' + conn.price.toLocaleString('vi-VN') + ' VND/kWh';
-                                    polesHtml += '            <i class="fas fa-edit" style="font-size:10px; margin-left:4px; opacity:0.6;"></i>';
-                                    polesHtml += '          </span>';
+                                    // ✅ RENDER CONNECTOR BOX
+                                    polesHtml += '<div data-connector-id="' + conn.connectorId + '" class="connector-box" style="padding:12px;background:#f9fafb;border-radius:8px;margin-bottom:10px;border:1px solid #e5e7eb;">';
 
-                                    polesHtml += '        </div>';
-                                    polesHtml += '      </div>';
-                                    polesHtml += '      <div style="display:flex; gap:8px; align-items:center;">';
+                                    // Header với status
+                                    polesHtml += '  <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px;">';
+                                    polesHtml += '    <span style="color:#1f2937;font-size:14px;">' + chargingType + power + '</span>';
 
-                                    // Connector Status Dropdown
-                                    polesHtml += '        <select class="status-select-inline" onchange="updateConnectorStatus(\'' + conn.connectorId + '\', this.value)">';
-                                    polesHtml += '          <option value="Available" ' + (conn.status === 'Available' ? 'selected' : '') + '>Available</option>';
-                                    polesHtml += '          <option value="Charging" ' + (conn.status === 'Charging' ? 'selected' : '') + '>Charging</option>';
-                                    polesHtml += '          <option value="Booking" ' + (conn.status === 'Booking' ? 'selected' : '') + '>Booking</option>';
-                                    polesHtml += '          <option value="Unavailable" ' + (conn.status === 'Unavailable' ? 'selected' : '') + '>Unavailable</option>';
-                                    polesHtml += '          <option value="Maintenance" ' + (conn.status === 'Maintenance' ? 'selected' : '') + '>Maintenance</option>';
-                                    polesHtml += '        </select>';
+                                    // Status badge hoặc dropdown
+                                    if (conn.status === 'Charging' || conn.status === 'Booking') {
+                                        let badgeColor = conn.status === 'Charging'
+                                                ? 'background:#dc2626;color:#fff;'
+                                                : 'background:#fd7e14;color:#fff;';
 
-                                    // Delete Connector Button
-                                    polesHtml += '        <button class="btn-icon-delete" onclick="deleteConnector(\'' + conn.connectorId + '\', \'' + data.stationId + '\')" title="Delete Connector">';
-                                    polesHtml += '          <i class="fas fa-trash"></i>';
-                                    polesHtml += '        </button>';
+                                        polesHtml += '    <span style="font-size:11px;padding:4px 10px;border-radius:12px;font-weight:600;' + badgeColor + '">';
+                                        polesHtml += conn.status;
+                                        polesHtml += '    </span>';
+                                    } else {
+                                        polesHtml += '    <select class="status-select-inline" onchange="updateConnectorStatus(\'' + conn.connectorId + '\', this.value)">';
+                                        polesHtml += '      <option value="Available" ' + (conn.status === 'Available' ? 'selected' : '') + '>Available</option>';
+                                        polesHtml += '      <option value="Unavailable" ' + (conn.status === 'Unavailable' ? 'selected' : '') + '>Unavailable</option>';
+                                        polesHtml += '      <option value="Maintenance" ' + (conn.status === 'Maintenance' ? 'selected' : '') + '>Maintenance</option>';
+                                        polesHtml += '    </select>';
+                                    }
 
-                                    polesHtml += '      </div>';
-                                    polesHtml += '    </div>'; // Close connector-header-modal
-                                    polesHtml += '  </div>'; // Close connector-item-modal
+                                    polesHtml += '  </div>';
+
+                                    // Price
+                                    polesHtml += '  <div style="color:#6b7280;font-size:13px;margin-bottom:6px;">Price: ' + price + '</div>';
+
+                                    // Position
+                                    polesHtml += '  <div style="color:#9ca3af;font-size:12px;margin-bottom:6px;">Position: ' + position + '</div>';
+
+                                    // Action buttons
+                                    polesHtml += '  <div style="display:flex;gap:8px;align-items:center;margin-top:10px;">';
+                                    polesHtml += '    <button class="btn-action btn-edit" onclick="editConnector(\'' + conn.connectorId + '\', \'' + data.stationId + '\')" title="Edit Connector" style="padding:6px 10px;font-size:11px;">';
+                                    polesHtml += '      <i class="fas fa-edit"></i>';
+                                    polesHtml += '    </button>';
+                                    polesHtml += '    <button class="btn-icon-delete" onclick="deleteConnector(\'' + conn.connectorId + '\', \'' + data.stationId + '\')" title="Delete Connector">';
+                                    polesHtml += '      <i class="fas fa-trash"></i>';
+                                    polesHtml += '    </button>';
+                                    polesHtml += '  </div>';
+
+                                    polesHtml += '</div>'; // Close connector-box
                                 });
                             } else {
                                 polesHtml += '  <div class="empty-state-modal">No connectors in this pole</div>';
                             }
 
-                            polesHtml += '</div>'; // ✅ ĐÓNG pole-card-modal
+                            polesHtml += '</div>'; // Close pole-card-modal
                         });
 
                         document.getElementById('polesConnectorsContent').innerHTML = polesHtml;
                     } else {
-                        // ✅ Khi KHÔNG có poles
                         polesHtml += '<div class="empty-state-modal">';
                         polesHtml += '  <i class="fas fa-plug" style="font-size:48px; opacity:0.3; margin-bottom:16px;"></i>';
                         polesHtml += '  <p>No poles found in this station</p>';
@@ -1279,13 +1512,42 @@
                 });
     }
 
-// Update station status
     function updateStationStatus(stationId, newStatus) {
-        if (!confirm('Update station status to ' + newStatus + '?')) {
-            // Reset select if canceled
-            location.reload();
+        let confirmMessage = '';
+
+        if (newStatus === 'Active') {
+            confirmMessage =
+                    '✅ ACTIVATE STATION?\n\n' +
+                    'This will RESTORE:\n' +
+                    '• Station → Active\n' +
+                    '• All Poles → Active\n' +
+                    '• All Connectors → Available\n\n' +
+                    'Continue?';
+        } else if (newStatus === 'Inactive' || newStatus === 'Maintenance') {
+            confirmMessage =
+                    '⚠️ DEACTIVATE STATION?\n\n' +
+                    'This will CASCADE:\n' +
+                    '• Station → ' + newStatus + '\n' +
+                    '• All Poles → ' + newStatus + '\n' +
+                    '• All Connectors → Unavailable\n\n' +
+                    '⚠️ Users cannot charge or book!\n\n' +
+                    'Continue?';
+        } else {
+            confirmMessage = 'Update station status to ' + newStatus + '?';
+        }
+
+        if (!confirm(confirmMessage)) {
+            location.reload(); // Reset dropdown if canceled
             return;
         }
+
+        // Show loading indicator
+        const originalContent = document.getElementById('stationInfoContent').innerHTML;
+        document.getElementById('stationInfoContent').innerHTML =
+                '<div class="cascading-update">' +
+                '<i class="fas fa-spinner fa-spin"></i> ' +
+                (newStatus === 'Active' ? 'Restoring station...' : 'Updating station and cascading...') +
+                '</div>';
 
         fetch('${pageContext.request.contextPath}/StationAdminController', {
             method: 'POST',
@@ -1295,17 +1557,110 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        alert('✅ Station status updated successfully!');
-                        location.reload();
+                        let successMessage = '';
+                        if (newStatus === 'Active') {
+                            successMessage =
+                                    '✅ Station Restored!\n\n' +
+                                    '✓ Station: Active\n' +
+                                    '✓ All Poles: Active\n' +
+                                    '✓ All Connectors: Available\n\n' +
+                                    '🎉 Ready to serve users!';
+                        } else {
+                            successMessage =
+                                    '✅ Station Status Updated!\n\n' +
+                                    '✓ Station: ' + newStatus + '\n' +
+                                    '✓ All Poles: ' + newStatus + '\n' +
+                                    '✓ All Connectors: Unavailable';
+                        }
+
+                        alert(successMessage);
+                        closeDetailModal();
+                        location.reload(); // Reload to see changes
                     } else {
                         alert('❌ Failed to update status: ' + data.message);
-                        location.reload();
+                        document.getElementById('stationInfoContent').innerHTML = originalContent;
                     }
                 })
                 .catch(error => {
                     console.error('[ERROR]', error);
                     alert('❌ Error updating status');
-                    location.reload();
+                    document.getElementById('stationInfoContent').innerHTML = originalContent;
+                });
+    }
+
+    function updatePoleStatus(poleId, newStatus) {
+        let confirmMessage = '';
+        if (newStatus === 'Active') {
+            confirmMessage =
+                    '✅ ACTIVATE POLE?\n\n' +
+                    'This will RESTORE:\n' +
+                    '• Pole → Active\n' +
+                    '• All Connectors → Available\n\n' +
+                    'Continue?';
+        } else if (newStatus === 'Inactive') {
+            confirmMessage =
+                    '⚠️ DEACTIVATE POLE?\n\n' +
+                    'This will CASCADE:\n' +
+                    '• Pole → Inactive\n' +
+                    '• All Connectors → Unavailable\n\n' +
+                    'Continue?';
+        } else if (newStatus === 'Maintenance') {
+            confirmMessage =
+                    '🔧 POLE MAINTENANCE?\n\n' +
+                    'This will CASCADE:\n' +
+                    '• Pole → Maintenance\n' +
+                    '• All Connectors → Maintenance\n\n' +
+                    'Continue?';
+        } else {
+            confirmMessage = 'Update pole status to ' + newStatus + '?';
+        }
+
+        if (!confirm(confirmMessage)) {
+            // Reload current station detail to reset dropdown
+            const titleElement = document.getElementById('stationDetailTitle');
+            const stationId = titleElement.getAttribute('data-station-id');
+            if (stationId) {
+                openStationDetail(stationId);
+            }
+            return;
+        }
+
+        console.log('[DEBUG] Updating pole status:', poleId, newStatus);
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'action=updatePoleStatus&poleId=' + poleId + '&status=' + newStatus
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        let successMsg = '';
+                        if (newStatus === 'Active') {
+                            successMsg = '✅ Pole Restored!\n\n✓ Pole: Active\n✓ Connectors: Available';
+                        } else if (newStatus === 'Inactive') {
+                            successMsg = '✅ Pole Deactivated!\n\n✓ Pole: Inactive\n✓ Connectors: Unavailable';
+                        } else if (newStatus === 'Maintenance') {
+                            successMsg = '✅ Pole Under Maintenance!\n\n✓ Pole: Maintenance\n✓ Connectors: Maintenance';
+                        }
+
+                        alert(successMsg);
+
+                        // Reload station detail to show changes
+                        const titleElement = document.getElementById('stationDetailTitle');
+                        const stationId = titleElement.getAttribute('data-station-id');
+                        if (stationId) {
+                            openStationDetail(stationId);
+                        } else {
+                            location.reload();
+                        }
+                    } else {
+                        alert('❌ Failed to update pole status: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error updating pole status');
                 });
     }
 
@@ -1336,30 +1691,6 @@
                 });
     }
 
-// Update pole status
-    function updatePoleStatus(poleId, newStatus) {
-        console.log('[DEBUG] Updating pole status:', poleId, newStatus);
-
-        fetch('${pageContext.request.contextPath}/StationAdminController', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: 'action=updatePoleStatus&poleId=' + poleId + '&status=' + newStatus
-        })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        console.log('[INFO] Pole status updated');
-                        alert('✅ Pole status updated!');
-                    } else {
-                        alert('❌ Failed to update pole status: ' + data.message);
-                    }
-                })
-                .catch(error => {
-                    console.error('[ERROR]', error);
-                    alert('❌ Error updating pole status');
-                });
-    }
-
 // Delete pole
     function deletePole(poleId, stationId) {
         if (!confirm('⚠️ Delete this pole and all its connectors?')) {
@@ -1383,40 +1714,6 @@
                 .catch(error => {
                     console.error('[ERROR]', error);
                     alert('❌ Error deleting pole');
-                });
-    }
-
-// Edit connector price
-    function editConnectorPrice(connectorId, currentPrice) {
-        const newPrice = prompt('Enter new price (VND/kWh):', currentPrice);
-
-        if (newPrice === null || newPrice.trim() === '') {
-            return;
-        }
-
-        const priceValue = parseFloat(newPrice);
-        if (isNaN(priceValue) || priceValue < 0) {
-            alert('❌ Invalid price value');
-            return;
-        }
-
-        fetch('${pageContext.request.contextPath}/StationAdminController', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: 'action=updateConnectorPrice&connectorId=' + connectorId + '&price=' + priceValue
-        })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('✅ Price updated successfully!');
-                        location.reload();
-                    } else {
-                        alert('❌ Failed to update price: ' + data.message);
-                    }
-                })
-                .catch(error => {
-                    console.error('[ERROR]', error);
-                    alert('❌ Error updating price');
                 });
     }
 
@@ -1703,6 +2000,224 @@
             closeAddPoleModal();
             closeAddConnectorModal();
             closeEditStationModal(); // ✅ ADD
+        }
+    });
+
+    // ========== EDIT CONNECTOR FUNCTIONS ==========
+    function openEditConnectorModal(connectorId, stationId) {
+        console.log('[DEBUG] Opening edit connector modal:', connectorId);
+
+        // Show modal with loading state
+        document.getElementById('editConnectorModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+
+        // Store stationId for reload later
+        document.getElementById('editConnectorStationId').value = stationId;
+
+        // Disable form while loading
+        const form = document.getElementById('editConnectorForm');
+        form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = true);
+
+        // Hide warning initially
+        document.getElementById('editConnectorWarning').style.display = 'none';
+
+        // Fetch connector data
+        fetch('${pageContext.request.contextPath}/StationAdminController?action=getConnectorForEdit&connectorId=' + connectorId)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch connector data');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('[DEBUG] Connector data loaded:', data);
+
+                    // Populate form
+                    document.getElementById('editConnectorId').value = data.connectorId;
+                    document.getElementById('editChargingType').value = data.chargingType;
+                    document.getElementById('editChargingLevel').value = data.chargingLevel;
+                    document.getElementById('editMaxPowerKW').value = data.maxPowerKW;
+                    document.getElementById('editBasePricePerKWH').value = data.basePricePerKWH;
+                    document.getElementById('editPosition').value = data.position;
+                    document.getElementById('editTypeDescription').value = data.typeDescription || '';
+
+                    // ✅ KIỂM TRA STATUS: Nếu Charging/Booking → Hiển thị warning
+                    const currentStatus = data.status;
+                    const statusSelect = document.getElementById('editConnectorStatus');
+
+                    if (currentStatus === 'Charging' || currentStatus === 'Booking') {
+                        // Show warning
+                        document.getElementById('editConnectorWarning').style.display = 'block';
+                        document.getElementById('editCurrentStatus').textContent = currentStatus;
+
+                        // Set to Available by default (admin phải chọn Available/Unavailable/Maintenance)
+                        statusSelect.value = 'Available';
+
+                        // Highlight status dropdown
+                        statusSelect.style.border = '2px solid #f59e0b';
+                        statusSelect.style.background = '#fef3c7';
+
+                        console.log('[WARN] Connector is ' + currentStatus + ' - Admin must change status');
+                    } else {
+                        // Normal status → Set giá trị hiện tại
+                        statusSelect.value = currentStatus;
+                        statusSelect.style.border = '';
+                        statusSelect.style.background = '';
+                    }
+
+                    // Trigger power hint update
+                    document.getElementById('editChargingLevel').dispatchEvent(new Event('change'));
+
+                    // Re-enable form
+                    form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = false);
+                })
+                .catch(error => {
+                    console.error('[ERROR] Loading connector for edit:', error);
+                    alert('❌ Failed to load connector data: ' + error.message);
+                    closeEditConnectorModal();
+                });
+    }
+
+    function closeEditConnectorModal() {
+        document.getElementById('editConnectorModal').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+// Auto-suggest power based on charging level (for EDIT form)
+    document.getElementById('editChargingLevel').addEventListener('change', function () {
+        const powerInput = document.getElementById('editMaxPowerKW');
+        const powerHint = document.getElementById('editPowerHint');
+        const level = this.value;
+
+        if (level === 'AC') {
+            powerInput.placeholder = 'e.g., 3.7, 7.4, 11, 22';
+            powerInput.min = '0';
+            powerInput.max = '22';
+            powerHint.innerHTML = '• AC: 3.7-22 kW (slow/medium)<br>Typical: 7.4 kW, 11 kW, 22 kW';
+        } else if (level === 'DC') {
+            powerInput.placeholder = 'e.g., 50, 100, 150, 350, 500';
+            powerInput.min = '50';
+            powerInput.max = '500';
+            powerHint.innerHTML = '• DC: 50-500 kW (fast charging)<br>Typical: 50 kW, 150 kW, 350 kW';
+        }
+    });
+
+// Auto-change level when selecting connector type (for EDIT form)
+    document.getElementById('editChargingType').addEventListener('change', function () {
+        const levelSelect = document.getElementById('editChargingLevel');
+        const type = this.value;
+
+        if (type === 'CHAdeMO' || type === 'CCS1' || type === 'CCS2') {
+            levelSelect.value = 'DC';
+            levelSelect.dispatchEvent(new Event('change'));
+        } else if (type === 'Type1' || type === 'Type2') {
+            levelSelect.value = 'AC';
+            levelSelect.dispatchEvent(new Event('change'));
+        }
+    });
+
+// Handle edit connector form submission
+    document.getElementById('editConnectorForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const status = document.getElementById('editConnectorStatus').value;
+
+        if (status === 'Charging' || status === 'Booking') {
+            alert('❌ Cannot set status to Charging or Booking!\n\nThese statuses are auto-managed by the system when users charge or book.');
+            return false;
+        }
+
+        // Validate power range
+        const level = document.getElementById('editChargingLevel').value;
+        const power = parseFloat(document.getElementById('editMaxPowerKW').value);
+
+        let valid = true;
+        let message = '';
+
+        if (level === 'AC' && power > 22) {
+            valid = false;
+            message = 'AC charging power should not exceed 22 kW';
+        } else if (level === 'DC' && power < 50) {
+            valid = false;
+            message = 'DC Fast charging should be at least 50 kW';
+        }
+
+        if (!valid) {
+            alert('⚠️ Invalid power range!\n\n' + message);
+            document.getElementById('editMaxPowerKW').focus();
+            return false;
+        }
+
+        const formData = new FormData(this);
+        formData.append('action', 'updateConnectorFull');
+
+        // Disable submit button
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('✅ Connector updated successfully!');
+                        closeEditConnectorModal();
+                        const stationId = document.getElementById('editConnectorStationId').value;
+                        openStationDetail(stationId); // Reload station detail
+                    } else {
+                        alert('❌ Failed to update connector:\n\n' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('❌ Error updating connector: ' + error.message);
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                });
+    });
+
+    function editConnector(connectorId, stationId) {
+        openEditConnectorModal(connectorId, stationId);
+    }
+
+// Update window.onclick để include editConnectorModal
+    window.onclick = function (event) {
+        const createModal = document.getElementById('createStationModal');
+        const detailModal = document.getElementById('stationDetailModal');
+        const poleModal = document.getElementById('addPoleModal');
+        const connectorModal = document.getElementById('addConnectorModal');
+        const editStationModal = document.getElementById('editStationModal');
+        const editConnectorModal = document.getElementById('editConnectorModal'); // ✅ ADD
+
+        if (event.target === createModal)
+            closeCreateModal();
+        if (event.target === detailModal)
+            closeDetailModal();
+        if (event.target === poleModal)
+            closeAddPoleModal();
+        if (event.target === connectorModal)
+            closeAddConnectorModal();
+        if (event.target === editStationModal)
+            closeEditStationModal();
+        if (event.target === editConnectorModal)
+            closeEditConnectorModal(); // ✅ ADD
+    }
+
+// Update ESC key handler
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeCreateModal();
+            closeDetailModal();
+            closeAddPoleModal();
+            closeAddConnectorModal();
+            closeEditStationModal();
+            closeEditConnectorModal(); // ✅ ADD
         }
     });
 </script>

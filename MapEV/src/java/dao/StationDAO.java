@@ -25,7 +25,6 @@ public class StationDAO {
 
         // ✅ THÊM BookingFee vào SELECT
         StringBuilder sql = new StringBuilder(
-
                 "SELECT DISTINCT s.StationId, s.StationName AS Name, s.Address, s.Latitude, s.Longitude, "
                 + "s.ServiceHours, s.Status, s.BookingFee "
                 + "FROM ChargingStations s "
@@ -459,26 +458,111 @@ public class StationDAO {
         }
     }
 
-    /**
-     * Update station status only
-     */
     public boolean updateStationStatus(String stationId, String status) throws SQLException {
-        String sql = "UPDATE ChargingStations SET Status = ?, UpdatedAt = CURRENT_TIMESTAMP WHERE StationId = ?";
+        Connection conn = null;
+        try {
+            conn = DBUtils.getConnection();
+            conn.setAutoCommit(false); // Start transaction
 
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+            // 1. Update Station Status
+            String updateStation = "UPDATE ChargingStations SET Status = ?, UpdatedAt = CURRENT_TIMESTAMP WHERE StationId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(updateStation)) {
+                ps.setString(1, status);
+                ps.setString(2, stationId);
+                int rows = ps.executeUpdate();
 
-            ps.setString(1, status);
-            ps.setString(2, stationId);
+                if (rows == 0) {
+                    throw new SQLException("Station not found: " + stationId);
+                }
+            }
 
-            int rows = ps.executeUpdate();
-            System.out.println("[DAO] Updated station status: " + stationId + " -> " + status);
+            // 2. CASCADE: Update Poles if Station is Inactive/Maintenance
+            if ("Inactive".equals(status)) {
+                String updatePoles = "UPDATE ChargingPoles SET Status = ? WHERE StationId = ?";
+                try ( PreparedStatement ps = conn.prepareStatement(updatePoles)) {
+                    ps.setString(1, status);
+                    ps.setString(2, stationId);
+                    int poleRows = ps.executeUpdate();
+                    System.out.println("[DAO] Cascaded to " + poleRows + " poles");
+                }
 
-            return rows > 0;
+                // 3. CASCADE: Update Connectors to Unavailable
+                String updateConnectors
+                        = "UPDATE Connectors SET Status = 'Unavailable' "
+                        + "WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?)";
+                try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
+                    ps.setString(1, stationId);
+                    int connRows = ps.executeUpdate();
+                    System.out.println("[DAO] Cascaded to " + connRows + " connectors");
+                }
+            } else if ("Maintenance".equals(status)) {
+                String updatePoles = "UPDATE ChargingPoles SET Status = ? WHERE StationId = ?";
+                try ( PreparedStatement ps = conn.prepareStatement(updatePoles)) {
+                    ps.setString(1, status);
+                    ps.setString(2, stationId);
+                    int poleRows = ps.executeUpdate();
+                    System.out.println("[DAO] Cascaded to " + poleRows + " poles");
+                }
+
+                // 3. CASCADE: Update Connectors to Unavailable
+                String updateConnectors
+                        = "UPDATE Connectors SET Status = 'Maintenance' "
+                        + "WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?)";
+                try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
+                    ps.setString(1, stationId);
+                    int connRows = ps.executeUpdate();
+                    System.out.println("[DAO] Cascaded to " + connRows + " connectors");
+                }
+            } else if ("Active".equals(status)) {
+                // ========== RESTORE MODE ==========
+                // 2a. Restore all Poles to Active
+                String restorePoles
+                        = "UPDATE ChargingPoles SET Status = 'Active' "
+                        + "WHERE StationId = ? AND Status IN ('Inactive', 'Maintenance')";
+                try ( PreparedStatement ps = conn.prepareStatement(restorePoles)) {
+                    ps.setString(1, stationId);
+                    int poleRows = ps.executeUpdate();
+                    System.out.println("[DAO] Restored " + poleRows + " poles to Active");
+                }
+
+                // 2b. Restore all Connectors to Available (only if currently Unavailable)
+                String restoreConnectors
+                        = "UPDATE Connectors SET Status = 'Available' "
+                        + "WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?) "
+                        + "AND (Status = 'Unavailable' OR Status = 'Maintenance')";
+                try ( PreparedStatement ps = conn.prepareStatement(restoreConnectors)) {
+                    ps.setString(1, stationId);
+                    int connRows = ps.executeUpdate();
+                    System.out.println("[DAO] Restored " + connRows + " connectors to Available");
+                }
+            }
+
+            conn.commit();
+            System.out.println("[DAO] Station status updated with cascade: " + stationId + " -> " + status);
+
+            return true;
 
         } catch (Exception e) {
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                    System.out.println("[DAO] Transaction rolled back");
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
+            }
             System.out.println("[DAO ERROR] updateStationStatus: " + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
+        } finally {
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(true);
+                    conn.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
         }
     }
 

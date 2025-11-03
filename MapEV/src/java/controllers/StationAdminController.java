@@ -9,6 +9,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,9 +28,12 @@ public class StationAdminController extends HttpServlet {
 
         if ("getStationDetail".equals(action)) {
             handleGetStationDetail(request, response);
-        } else if ("getStationForEdit".equals(action)) {  // ✅ NEW
+        } else if ("getStationForEdit".equals(action)) {
             handleGetStationForEdit(request, response);
+        } else if ("getConnectorForEdit".equals(action)) {
+            handleGetConnectorForEdit(request, response);
         }
+
     }
 
     @Override
@@ -60,6 +64,8 @@ public class StationAdminController extends HttpServlet {
             handleUpdateConnectorStatus(request, response);
         } else if ("deleteConnector".equals(action)) {
             handleDeleteConnector(request, response);
+        } else if ("updateConnectorFull".equals(action)) {
+            handleUpdateConnectorFull(request, response);
         }
     }
 
@@ -527,6 +533,111 @@ public class StationAdminController extends HttpServlet {
             response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
         } catch (Exception e) {
             System.out.println("[ERROR] handleUpdateStationFull: " + e.getMessage());
+            e.printStackTrace();
+            response.setContentType("application/json");
+            response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
+        }
+    }
+
+    private void handleGetConnectorForEdit(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String connectorId = request.getParameter("connectorId");
+
+        try {
+            Map<String, Object> data = connectorDAO.getConnectorForEdit(connectorId);
+
+            if (data == null) {
+                response.setContentType("application/json");
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                response.getWriter().write("{\"error\":\"Connector not found\"}");
+                return;
+            }
+
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+
+            Gson gson = new Gson();
+            response.getWriter().write(gson.toJson(data));
+
+            System.out.println("[INFO] Loaded connector for edit: " + connectorId);
+
+        } catch (Exception e) {
+            System.out.println("[ERROR] handleGetConnectorForEdit: " + e.getMessage());
+            e.printStackTrace();
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            response.getWriter().write("{\"error\":\"Failed to load connector\"}");
+        }
+    }
+
+    private void handleUpdateConnectorFull(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        try {
+            String connectorId = request.getParameter("connectorId");
+            String chargingType = request.getParameter("chargingType");
+            String chargingLevel = request.getParameter("chargingLevel");
+            String maxPowerStr = request.getParameter("maxPowerKW");
+            String priceStr = request.getParameter("basePricePerKWH");
+            String position = request.getParameter("position");
+            String status = request.getParameter("status");
+            String typeDescription = request.getParameter("typeDescription");
+
+            // ✅ VALIDATION 1: Check required fields
+            if (connectorId == null || chargingType == null || chargingLevel == null
+                    || maxPowerStr == null || priceStr == null || position == null || status == null) {
+
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\":false,\"message\":\"All required fields must be filled\"}");
+                return;
+            }
+
+            // ✅ VALIDATION 2: Block Charging/Booking status
+            if ("Charging".equals(status) || "Booking".equals(status)) {
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.getWriter().write("{\"success\":false,\"message\":\"❌ Cannot set status to Charging or Booking. These are auto-managed by system.\"}");
+                return;
+            }
+
+            // ✅ VALIDATION 3: Only allow Available, Unavailable, Maintenance
+            if (!Arrays.asList("Available", "Unavailable", "Maintenance").contains(status)) {
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\":false,\"message\":\"Invalid status value. Allowed: Available, Unavailable, Maintenance\"}");
+                return;
+            }
+
+            double maxPowerKW = Double.parseDouble(maxPowerStr);
+            double basePricePerKWH = Double.parseDouble(priceStr);
+
+            // ✅ VALIDATION 4: Check numeric ranges
+            if (maxPowerKW <= 0 || basePricePerKWH < 0) {
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\":false,\"message\":\"Invalid power or price value\"}");
+                return;
+            }
+
+            // Update
+            boolean success = connectorDAO.updateConnectorFull(
+                    connectorId, chargingType, chargingLevel, maxPowerKW,
+                    basePricePerKWH, position, status, typeDescription
+            );
+
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+
+            if (success) {
+                response.getWriter().write("{\"success\":true,\"message\":\"✅ Connector updated successfully\"}");
+                System.out.println("[INFO] Connector updated: " + connectorId + " -> Status: " + status);
+            } else {
+                response.getWriter().write("{\"success\":false,\"message\":\"Failed to update connector\"}");
+            }
+
+        } catch (NumberFormatException e) {
+            response.setContentType("application/json");
+            response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
+        } catch (Exception e) {
+            System.out.println("[ERROR] handleUpdateConnectorFull: " + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
