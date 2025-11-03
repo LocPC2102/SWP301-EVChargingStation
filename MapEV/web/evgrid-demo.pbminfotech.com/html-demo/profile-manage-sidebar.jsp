@@ -26,6 +26,8 @@
         flex: 1;
         padding: 24px 16px;
         overflow-y: auto;
+        display: flex;
+        flex-direction: column;
     }
 
     .sidebar-content .sticky-logo-img {
@@ -39,6 +41,7 @@
         display: flex;
         flex-direction: column;
         gap: 6px;
+        margin-bottom: 24px;
     }
 
     .nav-item {
@@ -80,6 +83,70 @@
     .nav-item.active .nav-icon {
         color: #059669;
         stroke: #059669;
+    }
+
+    /* Upgrade Section */
+    .upgrade-section {
+        margin-top: auto;
+        width: 100%;
+        background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        border: 2px solid #10b981;
+        border-radius: 16px;
+        padding: 16px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .upgrade-section:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+
+    .upgrade-car-image {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 12px;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .upgrade-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .upgrade-title {
+        color: #000000;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .upgrade-button {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 13px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    }
+
+    .upgrade-button:hover {
+        background: linear-gradient(135deg, #059669, #047857);
+        box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
     }
 
     /* Responsive */
@@ -137,13 +204,13 @@
                 </svg>
                 Bookings
             </a>
-
-            <a href="${pageContext.request.contextPath}/ViewSubscriptionPlans" class="nav-item ${activePage == 'subscription' ? 'active' : ''}">
-                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                </svg>
-                Upgrade your plan   
-            </a>
         </nav>
+
+        <a href="${pageContext.request.contextPath}/ViewSubscriptionPlans" class="upgrade-section">
+            <img src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/car.png" alt="Electric Car" class="upgrade-car-image">
+            <div class="upgrade-content">
+                <button class="upgrade-button">Upgrade your plan</button>
+            </div>
+        </a>
     </div>
 </div>
