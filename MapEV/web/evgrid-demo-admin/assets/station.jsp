@@ -649,9 +649,306 @@
         }
     }
 
+    /* ========== STATION STATS CARDS IN MODAL ========== */
+    .station-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .station-stat-card {
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        border: 2px solid #10b981;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s;
+    }
+
+    body.dark-mode .station-stat-card {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.15) 100%);
+        border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .station-stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .station-stat-icon {
+        font-size: 32px;
+        margin-bottom: 12px;
+        color: #10b981;
+    }
+
+    body.dark-mode .station-stat-icon {
+        color: #34d399;
+    }
+
+    .station-stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #065f46;
+        margin-bottom: 4px;
+    }
+
+    body.dark-mode .station-stat-value {
+        color: #34d399;
+    }
+
+    .station-stat-label {
+        font-size: 13px;
+        color: #047857;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    body.dark-mode .station-stat-label {
+        color: #6ee7b7;
+    }
+
+    /* Different colors for different stats */
+    .station-stat-card.revenue {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-color: #f59e0b;
+    }
+
+    body.dark-mode .station-stat-card.revenue {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.15) 100%);
+        border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .station-stat-card.revenue .station-stat-icon {
+        color: #f59e0b;
+    }
+
+    .station-stat-card.revenue .station-stat-value {
+        color: #92400e;
+    }
+
+    body.dark-mode .station-stat-card.revenue .station-stat-value {
+        color: #fbbf24;
+    }
+
+    .station-stat-card.revenue .station-stat-label {
+        color: #b45309;
+    }
+
+    body.dark-mode .station-stat-card.revenue .station-stat-label {
+        color: #fcd34d;
+    }
+
+    .station-stat-card.sessions {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        border-color: #3b82f6;
+    }
+
+    body.dark-mode .station-stat-card.sessions {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.15) 100%);
+        border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .station-stat-card.sessions .station-stat-icon {
+        color: #3b82f6;
+    }
+
+    .station-stat-card.sessions .station-stat-value {
+        color: #1e3a8a;
+    }
+
+    body.dark-mode .station-stat-card.sessions .station-stat-value {
+        color: #60a5fa;
+    }
+
+    .station-stat-card.sessions .station-stat-label {
+        color: #1e40af;
+    }
+
+    body.dark-mode .station-stat-card.sessions .station-stat-label {
+        color: #93c5fd;
+    }
+
+    /* ========== DATE FILTER SECTION ========== */
+    .date-filter-section {
+        background: #f9fafb;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+
+    body.dark-mode .date-filter-section {
+        background: rgba(31, 41, 55, 0.5);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .date-filter-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .date-filter-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    body.dark-mode .date-filter-title {
+        color: #e0e0e0;
+    }
+
+    .date-filter-title i {
+        color: #10b981;
+    }
+
+    .date-inputs-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 12px;
+        align-items: end;
+        margin-bottom: 12px;
+    }
+
+    .date-input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .date-input-group label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #6b7280;
+        text-transform: uppercase;
+    }
+
+    body.dark-mode .date-input-group label {
+        color: #9ca3af;
+    }
+
+    .date-input-group input[type="date"] {
+        padding: 10px 12px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: 'Poppins', sans-serif;
+        transition: all 0.3s;
+    }
+
+    body.dark-mode .date-input-group input[type="date"] {
+        background: #374151;
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #e0e0e0;
+        color-scheme: dark;
+    }
+
+    .date-input-group input[type="date"]:focus {
+        outline: none;
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    .btn-apply-filter {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .btn-apply-filter:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .quick-filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .quick-filter-btn {
+        padding: 6px 14px;
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #6b7280;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    body.dark-mode .quick-filter-btn {
+        background: #374151;
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #9ca3af;
+    }
+
+    .quick-filter-btn:hover {
+        border-color: #10b981;
+        color: #10b981;
+        background: rgba(16, 185, 129, 0.05);
+    }
+
+    .quick-filter-btn.active {
+        background: #10b981;
+        border-color: #10b981;
+        color: white;
+    }
+
+    body.dark-mode .quick-filter-btn.active {
+        background: #10b981;
+        border-color: #10b981;
+    }
+
+    .date-range-display {
+        font-size: 13px;
+        color: #6b7280;
+        font-weight: 500;
+        padding: 8px 12px;
+        background: rgba(16, 185, 129, 0.05);
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    body.dark-mode .date-range-display {
+        color: #9ca3af;
+        background: rgba(16, 185, 129, 0.1);
+    }
+
     @media (max-width: 768px) {
         .form-row {
             grid-template-columns: 1fr;
+        }
+
+        .station-stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .date-inputs-row {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-filters {
+            justify-content: center;
         }
     }
 
@@ -776,7 +1073,7 @@
     <%-- ============================================= --%>
     <div class="filter-bar">
         <%-- Form submits to MainController which forwards to ManageStationController --%>
-        <form method="get" action="${pageContext.request.contextPath}/MainController" class="new-filter-form">
+        <form method="get" action="${pageContext.request.contextPath}/StationAdminController" class="new-filter-form">
             <input type="hidden" name="action" value="manageStations">
 
             <%-- A. SEARCH INPUT (Left) --%>
@@ -945,6 +1242,49 @@
         </div>
 
         <div class="modal-body">
+            <!-- Date Filter Section -->
+            <div class="date-filter-section">
+                <div class="date-filter-header">
+                    <div class="date-filter-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        Filter Statistics by Date Range
+                    </div>
+                    <div class="date-range-display" id="currentDateRange">
+                        <i class="fas fa-clock"></i>
+                        <span id="dateRangeText">All Time</span>
+                    </div>
+                </div>
+
+                <div class="date-inputs-row">
+                    <div class="date-input-group">
+                        <label for="filterFromDate">From Date</label>
+                        <input type="date" id="filterFromDate" name="fromDate">
+                    </div>
+
+                    <div class="date-input-group">
+                        <label for="filterToDate">To Date</label>
+                        <input type="date" id="filterToDate" name="toDate">
+                    </div>
+
+                    <button type="button" class="btn-apply-filter" onclick="applyDateFilter()">
+                        <i class="fas fa-filter"></i>
+                        Apply Filter
+                    </button>
+                </div>
+
+                <div class="quick-filters">
+                    <button type="button" class="quick-filter-btn" onclick="setQuickFilter('today')">Today</button>
+                    <button type="button" class="quick-filter-btn" onclick="setQuickFilter('week')">This Week</button>
+                    <button type="button" class="quick-filter-btn" onclick="setQuickFilter('month')">This Month</button>
+                    <button type="button" class="quick-filter-btn active" onclick="setQuickFilter('all')">All Time</button>
+                </div>
+            </div>
+
+            <!-- Station Statistics Section -->
+            <div class="station-stats-grid" id="stationStatsGrid">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+
             <!-- Station Info Section -->
             <div class="info-section" id="stationInfoSection">
                 <h4 style="color: #10b981; font-size: 16px; font-weight: 600; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
@@ -1340,17 +1680,40 @@
         console.log('[INIT] Station cards initialized:', document.querySelectorAll('.station-card').length);
     });
 
+    // Global variable to store current station ID for filtering
+    let currentStationId = null;
+
     function openStationDetail(stationId) {
         console.log('[DEBUG] Opening station detail for:', stationId);
+
+        currentStationId = stationId; // Store for filter usage
 
         const modal = document.getElementById('stationDetailModal');
         modal.classList.add('show');
         document.body.style.overflow = 'hidden';
 
+        // Reset date filters
+        document.getElementById('filterFromDate').value = '';
+        document.getElementById('filterToDate').value = '';
+        document.getElementById('dateRangeText').textContent = 'All Time';
+        document.querySelectorAll('.quick-filter-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector('.quick-filter-btn[onclick*="all"]').classList.add('active');
+
         document.getElementById('stationInfoContent').innerHTML = '<p style="text-align:center; color:#6b7280;"><i class="fas fa-spinner fa-spin"></i> Loading...</p>';
         document.getElementById('polesConnectorsContent').innerHTML = '';
 
-        fetch('${pageContext.request.contextPath}/StationAdminController?action=getStationDetail&stationId=' + stationId)
+        loadStationData(stationId, null, null); // Load without date filter initially
+    }
+
+    function loadStationData(stationId, fromDate, toDate) {
+        let url = '${pageContext.request.contextPath}/StationAdminController?action=getStationDetail&stationId=' + stationId;
+
+        // Add date parameters if provided
+        if (fromDate && toDate) {
+            url += '&fromDate=' + fromDate + '&toDate=' + toDate;
+        }
+
+        fetch(url)
                 .then(response => {
                     console.log('[DEBUG] Response status:', response.status);
                     if (!response.ok) {
@@ -1361,10 +1724,44 @@
                 .then(data => {
                     console.log('[DEBUG] Station data:', data);
 
-                    // ✅ LƯU stationId vào title attribute
-                    const titleElement = document.getElementById('stationDetailTitle');
-                    titleElement.innerHTML = '<i class="fas fa-charging-station"></i> ' + data.stationName;
-                    titleElement.setAttribute('data-station-id', stationId);
+                    document.getElementById('stationDetailTitle').innerHTML =
+                            '<i class="fas fa-charging-station"></i> ' + data.stationName;
+
+                    // ========== RENDER STATION STATISTICS ==========
+                    const stats = {
+                        totalRevenue: data.totalRevenue || 0,
+                        totalSessions: data.totalSessions || 0,
+                        totalKWh: data.totalKWh || 0
+                    };
+
+                    console.log('[DEBUG] Statistics:', stats);
+
+                    let statsHtml = '';
+
+                    // Total Revenue Card
+                    statsHtml += '<div class="station-stat-card revenue">';
+                    statsHtml += '  <div class="station-stat-icon"><i class="fas fa-dollar-sign"></i></div>';
+                    statsHtml += '  <div class="station-stat-value">'
+                            + new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 0}).format(stats.totalRevenue)
+                            + ' VND</div>';
+                    statsHtml += '  <div class="station-stat-label">Total Revenue</div>';
+                    statsHtml += '</div>';
+
+                    // Total Sessions Card
+                    statsHtml += '<div class="station-stat-card sessions">';
+                    statsHtml += '  <div class="station-stat-icon"><i class="fas fa-charging-station"></i></div>';
+                    statsHtml += '  <div class="station-stat-value">' + stats.totalSessions.toLocaleString('vi-VN') + '</div>';
+                    statsHtml += '  <div class="station-stat-label">Total Charging Sessions</div>';
+                    statsHtml += '</div>';
+
+                    // Total kWh Card
+                    statsHtml += '<div class="station-stat-card">';
+                    statsHtml += '  <div class="station-stat-icon"><i class="fas fa-bolt"></i></div>';
+                    statsHtml += '  <div class="station-stat-value">' + parseFloat(stats.totalKWh).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kWh</div>';
+                    statsHtml += '  <div class="station-stat-label">Total Energy Consumed</div>';
+                    statsHtml += '</div>';
+
+                    document.getElementById('stationStatsGrid').innerHTML = statsHtml;
 
                     // ========== RENDER STATION INFO ==========
                     let infoHtml = '';
@@ -1771,6 +2168,80 @@
     function editStation(stationId) {
         alert('🚧 Edit station feature - coming soon!\nStation ID: ' + stationId);
     }
+
+// ========== DATE FILTER FUNCTIONS ==========
+    function applyDateFilter() {
+        const fromDate = document.getElementById('filterFromDate').value;
+        const toDate = document.getElementById('filterToDate').value;
+
+        if (!fromDate || !toDate) {
+            alert('⚠️ Please select both From Date and To Date');
+            return;
+        }
+
+        if (new Date(fromDate) > new Date(toDate)) {
+            alert('⚠️ From Date cannot be later than To Date');
+            return;
+        }
+
+        // Clear quick filter active state
+        document.querySelectorAll('.quick-filter-btn').forEach(btn => btn.classList.remove('active'));
+
+        // Update date range display
+        const fromFormatted = new Date(fromDate).toLocaleDateString('vi-VN');
+        const toFormatted = new Date(toDate).toLocaleDateString('vi-VN');
+        document.getElementById('dateRangeText').textContent = fromFormatted + ' - ' + toFormatted;
+
+        // Reload statistics with date filter
+        loadStationData(currentStationId, fromDate, toDate);
+    }
+
+    function setQuickFilter(period) {
+        const today = new Date();
+        let fromDate, toDate;
+
+        toDate = today.toLocaleDateString('en-CA');
+
+        switch (period) {
+            case 'today':
+                fromDate = toDate;
+                document.getElementById('dateRangeText').textContent = 'Today';
+                break;
+            case 'week':
+                const weekAgo = new Date(today);
+                weekAgo.setDate(today.getDate() - 7);
+                fromDate = weekAgo.toISOString().split('T')[0];
+                document.getElementById('dateRangeText').textContent = 'Last 7 Days';
+                break;
+            case 'month':
+                const monthAgo = new Date(today);
+                monthAgo.setMonth(today.getMonth() - 1);
+                fromDate = monthAgo.toISOString().split('T')[0];
+                document.getElementById('dateRangeText').textContent = 'Last 30 Days';
+                break;
+            case 'all':
+                fromDate = null;
+                toDate = null;
+                document.getElementById('dateRangeText').textContent = 'All Time';
+                document.getElementById('filterFromDate').value = '';
+                document.getElementById('filterToDate').value = '';
+                break;
+        }
+
+        // Update input fields
+        if (fromDate) {
+            document.getElementById('filterFromDate').value = fromDate;
+            document.getElementById('filterToDate').value = toDate;
+        }
+
+        // Update active state
+        document.querySelectorAll('.quick-filter-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Reload data
+        loadStationData(currentStationId, fromDate, toDate);
+    }
+// ========== END DATE FILTER FUNCTIONS ==========
 
     function openAddPoleModal(stationId) {
         document.getElementById('poleStationId').value = stationId;

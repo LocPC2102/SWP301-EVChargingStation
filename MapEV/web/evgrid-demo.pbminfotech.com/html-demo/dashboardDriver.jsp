@@ -699,7 +699,7 @@
                 box-shadow: 0 20px 60px rgba(0,0,0,0.3);
                 animation: fadeInScale 0.3s ease;
                 width: 90%;
-                max-width: 500px;
+                max-width: 600px;
                 position: relative;
             }
 
