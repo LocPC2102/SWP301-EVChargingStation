@@ -41,6 +41,10 @@ public class BalanceThresholdJob implements ServletContextListener {
 
                 int count = 0;
                 for (User driver : drivers) {
+                    if (!"Active".equalsIgnoreCase(driver.getStatus())) {
+                        continue; // Bỏ qua tài khoản không phải Active
+                    }
+
                     double walletBalance = driver.getWalletBalance();
 
                     if (walletBalance < BALANCE_THRESHOLD) {
