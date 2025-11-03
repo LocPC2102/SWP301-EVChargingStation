@@ -9,6 +9,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -569,7 +570,6 @@ public class StationAdminController extends HttpServlet {
         }
     }
 
-// ✅ NEW METHOD: Update connector with full info
     private void handleUpdateConnectorFull(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -583,7 +583,7 @@ public class StationAdminController extends HttpServlet {
             String status = request.getParameter("status");
             String typeDescription = request.getParameter("typeDescription");
 
-            // Validate
+            // ✅ VALIDATION 1: Check required fields
             if (connectorId == null || chargingType == null || chargingLevel == null
                     || maxPowerStr == null || priceStr == null || position == null || status == null) {
 
@@ -592,10 +592,25 @@ public class StationAdminController extends HttpServlet {
                 return;
             }
 
+            // ✅ VALIDATION 2: Block Charging/Booking status
+            if ("Charging".equals(status) || "Booking".equals(status)) {
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.getWriter().write("{\"success\":false,\"message\":\"❌ Cannot set status to Charging or Booking. These are auto-managed by system.\"}");
+                return;
+            }
+
+            // ✅ VALIDATION 3: Only allow Available, Unavailable, Maintenance
+            if (!Arrays.asList("Available", "Unavailable", "Maintenance").contains(status)) {
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\":false,\"message\":\"Invalid status value. Allowed: Available, Unavailable, Maintenance\"}");
+                return;
+            }
+
             double maxPowerKW = Double.parseDouble(maxPowerStr);
             double basePricePerKWH = Double.parseDouble(priceStr);
 
-            // Validate ranges
+            // ✅ VALIDATION 4: Check numeric ranges
             if (maxPowerKW <= 0 || basePricePerKWH < 0) {
                 response.setContentType("application/json");
                 response.getWriter().write("{\"success\":false,\"message\":\"Invalid power or price value\"}");
@@ -612,7 +627,8 @@ public class StationAdminController extends HttpServlet {
             response.setCharacterEncoding("UTF-8");
 
             if (success) {
-                response.getWriter().write("{\"success\":true,\"message\":\"Connector updated successfully\"}");
+                response.getWriter().write("{\"success\":true,\"message\":\"✅ Connector updated successfully\"}");
+                System.out.println("[INFO] Connector updated: " + connectorId + " -> Status: " + status);
             } else {
                 response.getWriter().write("{\"success\":false,\"message\":\"Failed to update connector\"}");
             }
