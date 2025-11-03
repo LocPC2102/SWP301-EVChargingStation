@@ -79,7 +79,7 @@
                 background: white;
                 border-radius: 16px;
                 padding: 32px;
-                margin-bottom: 32px;
+                margin-bottom: 16px;
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
                 border: 1px solid #e5e7eb;
                 display: flex;
@@ -201,7 +201,7 @@
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
                 gap: 24px;
-                margin-bottom: 32px;
+                margin-bottom: 16px;
             }
 
             .stat-card {
@@ -259,6 +259,16 @@
                 line-height: 1.2;
             }
 
+            /*cccd*/
+            .id-section {
+                background: white;
+                border-radius: 16px;
+                padding: 28px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                border: 1px solid #e5e7eb;
+                margin-bottom: 16px;
+            }
+            
             /* Vehicle Section */
             .vehicle-section {
                 background: white;
@@ -1547,7 +1557,7 @@
                                                     <i class="fas fa-battery-half"></i>
                                                     Used / Total:
                                                 </span>
-                                                <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}">
+                                                <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}" id="tooltip-used-kwh">
                                                     <fmt:formatNumber value="${usedKwh}" maxFractionDigits="0" /> / 
                                                     <fmt:formatNumber value="${totalKwh}" maxFractionDigits="0" /> kWh
                                                 </span>
@@ -1558,19 +1568,29 @@
                                                 <div class="tooltip-progress-bar">
                                                     <c:choose>
                                                         <c:when test="${usagePercent >= 90}">
-                                                            <div class="tooltip-progress-fill danger" style="width: ${usagePercent}%"></div>
+                                                            <div class="tooltip-progress-fill danger" id="tooltip-progress-fill" style="width: ${usagePercent}%"></div>
                                                         </c:when>
                                                         <c:when test="${usagePercent >= 70}">
-                                                            <div class="tooltip-progress-fill warning" style="width: ${usagePercent}%"></div>
+                                                            <div class="tooltip-progress-fill warning" id="tooltip-progress-fill" style="width: ${usagePercent}%"></div>
                                                         </c:when>
                                                         <c:otherwise>
-                                                            <div class="tooltip-progress-fill" style="width: ${usagePercent}%"></div>
+                                                            <div class="tooltip-progress-fill" id="tooltip-progress-fill" style="width: ${usagePercent}%"></div>
                                                         </c:otherwise>
                                                     </c:choose>
                                                 </div>
-                                                <small style="color: #6b7280; font-size: 11px; display: block; margin-top: 2px;">
+                                                <small style="color: #6b7280; font-size: 11px; display: block; margin-top: 2px;" id="tooltip-percentage">
                                                     <fmt:formatNumber value="${usagePercent}" maxFractionDigits="0" />% used
                                                 </small>
+                                            </div>
+
+                                            <div class="tooltip-info-row">
+                                                <span class="tooltip-label">
+                                                    <i class="fas fa-battery"></i>
+                                                    Remaining:
+                                                </span>
+                                                <span class="tooltip-value ${remainingKwh <= 0 ? 'warning' : 'highlight'}" id="tooltip-remaining-kwh">
+                                                    <fmt:formatNumber value="${remainingKwh}" maxFractionDigits="2" /> kWh
+                                                </span>
                                             </div>
 
                                             <!-- Discount -->
@@ -1649,6 +1669,54 @@
                             </svg>
                             Edit profile
                         </button>
+                    </div>
+
+                    <div class="id-section">
+                        <div class="section-header">
+                            <h3 class="section-title">CCCD Information</h3>
+                        </div>
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.user.cccd}">
+                                <div class="cccd-info">
+                                    <div class="info-block">
+                                        <div class="info-text">
+                                            <h4>CCCD Number: ${sessionScope.user.cccd}</h4>
+                                            <c:if test="${sessionScope.user.status == 'Active'}">
+                                                <p>Verified Account</p>
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.status == 'Pending'}">
+                                                <p>Your account is pending. Please upload your CCCD and wait for us to check your Citizen Identification Card.</p>
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.status == 'Rejected'}">
+                                                <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see detail.</p>
+                                            </c:if>
+                                        </div>
+                                        <div class="image-gallery">
+                                            <c:if test="${sessionScope.user.cccdFront != null}">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front" 
+                                                     alt="CCCD Front" 
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front', 'CCCD Front')"
+                                                     title="Click to view full size">
+                                            </c:if>
+                                            <c:if test="${sessionScope.user.cccdBack != null}">
+                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back" 
+                                                     alt="CCCD Back" 
+                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
+                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back', 'CCCD Back')"
+                                                     title="Click to view full size">
+                                            </c:if>
+                                        </div>
+                                    </div>
+                                </div>
+                            </c:when>
+                            <c:otherwise>
+                                <div class="no-vehicles" style="text-align: center; padding: 40px; color: #6b7280;">
+                                    📄 No CCCD uploaded yet. <br>
+                                    <small>Use the "Edit Profile" button to upload your CCCD for verification.</small>
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
                     </div>
 
                     <div class="stats-grid">
@@ -1847,55 +1915,6 @@
                             </c:choose>
                         </div>
                     </div>
-
-                    <div class="vehicle-section" style="margin-top: 24px;">
-                        <div class="section-header">
-                            <h3 class="section-title">CCCD Information</h3>
-                        </div>
-                        <c:choose>
-                            <c:when test="${not empty sessionScope.user.cccd}">
-                                <div class="cccd-info">
-                                    <div class="info-block">
-                                        <div class="info-text">
-                                            <h4>CCCD Number: ${sessionScope.user.cccd}</h4>
-                                            <c:if test="${sessionScope.user.status == 'Active'}">
-                                                <p>Verified Account</p>
-                                            </c:if>
-                                            <c:if test="${sessionScope.user.status == 'Pending'}">
-                                                <p>Your account is pending. Please upload your CCCD and wait for us to check your Citizen Identification Card.</p>
-                                            </c:if>
-                                            <c:if test="${sessionScope.user.status == 'Rejected'}">
-                                                <p>Your CCCD is rejected. Please upload CCCD again. Check your mail to see detail.</p>
-                                            </c:if>
-                                        </div>
-                                        <div class="image-gallery">
-                                            <c:if test="${sessionScope.user.cccdFront != null}">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front" 
-                                                     alt="CCCD Front" 
-                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
-                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=front', 'CCCD Front')"
-                                                     title="Click to view full size">
-                                            </c:if>
-                                            <c:if test="${sessionScope.user.cccdBack != null}">
-                                                <img src="${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back" 
-                                                     alt="CCCD Back" 
-                                                     style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb; cursor: pointer;"
-                                                     onclick="showImageModal('${pageContext.request.contextPath}/ViewCCCDController?userId=${sessionScope.user.userId}&type=back', 'CCCD Back')"
-                                                     title="Click to view full size">
-                                            </c:if>
-                                        </div>
-                                    </div>
-                                </div>
-                            </c:when>
-                            <c:otherwise>
-                                <div class="no-vehicles" style="text-align: center; padding: 40px; color: #6b7280;">
-                                    📄 No CCCD uploaded yet. <br>
-                                    <small>Use the "Edit Profile" button to upload your CCCD for verification.</small>
-                                </div>
-                            </c:otherwise>
-                        </c:choose>
-                    </div>
-
                 </div>
             </div>
         </div>
@@ -2195,6 +2214,19 @@
                 }
             }
 
+//            function showStatusError(status) {
+//                let message = '';
+//                if (status === 'Pending') {
+//                    document.getElementById('pendingStatusModal').style.display = 'flex';
+//                } else if (status === 'Rejected') {
+//                    message = 'Your account has been rejected. Please contact support for further assistance.';
+//                } else {
+//                    message = 'Your account status does not allow you to use this feature.';
+//                }
+//
+//                // Hiển thị thông báo lỗi trong toast
+////                showToast('Access Denied', message, 'error');
+//            }
             // ===== MODAL FUNCTIONS =====
             function openModal(modalId) {
                 const modal = document.getElementById(modalId);
@@ -2847,6 +2879,88 @@
 
                 // Nếu cần, có thể tự động load tất cả model khi trang được tải
                 brandSelect.dispatchEvent(new Event('change'));
+            });
+        </script>
+        <script>
+            // Real-time subscription info update
+            function updateSubscriptionTooltip() {
+                fetch('${pageContext.request.contextPath}/getSubscriptionInfo')
+                        .then(res => {
+                            if (!res.ok)
+                                throw new Error('Network response was not ok');
+                            return res.json();
+                        })
+                        .then(data => {
+                            console.log('Subscription data received:', data);
+
+                            if (data.hasSubscription) {
+                                // Update Used / Total kWh
+                                const usedKwhElement = document.getElementById('tooltip-used-kwh');
+                                if (usedKwhElement) {
+                                    usedKwhElement.textContent = data.usedFreeKWH.toFixed(2) + ' / ' + data.monthlyFreeKWH.toFixed(0) + ' kWh';
+
+                                    // Update color based on remaining
+                                    if (data.freeKWhRemaining <= 0) {
+                                        usedKwhElement.classList.add('warning');
+                                        usedKwhElement.classList.remove('highlight');
+                                    } else {
+                                        usedKwhElement.classList.add('highlight');
+                                        usedKwhElement.classList.remove('warning');
+                                    }
+                                }
+
+                                // Update Remaining kWh
+                                const remainingKwhElement = document.getElementById('tooltip-remaining-kwh');
+                                if (remainingKwhElement) {
+                                    remainingKwhElement.textContent = data.freeKWhRemaining.toFixed(2) + ' kWh';
+
+                                    // Update color based on remaining
+                                    if (data.freeKWhRemaining <= 0) {
+                                        remainingKwhElement.classList.add('warning');
+                                        remainingKwhElement.classList.remove('highlight');
+                                    } else {
+                                        remainingKwhElement.classList.add('highlight');
+                                        remainingKwhElement.classList.remove('warning');
+                                    }
+                                }
+
+                                // Update Usage Percentage
+                                const percentageElement = document.getElementById('tooltip-percentage');
+                                if (percentageElement) {
+                                    percentageElement.textContent = data.usagePercentage.toFixed(1) + '% used';
+                                }
+
+                                // Update Progress Bar
+                                const progressFillElement = document.getElementById('tooltip-progress-fill');
+                                if (progressFillElement) {
+                                    progressFillElement.style.width = data.usagePercentage + '%';
+
+                                    // Update progress bar color
+                                    progressFillElement.classList.remove('warning', 'danger');
+                                    if (data.usagePercentage >= 90) {
+                                        progressFillElement.classList.add('danger');
+                                    } else if (data.usagePercentage >= 70) {
+                                        progressFillElement.classList.add('warning');
+                                    }
+                                }
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error fetching subscription info:', err);
+                        });
+            }
+
+            // Initialize real-time updates when page loads
+            document.addEventListener('DOMContentLoaded', function () {
+                // Check if subscription exists before starting updates
+                const subscriptionTooltip = document.querySelector('.subscription-tooltip-wrapper');
+                if (subscriptionTooltip) {
+                    // Update immediately on load
+                    updateSubscriptionTooltip();
+
+                    // Update every 5 seconds
+                    setInterval(updateSubscriptionTooltip, 1000);
+                }
             });
         </script>
     </body>

@@ -208,10 +208,7 @@ public class VNPayController extends HttpServlet {
             }
         }
 
-        // Lấy chữ ký từ VNPay gửi về
         String vnp_SecureHash = request.getParameter("vnp_SecureHash");
-
-        // Tính chữ ký từ các params nhận được
         String signValue = VNPayConfig.hashAllFields(fields);
 
         System.out.println("===== [DEBUG] Signature Verification =====");
@@ -222,17 +219,16 @@ public class VNPayController extends HttpServlet {
 
         if (signValue.equals(vnp_SecureHash)) {
             String vnp_ResponseCode = request.getParameter("vnp_ResponseCode");
-
             System.out.println("[DEBUG] Response Code: " + vnp_ResponseCode);
 
             if ("00".equals(vnp_ResponseCode)) {
-                // Giao dịch thành công
                 String vnp_TxnRef = request.getParameter("vnp_TxnRef");
                 String vnp_Amount = request.getParameter("vnp_Amount");
 
                 if (vnp_Amount == null || vnp_Amount.isEmpty()) {
                     session.setAttribute("error", "Số tiền không hợp lệ");
-                    response.sendRedirect("ViewChargingController");
+                    // ✅ REDIRECT TO INTERMEDIATE PAGE
+                    response.sendRedirect(request.getContextPath() + "/redirect-from-vnpay.jsp");
                     return;
                 }
 
@@ -259,7 +255,7 @@ public class VNPayController extends HttpServlet {
 
                             System.out.println("Balance After: " + walletBalanceAfter);
 
-                            // Tạo transaction record
+                            // Create transaction record
                             TransactionDAO transactionDAO = new TransactionDAO();
                             TransactionDTO transaction = new TransactionDTO();
                             transaction.setUserId(user.getUserId());
@@ -291,15 +287,17 @@ public class VNPayController extends HttpServlet {
                                 System.out.println("[WARNING] Failed to create transaction record");
                             }
 
-                            // Cập nhật user trong session
+                            // Update user in session
                             session.setAttribute("user", user);
 
-                            request.setAttribute("SUCCESS", String.format(
+                            // ✅ Save success message to session
+                            session.setAttribute("topupSuccess", String.format(
                                     "Top-up successful: %,d VND. Current balance: %,.0f VND",
                                     amount, walletBalanceAfter
                             ));
 
                             System.out.println("[SUCCESS] Wallet topup completed");
+
                         } else {
                             session.setAttribute("error", "Có lỗi xảy ra khi cập nhật số dư");
                             System.out.println("[ERROR] Failed to update wallet balance");
@@ -315,7 +313,7 @@ public class VNPayController extends HttpServlet {
                 }
             } else {
                 String errorMessage = getErrorMessage(vnp_ResponseCode);
-//                session.setAttribute("error", "Giao dịch không thành công. " + errorMessage);
+                session.setAttribute("error", "Giao dịch không thành công. " + errorMessage);
                 System.out.println("[ERROR] Transaction failed: " + vnp_ResponseCode);
             }
         } else {
@@ -324,9 +322,11 @@ public class VNPayController extends HttpServlet {
         }
 
         System.out.println("===== [DEBUG] VNPay Return Callback END =====");
-            request.getRequestDispatcher("ViewChargingController").forward(request, response);
 
-//        response.sendRedirect("ViewChargingController");
+        // ✅ ALWAYS REDIRECT TO INTERMEDIATE PAGE
+        // The intermediate page will use location.replace() to avoid history entry
+        System.out.println("[DEBUG] Redirecting to intermediate page");
+        response.sendRedirect(request.getContextPath() + "/redirect-from-vnpay.jsp");
     }
 
     private String getErrorMessage(String responseCode) {

@@ -69,7 +69,7 @@ public class ViewProfileController extends HttpServlet {
             System.out.println("[DEBUG] Subscription: " + (subscription != null ? subscription.getPlanName() : "null"));
             System.out.println("[DEBUG] avatarUrl: " + loginUser.getAvatarUrl());
 
-            session.setAttribute("subscription", subscription);
+            session.setAttribute("activeSubscription", subscription);
 
             // Load vehicles
             VehicleDAO vehicleDAO = new VehicleDAO();
