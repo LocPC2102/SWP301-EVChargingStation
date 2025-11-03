@@ -938,7 +938,7 @@
         .form-row {
             grid-template-columns: 1fr;
         }
-        
+
         .station-stats-grid {
             grid-template-columns: 1fr;
         }
@@ -1073,7 +1073,7 @@
     <%-- ============================================= --%>
     <div class="filter-bar">
         <%-- Form submits to MainController which forwards to ManageStationController --%>
-        <form method="get" action="${pageContext.request.contextPath}/MainController" class="new-filter-form">
+        <form method="get" action="${pageContext.request.contextPath}/StationAdminController" class="new-filter-form">
             <input type="hidden" name="action" value="manageStations">
 
             <%-- A. SEARCH INPUT (Left) --%>
@@ -1707,7 +1707,7 @@
 
     function loadStationData(stationId, fromDate, toDate) {
         let url = '${pageContext.request.contextPath}/StationAdminController?action=getStationDetail&stationId=' + stationId;
-        
+
         // Add date parameters if provided
         if (fromDate && toDate) {
             url += '&fromDate=' + fromDate + '&toDate=' + toDate;
@@ -1724,37 +1724,26 @@
                 .then(data => {
                     console.log('[DEBUG] Station data:', data);
 
-                    // ✅ LƯU stationId vào title attribute
-                    const titleElement = document.getElementById('stationDetailTitle');
-                    titleElement.innerHTML = '<i class="fas fa-charging-station"></i> ' + data.stationName;
-                    titleElement.setAttribute('data-station-id', stationId);
+                    document.getElementById('stationDetailTitle').innerHTML =
+                            '<i class="fas fa-charging-station"></i> ' + data.stationName;
 
                     // ========== RENDER STATION STATISTICS ==========
-                    // Generate stats based on date filter
-                    // In real implementation, backend should calculate these based on fromDate & toDate
-                    const baseRevenue = Math.floor(Math.random() * 500000000) + 100000000;
-                    const baseSessions = Math.floor(Math.random() * 5000) + 500;
-                    const baseKWh = (Math.random() * 50000 + 10000).toFixed(2);
-
-                    // Apply date filter multiplier for demo
-                    let multiplier = 1;
-                    if (fromDate && toDate) {
-                        const days = Math.ceil((new Date(toDate) - new Date(fromDate)) / (1000 * 60 * 60 * 24));
-                        multiplier = Math.min(days / 365, 1); // Proportional to date range
-                    }
-
                     const stats = {
-                        totalRevenue: Math.floor(baseRevenue * multiplier),
-                        totalSessions: Math.floor(baseSessions * multiplier),
-                        totalKWh: (baseKWh * multiplier).toFixed(2)
+                        totalRevenue: data.totalRevenue || 0,
+                        totalSessions: data.totalSessions || 0,
+                        totalKWh: data.totalKWh || 0
                     };
 
+                    console.log('[DEBUG] Statistics:', stats);
+
                     let statsHtml = '';
-                    
+
                     // Total Revenue Card
                     statsHtml += '<div class="station-stat-card revenue">';
                     statsHtml += '  <div class="station-stat-icon"><i class="fas fa-dollar-sign"></i></div>';
-                    statsHtml += '  <div class="station-stat-value">' + stats.totalRevenue.toLocaleString('vi-VN') + ' ₫</div>';
+                    statsHtml += '  <div class="station-stat-value">'
+                            + new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 0}).format(stats.totalRevenue)
+                            + ' VND</div>';
                     statsHtml += '  <div class="station-stat-label">Total Revenue</div>';
                     statsHtml += '</div>';
 
@@ -1768,7 +1757,7 @@
                     // Total kWh Card
                     statsHtml += '<div class="station-stat-card">';
                     statsHtml += '  <div class="station-stat-icon"><i class="fas fa-bolt"></i></div>';
-                    statsHtml += '  <div class="station-stat-value">' + parseFloat(stats.totalKWh).toLocaleString('vi-VN') + ' kWh</div>';
+                    statsHtml += '  <div class="station-stat-value">' + parseFloat(stats.totalKWh).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kWh</div>';
                     statsHtml += '  <div class="station-stat-label">Total Energy Consumed</div>';
                     statsHtml += '</div>';
 
@@ -2211,9 +2200,9 @@
         const today = new Date();
         let fromDate, toDate;
 
-        toDate = today.toISOString().split('T')[0]; // Today
+        toDate = today.toLocaleDateString('en-CA');
 
-        switch(period) {
+        switch (period) {
             case 'today':
                 fromDate = toDate;
                 document.getElementById('dateRangeText').textContent = 'Today';
