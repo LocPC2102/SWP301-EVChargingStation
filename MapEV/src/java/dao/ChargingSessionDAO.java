@@ -838,8 +838,8 @@ public class ChargingSessionDAO {
                 + "INNER JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
                 + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
                 + "WHERE cs.StationId = ? AND cp.PoleId = ? AND c.ConnectorId = ? "
-                + "AND c.Status IN ('Available', 'Booking')";
-
+                + "AND c.Status IN ('Available', 'Booking') AND cs.Status IN ('Active')"
+                + "AND cp.Status IN ('Active')";
         try ( Connection conn = DBUtils.getConnection()) {
             conn.setAutoCommit(false);
 
