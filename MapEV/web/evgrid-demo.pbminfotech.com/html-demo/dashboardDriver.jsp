@@ -2139,23 +2139,6 @@
                 }
             }
 
-//            function openPendingStatusModal() {
-//                const modal = document.getElementById('pendingStatusModal');
-//                modal.style.display = 'flex';
-//            }
-//
-//            function closePendingStatusModal() {
-//                const modal = document.getElementById('pendingStatusModal');
-//                modal.style.display = 'none';
-//            }
-//
-//            // Đóng modal khi nhấn ra ngoài nội dung modal
-//            window.onclick = function (event) {
-//                const modal = document.getElementById('pendingStatusModal');
-//                if (event.target === modal) {
-//                    closePendingStatusModal();
-//                }
-//            };
         </script>
         <script>
             function updateBatteryAndSessionInfo() {
