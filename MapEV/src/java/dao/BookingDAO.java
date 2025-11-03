@@ -113,7 +113,7 @@ public class BookingDAO {
 
             // Deduct booking fee
             try ( PreparedStatement walletPs = conn.prepareStatement(updateWalletSql)) {
-                
+
                 walletPs.setDouble(1, bookingFee);
                 walletPs.setString(2, userId);
                 walletPs.setDouble(3, bookingFee);
@@ -267,8 +267,8 @@ public class BookingDAO {
         List<BookingDTO> bookings = new ArrayList<>();
 
         String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, b.Status, "
-                + "b.CreatedAt, b.BookingFee, " +
-                "s.StationName, p.PoleName, c.Position, c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH "
+                + "b.CreatedAt, b.BookingFee, "
+                + "s.StationName, p.PoleName, c.Position, c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH "
                 + "FROM Bookings b "
                 + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
                 + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
@@ -372,32 +372,32 @@ public class BookingDAO {
      * Check if user has an active booking for a specific connector
      */
     public BookingDTO getUserActiveBookingForConnector(String userId, String connectorId) throws Exception {
-    // ✅ THÊM BookingFee vào SELECT
-    String sql = "SELECT BookingId, StartTime, EndTime, Status, BookingFee " + // ✅ THÊM
-                "FROM Bookings " +
-                "WHERE UserId = ? AND ConnectorId = ? AND Status IN ('Active', 'Confirmed')";
+        String sql = "SELECT TOP 1 BookingId, UserId, ConnectorId, StartTime, EndTime, Status, BookingFee, CreatedAt "
+                + "FROM Bookings "
+                + "WHERE UserId = ? AND ConnectorId = ? AND Status = 'Active' "// ✅ CHỈ LẤY ACTIVE
+                + "ORDER BY CreatedAt DESC"; // ✅ LẤY MỚI NHẤT 
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        ps.setString(1, userId);
-        ps.setString(2, connectorId);
-        ResultSet rs = ps.executeQuery();
+            ps.setString(1, userId);
+            ps.setString(2, connectorId);
+            ResultSet rs = ps.executeQuery();
 
-        if (rs.next()) {
-            BookingDTO booking = new BookingDTO();
-            booking.setBookingId(rs.getString("BookingId"));
-            booking.setUserId(userId);
-            booking.setConnectorId(connectorId);
-            booking.setStartTime(rs.getTimestamp("StartTime"));
-            booking.setEndTime(rs.getTimestamp("EndTime"));
-            booking.setStatus(rs.getString("Status"));
-            booking.setBookingFee(rs.getDouble("BookingFee")); // ✅ SET BOOKING FEE
-            return booking;
+            if (rs.next()) {
+                BookingDTO booking = new BookingDTO();
+                booking.setBookingId(rs.getString("BookingId"));
+                booking.setUserId(userId);
+                booking.setConnectorId(connectorId);
+                booking.setStartTime(rs.getTimestamp("StartTime"));
+                booking.setEndTime(rs.getTimestamp("EndTime"));
+                booking.setStatus(rs.getString("Status"));
+                booking.setBookingFee(rs.getDouble("BookingFee")); // ✅ SET BOOKING FEE
+                return booking;
+            }
         }
-    }
 
-    return null;
-}
+        return null;
+    }
 
     /**
      * Staff confirms booking and unlocks connector for charging

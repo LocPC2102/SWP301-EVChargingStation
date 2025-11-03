@@ -52,10 +52,10 @@ public class StationController extends HttpServlet {
             System.out.println("Found stations: " + stations.size());
             
             // ✅ THÊM DEBUG ĐỂ KIỂM TRA BOOKING FEE
-            for (StationDTO station : stations) {
-                System.out.println("[DEBUG] Controller - Station: " + station.getName() + 
-                                 ", BookingFee: " + station.getBookingFee());
-            }
+//            for (StationDTO station : stations) {
+//                System.out.println("[DEBUG] Controller - Station: " + station.getName() + 
+//                                 ", BookingFee: " + station.getBookingFee());
+//            }
 
             Gson gson = new Gson();
             String json = gson.toJson(stations);
