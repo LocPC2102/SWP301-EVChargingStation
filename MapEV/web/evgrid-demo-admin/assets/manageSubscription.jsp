@@ -45,7 +45,7 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
         gap: 24px;
-        margin-bottom: 32px;
+        margin: 60px 0 32px 0;
     }
 
     /* Plan card */
@@ -391,6 +391,156 @@
             opacity: 1;
             transform: translateY(0);
         }
+    }
+    body.dark-mode .plan-card {
+        background-color: rgba(31, 41, 55, 0.3) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: none !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+    }
+
+    body.dark-mode .plan-card:hover {
+        background-color: rgba(31, 41, 55, 0.5) !important;
+        transform: translateY(-4px); /* Giữ nguyên hiệu ứng hover */
+    }
+
+    /* 2. Style cho các thành phần bên trong card */
+
+    /* Header của Card: Đổi từ xanh lá sang xanh dương (màu nhấn) */
+    body.dark-mode .plan-card-header {
+        background: linear-gradient(135deg, var(--dark-accent-color), #1e40af);
+    }
+
+    /* Header của card INACTIVE: Dùng màu xám tối */
+    body.dark-mode .plan-card.inactive .plan-card-header {
+        background: linear-gradient(135deg, #4b5563, #374151);
+    }
+
+    /* Icon tính năng (bên trong card) */
+    body.dark-mode .plan-feature-icon {
+        background: rgba(59, 130, 246, 0.15); /* Nền xanh dương mờ */
+        color: #93c5fd; /* Màu icon xanh nhạt */
+    }
+
+    /* Icon tính năng của card INACTIVE */
+    body.dark-mode .plan-card.inactive .plan-feature-icon {
+        background: rgba(107, 114, 128, 0.2);
+        color: #9ca3af;
+    }
+
+    /* Nhãn (Label) của tính năng */
+    body.dark-mode .plan-feature-label {
+        color: #8b949e; /* Màu chữ phụ */
+    }
+
+    /* Giá trị (Value) của tính năng */
+    body.dark-mode .plan-feature-value {
+        color: #f0f6fc; /* Màu chữ sáng */
+    }
+
+    /* Khung mô tả (Description) */
+    body.dark-mode .plan-description {
+        background: rgba(13, 17, 23, 0.5); /* Nền tối hơn, lõm vào */
+        color: #9ca3af;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Footer của card (chứa nút) */
+    body.dark-mode .plan-card-actions {
+        background: transparent; /* Đã nằm trong card kính mờ */
+        border-top: 1px solid rgba(255, 255, 255, 0.1); /* Viền mờ */
+    }
+
+    /* 3. Style cho các nút (Buttons) */
+
+    /* Nút "Inactive" (màu vàng) */
+    body.dark-mode .btn-toggle {
+        background-color: rgba(251, 191, 36, 0.2);
+        color: #fcd34d;
+        border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    body.dark-mode .btn-toggle:hover {
+        background-color: rgba(251, 191, 36, 0.3);
+    }
+
+    /* Nút "Active" (màu xanh lá) */
+    body.dark-mode .btn-toggle.activate {
+        background-color: rgba(16, 185, 129, 0.2);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    body.dark-mode .btn-toggle.activate:hover {
+        background-color: rgba(16, 185, 129, 0.3);
+    }
+
+    /* 4. Style cho Modal (Form tạo mới) */
+
+    /* Nội dung Modal: Dùng nền tối, không mờ (để dễ đọc form) */
+    body.dark-mode .modal-content {
+        background: #1f2937; /* Nền solid tối */
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Header Modal: Dùng màu nhấn */
+    body.dark-mode .modal-header {
+        background: linear-gradient(135deg, var(--dark-accent-color), #1e40af);
+    }
+
+    /* Footer Modal */
+    body.dark-mode .modal-footer {
+        background: #1f2937;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Nhãn (Label) trong Form */
+    body.dark-mode .form-group label {
+        color: #d1d5db;
+    }
+
+    /* Input và Textarea trong Form */
+    body.dark-mode .form-group input,
+    body.dark-mode .form-group textarea {
+        background-color: rgba(13, 17, 23, 0.5); /* Nền input tối */
+        border-color: rgba(255, 255, 255, 0.2);
+        color: #c9d1d9;
+    }
+
+    body.dark-mode .form-group input::placeholder,
+    body.dark-mode .form-group textarea::placeholder {
+        color: #6b7280;
+    }
+
+    /* Focus Input/Textarea (dùng màu nhấn) */
+    body.dark-mode .form-group input:focus,
+    body.dark-mode .form-group textarea:focus {
+        border-color: var(--dark-accent-color);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Chữ nhỏ (small) dưới input */
+    body.dark-mode .form-group small {
+        color: #8b949e;
+    }
+
+    /* Nút "Cancel" trong Modal (màu xám) */
+    body.dark-mode .btn-cancel {
+        background-color: rgba(107, 114, 128, 0.2);
+        color: #9ca3af;
+        border: 1px solid rgba(107, 114, 128, 0.4);
+    }
+    body.dark-mode .btn-cancel:hover {
+        background-color: rgba(107, 114, 128, 0.3);
+    }
+
+    /* Nút "Submit" trong Modal (dùng màu nhấn) */
+    body.dark-mode .btn-submit {
+        background: var(--dark-accent-color);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+    body.dark-mode .btn-submit:hover {
+        filter: brightness(1.15);
     }
 </style>
 
