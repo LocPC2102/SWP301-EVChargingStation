@@ -12,11 +12,12 @@
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
         <style>
             :root {
-                --bs-green: #198754; /* primary color requested */
-                --panel-width: 360px; /* dropdown width (can change) */
-                --panel-height: 66vh; /* dropdown height (2/3 viewport height) */
+                --bs-green: #198754;
+                --panel-width: 360px;
+                --panel-height: 66vh;
                 --shadow: 0 6px 24px rgba(0,0,0,0.18);
-                --info-width: 420px; /* width of right info panel */
+                --info-width: 420px;
+                --sidebar-width: 72px;
             }
 
             * {
@@ -41,66 +42,65 @@
                 z-index:1;
             }
 
-            /* Menu Button */
-            .menu-btn {
-                position:fixed;
-                top:18px;
-                left:65px;
-                width:40px;
-                height:40px;
-                border-radius:8px;
-                border:none;
-                color: #fff;
-                background:#000;
-                box-shadow:var(--shadow);
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                font-size:20px;
-                cursor:pointer;
-                z-index:1005;
+            /* ========== LEFT SIDEBAR - Google Maps Style ========== */
+            .left-sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                width: var(--sidebar-width);
+                background: white;
+                box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+                z-index: 1005;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 16px 0;
+                gap: 8px;
             }
 
-            /* Back Button - Square with rounded corners, left of menu */
-            .back-btn {
-                position: fixed;
-                top: 18px; /* Same as menu button */
-                left: 15px; /* 30px (menu left) + 40px (menu width) + 8px (gap) */
-                width: 40px;
-                height: 40px;
-                border-radius: 8px; /* Bo góc nhẹ */
-                background: #fff;
+            .sidebar-btn {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                border: none;
+                background: white;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                z-index: 1005; /* Same as menu button to avoid being under search */
-                box-shadow: var(--shadow);
-                border: none;
                 cursor: pointer;
-                font-size: 20px;
-                color: #333;
                 transition: all 0.2s ease;
+                color: #333;
+                font-size: 22px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             }
-            .back-btn:hover {
+
+            .sidebar-btn:hover {
                 background: #f8f9fa;
                 transform: scale(1.05);
             }
-            .back-btn i {
-                font-size: 22px; /* Icon size */
-            }
-            .back-btn:hover i {
-                color: var(--bs-green); /* Icon đổi màu xanh khi hover */
-            }
-            .back-btn:active {
-                transform: scale(0.95);
+
+            .sidebar-btn.active {
+                background: var(--bs-green);
+                color: white;
             }
 
+            .sidebar-btn i {
+                font-size: 24px;
+            }
 
-            /* Top Search Bar */
+            .sidebar-divider {
+                width: 40px;
+                height: 1px;
+                background: #e5e7eb;
+                margin: 8px 0;
+            }
+
+            /* Top Search Bar - adjusted for sidebar */
             .top-search-bar {
                 position:fixed;
                 top:16px;
-                left:116px;
+                left: calc(var(--sidebar-width) + 16px);
                 right:140px;
                 z-index:1004;
                 background:#fff;
@@ -129,11 +129,11 @@
                 color:#888;
             }
 
-            /* Dropdown panel: anchored under search bar */
+            /* Dropdown panel - adjusted position */
             .dropdown-panel {
                 position:fixed;
                 z-index:1003;
-                left:18px; /* will be repositioned by JS to sit under search */
+                left: calc(var(--sidebar-width) + 18px);
                 width:var(--panel-width);
                 height:var(--panel-height);
                 background:#fff;
@@ -304,14 +304,14 @@
                 transform: scale(1.02);
             }
             .book-btn.disabled {
-                background: #e5e7eb; /* Màu xám nhạt */
-                color: #9ca3af; /* Màu chữ xám */
-                cursor: not-allowed; /* Con trỏ hiển thị không khả dụng */
-                box-shadow: none; /* Loại bỏ hiệu ứng shadow */
+                background: #e5e7eb;
+                color: #9ca3af;
+                cursor: not-allowed;
+                box-shadow: none;
             }
 
             .book-btn.disabled:hover {
-                transform: none; /* Không có hiệu ứng hover */
+                transform: none;
                 box-shadow: none;
             }
             .cancel-btn {
@@ -331,41 +331,25 @@
                 box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
             }
 
-            /* ========== ✨ BOOKING HIGHLIGHT STYLES - NETBEANS COMPATIBLE ========== */
-
-            /* Base connector box styling */
+            /* ========== BOOKING HIGHLIGHT STYLES ========== */
             .connector-box {
                 transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
-            /* Highlight class - will be added via JavaScript observer */
             .connector-box.booking-active {
-                /* Gradient background with orange accent */
                 background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%) !important;
-
-                /* Strong border with pulse animation */
                 border: 3px solid #fd7e14 !important;
                 border-radius: 12px !important;
-
-                /* Enhanced shadow with orange glow */
                 box-shadow:
                     0 8px 24px rgba(253, 126, 20, 0.25),
                     0 0 0 4px rgba(253, 126, 20, 0.1),
                     inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-
-                /* Slight scale for emphasis */
                 transform: scale(1.02);
-
-                /* Position for badge */
                 position: relative;
-
-                /* Pulse animation */
                 animation: bookingPulse 2s ease-in-out infinite;
             }
 
-            /* Add a "BOOKING" indicator badge at top-right corner */
             .connector-box.booking-active::before {
-
                 position: absolute;
                 top: -8px;
                 right: -8px;
@@ -381,7 +365,6 @@
                 animation: badgeBounce 2s ease-in-out infinite;
             }
 
-            /* Pulse animation for booking box */
             @keyframes bookingPulse {
                 0%, 100% {
                     box-shadow:
@@ -397,7 +380,6 @@
                 }
             }
 
-            /* Badge bounce animation */
             @keyframes badgeBounce {
                 0%, 100% {
                     transform: translateY(0) scale(1);
@@ -407,7 +389,6 @@
                 }
             }
 
-            /* Enhance status badge when parent has booking-active class */
             .connector-box.booking-active .status-badge {
                 font-weight: 800 !important;
                 text-transform: uppercase;
@@ -425,7 +406,6 @@
                 }
             }
 
-            /* Enhance cancel button */
             .connector-box.booking-active .cancel-btn {
                 animation: buttonGlow 2s ease-in-out infinite;
                 box-shadow: 0 4px 16px rgba(220, 53, 69, 0.3);
@@ -440,7 +420,6 @@
                 }
             }
 
-            /* Add subtle shine effect */
             .connector-box.booking-active::after {
                 content: '';
                 position: absolute;
@@ -467,17 +446,6 @@
                     left: 100%;
                 }
             }
-
-            /* Hover effect for booking box */
-            /*            .connector-box.booking-active:hover {
-                            transform: scale(1.03);
-                            box-shadow: 
-                                0 12px 32px rgba(253, 126, 20, 0.35),
-                                0 0 0 6px rgba(253, 126, 20, 0.15),
-                                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-                        }*/
-
-            /* ========== END BOOKING HIGHLIGHT STYLES ========== */
 
             /* Booking modal */
             .booking-modal {
@@ -578,7 +546,7 @@
                 box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
             }
 
-            /* Leaflet zoom control placement: fixed bottom-right; when info panel open shift left to sit next to panel */
+            /* Leaflet zoom control */
             .leaflet-control-zoom {
                 position:fixed !important;
                 bottom:20px !important;
@@ -591,131 +559,11 @@
                 right: calc(var(--info-width) + 28px) !important;
             }
 
-            /* locate */
-            .locate-btn {
-                position:fixed;
-                bottom:110px;
-                right:25px;
-                width:44px;
-                height:44px;
-                border-radius:50%;
-                background:#fff;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                z-index:1004;
-                box-shadow:var(--shadow);
-                border:none;
-                cursor:pointer;
-            }
-            body.info-open .locate-btn {
-                right: calc(var(--info-width) + 28px);
-            }
-
-            /* Profile button */
-            .profile-btn {
-                position:fixed;
-                bottom:148px;
-                right:20px;
-                width:44px;
-                height:44px;
-                border-radius:50%;
-                background:#198754;
-                color:#fff;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                z-index:1004;
-                box-shadow:var(--shadow);
-                border:none;
-                cursor:pointer;
-                text-decoration:none;
-                font-size:18px;
-            }
-            body.info-open .profile-btn {
-                right: calc(var(--info-width) + 28px);
-            }
-
-            /* Responsive */
-            @media (max-width:900px) {
-                .top-search-bar {
-                    right:110px;
-                    left:72px;
-                }
-                .dropdown-panel {
-                    width:320px;
-                }
-                .info-panel {
-                    width:360px;
-                    --info-width:360px;
-                }
-            }
-            @media (max-width:600px) {
-                .top-search-bar {
-                    left:64px;
-                    right:90px;
-                    padding:8px 10px;
-                }
-                .dropdown-panel {
-                    left:10px;
-                    right:10px;
-                    width:auto;
-                    border-radius:10px;
-                }
-                .info-panel {
-                    width:100%;
-                    right:-100%;
-                    --info-width:100%;
-                }
-                .leaflet-control-zoom {
-                    right:20px !important;
-                }
-                .locate-btn {
-                    right:20px !important;
-                }
-                .profile-btn {
-                    right:20px !important;
-                }
-            }
-
-            @media (max-width: 768px) {
-                .menu-btn {
-                    width: 40px;
-                    height: 40px;
-                    top: 15px;
-                    left: 15px;
-                }
-
-                .back-btn {
-                    width: 40px;
-                    height: 40px;
-                    top: 15px;
-                    left: 63px; /* 15px + 40px + 8px */
-                    font-size: 16px;
-                }
-            }
-
-            @media (max-width: 480px) {
-                .menu-btn {
-                    width: 36px;
-                    height: 36px;
-                    top: 12px;
-                    left: 12px;
-                }
-
-                .back-btn {
-                    width: 36px;
-                    height: 36px;
-                    top: 12px;
-                    left: 56px; /* 12px + 36px + 8px */
-                    font-size: 14px;
-                }
-            }
-            /* Booking limit indicator - Now as a clickable button */
+            /* Booking limit indicator */
             .booking-limit-indicator {
                 position: fixed;
                 top: 16px;
-                left: 530px;
+                left: calc(var(--sidebar-width) + 440px);
                 background: #198754;
                 color: #fff;
                 padding: 10px 16px;
@@ -728,8 +576,8 @@
                 align-items: center;
                 gap: 8px;
                 transition: all 0.3s ease;
-                border: none; /* Remove default button border */
-                cursor: pointer; /* Show it's clickable */
+                border: none;
+                cursor: pointer;
             }
 
             .booking-limit-indicator:hover {
@@ -769,7 +617,6 @@
                 border: 1px solid rgba(255,255,255,0.3);
             }
 
-            /* Add arrow icon to indicate it's clickable */
             .booking-limit-indicator::after {
                 content: '→';
                 font-size: 16px;
@@ -792,215 +639,6 @@
                 }
             }
 
-            /* Responsive adjustments */
-            @media (max-width: 900px) {
-                .booking-limit-indicator {
-                    left: 400px;
-                    padding: 8px 14px;
-                    font-size: 13px;
-                }
-
-                .booking-limit-badge {
-                    padding: 3px 8px;
-                    font-size: 12px;
-                }
-
-                .booking-limit-indicator::after {
-                    font-size: 14px;
-                }
-            }
-
-            @media (max-width: 768px) {
-                .booking-limit-indicator {
-                    top: 64px;
-                    left: 15px;
-                    right: auto;
-                    padding: 8px 12px;
-                    font-size: 12px;
-                }
-
-                .booking-limit-badge {
-                    padding: 2px 8px;
-                    font-size: 11px;
-                }
-            }
-
-            @media (max-width: 600px) {
-                .booking-limit-indicator {
-                    top: 64px;
-                    left: 10px;
-                    right: auto;
-                    padding: 6px 10px;
-                    font-size: 11px;
-                    gap: 6px;
-                }
-
-                .booking-limit-indicator span:first-child {
-                    display: none;
-                }
-
-                .booking-limit-badge {
-                    padding: 3px 10px;
-                    font-size: 12px;
-                }
-
-                .booking-limit-indicator::after {
-                    font-size: 12px;
-                }
-            }
-
-            @media (max-width: 480px) {
-                .booking-limit-indicator {
-                    top: 60px;
-                    left: 8px;
-                }
-            }
-            .toast-container {
-                position: fixed;
-                bottom: 24px;
-                left: 24px;
-                z-index: 99999; /* Đảm bảo toast luôn nằm trên modal */
-                display: flex;
-                flex-direction: column;
-                gap: 12px;
-                pointer-events: none;
-            }
-
-            .toast {
-                pointer-events: auto;
-                background: rgba(255, 255, 255, 0.9); /* Giữ màu trắng rõ ràng hơn */
-                backdrop-filter: blur(10px); /* Làm mờ nền phía sau */
-                border-radius: 12px;
-                padding: 16px 20px;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                min-width: 320px;
-                max-width: 400px;
-                animation: slideIn 0.3s ease-out;
-                border-left: 4px solid #10b981;
-                z-index: 99999; /* Đảm bảo toast luôn nằm trên modal */
-            }
-
-            .toast.toast-error {
-                border-left-color: #ef4444;
-            }
-
-            .toast.toast-hiding {
-                animation: slideOut 0.3s ease-in forwards;
-            }
-
-            @keyframes slideIn {
-                from {
-                    transform: translateX(400px);
-                    opacity: 0;
-                }
-                to {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
-            }
-
-            @keyframes slideOut {
-                from {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
-                to {
-                    transform: translateX(400px);
-                    opacity: 0;
-                }
-            }
-
-            .toast-icon {
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                flex-shrink: 0;
-            }
-
-            .toast-icon.error {
-                background: linear-gradient(135deg, #fee2e2, #fecaca);
-            }
-
-            .toast-icon svg {
-                width: 20px;
-                height: 20px;
-                color: #059669;
-            }
-
-            .toast-icon.error svg {
-                color: #dc2626;
-            }
-
-            .toast-content {
-                flex: 1;
-            }
-
-            .toast-title {
-                font-size: 15px;
-                font-weight: 600;
-                color: #1f2937;
-                margin: 0 0 4px 0;
-            }
-
-            .toast-message {
-                font-size: 13px;
-                color: black;
-                margin: 0;
-            }
-
-            .toast-close {
-                width: 28px;
-                height: 28px;
-                border: none;
-                background: #f3f4f6;
-                border-radius: 6px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-                transition: all 0.2s ease;
-                flex-shrink: 0;
-            }
-
-            .toast-close:hover {
-                background: #e5e7eb;
-            }
-
-            .toast-close svg {
-                width: 16px;
-                height: 16px;
-                color: #6b7280;
-            }
-
-            .toast-progress {
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                height: 3px;
-                background: #10b981;
-                border-radius: 0 0 12px 12px;
-                animation: progress 8s linear forwards;
-            }
-
-            .toast-progress.error {
-                background: #ef4444;
-            }
-
-            @keyframes progress {
-                from {
-                    width: 100%;
-                }
-                to {
-                    width: 0%;
-                }
-            }
             .booking-warning {
                 background: #fff3cd;
                 border-left: 4px solid #ffc107;
@@ -1025,7 +663,8 @@
             .booking-warning li {
                 margin: 4px 0;
             }
-            /* ===== CONFIRMATION MODAL (Giống booking-history.jsp) ===== */
+
+            /* Confirmation modal */
             .confirm-modal {
                 display: none;
                 position: fixed;
@@ -1151,11 +790,12 @@
             .confirm-btn-back:hover {
                 background: #e5e7eb;
             }
-            /* ===== WALLET BALANCE INDICATOR ===== */
+
+            /* Wallet balance */
             .wallet-balance-map {
                 position: fixed;
                 top: 16px;
-                left: 800px; /* Cách booking limit indicator một khoảng */
+                left: calc(var(--sidebar-width) + 700px);
                 background: linear-gradient(135deg, #10b981, #34d399);
                 color: #fff;
                 padding: 10px 16px;
@@ -1196,7 +836,6 @@
                 border: 1px solid rgba(255,255,255,0.3);
             }
 
-            /* Disabled state */
             .wallet-balance-map.disabled {
                 background: #6c757d;
                 cursor: not-allowed;
@@ -1208,7 +847,6 @@
                 box-shadow: 0 6px 24px rgba(0,0,0,0.18);
             }
 
-            /* Arrow icon */
             .wallet-balance-map::after {
                 content: '→';
                 font-size: 16px;
@@ -1226,137 +864,154 @@
                 display: none;
             }
 
-            /* Responsive */
-            @media (max-width: 900px) {
-                .wallet-balance-map {
-                    left: 550px;
-                    padding: 8px 14px;
-                    font-size: 13px;
-                }
-
-                .wallet-balance-amount {
-                    padding: 3px 8px;
-                    font-size: 12px;
-                }
-            }
-
-            @media (max-width: 768px) {
-                .wallet-balance-map {
-                    top: 64px;
-                    left: auto;
-                    right: 15px; /* Đặt ở góc phải trên mobile */
-                    padding: 8px 12px;
-                    font-size: 12px;
-                }
-
-                .wallet-balance-map i {
-                    font-size: 18px;
-                }
-
-                .wallet-balance-amount {
-                    padding: 2px 8px;
-                    font-size: 11px;
-                }
-
-                .wallet-balance-map::after {
-                    font-size: 14px;
-                }
-            }
-
-            @media (max-width: 600px) {
-                .wallet-balance-map {
-                    top: 108px; /* Dưới booking limit */
-                    left: 10px;
-                    right: auto;
-                    padding: 6px 10px;
-                    font-size: 11px;
-                    gap: 6px;
-                }
-
-                .wallet-balance-map i {
-                    font-size: 16px;
-                }
-
-                .wallet-balance-amount {
-                    padding: 3px 10px;
-                    font-size: 12px;
-                }
-
-                .wallet-balance-map::after {
-                    font-size: 12px;
-                }
-            }
-
-            @media (max-width: 480px) {
-                .wallet-balance-map {
-                    top: 104px;
-                    left: 8px;
-                }
-            }
-            /* Profile Button Top - Dưới Back Button */
-            .profile-btn-top {
+            .toast-container {
                 position: fixed;
-                top: 68px; /* 18px (back top) + 40px (back height) + 10px (gap) */
-                left: 15px;
+                bottom: 24px;
+                left: 24px;
+                z-index: 99999;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                pointer-events: none;
+            }
+
+            .toast {
+                pointer-events: auto;
+                background: rgba(255, 255, 255, 0.9);
+                backdrop-filter: blur(10px);
+                border-radius: 12px;
+                padding: 16px 20px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 320px;
+                max-width: 400px;
+                animation: slideIn 0.3s ease-out;
+                border-left: 4px solid #10b981;
+                z-index: 99999;
+            }
+
+            .toast.toast-error {
+                border-left-color: #ef4444;
+            }
+
+            .toast.toast-hiding {
+                animation: slideOut 0.3s ease-in forwards;
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+
+            .toast-icon {
                 width: 40px;
                 height: 40px;
-                border-radius: 8px;
-                background: linear-gradient(135deg, #198754, #146c43);
-                color: #fff;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                z-index: 1005;
-                box-shadow: var(--shadow);
+                flex-shrink: 0;
+            }
+
+            .toast-icon.error {
+                background: linear-gradient(135deg, #fee2e2, #fecaca);
+            }
+
+            .toast-icon svg {
+                width: 20px;
+                height: 20px;
+                color: #059669;
+            }
+
+            .toast-icon.error svg {
+                color: #dc2626;
+            }
+
+            .toast-content {
+                flex: 1;
+            }
+
+            .toast-title {
+                font-size: 15px;
+                font-weight: 600;
+                color: #1f2937;
+                margin: 0 0 4px 0;
+            }
+
+            .toast-message {
+                font-size: 13px;
+                color: black;
+                margin: 0;
+            }
+
+            .toast-close {
+                width: 28px;
+                height: 28px;
                 border: none;
+                background: #f3f4f6;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 cursor: pointer;
-                font-size: 20px;
                 transition: all 0.2s ease;
+                flex-shrink: 0;
             }
 
-            .profile-btn-top:hover {
-                background: linear-gradient(135deg, #146c43, #0f5132);
-                transform: scale(1.05);
+            .toast-close:hover {
+                background: #e5e7eb;
             }
 
-            .profile-btn-top:active {
-                transform: scale(0.95);
+            .toast-close svg {
+                width: 16px;
+                height: 16px;
+                color: #6b7280;
             }
 
-            .profile-btn-top i {
-                font-size: 22px;
+            .toast-progress {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 3px;
+                background: #10b981;
+                border-radius: 0 0 12px 12px;
+                animation: progress 8s linear forwards;
             }
 
-            /* Responsive */
-            @media (max-width: 768px) {
-                .profile-btn-top {
-                    width: 40px;
-                    height: 40px;
-                    top: 65px; /* 15px + 40px + 10px */
-                    left: 15px;
-                    font-size: 18px;
+            .toast-progress.error {
+                background: #ef4444;
+            }
+
+            @keyframes progress {
+                from {
+                    width: 100%;
                 }
-
-                .profile-btn-top i {
-                    font-size: 20px;
-                }
-            }
-
-            @media (max-width: 480px) {
-                .profile-btn-top {
-                    width: 36px;
-                    height: 36px;
-                    top: 60px; /* 12px + 36px + 12px */
-                    left: 12px;
-                    font-size: 16px;
-                }
-
-                .profile-btn-top i {
-                    font-size: 18px;
+                to {
+                    width: 0%;
                 }
             }
 
-            /* Style riêng cho pending-status-modal */
+            /* Pending status modal */
             .pending-status-modal {
                 display: none;
                 position: fixed;
@@ -1370,7 +1025,6 @@
                 align-items: center;
             }
 
-            /* Class để hiển thị modal khi cần */
             .pending-status-modal.show {
                 display: flex;
             }
@@ -1387,25 +1041,23 @@
                 position: relative;
                 overflow: hidden;
                 border: 3px solid #10b981;
-                display: block; /* ✅ Không dùng flex cho modal-content */
+                display: block;
             }
 
-            /* Header với background trắng */
             .pending-status-modal .modal-header {
                 background: white;
                 padding: 40px 24px 32px;
                 border-bottom: 2px solid #e5e7eb;
-                display: block; /* ✅ Dùng block thay vì flex */
+                display: block;
                 text-align: center;
                 position: relative;
             }
 
-            /* ✅ Icon warning với xanh lá */
             .pending-status-modal .warning-icon {
                 font-size: 64px;
                 color: #10b981;
                 margin-bottom: 16px;
-                display: block; /* ✅ Hiển thị block để xuống dòng */
+                display: block;
             }
 
             .pending-status-modal .modal-header h3 {
@@ -1413,7 +1065,7 @@
                 font-weight: 700;
                 color: #111827;
                 margin: 0;
-                display: block; /* ✅ Hiển thị block */
+                display: block;
             }
 
             .pending-status-modal .close-btn {
@@ -1441,20 +1093,18 @@
                 transform: rotate(90deg);
             }
 
-            /* Body với padding và màu chữ đen */
             .pending-status-modal .modal-body {
                 padding: 32px 28px;
                 background: white;
-                display: block; /* ✅ Không dùng flex */
+                display: block;
             }
 
             .pending-status-modal .modal-body p {
                 font-size: 15px;
                 color: #374151;
                 line-height: 1.7;
-                margin: 0 0 16px 0; /* ✅ Thêm margin-bottom */
+                margin: 0 0 16px 0;
                 display: block;
-
             }
 
             .pending-status-modal .modal-body p:last-of-type {
@@ -1464,10 +1114,9 @@
             .pending-status-modal .modal-body strong {
                 color: #111827;
                 font-weight: 600;
-                display: inline; /* ✅ Strong là inline */
+                display: inline;
             }
 
-            /* ✅ Style cho list */
             .pending-status-modal .modal-body ul {
                 text-align: left;
                 margin-top: 12px;
@@ -1481,18 +1130,16 @@
                 line-height: 1.6;
             }
 
-            /* Footer với background xám nhạt */
             .pending-status-modal .modal-footer {
                 padding: 24px 28px;
                 background: #f9fafb;
                 border-top: 1px solid #e5e7eb;
-                display: flex; /* ✅ Footer dùng flex để buttons ngang hàng */
+                display: flex;
                 justify-content: center;
                 gap: 12px;
-                flex-wrap: wrap; /* ✅ Cho phép wrap trên mobile */
+                flex-wrap: wrap;
             }
 
-            /* Button Primary - Xanh lá */
             .pending-status-modal .btn-primary {
                 padding: 12px 28px;
                 background: linear-gradient(135deg, #10b981, #059669);
@@ -1505,7 +1152,7 @@
                 transition: all 0.3s ease;
                 box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
                 text-decoration: none;
-                display: inline-flex; /* ✅ Inline-flex để icon và text nằm ngang */
+                display: inline-flex;
                 align-items: center;
                 gap: 8px;
                 white-space: nowrap;
@@ -1521,7 +1168,6 @@
                 transform: translateY(-2px);
             }
 
-            /* Button Secondary - Trắng với viền đen */
             .pending-status-modal .btn-secondary {
                 padding: 12px 28px;
                 background: white;
@@ -1541,7 +1187,6 @@
                 transform: translateY(-2px);
             }
 
-            /* Animation cho modal */
             @keyframes fadeInScale {
                 from {
                     opacity: 0;
@@ -1553,61 +1198,195 @@
                 }
             }
 
-            /* Responsive */
-            @media (max-width: 600px) {
-                .pending-status-modal .modal-content {
-                    width: 95%;
-                    margin: 0 auto;
+            /* ========== RESPONSIVE - MOBILE ========== */
+            @media (max-width: 768px) {
+                :root {
+                    --sidebar-width: 0px;
+                    .mobile-burger-btn {
+                    display: flex;
                 }
 
-                .pending-status-modal .modal-header {
-                    padding: 32px 20px 24px;
+                /* Hide sidebar on mobile */
+                .left-sidebar {
+                    transform: translateX(-100%); /* Giấu nó sang bên trái */
+                    transition: transform 0.3s ease;
+                    z-index: 9999; /* Đảm bảo nó ở trên cùng */
+                    box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+                    display: flex; /* Đảm bảo nó được hiển thị */
+                    width: var(--panel-width); /* Làm cho nó rộng hơn trên mobile */
+                    max-width: 300px;
+                    padding-top: 60px;
+                }
+                
+                .left-sidebar.show {
+                    transform: translateX(0);
                 }
 
-                .pending-status-modal .warning-icon {
-                    font-size: 48px;
+                /* Top controls stack vertically */
+                .top-search-bar {
+                    left: 70px;
+                    right: 16px;
+                    max-width: none;
                 }
 
-                .pending-status-modal .modal-header h3 {
-                    font-size: 20px;
+                /* Booking limit below search */
+                .booking-limit-indicator {
+                    top: 70px;
+                    left: 16px;
+                    right: auto;
+                    font-size: 12px;
+                    padding: 8px 12px;
                 }
 
-                .pending-status-modal .modal-body {
-                    padding: 24px 20px;
+                .booking-limit-indicator span:first-child {
+                    display: none;
                 }
 
-                .pending-status-modal .modal-footer {
-                    flex-direction: column; /* ✅ Stack buttons trên mobile */
-                    padding: 20px;
+                /* Wallet to the right on mobile */
+                .wallet-balance-map {
+                    top: 70px;
+                    right: 16px;
+                    left: auto;
+                    font-size: 12px;
+                    padding: 8px 12px;
                 }
 
-                .pending-status-modal .btn-primary,
-                .pending-status-modal .btn-secondary {
+                /* Dropdown panel full width on mobile */
+                .dropdown-panel {
+                    left: 10px;
+                    right: 10px;
+                    width: auto;
+                }
+
+                /* Info panel 40% height on mobile */
+                .info-panel {
                     width: 100%;
-                    justify-content: center;
+                    right: -100%;
+                    height: 40vh;
+                    top: auto;
+                    bottom: 0;
+                    border-radius: 20px 20px 0 0;
                 }
+
+                .info-panel.show {
+                    right: 0;
+                }
+
+                /* Show mobile sidebar at bottom */
+                .mobile-sidebar {
+                    display: none;
+                }
+
+                .mobile-sidebar .sidebar-btn {
+                    width: 48px;
+                    height: 48px;
+                }
+
+                /* Adjust zoom control */
+                .leaflet-control-zoom {
+                    bottom: 80px !important;
+                    right: 16px !important;
+                }
+
+                body.info-open .leaflet-control-zoom {
+                    bottom: calc(40vh + 20px) !important;
+                    right: 16px !important;
+                }
+
+                .toast-container {
+                    left: 16px;
+                    right: 16px;
+                    bottom: 80px;
+                }
+
+                .toast {
+                    min-width: auto;
+                    max-width: 100%;
+                }
+            }
+
+            /* Mobile sidebar - hidden on desktop */
+            .mobile-sidebar {
+                display: none;
+            }
+            .mobile-burger-btn {
+                display: none; /* Ẩn trên desktop */
+                position: fixed;
+                top: 16px;
+                left: 16px;
+                z-index: 1005;
+                width: 48px;
+                height: 48px;
+                border-radius: 10px;
+                border: none;
+                background: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                color: #333;
+                font-size: 24px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+
+            .mobile-burger-btn:hover {
+                transform: scale(1.05);
             }
         </style>
     </head>
     <body>
         <div id="toastContainer" class="toast-container"></div>
         <fmt:setLocale value="vi_VN" />
-        <!-- Back Button - ALWAYS go to home -->
-        <button id="backBtn" class="back-btn" onclick="goToHome()" title="Back to Home">
-            <i class='bx bx-home'></i>
-        </button>
 
-
-
-        <!-- Profile Button - Only show when logged in -->
-        <c:if test="${not empty sessionScope.user}">
-            <button id="profileBtn" class="profile-btn-top" onclick="goToProfile()" title="Dashboard">
-                <i class='bx bx-grid-alt'></i>
+        <!-- ========== LEFT SIDEBAR - Desktop Only ========== -->
+        <div class="left-sidebar">
+            <button class="sidebar-btn" onclick="goToHome()" title="Home">
+                <i class='bx bx-home'></i>
             </button>
-        </c:if>
-        <!-- Menu button -->
-        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="dropdownPanel">☰</button>
 
+            <c:if test="${not empty sessionScope.user}">
+                <button class="sidebar-btn" onclick="goToProfile()" title="Dashboard">
+                    <i class='bx bx-grid-alt'></i>
+                </button>
+            </c:if>
+
+            <div class="sidebar-divider"></div>
+
+            <button id="menuBtn" class="sidebar-btn" aria-expanded="false" aria-controls="dropdownPanel" title="Filters">
+                <i class='bx bx-filter-alt'></i>
+            </button>
+
+            <button id="locateBtn" class="sidebar-btn" title="My Location">
+                <i class='bx bx-current-location'></i>
+            </button>
+        </div>
+
+        <!-- ========== MOBILE SIDEBAR - Bottom ========== -->
+        <div class="mobile-sidebar">
+            <button class="sidebar-btn" onclick="goToHome()" title="Home">
+                <i class='bx bx-home'></i>
+            </button>
+
+            <c:if test="${not empty sessionScope.user}">
+                <button class="sidebar-btn" onclick="goToProfile()" title="Dashboard">
+                    <i class='bx bx-grid-alt'></i>
+                </button>
+            </c:if>
+
+            <button class="sidebar-btn" onclick="document.getElementById('menuBtn').click()" title="Filters">
+                <i class='bx bx-filter-alt'></i>
+            </button>
+
+            <button class="sidebar-btn" onclick="locateUser()" title="My Location">
+                <i class='bx bx-current-location'></i>
+            </button>
+        </div>
+        
+        <button id="mobileBurgerBtn" class="mobile-burger-btn">
+            <i class='bx bx-menu'></i>
+        </button>
+        
         <!-- Top Search Bar -->
         <div class="top-search-bar" id="topSearchBar">
             <span class="search-icon">🔍</span>
@@ -1615,7 +1394,7 @@
             <span id="clearSearch" class="clear-icon">✕</span>
         </div>
 
-        <!-- Dropdown panel (anchored under search) -->
+        <!-- Dropdown panel -->
         <div id="dropdownPanel" class="dropdown-panel" role="dialog" aria-hidden="true">
             <div class="dropdown-header">
                 <div class="dropdown-title">🗺️ Map & Filters</div>
@@ -1684,12 +1463,13 @@
         <!-- Booking Limit Indicator -->
         <c:if test="${not empty sessionScope.user}">
             <button id="bookingLimitIndicator" class="booking-limit-indicator" onclick="goToBookingHistory()" title="Click to view booking history">
-                <i class='bx  bx-calendar-check'  ></i> 
+                <i class='bx bx-calendar-check'></i> 
                 <span>Today's Bookings:</span>
                 <span class="booking-limit-badge" id="bookingLimitBadge">-/-</span>
             </button>
         </c:if>
-        <!-- Wallet Balance - Only show when logged in AND active -->
+
+        <!-- Wallet Balance -->
         <c:if test="${not empty sessionScope.user}">
             <c:choose>
                 <c:when test="${sessionScope.user.status == 'Active'}">
@@ -1710,12 +1490,12 @@
                 </c:otherwise>
             </c:choose>
         </c:if>
+
         <!-- Map container -->
         <div id="map"></div>
 
-        <!-- Info panel: image on top + details below -->
+        <!-- Info panel -->
         <div id="infoPanel" class="info-panel" aria-hidden="true">
-            <!--            <img id="stationImage" class="info-image" src="https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg" alt="Station image" />-->
             <div class="info-header">
                 <div style="font-weight:800;">Station Info</div>
                 <button id="closeInfo" class="dropdown-close">×</button>
@@ -1725,25 +1505,20 @@
             </div>
         </div>
 
-        <!-- Locate -->
-        <button id="locateBtn" class="locate-btn">⊙</button>
-
         <!-- Booking Confirmation Modal -->
         <div id="bookingModal" class="booking-modal">
             <div class="booking-modal-content">
-                <h3> Confirm Booking</h3>
-                <div id="bookingDetails">
-                    <!-- Booking details will be populated here -->
-                </div>
-                <div class="booking-fee">
-                    Booking Fee: 5.000 VND
-                </div>
+                <h3>✅ Confirm Booking</h3>
+                <div id="bookingDetails"></div>
+                <div class="booking-fee">Booking Fee: 5.000 VND</div>
                 <div class="booking-modal-buttons">
                     <button class="confirm-booking-btn" onclick="confirmBooking()">Confirm Booking</button>
                     <button class="cancel-modal-btn" onclick="closeBookingModal()">Cancel</button>
                 </div>
             </div>
         </div>
+
+        <!-- Confirm Cancel Modal -->
         <div id="confirmCancelModal" class="confirm-modal">
             <div class="confirm-modal-content">
                 <div class="confirm-modal-header">
@@ -1760,16 +1535,13 @@
                     </div>
                 </div>
                 <div class="confirm-modal-buttons">
-                    <button class="confirm-modal-btn confirm-btn-back" onclick="closeConfirmCancelModal()">
-                        Keep Booking
-                    </button>
-                    <button class="confirm-modal-btn confirm-btn-cancel" onclick="confirmCancellation()">
-                        Yes, Cancel Booking
-                    </button>
+                    <button class="confirm-modal-btn confirm-btn-back" onclick="closeConfirmCancelModal()">Keep Booking</button>
+                    <button class="confirm-modal-btn confirm-btn-cancel" onclick="confirmCancellation()">Yes, Cancel Booking</button>
                 </div>
             </div>
         </div>
-        <!-- ✅ Wallet Topup Modal (NEW) -->
+
+        <!-- Wallet Topup Modal -->
         <div id="topupModal" class="booking-modal">
             <div class="booking-modal-content" style="max-width: 500px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
@@ -1779,9 +1551,7 @@
 
                 <form action="${pageContext.request.contextPath}/vnpay-payment" method="POST" id="topupForm">
                     <div style="margin-bottom: 24px;">
-                        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
-                            Current Balance
-                        </label>
+                        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">Current Balance</label>
                         <div style="padding: 12px 16px; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 700; color: #10b981;">
                             <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
                         </div>
@@ -1799,15 +1569,11 @@
                                placeholder="Enter amount (minimum 10.000 VND)"
                                required
                                style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
-                        <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">
-                            Minimum amount: 10,000 VND
-                        </small>
+                        <small style="display: block; margin-top: 4px; color: #6b7280; font-size: 12px;">Minimum amount: 10,000 VND</small>
                     </div>
 
                     <div style="margin-bottom: 24px;">
-                        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">
-                            Quick Select
-                        </label>
+                        <label style="display: block; font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px;">Quick Select</label>
                         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
                             <button type="button" class="book-btn" onclick="setAmount(50000)" style="background: #f3f4f6; color: #374151;">50.000 VND</button>
                             <button type="button" class="book-btn" onclick="setAmount(100000)" style="background: #f3f4f6; color: #374151;">100.000 VND</button>
@@ -1836,6 +1602,7 @@
             </div>
         </div>
 
+        <!-- Pending Status Modal -->
         <div id="pendingStatusModal" class="modal pending-status-modal">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1861,18 +1628,18 @@
                 </div>
             </div>
         </div>
+
         <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
         <script>
                         let map, markers = [], userMarker = null;
-                        let currentBookingData = null; // Store current booking data for confirmation
-                        let userBookingLimit = {remaining: 2, limit: 2, used: 0}; // ✅ Track booking limit
-                        // ✅ Function to clear coordinates from URL
+                        let currentBookingData = null;
+                        let userBookingLimit = {remaining: 2, limit: 2, used: 0};
+                        
                         function clearCoordinatesFromURL() {
                             const newUrl = window.location.origin + window.location.pathname;
                             window.history.replaceState(null, '', newUrl);
                         }
 
-                        // ✅ Function to remove temp markers
                         function removeTempMarkers() {
                             map.eachLayer(function (layer) {
                                 if (layer instanceof L.CircleMarker && layer.options.fillColor === '#fd7e14') {
@@ -1880,48 +1647,29 @@
                                 }
                             });
                         }
+                        
                         let currentCancelData = {
                             bookingId: null,
                             connectorId: null,
                             bookingFee: 0
                         };
+                        
                         function initMap() {
-                            // disable default zoomControl and add at bottomright so we can style/move it
                             map = L.map('map', {zoomControl: false}).setView([10.8231, 106.6297], 11);
                             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap contributors'}).addTo(map);
                             L.control.zoom({position: 'bottomright'}).addTo(map);
                             loadStations();
-                            loadUserBookingLimit(); // ✅ Load booking limit on init
-                            // clicking on map closes info panel
+                            loadUserBookingLimit();
+                            
                             map.on('click', function (e) {
                                 const clickedMarker = e.originalEvent.target.closest('.leaflet-marker-icon');
-
                                 if (!clickedMarker) {
-                                    // Click on empty map area
                                     hideInfoPanel();
-
                                     const lat = e.latlng.lat.toFixed(6);
                                     const lng = e.latlng.lng.toFixed(6);
-
-                                    // Update URL with replaceState instead of pushState
-                                    const newUrl = window.location.origin + window.location.pathname +
-                                            '?lat=' + lat + '&lng=' + lng;
+                                    const newUrl = window.location.origin + window.location.pathname + '?lat=' + lat + '&lng=' + lng;
                                     window.history.replaceState({lat: lat, lng: lng}, '', newUrl);
-
-                                    // Remove old temp markers
                                     removeTempMarkers();
-
-                                    //                                    // Add new temp marker
-                                    //                                    const tempMarker = L.circleMarker([lat, lng], {
-                                    //                                        radius: 8,
-                                    //                                        fillColor: '#fd7e14',
-                                    //                                        color: '#fff',
-                                    //                                        weight: 2,
-                                    //                                        fillOpacity: 0.8
-                                    //                                    }).addTo(map);
-                                    //
-                                    //                                    tempMarker.bindPopup('📍 Selected Location<br>Lat: ' + lat + '<br>Lng: ' + lng).openPopup();
-
                                     console.log('[MAP CLICK] Coordinates:', lat, lng);
                                 }
                             });
@@ -1934,11 +1682,10 @@
                                     .then(r => {
                                         if (!r.ok)
                                             throw new Error('Network response was not ok');
-                                        return r.text(); // ✅ Get text first to inspect
+                                        return r.text();
                                     })
                                     .then(text => {
                                         console.log('[DEBUG] Raw JSON response (first 500 chars):', text.substring(0, 500));
-                                        // ✅ Check if bookingFee exists in response
                                         if (text.includes('"bookingFee"')) {
                                             console.log('[SUCCESS] ✅ bookingFee field found in JSON response');
                                         } else {
@@ -1947,7 +1694,6 @@
 
                                         const data = JSON.parse(text);
                                         console.log('[DEBUG] Parsed stations count:', data.length);
-                                        // ✅ Ensure bookingFee is present in each station
                                         data.forEach((s, i) => {
                                             if (s.bookingFee === undefined || s.bookingFee === null) {
                                                 console.warn(`[WARN] Station ${i} (${s.name}) missing bookingFee, setting default 0`);
@@ -1973,9 +1719,7 @@
                             markers = [];
                         }
 
-                        // ========== FIX addMarker() - Preserve bookingFee in stationData ==========
                         function addMarker(station, index) {
-                            // ✅ Ensure bookingFee is included in stationData
                             const stationData = {
                                 stationId: station.stationId || station.StationId || '',
                                 name: station.name || station.Name || ('Station ' + (index + 1)),
@@ -1987,7 +1731,7 @@
                                 connectorSummary: station.connectorSummary || '0/0',
                                 connectors: station.connectors || [],
                                 image: station.imageUrl || station.image || '',
-                                bookingFee: parseFloat(station.bookingFee) || 0 // ✅ ENSURE bookingFee is included
+                                bookingFee: parseFloat(station.bookingFee) || 0
                             };
                             let marker;
                             try {
@@ -2004,33 +1748,20 @@
                             markers.push(marker);
                         }
 
-                        /**
-                         * ✅ Show station info with data attributes for easy updates
-                         */
                         function showStationInfo(station) {
-                            // set image (if available) - otherwise keep placeholder
-                            //                            const img = document.getElementById('stationImage');
-                            //                            if (station.image)
-                            //                                img.src = station.image;
-                            //                            else
-                            //                                img.src = 'https://parse2.chargehub.com/parse/files/wN79nzHSfAnEsjgSooUeYpN3zEVAplLnq7I0yjmz/91028ea586a1004a3e901f54fb1f1724_Image.jpg';
-
                             const summaryParts = (station.connectorSummary || '0/0').split('/');
                             const chargingCount = summaryParts[0] || '0';
                             const totalCount = summaryParts[1] || '0';
-                            // ✅ CHECK: Nếu station status là "Inactive" hoặc "Maintenance", ẩn connectors
                             const isStationInactive = station.status === 'Inactive' || station.status === 'Maintenance';
 
                             let connectorsHtml = '';
                             if (isStationInactive) {
-                                // ✅ Hiển thị thông báo thay vì danh sách connectors
                                 connectorsHtml = '<div style="background:#fee2e2;padding:16px;border-radius:8px;text-align:center;border-left:4px solid #dc3545;">' +
                                         '<div style="font-size:18px;margin-bottom:8px;">⚠️</div>' +
                                         '<div style="font-size:14px;color:#991b1b;font-weight:600;">Station Unavailable</div>' +
                                         '<div style="font-size:13px;color:#7f1d1d;margin-top:4px;">This station is currently ' + station.status.toLowerCase() + '.</div>' +
                                         '</div>';
                             } else if (station.connectors && station.connectors.length > 0) {
-                                // ✅ LẤY BOOKING FEE - DÙNG BRACKET NOTATION
                                 let stationBookingFee = station["bookingFee"] || station.bookingFee || 0;
                                 stationBookingFee = parseFloat(stationBookingFee);
                                 console.log('[DEBUG] Extracted bookingFee:', stationBookingFee);
@@ -2041,18 +1772,16 @@
                                     let timeInfo = '';
                                     const now = new Date();
                                     if (conn.status === 'Charging' && conn.startTime) {
-                                        // Charging: Hiển thị thời gian đã sạc
                                         const startTime = new Date(conn.startTime);
                                         const chargingMinutes = Math.floor((now - startTime) / (1000 * 60));
                                         const hours = Math.floor(chargingMinutes / 60);
                                         const minutes = chargingMinutes % 60;
                                         if (hours > 0) {
-                                            timeInfo = '<div style="color:#dc3545;font-size:12px;margin-top:4px;"> Charging for: ' + hours + 'h ' + minutes + 'm</div>';
+                                            timeInfo = '<div style="color:#dc3545;font-size:12px;margin-top:4px;">⚡ Charging for: ' + hours + 'h ' + minutes + 'm</div>';
                                         } else {
-                                            timeInfo = '<div style="color:#dc3545;font-size:12px;margin-top:4px;"> Charging for: ' + minutes + ' minutes</div>';
+                                            timeInfo = '<div style="color:#dc3545;font-size:12px;margin-top:4px;">⚡ Charging for: ' + minutes + ' minutes</div>';
                                         }
                                     } else if (conn.status === 'Booking' && conn.bookingStartTime && conn.bookingEndTime) {
-                                        // Booking: Hiển thị thời gian booking
                                         const startTime = new Date(conn.bookingStartTime);
                                         const endTime = new Date(conn.bookingEndTime);
                                         const formatTime = (date) => {
@@ -2062,27 +1791,22 @@
                                                 hour12: false
                                             });
                                         };
-                                        // Tính thời gian còn lại
                                         const remainingMinutes = Math.floor((endTime - now) / (1000 * 60));
-                                        timeInfo = '<div style="color:#fd7e14;font-size:12px;margin-top:4px;"> Reserved: ' + formatTime(startTime) + ' - ' + formatTime(endTime);
+                                        timeInfo = '<div style="color:#fd7e14;font-size:12px;margin-top:4px;">📅 Reserved: ' + formatTime(startTime) + ' - ' + formatTime(endTime);
                                         if (remainingMinutes > 0) {
                                             timeInfo += ' (' + remainingMinutes + ' min left)';
                                         } else {
                                             timeInfo += ' (Expired)';
                                         }
-
                                         timeInfo += '</div>';
                                     }
 
-                                    // Determine button based on connector status and user session
                                     let actionButton = '';
                                     const isAvailable = conn.status === 'Available';
                                     const isBooked = conn.status === 'Booking';
                                     const isUserActive = '${sessionScope.user.status}' === 'Active';
                                     if (isAvailable) {
                                         if (isUserActive) {
-
-                                            // ✅ ESCAPE STRING PROPERLY
                                             const stationNameEscaped = (station.name || '').replace(/'/g, "\\'");
                                             const poleNameEscaped = (conn.poleName || 'N/A').replace(/'/g, "\\'");
                                             const connectorTypeEscaped = (conn.chargingType || 'Unknown').replace(/'/g, "\\'");
@@ -2093,7 +1817,7 @@
                                                     connectorTypeEscaped + '\', ' +
                                                     (conn.maxPowerKW || 0) + ', ' +
                                                     (conn.basePricePerKWH || 0) + ', ' +
-                                                    stationBookingFee + // ✅ TRUYỀN NUMBER TRỰC TIẾP
+                                                    stationBookingFee +
                                                     ')">Book Now</button>';
                                         } else {
                                             actionButton = '<button class="book-btn disabled" onclick="showStatusError()" style="cursor: not-allowed; opacity: 0.6;">Book Now</button>';
@@ -2110,7 +1834,7 @@
                                             '<span class="status-badge" style="font-size:12px;padding:4px 8px;border-radius:9px;background:' + getStatusColor(conn.status) + ';color:#fff;">' +
                                             (conn.status || 'Available') + '</span></div>' +
                                             '<div style="color:#666;margin-top:6px;">' + (conn.typeDescription || 'No description') + '</div>' +
-                                            '<div style="color:#666;margin-top:6px;">Price: ' + (conn.basePricePerKWH ? conn.basePricePerKWH.toLocaleString('vi-VN') : 'N/A') + ' VND/kWh</div>' + // ✅ Định dạng giá
+                                            '<div style="color:#666;margin-top:6px;">Price: ' + (conn.basePricePerKWH ? conn.basePricePerKWH.toLocaleString('vi-VN') : 'N/A') + ' VND/kWh</div>' +
                                             (conn.position ? '<div style="color:#888;font-size:12px;margin-top:4px;">Position: ' + conn.position + '</div>' : '') +
                                             timeInfo +
                                             '<div style="margin-top:8px;">' + actionButton + '</div>' +
@@ -2118,7 +1842,7 @@
                                 });
                                 connectorsHtml += '<div style="background:#e8f5e9;padding:12px;border-radius:8px;margin-top:12px;border-left:4px solid #2e7d32;">' +
                                         '<div style="font-size:13px;color:#1b5e20;font-weight:600;display:flex;align-items:center;gap:8px;">' +
-                                        '<span style="font-size:18px;"></span>' +
+                                        '<span style="font-size:18px;">💳</span>' +
                                         '<span>Booking Fee: ' + stationBookingFee.toLocaleString('vi-VN') + ' VND</span>' +
                                         '</div>' +
                                         '<div style="font-size:11px;color:#2e7d32;margin-top:4px;margin-left:26px;">Valid for 30 minutes • Refundable if used</div>' +
@@ -2126,9 +1850,7 @@
                             } else {
                                 connectorsHtml = '<div style="color:#999;padding:18px;text-align:center;">No connector info</div>';
                             }
-                            const statusColor = station.status === 'Active' ? '#198754' :
-                                    station.status === 'Inactive' ? '#dc3545' :
-                                    station.status === 'Maintenance' ? '#ffc107' : '#6c757d';
+                            
                             const html = '<div style="font-size:18px;font-weight:800;margin-bottom:8px;">⚡ ' + (station.name || '') + '</div>' +
                                     '<div class="info-item"><div class="info-label">Address</div><div class="info-value">' + (station.address || '') + '</div></div>' +
                                     '<div class="info-item" style="margin-top:10px;"><div class="info-label">Service Hours</div><div class="info-value">' + (station.serviceHours || '') + '</div></div>' +
@@ -2166,25 +1888,20 @@
                             }
                         }
 
-                        // helper because CSS variable not directly usable in JS easily
                         function varColor(name) {
                             return getComputedStyle(document.documentElement).getPropertyValue(name) || '#198754';
                         }
 
-                        // dropdown position logic: place panel right under search bar and align left with menu button + small offset
                         function positionDropdown() {
                             const bar = document.getElementById('topSearchBar');
                             const panel = document.getElementById('dropdownPanel');
                             if (!bar || !panel)
                                 return;
                             const rect = bar.getBoundingClientRect();
-                            // we want dropdown to sit under search, aligned to the left edge of menuBtn + small offset
-                            const desiredLeft = rect.left - 60; // shift so panel sits roughly under menu button area on left
+                            const desiredLeft = rect.left;
                             const left = Math.max(10, desiredLeft);
                             panel.style.left = left + 'px';
-                            // set top to just below the search bar
                             panel.style.top = (rect.bottom + 8) + 'px';
-                            // set width to var panel width but ensure not off-screen
                             const vw = window.innerWidth;
                             const computedWidth = Math.min(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--panel-width')) || 360, vw - left - 20);
                             panel.style.width = computedWidth + 'px';
@@ -2199,12 +1916,10 @@
                                 positionDropdown();
                                 panel.classList.add('show');
                                 panel.setAttribute('aria-hidden', 'false');
-                                btn.textContent = '✕';
                                 btn.setAttribute('aria-expanded', 'true');
                             } else {
                                 panel.classList.remove('show');
                                 panel.setAttribute('aria-hidden', 'true');
-                                btn.textContent = '☰';
                                 btn.setAttribute('aria-expanded', 'false');
                             }
                         }
@@ -2243,30 +1958,28 @@
                                 hideInfoPanel();
                             });
                             document.getElementById('locateBtn').addEventListener('click', locateUser);
-                            // Back Button Event Listener - ADD THIS
-                            document.getElementById('backBtn').addEventListener('click', function () {
-                                goBack();
-                            });
-                            // close dropdown on escape
+                            const burgerBtn = document.getElementById('mobileBurgerBtn');
+                            const leftSidebar = document.querySelector('.left-sidebar');
+
+                            if (burgerBtn && leftSidebar) {
+                                burgerBtn.addEventListener('click', function() {
+                                leftSidebar.classList.toggle('show');
+                                });
+                            }
                             document.addEventListener('keydown', function (e) {
                                 if (e.key === 'Escape')
                                     toggleDropdown(false);
                             });
-                            // initial locate (non-blocking)
                             try {
                                 locateUser();
                             } catch (e) {
                             }
                         });
-                        /**
-                         * ✅ CLEANUP: Clear VNPay flag on page load (if exists)
-                         */
+                        
                         (function () {
                             const fromVNPay = '${sessionScope.fromVNPay}' === 'true';
-
                             if (fromVNPay) {
                                 console.log('[DEBUG] Clearing VNPay flag from previous session');
-
                                 fetch('BookingController', {
                                     method: 'POST',
                                     headers: {
@@ -2319,7 +2032,6 @@
                             loadStations();
                         }
 
-                        // Booking functions
                         function getStatusColor(status) {
                             switch (status) {
                                 case 'Available':
@@ -2337,7 +2049,6 @@
                             }
                         }
 
-
                         function showBookingConfirmation(connectorId, stationName, poleName, connectorType, maxPowerKW, pricePerKWH, bookingFee) {
                             if (userBookingLimit.remaining <= 0) {
                                 showToast('Booking Limit Reached',
@@ -2348,7 +2059,6 @@
 
                             const now = new Date();
                             const endTime = new Date(now.getTime() + 30 * 60000);
-                            // ✅ PARSE BOOKING FEE
                             const parsedBookingFee = parseFloat(bookingFee) || 0;
                             console.log('[DEBUG] showBookingConfirmation - bookingFee:', parsedBookingFee);
                             currentBookingData = {
@@ -2370,12 +2080,11 @@
                                     '<div class="booking-detail"><span class="booking-detail-label">Valid Time:</span><span class="booking-detail-value">' + formatTime(now) + ' - ' + formatTime(endTime) + ' (30 mins)</span></div>' +
                                     '<div style="background:#fff3cd;padding:12px;border-radius:8px;margin-top:12px;font-size:13px;color:#856404;">' +
                                     '<strong>⚠️ Important Notes:</strong><br>' +
-                                    ' You can only have ONE active booking at a time<br>' +
-                                    ' Arrive within 30 minutes to get your booking limit refunded<br>' +
-                                    ' Cancel or miss the time window = NO refund' +
+                                    '• You can only have ONE active booking at a time<br>' +
+                                    '• Arrive within 30 minutes to get your booking limit refunded<br>' +
+                                    '• Cancel or miss the time window = NO refund' +
                                     '</div>';
                             document.getElementById('bookingDetails').innerHTML = detailsHtml;
-                            // ✅ CẬP NHẬT BOOKING FEE ĐỘNG
                             const bookingFeeElement = document.querySelector('.booking-fee');
                             bookingFeeElement.textContent = 'Booking Fee: ' + parsedBookingFee.toLocaleString('vi-VN') + ' VND';
                             console.log('[DEBUG] Modal booking fee updated to:', parsedBookingFee);
@@ -2391,7 +2100,6 @@
                             if (!currentBookingData)
                                 return;
                             const connectorId = currentBookingData.connectorId;
-                            // ✅ LẤY BOOKING FEE TỪ currentBookingData
                             const bookingFee = currentBookingData.bookingFee || 0;
                             fetch('BookingController', {
                                 method: 'POST',
@@ -2403,19 +2111,15 @@
                                     .then(response => response.json())
                                     .then(data => {
                                         if (data.success) {
-                                            // ✅ SỬA: Dùng bookingFee động thay vì hard-coded
                                             showToast('Booking Confirmed',
                                                     'Your booking has been successfully created.<br><br>' +
-                                                    ' Booking fee: ' + bookingFee.toLocaleString('vi-VN') + ' VND deducted<br>' +
-                                                    ' Valid for: 30 minutes<br>' +
-                                                    ' Arrive on time and charge to get your limit refunded!',
+                                                    '• Booking fee: ' + bookingFee.toLocaleString('vi-VN') + ' VND deducted<br>' +
+                                                    '• Valid for: 30 minutes<br>' +
+                                                    '• Arrive on time and charge to get your limit refunded!',
                                                     'success');
                                             closeBookingModal();
-                                            // Update booking limit immediately
                                             loadUserBookingLimit();
-                                            // Update UI for the specific connector immediately
                                             updateConnectorUIAfterBooking(connectorId);
-                                            // Refresh all markers to get latest data from server
                                             loadStations();
                                         } else {
                                             showToast('Booking Failed', data.message, 'error');
@@ -2427,42 +2131,10 @@
                                     });
                         }
 
-                        //                        /**
-                        //                         * ✅ Check and cancel booking with connector ID passed
-                        //                         */
-                        //                        function checkAndCancelBooking(connectorId) {
-                        //                            fetch('BookingController?action=checkUserBooking&connectorId=' + encodeURIComponent(connectorId))
-                        //                                    .then(response => response.json())
-                        //                                    .then(booking => {
-                        //                                        if (booking && booking.bookingId) {
-                        //                                            // ✅ SỬA: Lấy bookingFee từ booking response
-                        //                                            const bookingFee = booking.bookingFee || 0;
-                        //                                            const confirmCancel = confirm(
-                        //                                                    'You have an active booking for this connector.\n\n' +
-                        //                                                    'Do you want to cancel it?\n\n' +
-                        //                                                    ' Your booking fee (' + bookingFee.toLocaleString('vi-VN') + ' VND) will NOT be refunded.'
-                        //                                                    );
-                        //                                            if (confirmCancel) {
-                        //                                                cancelBooking(booking.bookingId, connectorId);
-                        //                                            }
-                        //                                        } else {
-                        //                                            showToast('[ERROR]', 'This connector is booked by another user.', 'error');
-                        //                                        }
-                        //                                    })
-                        //                                    .catch(error => {
-                        //                                        console.error('Error:', error);
-                        //                                        showToast('[ERROR]', 'An error occurred while checking your booking.', 'error');
-                        //                                    });
-                        //                        }
-
-                        /**
-                         * ✅ Check and show cancel confirmation modal
-                         */
                         function checkAndCancelBooking(connectorId) {
                             console.log('[DEBUG] ===== CHECK AND CANCEL BOOKING =====');
                             console.log('[DEBUG] connectorId:', connectorId);
 
-                            // ✅ RESET currentCancelData TRƯỚC KHI FETCH
                             currentCancelData = {
                                 bookingId: null,
                                 connectorId: null,
@@ -2475,7 +2147,6 @@
                                         console.log('[DEBUG] API response:', booking);
 
                                         if (booking && booking.bookingId) {
-                                            // ✅ Parse và validate bookingId
                                             const bookingId = String(booking.bookingId).trim();
                                             const bookingFee = parseFloat(booking.bookingFee) || 0;
 
@@ -2483,7 +2154,6 @@
                                             console.log('[DEBUG] bookingId length:', bookingId.length);
                                             console.log('[DEBUG] bookingFee:', bookingFee);
 
-                                            // ✅ Validate UUID format
                                             const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
                                             if (!uuidRegex.test(bookingId)) {
                                                 console.error('[ERROR] Invalid bookingId format:', bookingId);
@@ -2491,7 +2161,6 @@
                                                 return;
                                             }
 
-                                            // ✅ Update currentCancelData với giá trị MỚI
                                             currentCancelData = {
                                                 bookingId: bookingId,
                                                 connectorId: connectorId,
@@ -2500,14 +2169,12 @@
 
                                             console.log('[DEBUG] currentCancelData updated:', currentCancelData);
 
-                                            // ✅ Update modal with booking fee
                                             const feeElement = document.getElementById('modalCancelBookingFee');
                                             if (feeElement) {
                                                 feeElement.textContent = bookingFee.toLocaleString('vi-VN') + ' VND';
                                                 console.log('[DEBUG] Modal fee element updated');
                                             }
 
-                                            // ✅ Show confirmation modal
                                             document.getElementById('confirmCancelModal').classList.add('show');
                                             console.log('[DEBUG] Modal shown');
                                         } else {
@@ -2521,28 +2188,17 @@
                                     });
                         }
 
-                        /**
-                         * ✅ Close cancel confirmation modal
-                         */
                         function closeConfirmCancelModal() {
                             console.log('[DEBUG] Closing cancel modal');
-
-                            // Close modal
                             document.getElementById('confirmCancelModal').classList.remove('show');
-
-                            // ✅ RESET currentCancelData
                             currentCancelData = {
                                 bookingId: null,
                                 connectorId: null,
                                 bookingFee: 0
                             };
-
                             console.log('[DEBUG] currentCancelData reset:', currentCancelData);
                         }
 
-                        /**
-                         * ✅ Confirm cancellation from modal
-                         */
                         function confirmCancellation() {
                             console.log('[DEBUG] ===== CONFIRM CANCELLATION =====');
                             console.log('[DEBUG] currentCancelData:', currentCancelData);
@@ -2561,33 +2217,25 @@
                             console.log('[DEBUG] connectorId:', connectorId);
                             console.log('[DEBUG] bookingFee:', bookingFee);
 
-                            // Close modal first
                             closeConfirmCancelModal();
-
-                            // Call existing cancelBooking function
                             cancelBooking(bookingId, connectorId);
                         }
-                        /**
-                         * ✅ Cancel booking and update UI immediately
-                         */
+                        
                         function cancelBooking(bookingId, connectorId) {
                             console.log('[DEBUG] ===== CANCEL BOOKING =====');
                             console.log('[DEBUG] bookingId parameter:', bookingId);
                             console.log('[DEBUG] connectorId parameter:', connectorId);
 
-                            // ✅ VALIDATE parameters
                             if (!bookingId || !connectorId) {
                                 console.error('[ERROR] Missing bookingId or connectorId');
                                 showToast('Error', 'Invalid booking data.', 'error');
                                 return;
                             }
 
-                            // ✅ Trim bookingId
                             const trimmedBookingId = String(bookingId).trim();
                             console.log('[DEBUG] Trimmed bookingId:', trimmedBookingId);
                             console.log('[DEBUG] bookingId length:', trimmedBookingId.length);
 
-                            // ✅ Build request body
                             const requestBody = 'action=cancel&bookingId=' + encodeURIComponent(trimmedBookingId);
                             console.log('[DEBUG] Request body:', requestBody);
 
@@ -2612,13 +2260,8 @@
                                                     'success'
                                                     );
 
-                                            // Update booking limit immediately
                                             loadUserBookingLimit();
-
-                                            // Update UI for the specific connector immediately
                                             updateConnectorUIAfterCancellation(connectorId);
-
-                                            // Refresh all markers to get latest data from server
                                             loadStations();
                                         } else {
                                             console.error('[ERROR] Cancellation failed:', data.message);
@@ -2631,12 +2274,7 @@
                                     });
                         }
 
-
-                        /**
-                         * ✅ Update connector UI immediately after cancellation
-                         */
                         function updateConnectorUIAfterCancellation(connectorId) {
-                            // ✅ VALIDATE connectorId
                             if (!connectorId) {
                                 console.error('[ERROR] connectorId is null or undefined in updateConnectorUIAfterCancellation');
                                 return;
@@ -2644,20 +2282,17 @@
 
                             console.log('[DEBUG] Updating UI after cancellation for connector:', connectorId);
 
-                            // Tìm tất cả các connector box
                             const connectorElements = document.querySelectorAll('[data-connector-id]');
 
                             connectorElements.forEach(element => {
                                 if (element.getAttribute('data-connector-id') === connectorId) {
-                                    // ✅ Update status badge thành "Available"
                                     const statusBadge = element.querySelector('.status-badge');
                                     if (statusBadge) {
                                         statusBadge.textContent = 'Available';
-                                        statusBadge.style.background = '#198754'; // Màu xanh lá cho trạng thái "Available"
+                                        statusBadge.style.background = '#198754';
                                         console.log('[DEBUG] Status badge updated to Available');
                                     }
 
-                                    // ✅ Lấy dữ liệu từ element để tạo nút "Book Now"
                                     const stationName = element.getAttribute('data-station-name') || 'Station';
                                     const poleName = element.getAttribute('data-pole-name') || 'N/A';
                                     const connectorType = element.getAttribute('data-connector-type') || 'Unknown';
@@ -2665,7 +2300,6 @@
                                     const pricePerKWH = element.getAttribute('data-price-per-kwh') || 0;
                                     const bookingFee = element.getAttribute('data-booking-fee') || 0;
 
-                                    // ✅ Thay nút "Cancel Booking" thành "Book Now"
                                     const cancelButton = element.querySelector('.cancel-btn');
                                     if (cancelButton) {
                                         cancelButton.outerHTML = '<button class="book-btn" onclick="showBookingConfirmation(\'' +
@@ -2679,7 +2313,6 @@
                                                 ')">Book Now</button>';
                                     }
 
-                                    // ✅ Xóa class "booking-active" nếu có
                                     if (element.classList.contains('booking-active')) {
                                         element.classList.remove('booking-active');
                                         console.log('[DEBUG] Removed booking-active class');
@@ -2690,25 +2323,20 @@
                             console.log('[DEBUG] Connector UI update completed for:', connectorId);
                         }
 
-
                         function updateConnectorUIAfterBooking(connectorId) {
-                            // ✅ VALIDATE connectorId
                             if (!connectorId) {
                                 console.error('[ERROR] connectorId is null or undefined in updateConnectorUIAfterBooking');
                                 return;
                             }
-                            // Find the connector in the info panel
                             const connectorElements = document.querySelectorAll('[data-connector-id]');
                             connectorElements.forEach(element => {
                                 if (element.getAttribute('data-connector-id') === connectorId) {
-                                    // Update status badge
                                     const statusBadge = element.querySelector('.status-badge');
                                     if (statusBadge) {
                                         statusBadge.textContent = 'Booking';
-                                        statusBadge.style.background = '#fd7e14'; // Orange for booking
+                                        statusBadge.style.background = '#fd7e14';
                                     }
 
-                                    // Replace "Book Now" button with "Cancel Booking" button
                                     const bookButton = element.querySelector('.book-btn');
                                     if (bookButton) {
                                         bookButton.outerHTML = '<button class="cancel-btn" onclick="checkAndCancelBooking(\'' + connectorId + '\')">Cancel Booking</button>';
@@ -2717,6 +2345,7 @@
                             });
                             console.log('[DEBUG] Connector UI updated for:', connectorId);
                         }
+                        
                         function checkBookingOwnership(connectorId) {
                             fetch('BookingController?action=checkUserBooking&connectorId=' + encodeURIComponent(connectorId))
                                     .then(response => response.json())
@@ -2724,7 +2353,6 @@
                                         const cancelBtn = document.getElementById('btn-' + connectorId);
                                         const bookedBtn = cancelBtn ? cancelBtn.nextElementSibling : null;
                                         if (booking && booking.bookingId) {
-                                            // User owns this booking - show cancel button
                                             if (cancelBtn) {
                                                 cancelBtn.style.display = 'inline-block';
                                                 cancelBtn.textContent = 'Cancel Booking';
@@ -2733,7 +2361,6 @@
                                                 bookedBtn.style.display = 'none';
                                             }
                                         } else {
-                                            // User doesn't own this booking - show disabled booked button
                                             if (cancelBtn) {
                                                 cancelBtn.style.display = 'none';
                                             }
@@ -2745,7 +2372,6 @@
                                     })
                                     .catch(error => {
                                         console.error('Error checking booking ownership:', error);
-                                        // On error, hide cancel button and show disabled booked button
                                         const cancelBtn = document.getElementById('btn-' + connectorId);
                                         const bookedBtn = cancelBtn ? cancelBtn.nextElementSibling : null;
                                         if (cancelBtn)
@@ -2762,9 +2388,7 @@
                                 hour12: false
                             });
                         }
-                        /**
-                         * ✅ Load user's remaining bookings
-                         */
+                        
                         function loadUserBookingLimit() {
                             fetch('BookingController?action=getRemainingBookings')
                                     .then(response => response.json())
@@ -2785,25 +2409,22 @@
                                         console.error('Error loading booking limit:', error);
                                     });
                         }
+                        
                         function goToBookingHistory() {
                             console.log('[DEBUG] Navigating to booking history...');
                             window.location.href = '${pageContext.request.contextPath}/ViewBookingHistoryController';
                         }
+                        
                         function goToHome() {
                             console.log('[DEBUG] Going to home page');
                             window.location.href = '${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp';
                         }
-
 
                         function goToProfile() {
                             console.log('[DEBUG] Going to profile page');
                             window.location.href = '${pageContext.request.contextPath}/ViewChargingController';
                         }
 
-
-                        /**
-                         * ✅ Update booking limit display
-                         */
                         function updateBookingLimitDisplay() {
                             const indicator = document.getElementById('bookingLimitIndicator');
                             const badge = document.getElementById('bookingLimitBadge');
@@ -2816,10 +2437,8 @@
 
                             badge.textContent = remaining + '/' + limit;
 
-                            // Update title with more info
                             indicator.title = `You have ${remaining} booking(s) remaining today. Used: ${used}/${limit}. Click to view history.`;
 
-                            // Change color based on remaining bookings
                             indicator.classList.remove('low', 'zero');
                             if (remaining === 0) {
                                 indicator.classList.add('zero');
@@ -2842,15 +2461,14 @@
 
                         function openPendingStatusModal() {
                             const modal = document.getElementById('pendingStatusModal');
-                            modal.classList.add('show'); // ✅ Thêm class 'show' thay vì dùng style.display
+                            modal.classList.add('show');
                         }
 
                         function closePendingStatusModal() {
                             const modal = document.getElementById('pendingStatusModal');
-                            modal.classList.remove('show'); // ✅ Xóa class 'show'
+                            modal.classList.remove('show');
                         }
 
-                        // Đóng modal khi nhấn ra ngoài nội dung modal
                         window.onclick = function (event) {
                             const modal = document.getElementById('pendingStatusModal');
                             if (event.target === modal) {
@@ -2883,7 +2501,6 @@
                                     '</button>' +
                                     '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
                             container.appendChild(toast);
-                            // Auto hide after 5 seconds
                             setTimeout(function () {
                                 hideToast(toastId);
                             }, 8000);
@@ -2899,27 +2516,20 @@
                             }
                         }
 
-                        // ========== ✨ BOOKING HIGHLIGHT OBSERVER - SEPARATE VISUAL ENHANCEMENT ========== 
-                        // This does NOT modify any existing logic - only adds visual CSS classes
                         function initBookingHighlight() {
-                            // Function to check and highlight booking connectors
                             function updateBookingHighlights() {
-                                // Get all connector boxes
                                 const connectorBoxes = document.querySelectorAll('.connector-box');
 
                                 connectorBoxes.forEach(function (box) {
-                                    // Find status badge inside this box
                                     const statusBadge = box.querySelector('.status-badge');
 
                                     if (statusBadge) {
                                         const bgColor = statusBadge.style.background || statusBadge.style.backgroundColor || '';
 
-                                        // Check if background is orange (#fd7e14 or rgb(253, 126, 20))
                                         const isBooking = bgColor.includes('#fd7e14') ||
                                                 bgColor.includes('rgb(253, 126, 20)') ||
                                                 bgColor.includes('253, 126, 20');
 
-                                        // Add or remove highlight class
                                         if (isBooking) {
                                             if (!box.classList.contains('booking-active')) {
                                                 box.classList.add('booking-active');
@@ -2935,15 +2545,12 @@
                                 });
                             }
 
-                            // Run immediately
                             updateBookingHighlights();
 
-                            // Setup MutationObserver to watch for DOM changes
                             const observer = new MutationObserver(function (mutations) {
                                 updateBookingHighlights();
                             });
 
-                            // Observe the info panel for changes
                             const infoPanel = document.getElementById('infoContent');
                             if (infoPanel) {
                                 observer.observe(infoPanel, {
@@ -2954,24 +2561,16 @@
                                 });
                             }
 
-                            // Also run every 500ms as backup (in case observer misses something)
                             setInterval(updateBookingHighlights, 500);
                             console.log('[HIGHLIGHT] Booking highlight observer initialized');
                         }
 
-                        // Initialize booking highlight when DOM is ready
                         if (document.readyState === 'loading') {
                             document.addEventListener('DOMContentLoaded', initBookingHighlight);
                         } else {
-                            // DOM already loaded
                             initBookingHighlight();
                         }
-                        // ========== END BOOKING HIGHLIGHT OBSERVER ========== 
-                        // ========== ✅ WALLET TOPUP FUNCTIONS ========== 
 
-                        /**
-                         * ✅ Open topup modal và lưu referrer
-                         */
                         function openTopupModal() {
                             const modal = document.getElementById('topupModal');
                             if (!modal)
@@ -2979,12 +2578,10 @@
 
                             modal.style.display = 'flex';
 
-                            // Clear input
                             const amount = document.getElementById('topupAmount');
                             if (amount)
                                 amount.value = '';
 
-                            // ✅ LƯU REFERRER VÀO SESSION VIA AJAX
                             fetch('BookingController', {
                                 method: 'POST',
                                 headers: {
@@ -3003,9 +2600,6 @@
                             console.log('[DEBUG] Topup modal opened from:', window.location.pathname);
                         }
 
-                        /**
-                         * ✅ Close topup modal
-                         */
                         function closeTopupModal() {
                             const modal = document.getElementById('topupModal');
                             if (!modal)
@@ -3015,23 +2609,14 @@
                             console.log('[DEBUG] Topup modal closed');
                         }
 
-                        /**
-                         * ✅ Format currency (add dots)
-                         */
                         function formatCurrency(value) {
                             return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
                         }
 
-                        /**
-                         * ✅ Unformat currency (remove dots)
-                         */
                         function unformatCurrency(value) {
                             return value.replace(/\./g, '');
                         }
 
-                        /**
-                         * ✅ Set quick amount
-                         */
                         function setAmount(amount) {
                             const input = document.getElementById('topupAmount');
                             if (!input)
@@ -3042,9 +2627,6 @@
                             console.log('[DEBUG] Quick amount selected:', amount);
                         }
 
-                        /**
-                         * ✅ Handle input formatting
-                         */
                         document.addEventListener('DOMContentLoaded', function () {
                             const topupInput = document.getElementById('topupAmount');
                             if (topupInput) {
@@ -3064,7 +2646,6 @@
                                 });
                             }
 
-                            // ✅ Validate form before submit
                             const topupForm = document.getElementById('topupForm');
                             if (topupForm) {
                                 topupForm.addEventListener('submit', function (e) {
@@ -3083,30 +2664,23 @@
                                         return false;
                                     }
 
-                                    // Update input value to integer
                                     input.value = amount;
                                     return true;
                                 });
                             }
                         });
 
-                        /**
-                         * ✅ Check for topup success message on page load
-                         */
                         document.addEventListener('DOMContentLoaded', function () {
-                            // Check if there's a topup success message
                             const topupSuccess = '${sessionScope.topupSuccess}';
 
                             if (topupSuccess && topupSuccess !== '' && topupSuccess !== 'null') {
                                 console.log('[DEBUG] Found topup success message:', topupSuccess);
 
-                                // Wait a bit for page to fully render before showing toast
                                 setTimeout(function () {
                                     showToast('Wallet Topup Successful', topupSuccess, 'success');
                                     console.log('[DEBUG] Topup success toast displayed');
                                 }, 300);
 
-                                // ✅ CLEAR MESSAGE FROM SESSION VIA AJAX
                                 fetch('BookingController', {
                                     method: 'POST',
                                     headers: {
@@ -3122,13 +2696,9 @@
                                         });
                             }
 
-                            // ✅ UPDATE WALLET BALANCE DISPLAY
                             loadUserWalletBalance();
                         });
 
-                        /**
-                         * ✅ Load and update wallet balance from server
-                         */
                         function loadUserWalletBalance() {
                             fetch('BookingController?action=getWalletBalance')
                                     .then(response => response.json())
@@ -3145,24 +2715,6 @@
                                         console.error('[ERROR] Failed to load wallet balance:', error);
                                     });
                         }
-
-                        // ✅ Event Listeners
-                        document.addEventListener('DOMContentLoaded', function () {
-                            // Back button
-                            const backBtn = document.getElementById('backBtn');
-                            if (backBtn) {
-                                backBtn.addEventListener('click', goToHome);
-                            }
-
-                            // Profile button
-                            const profileBtn = document.getElementById('profileBtn');
-                            if (profileBtn) {
-                                profileBtn.addEventListener('click', goToProfile);
-                            }
-
-                            console.log('[DEBUG] Navigation buttons initialized');
-                        }
-                        );
         </script>
     </body>
 </html>
