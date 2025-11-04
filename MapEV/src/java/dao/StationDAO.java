@@ -156,39 +156,132 @@ public class StationDAO {
         return stationId;
     }
 
-    public Map<String, Integer> getStationStatistics() throws Exception {
-        Map<String, Integer> stats = new HashMap<>();
+    public Map<String, Object> getStationStatistics(String stationId, String fromDate, String toDate) throws SQLException {
+        Map<String, Object> stats = new HashMap<>();
 
         // Initialize default values
-        stats.put("totalStations", 0);
-        stats.put("activeStations", 0);
-        stats.put("inactiveStations", 0); // Includes Inactive and Maintenance
+        stats.put("totalRevenue", 0.0);
+        stats.put("totalSessions", 0);
+        stats.put("totalKWh", 0.0);
 
-        // SQL to calculate counts
-        String sql = "SELECT "
-                + "    COUNT(*) AS TotalCount, "
-                + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveCount, "
-                + "    SUM(CASE WHEN Status <> 'Active' THEN 1 ELSE 0 END) AS InactiveCount " // Count anything NOT Active
-                + "FROM ChargingStations";
+        String sql
+                = "SELECT "
+                + "    COUNT(cs.SessionId) AS TotalSessions, "
+                + "    ISNULL(SUM(cs.EnergyDeliveredKWH), 0) AS TotalKWh, "
+                + "    ISNULL(SUM(cs.TotalCost), 0) AS TotalRevenue "
+                + "FROM ChargingSessions cs "
+                + "INNER JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
+                + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
+                + "WHERE p.StationId = ? "
+                + "AND cs.Status = 'Completed'"; // Only count completed sessions
+        // Add date filter if provided
+        if (fromDate != null && toDate != null && !fromDate.isEmpty() && !toDate.isEmpty()) {
+            sql += " AND CAST(cs.StartTime AS DATE) BETWEEN ? AND ? ";
+        }
 
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            ps.setString(1, stationId);
+
+            if (fromDate != null && toDate != null && !fromDate.isEmpty() && !toDate.isEmpty()) {
+                ps.setString(2, fromDate);
+                ps.setString(3, toDate);
+            }
 
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                stats.put("totalStations", rs.getInt("TotalCount"));
-                stats.put("activeStations", rs.getInt("ActiveCount"));
-                stats.put("inactiveStations", rs.getInt("InactiveCount"));
+                stats.put("totalSessions", rs.getInt("TotalSessions"));
+                stats.put("totalKWh", rs.getDouble("TotalKWh"));
+                stats.put("totalRevenue", rs.getDouble("TotalRevenue"));
             }
-        } catch (SQLException e) {
-            System.err.println("Error fetching station statistics: " + e.getMessage());
+
+            System.out.println("[DAO] Station statistics for " + stationId + ": " + stats);
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] getStationStatistics: " + e.getMessage());
             e.printStackTrace();
-            // Re-throw or handle as appropriate for your application
-            throw new Exception("Error fetching station statistics: " + e.getMessage(), e);
-        } catch (Exception e) { // Catch other potential errors like connection issues
-            System.err.println("Error fetching station statistics: " + e.getMessage());
+            throw new SQLException(e);
+        }
+
+        return stats;
+    }
+
+    public Map<String, Integer> getStationStatistics() throws SQLException {
+        Map<String, Integer> stats = new HashMap<>();
+
+        stats.put("totalStations", 0);
+        stats.put("activeStations", 0);
+        stats.put("inactiveStations", 0);
+
+        String sql
+                = "SELECT "
+                + "    COUNT(*) AS TotalStations, "
+                + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveStations, "
+                + "    SUM(CASE WHEN Status = 'Inactive' THEN 1 ELSE 0 END) AS InactiveStations "
+                + "FROM ChargingStations";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql);  ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+                stats.put("totalStations", rs.getInt("TotalStations"));
+                stats.put("activeStations", rs.getInt("ActiveStations"));
+                stats.put("inactiveStations", rs.getInt("InactiveStations"));
+            }
+
+            System.out.println("[DAO] Overall station statistics: " + stats);
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] getStationStatistics: " + e.getMessage());
             e.printStackTrace();
-            throw new Exception("Error fetching station statistics: " + e.getMessage(), e);
+            throw new SQLException(e);
+        }
+
+        return stats;
+    }
+
+    public Map<String, Object> getAllStationsStatistics(String fromDate, String toDate) throws SQLException {
+        Map<String, Object> stats = new HashMap<>();
+
+        // Initialize default values
+        stats.put("totalRevenue", 0.0);
+        stats.put("totalSessions", 0);
+        stats.put("totalKWh", 0.0);
+
+        String sql
+                = "SELECT "
+                + "    COUNT(cs.SessionId) AS TotalSessions, "
+                + "    ISNULL(SUM(cs.EnergyDeliveredKWH), 0) AS TotalKWh, "
+                + "    ISNULL(SUM(cs.TotalCost), 0) AS TotalRevenue "
+                + "FROM ChargingSessions cs "
+                + "WHERE cs.Status = 'Completed'"; // Only count completed sessions
+
+        // Add date filter if provided
+        if (fromDate != null && toDate != null && !fromDate.isEmpty() && !toDate.isEmpty()) {
+            sql += " AND CAST(cs.StartTime AS DATE) BETWEEN ? AND ? ";
+        }
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            if (fromDate != null && toDate != null && !fromDate.isEmpty() && !toDate.isEmpty()) {
+                ps.setString(1, fromDate);
+                ps.setString(2, toDate);
+            }
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                stats.put("totalSessions", rs.getInt("TotalSessions"));
+                stats.put("totalKWh", rs.getDouble("TotalKWh"));
+                stats.put("totalRevenue", rs.getDouble("TotalRevenue"));
+            }
+
+            System.out.println("[DAO] All stations statistics: " + stats);
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] getAllStationsStatistics: " + e.getMessage());
+            e.printStackTrace();
+            throw new SQLException(e);
         }
 
         return stats;
@@ -221,9 +314,6 @@ public class StationDAO {
         }
     }
 
-    /**
-     * Get station detail by ID
-     */
     public StationDTO getStationById(String stationId) throws SQLException {
         String sql = "SELECT StationId, StationName, Address, Latitude, Longitude, ServiceHours, Status, CreatedAt, UpdatedAt "
                 + "FROM ChargingStations WHERE StationId = ?";
@@ -283,9 +373,6 @@ public class StationDAO {
         return result;
     }
 
-    /**
-     * Get all poles with connectors for a station
-     */
     private List<Map<String, Object>> getPolesWithConnectors(String stationId) throws SQLException {
         List<Map<String, Object>> poles = new ArrayList<>();
 
@@ -346,9 +433,6 @@ public class StationDAO {
         return poles;
     }
 
-    /**
-     * Update station information
-     */
     public boolean updateStation(String stationId, String stationName, String address,
             double latitude, double longitude, String serviceHours, String status) throws SQLException {
 
@@ -379,9 +463,6 @@ public class StationDAO {
         }
     }
 
-    /**
-     * Delete station (soft delete by setting status to Inactive)
-     */
     public boolean deleteStation(String stationId) throws SQLException {
         String sql = "UPDATE ChargingStations SET Status = 'Inactive', UpdatedAt = CURRENT_TIMESTAMP WHERE StationId = ?";
 
