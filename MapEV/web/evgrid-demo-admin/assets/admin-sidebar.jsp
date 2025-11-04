@@ -115,7 +115,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" 
                                       d="M8 14h8m-8 4h5"/>
                             </svg>
-                            <span>Manage Subscriptions</span>
+                            <fmt:message key="sidebar.subscription" />
                         </a>
                     </li>
                     <li class="nav-item ${activePage == 'vehicleTemplates' ? 'active' : ''}">
@@ -128,7 +128,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
                                       d="M5 8.833V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1.833M5 17h14"/>
                             </svg>
-                            <span>Vehicle Templates</span>
+                            <fmt:message key="sidebar.vehicle" />
                         </a>
                     </li>
                     <li class="nav-item ${activePage == 'settings' ? 'active' : ''}">
