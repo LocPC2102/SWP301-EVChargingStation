@@ -185,7 +185,7 @@ public class MainController extends HttpServlet {
                             } else if ("deleteIncident".equalsIgnoreCase(action)) {
                                 url = "IncidentController";
                             } else if ("manageStations".equalsIgnoreCase(action)) {
-                                url = "/ManageStationController";
+                                url = "/StationAdminController";
                             } else if ("viewSettings".equalsIgnoreCase(action)) {
                                 request.setAttribute("view", "/evgrid-demo-admin/assets/setting.jsp");
                                 request.setAttribute("activePage", "settings");

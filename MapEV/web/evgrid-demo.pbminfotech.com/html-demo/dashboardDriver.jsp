@@ -699,7 +699,7 @@
                 box-shadow: 0 20px 60px rgba(0,0,0,0.3);
                 animation: fadeInScale 0.3s ease;
                 width: 90%;
-                max-width: 500px;
+                max-width: 600px;
                 position: relative;
             }
 
@@ -2139,23 +2139,6 @@
                 }
             }
 
-//            function openPendingStatusModal() {
-//                const modal = document.getElementById('pendingStatusModal');
-//                modal.style.display = 'flex';
-//            }
-//
-//            function closePendingStatusModal() {
-//                const modal = document.getElementById('pendingStatusModal');
-//                modal.style.display = 'none';
-//            }
-//
-//            // Đóng modal khi nhấn ra ngoài nội dung modal
-//            window.onclick = function (event) {
-//                const modal = document.getElementById('pendingStatusModal');
-//                if (event.target === modal) {
-//                    closePendingStatusModal();
-//                }
-//            };
         </script>
         <script>
             function updateBatteryAndSessionInfo() {
