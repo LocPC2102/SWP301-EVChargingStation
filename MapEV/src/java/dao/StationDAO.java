@@ -240,6 +240,53 @@ public class StationDAO {
         return stats;
     }
 
+    public Map<String, Object> getAllStationsStatistics(String fromDate, String toDate) throws SQLException {
+        Map<String, Object> stats = new HashMap<>();
+
+        // Initialize default values
+        stats.put("totalRevenue", 0.0);
+        stats.put("totalSessions", 0);
+        stats.put("totalKWh", 0.0);
+
+        String sql
+                = "SELECT "
+                + "    COUNT(cs.SessionId) AS TotalSessions, "
+                + "    ISNULL(SUM(cs.EnergyDeliveredKWH), 0) AS TotalKWh, "
+                + "    ISNULL(SUM(cs.TotalCost), 0) AS TotalRevenue "
+                + "FROM ChargingSessions cs "
+                + "WHERE cs.Status = 'Completed'"; // Only count completed sessions
+
+        // Add date filter if provided
+        if (fromDate != null && toDate != null && !fromDate.isEmpty() && !toDate.isEmpty()) {
+            sql += " AND CAST(cs.StartTime AS DATE) BETWEEN ? AND ? ";
+        }
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            if (fromDate != null && toDate != null && !fromDate.isEmpty() && !toDate.isEmpty()) {
+                ps.setString(1, fromDate);
+                ps.setString(2, toDate);
+            }
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                stats.put("totalSessions", rs.getInt("TotalSessions"));
+                stats.put("totalKWh", rs.getDouble("TotalKWh"));
+                stats.put("totalRevenue", rs.getDouble("TotalRevenue"));
+            }
+
+            System.out.println("[DAO] All stations statistics: " + stats);
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] getAllStationsStatistics: " + e.getMessage());
+            e.printStackTrace();
+            throw new SQLException(e);
+        }
+
+        return stats;
+    }
+
     public boolean createStation(String stationName, String address, double latitude,
             double longitude, String serviceHours, String status) throws SQLException {
 

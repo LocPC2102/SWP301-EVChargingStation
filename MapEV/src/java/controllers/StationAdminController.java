@@ -122,11 +122,32 @@ public class StationAdminController extends HttpServlet {
                 request.setAttribute("totalStations", stats.get("totalStations"));
                 request.setAttribute("activeStations", stats.get("activeStations"));
                 request.setAttribute("inactiveStations", stats.get("inactiveStations"));
+                
+                // Get overall statistics (revenue, sessions, energy) for all stations
+                // Check for date filter parameters
+                String statisticsFromDate = request.getParameter("statisticsFromDate");
+                String statisticsToDate = request.getParameter("statisticsToDate");
+                
+                Map<String, Object> overallStats = stationDAO.getAllStationsStatistics(statisticsFromDate, statisticsToDate);
+                request.setAttribute("totalRevenue", overallStats.get("totalRevenue"));
+                request.setAttribute("totalSessions", overallStats.get("totalSessions"));
+                request.setAttribute("totalKWh", overallStats.get("totalKWh"));
+                
+                // Pass date parameters back to JSP for display
+                if (statisticsFromDate != null && !statisticsFromDate.isEmpty()) {
+                    request.setAttribute("statisticsFromDate", statisticsFromDate);
+                }
+                if (statisticsToDate != null && !statisticsToDate.isEmpty()) {
+                    request.setAttribute("statisticsToDate", statisticsToDate);
+                }
             } catch (Exception e) {
                 log("Error loading station statistics: " + e.getMessage(), e);
                 request.setAttribute("totalStations", 0);
                 request.setAttribute("activeStations", 0);
                 request.setAttribute("inactiveStations", 0);
+                request.setAttribute("totalRevenue", 0.0);
+                request.setAttribute("totalSessions", 0);
+                request.setAttribute("totalKWh", 0.0);
             }
 
         } catch (Exception e) {

@@ -1000,130 +1000,499 @@
     body.dark-mode #editConnectorWarning p {
         color: #fbbf24;
     }
+
+    /* ========== REVENUE STATS SECTION ========== */
+    .revenue-stats-section {
+        margin: 30px 0 20px 0;
+    }
+
+    .revenue-stats-section h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #1f2937;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    body.dark-mode .revenue-stats-section h3 {
+        color: #e0e0e0;
+    }
+
+    .revenue-stats-section h3 i {
+        color: #10b981;
+        font-size: 1.3rem;
+    }
+
+    body.dark-mode .revenue-stats-section h3 i {
+        color: #34d399;
+    }
+
+    .revenue-stats-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-bottom: 30px;
+    }
+
+    .revenue-stat-card {
+        flex-grow: 1;
+        flex-basis: 250px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+        transition: all 0.3s ease;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .revenue-stat-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .revenue-stat-card:hover::before {
+        opacity: 1;
+    }
+
+    .revenue-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+    }
+
+    body.dark-mode .revenue-stat-card {
+        background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 100%);
+        box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
+    }
+
+    body.dark-mode .revenue-stat-card:hover {
+        box-shadow: 0 8px 20px rgba(91, 33, 182, 0.4);
+    }
+
+    .revenue-stat-card.revenue-card {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    body.dark-mode .revenue-stat-card.revenue-card {
+        background: linear-gradient(135deg, #be185d 0%, #dc2626 100%);
+    }
+
+    .revenue-stat-card.sessions-card {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    body.dark-mode .revenue-stat-card.sessions-card {
+        background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
+    }
+
+    .revenue-stat-card.energy-card {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+
+    body.dark-mode .revenue-stat-card.energy-card {
+        background: linear-gradient(135deg, #047857 0%, #059669 100%);
+    }
+
+    .revenue-stat-card h4 {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin: 0 0 12px 0;
+        opacity: 0.9;
+        letter-spacing: 0.5px;
+    }
+
+    .revenue-stat-card .stat-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .revenue-stat-card .stat-main p {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1;
+    }
+
+    .revenue-stat-card .stat-from {
+        display: block;
+        font-size: 0.75rem;
+        margin-top: 8px;
+        opacity: 0.8;
+    }
+
+    .revenue-stat-icon {
+        font-size: 2.5rem;
+        opacity: 0.3;
+    }
+
+    /* ========== STATION STATS SECTION ========== */
+    .station-stats-section {
+        margin: 20px 0 30px 0;
+    }
+
+    .station-stats-section h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #1f2937;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    body.dark-mode .station-stats-section h3 {
+        color: #e0e0e0;
+    }
+
+    .station-stats-section h3 i {
+        color: #3b82f6;
+        font-size: 1.3rem;
+    }
+
+    body.dark-mode .station-stats-section h3 i {
+        color: #60a5fa;
+    }
+
+    /* ========== STATISTICS DATE FILTER ========== */
+    .statistics-date-filter {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 8px;
+        backdrop-filter: blur(10px);
+    }
+
+    body.dark-mode .statistics-date-filter {
+        background: rgba(31, 41, 55, 0.5);
+    }
+
+    .statistics-date-filter label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #374151;
+        white-space: nowrap;
+    }
+
+    body.dark-mode .statistics-date-filter label {
+        color: #e0e0e0;
+    }
+
+    .statistics-date-filter input[type="date"] {
+        padding: 8px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        background: white;
+        color: #374151;
+    }
+
+    body.dark-mode .statistics-date-filter input[type="date"] {
+        background: #1f2937;
+        border-color: #374151;
+        color: #e0e0e0;
+    }
+
+    .statistics-date-filter .btn-apply {
+        padding: 8px 20px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        white-space: nowrap;
+    }
+
+    .statistics-date-filter .btn-apply:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .statistics-date-filter .btn-reset {
+        padding: 8px 16px;
+        background: #6b7280;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        white-space: nowrap;
+    }
+
+    .statistics-date-filter .btn-reset:hover {
+        background: #4b5563;
+    }
+
+    /* Filter bar with create button */
+    .filter-bar-with-create {
+        display: flex;
+        gap: 16px;
+        /*align-items: center;*/
+        margin-bottom: 24px;
+    }
+
+    .filter-bar-with-create .filter-bar {
+        flex: 1;
+        margin: 0;
+    }
+
+    .filter-bar-with-create .btn-create {
+        flex-shrink: 0;
+        margin: 0;
+        /*height: 1000*/
+    }
+
+    .new-filter-form {
+        margin: 0;
+    }
+    
+    .content-card h2 {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
 </style>
 <div>
     <h2><fmt:message key="sidebar.station" /> (${stationList.size()})</h2>
-    <div class="page-header-container">
+
+    <%-- ============================================= --%>
+    <%-- REVENUE STATISTICS SECTION --%>
+    <%-- ============================================= --%>
+    <div class="revenue-stats-section">
+        <h3>
+            Revenue & Usage Statistics
+        </h3>
+
+        <%-- Date Filter for Statistics --%>
+        <div class="statistics-date-filter">
+            <label><i class="fas fa-calendar-alt"></i> From:</label>
+            <input type="date" id="statisticsFromDate" />
+
+            <label>To:</label>
+            <input type="date" id="statisticsToDate" />
+
+            <button class="btn-apply" onclick="applyStatisticsFilter()">
+                <i class="fas fa-filter"></i> Apply
+            </button>
+
+            <button class="btn-reset" onclick="resetStatisticsFilter()">
+                <i class="fas fa-refresh"></i> Reset
+            </button>
+        </div>
+
+        <div class="revenue-stats-container">
+            <%-- Card 1: Total Revenue --%>
+            <div class="revenue-stat-card revenue-card">
+                <h4><i class="fas fa-dollar-sign"></i> Total Revenue</h4>
+                <div class="stat-content">
+                    <div class="stat-main">
+                        <p><fmt:formatNumber value="${totalRevenue}" pattern="#,###" /> VND</p>
+                        <c:choose>
+                            <c:when test="${not empty statisticsFromDate and not empty statisticsToDate}">
+                                <span class="stat-from">${statisticsFromDate} to ${statisticsToDate}</span>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="stat-from">All time</span>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
+                    <div class="revenue-stat-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                </div>
+            </div>
+
+            <%-- Card 2: Total Charging Sessions --%>
+            <div class="revenue-stat-card sessions-card">
+                <h4><i class="fas fa-charging-station"></i> Total Sessions</h4>
+                <div class="stat-content">
+                    <div class="stat-main">
+                        <p><fmt:formatNumber value="${totalSessions}" pattern="#,##0" /></p>
+                        <c:choose>
+                            <c:when test="${not empty statisticsFromDate and not empty statisticsToDate}">
+                                <span class="stat-from">${statisticsFromDate} to ${statisticsToDate}</span>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="stat-from">Completed</span>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
+                    <div class="revenue-stat-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                </div>
+            </div>
+
+            <%-- Card 3: Total Energy Consumed --%>
+            <div class="revenue-stat-card energy-card">
+                <h4><i class="fas fa-bolt"></i> Total Energy</h4>
+                <div class="stat-content">
+                    <div class="stat-main">
+                        <p><fmt:formatNumber value="${totalKWh}" pattern="#,##0.00" /> kWh</p>
+                        <c:choose>
+                            <c:when test="${not empty statisticsFromDate and not empty statisticsToDate}">
+                                <span class="stat-from">${statisticsFromDate} to ${statisticsToDate}</span>
+                            </c:when>
+                            <c:otherwise>
+                                <span class="stat-from">All time</span>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
+                    <div class="revenue-stat-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%-- ============================================= --%>
+    <%-- STATION STATISTICS SECTION --%>
+    <%-- ============================================= --%>
+    <div class="station-stats-section">
+        <h3>
+            Station Overview
+        </h3>
+        <div class="stat-container">
+
+            <%-- Card 1: Total Stations (Mô phỏng Tăng) --%>
+            <div class="stat-card">
+                <h4><fmt:message key="station.stats.total" /></h4>
+                <div class="stat-content">
+                    <div class="stat-main">
+                        <p>${totalStations}</p>
+                        <span class="stat-from">from 2024</span>
+                    </div>
+
+                    <span class="stat-change increase">
+                        <i class="fas fa-arrow-up"></i>
+                        5.0%
+                    </span>
+                </div>
+            </div>
+
+            <%-- Card 2: Active Stations (Mô phỏng không đổi) --%>
+            <div class="stat-card">
+                <h4><fmt:message key="station.stats.active" /></h4>
+                <div class="stat-content">
+                    <div class="stat-main">
+                        <p>${activeStations}</p>
+                        <span class="stat-from">from 2024</span>
+                    </div>
+
+                    <span class="stat-change no-change">
+                        0.0%
+                    </span>
+                </div>
+            </div>
+
+            <%-- Card 3: Inactive Stations (Mô phỏng Giảm) --%>
+            <div class="stat-card">
+                <h4><fmt:message key="station.stats.inactive" /></h4>
+                <div class="stat-content">
+                    <div class="stat-main">
+                        <p>${inactiveStations}</p>
+                        <span class="stat-from">from 2024</span>
+                    </div>
+
+                    <span class="stat-change decrease">
+                        <i class="fas fa-arrow-down"></i>
+                        20.0%
+                    </span>
+                </div>
+            </div>
+
+            <%-- Card 4: View Map Link (Đã căn chỉnh) --%>
+            <div class="stat-card stat-card-link">
+                <h4><fmt:message key="station.stats.viewMap" /></h4>
+                <p style="font-size: 2rem; text-align: center; margin-top: 10px;">
+                    <a href="/MapEV/map.jsp" title="View Station Map">
+                        <i class="fas fa-map-location-dot"></i>
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <%-- ============================================= --%>
+    <%-- FILTER BAR WITH CREATE BUTTON --%>
+    <%-- ============================================= --%>
+    <div class="filter-bar-with-create">
+        <div class="filter-bar">
+            <%-- Form submits to MainController which forwards to ManageStationController --%>
+            <form method="get" action="${pageContext.request.contextPath}/StationAdminController" class="new-filter-form">
+                <input type="hidden" name="action" value="manageStations">
+
+                <%-- A. SEARCH INPUT (Left) --%>
+                <div class="search-input-wrapper">
+                    <i class="search-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" /></svg>
+                    </i>
+                    <fmt:message key="stationList.search.placeholder" var="searchPlaceholder"/>
+                    <input
+                        type="text"
+                        name="searchName" 
+                        id="searchNameInput"
+                        value="${currentSearchName}"
+                        placeholder="${searchPlaceholder}"
+                        class="search-input-main">
+                </div>
+
+                <%-- B. ACTIONS (Right) --%>
+                <div class="filter-actions-wrapper">
+                    <%-- B1. Status Filter --%>
+                    <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
+                        <option value="" ${empty currentStatusFilter || currentStatusFilter == 'all' ? 'selected' : ''}>
+                            <fmt:message key="stationList.filter.status"/>... <%-- Added ... --%>
+                        </option>
+                        <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}>
+                            <fmt:message key="status.active"/>
+                        </option>
+                        <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}>
+                            <fmt:message key="status.inactive"/>
+                        </option>
+                        <option value="Maintenance" ${currentStatusFilter == 'Maintenance' ? 'selected' : ''}>
+                            Maintenance
+                        </option>
+                    </select>
+
+                    <%-- B2. Filter Button --%>
+                    <button type="submit" class="btn btn-filter">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
+                        </svg>
+                        <fmt:message key="button.filter" />
+                    </button>
+
+                    <%-- B3. Clear Filter Link --%>
+                    <a href="${pageContext.request.contextPath}/MainController?action=manageStations" class="btn-clear-filter"><fmt:message key="button.clearFilter" /></a>
+                </div>
+            </form>
+        </div>
+
+        <%-- Create Button (Right side) --%>
         <button class="btn-create" onclick="openCreateModal()">
             <i class="fas fa-plus"></i>
             Create New Station
         </button>
     </div>
-    <div class="stat-container">
-
-        <%-- Card 1: Total Stations (Mô phỏng Tăng) --%>
-        <div class="stat-card">
-            <h4><fmt:message key="station.stats.total" /></h4>
-            <div class="stat-content">
-                <div class="stat-main">
-                    <p>${totalStations}</p>
-                    <span class="stat-from">from 2024</span>
-                </div>
-
-                <span class="stat-change increase">
-                    <i class="fas fa-arrow-up"></i>
-                    5.0%
-                </span>
-            </div>
-        </div>
-
-        <%-- Card 2: Active Stations (Mô phỏng không đổi) --%>
-        <div class="stat-card">
-            <h4><fmt:message key="station.stats.active" /></h4>
-            <div class="stat-content">
-                <div class="stat-main">
-                    <p>${activeStations}</p>
-                    <span class="stat-from">from 2024</span>
-                </div>
-
-                <span class="stat-change no-change">
-                    0.0%
-                </span>
-            </div>
-        </div>
-
-        <%-- Card 3: Inactive Stations (Mô phỏng Giảm) --%>
-        <div class="stat-card">
-            <h4><fmt:message key="station.stats.inactive" /></h4>
-            <div class="stat-content">
-                <div class="stat-main">
-                    <p>${inactiveStations}</p>
-                    <span class="stat-from">from 2024</span>
-                </div>
-
-                <span class="stat-change decrease">
-                    <i class="fas fa-arrow-down"></i>
-                    20.0%
-                </span>
-            </div>
-        </div>
-
-        <%-- Card 4: View Map Link (Đã căn chỉnh) --%>
-        <div class="stat-card stat-card-link">
-            <h4><fmt:message key="station.stats.viewMap" /></h4>
-            <p style="font-size: 2rem; text-align: center; margin-top: 10px;">
-                <a href="/MapEV/map.jsp" title="View Station Map">
-                    <i class="fas fa-map-location-dot"></i>
-                </a>
-            </p>
-        </div>
-    </div>
     <%-- ============================================= --%>
-    <%-- NEW FILTER BAR --%>
-    <%-- ============================================= --%>
-    <div class="filter-bar">
-        <%-- Form submits to MainController which forwards to ManageStationController --%>
-        <form method="get" action="${pageContext.request.contextPath}/StationAdminController" class="new-filter-form">
-            <input type="hidden" name="action" value="manageStations">
-
-            <%-- A. SEARCH INPUT (Left) --%>
-            <div class="search-input-wrapper">
-                <i class="search-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" /></svg>
-                </i>
-                <fmt:message key="stationList.search.placeholder" var="searchPlaceholder"/>
-                <input
-                    type="text"
-                    name="searchName" 
-                    id="searchNameInput"
-                    value="${currentSearchName}"
-                    placeholder="${searchPlaceholder}"
-                    class="search-input-main">
-            </div>
-
-            <%-- B. ACTIONS (Right) --%>
-            <div class="filter-actions-wrapper">
-                <%-- B1. Status Filter --%>
-                <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
-                    <option value="" ${empty currentStatusFilter || currentStatusFilter == 'all' ? 'selected' : ''}>
-                        <fmt:message key="stationList.filter.status"/>... <%-- Added ... --%>
-                    </option>
-                    <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}>
-                        <fmt:message key="status.active"/>
-                    </option>
-                    <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}>
-                        <fmt:message key="status.inactive"/>
-                    </option>
-                    <option value="Maintenance" ${currentStatusFilter == 'Maintenance' ? 'selected' : ''}>
-                        Maintenance
-                    </option>
-                </select>
-
-                <%-- B2. Filter Button --%>
-                <button type="submit" class="btn btn-filter">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
-                    </svg>
-                    <fmt:message key="button.filter" />
-                </button>
-
-                <%-- B3. Clear Filter Link --%>
-                <a href="${pageContext.request.contextPath}/MainController?action=manageStations" class="btn-clear-filter"><fmt:message key="button.clearFilter" /></a>
-            </div>
-        </form>
-    </div>
-    <%-- ============================================= --%>
-    <%-- END NEW FILTER BAR --%>
+    <%-- END FILTER BAR WITH CREATE BUTTON --%>
     <%-- ============================================= --%>
 
 
@@ -1612,6 +1981,50 @@
     </div>
 </div>
 <script>
+// ========== STATISTICS DATE FILTER ==========
+    function applyStatisticsFilter() {
+        const fromDate = document.getElementById('statisticsFromDate').value;
+        const toDate = document.getElementById('statisticsToDate').value;
+
+        if (!fromDate || !toDate) {
+            alert('Please select both From and To dates');
+            return;
+        }
+
+        if (new Date(fromDate) > new Date(toDate)) {
+            alert('From date cannot be after To date');
+            return;
+        }
+
+        // Reload page with date parameters
+        const url = new URL(window.location.href);
+        url.searchParams.set('statisticsFromDate', fromDate);
+        url.searchParams.set('statisticsToDate', toDate);
+        window.location.href = url.toString();
+    }
+
+    function resetStatisticsFilter() {
+        // Remove date parameters and reload
+        const url = new URL(window.location.href);
+        url.searchParams.delete('statisticsFromDate');
+        url.searchParams.delete('statisticsToDate');
+        window.location.href = url.toString();
+    }
+
+// Set date values from URL parameters on page load
+    document.addEventListener('DOMContentLoaded', function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const fromDate = urlParams.get('statisticsFromDate');
+        const toDate = urlParams.get('statisticsToDate');
+
+        if (fromDate)
+            document.getElementById('statisticsFromDate').value = fromDate;
+        if (toDate)
+            document.getElementById('statisticsToDate').value = toDate;
+    });
+
+// ========== END STATISTICS DATE FILTER ==========
+
 // ✅ Open create modal
     function openCreateModal() {
         document.getElementById('createStationForm').reset();
