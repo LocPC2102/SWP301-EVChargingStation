@@ -72,12 +72,6 @@
 
               
                 <ul class="nav-menu">
-                    <li class="nav-item ${activePage == 'dashboard' ? 'active' : ''}">
-                        <a href="">
-                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                            <fmt:message key="sidebar.dashboard" />
-                        </a>
-                    </li>
                     <li class="nav-item ${activePage == 'addStaff' ? 'active' : ''}">
                         <a href="${pageContext.request.contextPath}/MainController?action=showAddStaff">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
@@ -121,7 +115,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" 
                                       d="M8 14h8m-8 4h5"/>
                             </svg>
-                            <span>Manage Subscriptions</span>
+                            <fmt:message key="sidebar.subscription" />
                         </a>
                     </li>
                     <li class="nav-item ${activePage == 'vehicleTemplates' ? 'active' : ''}">
@@ -134,7 +128,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
                                       d="M5 8.833V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1.833M5 17h14"/>
                             </svg>
-                            <span>Vehicle Templates</span>
+                            <fmt:message key="sidebar.vehicle" />
                         </a>
                     </li>
                     <li class="nav-item ${activePage == 'settings' ? 'active' : ''}">
