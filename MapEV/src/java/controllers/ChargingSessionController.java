@@ -18,6 +18,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.util.List;
+import java.util.Map;
 
 @WebServlet(name = "ChargingSessionController", urlPatterns = {"/ChargingSessionController"})
 public class ChargingSessionController extends HttpServlet {
@@ -184,6 +185,7 @@ public class ChargingSessionController extends HttpServlet {
             request.getRequestDispatcher("ViewChargingController").forward(request, response);
         }
     }
+
     //Neww sua stop 
     private void handleStopSession(HttpServletRequest request, HttpServletResponse response, User loginUser)
             throws IOException, ServletException {
@@ -220,7 +222,7 @@ public class ChargingSessionController extends HttpServlet {
                 if (activeSubscription != null && activeSubscription.getMonthlyFreeKWH() != null) {
                     double energyDelivered = updatedSessionInfo.getEnergyDeliveredKWH();
                     double sessionCost = updatedSessionInfo.getTotalCost();
-                    
+
                     // Nếu cost = 0 mà có energy delivered -> đã dùng free kWh
                     if (sessionCost == 0 && energyDelivered > 0) {
                         updatedSessionInfo.setFreeKWhUsed(energyDelivered);
@@ -228,7 +230,7 @@ public class ChargingSessionController extends HttpServlet {
                         // Tính free kWh used từ session cost và pricing
                         // (Nếu cần logic phức tạp hơn, có thể query từ ChargingTransactions)
                         double freeKWhUsed = 0;
-                        
+
                         // Query transaction để lấy FreeKWhUsed
                         try {
                             java.sql.Connection conn = utils.DBUtils.getConnection();
@@ -236,24 +238,24 @@ public class ChargingSessionController extends HttpServlet {
                             java.sql.PreparedStatement ps = conn.prepareStatement(sql);
                             ps.setString(1, sessionId);
                             java.sql.ResultSet rs = ps.executeQuery();
-              
+
                             if (rs.next()) {
                                 freeKWhUsed = rs.getDouble("FreeKWhUsed");
                             }
-                            
+
                             rs.close();
                             ps.close();
                             conn.close();
                         } catch (Exception e) {
                             System.out.println("[WARN] Could not get FreeKWhUsed from transaction: - ChargingSessionController.java:248" + e.getMessage());
                         }
-                        
+
                         updatedSessionInfo.setFreeKWhUsed(freeKWhUsed);
                     }
-                    
+
                     System.out.println("[DEBUG] Free kWh used in session: - ChargingSessionController.java:254" + updatedSessionInfo.getFreeKWhUsed());
                 }
-                
+
                 // NEW: Refresh user wallet balance in session
                 try {
                     dao.UserDAO userDAO = new dao.UserDAO();
@@ -312,7 +314,7 @@ public class ChargingSessionController extends HttpServlet {
             throws ServletException, IOException {
 
         try {
-            System.out.println("[DEBUG] Getting session history for user: - ChargingSessionController.java:315" + loginUser.getUserId());
+            System.out.println("[DEBUG] Getting session history for user: " + loginUser.getUserId());
 
             // Lấy tham số filter từ request
             String startDate = request.getParameter("startDate");
@@ -334,7 +336,7 @@ public class ChargingSessionController extends HttpServlet {
 
             int pageSize = 10; // 10 sessions mỗi trang
 
-            System.out.println("[DEBUG] Date filter  Start: - ChargingSessionController.java:337" + startDate + ", End: " + endDate + ", Page: " + page);
+            System.out.println("[DEBUG] Date filter - Start: " + startDate + ", End: " + endDate + ", Page: " + page);
 
             // Lấy sessions và total count
             List<ChargingSessionDTO> allSessions;
@@ -370,14 +372,12 @@ public class ChargingSessionController extends HttpServlet {
                 allSessions = sessionDAO.getAllSessionsByUser(loginUser.getUserId(), page, pageSize);
             }
 
-            // Tính thống kê cho trang hiện tại
-            double totalEnergyConsumed = 0;
-            double totalAmountSpent = 0;
+            Map<String, Object> totalStats = sessionDAO.getTotalStatsByUserAndDateRange(
+                    loginUser.getUserId(), startDate, endDate
+            );
 
-            for (ChargingSessionDTO session : allSessions) {
-                totalEnergyConsumed += session.getEnergyDeliveredKWH();
-                totalAmountSpent += session.getTotalCost();
-            }
+            double totalEnergyConsumed = (double) totalStats.getOrDefault("totalEnergy", 0.0);
+            double totalAmountSpent = (double) totalStats.getOrDefault("totalCost", 0.0);
 
             // Set attributes
             request.setAttribute("allSessions", allSessions);
@@ -387,14 +387,14 @@ public class ChargingSessionController extends HttpServlet {
             request.setAttribute("totalEnergyConsumed", totalEnergyConsumed);
             request.setAttribute("totalAmountSpent", totalAmountSpent);
 
-            System.out.println("[DEBUG] Page - ChargingSessionController.java:390" + page + "/" + totalPages + " - Found " + allSessions.size() + " sessions");
-            System.out.println("[DEBUG] Total energy: - ChargingSessionController.java:391" + totalEnergyConsumed + " kWh, Total cost: " + totalAmountSpent);
+            System.out.println("[DEBUG] Page " + page + "/" + totalPages + " - Found " + allSessions.size() + " sessions");
+            System.out.println("[DEBUG] Total energy: " + totalEnergyConsumed + " kWh, Total cost: " + totalAmountSpent);
 
             // Forward đến session-history.jsp
             request.getRequestDispatcher("evgrid-demo.pbminfotech.com/html-demo/session-history.jsp").forward(request, response);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error getting session history: - ChargingSessionController.java:397" + e.getMessage());
+            System.out.println("[ERROR] Error getting session history: " + e.getMessage());
             e.printStackTrace();
             request.setAttribute("ERROR", "System error. Cannot load charging history. Please try again later.");
             request.getRequestDispatcher("ViewChargingController").forward(request, response);
