@@ -14,16 +14,20 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.sql.SQLException;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @WebServlet("/BookingController")
 public class BookingController extends HttpServlet {
 
     private BookingDAO bookingDAO = new BookingDAO();
     private Gson gson = new Gson();
+    private StaffDAO staffDAO = new StaffDAO();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -65,7 +69,11 @@ public class BookingController extends HttpServlet {
                 case "clearTopupMessage":
                     handleClearTopupMessage(request, response);
                     break;
-
+                case "getTodayBookingStats": // ✅ NEW ACTION
+                    handleGetTodayBookingStats(request, response, userId);
+                    break;
+                case "getStationBookingsForStaff": // ✅ UPDATED ACTION (with filters)
+                    handleGetStationBookingsForStaff(request, response, userId);
                 // ✅ NEW: Get wallet balance
                 case "getWalletBalance":
                     handleGetWalletBalance(request, response, userId);
@@ -333,32 +341,6 @@ public class BookingController extends HttpServlet {
         response.getWriter().write(gson.toJson(bookings));
     }
 
-    private void handleGetStationBookingsForStaff(HttpServletRequest request, HttpServletResponse response, String userId)
-            throws Exception, IOException {
-
-        // Lấy StaffId từ UserId
-        StaffDAO staffDAO = new StaffDAO();
-        String staffId = staffDAO.getStaffIdByUserId(userId);
-
-        if (staffId == null) {
-            writeErrorResponse(response, "Staff not found for this user");
-            return;
-        }
-
-        // Lấy StationId từ StaffId
-        StaffDTO staff = staffDAO.getByStaffId(staffId);
-        String stationId = staff.getStationId();
-
-        if (stationId == null || stationId.trim().isEmpty()) {
-            writeErrorResponse(response, "Staff is not assigned to any station");
-            return;
-        }
-
-        // Lấy danh sách booking của trạm
-        List<BookingDTO> bookings = bookingDAO.getActiveBookingsForStation(stationId);
-        response.getWriter().write(gson.toJson(bookings));
-    }
-
     /**
      * ✅ NEW: Save topup referrer to session
      */
@@ -396,12 +378,164 @@ public class BookingController extends HttpServlet {
      * ✅ Get current wallet balance
      */
     private void handleGetWalletBalance(HttpServletRequest request, HttpServletResponse response, String userId) // ✅ FIXED: userid → userId
-        throws Exception, IOException {
+            throws Exception, IOException {
 
-    WalletDAO walletDAO = new WalletDAO();
-    double balance = walletDAO.getWalletBalance(userId); // ✅ FIXED: userid → userId
+        WalletDAO walletDAO = new WalletDAO();
+        double balance = walletDAO.getWalletBalance(userId); // ✅ FIXED: userid → userId
 
-    response.setContentType("application/json");
-    response.getWriter().write("{\"success\": true, \"balance\": " + balance + "}");
-}
+        response.setContentType("application/json");
+        response.getWriter().write("{\"success\": true, \"balance\": " + balance + "}");
+    }
+    // ✅ METHOD 1: Get today's booking stats (for stats cards)
+
+    private void handleGetTodayBookingStats(HttpServletRequest request, HttpServletResponse response, String userId)
+            throws Exception {
+
+        System.out.println("[DEBUG] ===== GET TODAY BOOKING STATS FOR STAFF =====");
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        PrintWriter out = response.getWriter();
+
+        try {
+            String staffId = staffDAO.getStaffIdByUserId(userId);
+
+            if (staffId == null) {
+                Map<String, Object> errorResponse = new HashMap<>();
+                errorResponse.put("success", false);
+                errorResponse.put("message", "Staff record not found");
+                out.print(gson.toJson(errorResponse));
+                return;
+            }
+
+            StaffDTO staff = staffDAO.getByStaffId(staffId);
+
+            if (staff == null || staff.getStationId() == null) {
+                Map<String, Object> errorResponse = new HashMap<>();
+                errorResponse.put("success", false);
+                errorResponse.put("message", "Staff not assigned to station");
+                out.print(gson.toJson(errorResponse));
+                return;
+            }
+
+            String stationId = staff.getStationId();
+
+            // ✅ Get TODAY's bookings only
+            List<BookingDTO> bookings = bookingDAO.getBookingsForStationWithFilters(
+                    stationId, null, "today", null, null
+            );
+
+            // Calculate stats
+            Map<String, Object> responseMap = new HashMap<>();
+            Map<String, Object> stats = new HashMap<>();
+
+            int totalBookings = bookings.size();
+            int activeBookings = 0;
+            int confirmedToday = 0;
+            int cancelledBookings = 0;
+
+            for (BookingDTO booking : bookings) {
+                String status = booking.getStatus();
+                if ("Active".equals(status) || "Booking".equals(status)) {
+                    activeBookings++;
+                } else if ("Confirmed".equals(status)) {
+                    confirmedToday++;
+                } else if ("Cancelled".equals(status) || "Expired".equals(status)) {
+                    cancelledBookings++;
+                }
+            }
+
+            stats.put("totalBookings", totalBookings);
+            stats.put("activeBookings", activeBookings);
+            stats.put("confirmedToday", confirmedToday);
+            stats.put("cancelledBookings", cancelledBookings);
+
+            responseMap.put("stats", stats);
+
+            out.print(gson.toJson(responseMap));
+
+            System.out.println("[DEBUG] Today booking stats sent successfully");
+
+        } catch (Exception e) {
+            System.out.println("[ERROR] Exception in handleGetTodayBookingStats: " + e.getMessage());
+            e.printStackTrace();
+
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("success", false);
+            errorResponse.put("message", "Error loading today stats: " + e.getMessage());
+            out.print(gson.toJson(errorResponse));
+        }
+    }
+
+// ✅ METHOD 2: Get station bookings WITH FILTERS (replace existing method)
+    private void handleGetStationBookingsForStaff(HttpServletRequest request, HttpServletResponse response, String userId)
+            throws Exception, IOException {
+
+        System.out.println("[DEBUG] ===== GET STATION BOOKINGS FOR STAFF (WITH FILTERS) =====");
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        try {
+            // Get staff info
+            String staffId = staffDAO.getStaffIdByUserId(userId);
+
+            if (staffId == null) {
+                Map<String, Object> errorResponse = new HashMap<>();
+                errorResponse.put("success", false);
+                errorResponse.put("message", "Staff record not found");
+                response.getWriter().write(gson.toJson(errorResponse));
+                return;
+            }
+
+            StaffDTO staff = staffDAO.getByStaffId(staffId);
+
+            if (staff == null || staff.getStationId() == null) {
+                Map<String, Object> errorResponse = new HashMap<>();
+                errorResponse.put("success", false);
+                errorResponse.put("message", "Staff not assigned to station");
+                response.getWriter().write(gson.toJson(errorResponse));
+                return;
+            }
+
+            String stationId = staff.getStationId();
+
+            // ✅ Get filter parameters
+            String statusFilter = request.getParameter("statusFilter");
+            String fromDate = request.getParameter("fromDate");
+            String toDate = request.getParameter("toDate");
+            String searchCustomer = request.getParameter("searchCustomer");
+            String searchPhone = request.getParameter("searchPhone");
+
+            // ✅ Build date filter from fromDate/toDate
+            String dateFilter = null;
+            if (fromDate != null && !fromDate.isEmpty() && toDate != null && !toDate.isEmpty()) {
+                dateFilter = fromDate + "," + toDate;
+            }
+
+            System.out.println("[DEBUG] Status Filter: " + statusFilter);
+            System.out.println("[DEBUG] From Date: " + fromDate);
+            System.out.println("[DEBUG] To Date: " + toDate);
+            System.out.println("[DEBUG] Search Customer: " + searchCustomer);
+            System.out.println("[DEBUG] Search Phone: " + searchPhone);
+
+            // ✅ Get bookings with filters
+            List<BookingDTO> bookings = bookingDAO.getBookingsForStationWithFilters(
+                    stationId, statusFilter, dateFilter, searchCustomer, searchPhone
+            );
+
+            System.out.println("[DEBUG] Found " + bookings.size() + " bookings");
+
+            response.getWriter().write(gson.toJson(bookings));
+
+        } catch (Exception e) {
+            System.out.println("[ERROR] Exception in handleGetStationBookingsForStaff: " + e.getMessage());
+            e.printStackTrace();
+
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("success", false);
+            errorResponse.put("message", "Error loading bookings: " + e.getMessage());
+            response.getWriter().write(gson.toJson(errorResponse));
+        }
+    }
 }
