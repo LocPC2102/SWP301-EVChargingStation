@@ -568,10 +568,7 @@
                     <div class="page-header-top">
                         <div class="page-header-left">
                             <p class="page-breadcrumb">
-                                <a href="${pageContext.request.contextPath}/staff-dashboard.jsp">Dashboard</a>
-                                <span>/</span>
-                                Poles & Connectors
-                            </p>
+                            <p class="page-breadcrumb">Staff / Poles & Connectors</p>
                             <h1 class="page-title-main">Poles & Connectors Management</h1>
                         </div>
                     </div>

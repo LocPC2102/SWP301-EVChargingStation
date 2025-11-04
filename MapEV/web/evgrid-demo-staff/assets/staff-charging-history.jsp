@@ -1,4 +1,3 @@
-<%-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo-staff\assets\staff-charging-history.jsp --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
@@ -85,7 +84,7 @@
                 margin: 24px 0;
             }
 
-            /* Stats Grid */
+            /* ✅ Stats Grid - EXACTLY like booking-management */
             .stats-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -114,6 +113,7 @@
                 display: flex;
                 align-items: center;
                 gap: 16px;
+                width: 100%;
             }
 
             .stat-icon {
@@ -125,7 +125,6 @@
                 align-items: center;
                 justify-content: center;
                 color: white;
-                background: linear-gradient(135deg, #10b981, #059669);
                 box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
                 flex-shrink: 0;
             }
@@ -135,20 +134,20 @@
             }
 
             .stat-info h3 {
-                font-size: 11px; /* ✅ CHANGED */
+                font-size: 11px;
                 color: #6b7280;
                 font-weight: 500;
-                margin: 0 0 6px 0; /* ✅ CHANGED */
+                margin: 0 0 6px 0;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
             }
 
             .stat-info p {
-                font-size: 24px; /* ✅ CHANGED - Giảm từ 32px */
+                font-size: 24px;
                 font-weight: 700;
                 color: #1f2937;
                 line-height: 1.2;
-                margin: 0; /* ✅ ADDED */
+                margin: 0;
             }
 
             /* Filter Section */
@@ -332,15 +331,16 @@
             }
 
             td {
-                padding: 12px 14px; /* ✅ Giảm từ 16px */
+                padding: 12px 14px;
                 color: #374151;
-                font-size: 13px; /* ✅ Giảm từ 14px */
+                font-size: 13px;
             }
-            /* ✅ THÊM: Style cho driver name bold */
+
             td strong {
                 font-weight: 600;
                 color: #1f2937;
             }
+
             /* Status Badges */
             .status-badge {
                 padding: 6px 12px;
@@ -572,7 +572,7 @@
                     <!-- Page Separator -->
                     <div class="page-separator"></div>
 
-                    <!-- Stats Grid -->
+                    <!-- ✅ Stats Grid - EXACTLY like booking-management -->
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-header">
@@ -596,7 +596,7 @@
                                     </svg>
                                 </div>
                                 <div class="stat-info">
-                                    <h3>Completed</h3>
+                                    <h3>Total Completed</h3>
                                     <p id="completedSessions">0</p>
                                 </div>
                             </div>
@@ -625,7 +625,7 @@
                                 </div>
                                 <div class="stat-info">
                                     <h3>Total Energy (kWh)</h3>
-                                    <p id="totalEnergy">0 </p>
+                                    <p id="totalEnergy">0</p>
                                 </div>
                             </div>
                         </div>
@@ -644,7 +644,6 @@
                                     </select>
                                 </div>
 
-                                <!-- ✅ THAY ĐỔI: Date Range → Date Picker -->
                                 <div class="filter-item">
                                     <label>From Date</label>
                                     <input type="date" id="fromDate" name="fromDate">
@@ -879,50 +878,17 @@
 
             // Load sessions on page load
             document.addEventListener('DOMContentLoaded', function () {
-                loadTodayStats(); // ✅ Load stats for today only
-                loadChargingSessions(); // Load all sessions
+                loadChargingSessions();
 
                 // Setup filter form
                 document.getElementById('filterForm').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    loadChargingSessions(); // ✅ Only reload sessions, NOT stats
+                    loadChargingSessions();
                 });
             });
 
-            // ✅ NEW: Load today's stats ONLY
-            function loadTodayStats() {
-                console.log('[DEBUG] Loading today stats...');
-
-                const params = new URLSearchParams({
-                    action: 'getTodayStats'
-                });
-
-                fetch('<%= request.getContextPath() %>/StaffChargingHistoryController?' + params)
-                        .then(response => response.json())
-                        .then(data => {
-                            console.log('[DEBUG] Today stats received:', data);
-
-                            if (data.success === false) {
-                                console.error('[ERROR]', data.message);
-                                return;
-                            }
-
-                            // Update stats cards
-                            if (data.stats) {
-                                document.getElementById('totalSessions').textContent = data.stats.totalSessions || 0;
-                                document.getElementById('completedSessions').textContent = data.stats.completedSessions || 0;
-                                document.getElementById('totalRevenue').textContent = formatCurrency(Math.round(data.stats.totalRevenue || 0));
-                                document.getElementById('totalEnergy').textContent = (data.stats.totalEnergy || 0).toFixed(2);
-                            }
-                        })
-                        .catch(error => {
-                            console.error('[ERROR] Loading today stats:', error);
-                        });
-            }
-
-            // ✅ MODIFIED: Load sessions with filters (không ảnh hưởng stats)
             function loadChargingSessions() {
-                console.log('[DEBUG] Loading charging sessions...');
+                console.log('[DEBUG] Loading charging sessions with filters...');
 
                 // Get filter values
                 const statusFilter = document.getElementById('statusFilter').value;
@@ -960,14 +926,39 @@
                             if (data.sessions && data.sessions.length > 0) {
                                 allSessions = data.sessions;
                                 renderSessionsTable(data.sessions);
+                                updateStatsCards(data.sessions);
                             } else {
                                 showNoData();
+                                updateStatsCards([]);
                             }
                         })
                         .catch(error => {
                             console.error('[ERROR] Loading sessions:', error);
                             showError('Failed to load charging sessions: ' + error.message);
                         });
+            }
+
+            function updateStatsCards(sessions) {
+                let totalSessions = sessions.length;
+                let completedSessions = 0;
+                let totalRevenue = 0;
+                let totalEnergy = 0;
+
+                sessions.forEach(session => {
+                    if (session.status === 'Completed') {
+                        completedSessions++;
+                        totalRevenue += session.totalCost || 0;
+                        totalEnergy += session.energyDeliveredKWH || 0;
+                    }
+                });
+
+                document.getElementById('totalSessions').textContent = totalSessions;
+                document.getElementById('completedSessions').textContent = completedSessions;
+                document.getElementById('totalRevenue').textContent = formatCurrency(Math.round(totalRevenue));
+                document.getElementById('totalEnergy').textContent = totalEnergy.toFixed(2);
+
+                console.log('[DEBUG] Stats updated - Total:', totalSessions, 'Completed:', completedSessions,
+                        'Revenue:', totalRevenue, 'Energy:', totalEnergy);
             }
 
             function renderSessionsTable(sessions) {
