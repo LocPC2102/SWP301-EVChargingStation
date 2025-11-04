@@ -1,5 +1,6 @@
 package controllers;
 
+import com.google.gson.Gson;
 import dao.CashTopupDAO;
 import dao.StaffDAO;
 import dto.User;
@@ -11,7 +12,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.text.NumberFormat;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -21,7 +24,9 @@ public class CashTopupController extends HttpServlet {
 
     private CashTopupDAO cashTopupDAO = new CashTopupDAO();
     private StaffDAO staffDAO = new StaffDAO();
+    private Gson gson = new Gson();
 
+    // ✅ UPDATE doGet method
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -34,25 +39,18 @@ public class CashTopupController extends HttpServlet {
             return;
         }
 
+        String action = request.getParameter("action");
+
         try {
-            // Get staff ID
             String staffId = staffDAO.getStaffIdByUserId(loggedUser.getUserId());
 
-            // Get statistics
-            Map<String, Object> stats = cashTopupDAO.getTopupStatistics(staffId);
-            request.setAttribute("todayTopupCount", stats.get("todayTopupCount"));
-            request.setAttribute("todayTotalAmount", stats.get("todayTotalAmount"));
-
-            // Get today's history
-            List<Map<String, Object>> history = cashTopupDAO.getTodayTopupHistory(staffId);
-            request.setAttribute("topupHistory", history);
-
-            // Set active page and view
-            request.setAttribute("activePage", "money");
-            request.setAttribute("view", "/evgrid-demo-staff/assets/Staff-money-management.jsp");
-
-            // Forward to layout
-            request.getRequestDispatcher("/evgrid-demo-staff/assets/Staff-money-management.jsp").forward(request, response);
+            if ("getFilteredHistory".equals(action)) {
+                // ✅ NEW ACTION: Handle filtered history
+                handleGetFilteredHistory(request, response, staffId);
+            } else {
+                // ✅ DEFAULT: Load page with today's data
+                loadPageData(request, response, staffId);
+            }
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -156,4 +154,69 @@ public class CashTopupController extends HttpServlet {
 
         response.sendRedirect(request.getContextPath() + "/CashTopupController");
     }
+    
+    
+// ✅ NEW: Extract page loading logic
+private void loadPageData(HttpServletRequest request, HttpServletResponse response, String staffId)
+        throws Exception {
+    
+    // Get statistics
+    Map<String, Object> stats = cashTopupDAO.getTopupStatistics(staffId);
+    request.setAttribute("todayTopupCount", stats.get("todayTopupCount"));
+    request.setAttribute("todayTotalAmount", stats.get("todayTotalAmount"));
+
+    // Get today's history
+    List<Map<String, Object>> history = cashTopupDAO.getTodayTopupHistory(staffId);
+    request.setAttribute("topupHistory", history);
+
+    // Set active page
+    request.setAttribute("activePage", "money");
+
+    // Forward to page
+    request.getRequestDispatcher("/evgrid-demo-staff/assets/Staff-money-management.jsp")
+            .forward(request, response);
+}
+
+// ✅ NEW: Handle filtered history
+private void handleGetFilteredHistory(HttpServletRequest request, HttpServletResponse response, String staffId)
+        throws Exception {
+
+    System.out.println("[DEBUG] ===== GET FILTERED TOPUP HISTORY =====");
+
+    response.setContentType("application/json");
+    response.setCharacterEncoding("UTF-8");
+    PrintWriter out = response.getWriter();
+
+    try {
+        // Get filter parameters
+        String fromDate = request.getParameter("fromDate");
+        String toDate = request.getParameter("toDate");
+        String searchCustomer = request.getParameter("searchCustomer");
+        String searchCCCD = request.getParameter("searchCCCD");
+
+        System.out.println("[DEBUG] From Date: " + fromDate);
+        System.out.println("[DEBUG] To Date: " + toDate);
+        System.out.println("[DEBUG] Search Customer: " + searchCustomer);
+        System.out.println("[DEBUG] Search CCCD: " + searchCCCD);
+
+        // Get filtered history
+        List<Map<String, Object>> history = cashTopupDAO.getFilteredTopupHistory(
+                staffId, fromDate, toDate, searchCustomer, searchCCCD
+        );
+
+        System.out.println("[DEBUG] Found " + history.size() + " topup records");
+
+        // Return JSON
+        out.print(gson.toJson(history));
+
+    } catch (Exception e) {
+        System.out.println("[ERROR] Exception in handleGetFilteredHistory: " + e.getMessage());
+        e.printStackTrace();
+
+        Map<String, Object> errorResponse = new HashMap<>();
+        errorResponse.put("success", false);
+        errorResponse.put("message", "Error loading history: " + e.getMessage());
+        out.print(gson.toJson(errorResponse));
+    }
+}
 }
