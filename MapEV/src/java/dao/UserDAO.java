@@ -294,8 +294,8 @@ public class UserDAO {
     }
 
     public List<User> getAllDrivers() throws Exception {
-//        String sql = "SELECT UserId, FullName, Email, WalletBalance FROM Users WHERE Role = 'DRIVER' AND Status = 'ACTIVE'";
-        String sql = "SELECT UserId, FullName, Email, WalletBalance FROM Users WHERE Role = 'DRIVER'";
+        String sql = "SELECT UserId, FullName, Email, WalletBalance FROM Users WHERE Role = 'DRIVER' AND Status = 'Active'";
+//        String sql = "SELECT UserId, FullName, Email, WalletBalance FROM Users WHERE Role = 'DRIVER'";
 
         List<User> drivers = new ArrayList<>();
 

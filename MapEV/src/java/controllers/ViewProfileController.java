@@ -76,22 +76,14 @@ public class ViewProfileController extends HttpServlet {
             List<Vehicle> vehicles = vehicleDAO.getVehiclesByUserId(userId);
             request.setAttribute("vehicles", vehicles);
 
-            // Kwh Consumed
+            // Load session info
             ChargingSessionDAO sessionDAO = new ChargingSessionDAO();
-            double totalKWh = sessionDAO.getTotalKWhByUser(userId);
-            session.setAttribute("totalKWhConsumed", totalKWh);
+            Map<String, Object> profileStats = sessionDAO.getTotalStatsByUserAndDateRange(userId, null, null);
 
-            // Total Charged
-            int totalChargingSession = sessionDAO.getTotalChargingSessionsByUserId(userId);
-            session.setAttribute("totalChargingSession", totalChargingSession);
-
-            // Total Charging Time
-            String totalChargingTime = sessionDAO.getTotalChargingTimeByUser(userId);
-            session.setAttribute("totalChargingTime", totalChargingTime);
-
-            // Total Cost
-            double totalCost = sessionDAO.getTotalChargingCost(userId);
-            session.setAttribute("totalCost", totalCost);
+            session.setAttribute("totalKWhConsumed", profileStats.get("totalEnergy"));
+            session.setAttribute("totalChargingSession", profileStats.get("totalSessions"));
+            session.setAttribute("totalChargingTime", profileStats.get("totalChargingTime"));
+            session.setAttribute("totalCost", profileStats.get("totalCost"));
 
             // Load Vehicle Templates for dropdowns
             VehicleTemplateDAO templateDAO = new VehicleTemplateDAO();
@@ -110,22 +102,22 @@ public class ViewProfileController extends HttpServlet {
             request.setAttribute("brandModelJson", brandModelJson);
 
             if ("getVehicleTemplate".equals(action)) {
-            String brandName = request.getParameter("brandName");
-            String modelName = request.getParameter("modelName");
+                String brandName = request.getParameter("brandName");
+                String modelName = request.getParameter("modelName");
 
-            VehicleTemplate template = templateDAO.getTemplateByBrandAndModel(brandName, modelName);
+                VehicleTemplate template = templateDAO.getTemplateByBrandAndModel(brandName, modelName);
 
-            if (template != null) {
-                response.setContentType("application/json");
-                response.setCharacterEncoding("UTF-8");
+                if (template != null) {
+                    response.setContentType("application/json");
+                    response.setCharacterEncoding("UTF-8");
 
-                response.getWriter().write(gson.toJson(template));
-            } else {
-                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                response.getWriter().write("{\"error\":\"Template not found\"}");
+                    response.getWriter().write(gson.toJson(template));
+                } else {
+                    response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                    response.getWriter().write("{\"error\":\"Template not found\"}");
+                }
+                return;
             }
-            return;
-        }
 
             // Forward to profile page
             request.setAttribute("activePage", "profile");

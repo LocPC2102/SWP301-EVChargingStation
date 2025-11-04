@@ -1752,7 +1752,7 @@
                             <span class="summary-label">Energy Consumed</span>
                             <span class="summary-value">
                                 <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.energyDeliveredKWH}"
-                                                  type="number" maxFractionDigits="2" /> kWh
+                                                  type="number" maxFractionDigits="3" /> kWh
                             </span>
                         </div> 
                         <div class="summary-row highlight-row">
@@ -1783,14 +1783,47 @@
                         <div class="summary-row">
                             <span class="summary-label">Total Cost</span>
                             <span class="summary-value">
-                                <c:if test="${not empty sessionScope.activeSubscription and sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                <%-- Logic hiển thị badge subscription --%>
+                                <c:set var="shouldShowBadge" value="false" />
+                                <c:set var="shouldShowDiscount" value="false" />
+
+                                <c:if test="${not empty sessionScope.activeSubscription}">
+                                    <%-- Check if it's Free Plan --%>
+                                    <c:choose>
+                                        <c:when test="${sessionScope.activeSubscription.planName eq 'Free Plan'}">
+                                            <%-- Free Plan: only show badge if there's remaining free kWh --%>
+                                            <c:set var="monthlyFreeKWH" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />
+                                            <c:set var="usedFreeKWH" value="${sessionScope.activeSubscription.usedFreeKWH}" />
+                                            <c:set var="remainingKWH" value="${monthlyFreeKWH - usedFreeKWH}" />
+
+                                            <c:if test="${remainingKWH gt 0}">
+                                                <c:set var="shouldShowBadge" value="true" />
+                                                <c:if test="${sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                                    <c:set var="shouldShowDiscount" value="true" />
+                                                </c:if>
+                                            </c:if>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <%-- Paid Plan: always show badge --%>
+                                            <c:set var="shouldShowBadge" value="true" />
+                                            <c:if test="${sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                                <c:set var="shouldShowDiscount" value="true" />
+                                            </c:if>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </c:if>
+
+                                <%-- Display badge if conditions are met --%>
+                                <c:if test="${shouldShowBadge}">
                                     <span class="membership-badge" style="font-size: 12px; padding: 4px 10px; margin-right: 8px;">
                                         <i class='bx bxs-crown'></i>
                                         ${sessionScope.activeSubscription.planName}
                                     </span>
                                 </c:if>
+
+                                <%-- Display cost with or without discount --%>
                                 <c:choose>
-                                    <c:when test="${sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                    <c:when test="${shouldShowDiscount}">
                                         <span style="text-decoration: line-through; color: #9ca3af;">
                                             <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.originalCost}" type="number" groupingUsed="true" maxFractionDigits="0" /> VND
                                         </span>
@@ -1802,7 +1835,7 @@
                                     </c:otherwise>
                                 </c:choose>
                             </span>
-                        </div>                      
+                        </div>                   
                     </div>
                 </c:if>
                 <div class="summary-actions">
@@ -2254,7 +2287,7 @@
             }
 
             updateBatteryAndSessionInfo();
-//            setInterval(updateBatteryAndSessionInfo, 1000);
+            setInterval(updateBatteryAndSessionInfo, 1000);
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {

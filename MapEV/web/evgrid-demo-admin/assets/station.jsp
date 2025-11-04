@@ -658,8 +658,6 @@
     }
 
     .station-stat-card {
-        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-        border: 2px solid #10b981;
         border-radius: 12px;
         padding: 20px;
         text-align: center;
@@ -667,7 +665,7 @@
     }
 
     body.dark-mode .station-stat-card {
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.15) 100%);
+        background: linear-gradient(135deg, #047857 0%, #059669 100%);
         border-color: rgba(16, 185, 129, 0.3);
     }
 
@@ -711,65 +709,88 @@
 
     /* Different colors for different stats */
     .station-stat-card.revenue {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        border-color: #f59e0b;
+        background: linear-gradient(135deg, #fda085 0%, #f6d365 100%);
     }
 
     body.dark-mode .station-stat-card.revenue {
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.15) 100%);
-        border-color: rgba(245, 158, 11, 0.3);
+        background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
     }
 
     .station-stat-card.revenue .station-stat-icon {
-        color: #f59e0b;
+        color: white;
     }
 
     .station-stat-card.revenue .station-stat-value {
-        color: #92400e;
+        color: white;
     }
 
     body.dark-mode .station-stat-card.revenue .station-stat-value {
-        color: #fbbf24;
+        color: white;
     }
 
     .station-stat-card.revenue .station-stat-label {
-        color: #b45309;
+        color: white;
     }
 
     body.dark-mode .station-stat-card.revenue .station-stat-label {
-        color: #fcd34d;
+        color: white;
     }
 
     .station-stat-card.sessions {
-        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-        border-color: #3b82f6;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
     }
 
     body.dark-mode .station-stat-card.sessions {
-        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.15) 100%);
-        border-color: rgba(59, 130, 246, 0.3);
+        background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
     }
 
     .station-stat-card.sessions .station-stat-icon {
-        color: #3b82f6;
+        color: white;
     }
 
     .station-stat-card.sessions .station-stat-value {
-        color: #1e3a8a;
+        color: white;
     }
 
     body.dark-mode .station-stat-card.sessions .station-stat-value {
-        color: #60a5fa;
+        color: white;
     }
 
     .station-stat-card.sessions .station-stat-label {
-        color: #1e40af;
+        color: white;
     }
 
     body.dark-mode .station-stat-card.sessions .station-stat-label {
-        color: #93c5fd;
+        color: white;
     }
 
+    .station-stat-card.energy {
+        background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
+    }
+
+    body.dark-mode .station-stat-card.energy {
+        background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
+    }
+
+    .station-stat-card.energy .station-stat-icon {
+        color: white;
+    }
+
+    .station-stat-card.energy .station-stat-value {
+        color: white;
+    }
+
+    body.dark-mode .station-stat-card.energy .station-stat-value {
+        color: white;
+    }
+
+    .station-stat-card.energy .station-stat-label {
+        color: white;
+    }
+
+    body.dark-mode .station-stat-card.energy .station-stat-label {
+        color: white;
+    }
     /* ========== DATE FILTER SECTION ========== */
     .date-filter-section {
         background: #f9fafb;
@@ -1080,11 +1101,11 @@
     }
 
     .revenue-stat-card.revenue-card {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        background: linear-gradient(135deg, #fda085 0%, #f6d365 100%);
     }
 
     body.dark-mode .revenue-stat-card.revenue-card {
-        background: linear-gradient(135deg, #be185d 0%, #dc2626 100%);
+        background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
     }
 
     .revenue-stat-card.sessions-card {
@@ -1096,11 +1117,11 @@
     }
 
     .revenue-stat-card.energy-card {
-        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
     }
 
     body.dark-mode .revenue-stat-card.energy-card {
-        background: linear-gradient(135deg, #047857 0%, #059669 100%);
+        background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
     }
 
     .revenue-stat-card h4 {
@@ -1262,7 +1283,7 @@
     .new-filter-form {
         margin: 0;
     }
-    
+
     .content-card h2 {
         padding-bottom: 0 !important;
         margin-bottom: 0 !important;
@@ -2168,7 +2189,7 @@
                     statsHtml += '</div>';
 
                     // Total kWh Card
-                    statsHtml += '<div class="station-stat-card">';
+                    statsHtml += '<div class="station-stat-card energy">';
                     statsHtml += '  <div class="station-stat-icon"><i class="fas fa-bolt"></i></div>';
                     statsHtml += '  <div class="station-stat-value">' + parseFloat(stats.totalKWh).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kWh</div>';
                     statsHtml += '  <div class="station-stat-label">Total Energy Consumed</div>';
