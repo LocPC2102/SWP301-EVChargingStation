@@ -1022,6 +1022,30 @@
         color: #fbbf24;
     }
 
+    .pole-full-badge {
+        font-size: 11px;
+        padding: 4px 8px;
+        background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+        color: #6b7280;
+        border-radius: 6px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .pole-full-badge i {
+        color: #10b981;
+    }
+
+    body.dark-mode .pole-full-badge {
+        background: rgba(107, 114, 128, 0.2);
+        color: #9ca3af;
+    }
+
+    body.dark-mode .pole-full-badge i {
+        color: #34d399;
+    }
     /* ========== REVENUE STATS SECTION ========== */
     .revenue-stats-section {
         margin: 30px 0 20px 0;
@@ -2244,10 +2268,13 @@
                             polesHtml += '    <div class="pole-name-modal">⚡ ' + pole.poleName + '</div>';
                             polesHtml += '    <div style="display:flex; gap:8px; align-items:center;">';
 
-                            // Add Connector Button
-                            polesHtml += '      <button class="btn-action btn-edit" onclick="openAddConnectorModal(\'' + pole.poleId + '\', \'' + data.stationId + '\')" style="padding:4px 8px; font-size:12px;">';
-                            polesHtml += '        <i class="fas fa-plus"></i> Add Connector';
-                            polesHtml += '      </button>';
+                            const connectorCount = pole.connectors ? pole.connectors.length : 0;
+
+                            if (connectorCount < 2) {
+                                polesHtml += '      <button class="btn-action btn-edit" onclick="openAddConnectorModal(\'' + pole.poleId + '\', \'' + data.stationId + '\')" style="padding:4px 8px; font-size:12px;">';
+                                polesHtml += '        <i class="fas fa-plus"></i> Add Connector';
+                                polesHtml += '      </button>';
+                            }
 
                             // Pole Status Dropdown
                             polesHtml += '      <select class="status-select-inline" onchange="updatePoleStatus(\'' + pole.poleId + '\', this.value)">';
