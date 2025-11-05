@@ -4,13 +4,16 @@ import com.google.gson.Gson;
 import dao.StationDAO;
 import dao.PoleDAO;
 import dao.ConnectorDAO;
+import dto.ConnectorDTO;
 import dto.StationDTO;
+import job.EmailNotificationService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @WebServlet("/StationAdminController")
@@ -19,6 +22,7 @@ public class StationAdminController extends HttpServlet {
     private final StationDAO stationDAO = new StationDAO();
     private final PoleDAO poleDAO = new PoleDAO();
     private final ConnectorDAO connectorDAO = new ConnectorDAO();
+    private final EmailNotificationService emailService = new EmailNotificationService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -26,7 +30,9 @@ public class StationAdminController extends HttpServlet {
 
         String action = request.getParameter("action");
 
-        if ("getStationDetail".equals(action)) {
+        if ("manageStations".equals(action)) {
+            handleManageStations(request, response);
+        } else if ("getStationDetail".equals(action)) {
             handleGetStationDetail(request, response);
         } else if ("getStationForEdit".equals(action)) {
             handleGetStationForEdit(request, response);
@@ -69,13 +75,119 @@ public class StationAdminController extends HttpServlet {
         }
     }
 
+    private void handleManageStations(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String url = "/evgrid-demo-admin/assets/admin-dashboard.jsp";
+
+        try {
+            // Read filter parameters
+            String searchName = request.getParameter("searchName");
+            String statusFilter = request.getParameter("statusFilter");
+
+            // Search stations
+            List<StationDTO> stations = stationDAO.searchStations(
+                    searchName,
+                    null,
+                    null,
+                    statusFilter,
+                    null,
+                    null,
+                    null
+            );
+
+            // Calculate connector summary
+            for (StationDTO station : stations) {
+                List<ConnectorDTO> connectors = station.getConnectors();
+                long totalConnectors = 0;
+                long availableConnectors = 0;
+                if (connectors != null && !connectors.isEmpty()) {
+                    totalConnectors = connectors.size();
+                    availableConnectors = connectors.stream()
+                            .filter(c -> "Available".equalsIgnoreCase(c.getStatus()))
+                            .count();
+                }
+                station.setConnectorSummary(availableConnectors + "/" + totalConnectors);
+            }
+
+            request.setAttribute("stationList", stations);
+            request.setAttribute("view", "/evgrid-demo-admin/assets/station.jsp");
+            request.setAttribute("activePage", "stations");
+
+            // Send current filter values back
+            request.setAttribute("currentSearchName", searchName);
+            request.setAttribute("currentStatusFilter", statusFilter);
+
+            // Get and set station statistics
+            try {
+                Map<String, Integer> stats = stationDAO.getStationStatistics();
+                request.setAttribute("totalStations", stats.get("totalStations"));
+                request.setAttribute("activeStations", stats.get("activeStations"));
+                request.setAttribute("inactiveStations", stats.get("inactiveStations"));
+                
+                // Get overall statistics (revenue, sessions, energy) for all stations
+                // Check for date filter parameters
+                String statisticsFromDate = request.getParameter("statisticsFromDate");
+                String statisticsToDate = request.getParameter("statisticsToDate");
+                
+                Map<String, Object> overallStats = stationDAO.getAllStationsStatistics(statisticsFromDate, statisticsToDate);
+                request.setAttribute("totalRevenue", overallStats.get("totalRevenue"));
+                request.setAttribute("totalSessions", overallStats.get("totalSessions"));
+                request.setAttribute("totalKWh", overallStats.get("totalKWh"));
+                
+                // Pass date parameters back to JSP for display
+                if (statisticsFromDate != null && !statisticsFromDate.isEmpty()) {
+                    request.setAttribute("statisticsFromDate", statisticsFromDate);
+                }
+                if (statisticsToDate != null && !statisticsToDate.isEmpty()) {
+                    request.setAttribute("statisticsToDate", statisticsToDate);
+                }
+            } catch (Exception e) {
+                log("Error loading station statistics: " + e.getMessage(), e);
+                request.setAttribute("totalStations", 0);
+                request.setAttribute("activeStations", 0);
+                request.setAttribute("inactiveStations", 0);
+                request.setAttribute("totalRevenue", 0.0);
+                request.setAttribute("totalSessions", 0);
+                request.setAttribute("totalKWh", 0.0);
+            }
+
+        } catch (Exception e) {
+            log("Error at handleManageStations: " + e.toString());
+            e.printStackTrace();
+            request.setAttribute("errorMessage", "Could not load station list.");
+            request.setAttribute("view", "/evgrid-demo-admin/assets/station.jsp");
+            request.setAttribute("activePage", "stations");
+        } finally {
+            request.getRequestDispatcher(url).forward(request, response);
+        }
+    }
+
     private void handleGetStationDetail(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
         String stationId = request.getParameter("stationId");
+        String fromDate = request.getParameter("fromDate");
+        String toDate = request.getParameter("toDate");
 
         try {
+            // 1. Get station basic info with poles & connectors
             Map<String, Object> stationData = stationDAO.getStationWithPolesAndConnectors(stationId);
+
+            // 2. Get statistics (with optional date filter)
+            Map<String, Object> statistics = stationDAO.getStationStatistics(stationId, fromDate, toDate);
+
+            // 3. Merge statistics into response
+            stationData.put("totalRevenue", statistics.get("totalRevenue"));
+            stationData.put("totalSessions", statistics.get("totalSessions"));
+            stationData.put("totalKWh", statistics.get("totalKWh"));
+
+            // 4. Add date range info for debugging
+            if (fromDate != null && toDate != null) {
+                stationData.put("dateRange", fromDate + " to " + toDate);
+            } else {
+                stationData.put("dateRange", "All Time");
+            }
 
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
@@ -83,10 +195,10 @@ public class StationAdminController extends HttpServlet {
             Gson gson = new Gson();
             response.getWriter().write(gson.toJson(stationData));
 
-            System.out.println("[INFO] Loaded station detail: " + stationId);
+            System.out.println("[INFO] Loaded station detail: - StationAdminController.java:88" + stationId);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleGetStationDetail: " + e.getMessage());
+            System.out.println("[ERROR] handleGetStationDetail: - StationAdminController.java:91" + e.getMessage());
             e.printStackTrace();
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.getWriter().write("{\"error\":\"Failed to load station details\"}");
@@ -110,7 +222,7 @@ public class StationAdminController extends HttpServlet {
                     || status == null) {
 
                 request.getSession().setAttribute("error", "All required fields must be filled.");
-                response.sendRedirect(request.getContextPath() + "/MainController?action=manageStations");
+                response.sendRedirect(request.getContextPath() + "/StationAdminController?action=manageStations");
                 return;
             }
 
@@ -119,7 +231,7 @@ public class StationAdminController extends HttpServlet {
 
             if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
                 request.getSession().setAttribute("error", "Invalid coordinates range.");
-                response.sendRedirect(request.getContextPath() + "/MainController?action=manageStations");
+                response.sendRedirect(request.getContextPath() + "/StationAdminController?action=manageStations");
                 return;
             }
 
@@ -127,21 +239,21 @@ public class StationAdminController extends HttpServlet {
 
             if (success) {
                 request.getSession().setAttribute("message", "Station created successfully!");
-                System.out.println("[INFO] Station created: " + stationName);
+                System.out.println("[INFO] Station created: - StationAdminController.java:132" + stationName);
             } else {
                 request.getSession().setAttribute("error", "Failed to create station.");
             }
 
-            response.sendRedirect(request.getContextPath() + "/MainController?action=manageStations");
+            response.sendRedirect(request.getContextPath() + "/StationAdminController?action=manageStations");
 
         } catch (NumberFormatException e) {
             request.getSession().setAttribute("error", "Invalid number format for coordinates.");
-            response.sendRedirect(request.getContextPath() + "/MainController?action=manageStations");
+            response.sendRedirect(request.getContextPath() + "/StationAdminController?action=manageStations");
         } catch (Exception e) {
-            System.out.println("[ERROR] handleCreateStation: " + e.getMessage());
+            System.out.println("[ERROR] handleCreateStation: - StationAdminController.java:143" + e.getMessage());
             e.printStackTrace();
             request.getSession().setAttribute("error", "System error. Failed to create station.");
-            response.sendRedirect(request.getContextPath() + "/MainController?action=manageStations");
+            response.sendRedirect(request.getContextPath() + "/StationAdminController?action=manageStations");
         }
     }
 
@@ -168,12 +280,13 @@ public class StationAdminController extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/MainController?action=manageStations");
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateStation: " + e.getMessage());
+            System.out.println("[ERROR] handleUpdateStation: - StationAdminController.java:173" + e.getMessage());
             e.printStackTrace();
             request.getSession().setAttribute("error", "System error.");
             response.sendRedirect(request.getContextPath() + "/MainController?action=manageStations");
         }
     }
+
 
     private void handleUpdateStationStatus(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -181,22 +294,64 @@ public class StationAdminController extends HttpServlet {
         try {
             String stationId = request.getParameter("stationId");
             String status = request.getParameter("status");
+            String stationName = stationDAO.getStationNameById(stationId);
 
+            System.out.println("[CONTROLLER] ===== UPDATE STATION STATUS ===== - StationAdminController.java:188");
+            System.out.println("[CONTROLLER] Station: - StationAdminController.java:189" + stationName + " (" + stationId + ")");
+            System.out.println("[CONTROLLER] New Status: - StationAdminController.java:190" + status);
+
+            // ✅ NẾU ĐANG BẬT LẠI STATION → CLEANUP TRƯỚC
+            if ("Active".equals(status)) {
+                try {
+                    job.ConnectorStatusCleanupJob cleanupJob = new job.ConnectorStatusCleanupJob();
+                    int cleaned = cleanupJob.cleanupStaleConnectorStatus();
+                    System.out.println("[CONTROLLER] Precleanup: - StationAdminController.java:197" + cleaned + " connectors fixed");
+                } catch (Exception e) {
+                    System.out.println("[CONTROLLER WARN] Cleanup failed: - StationAdminController.java:199" + e.getMessage());
+                }
+            }
+
+            // ✅ UPDATE STATION (ĐỒNG BỘ - ĐỢI COMMIT XONG)
             boolean success = stationDAO.updateStationStatus(stationId, status);
 
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
 
             if (success) {
-                response.getWriter().write("{\"success\":true,\"message\":\"Station status updated\"}");
+                System.out.println("[CONTROLLER] ✓ Station status updated successfully - StationAdminController.java:210");
+
+                // ✅ GỬI EMAIL + STOP SESSIONS (ĐỒNG BỘ - KHÔNG DÙNG THREAD)
+                if ("Inactive".equals(status) || "Maintenance".equals(status)) {
+                    try {
+                        System.out.println("[CONTROLLER] Starting email notification (synchronous)... - StationAdminController.java:215");
+
+                        // ✅ GỌI TRỰC TIẾP - KHÔNG DÙNG new Thread(...)
+                        emailService.notifyStationStatusChange(stationId, stationName, status);
+
+                        System.out.println("[CONTROLLER] ✓ Email notification completed - StationAdminController.java:220");
+
+                    } catch (Exception e) {
+                        System.out.println("[CONTROLLER ERROR] Email notification failed: - StationAdminController.java:223" + e.getMessage());
+                        e.printStackTrace();
+                        // ❌ KHÔNG throw exception - vẫn trả về success cho admin
+                    }
+                }
+
+                response.getWriter().write("{\"success\":true,\"message\":\"Station status updated successfully\"}");
+
             } else {
-                response.getWriter().write("{\"success\":false,\"message\":\"Failed to update status\"}");
+                System.out.println("[CONTROLLER] ✗ Failed to update station status - StationAdminController.java:232");
+                response.getWriter().write("{\"success\":false,\"message\":\"Failed to update station status\"}");
             }
 
+            System.out.println("[CONTROLLER] ===== COMPLETED ===== - StationAdminController.java:236");
+
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateStationStatus: " + e.getMessage());
+            System.out.println("[CONTROLLER ERROR] handleUpdateStationStatus: - StationAdminController.java:239" + e.getMessage());
             e.printStackTrace();
+
             response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
         }
     }
@@ -206,13 +361,13 @@ public class StationAdminController extends HttpServlet {
 
         try {
             String stationId = request.getParameter("stationId");
-            String deleteType = request.getParameter("deleteType"); // "soft" or "hard"
+            String deleteType = request.getParameter("deleteType");
 
             boolean success;
             if ("hard".equals(deleteType)) {
                 success = stationDAO.hardDeleteStation(stationId);
             } else {
-                success = stationDAO.deleteStation(stationId); // Soft delete
+                success = stationDAO.deleteStation(stationId);
             }
 
             response.setContentType("application/json");
@@ -225,7 +380,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleDeleteStation: " + e.getMessage());
+            System.out.println("[ERROR] handleDeleteStation: - StationAdminController.java:272" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -239,19 +394,34 @@ public class StationAdminController extends HttpServlet {
             String poleId = request.getParameter("poleId");
             String status = request.getParameter("status");
 
+            Map<String, String> poleInfo = poleDAO.getPoleInfo(poleId);
+            String poleName = poleInfo.get("poleName");
+            String stationName = poleInfo.get("stationName");
+
             boolean success = poleDAO.updatePoleStatus(poleId, status);
 
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
 
             if (success) {
+                if ("Inactive".equals(status) || "Maintenance".equals(status)) {
+                    try {
+                        System.out.println("[CONTROLLER] Starting email notification for pole (synchronous)... - StationAdminController.java:300");
+                        emailService.notifyPoleStatusChange(poleId, poleName, stationName, status);
+                        System.out.println("[CONTROLLER] ✓ Email notification completed - StationAdminController.java:302");
+                    } catch (Exception e) {
+                        System.out.println("[CONTROLLER ERROR] Email failed: - StationAdminController.java:304" + e.getMessage());
+                        e.printStackTrace();
+                    }
+                }
+
                 response.getWriter().write("{\"success\":true,\"message\":\"Pole status updated\"}");
             } else {
                 response.getWriter().write("{\"success\":false,\"message\":\"Failed to update pole status\"}");
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdatePoleStatus: " + e.getMessage());
+            System.out.println("[ERROR] handleUpdatePoleStatus: - StationAdminController.java:315" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -276,7 +446,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleDeletePole: " + e.getMessage());
+            System.out.println("[ERROR] handleDeletePole: - StationAdminController.java:340" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -302,7 +472,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateConnectorPrice: " + e.getMessage());
+            System.out.println("[ERROR] handleUpdateConnectorPrice: - StationAdminController.java:366" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -316,19 +486,42 @@ public class StationAdminController extends HttpServlet {
             String connectorId = request.getParameter("connectorId");
             String status = request.getParameter("status");
 
+            if ("Charging".equals(status) || "Booking".equals(status)) {
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.getWriter().write("{\"success\":false,\"message\":\"❌ Cannot manually set status to Charging or Booking.\"}");
+                return;
+            }
+
+            Map<String, String> connectorInfo = connectorDAO.getConnectorInfo(connectorId);
+            String connectorType = connectorInfo.get("chargingType");
+            String poleName = connectorInfo.get("poleName");
+            String stationName = connectorInfo.get("stationName");
+
             boolean success = connectorDAO.updateConnectorStatus(connectorId, status);
 
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
 
             if (success) {
+                if ("Unavailable".equals(status) || "Maintenance".equals(status)) {
+                    try {
+                        System.out.println("[CONTROLLER] Starting email notification for connector (synchronous)... - StationAdminController.java:402");
+                        emailService.notifyConnectorStatusChange(connectorId, connectorType, poleName, stationName, status);
+                        System.out.println("[CONTROLLER] ✓ Email notification completed - StationAdminController.java:404");
+                    } catch (Exception e) {
+                        System.out.println("[CONTROLLER ERROR] Email failed: - StationAdminController.java:406" + e.getMessage());
+                        e.printStackTrace();
+                    }
+                }
+
                 response.getWriter().write("{\"success\":true,\"message\":\"Connector status updated\"}");
             } else {
                 response.getWriter().write("{\"success\":false,\"message\":\"Failed to update connector status\"}");
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateConnectorStatus: " + e.getMessage());
+            System.out.println("[ERROR] handleUpdateConnectorStatus: - StationAdminController.java:417" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -353,7 +546,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleDeleteConnector: " + e.getMessage());
+            System.out.println("[ERROR] handleDeleteConnector: - StationAdminController.java:442" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -386,7 +579,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleCreatePole: " + e.getMessage());
+            System.out.println("[ERROR] handleCreatePole: - StationAdminController.java:475" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -398,18 +591,57 @@ public class StationAdminController extends HttpServlet {
 
         try {
             String poleId = request.getParameter("poleId");
+
+            int currentConnectorCount = connectorDAO.getConnectorCountByPole(poleId);
+
+            if (currentConnectorCount >= 2) {
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.getWriter().write("{\"success\":false,\"message\":\"❌ Maximum 2 connectors per pole!\"}");
+                return;
+            }
+
             String chargingType = request.getParameter("chargingType");
             String chargingLevel = request.getParameter("chargingLevel");
+            String maxPowerStr = request.getParameter("maxPowerKW");
             String position = request.getParameter("position");
-            String status = request.getParameter("status");
+            String priceStr = request.getParameter("basePricePerKWH");
             String typeDescription = request.getParameter("typeDescription");
+            String status = request.getParameter("status");
 
-            double maxPowerKW = Double.parseDouble(request.getParameter("maxPowerKW"));
-            double basePricePerKWH = Double.parseDouble(request.getParameter("basePricePerKWH"));
+            if (connectorDAO.isPositionOccupied(poleId, position)) {
+                response.setContentType("application/json");
+                response.setCharacterEncoding("UTF-8");
+                response.getWriter().write("{\"success\":false,\"message\":\"❌ Position already occupied!\"}");
+                return;
+            }
+
+            if (poleId == null || chargingType == null || chargingLevel == null
+                    || maxPowerStr == null || position == null || priceStr == null) {
+
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\":false,\"message\":\"All required fields must be filled\"}");
+                return;
+            }
+
+            double maxPowerKW = Double.parseDouble(maxPowerStr);
+            double basePricePerKWH = Double.parseDouble(priceStr);
+
+            if (maxPowerKW <= 0 || basePricePerKWH < 0) {
+                response.setContentType("application/json");
+                response.getWriter().write("{\"success\":false,\"message\":\"Invalid power or price value\"}");
+                return;
+            }
 
             String connectorId = connectorDAO.createConnector(
-                    poleId, chargingType, chargingLevel, maxPowerKW,
-                    position, basePricePerKWH, typeDescription, status
+                    poleId,
+                    chargingType,
+                    chargingLevel,
+                    maxPowerKW,
+                    position,
+                    basePricePerKWH,
+                    typeDescription,
+                    status
             );
 
             response.setContentType("application/json");
@@ -417,12 +649,16 @@ public class StationAdminController extends HttpServlet {
 
             if (connectorId != null) {
                 response.getWriter().write("{\"success\":true,\"message\":\"Connector created successfully\",\"connectorId\":\"" + connectorId + "\"}");
+                System.out.println("[INFO] New connector created: - StationAdminController.java:545" + connectorId);
             } else {
                 response.getWriter().write("{\"success\":false,\"message\":\"Failed to create connector\"}");
             }
 
+        } catch (NumberFormatException e) {
+            response.setContentType("application/json");
+            response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
         } catch (Exception e) {
-            System.out.println("[ERROR] handleCreateConnector: " + e.getMessage());
+            System.out.println("[ERROR] handleCreateConnector: - StationAdminController.java:554" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -444,7 +680,6 @@ public class StationAdminController extends HttpServlet {
                 return;
             }
 
-            // Convert to JSON
             Map<String, Object> data = new HashMap<>();
             data.put("stationId", station.getStationId());
             data.put("stationName", station.getName());
@@ -461,17 +696,16 @@ public class StationAdminController extends HttpServlet {
             Gson gson = new Gson();
             response.getWriter().write(gson.toJson(data));
 
-            System.out.println("[INFO] Loaded station for edit: " + stationId);
+            System.out.println("[INFO] Loaded station for edit: - StationAdminController.java:593" + stationId);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleGetStationForEdit: " + e.getMessage());
+            System.out.println("[ERROR] handleGetStationForEdit: - StationAdminController.java:596" + e.getMessage());
             e.printStackTrace();
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.getWriter().write("{\"error\":\"Failed to load station\"}");
         }
     }
 
-// ✅ NEW METHOD: Update station with full info including BookingFee
     private void handleUpdateStationFull(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -485,7 +719,6 @@ public class StationAdminController extends HttpServlet {
             String status = request.getParameter("status");
             String bookingFeeStr = request.getParameter("bookingFee");
 
-            // Validate
             if (stationId == null || stationName == null || stationName.trim().isEmpty()
                     || address == null || address.trim().isEmpty()
                     || latitudeStr == null || longitudeStr == null
@@ -500,7 +733,6 @@ public class StationAdminController extends HttpServlet {
             double longitude = Double.parseDouble(longitudeStr);
             double bookingFee = Double.parseDouble(bookingFeeStr);
 
-            // Validate ranges
             if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
                 response.setContentType("application/json");
                 response.getWriter().write("{\"success\":false,\"message\":\"Invalid coordinates range\"}");
@@ -513,7 +745,6 @@ public class StationAdminController extends HttpServlet {
                 return;
             }
 
-            // Update
             boolean success = stationDAO.updateStationWithBookingFee(
                     stationId, stationName, address, latitude, longitude,
                     serviceHours, status, bookingFee
@@ -532,7 +763,7 @@ public class StationAdminController extends HttpServlet {
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateStationFull: " + e.getMessage());
+            System.out.println("[ERROR] handleUpdateStationFull: - StationAdminController.java:663" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -560,10 +791,10 @@ public class StationAdminController extends HttpServlet {
             Gson gson = new Gson();
             response.getWriter().write(gson.toJson(data));
 
-            System.out.println("[INFO] Loaded connector for edit: " + connectorId);
+            System.out.println("[INFO] Loaded connector for edit: - StationAdminController.java:691" + connectorId);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleGetConnectorForEdit: " + e.getMessage());
+            System.out.println("[ERROR] handleGetConnectorForEdit: - StationAdminController.java:694" + e.getMessage());
             e.printStackTrace();
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.getWriter().write("{\"error\":\"Failed to load connector\"}");
@@ -583,7 +814,6 @@ public class StationAdminController extends HttpServlet {
             String status = request.getParameter("status");
             String typeDescription = request.getParameter("typeDescription");
 
-            // ✅ VALIDATION 1: Check required fields
             if (connectorId == null || chargingType == null || chargingLevel == null
                     || maxPowerStr == null || priceStr == null || position == null || status == null) {
 
@@ -592,7 +822,6 @@ public class StationAdminController extends HttpServlet {
                 return;
             }
 
-            // ✅ VALIDATION 2: Block Charging/Booking status
             if ("Charging".equals(status) || "Booking".equals(status)) {
                 response.setContentType("application/json");
                 response.setCharacterEncoding("UTF-8");
@@ -600,7 +829,6 @@ public class StationAdminController extends HttpServlet {
                 return;
             }
 
-            // ✅ VALIDATION 3: Only allow Available, Unavailable, Maintenance
             if (!Arrays.asList("Available", "Unavailable", "Maintenance").contains(status)) {
                 response.setContentType("application/json");
                 response.getWriter().write("{\"success\":false,\"message\":\"Invalid status value. Allowed: Available, Unavailable, Maintenance\"}");
@@ -610,14 +838,12 @@ public class StationAdminController extends HttpServlet {
             double maxPowerKW = Double.parseDouble(maxPowerStr);
             double basePricePerKWH = Double.parseDouble(priceStr);
 
-            // ✅ VALIDATION 4: Check numeric ranges
             if (maxPowerKW <= 0 || basePricePerKWH < 0) {
                 response.setContentType("application/json");
                 response.getWriter().write("{\"success\":false,\"message\":\"Invalid power or price value\"}");
                 return;
             }
 
-            // Update
             boolean success = connectorDAO.updateConnectorFull(
                     connectorId, chargingType, chargingLevel, maxPowerKW,
                     basePricePerKWH, position, status, typeDescription
@@ -628,7 +854,7 @@ public class StationAdminController extends HttpServlet {
 
             if (success) {
                 response.getWriter().write("{\"success\":true,\"message\":\"✅ Connector updated successfully\"}");
-                System.out.println("[INFO] Connector updated: " + connectorId + " -> Status: " + status);
+                System.out.println("[INFO] Connector updated: - StationAdminController.java:759" + connectorId + " -> Status: " + status);
             } else {
                 response.getWriter().write("{\"success\":false,\"message\":\"Failed to update connector\"}");
             }
@@ -637,7 +863,7 @@ public class StationAdminController extends HttpServlet {
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateConnectorFull: " + e.getMessage());
+            System.out.println("[ERROR] handleUpdateConnectorFull: - StationAdminController.java:768" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");

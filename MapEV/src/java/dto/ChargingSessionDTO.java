@@ -37,8 +37,17 @@ public class ChargingSessionDTO {
     private String licensePlate;
     private double batteryCapacityKWH;
     private double maxChargingPowerKW;
+    private double originalCost;
+    
+    //  User/Driver info fields
+    private String userFullName;
+    private String userPhone;
+    private String userCCCD;
+    private String userEmail;
 
-    private double originalCost; 
+    // Connector position
+    private String connectorPosition;
+    
     // Random generator for initial SOC
     private static final Random random = new Random();
 
@@ -47,7 +56,6 @@ public class ChargingSessionDTO {
     }
 
     // Constructor with core fields (updated to use double)
-
     public ChargingSessionDTO(String sessionId, String userId, String vehicleId, String connectorId, String bookingId, double basePricePerKWH, double appliedPricePerKWH, String subscriptionId, Timestamp startTime, Timestamp endTime, double energyDeliveredKWH, double freeKWhUsed, double totalCost, String status, String userInvoiceId, Timestamp createdAt, String stationName, String poleName, String connectorType, String vehicleName, String licensePlate, double batteryCapacityKWH, double maxChargingPowerKW, double originalCost) {
         this.sessionId = sessionId;
         this.userId = userId;
@@ -82,7 +90,6 @@ public class ChargingSessionDTO {
     public void setOriginalCost(double originalCost) {
         this.originalCost = originalCost;
     }
-
 
     // ===== BUSINESS LOGIC METHODS =====
     /**
@@ -409,5 +416,45 @@ public class ChargingSessionDTO {
 
     public void setMaxChargingPowerKW(double maxChargingPowerKW) {
         this.maxChargingPowerKW = maxChargingPowerKW;
+    }
+    
+    public String getUserFullName() {
+        return userFullName;
+    }
+
+    public void setUserFullName(String userFullName) {
+        this.userFullName = userFullName;
+    }
+
+    public String getUserPhone() {
+        return userPhone;
+    }
+
+    public void setUserPhone(String userPhone) {
+        this.userPhone = userPhone;
+    }
+
+    public String getUserCCCD() {
+        return userCCCD;
+    }
+
+    public void setUserCCCD(String userCCCD) {
+        this.userCCCD = userCCCD;
+    }
+
+    public String getUserEmail() {
+        return userEmail;
+    }
+
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
+    }
+
+    public String getConnectorPosition() {
+        return connectorPosition;
+    }
+
+    public void setConnectorPosition(String connectorPosition) {
+        this.connectorPosition = connectorPosition;
     }
 }

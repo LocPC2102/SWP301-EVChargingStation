@@ -42,7 +42,6 @@ body {
 }
 .content-card h2 {
     margin-top: 0; font-size: 22px; font-weight: 600; color: #111827;
-    padding-bottom: 16px; margin-bottom: 24px;
     transition: color 0.3s, border-color 0.3s;
 }
 
@@ -154,7 +153,7 @@ tbody tr:hover { background-color: #f3f4f6; } /* Slightly different hover */
 .filter-bar {
     background-color: #ffffff;
     border-radius: 8px;
-    padding: 12px 16px;
+    /*padding: 12px 16px;*/
     margin-bottom: 24px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
 }
@@ -403,3 +402,92 @@ body.dark-mode .image-view-modal .modal-content { background-color: #161b22; bor
 body.dark-mode .image-view-modal .close-btn { color: #8b949e; }
 body.dark-mode .image-view-modal .close-btn:hover { color: #c9d1d9; }
 body.dark-mode #fullImage { border-color: rgba(255, 255, 255, 0.1); }
+
+
+
+
+    /* =================================================== */
+    /* ### CUSTOM SCROLLBAR STYLES ### */
+    /* =================================================== */
+
+    /* --- 1. CHO GIAO DIỆN SÁNG (LIGHT MODE) --- */
+
+    /* --- Webkit (Chrome, Edge, Safari) --- */
+    /* Áp dụng cho: Vùng nội dung chính, sidebar, modal, và panel chi tiết */
+    .main-content::-webkit-scrollbar,
+    .sidebar::-webkit-scrollbar,
+    .modal-content::-webkit-scrollbar,
+    .detail-panel::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    }
+
+    /* Nền (track) của thanh cuộn */
+    .main-content::-webkit-scrollbar-track,
+    .sidebar::-webkit-scrollbar-track,
+    .modal-content::-webkit-scrollbar-track,
+    .detail-panel::-webkit-scrollbar-track {
+    background: #f1f5f9; /* Màu nền hơi xám, hợp với nền trắng */
+    border-radius: 10px;
+    }
+
+    /* Con trượt (thumb) */
+    .main-content::-webkit-scrollbar-thumb,
+    .sidebar::-webkit-scrollbar-thumb,
+    .modal-content::-webkit-scrollbar-thumb,
+    .detail-panel::-webkit-scrollbar-thumb {
+    background-color: #d1d5db; /* Màu xám (màu viền của bạn) */
+    border-radius: 10px;
+    border: 2px solid #f1f5f9; /* Tạo khoảng cách với nền track */
+    }
+
+    /* Con trượt khi hover */
+    .main-content::-webkit-scrollbar-thumb:hover,
+    .sidebar::-webkit-scrollbar-thumb:hover,
+    .modal-content::-webkit-scrollbar-thumb:hover,
+    .detail-panel::-webkit-scrollbar-thumb:hover {
+    background-color: #adb5bd; /* Màu xám đậm hơn */
+    }
+
+    /* --- Firefox --- */
+    .main-content,
+    .sidebar,
+    .modal-content,
+    .detail-panel {
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db #f1f5f9; /* (màu thumb) (màu track) */
+    }
+
+
+    /* --- 2. CHO GIAO DIỆN TỐI (DARK MODE) --- */
+
+    /* --- Webkit (Chrome, Edge, Safari) --- */
+    body.dark-mode .main-content::-webkit-scrollbar-track,
+    body.dark-mode .sidebar::-webkit-scrollbar-track,
+    body.dark-mode .modal-content::-webkit-scrollbar-track,
+    body.dark-mode .detail-panel::-webkit-scrollbar-track {
+    background: #111827; /* Nền chính (xanh đen) */
+    }
+
+    body.dark-mode .main-content::-webkit-scrollbar-thumb,
+    body.dark-mode .sidebar::-webkit-scrollbar-thumb,
+    body.dark-mode .modal-content::-webkit-scrollbar-thumb,
+    body.dark-mode .detail-panel::-webkit-scrollbar-thumb {
+    background-color: #374151; /* Màu nền thẻ (xám xanh) */
+    border-color: #111827; /* Viền cùng màu với nền track */
+    }
+
+    body.dark-mode .main-content::-webkit-scrollbar-thumb:hover,
+    body.dark-mode .sidebar::-webkit-scrollbar-thumb:hover,
+    body.dark-mode .modal-content::-webkit-scrollbar-thumb:hover,
+    body.dark-mode .detail-panel::-webkit-scrollbar-thumb:hover {
+    background-color: #4b5563; /* Màu hover của button */
+    }
+
+    /* --- Firefox --- */
+    body.dark-mode .main-content,
+    body.dark-mode .sidebar,
+    body.dark-mode .modal-content,
+    body.dark-mode .detail-panel {
+    scrollbar-color: #374151 #111827; /* (màu thumb) (màu track) */
+    }

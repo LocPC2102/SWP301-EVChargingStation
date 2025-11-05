@@ -93,28 +93,59 @@
             .stat-card {
                 background: white;
                 padding: 24px;
-                border-radius: 12px;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+                border-radius: 16px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
                 border: 1px solid #e5e7eb;
+                display: flex;
+                align-items: center;
+                gap: 16px;
                 transition: all 0.3s ease;
             }
 
             .stat-card:hover {
-                box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
                 transform: translateY(-2px);
             }
 
-            .stat-label {
-                color: #6b7280;
-                font-size: 14px;
-                margin-bottom: 8px;
-                font-weight: 500;
+            .stat-header {
+                display: flex;
+                align-items: center;
+                gap: 16px;
             }
 
-            .stat-value {
-                color: #1f2937;
-                font-size: 28px;
+            .stat-icon {
+                width: 56px;
+                height: 56px;
+                border-radius: 12px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                background: linear-gradient(135deg, #10b981, #059669);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+                flex-shrink: 0;
+            }
+
+            .stat-info {
+                flex: 1;
+            }
+
+            .stat-info h3 {
+                font-size: 11px; /* ✅ CHANGED */
+                color: #6b7280;
+                font-weight: 500;
+                margin: 0 0 6px 0; /* ✅ CHANGED */
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .stat-info p {
+                font-size: 24px; /* ✅ CHANGED - Giảm từ 32px */
                 font-weight: 700;
+                color: #1f2937;
+                line-height: 1.2;
+                margin: 0; /* ✅ ADDED */
             }
 
             .topup-section {
@@ -392,6 +423,71 @@
                     grid-template-columns: 1fr;
                 }
             }
+
+            /* Filter Section */
+            .filter-section {
+                background: white;
+                padding: 24px;
+                border-radius: 12px;
+                border: 1px solid #e5e7eb;
+                margin-bottom: 24px;
+            }
+
+            .filter-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 16px;
+                margin-bottom: 16px;
+            }
+
+            .filter-item label {
+                display: block;
+                font-size: 13px;
+                font-weight: 600;
+                color: #374151;
+                margin-bottom: 8px;
+            }
+
+            .filter-item select,
+            .filter-item input {
+                width: 100%;
+                padding: 10px 14px;
+                border: 2px solid #e5e7eb;
+                border-radius: 8px;
+                font-size: 14px;
+                font-family: 'Poppins', sans-serif;
+                transition: all 0.2s ease;
+            }
+
+            .filter-item select:focus,
+            .filter-item input:focus {
+                outline: none;
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+
+            .filter-actions {
+                display: flex;
+                gap: 12px;
+                justify-content: flex-end;
+            }
+
+            .refresh-btn {
+                padding: 10px 20px;
+                background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+                color: #065f46;
+                border: 1px solid #a7f3d0;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s
+                    ease;
+                display: flex
+                    ;
+                align-items: center;
+                gap: 8px;
+                font-size: 14px;
+            }
         </style>
     </head>
     <body>
@@ -399,7 +495,7 @@
             <div class="staff-mobile-header hide-on-pc">
                 <button type="button" id="staff-sidebar-toggle" class="staff-hamburger-btn" title="Open Menu">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
             </div>
@@ -434,15 +530,29 @@
 
                     <div class="stats-grid">
                         <div class="stat-card">
-                            <div class="stat-label">Number of Top-ups Today</div>
-                            <div class="stat-value">${todayTopupCount != null ? todayTopupCount : 0}</div>
+                            <div class="stat-icon">
+                                <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Number of Top-ups Today</h3>
+                                <p>${todayTopupCount != null ? todayTopupCount : 0}</p>
+                            </div>
                         </div>
 
                         <div class="stat-card">
-                            <div class="stat-label">Today’s Total Top-ups</div>
-                            <div class="stat-value">
-                                <fmt:formatNumber value="${todayTotalAmount != null ? todayTotalAmount : 0}" 
-                                                  pattern="#,##0" /> VND
+                            <div class="stat-icon">
+                                <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Today's Total Top-ups</h3>
+                                <p>
+                                    <fmt:formatNumber value="${todayTotalAmount != null ? todayTotalAmount : 0}" 
+                                                      pattern="#,##0" /> VND
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -557,53 +667,250 @@
                             </c:choose>
                         </c:if>
                     </div>
+                    <!-- Filter Section -->
+                    <div class="filter-section">
+                        <form id="filterForm">
+                            <div class="filter-grid">
+                                <div class="filter-item">
+                                    <label>From Date</label>
+                                    <input type="date" id="fromDate" name="fromDate">
+                                </div>
 
+                                <div class="filter-item">
+                                    <label>To Date</label>
+                                    <input type="date" id="toDate" name="toDate">
+                                </div>
+
+                                <div class="filter-item">
+                                    <label>Customer Name</label>
+                                    <input type="text" id="searchCustomer" name="searchCustomer" placeholder="Search by customer name...">
+                                </div>
+
+                                <div class="filter-item">
+                                    <label>CCCD Number</label>
+                                    <input type="text" id="searchCCCD" name="searchCCCD" placeholder="Search by CCCD...">
+                                </div>
+                            </div>
+
+                            <div class="filter-actions">
+                                <button type="button" class="btn btn-secondary" onclick="clearFilters()">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                    Clear
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                                    </svg>
+                                    Apply Filters
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                     <div class="topup-section">
-                        <h2 class="section-title">Today's Top-up History</h2>
+                        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                            <h2 class="section-title" style="margin: 0;">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Top-up History
+                            </h2>
+                            <button class="refresh-btn" onclick="loadTopupHistory()">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                Refresh
+                            </button>
+                        </div>
 
                         <c:choose>
                             <c:when test="${empty topupHistory}">
-                                <p style="text-align: center; color: #6B7280; padding: 40px;">
-                                    No top-up transactions today
-                                </p>
+                                <div id="historyTableContainer">
+                                    <p style="text-align: center; color: #6B7280; padding: 40px;">
+                                        No top-up transactions found
+                                    </p>
+                                </div>
                             </c:when>
                             <c:otherwise>
-                                <table class="history-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Time</th>
-                                            <th>Full Name</th>
-                                            <th>CCCD Number</th>
-                                            <th>Amount</th>
-                                            <th>Balance Before</th>
-                                            <th>Balance After</th>
-                                        </tr>
-                                    <thead>
-                                    <tbody>
-                                        <c:forEach items="${topupHistory}" var="record">
+                                <div id="historyTableContainer">
+                                    <table class="history-table">
+                                        <thead>
                                             <tr>
-                                                <td>
-                                                    <fmt:formatDate value="${record.createdAt}" pattern="HH:mm:ss dd/MM/yyyy"/>
-                                                </td>
-                                                <td>${record.userFullName}</td>
-                                                <td>${record.userCCCD}</td>
-                                                <td style="color: #10B981; font-weight: 600;">
-                                                    +<fmt:formatNumber value="${record.amount}" pattern="#,##0"/> VND
-                                                </td>
-                                                <td><fmt:formatNumber value="${record.balanceBefore}" pattern="#,##0"/> VND</td>
-                                                <td style="font-weight: 600;">
-                                                    <fmt:formatNumber value="${record.balanceAfter}" pattern="#,##0"/> VND
-                                                </td>
+                                                <th>Time</th>
+                                                <th>Full Name</th>
+                                                <th>CCCD Number</th>
+                                                <th>Amount</th>
+                                                <th>Balance Before</th>
+                                                <th>Balance After</th>
                                             </tr>
-                                        </c:forEach>
-                                    </tbody>
-                                </table>
+                                        <thead>
+                                        <tbody>
+                                            <c:forEach items="${topupHistory}" var="record">
+                                                <tr>
+                                                    <td>
+                                                        <fmt:formatDate value="${record.createdAt}" pattern="HH:mm:ss dd/MM/yyyy"/>
+                                                    </td>
+                                                    <td>${record.userFullName}</td>
+                                                    <td>${record.userCCCD}</td>
+                                                    <td style="color: #10B981; font-weight: 600;">
+                                                        +<fmt:formatNumber value="${record.amount}" pattern="#,##0"/> VND
+                                                    </td>
+                                                    <td><fmt:formatNumber value="${record.balanceBefore}" pattern="#,##0"/> VND</td>
+                                                    <td style="font-weight: 600;">
+                                                        <fmt:formatNumber value="${record.balanceAfter}" pattern="#,##0"/> VND
+                                                    </td>
+                                                </tr>
+                                            </c:forEach>
+                                        </tbody>    
+                                    </table>
+                                </div>
                             </c:otherwise>
                         </c:choose>
                     </div>
                 </div>
             </div>
-        </div>
-        <script src="${pageContext.request.contextPath}/evgrid-demo-staff/assets/js/staff-scripts.js"></script>
+            <script>
+                // Load history on page load and filter form submit
+                document.addEventListener('DOMContentLoaded', function () {
+                    const filterForm = document.getElementById('filterForm');
+                    if (filterForm) {
+                        filterForm.addEventListener('submit', function (e) {
+                            e.preventDefault();
+                            loadTopupHistory();
+                        });
+                    }
+                });
+
+                function loadTopupHistory() {
+                    console.log('[DEBUG] Loading filtered topup history...');
+
+                    const fromDate = document.getElementById('fromDate').value;
+                    const toDate = document.getElementById('toDate').value;
+                    const searchCustomer = document.getElementById('searchCustomer').value;
+                    const searchCCCD = document.getElementById('searchCCCD').value;
+
+                    const params = new URLSearchParams({
+                        action: 'getFilteredHistory',
+                        fromDate: fromDate,
+                        toDate: toDate,
+                        searchCustomer: searchCustomer,
+                        searchCCCD: searchCCCD
+                    });
+
+                    console.log('[DEBUG] Params:', params.toString());
+
+                    fetch('<%= request.getContextPath()%>/CashTopupController?' + params)
+                            .then(response => {
+                                console.log('[DEBUG] Response status:', response.status);
+                                if (!response.ok) {
+                                    throw new Error('HTTP error! Status: ' + response.status);
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                console.log('[DEBUG] Data received:', data);
+
+                                const container = document.getElementById('historyTableContainer');
+
+                                if (data && Array.isArray(data) && data.length > 0) {
+                                    let tableHTML = `
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Full Name</th>
+                                        <th>CCCD Number</th>
+                                        <th>Amount</th>
+                                        <th>Balance Before</th>
+                                        <th>Balance After</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        `;
+
+                                    data.forEach(record => {
+                                        tableHTML += `
+                                <tr>
+                                    <td>\${new Date(record.createdAt).toLocaleString('vi-VN', {
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                        second: '2-digit',
+                                        day: '2-digit',
+                                        month: '2-digit',
+                                        year: 'numeric'
+                                    })}</td>
+                                    <td>\${record.userFullName}</td>
+                                    <td>\${record.userCCCD}</td>
+                                    <td style="color: #10B981; font-weight: 600;">
+                                        +\${record.amount.toLocaleString('vi-VN')} VND
+                                    </td>
+                                    <td>\${record.balanceBefore.toLocaleString('vi-VN')} VND</td>
+                                    <td style="font-weight: 600;">
+                                        \${record.balanceAfter.toLocaleString('vi-VN')} VND
+                                    </td>
+                                </tr>
+                            `;
+                                    });
+
+                                    tableHTML += `
+                                </tbody>
+                            </table>
+                        `;
+
+                                    container.innerHTML = tableHTML;
+
+                                    console.log('[DEBUG] Table rendered with ' + data.length + ' records');
+
+                                } else if (data && data.success === false) {
+                                    // Error response
+                                    container.innerHTML = `
+                            <p style="text-align: center; color: #ef4444; padding: 40px;">
+                                <strong>Error:</strong> \${data.message}
+                            </p>
+                        `;
+                                } else {
+                                    // No data found
+                                    container.innerHTML = `
+                            <p style="text-align: center; color: #6B7280; padding: 40px;">
+                                <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin: 0 auto 16px; display: block; opacity: 0.5;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                                </svg>
+                                No top-up transactions found
+                            </p>
+                        `;
+                                }
+                            })
+                            .catch(error => {
+                                console.error('[ERROR] Loading history:', error);
+
+                                const container = document.getElementById('historyTableContainer');
+                                container.innerHTML = `
+                        <p style="text-align: center; color: #ef4444; padding: 40px;">
+                            <strong>Failed to load history:</strong><br>
+                            \${error.message}
+                        </p>
+                    `;
+                            });
+                }
+
+                function clearFilters() {
+                    console.log('[DEBUG] Clearing filters...');
+
+                    document.getElementById('fromDate').value = '';
+                    document.getElementById('toDate').value = '';
+                    document.getElementById('searchCustomer').value = '';
+                    document.getElementById('searchCCCD').value = '';
+
+                    // Reload without filters (shows today's data)
+                    window.location.href = '<%= request.getContextPath()%>/CashTopupController';
+                }
+
+                // Format currency helper
+                function formatCurrency(amount) {
+                    return new Intl.NumberFormat('vi-VN').format(Math.round(amount));
+                }
+            </script>
+            <script src="${pageContext.request.contextPath}/evgrid-demo-staff/assets/js/staff-scripts.js"></script>
     </body>
 </html>

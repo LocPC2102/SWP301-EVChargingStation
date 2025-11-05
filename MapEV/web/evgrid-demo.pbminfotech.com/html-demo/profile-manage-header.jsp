@@ -322,7 +322,9 @@
         background: #f3f4f6;
         color: #374151;
         border: 1px solid #d1d5db;
+        margin-top: 32px;
     }
+
 
     .summary-btn.secondary:hover {
         background: #e5e7eb;
@@ -727,237 +729,237 @@
         background: #10b981;
     }
 
-/* Style riêng cho pending-status-modal */
-.pending-status-modal {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
-    justify-content: center;
-    align-items: center;
-}
-
-/* Class để hiển thị modal khi cần */
-.pending-status-modal.show {
-    display: flex;
-}
-
-.pending-status-modal .modal-content {
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    animation: fadeInScale 0.3s ease;
-    width: 90%;
-    max-width: 500px;
-    padding: 0;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    border: 3px solid #10b981;
-    display: block; /* ✅ Không dùng flex cho modal-content */
-}
-
-/* Header với background trắng */
-.pending-status-modal .modal-header {
-    background: white;
-    padding: 40px 24px 32px;
-    border-bottom: 2px solid #e5e7eb;
-    display: block; /* ✅ Dùng block thay vì flex */
-    text-align: center;
-    position: relative;
-}
-
-/* ✅ Icon warning với xanh lá */
-.pending-status-modal .warning-icon {
-    font-size: 64px;
-    color: #10b981;
-    margin-bottom: 16px;
-    display: block; /* ✅ Hiển thị block để xuống dòng */
-}
-
-.pending-status-modal .modal-header h3 {
-    font-size: 24px;
-    font-weight: 700;
-    color: #111827;
-    margin: 0;
-    display: block; /* ✅ Hiển thị block */
-}
-
-.pending-status-modal .close-btn {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    background: #f3f4f6;
-    border: 2px solid #e5e7eb;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    font-size: 20px;
-    color: #6b7280;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.pending-status-modal .close-btn:hover {
-    background: #10b981;
-    border-color: #10b981;
-    color: white;
-    transform: rotate(90deg);
-}
-
-/* Body với padding và màu chữ đen */
-.pending-status-modal .modal-body {
-    padding: 32px 28px;
-    background: white;
-    display: block; /* ✅ Không dùng flex */
-}
-
-.pending-status-modal .modal-body p {
-    font-size: 15px;
-    color: #374151;
-    line-height: 1.7;
-    margin: 0 0 16px 0; /* ✅ Thêm margin-bottom */
-    display: block;
-
-}
-
-.pending-status-modal .modal-body p:last-of-type {
-    margin-bottom: 12px;
-}
-
-.pending-status-modal .modal-body strong {
-    color: #111827;
-    font-weight: 600;
-    display: inline; /* ✅ Strong là inline */
-}
-
-/* ✅ Style cho list */
-.pending-status-modal .modal-body ul {
-    text-align: left;
-    margin-top: 12px;
-    padding-left: 20px;
-    list-style-type: disc;
-    color: #374151;
-}
-
-.pending-status-modal .modal-body ul li {
-    margin-bottom: 8px;
-    line-height: 1.6;
-}
-
-/* Footer với background xám nhạt */
-.pending-status-modal .modal-footer {
-    padding: 24px 28px;
-    background: #f9fafb;
-    border-top: 1px solid #e5e7eb;
-    display: flex; /* ✅ Footer dùng flex để buttons ngang hàng */
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap; /* ✅ Cho phép wrap trên mobile */
-}
-
-/* Button Primary - Xanh lá */
-.pending-status-modal .btn-primary {
-    padding: 12px 28px;
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-    text-decoration: none;
-    display: inline-flex; /* ✅ Inline-flex để icon và text nằm ngang */
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-}
-
-.pending-status-modal .btn-primary i {
-    font-size: 18px;
-}
-
-.pending-status-modal .btn-primary:hover {
-    background: linear-gradient(135deg, #059669, #047857);
-    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
-    transform: translateY(-2px);
-}
-
-/* Button Secondary - Trắng với viền đen */
-.pending-status-modal .btn-secondary {
-    padding: 12px 28px;
-    background: white;
-    color: #111827;
-    border: 2px solid #111827;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-}
-
-.pending-status-modal .btn-secondary:hover {
-    background: #111827;
-    color: white;
-    transform: translateY(-2px);
-}
-
-/* Animation cho modal */
-@keyframes fadeInScale {
-    from {
-        opacity: 0;
-        transform: scale(0.9) translateY(20px);
+    /* Style riêng cho pending-status-modal */
+    .pending-status-modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        justify-content: center;
+        align-items: center;
     }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
 
-/* Responsive */
-@media (max-width: 600px) {
+    /* Class để hiển thị modal khi cần */
+    .pending-status-modal.show {
+        display: flex;
+    }
+
     .pending-status-modal .modal-content {
-        width: 95%;
-        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: fadeInScale 0.3s ease;
+        width: 90%;
+        max-width: 500px;
+        padding: 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border: 3px solid #10b981;
+        display: block; /* ✅ Không dùng flex cho modal-content */
     }
 
+    /* Header với background trắng */
     .pending-status-modal .modal-header {
-        padding: 32px 20px 24px;
+        background: white;
+        padding: 40px 24px 32px;
+        border-bottom: 2px solid #e5e7eb;
+        display: block; /* ✅ Dùng block thay vì flex */
+        text-align: center;
+        position: relative;
     }
 
+    /* ✅ Icon warning với xanh lá */
     .pending-status-modal .warning-icon {
-        font-size: 48px;
+        font-size: 64px;
+        color: #10b981;
+        margin-bottom: 16px;
+        display: block; /* ✅ Hiển thị block để xuống dòng */
     }
 
     .pending-status-modal .modal-header h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0;
+        display: block; /* ✅ Hiển thị block */
+    }
+
+    .pending-status-modal .close-btn {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: #f3f4f6;
+        border: 2px solid #e5e7eb;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
         font-size: 20px;
-    }
-
-    .pending-status-modal .modal-body {
-        padding: 24px 20px;
-    }
-
-    .pending-status-modal .modal-footer {
-        flex-direction: column; /* ✅ Stack buttons trên mobile */
-        padding: 20px;
-    }
-
-    .pending-status-modal .btn-primary,
-    .pending-status-modal .btn-secondary {
-        width: 100%;
+        color: #6b7280;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
         justify-content: center;
     }
-}
+
+    .pending-status-modal .close-btn:hover {
+        background: #10b981;
+        border-color: #10b981;
+        color: white;
+        transform: rotate(90deg);
+    }
+
+    /* Body với padding và màu chữ đen */
+    .pending-status-modal .modal-body {
+        padding: 32px 28px;
+        background: white;
+        display: block; /* ✅ Không dùng flex */
+    }
+
+    .pending-status-modal .modal-body p {
+        font-size: 15px;
+        color: #374151;
+        line-height: 1.7;
+        margin: 0 0 16px 0; /* ✅ Thêm margin-bottom */
+        display: block;
+
+    }
+
+    .pending-status-modal .modal-body p:last-of-type {
+        margin-bottom: 12px;
+    }
+
+    .pending-status-modal .modal-body strong {
+        color: #111827;
+        font-weight: 600;
+        display: inline; /* ✅ Strong là inline */
+    }
+
+    /* ✅ Style cho list */
+    .pending-status-modal .modal-body ul {
+        text-align: left;
+        margin-top: 12px;
+        padding-left: 20px;
+        list-style-type: disc;
+        color: #374151;
+    }
+
+    .pending-status-modal .modal-body ul li {
+        margin-bottom: 8px;
+        line-height: 1.6;
+    }
+
+    /* Footer với background xám nhạt */
+    .pending-status-modal .modal-footer {
+        padding: 24px 28px;
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+        display: flex; /* ✅ Footer dùng flex để buttons ngang hàng */
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap; /* ✅ Cho phép wrap trên mobile */
+    }
+
+    /* Button Primary - Xanh lá */
+    .pending-status-modal .btn-primary {
+        padding: 12px 28px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        text-decoration: none;
+        display: inline-flex; /* ✅ Inline-flex để icon và text nằm ngang */
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+    .pending-status-modal .btn-primary i {
+        font-size: 18px;
+    }
+
+    .pending-status-modal .btn-primary:hover {
+        background: linear-gradient(135deg, #059669, #047857);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        transform: translateY(-2px);
+    }
+
+    /* Button Secondary - Trắng với viền đen */
+    .pending-status-modal .btn-secondary {
+        padding: 12px 28px;
+        background: white;
+        color: #111827;
+        border: 2px solid #111827;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+
+    .pending-status-modal .btn-secondary:hover {
+        background: #111827;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    /* Animation cho modal */
+    @keyframes fadeInScale {
+        from {
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+        .pending-status-modal .modal-content {
+            width: 95%;
+            margin: 0 auto;
+        }
+
+        .pending-status-modal .modal-header {
+            padding: 32px 20px 24px;
+        }
+
+        .pending-status-modal .warning-icon {
+            font-size: 48px;
+        }
+
+        .pending-status-modal .modal-header h3 {
+            font-size: 20px;
+        }
+
+        .pending-status-modal .modal-body {
+            padding: 24px 20px;
+        }
+
+        .pending-status-modal .modal-footer {
+            flex-direction: column; /* ✅ Stack buttons trên mobile */
+            padding: 20px;
+        }
+
+        .pending-status-modal .btn-primary,
+        .pending-status-modal .btn-secondary {
+            width: 100%;
+            justify-content: center;
+        }
+    }
 </style>
 <fmt:setLocale value="vi_VN" />
 <!-- Header -->

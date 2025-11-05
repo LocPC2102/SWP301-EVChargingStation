@@ -118,14 +118,17 @@ public class ConnectorDAO {
         String sql = "UPDATE Connectors SET Status = ? WHERE ConnectorId = ?";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setString(1, status);
             ps.setString(2, connectorId);
+
             int rows = ps.executeUpdate();
-            System.out.println("[DAO] Updated connector status: " + connectorId + " -> " + status);
+            System.out.println("[DAO] ✓ Updated connector " + connectorId + " -> " + status);
+
             return rows > 0;
+
         } catch (Exception e) {
             System.out.println("[DAO ERROR] updateConnectorStatus: " + e.getMessage());
-            e.printStackTrace();
             throw new SQLException(e);
         }
     }
@@ -144,75 +147,136 @@ public class ConnectorDAO {
             throw new SQLException(e);
         }
     }
-    
-    public Map<String, Object> getConnectorForEdit(String connectorId) throws SQLException {
-    String sql = "SELECT ConnectorId, PoleId, ChargingType, ChargingLevel, MaxPowerKW, " +
-                 "BasePricePerKWH, Position, Status, TypeDescription " +
-                 "FROM Connectors WHERE ConnectorId = ?";
-    
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
-        
-        ps.setString(1, connectorId);
-        ResultSet rs = ps.executeQuery();
-        
-        if (rs.next()) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("connectorId", rs.getString("ConnectorId"));
-            data.put("poleId", rs.getString("PoleId"));
-            data.put("chargingType", rs.getString("ChargingType"));
-            data.put("chargingLevel", rs.getString("ChargingLevel"));
-            data.put("maxPowerKW", rs.getDouble("MaxPowerKW"));
-            data.put("basePricePerKWH", rs.getDouble("BasePricePerKWH"));
-            data.put("position", rs.getString("Position"));
-            data.put("status", rs.getString("Status"));
-            data.put("typeDescription", rs.getString("TypeDescription"));
-            
-            return data;
-        }
-        
-        return null;
-        
-    } catch (Exception e) {
-        System.out.println("[DAO ERROR] getConnectorForEdit: " + e.getMessage());
-        e.printStackTrace();
-        throw new SQLException(e);
-    }
-}
 
-/**
- * Update connector with all fields
- */
-public boolean updateConnectorFull(String connectorId, String chargingType, String chargingLevel,
-                                    double maxPowerKW, double basePricePerKWH, String position,
-                                    String status, String typeDescription) throws SQLException {
-    
-    String sql = "UPDATE Connectors SET " +
-                 "ChargingType = ?, ChargingLevel = ?, MaxPowerKW = ?, " +
-                 "BasePricePerKWH = ?, Position = ?, Status = ?, TypeDescription = ? " +
-                 "WHERE ConnectorId = ?";
-    
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
-        
-        ps.setString(1, chargingType);
-        ps.setString(2, chargingLevel);
-        ps.setDouble(3, maxPowerKW);
-        ps.setDouble(4, basePricePerKWH);
-        ps.setString(5, position);
-        ps.setString(6, status);
-        ps.setString(7, typeDescription);
-        ps.setString(8, connectorId);
-        
-        int rows = ps.executeUpdate();
-        System.out.println("[DAO] Updated connector full: " + connectorId + ", rows: " + rows);
-        
-        return rows > 0;
-        
-    } catch (Exception e) {
-        System.out.println("[DAO ERROR] updateConnectorFull: " + e.getMessage());
-        e.printStackTrace();
-        throw new SQLException(e);
+    public Map<String, Object> getConnectorForEdit(String connectorId) throws SQLException {
+        String sql = "SELECT ConnectorId, PoleId, ChargingType, ChargingLevel, MaxPowerKW, "
+                + "BasePricePerKWH, Position, Status, TypeDescription "
+                + "FROM Connectors WHERE ConnectorId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, connectorId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                Map<String, Object> data = new HashMap<>();
+                data.put("connectorId", rs.getString("ConnectorId"));
+                data.put("poleId", rs.getString("PoleId"));
+                data.put("chargingType", rs.getString("ChargingType"));
+                data.put("chargingLevel", rs.getString("ChargingLevel"));
+                data.put("maxPowerKW", rs.getDouble("MaxPowerKW"));
+                data.put("basePricePerKWH", rs.getDouble("BasePricePerKWH"));
+                data.put("position", rs.getString("Position"));
+                data.put("status", rs.getString("Status"));
+                data.put("typeDescription", rs.getString("TypeDescription"));
+
+                return data;
+            }
+
+            return null;
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] getConnectorForEdit: " + e.getMessage());
+            e.printStackTrace();
+            throw new SQLException(e);
+        }
     }
-}
+
+    /**
+     * Update connector with all fields
+     */
+    public boolean updateConnectorFull(String connectorId, String chargingType, String chargingLevel,
+            double maxPowerKW, double basePricePerKWH, String position,
+            String status, String typeDescription) throws SQLException {
+
+        String sql = "UPDATE Connectors SET "
+                + "ChargingType = ?, ChargingLevel = ?, MaxPowerKW = ?, "
+                + "BasePricePerKWH = ?, Position = ?, Status = ?, TypeDescription = ? "
+                + "WHERE ConnectorId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, chargingType);
+            ps.setString(2, chargingLevel);
+            ps.setDouble(3, maxPowerKW);
+            ps.setDouble(4, basePricePerKWH);
+            ps.setString(5, position);
+            ps.setString(6, status);
+            ps.setString(7, typeDescription);
+            ps.setString(8, connectorId);
+
+            int rows = ps.executeUpdate();
+            System.out.println("[DAO] Updated connector full: " + connectorId + ", rows: " + rows);
+
+            return rows > 0;
+
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] updateConnectorFull: " + e.getMessage());
+            e.printStackTrace();
+            throw new SQLException(e);
+        }
+    }
+
+    public int getConnectorCountByPole(String poleId) throws SQLException, Exception {
+        String sql = "SELECT COUNT(*) AS total FROM Connectors WHERE PoleId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, poleId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt("total");
+            }
+
+            return 0;
+
+        } catch (SQLException e) {
+            System.out.println("[DAO ERROR] getConnectorCountByPole: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    public boolean isPositionOccupied(String poleId, String position) throws SQLException, Exception {
+        String sql = "SELECT COUNT(*) AS total FROM Connectors WHERE PoleId = ? AND Position = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, poleId);
+            ps.setString(2, position);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt("total") > 0;
+            }
+
+            return false;
+
+        } catch (SQLException e) {
+            System.out.println("[DAO ERROR] isPositionOccupied: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    public Map<String, String> getConnectorInfo(String connectorId) throws SQLException, Exception {
+        String sql = "SELECT c.ChargingType, cp.PoleName, cs.StationName "
+                + "FROM Connectors c "
+                + "INNER JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
+                + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
+                + "WHERE c.ConnectorId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, connectorId);
+            ResultSet rs = ps.executeQuery();
+
+            Map<String, String> info = new HashMap<>();
+            if (rs.next()) {
+                info.put("chargingType", rs.getString("ChargingType"));
+                info.put("poleName", rs.getString("PoleName"));
+                info.put("stationName", rs.getString("StationName"));
+            }
+            return info;
+        }
+    }
 }

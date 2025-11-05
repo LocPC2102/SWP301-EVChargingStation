@@ -719,4 +719,311 @@ public class BookingDAO {
     public boolean canUserBookToday(String userId) throws Exception {
         return getRemainingBookingsToday(userId) > 0;
     }
+
+    public List<BookingDTO> getActiveBookingsForPole(String poleId) throws Exception {
+        List<BookingDTO> bookings = new ArrayList<>();
+
+        String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, "
+                + "b.Status, b.BookingFee, b.CreatedAt "
+                + "FROM Bookings b "
+                + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
+                + "WHERE c.PoleId = ? AND b.Status = 'Active'";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, poleId);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                BookingDTO booking = new BookingDTO();
+                booking.setBookingId(rs.getString("BookingId"));
+                booking.setUserId(rs.getString("UserId"));
+                booking.setConnectorId(rs.getString("ConnectorId"));
+                booking.setStartTime(rs.getTimestamp("StartTime"));
+                booking.setEndTime(rs.getTimestamp("EndTime"));
+                booking.setStatus(rs.getString("Status"));
+                booking.setBookingFee(rs.getDouble("BookingFee"));
+                booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                bookings.add(booking);
+            }
+        }
+
+        return bookings;
+    }
+
+    public BookingDTO getActiveBookingByConnector(String connectorId) throws Exception {
+        String sql = "SELECT BookingId, UserId, ConnectorId, StartTime, EndTime, "
+                + "Status, BookingFee, CreatedAt "
+                + "FROM Bookings "
+                + "WHERE ConnectorId = ? AND Status = 'Active'";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, connectorId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                BookingDTO booking = new BookingDTO();
+                booking.setBookingId(rs.getString("BookingId"));
+                booking.setUserId(rs.getString("UserId"));
+                booking.setConnectorId(rs.getString("ConnectorId"));
+                booking.setStartTime(rs.getTimestamp("StartTime"));
+                booking.setEndTime(rs.getTimestamp("EndTime"));
+                booking.setStatus(rs.getString("Status"));
+                booking.setBookingFee(rs.getDouble("BookingFee"));
+                booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                return booking;
+            }
+        }
+
+        return null;
+    }
+
+    public boolean cancelBookingWithRefund(String bookingId, String userId) throws Exception {
+        String updateBookingSql = "UPDATE Bookings SET Status = 'Cancelled' "
+                + "WHERE BookingId = ? AND UserId = ? AND Status = 'Active'";
+
+        String getBookingInfoSql = "SELECT BookingFee, ConnectorId FROM Bookings WHERE BookingId = ?";
+
+        String getWalletBalanceSql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
+
+        String refundWalletSql = "UPDATE Users SET WalletBalance = WalletBalance + ? WHERE UserId = ?";
+
+        //CONNECTOR LẤY STATUS TỪ POLE (hoặc Station nếu Pole Active)
+        String updateConnectorSql = "UPDATE Connectors SET Status = "
+                + "CASE "
+                + "  WHEN EXISTS ("
+                + "    SELECT 1 FROM ChargingPoles cp "
+                + "    INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
+                + "    WHERE cp.PoleId = Connectors.PoleId "
+                + "    AND cs.Status = 'Maintenance'"
+                + "  ) THEN 'Maintenance' "
+                + "  WHEN EXISTS ("
+                + "    SELECT 1 FROM ChargingPoles cp "
+                + "    INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
+                + "    WHERE cp.PoleId = Connectors.PoleId "
+                + "    AND cs.Status = 'Inactive'"
+                + "  ) THEN 'Unavailable' "
+                + "  WHEN EXISTS ("
+                + "    SELECT 1 FROM ChargingPoles cp "
+                + "    WHERE cp.PoleId = Connectors.PoleId "
+                + "    AND cp.Status = 'Maintenance'"
+                + "  ) THEN 'Maintenance' "
+                + "  WHEN EXISTS ("
+                + "    SELECT 1 FROM ChargingPoles cp "
+                + "    WHERE cp.PoleId = Connectors.PoleId "
+                + "    AND cp.Status = 'Inactive'"
+                + "  ) THEN 'Unavailable' "
+                + "  ELSE 'Available' "
+                + "END "
+                + "WHERE ConnectorId = (SELECT ConnectorId FROM Bookings WHERE BookingId = ?)";
+
+        String insertTransactionSql = "INSERT INTO Transactions (UserId, TransactionType, Amount, "
+                + "WalletBalanceBefore, WalletBalanceAfter, Status, PaymentDetails) "
+                + "VALUES (?, 'Booking Refund', ?, ?, ?, 'Completed', ?)";
+
+        try ( Connection conn = DBUtils.getConnection()) {
+            conn.setAutoCommit(false);
+
+            double bookingFee = 0;
+            String connectorId = null;
+
+            try ( PreparedStatement ps = conn.prepareStatement(getBookingInfoSql)) {
+                ps.setString(1, bookingId);
+                ResultSet rs = ps.executeQuery();
+                if (rs.next()) {
+                    bookingFee = rs.getDouble("BookingFee");
+                    connectorId = rs.getString("ConnectorId");
+                } else {
+                    conn.rollback();
+                    System.out.println("[DAO ERROR] Booking not found: " + bookingId);
+                    return false;
+                }
+            }
+
+            double walletBalanceBefore = 0;
+            try ( PreparedStatement ps = conn.prepareStatement(getWalletBalanceSql)) {
+                ps.setString(1, userId);
+                ResultSet rs = ps.executeQuery();
+                if (rs.next()) {
+                    walletBalanceBefore = rs.getDouble("WalletBalance");
+                }
+            }
+
+            try ( PreparedStatement ps = conn.prepareStatement(updateBookingSql)) {
+                ps.setString(1, bookingId);
+                ps.setString(2, userId);
+                int updated = ps.executeUpdate();
+
+                if (updated == 0) {
+                    conn.rollback();
+                    System.out.println("[DAO ERROR] Booking not found or already cancelled: " + bookingId);
+                    return false;
+                }
+            }
+
+            if (bookingFee > 0) {
+                try ( PreparedStatement ps = conn.prepareStatement(refundWalletSql)) {
+                    ps.setDouble(1, bookingFee);
+                    ps.setString(2, userId);
+                    ps.executeUpdate();
+                }
+
+                try ( PreparedStatement ps = conn.prepareStatement(insertTransactionSql)) {
+                    ps.setString(1, userId);
+                    ps.setDouble(2, bookingFee);
+                    ps.setDouble(3, walletBalanceBefore);
+                    ps.setDouble(4, walletBalanceBefore + bookingFee);
+                    ps.setString(5, "Booking refund for booking ID: " + bookingId);
+                    ps.executeUpdate();
+                }
+            }
+
+            try ( PreparedStatement ps = conn.prepareStatement(updateConnectorSql)) {
+                ps.setString(1, bookingId);
+                int connectorUpdated = ps.executeUpdate();
+                System.out.println("[DAO] ✓ Connector " + connectorId + " → status synced with Station/Pole (rows: " + connectorUpdated + ")");
+            }
+
+            conn.commit();
+            System.out.println("[DAO] ✓ Booking cancelled with refund: " + bookingFee + " VND");
+            return true;
+
+        } catch (SQLException e) {
+            System.out.println("[DAO ERROR] cancelBookingWithRefund: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error cancelling booking with refund: " + e.getMessage());
+        }
+    }
+
+    /**
+     * ✅ NEW: Get bookings for station with filters (for staff)
+     */
+    public List<BookingDTO> getBookingsForStationWithFilters(
+            String stationId,
+            String statusFilter,
+            String dateFilter,
+            String searchCustomer,
+            String searchPhone) throws Exception {
+
+        List<BookingDTO> bookings = new ArrayList<>();
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, b.Status, b.CreatedAt, b.BookingFee, "
+                + "cs.StationName, cs.Address as StationAddress, "
+                + "p.PoleName, "
+                + "c.ChargingType, c.MaxPowerKW, c.BasePricePerKWH, "
+                + "u.FullName, u.CCCD, u.PhoneNumber, u.Email "
+                + "FROM Bookings b "
+                + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
+                + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
+                + "INNER JOIN ChargingStations cs ON p.StationId = cs.StationId "
+                + "INNER JOIN Users u ON b.UserId = u.UserId "
+                + "WHERE cs.StationId = ? "
+        );
+
+        // ✅ Status filter
+        if (statusFilter != null && !statusFilter.isEmpty() && !"all".equals(statusFilter)) {
+            sql.append("AND b.Status = ? ");
+        }
+
+        // ✅ Date filter
+        if (dateFilter != null && !dateFilter.isEmpty() && !"all".equals(dateFilter)) {
+            if (dateFilter.contains(",")) {
+                // Custom date range: "2025-01-01,2025-01-31"
+                sql.append("AND CAST(b.StartTime AS DATE) BETWEEN ? AND ? ");
+            } else if ("today".equals(dateFilter)) {
+                sql.append("AND CAST(b.StartTime AS DATE) = CAST(GETDATE() AS DATE) ");
+            } else if ("yesterday".equals(dateFilter)) {
+                sql.append("AND CAST(b.StartTime AS DATE) = CAST(DATEADD(DAY, -1, GETDATE()) AS DATE) ");
+            } else if ("week".equals(dateFilter)) {
+                sql.append("AND b.StartTime >= DATEADD(DAY, -7, GETDATE()) ");
+            } else if ("month".equals(dateFilter)) {
+                sql.append("AND b.StartTime >= DATEADD(DAY, -30, GETDATE()) ");
+            }
+        }
+
+        // ✅ Search customer name
+        if (searchCustomer != null && !searchCustomer.isEmpty()) {
+            sql.append("AND u.FullName LIKE ? ");
+        }
+
+        // ✅ Search phone
+        if (searchPhone != null && !searchPhone.isEmpty()) {
+            sql.append("AND u.PhoneNumber LIKE ? ");
+        }
+
+        sql.append("ORDER BY b.CreatedAt DESC");
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            int paramIndex = 1;
+
+            // Param 1: StationId
+            ps.setString(paramIndex++, stationId);
+
+            // Param 2: Status filter
+            if (statusFilter != null && !statusFilter.isEmpty() && !"all".equals(statusFilter)) {
+                ps.setString(paramIndex++, statusFilter);
+            }
+
+            // Param 3-4: Date filter
+            if (dateFilter != null && !dateFilter.isEmpty() && !"all".equals(dateFilter)) {
+                if (dateFilter.contains(",")) {
+                    String[] dates = dateFilter.split(",");
+                    ps.setString(paramIndex++, dates[0]); // fromDate
+                    ps.setString(paramIndex++, dates[1]); // toDate
+                }
+            }
+
+            // Param 5: Search customer
+            if (searchCustomer != null && !searchCustomer.isEmpty()) {
+                ps.setString(paramIndex++, "%" + searchCustomer + "%");
+            }
+
+            // Param 6: Search phone
+            if (searchPhone != null && !searchPhone.isEmpty()) {
+                ps.setString(paramIndex++, "%" + searchPhone + "%");
+            }
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                BookingDTO booking = new BookingDTO();
+
+                // Core fields
+                booking.setBookingId(rs.getString("BookingId"));
+                booking.setUserId(rs.getString("UserId"));
+                booking.setConnectorId(rs.getString("ConnectorId"));
+                booking.setStartTime(rs.getTimestamp("StartTime"));
+                booking.setEndTime(rs.getTimestamp("EndTime"));
+                booking.setStatus(rs.getString("Status"));
+                booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                booking.setBookingFee(rs.getDouble("BookingFee"));
+
+                // Station info
+                booking.setStationName(rs.getString("StationName"));
+                booking.setStationAddress(rs.getString("StationAddress"));
+                booking.setPoleName(rs.getString("PoleName"));
+
+                // Connector info
+                booking.setConnectorType(rs.getString("ChargingType"));
+                booking.setMaxPowerKW(rs.getDouble("MaxPowerKW"));
+                booking.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
+
+                // User info
+                booking.setUserFullName(rs.getString("FullName"));
+                booking.setUserCCCD(rs.getString("CCCD"));
+                booking.setUserPhone(rs.getString("PhoneNumber"));
+                booking.setCustomerName(rs.getString("FullName"));
+                booking.setCustomerEmail(rs.getString("Email"));
+
+                bookings.add(booking);
+            }
+
+            System.out.println("[DEBUG] Found " + bookings.size() + " bookings for station " + stationId);
+        }
+
+        return bookings;
+    }
 }
