@@ -199,7 +199,7 @@
             /* Stats Grid */
             .stats-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
                 gap: 24px;
                 margin-bottom: 16px;
             }
@@ -2871,84 +2871,97 @@
         <script>
             // Real-time subscription info update
             function updateSubscriptionTooltip() {
-                fetch('${pageContext.request.contextPath}/getSubscriptionInfo')
-                        .then(res => {
-                            if (!res.ok)
-                                throw new Error('Network response was not ok');
-                            return res.json();
-                        })
-                        .then(data => {
-                            console.log('Subscription data received:', data);
+    fetch('${pageContext.request.contextPath}/getSubscriptionInfo')
+        .then(res => {
+            if (!res.ok)
+                throw new Error('Network response was not ok');
+            return res.json();
+        })
+        .then(data => {
+            console.log('Subscription data received:', data);
 
-                            if (data.hasSubscription) {
-                                // Update Used / Total kWh
-                                const usedKwhElement = document.getElementById('tooltip-used-kwh');
-                                if (usedKwhElement) {
-                                    usedKwhElement.textContent = data.usedFreeKWH.toFixed(2) + ' / ' + data.monthlyFreeKWH.toFixed(0) + ' kWh';
+            if (data.hasSubscription) {
+                const usedKWh = parseFloat(data.usedFreeKWH || 0);
+                const monthlyKWh = parseFloat(data.monthlyFreeKWH || 0);
+                const usagePercentage = parseFloat(data.usagePercentage || 0);
 
-                                    // Update color based on remaining
-                                    if (data.freeKWhRemaining <= 0) {
-                                        usedKwhElement.classList.add('warning');
-                                        usedKwhElement.classList.remove('highlight');
-                                    } else {
-                                        usedKwhElement.classList.add('highlight');
-                                        usedKwhElement.classList.remove('warning');
-                                    }
-                                }
+                // ✅ CHECK: Nếu đã đạt 100%, dừng interval
+                if (usagePercentage >= 100.0) {
+                    console.log('[Subscription] Reached 100% usage, stopping updates');
+                    
+                    // Dừng interval
+                    if (window.subscriptionUpdateInterval) {
+                        clearInterval(window.subscriptionUpdateInterval);
+                        window.subscriptionUpdateInterval = null;
+                    }
 
-                                // Update Remaining kWh
-                                const remainingKwhElement = document.getElementById('tooltip-remaining-kwh');
-                                if (remainingKwhElement) {
-                                    remainingKwhElement.textContent = data.freeKWhRemaining.toFixed(2) + ' kWh';
+                    // Cập nhật UI lần cuối với giá trị 100%
+                    const usedElement = document.getElementById('tooltip-used-kwh');
+                    const remainingElement = document.getElementById('tooltip-remaining-kwh');
+                    const progressFill = document.getElementById('tooltip-progress-fill');
 
-                                    // Update color based on remaining
-                                    if (data.freeKWhRemaining <= 0) {
-                                        remainingKwhElement.classList.add('warning');
-                                        remainingKwhElement.classList.remove('highlight');
-                                    } else {
-                                        remainingKwhElement.classList.add('highlight');
-                                        remainingKwhElement.classList.remove('warning');
-                                    }
-                                }
+                    if (usedElement) usedElement.textContent = monthlyKWh.toFixed(1) + ' kWh';
+                    if (remainingElement) {
+                        remainingElement.textContent = '0 kWh';
+                        remainingElement.classList.add('warning');
+                    }
+                    if (progressFill) {
+                        progressFill.style.width = '100%';
+                        progressFill.classList.add('danger');
+                    }
 
-                                // Update Usage Percentage
-                                const percentageElement = document.getElementById('tooltip-percentage');
-                                if (percentageElement) {
-                                    percentageElement.textContent = data.usagePercentage.toFixed(1) + '% used';
-                                }
-
-                                // Update Progress Bar
-                                const progressFillElement = document.getElementById('tooltip-progress-fill');
-                                if (progressFillElement) {
-                                    progressFillElement.style.width = data.usagePercentage + '%';
-
-                                    // Update progress bar color
-                                    progressFillElement.classList.remove('warning', 'danger');
-                                    if (data.usagePercentage >= 90) {
-                                        progressFillElement.classList.add('danger');
-                                    } else if (data.usagePercentage >= 70) {
-                                        progressFillElement.classList.add('warning');
-                                    }
-                                }
-                            }
-                        })
-                        .catch(err => {
-                            console.error('Error fetching subscription info:', err);
-                        });
-            }
-
-            // Initialize real-time updates when page loads
-            document.addEventListener('DOMContentLoaded', function () {
-                // Check if subscription exists before starting updates
-                const subscriptionTooltip = document.querySelector('.subscription-tooltip-wrapper');
-                if (subscriptionTooltip) {
-                    // Update immediately on load
-                    updateSubscriptionTooltip();
-
-                    // Update every 5 seconds
-                    setInterval(updateSubscriptionTooltip, 1000);
+                    return; // ✅ Thoát khỏi function
                 }
-            });
+
+                // Cập nhật UI bình thường nếu chưa đạt 100%
+                const usedElement = document.getElementById('tooltip-used-kwh');
+                const remainingElement = document.getElementById('tooltip-remaining-kwh');
+                const progressFill = document.getElementById('tooltip-progress-fill');
+
+                if (usedElement) {
+                    usedElement.textContent = usedKWh.toFixed(1) + ' kWh';
+                }
+
+                if (remainingElement) {
+                    const remaining = parseFloat(data.freeKWhRemaining || 0);
+                    remainingElement.textContent = remaining.toFixed(1) + ' kWh';
+                    
+                    remainingElement.classList.remove('highlight', 'warning');
+                    if (remaining > monthlyKWh * 0.5) {
+                        remainingElement.classList.add('highlight');
+                    } else if (remaining > 0) {
+                        remainingElement.classList.add('warning');
+                    }
+                }
+
+                if (progressFill) {
+                    progressFill.style.width = usagePercentage + '%';
+                    
+                    progressFill.classList.remove('warning', 'danger');
+                    if (usagePercentage >= 80) {
+                        progressFill.classList.add('danger');
+                    } else if (usagePercentage >= 50) {
+                        progressFill.classList.add('warning');
+                    }
+                }
+            }
+        })
+        .catch(err => {
+            console.error('Error fetching subscription info:', err);
+        });
+}
+
+// Initialize real-time updates when page loads
+document.addEventListener('DOMContentLoaded', function () {
+    const subscriptionTooltip = document.querySelector('.subscription-tooltip-wrapper');
+    if (subscriptionTooltip) {
+        // Update immediately on load
+        updateSubscriptionTooltip();
+
+        // ✅ Lưu interval ID vào window để có thể clear sau này
+        window.subscriptionUpdateInterval = setInterval(updateSubscriptionTooltip, 1000);
+    }
+});
         </script>
     </body>
 </html>

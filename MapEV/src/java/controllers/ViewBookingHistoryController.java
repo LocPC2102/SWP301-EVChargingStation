@@ -28,7 +28,6 @@ public class ViewBookingHistoryController extends HttpServlet {
             return;
         }
 
-
         try {
             User user = (User) session.getAttribute("user");
             String userId = user.getUserId();
@@ -37,24 +36,29 @@ public class ViewBookingHistoryController extends HttpServlet {
             if (updatedUser != null) {
                 session.setAttribute("user", updatedUser);
             }
-            // Get user's booking history
 
-//            // ✅ THÊM DEBUG LOG
-//            System.out.println("[DEBUG] ===== ViewBookingHistoryController =====");
-//            System.out.println("[DEBUG] User ID: " + user.getUserId());
-//            System.out.println("[DEBUG] Total bookings loaded: " + bookingHistory.size());
-//
-//            for (int i = 0; i < bookingHistory.size(); i++) {
-//                BookingDTO b = bookingHistory.get(i);
-//                System.out.println("[DEBUG] Booking " + (i + 1) + ":");
-//                System.out.println("  bookingId: " + b.getBookingId());
-//                System.out.println("  stationName: " + b.getStationName());
-//                System.out.println("  status: " + b.getStatus());
-//                System.out.println("  bookingFee: " + b.getBookingFee());
-//            }
+            // ✅ GET FILTER PARAMETERS
+            String statusFilter = request.getParameter("statusFilter");
+            String searchStation = request.getParameter("searchStation");
 
-            List<BookingDTO> bookingHistory = bookingDAO.getUserBookings(userId);
+            // ✅ NEW: Get date range parameters
+            String fromDate = request.getParameter("fromDate");
+            String toDate = request.getParameter("toDate");
 
+            // Get user's booking history with filters
+            List<BookingDTO> bookingHistory = bookingDAO.getUserBookingsWithFilters(
+                    userId,
+                    statusFilter,
+                    fromDate,
+                    toDate,
+                    searchStation
+            );
+
+            // ✅ SET FILTER ATTRIBUTES FOR JSP
+            request.setAttribute("currentStatusFilter", statusFilter);
+            request.setAttribute("currentSearchStation", searchStation);
+            request.setAttribute("currentFromDate", fromDate);
+            request.setAttribute("currentToDate", toDate);
 
             // Set attributes for JSP
             request.setAttribute("bookings", bookingHistory);

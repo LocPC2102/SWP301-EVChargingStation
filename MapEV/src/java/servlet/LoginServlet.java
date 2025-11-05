@@ -50,8 +50,7 @@ public class LoginServlet extends HttpServlet {
                 || password == null || password.trim().isEmpty()) {
 
             System.out.println("❌ [ERROR] Missing email or password!");
-            request.setAttribute("error", "Email và mật khẩu không được để trống!");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            response.sendRedirect(request.getContextPath() + "/index.html?error=missing_fields");
             return;
         }
 
@@ -64,8 +63,7 @@ public class LoginServlet extends HttpServlet {
             Logger.getLogger(LoginServlet.class.getName()).log(Level.SEVERE, null, ex);
             System.out.println("💥 [EXCEPTION] " + ex.getMessage());
 
-            request.setAttribute("error", "Lỗi hệ thống! Vui lòng thử lại sau.");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            response.sendRedirect(request.getContextPath() + "/index.html?error=system_error");
             return;
         }
 
@@ -116,8 +114,7 @@ public class LoginServlet extends HttpServlet {
         } else {
             // Login failed
             System.out.println("[ERROR] Login failed! Invalid credentials for: " + email);
-            request.setAttribute("error", "Email hoặc mật khẩu không đúng!");
-            request.getRequestDispatcher("/index.html").forward(request, response);
+            response.sendRedirect(request.getContextPath() + "/index.html?error=invalid_credentials");
         }
     }
 

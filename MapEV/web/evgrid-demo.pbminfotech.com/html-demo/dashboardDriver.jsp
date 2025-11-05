@@ -1752,7 +1752,7 @@
                             <span class="summary-label">Energy Consumed</span>
                             <span class="summary-value">
                                 <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.energyDeliveredKWH}"
-                                                  type="number" maxFractionDigits="2" /> kWh
+                                                  type="number" maxFractionDigits="3" /> kWh
                             </span>
                         </div> 
                         <div class="summary-row highlight-row">
@@ -1783,14 +1783,47 @@
                         <div class="summary-row">
                             <span class="summary-label">Total Cost</span>
                             <span class="summary-value">
-                                <c:if test="${not empty sessionScope.activeSubscription and sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                <%-- Logic hiển thị badge subscription --%>
+                                <c:set var="shouldShowBadge" value="false" />
+                                <c:set var="shouldShowDiscount" value="false" />
+
+                                <c:if test="${not empty sessionScope.activeSubscription}">
+                                    <%-- Check if it's Free Plan --%>
+                                    <c:choose>
+                                        <c:when test="${sessionScope.activeSubscription.planName eq 'Free Plan'}">
+                                            <%-- Free Plan: only show badge if there's remaining free kWh --%>
+                                            <c:set var="monthlyFreeKWH" value="${sessionScope.activeSubscription.monthlyFreeKWH}" />
+                                            <c:set var="usedFreeKWH" value="${sessionScope.activeSubscription.usedFreeKWH}" />
+                                            <c:set var="remainingKWH" value="${monthlyFreeKWH - usedFreeKWH}" />
+
+                                            <c:if test="${remainingKWH gt 0}">
+                                                <c:set var="shouldShowBadge" value="true" />
+                                                <c:if test="${sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                                    <c:set var="shouldShowDiscount" value="true" />
+                                                </c:if>
+                                            </c:if>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <%-- Paid Plan: always show badge --%>
+                                            <c:set var="shouldShowBadge" value="true" />
+                                            <c:if test="${sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                                <c:set var="shouldShowDiscount" value="true" />
+                                            </c:if>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </c:if>
+
+                                <%-- Display badge if conditions are met --%>
+                                <c:if test="${shouldShowBadge}">
                                     <span class="membership-badge" style="font-size: 12px; padding: 4px 10px; margin-right: 8px;">
                                         <i class='bx bxs-crown'></i>
                                         ${sessionScope.activeSubscription.planName}
                                     </span>
                                 </c:if>
+
+                                <%-- Display cost with or without discount --%>
                                 <c:choose>
-                                    <c:when test="${sessionScope.stoppedSessionInfo.totalCost lt sessionScope.stoppedSessionInfo.originalCost}">
+                                    <c:when test="${shouldShowDiscount}">
                                         <span style="text-decoration: line-through; color: #9ca3af;">
                                             <fmt:formatNumber value="${sessionScope.stoppedSessionInfo.originalCost}" type="number" groupingUsed="true" maxFractionDigits="0" /> VND
                                         </span>
@@ -1802,7 +1835,7 @@
                                     </c:otherwise>
                                 </c:choose>
                             </span>
-                        </div>                      
+                        </div>                   
                     </div>
                 </c:if>
                 <div class="summary-actions">
@@ -2142,119 +2175,140 @@
         </script>
         <script>
             function updateBatteryAndSessionInfo() {
-                console.log('Fetching session info update...');
+                console.log('[Polling] Fetching session info...');
                 fetch('${pageContext.request.contextPath}/getActiveSessionInfo')
                         .then(res => {
-                            console.log('Response status:', res.status);
+                            console.log('[Polling] Response status:', res.status);
                             if (!res.ok)
                                 throw new Error('Network response was not ok');
                             return res.json();
                         })
                         .then(data => {
-                            console.log('Session data received:', data);
+                            console.log('[Polling] ===== SESSION DATA =====', data);
 
-                            // Get all battery elements
+                            // ✅ KIỂM TRA FORCE STOP (hỗ trợ cả boolean và string)
+                            if (data.sessionForceStop === true || data.sessionForceStop === 'true') {
+                                console.log('[Polling] ⚠️⚠️⚠️ SESSION WAS FORCE-STOPPED! ⚠️⚠️⚠️');
+
+                                // Stop polling NGAY LẬP TỨC
+                                if (window.sessionPollingInterval) {
+                                    clearInterval(window.sessionPollingInterval);
+                                    window.sessionPollingInterval = null;
+                                    console.log('[Polling] ✓ Stopped polling interval');
+                                }
+
+                                // Show toast notification
+                                showToast(
+                                        'Session Stopped',
+                                        data.message || 'Your charging session was stopped due to station maintenance',
+                                        'error'
+                                        );
+
+                                // Reload page sau 3 giây
+                                setTimeout(() => {
+                                    console.log('[Reload] Reloading page to show session summary...');
+                                    window.location.reload();
+                                }, 3000);
+
+                                return; // ✅ DỪNG XỬ LÝ NGAY TẠI ĐÂY
+                            }
+
+                            // ✅ XỬ LÝ SESSION BÌNH THƯỜNG (nếu không bị force stop)
                             const batteryIcon = document.querySelector('.battery-card .battery-icon');
                             const batteryFill = document.querySelector('.battery-card .battery-fill');
                             const batteryTip = document.querySelector('.battery-card .battery-tip');
                             const batteryValue = document.querySelector('.battery-card .card-value');
                             const timeInfo = document.querySelector('.time-info');
-
                             const costElement = document.getElementById('currentSessionCost');
 
                             if (data.hasActiveSession && data.SOC !== null) {
                                 const currentSOC = parseFloat(data.SOC);
-                                console.log('Parsed SOC:', currentSOC);
-                                // Has active session - update all elements
+                                console.log('[Polling] Active session - SOC:', currentSOC);
+
+                                // Update battery UI
                                 if (batteryFill && batteryValue && batteryIcon && batteryTip) {
-                                    // Remove disconnected classes
                                     batteryFill.classList.remove('disconnected');
                                     batteryIcon.classList.remove('disconnected');
                                     batteryTip.classList.remove('disconnected');
                                     batteryValue.classList.remove('disconnected');
 
-                                    // Update values
                                     batteryFill.style.width = data.SOC + '%';
                                     batteryValue.textContent = Math.floor(currentSOC) + '%';
                                 }
 
-                                // Update estimated time remaining
+                                // Update time remaining
                                 if (timeInfo) {
                                     timeInfo.textContent = 'Estimated remaining time: ' + data.estimatedTimeRemaining;
-                                    console.log('Time remaining updated to:', data.estimatedTimeRemaining);
                                 }
 
+                                // Update cost
                                 if (costElement && data.totalCost !== undefined) {
                                     const formattedCost = new Intl.NumberFormat('vi-VN').format(Math.floor(data.totalCost));
                                     costElement.textContent = formattedCost + ' VND';
                                     costElement.classList.remove('disconnected');
-                                    console.log('Cost updated to:', formattedCost + ' VND');
                                 }
 
-                                // === AUTO STOP LOGIC ===
+                                // ✅ AUTO STOP LOGIC
                                 if (currentSOC >= 100 && data.sessionId && !window.isStoppingSession) {
-                                    console.log("SOC reached 100%, auto-stopping session:", data.sessionId);
-                                    window.isStoppingSession = true; // Prevent multiple stop attempts
-
-                                    // Call stop function with confirmation
+                                    console.log("[Auto-Stop] SOC >= 100%, stopping session:", data.sessionId);
+                                    window.isStoppingSession = true;
                                     stopChargingSession(data.sessionId);
-
-                                    // Reset flag after 5 seconds to allow retry if needed
                                     setTimeout(() => {
                                         window.isStoppingSession = false;
                                     }, 5000);
                                 }
-                                // Check if cost >= wallet balance
+
+                                // Check wallet balance
                                 if (data.totalCost !== undefined && data.walletBalance !== undefined) {
                                     const totalCost = parseFloat(data.totalCost);
                                     const walletBalance = parseFloat(data.walletBalance);
                                     const freeKWhRemaining = parseFloat(data.freeKWhRemaining || 0);
 
                                     if (totalCost >= walletBalance && freeKWhRemaining <= 0 && data.sessionId && !window.isStoppingSession) {
+                                        console.log("[Auto-Stop] Wallet insufficient, stopping session:", data.sessionId);
                                         window.isStoppingSession = true;
-
                                         stopChargingSession(data.sessionId);
-
                                         setTimeout(() => {
                                             window.isStoppingSession = false;
                                         }, 5000);
                                     }
-                                } else if (freeKWhRemaining > 0) {
-                                    console.log("Session continues using free kWh. Remaining:", freeKWhRemaining, "kWh");
                                 }
+
                             } else {
-                                // No active session
+                                // No active session - disconnected state
+                                console.log('[Polling] No active session');
+
                                 if (batteryFill && batteryValue && batteryIcon && batteryTip) {
-                                    // Add disconnected classes
                                     batteryFill.classList.add('disconnected');
                                     batteryIcon.classList.add('disconnected');
                                     batteryTip.classList.add('disconnected');
                                     batteryValue.classList.add('disconnected');
-
                                     batteryFill.style.width = '0%';
                                     batteryValue.textContent = '--';
                                 }
 
-                                // Update time info
                                 if (timeInfo) {
-                                    timeInfo.textContent = data.estimatedTimeRemaining;
+                                    timeInfo.textContent = data.estimatedTimeRemaining || 'Not connected to charging station';
                                 }
 
                                 if (costElement) {
                                     costElement.textContent = '--';
                                     costElement.classList.add('disconnected');
                                 }
-
-                                console.log('No active session - set to disconnected');
                             }
                         })
                         .catch(err => {
-                            console.error('Error fetching session info:', err);
+                            console.error('[Polling ERROR]', err);
                         });
             }
 
+// ✅ START POLLING
+            console.log('[Init] Starting session polling...');
             updateBatteryAndSessionInfo();
-//            setInterval(updateBatteryAndSessionInfo, 1000);
+
+            updateBatteryAndSessionInfo();
+            window.sessionPollingInterval = setInterval(updateBatteryAndSessionInfo, 1000);
+
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {

@@ -123,12 +123,10 @@ public class ViewChargingController extends HttpServlet {
             int todayChargingCount = sessionDAO.getTodayChargingCount(loginUser.getUserId());
             double thisMonthTotalCost = sessionDAO.getThisMonthTotalCost(loginUser.getUserId());
             double todayTotalCost = sessionDAO.getTodayTotalCost(loginUser.getUserId());
-            double totalChargingCost = sessionDAO.getTotalChargingCost(loginUser.getUserId());
 
             System.out.println("[DEBUG 9] TodayChargingCount: " + todayChargingCount);
             System.out.println("[DEBUG 10] ThisMonthTotalCost: " + thisMonthTotalCost);
             System.out.println("[DEBUG 10.1] TodayTotalCost: " + todayTotalCost);
-            System.out.println("[DEBUG 10.2] TotalChargingCost: " + totalChargingCost);
 
 //            NumberFormat currencyFormat = NumberFormat.getInstance(new Locale("vi", "VN"));
 //            String formattedMonthCost = currencyFormat.format(thisMonthTotalCost);
@@ -156,7 +154,6 @@ public class ViewChargingController extends HttpServlet {
             session.setAttribute("todayChargingCount", todayChargingCount);
             session.setAttribute("thisMonthTotalCost", thisMonthTotalCost);
             session.setAttribute("todayTotalCost", todayTotalCost);
-            session.setAttribute("totalChargingCost", totalChargingCost);
             session.setAttribute("vehicles", vehicles);
 
             System.out.println("[DEBUG 11] Attributes set to session");

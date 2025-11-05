@@ -144,7 +144,12 @@ public class UpdateController extends HttpServlet {
 
             if (cccdNumber != null && !cccdNumber.trim().isEmpty()) {
                 System.out.println("[DEBUG] Updating CCCD information...");
-
+                if (dao.cccdExists(cccdNumber, userId)) {
+                    System.out.println("[ERROR] CCCD already exists: " + cccdNumber);
+                    request.setAttribute("error", "This ID number is already used by another account.");
+                    request.getRequestDispatcher("ViewProfileController").forward(request, response);
+                    return;
+                }
                 // Handle CCCD images - Keep existing if no new upload
                 byte[] frontImageData = loginUser.getCccdFront(); // Keep existing
                 byte[] backImageData = loginUser.getCccdBack();   // Keep existing

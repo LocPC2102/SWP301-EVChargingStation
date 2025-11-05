@@ -42,8 +42,8 @@
             }
 
             .content-wrapper {
-                padding: 32px;
-                max-width: 1152px;
+                padding: 32px 0px;
+                max-width: 1400px;
                 width: 100%;
                 margin: 0 auto;
             }
@@ -142,6 +142,8 @@
                 border-radius: 16px;
                 padding: 24px;
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                max-width: 1200px; /* Thêm dòng này để giới hạn chiều rộng */
+                margin: 0 auto; /* Thêm dòng này để căn giữa */
             }
 
             .booking-card {
@@ -619,6 +621,158 @@
             .confirm-btn-back:hover {
                 background: #e5e7eb;
             }
+
+            /* ===== FILTER BAR ===== */
+            .filter-bar {
+                background: white;
+                border-radius: 16px;
+                padding: 24px;
+                margin-bottom: 24px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                max-width: 1200px;
+                margin: 24px auto;
+            }
+
+            .filter-form {
+                display: flex;
+                gap: 16px;
+                align-items: flex-end;
+                flex-wrap: wrap;
+            }
+
+            .filter-group {
+                flex: 1;
+                min-width: 200px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .filter-label {
+                font-size: 13px;
+                font-weight: 600;
+                color: #374151;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .filter-select,
+            .filter-input {
+                padding: 10px 14px;
+                border: 1px solid #d1d5db;
+                border-radius: 8px;
+                font-size: 14px;
+                color: #374151;
+                background: white;
+                transition: all 0.2s;
+            }
+
+            .filter-select:focus,
+            .filter-input:focus {
+                outline: none;
+                border-color: #10b981;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            }
+
+            .filter-actions {
+                display: flex;
+                gap: 12px;
+                align-items: flex-end;
+            }
+
+            .btn-filter {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s;
+                white-space: nowrap;
+            }
+
+            .btn-filter:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            }
+
+            .btn-clear {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 20px;
+                background: #f3f4f6;
+                color: #374151;
+                border: none;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+
+            .btn-clear:hover {
+                background: #e5e7eb;
+            }
+
+            @media (max-width: 768px) {
+                .filter-form {
+                    flex-direction: column;
+                }
+
+                .filter-group {
+                    width: 100%;
+                }
+
+                .filter-actions {
+                    width: 100%;
+                    flex-direction: column;
+                }
+
+                .btn-filter,
+                .btn-clear {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+
+            /* ===== DATE RANGE INPUTS ===== */
+            .date-range-group {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+            }
+
+            .filter-input[type="date"] {
+                flex: 1;
+                min-width: 140px;
+            }
+
+            .date-separator {
+                color: #9ca3af;
+                font-weight: 500;
+                font-size: 14px;
+            }
+
+            @media (max-width: 768px) {
+                .date-range-group {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .date-separator {
+                    text-align: center;
+                }
+            }
         </style>
     </head>
     <body>
@@ -650,6 +804,97 @@
                         </div>
                         <c:remove var="SUCCESS" scope="session"/>
                     </c:if>
+
+                    <!-- Bookings Section -->
+                    <div class="filter-bar">
+                        <form method="get" action="${pageContext.request.contextPath}/ViewBookingHistoryController" class="filter-form">
+                            <!-- Station Name Search -->
+                            <div class="filter-group">
+                                <label class="filter-label">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    Station Name
+                                </label>
+                                <input 
+                                    type="text" 
+                                    name="searchStation" 
+                                    class="filter-input"
+                                    placeholder="Search by station name..."
+                                    value="${currentSearchStation}"
+                                    >
+                            </div>
+
+                            <!-- Status Filter -->
+                            <div class="filter-group">
+                                <label class="filter-label">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                    </svg>
+                                    Status
+                                </label>
+                                <select name="statusFilter" class="filter-select">
+                                    <option value="all" ${empty currentStatusFilter or currentStatusFilter == 'all' ? 'selected' : ''}>All Status</option>
+                                    <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}>Active</option>
+                                    <option value="Confirmed" ${currentStatusFilter == 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                                    <option value="Completed" ${currentStatusFilter == 'Completed' ? 'selected' : ''}>Completed</option>
+                                    <option value="Cancelled" ${currentStatusFilter == 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                                    <option value="Expired" ${currentStatusFilter == 'Expired' ? 'selected' : ''}>Expired</option>
+                                </select>
+                            </div>
+
+                            <!-- ✅ NEW: Date Range Filter (From - To) -->
+                            <div class="filter-group">
+                                <label class="filter-label">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                    </svg>
+                                    Date Range
+                                </label>
+                                <div class="date-range-group">
+                                    <input 
+                                        type="date" 
+                                        name="fromDate" 
+                                        class="filter-input"
+                                        placeholder="From date"
+                                        value="${currentFromDate}"
+                                        max="${currentToDate}"
+                                        >
+                                    <span class="date-separator">to</span>
+                                    <input 
+                                        type="date" 
+                                        name="toDate" 
+                                        class="filter-input"
+                                        placeholder="To date"
+                                        value="${currentToDate}"
+                                        min="${currentFromDate}"
+                                        >
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="filter-actions">
+                                <button type="submit" class="btn-filter">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>
+                                    </svg>
+                                    Filter
+                                </button>
+                                <a href="${pageContext.request.contextPath}/ViewBookingHistoryController" class="btn-clear">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                    Clear
+                                </a>
+                            </div>
+                        </form>
+                    </div>
 
                     <!-- Bookings Section -->
                     <div class="booking-section">
