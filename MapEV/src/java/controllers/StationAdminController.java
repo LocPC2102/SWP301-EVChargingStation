@@ -195,10 +195,10 @@ public class StationAdminController extends HttpServlet {
             Gson gson = new Gson();
             response.getWriter().write(gson.toJson(stationData));
 
-            System.out.println("[INFO] Loaded station detail: - StationAdminController.java:88" + stationId);
+            System.out.println("[INFO] Loaded station detail: - StationAdminController.java:198" + stationId);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleGetStationDetail: - StationAdminController.java:91" + e.getMessage());
+            System.out.println("[ERROR] handleGetStationDetail: - StationAdminController.java:201" + e.getMessage());
             e.printStackTrace();
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.getWriter().write("{\"error\":\"Failed to load station details\"}");
@@ -239,7 +239,7 @@ public class StationAdminController extends HttpServlet {
 
             if (success) {
                 request.getSession().setAttribute("message", "Station created successfully!");
-                System.out.println("[INFO] Station created: - StationAdminController.java:132" + stationName);
+                System.out.println("[INFO] Station created: - StationAdminController.java:242" + stationName);
             } else {
                 request.getSession().setAttribute("error", "Failed to create station.");
             }
@@ -250,7 +250,7 @@ public class StationAdminController extends HttpServlet {
             request.getSession().setAttribute("error", "Invalid number format for coordinates.");
             response.sendRedirect(request.getContextPath() + "/StationAdminController?action=manageStations");
         } catch (Exception e) {
-            System.out.println("[ERROR] handleCreateStation: - StationAdminController.java:143" + e.getMessage());
+            System.out.println("[ERROR] handleCreateStation: - StationAdminController.java:253" + e.getMessage());
             e.printStackTrace();
             request.getSession().setAttribute("error", "System error. Failed to create station.");
             response.sendRedirect(request.getContextPath() + "/StationAdminController?action=manageStations");
@@ -280,7 +280,7 @@ public class StationAdminController extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/MainController?action=manageStations");
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateStation: - StationAdminController.java:173" + e.getMessage());
+            System.out.println("[ERROR] handleUpdateStation: - StationAdminController.java:283" + e.getMessage());
             e.printStackTrace();
             request.getSession().setAttribute("error", "System error.");
             response.sendRedirect(request.getContextPath() + "/MainController?action=manageStations");
@@ -296,18 +296,18 @@ public class StationAdminController extends HttpServlet {
             String status = request.getParameter("status");
             String stationName = stationDAO.getStationNameById(stationId);
 
-            System.out.println("[CONTROLLER] ===== UPDATE STATION STATUS ===== - StationAdminController.java:188");
-            System.out.println("[CONTROLLER] Station: - StationAdminController.java:189" + stationName + " (" + stationId + ")");
-            System.out.println("[CONTROLLER] New Status: - StationAdminController.java:190" + status);
+            System.out.println("[CONTROLLER] ===== UPDATE STATION STATUS ===== - StationAdminController.java:299");
+            System.out.println("[CONTROLLER] Station: - StationAdminController.java:300" + stationName + " (" + stationId + ")");
+            System.out.println("[CONTROLLER] New Status: - StationAdminController.java:301" + status);
 
             // ✅ NẾU ĐANG BẬT LẠI STATION → CLEANUP TRƯỚC
             if ("Active".equals(status)) {
                 try {
                     job.ConnectorStatusCleanupJob cleanupJob = new job.ConnectorStatusCleanupJob();
                     int cleaned = cleanupJob.cleanupStaleConnectorStatus();
-                    System.out.println("[CONTROLLER] Precleanup: - StationAdminController.java:197" + cleaned + " connectors fixed");
+                    System.out.println("[CONTROLLER] Precleanup: - StationAdminController.java:308" + cleaned + " connectors fixed");
                 } catch (Exception e) {
-                    System.out.println("[CONTROLLER WARN] Cleanup failed: - StationAdminController.java:199" + e.getMessage());
+                    System.out.println("[CONTROLLER WARN] Cleanup failed: - StationAdminController.java:310" + e.getMessage());
                 }
             }
 
@@ -318,20 +318,20 @@ public class StationAdminController extends HttpServlet {
             response.setCharacterEncoding("UTF-8");
 
             if (success) {
-                System.out.println("[CONTROLLER] ✓ Station status updated successfully - StationAdminController.java:210");
+                System.out.println("[CONTROLLER] ✓ Station status updated successfully - StationAdminController.java:321");
 
                 // ✅ GỬI EMAIL + STOP SESSIONS (ĐỒNG BỘ - KHÔNG DÙNG THREAD)
                 if ("Inactive".equals(status) || "Maintenance".equals(status)) {
                     try {
-                        System.out.println("[CONTROLLER] Starting email notification (synchronous)... - StationAdminController.java:215");
+                        System.out.println("[CONTROLLER] Starting email notification (synchronous)... - StationAdminController.java:326");
 
                         // ✅ GỌI TRỰC TIẾP - KHÔNG DÙNG new Thread(...)
                         emailService.notifyStationStatusChange(stationId, stationName, status);
 
-                        System.out.println("[CONTROLLER] ✓ Email notification completed - StationAdminController.java:220");
+                        System.out.println("[CONTROLLER] ✓ Email notification completed - StationAdminController.java:331");
 
                     } catch (Exception e) {
-                        System.out.println("[CONTROLLER ERROR] Email notification failed: - StationAdminController.java:223" + e.getMessage());
+                        System.out.println("[CONTROLLER ERROR] Email notification failed: - StationAdminController.java:334" + e.getMessage());
                         e.printStackTrace();
                         // ❌ KHÔNG throw exception - vẫn trả về success cho admin
                     }
@@ -340,14 +340,14 @@ public class StationAdminController extends HttpServlet {
                 response.getWriter().write("{\"success\":true,\"message\":\"Station status updated successfully\"}");
 
             } else {
-                System.out.println("[CONTROLLER] ✗ Failed to update station status - StationAdminController.java:232");
+                System.out.println("[CONTROLLER] ✗ Failed to update station status - StationAdminController.java:343");
                 response.getWriter().write("{\"success\":false,\"message\":\"Failed to update station status\"}");
             }
 
-            System.out.println("[CONTROLLER] ===== COMPLETED ===== - StationAdminController.java:236");
+            System.out.println("[CONTROLLER] ===== COMPLETED ===== - StationAdminController.java:347");
 
         } catch (Exception e) {
-            System.out.println("[CONTROLLER ERROR] handleUpdateStationStatus: - StationAdminController.java:239" + e.getMessage());
+            System.out.println("[CONTROLLER ERROR] handleUpdateStationStatus: - StationAdminController.java:350" + e.getMessage());
             e.printStackTrace();
 
             response.setContentType("application/json");
@@ -380,7 +380,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleDeleteStation: - StationAdminController.java:272" + e.getMessage());
+            System.out.println("[ERROR] handleDeleteStation: - StationAdminController.java:383" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -406,11 +406,11 @@ public class StationAdminController extends HttpServlet {
             if (success) {
                 if ("Inactive".equals(status) || "Maintenance".equals(status)) {
                     try {
-                        System.out.println("[CONTROLLER] Starting email notification for pole (synchronous)... - StationAdminController.java:300");
+                        System.out.println("[CONTROLLER] Starting email notification for pole (synchronous)... - StationAdminController.java:409");
                         emailService.notifyPoleStatusChange(poleId, poleName, stationName, status);
-                        System.out.println("[CONTROLLER] ✓ Email notification completed - StationAdminController.java:302");
+                        System.out.println("[CONTROLLER] ✓ Email notification completed - StationAdminController.java:411");
                     } catch (Exception e) {
-                        System.out.println("[CONTROLLER ERROR] Email failed: - StationAdminController.java:304" + e.getMessage());
+                        System.out.println("[CONTROLLER ERROR] Email failed: - StationAdminController.java:413" + e.getMessage());
                         e.printStackTrace();
                     }
                 }
@@ -421,7 +421,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdatePoleStatus: - StationAdminController.java:315" + e.getMessage());
+            System.out.println("[ERROR] handleUpdatePoleStatus: - StationAdminController.java:424" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -446,7 +446,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleDeletePole: - StationAdminController.java:340" + e.getMessage());
+            System.out.println("[ERROR] handleDeletePole: - StationAdminController.java:449" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -472,7 +472,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateConnectorPrice: - StationAdminController.java:366" + e.getMessage());
+            System.out.println("[ERROR] handleUpdateConnectorPrice: - StationAdminController.java:475" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -506,11 +506,11 @@ public class StationAdminController extends HttpServlet {
             if (success) {
                 if ("Unavailable".equals(status) || "Maintenance".equals(status)) {
                     try {
-                        System.out.println("[CONTROLLER] Starting email notification for connector (synchronous)... - StationAdminController.java:402");
+                        System.out.println("[CONTROLLER] Starting email notification for connector (synchronous)... - StationAdminController.java:509");
                         emailService.notifyConnectorStatusChange(connectorId, connectorType, poleName, stationName, status);
-                        System.out.println("[CONTROLLER] ✓ Email notification completed - StationAdminController.java:404");
+                        System.out.println("[CONTROLLER] ✓ Email notification completed - StationAdminController.java:511");
                     } catch (Exception e) {
-                        System.out.println("[CONTROLLER ERROR] Email failed: - StationAdminController.java:406" + e.getMessage());
+                        System.out.println("[CONTROLLER ERROR] Email failed: - StationAdminController.java:513" + e.getMessage());
                         e.printStackTrace();
                     }
                 }
@@ -521,7 +521,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateConnectorStatus: - StationAdminController.java:417" + e.getMessage());
+            System.out.println("[ERROR] handleUpdateConnectorStatus: - StationAdminController.java:524" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -546,7 +546,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleDeleteConnector: - StationAdminController.java:442" + e.getMessage());
+            System.out.println("[ERROR] handleDeleteConnector: - StationAdminController.java:549" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -579,7 +579,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleCreatePole: - StationAdminController.java:475" + e.getMessage());
+            System.out.println("[ERROR] handleCreatePole: - StationAdminController.java:582" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -649,7 +649,7 @@ public class StationAdminController extends HttpServlet {
 
             if (connectorId != null) {
                 response.getWriter().write("{\"success\":true,\"message\":\"Connector created successfully\",\"connectorId\":\"" + connectorId + "\"}");
-                System.out.println("[INFO] New connector created: - StationAdminController.java:545" + connectorId);
+                System.out.println("[INFO] New connector created: - StationAdminController.java:652" + connectorId);
             } else {
                 response.getWriter().write("{\"success\":false,\"message\":\"Failed to create connector\"}");
             }
@@ -658,7 +658,7 @@ public class StationAdminController extends HttpServlet {
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
         } catch (Exception e) {
-            System.out.println("[ERROR] handleCreateConnector: - StationAdminController.java:554" + e.getMessage());
+            System.out.println("[ERROR] handleCreateConnector: - StationAdminController.java:661" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -696,10 +696,10 @@ public class StationAdminController extends HttpServlet {
             Gson gson = new Gson();
             response.getWriter().write(gson.toJson(data));
 
-            System.out.println("[INFO] Loaded station for edit: - StationAdminController.java:593" + stationId);
+            System.out.println("[INFO] Loaded station for edit: - StationAdminController.java:699" + stationId);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleGetStationForEdit: - StationAdminController.java:596" + e.getMessage());
+            System.out.println("[ERROR] handleGetStationForEdit: - StationAdminController.java:702" + e.getMessage());
             e.printStackTrace();
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.getWriter().write("{\"error\":\"Failed to load station\"}");
@@ -763,7 +763,7 @@ public class StationAdminController extends HttpServlet {
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateStationFull: - StationAdminController.java:663" + e.getMessage());
+            System.out.println("[ERROR] handleUpdateStationFull: - StationAdminController.java:766" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");
@@ -791,10 +791,10 @@ public class StationAdminController extends HttpServlet {
             Gson gson = new Gson();
             response.getWriter().write(gson.toJson(data));
 
-            System.out.println("[INFO] Loaded connector for edit: - StationAdminController.java:691" + connectorId);
+            System.out.println("[INFO] Loaded connector for edit: - StationAdminController.java:794" + connectorId);
 
         } catch (Exception e) {
-            System.out.println("[ERROR] handleGetConnectorForEdit: - StationAdminController.java:694" + e.getMessage());
+            System.out.println("[ERROR] handleGetConnectorForEdit: - StationAdminController.java:797" + e.getMessage());
             e.printStackTrace();
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.getWriter().write("{\"error\":\"Failed to load connector\"}");
@@ -854,7 +854,7 @@ public class StationAdminController extends HttpServlet {
 
             if (success) {
                 response.getWriter().write("{\"success\":true,\"message\":\"✅ Connector updated successfully\"}");
-                System.out.println("[INFO] Connector updated: - StationAdminController.java:759" + connectorId + " -> Status: " + status);
+                System.out.println("[INFO] Connector updated: - StationAdminController.java:857" + connectorId + " -> Status: " + status);
             } else {
                 response.getWriter().write("{\"success\":false,\"message\":\"Failed to update connector\"}");
             }
@@ -863,7 +863,7 @@ public class StationAdminController extends HttpServlet {
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateConnectorFull: - StationAdminController.java:768" + e.getMessage());
+            System.out.println("[ERROR] handleUpdateConnectorFull: - StationAdminController.java:866" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");

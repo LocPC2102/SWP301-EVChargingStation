@@ -789,7 +789,7 @@ public class BookingDAO {
 
         String refundWalletSql = "UPDATE Users SET WalletBalance = WalletBalance + ? WHERE UserId = ?";
 
-        //CONNECTOR LẤY STATUS TỪ POLE (hoặc Station nếu Pole Active)
+        // ✅ CONNECTOR LẤY STATUS TỪ POLE (hoặc Station nếu Pole Active)
         String updateConnectorSql = "UPDATE Connectors SET Status = "
                 + "CASE "
                 + "  WHEN EXISTS ("
