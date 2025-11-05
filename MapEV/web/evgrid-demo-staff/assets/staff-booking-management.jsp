@@ -1,3 +1,4 @@
+<!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo-staff\assets\staff-booking-management.jsp -->
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
@@ -564,7 +565,7 @@
             </div>
             <jsp:include page="staff-sidebar.jsp" />
             <div id="sidebar-backdrop" class="sidebar-backdrop hide-on-pc"></div>
-            <!-- Main Content -->
+
             <div class="main-content">
                 <div class="booking-container">
                     <!-- Page Header -->
@@ -578,13 +579,13 @@
                     <!-- Page Separator -->
                     <div class="page-separator"></div>
 
-                    <!-- Stats Grid -->
+                    <!-- ✅ UPDATED: Stats Grid - Now shows "Total" and follows filters -->
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-header">
                                 <div class="stat-icon">
                                     <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
                                     </svg>
                                 </div>
                                 <div class="stat-info">
@@ -602,8 +603,8 @@
                                     </svg>
                                 </div>
                                 <div class="stat-info">
-                                    <h3>Active Bookings</h3>
-                                    <p id="activeBookings">0</p>
+                                    <h3>Total Active</h3>
+                                    <p id="totalActive">0</p>
                                 </div>
                             </div>
                         </div>
@@ -616,8 +617,8 @@
                                     </svg>
                                 </div>
                                 <div class="stat-info">
-                                    <h3>Confirmed Today</h3>
-                                    <p id="confirmedToday">0</p>
+                                    <h3>Total Confirmed</h3>
+                                    <p id="totalConfirmed">0</p>
                                 </div>
                             </div>
                         </div>
@@ -630,8 +631,8 @@
                                     </svg>
                                 </div>
                                 <div class="stat-info">
-                                    <h3>Cancelled/Expired</h3>
-                                    <p id="cancelledBookings">0</p>
+                                    <h3>Total Cancelled/Expired</h3>
+                                    <p id="totalCancelledExpired">0</p>
                                 </div>
                             </div>
                         </div>
@@ -722,7 +723,7 @@
                                 </thead>
                                 <tbody id="bookingTableBody">
                                     <tr>
-                                        <td colspan="9" style="text-align: center; padding: 40px;">
+                                        <td colspan="7" style="text-align: center; padding: 40px;">
                                             <div style="font-size: 16px; color: #6b7280;">Loading bookings...</div>
                                         </td>
                                     </tr>
@@ -733,6 +734,7 @@
                 </div>
             </div>
         </div>
+
 
         <!-- Booking Detail Modal -->
         <div class="modal-overlay" id="bookingModal" onclick="closeModal(event)">
@@ -843,52 +845,64 @@
         <script>
             let allBookings = [];
 
-            // Load on page load
+            // ✅ Load on page load
             document.addEventListener('DOMContentLoaded', function () {
-                loadTodayStats(); // Load stats for today only
-                loadStationBookings(); // Load all bookings
+                loadStationBookings(); // Load both stats AND bookings
 
                 // Setup filter form
                 document.getElementById('filterForm').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    loadStationBookings(); // Only reload bookings, NOT stats
+                    loadStationBookings(); // Reload stats AND bookings with filters
                 });
             });
 
-            // ✅ NEW: Load today's stats ONLY
-            function loadTodayStats() {
-                console.log('[DEBUG] Loading today booking stats...');
+            // ✅ UPDATED: Load stats based on current filters
+            function loadBookingStats() {
+                console.log('[DEBUG] Loading booking stats with filters...');
 
+                // Get filter values (same as loadStationBookings)
+                const statusFilter = document.getElementById('statusFilter').value;
+                const fromDate = document.getElementById('fromDate').value;
+                const toDate = document.getElementById('toDate').value;
+                const searchCustomer = document.getElementById('searchCustomer').value;
+                const searchPhone = document.getElementById('searchPhone').value;
+
+                // Build query string
                 const params = new URLSearchParams({
-                    action: 'getTodayBookingStats'
+                    action: 'getBookingStatsWithFilters',
+                    statusFilter: statusFilter,
+                    fromDate: fromDate,
+                    toDate: toDate,
+                    searchCustomer: searchCustomer,
+                    searchPhone: searchPhone
                 });
 
                 fetch('<%= request.getContextPath() %>/BookingController?' + params)
                         .then(response => response.json())
                         .then(data => {
-                            console.log('[DEBUG] Today stats received:', data);
+                            console.log('[DEBUG] Stats received:', data);
 
                             if (data.success === false) {
                                 console.error('[ERROR]', data.message);
                                 return;
                             }
 
-                            // Update stats cards
+                            // ✅ Update stats cards
                             if (data.stats) {
                                 document.getElementById('totalBookings').textContent = data.stats.totalBookings || 0;
-                                document.getElementById('activeBookings').textContent = data.stats.activeBookings || 0;
-                                document.getElementById('confirmedToday').textContent = data.stats.confirmedToday || 0;
-                                document.getElementById('cancelledBookings').textContent = data.stats.cancelledBookings || 0;
+                                document.getElementById('totalActive').textContent = data.stats.totalActive || 0;
+                                document.getElementById('totalConfirmed').textContent = data.stats.totalConfirmed || 0;
+                                document.getElementById('totalCancelledExpired').textContent = data.stats.totalCancelledExpired || 0;
                             }
                         })
                         .catch(error => {
-                            console.error('[ERROR] Loading today stats:', error);
+                            console.error('[ERROR] Loading stats:', error);
                         });
             }
 
-            // ✅ MODIFIED: Load bookings with filters
+            // ✅ UPDATED: Load bookings AND stats together
             function loadStationBookings() {
-                console.log('[DEBUG] Loading station bookings...');
+                console.log('[DEBUG] Loading station bookings and stats...');
 
                 // Get filter values
                 const statusFilter = document.getElementById('statusFilter').value;
@@ -907,6 +921,10 @@
                     searchPhone: searchPhone
                 });
 
+                // ✅ Load stats with same filters
+                loadBookingStats();
+
+                // Load bookings table
                 fetch('<%= request.getContextPath() %>/BookingController?' + params)
                         .then(response => {
                             console.log('[DEBUG] Response status:', response.status);
@@ -999,7 +1017,7 @@
                 document.getElementById('toDate').value = '';
                 document.getElementById('searchCustomer').value = '';
                 document.getElementById('searchPhone').value = '';
-                loadStationBookings();
+                loadStationBookings(); // Reload with cleared filters
             }
 
             function openBookingDetail(index) {

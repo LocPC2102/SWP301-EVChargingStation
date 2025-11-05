@@ -42,8 +42,8 @@
             }
 
             .content-wrapper {
-                padding: 32px;
-                max-width: 1152px;
+                padding: 32px 0px;
+                max-width: 1400px;
                 width: 100%;
                 margin: 0 auto;
             }
@@ -142,6 +142,8 @@
                 border-radius: 16px;
                 padding: 24px;
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                max-width: 1200px; /* Thêm dòng này để giới hạn chiều rộng */
+                margin: 0 auto; /* Thêm dòng này để căn giữa */
             }
 
             .booking-card {

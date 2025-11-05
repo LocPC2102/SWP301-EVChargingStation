@@ -13,55 +13,68 @@ import java.util.UUID;
 
 public class ChargingSessionDAO {
 
-    // Statistics methods
-    public double getTotalKWhByUser(String userId) throws SQLException, Exception {
-        String sql = "SELECT SUM(EnergyDeliveredKWH) AS TotalKWh FROM ChargingSessions "
-                + "WHERE UserId = ? AND Status = 'Completed'";
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, userId);
+    public Map<String, Object> getTotalStatsByUserAndDateRange(String userId, String startDate, String endDate) {
+        Map<String, Object> stats = new HashMap<>();
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT "
+                + "COUNT(*) as TotalSessions, "
+                + "SUM(EnergyDeliveredKWH) as TotalEnergy, "
+                + "SUM(TotalCost) as TotalCost, "
+                + "SUM(DATEDIFF(SECOND, StartTime, EndTime)) AS TotalSeconds "
+                + "FROM ChargingSessions "
+                + "WHERE UserId = ? AND Status = 'Completed'"
+        );
+
+        if (startDate != null && !startDate.isEmpty()) {
+            sql.append(" AND CAST(StartTime AS DATE) >= ?");
+        }
+        if (endDate != null && !endDate.isEmpty()) {
+            sql.append(" AND CAST(StartTime AS DATE) <= ?");
+        }
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            int paramIndex = 1;
+            ps.setString(paramIndex++, userId);
+
+            if (startDate != null && !startDate.isEmpty()) {
+                ps.setString(paramIndex++, startDate);
+            }
+            if (endDate != null && !endDate.isEmpty()) {
+                ps.setString(paramIndex++, endDate);
+            }
+
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                return rs.getDouble("TotalKWh");
+                stats.put("totalSessions", rs.getInt("TotalSessions"));
+                stats.put("totalEnergy", rs.getDouble("TotalEnergy"));
+                stats.put("totalCost", rs.getDouble("TotalCost"));
+
+                // Format charging time
+                long totalSeconds = rs.getLong("TotalSeconds");
+                long hours = totalSeconds / 3600;
+                long minutes = (totalSeconds % 3600) / 60;
+                stats.put("totalChargingTime", hours + "h " + minutes + "m");
+            } else {
+                // Default values if no data
+                stats.put("totalSessions", 0);
+                stats.put("totalEnergy", 0.0);
+                stats.put("totalCost", 0.0);
+                stats.put("totalChargingTime", "0h 0m");
             }
+
+        } catch (Exception e) {
+            System.out.println("[ERROR] Error getting total stats: " + e.getMessage());
+            e.printStackTrace();
+            // Return default values on error
+            stats.put("totalSessions", 0);
+            stats.put("totalEnergy", 0.0);
+            stats.put("totalCost", 0.0);
+            stats.put("totalChargingTime", "0h 0m");
         }
-        return 0;
-    }
 
-    public int getTotalChargingSessionsByUserId(String userId) throws SQLException, Exception {
-        String sql = "SELECT COUNT(*) AS TotalChargingSessions "
-                + "FROM ChargingSessions "
-                + "WHERE UserId = ?";
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, userId);
-            try ( ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt("TotalChargingSessions");
-                }
-            }
-        }
-        return 0;
-    }
-
-    public String getTotalChargingTimeByUser(String userId) throws SQLException, Exception {
-        String sql = "SELECT SUM(DATEDIFF(SECOND, StartTime, EndTime)) AS TotalSeconds "
-                + "FROM ChargingSessions "
-                + "WHERE UserId = ? "
-                + "AND EndTime IS NOT NULL "
-                + "AND Status IN ('Active', 'Completed')";
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, userId);
-            try ( ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    long totalSeconds = rs.getLong("TotalSeconds");
-                    long hours = totalSeconds / 3600;
-                    long minutes = (totalSeconds % 3600) / 60;
-                    return hours + "h " + minutes + "m";
-                }
-            }
-        }
-        return "0h 0m";
+        return stats;
     }
 
     public double getThisMonthTotalCost(String userId) {
@@ -77,24 +90,6 @@ public class ChargingSessionDAO {
             }
         } catch (Exception e) {
             System.out.println("[ERROR] Error getting this month's total cost: - ChargingSessionDAO.java:79" + e.getMessage());
-            e.printStackTrace();
-        }
-        return 0.0;
-    }
-
-    public double getTotalChargingCost(String userId) {
-        String sql = "SELECT ISNULL(SUM(TotalCost), 0) AS TotalCost "
-                + "FROM ChargingSessions "
-                + "WHERE UserId = ? AND Status = 'Completed'";
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, userId);
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                return rs.getDouble("TotalCost");
-            }
-        } catch (Exception e) {
-            System.out.println("[ERROR] Error getting total charging cost: - ChargingSessionDAO.java:97" + e.getMessage());
             e.printStackTrace();
         }
         return 0.0;
@@ -1520,187 +1515,183 @@ public class ChargingSessionDAO {
         return false; // Mặc định trả về false nếu có lỗi
     }
 
-    /**
-     * ✅ Get charging sessions by station for staff
-     */
     public List<ChargingSessionDTO> getChargingSessionsByStationForStaff(
-        String stationId, String statusFilter, String dateFilter,
-        String searchDriver, String searchVehicle) throws Exception {
+            String stationId, String statusFilter, String dateFilter,
+            String searchDriver, String searchVehicle) throws Exception {
 
-    List<ChargingSessionDTO> sessions = new ArrayList<>();
+        List<ChargingSessionDTO> sessions = new ArrayList<>();
 
-    StringBuilder sql = new StringBuilder(
-            "SELECT cs.SessionId, cs.UserId, cs.VehicleId, cs.ConnectorId, cs.BookingId, "
-            + "cs.StartTime, cs.EndTime, cs.Status, cs.EnergyDeliveredKWH, cs.TotalCost, "
-            + "cs.BasePricePerKWH, cs.AppliedPricePerKWH, "
-            + "u.FullName as UserFullName, u.PhoneNumber as UserPhone, u.CCCD as UserCCCD, u.Email as UserEmail, "
-            + "v.BrandName, v.ModelName, v.LicensePlate, v.BatteryCapacityKWH, "
-            + "v.MaxChargingPowerKW_AC, v.MaxChargingPowerKW_DC, "
-            + "station.StationName, pole.PoleName, c.ChargingType, c.ChargingLevel, c.MaxPowerKW, c.Position "
-            + "FROM ChargingSessions cs "
-            + "INNER JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
-            + "INNER JOIN ChargingPoles pole ON c.PoleId = pole.PoleId "
-            + "INNER JOIN ChargingStations station ON pole.StationId = station.StationId "
-            + "INNER JOIN Users u ON cs.UserId = u.UserId "
-            + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
-            + "WHERE station.StationId = ? "
-    );
+        StringBuilder sql = new StringBuilder(
+                "SELECT cs.SessionId, cs.UserId, cs.VehicleId, cs.ConnectorId, cs.BookingId, "
+                + "cs.StartTime, cs.EndTime, cs.Status, cs.EnergyDeliveredKWH, cs.TotalCost, "
+                + "cs.BasePricePerKWH, cs.AppliedPricePerKWH, "
+                + "u.FullName as UserFullName, u.PhoneNumber as UserPhone, u.CCCD as UserCCCD, u.Email as UserEmail, "
+                + "v.BrandName, v.ModelName, v.LicensePlate, v.BatteryCapacityKWH, "
+                + "v.MaxChargingPowerKW_AC, v.MaxChargingPowerKW_DC, "
+                + "station.StationName, pole.PoleName, c.ChargingType, c.ChargingLevel, c.MaxPowerKW, c.Position "
+                + "FROM ChargingSessions cs "
+                + "INNER JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
+                + "INNER JOIN ChargingPoles pole ON c.PoleId = pole.PoleId "
+                + "INNER JOIN ChargingStations station ON pole.StationId = station.StationId "
+                + "INNER JOIN Users u ON cs.UserId = u.UserId "
+                + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
+                + "WHERE station.StationId = ? "
+        );
 
-    // Status filter
-    if (statusFilter != null && !statusFilter.isEmpty() && !"all".equals(statusFilter)) {
-        sql.append("AND cs.Status = ? ");
-    }
-
-    // ✅ Date filter
-    if (dateFilter != null && !dateFilter.isEmpty() && !"all".equals(dateFilter)) {
-        if (dateFilter.contains(",")) {
-            // Custom date range: "2025-01-01,2025-01-31"
-            sql.append("AND CAST(cs.StartTime AS DATE) BETWEEN ? AND ? ");
-        } else if ("today".equals(dateFilter)) {
-            sql.append("AND CAST(cs.StartTime AS DATE) = CAST(GETDATE() AS DATE) ");
-        } else if ("yesterday".equals(dateFilter)) {
-            sql.append("AND CAST(cs.StartTime AS DATE) = CAST(DATEADD(DAY, -1, GETDATE()) AS DATE) ");
-        } else if ("week".equals(dateFilter)) {
-            sql.append("AND cs.StartTime >= DATEADD(DAY, -7, GETDATE()) ");
-        } else if ("month".equals(dateFilter)) {
-            sql.append("AND cs.StartTime >= DATEADD(DAY, -30, GETDATE()) ");
-        }
-    }
-
-    // Search driver name
-    if (searchDriver != null && !searchDriver.isEmpty()) {
-        sql.append("AND u.FullName LIKE ? ");
-    }
-
-    // Search vehicle
-    if (searchVehicle != null && !searchVehicle.isEmpty()) {
-        sql.append("AND (v.LicensePlate LIKE ? OR v.BrandName LIKE ? OR v.ModelName LIKE ?) ");
-    }
-
-    sql.append("ORDER BY cs.StartTime DESC");
-
-    try (Connection conn = DBUtils.getConnection(); 
-         PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
-
-        int paramIndex = 1;
-        
-        // Param 1: StationId
-        stmt.setString(paramIndex++, stationId);
-
-        // Param 2: Status filter
+        // Status filter
         if (statusFilter != null && !statusFilter.isEmpty() && !"all".equals(statusFilter)) {
-            stmt.setString(paramIndex++, statusFilter);
+            sql.append("AND cs.Status = ? ");
         }
 
-        // ✅ Param 3-4: Date filter (MOVED HERE - BEFORE executeQuery!)
+        // ✅ Date filter
         if (dateFilter != null && !dateFilter.isEmpty() && !"all".equals(dateFilter)) {
             if (dateFilter.contains(",")) {
-                String[] dates = dateFilter.split(",");
-                stmt.setString(paramIndex++, dates[0]); // fromDate
-                stmt.setString(paramIndex++, dates[1]); // toDate
+                // Custom date range: "2025-01-01,2025-01-31"
+                sql.append("AND CAST(cs.StartTime AS DATE) BETWEEN ? AND ? ");
+            } else if ("today".equals(dateFilter)) {
+                sql.append("AND CAST(cs.StartTime AS DATE) = CAST(GETDATE() AS DATE) ");
+            } else if ("yesterday".equals(dateFilter)) {
+                sql.append("AND CAST(cs.StartTime AS DATE) = CAST(DATEADD(DAY, -1, GETDATE()) AS DATE) ");
+            } else if ("week".equals(dateFilter)) {
+                sql.append("AND cs.StartTime >= DATEADD(DAY, -7, GETDATE()) ");
+            } else if ("month".equals(dateFilter)) {
+                sql.append("AND cs.StartTime >= DATEADD(DAY, -30, GETDATE()) ");
             }
         }
 
-        // Param 5: Search driver
+        // Search driver name
         if (searchDriver != null && !searchDriver.isEmpty()) {
-            stmt.setString(paramIndex++, "%" + searchDriver + "%");
+            sql.append("AND u.FullName LIKE ? ");
         }
 
-        // Param 6-8: Search vehicle
+        // Search vehicle
         if (searchVehicle != null && !searchVehicle.isEmpty()) {
-            String searchPattern = "%" + searchVehicle + "%";
-            stmt.setString(paramIndex++, searchPattern);
-            stmt.setString(paramIndex++, searchPattern);
-            stmt.setString(paramIndex++, searchPattern);
+            sql.append("AND (v.LicensePlate LIKE ? OR v.BrandName LIKE ? OR v.ModelName LIKE ?) ");
         }
 
-        // ✅ NOW EXECUTE QUERY
-        ResultSet rs = stmt.executeQuery();
+        sql.append("ORDER BY cs.StartTime DESC");
 
-        while (rs.next()) {
-            ChargingSessionDTO session = new ChargingSessionDTO();
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
 
-            // Basic session info
-            session.setSessionId(rs.getString("SessionId"));
-            session.setUserId(rs.getString("UserId"));
-            session.setVehicleId(rs.getString("VehicleId"));
-            session.setConnectorId(rs.getString("ConnectorId"));
-            session.setBookingId(rs.getString("BookingId"));
-            session.setStartTime(rs.getTimestamp("StartTime"));
-            session.setEndTime(rs.getTimestamp("EndTime"));
-            session.setStatus(rs.getString("Status"));
-            session.setEnergyDeliveredKWH(rs.getDouble("EnergyDeliveredKWH"));
-            session.setTotalCost(rs.getDouble("TotalCost"));
-            session.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
-            session.setAppliedPricePerKWH(rs.getDouble("AppliedPricePerKWH"));
+            int paramIndex = 1;
 
-            // Calculate original cost
-            double originalCost = rs.getDouble("EnergyDeliveredKWH") * rs.getDouble("BasePricePerKWH");
-            session.setOriginalCost(originalCost);
+            // Param 1: StationId
+            stmt.setString(paramIndex++, stationId);
 
-            // Calculate free kWh used
-            double totalCost = rs.getDouble("TotalCost");
-            double appliedPrice = rs.getDouble("AppliedPricePerKWH");
-            double energyDelivered = rs.getDouble("EnergyDeliveredKWH");
-            
-            double freeKWhUsed = 0;
-            if (appliedPrice < rs.getDouble("BasePricePerKWH") && energyDelivered > 0) {
-                double priceReduction = rs.getDouble("BasePricePerKWH") - appliedPrice;
-                freeKWhUsed = (originalCost - totalCost) / rs.getDouble("BasePricePerKWH");
+            // Param 2: Status filter
+            if (statusFilter != null && !statusFilter.isEmpty() && !"all".equals(statusFilter)) {
+                stmt.setString(paramIndex++, statusFilter);
             }
-            session.setFreeKWhUsed(freeKWhUsed);
 
-            // User info
-            session.setUserFullName(rs.getString("UserFullName"));
-            session.setUserPhone(rs.getString("UserPhone"));
-            session.setUserCCCD(rs.getString("UserCCCD"));
-            session.setUserEmail(rs.getString("UserEmail"));
-
-            // Vehicle info
-            String brandName = rs.getString("BrandName");
-            String modelName = rs.getString("ModelName");
-            if (brandName != null && modelName != null) {
-                session.setVehicleName(brandName + " " + modelName);
-            } else {
-                session.setVehicleName("Unknown Vehicle");
+            // ✅ Param 3-4: Date filter (MOVED HERE - BEFORE executeQuery!)
+            if (dateFilter != null && !dateFilter.isEmpty() && !"all".equals(dateFilter)) {
+                if (dateFilter.contains(",")) {
+                    String[] dates = dateFilter.split(",");
+                    stmt.setString(paramIndex++, dates[0]); // fromDate
+                    stmt.setString(paramIndex++, dates[1]); // toDate
+                }
             }
-            session.setLicensePlate(rs.getString("LicensePlate"));
 
-            Object batteryCapacity = rs.getObject("BatteryCapacityKWH");
-            session.setBatteryCapacityKWH(batteryCapacity != null ? rs.getDouble("BatteryCapacityKWH") : 0.0);
-
-            // Max charging power based on charging level
-            String chargingLevel = rs.getString("ChargingLevel");
-            double maxPower = 0;
-            if ("DC".equalsIgnoreCase(chargingLevel)) {
-                Object dcPower = rs.getObject("MaxChargingPowerKW_DC");
-                maxPower = dcPower != null ? rs.getDouble("MaxChargingPowerKW_DC") : 0.0;
-            } else {
-                Object acPower = rs.getObject("MaxChargingPowerKW_AC");
-                maxPower = acPower != null ? rs.getDouble("MaxChargingPowerKW_AC") : 0.0;
+            // Param 5: Search driver
+            if (searchDriver != null && !searchDriver.isEmpty()) {
+                stmt.setString(paramIndex++, "%" + searchDriver + "%");
             }
-            double connectorMaxPower = rs.getDouble("MaxPowerKW");
-            session.setMaxChargingPowerKW(Math.min(connectorMaxPower, maxPower > 0 ? maxPower : connectorMaxPower));
 
-            // Station & connector info
-            session.setStationName(rs.getString("StationName"));
-            session.setPoleName(rs.getString("PoleName"));
-            session.setConnectorType(rs.getString("ChargingType"));
-            session.setConnectorPosition(rs.getString("Position"));
+            // Param 6-8: Search vehicle
+            if (searchVehicle != null && !searchVehicle.isEmpty()) {
+                String searchPattern = "%" + searchVehicle + "%";
+                stmt.setString(paramIndex++, searchPattern);
+                stmt.setString(paramIndex++, searchPattern);
+                stmt.setString(paramIndex++, searchPattern);
+            }
 
-            sessions.add(session);
+            // ✅ NOW EXECUTE QUERY
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                ChargingSessionDTO session = new ChargingSessionDTO();
+
+                // Basic session info
+                session.setSessionId(rs.getString("SessionId"));
+                session.setUserId(rs.getString("UserId"));
+                session.setVehicleId(rs.getString("VehicleId"));
+                session.setConnectorId(rs.getString("ConnectorId"));
+                session.setBookingId(rs.getString("BookingId"));
+                session.setStartTime(rs.getTimestamp("StartTime"));
+                session.setEndTime(rs.getTimestamp("EndTime"));
+                session.setStatus(rs.getString("Status"));
+                session.setEnergyDeliveredKWH(rs.getDouble("EnergyDeliveredKWH"));
+                session.setTotalCost(rs.getDouble("TotalCost"));
+                session.setBasePricePerKWH(rs.getDouble("BasePricePerKWH"));
+                session.setAppliedPricePerKWH(rs.getDouble("AppliedPricePerKWH"));
+
+                // Calculate original cost
+                double originalCost = rs.getDouble("EnergyDeliveredKWH") * rs.getDouble("BasePricePerKWH");
+                session.setOriginalCost(originalCost);
+
+                // Calculate free kWh used
+                double totalCost = rs.getDouble("TotalCost");
+                double appliedPrice = rs.getDouble("AppliedPricePerKWH");
+                double energyDelivered = rs.getDouble("EnergyDeliveredKWH");
+
+                double freeKWhUsed = 0;
+                if (appliedPrice < rs.getDouble("BasePricePerKWH") && energyDelivered > 0) {
+                    double priceReduction = rs.getDouble("BasePricePerKWH") - appliedPrice;
+                    freeKWhUsed = (originalCost - totalCost) / rs.getDouble("BasePricePerKWH");
+                }
+                session.setFreeKWhUsed(freeKWhUsed);
+
+                // User info
+                session.setUserFullName(rs.getString("UserFullName"));
+                session.setUserPhone(rs.getString("UserPhone"));
+                session.setUserCCCD(rs.getString("UserCCCD"));
+                session.setUserEmail(rs.getString("UserEmail"));
+
+                // Vehicle info
+                String brandName = rs.getString("BrandName");
+                String modelName = rs.getString("ModelName");
+                if (brandName != null && modelName != null) {
+                    session.setVehicleName(brandName + " " + modelName);
+                } else {
+                    session.setVehicleName("Unknown Vehicle");
+                }
+                session.setLicensePlate(rs.getString("LicensePlate"));
+
+                Object batteryCapacity = rs.getObject("BatteryCapacityKWH");
+                session.setBatteryCapacityKWH(batteryCapacity != null ? rs.getDouble("BatteryCapacityKWH") : 0.0);
+
+                // Max charging power based on charging level
+                String chargingLevel = rs.getString("ChargingLevel");
+                double maxPower = 0;
+                if ("DC".equalsIgnoreCase(chargingLevel)) {
+                    Object dcPower = rs.getObject("MaxChargingPowerKW_DC");
+                    maxPower = dcPower != null ? rs.getDouble("MaxChargingPowerKW_DC") : 0.0;
+                } else {
+                    Object acPower = rs.getObject("MaxChargingPowerKW_AC");
+                    maxPower = acPower != null ? rs.getDouble("MaxChargingPowerKW_AC") : 0.0;
+                }
+                double connectorMaxPower = rs.getDouble("MaxPowerKW");
+                session.setMaxChargingPowerKW(Math.min(connectorMaxPower, maxPower > 0 ? maxPower : connectorMaxPower));
+
+                // Station & connector info
+                session.setStationName(rs.getString("StationName"));
+                session.setPoleName(rs.getString("PoleName"));
+                session.setConnectorType(rs.getString("ChargingType"));
+                session.setConnectorPosition(rs.getString("Position"));
+
+                sessions.add(session);
+            }
+
+            System.out.println("[DEBUG] Loaded " + sessions.size() + " charging sessions for station: " + stationId);
+
+        } catch (SQLException e) {
+            System.out.println("[ERROR] Error loading charging sessions: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error loading charging sessions: " + e.getMessage());
         }
 
-        System.out.println("[DEBUG] Loaded " + sessions.size() + " charging sessions for station: " + stationId);
-
-    } catch (SQLException e) {
-        System.out.println("[ERROR] Error loading charging sessions: " + e.getMessage());
-        e.printStackTrace();
-        throw new Exception("Error loading charging sessions: " + e.getMessage());
+        return sessions;
     }
-
-    return sessions;
-}
 
     /**
      * ✅ Get charging session statistics for staff station

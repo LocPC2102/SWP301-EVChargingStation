@@ -25,7 +25,17 @@ public class PoleConnectorController extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/index.html");
             return;
         }
-
+        String action = request.getParameter("action");
+        if ("getConnectorStats".equals(action)) {
+            try {
+                handleGetConnectorStats(request, response, user);
+                return; // ✅ IMPORTANT: Return to prevent forward
+            } catch (Exception e) {
+                e.printStackTrace();
+                response.getWriter().write("{\"success\": false, \"message\": \"" + e.getMessage() + "\"}");
+                return;
+            }
+        }
         try {
             // Get staff's station
             String stationId = getStaffStation(user.getUserId());
@@ -224,4 +234,54 @@ public class PoleConnectorController extends HttpServlet {
 
         return poles;
     }
+    // ✅ ADD: Handle connector stats for dashboard
+
+    private void handleGetConnectorStats(HttpServletRequest request, HttpServletResponse response, User user)
+            throws Exception {
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        try {
+            String stationId = getStaffStation(user.getUserId());
+
+            if (stationId == null) {
+                response.getWriter().write("{\"success\": false, \"message\": \"Station not found\"}");
+                return;
+            }
+
+            // Count connectors by status
+            String sql = "SELECT "
+                    + "COUNT(CASE WHEN c.Status = 'Charging' THEN 1 END) as chargingCount, "
+                    + "COUNT(CASE WHEN c.Status = 'Available' THEN 1 END) as availableCount, "
+                    + "COUNT(CASE WHEN c.Status = 'Booking' THEN 1 END) as bookingCount, "
+                    + "COUNT(*) as totalCount "
+                    + "FROM Connectors c "
+                    + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
+                    + "WHERE p.StationId = ?";
+
+            try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                ps.setString(1, stationId);
+                ResultSet rs = ps.executeQuery();
+
+                if (rs.next()) {
+                    String json = "{"
+                            + "\"success\": true, "
+                            + "\"stats\": {"
+                            + "\"chargingCount\": " + rs.getInt("chargingCount") + ", "
+                            + "\"availableCount\": " + rs.getInt("availableCount") + ", "
+                            + "\"bookingCount\": " + rs.getInt("bookingCount") + ", "
+                            + "\"totalCount\": " + rs.getInt("totalCount")
+                            + "}}";
+
+                    response.getWriter().write(json);
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            response.getWriter().write("{\"success\": false, \"message\": \"" + e.getMessage() + "\"}");
+        }
+    }   
 }
