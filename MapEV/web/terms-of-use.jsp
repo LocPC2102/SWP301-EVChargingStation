@@ -1,16 +1,10 @@
-<%-- 
-    Document   : terms-of-use
-    Created on : Oct 28, 2025, 2:30:30 PM
-    Author     : trant
---%>
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Use - EVGrid Charging Platform</title>
+    <title>Terms of Service - EVGrid</title>
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <style>
         @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
@@ -23,12 +17,11 @@
         }
 
         body {
-            /* THAY ĐỔI 1: Áp dụng background ảnh giống index.html */
             background-image: url('evgrid-demo.pbminfotech.com/html-demo/images/city.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            background-attachment: fixed; /* Giữ nền cố định khi cuộn */
+            background-attachment: fixed;
             min-height: 100vh;
             padding: 2rem;
             color: #1f2937;
@@ -37,7 +30,6 @@
         .terms-container {
             max-width: 900px;
             margin: 0 auto;
-            /* THAY ĐỔI 2: Áp dụng nền mờ (glassmorphism) giống index.html */
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(12px);
             border-radius: 24px;
@@ -50,12 +42,12 @@
         .terms-header {
             /* THAY ĐỔI 4: Bỏ nền xanh, đổi chữ thành màu đậm */
             background: transparent;
-            padding: 3rem 2.5rem 1.5rem; /* Giảm padding dưới */
+            padding: 3rem 2.5rem 1.5rem;
             text-align: center;
-            color: #065f46; /* Đổi màu chữ */
+            color: #065f46;
             position: relative;
             overflow: hidden;
-            border-bottom: 2px solid #e5e7eb; /* Thêm đường kẻ phân cách */
+            border-bottom: 2px solid #e5e7eb;
         }
 
         .terms-header::before {
@@ -67,7 +59,7 @@
             /* THAY ĐỔI 5: Đồng bộ font-size/weight với h2 của index.html */
             font-size: 2.3rem;
             font-weight: 700;
-            color: #065f46; /* Chỉ định rõ màu */
+            color: #065f46;
             margin: 0 0 0.5rem 0;
             position: relative;
             z-index: 1;
@@ -76,15 +68,37 @@
         .terms-header .icon {
             font-size: 3.5rem;
             margin-bottom: 1rem;
-            color: #10b981; /* Đổi icon thành màu xanh chủ đạo */
+            color: #10b981;
         }
 
         .terms-header p {
             font-size: 1.125rem;
-            opacity: 1; /* Bỏ opacity */
-            color: #4b5563; /* Dùng màu text phụ */
+            opacity: 1;
+            color: #4b5563;
             position: relative;
             z-index: 1;
+        }
+
+        .terms-meta {
+            background: #f8f9fa;
+            padding: 1.5rem 2.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .terms-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .terms-meta-item strong {
+            color: #111827;
         }
 
         .terms-body {
@@ -116,53 +130,39 @@
         }
 
         .terms-intro {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
             padding: 2rem;
             border-radius: 16px;
-            border-left: 4px solid #10b981;
+            border-left: 4px solid #f59e0b;
             margin-bottom: 2.5rem;
         }
 
-        .terms-intro h3 {
-            color: #065f46;
+        .terms-intro h2 {
+            color: #92400e;
             font-size: 1.5rem;
             margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
         }
 
         .terms-intro p {
-            color: #4b5563;
+            color: #78350f;
             font-size: 1.05rem;
-            margin: 0;
+            margin: 0.5rem 0;
         }
 
-        .terms-section h4 {
-            font-size: 1.35rem;
+        .terms-section h3 {
+            font-size: 1.5rem;
             font-weight: 700;
             color: #10b981;
             margin: 0 0 1rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
             padding-bottom: 0.5rem;
             border-bottom: 2px solid #e5e7eb;
         }
 
-        .terms-section h4::before {
-            content: attr(data-number);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            flex-shrink: 0;
+        .terms-section h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #111827;
+            margin: 1.5rem 0 0.75rem 0;
         }
 
         .terms-section p {
@@ -174,7 +174,7 @@
         .terms-section ul {
             list-style: none;
             padding: 0;
-            margin: 0 0 1rem 0;
+            margin: 1rem 0;
         }
 
         .terms-section li {
@@ -207,34 +207,87 @@
             font-size: 0.875rem;
         }
 
+        .terms-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .terms-table th,
+        .terms-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #e5e7eb;
+        }
+
+        .terms-table th {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            font-weight: 600;
+        }
+
+        .terms-table tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box strong {
+            color: #1e40af;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box p {
+            color: #1e3a8a;
+            margin: 0.25rem 0;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-left: 4px solid #dc2626;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box strong {
+            color: #991b1b;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box p {
+            color: #7f1d1d;
+            margin: 0.25rem 0;
+        }
+
         .terms-footer {
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            border-left: 4px solid #f59e0b;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 4px solid #10b981;
             padding: 2rem;
             border-radius: 16px;
             margin-top: 3rem;
         }
 
         .terms-footer strong {
-            color: #92400e;
+            color: #065f46;
             display: block;
-            margin-bottom: 0.5rem;
-            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
         }
 
         .terms-footer p {
-            color: #78350f;
+            color: #047857;
             margin: 0.5rem 0;
-            font-size: 0.975rem;
-        }
-
-        .terms-footer .date {
-            display: inline-block;
-            background: rgba(245, 158, 11, 0.15);
-            padding: 0.25rem 0.75rem;
-            border-radius: 6px;
-            font-weight: 600;
-            margin-top: 0.5rem;
+            font-size: 1rem;
         }
 
         .btn-container {
@@ -291,7 +344,6 @@
                 background: white;
                 padding: 0;
             }
-            /* Thêm CSS cho container khi in */
             .terms-container {
                 box-shadow: none;
                 border: none;
@@ -307,7 +359,6 @@
             .btn-container {
                 display: none;
             }
-            /* Ẩn nút scroll-top khi in */
             .scroll-top {
                 display: none;
             }
@@ -320,7 +371,7 @@
             }
 
             .terms-header {
-                padding: 2rem 1.5rem 1rem; /* Điều chỉnh padding */
+                padding: 2rem 1.5rem 1rem;
             }
 
             .terms-header h1 {
@@ -335,8 +386,8 @@
                 padding: 2rem 1.5rem;
             }
 
-            .terms-section h4 {
-                font-size: 1.15rem;
+            .terms-section h3 {
+                font-size: 1.25rem;
             }
 
             .btn-container {
@@ -348,6 +399,12 @@
                 width: 100%;
                 justify-content: center;
             }
+
+            .terms-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
         }
 
         /* THAY ĐỔI 7: Đồng bộ nút Scroll-top với nút "Back" của index.html */
@@ -357,12 +414,10 @@
             right: 30px;
             width: 50px;
             height: 50px;
-            /* Đổi nền thành trắng + mờ */
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            /* Đổi màu icon */
             color: #065f46;
-            border: 2px solid #10b981; /* Thêm border */
+            border: 2px solid #10b981;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -381,7 +436,6 @@
         }
 
         .scroll-top:hover {
-            /* Đổi nền khi hover */
             background: linear-gradient(135deg, #10b981, #059669);
             color: white;
             transform: translateY(-5px);
@@ -398,109 +452,279 @@
         <!-- Header -->
         <div class="terms-header">
             <div class="icon">📜</div>
-            <h1>Terms of Use</h1>
-            <p>EVGrid Charging Platform</p>
+            <h1>EVGrid – Terms of Service</h1>
+            <p>Electric Vehicle Charging Management Platform</p>
+        </div>
+
+        <!-- Metadata -->
+        <div class="terms-meta">
+            <div class="terms-meta-item">
+                <span><strong>Effective Date:</strong> January 1, 2025</span>
+            </div>
+            <div class="terms-meta-item">
+                <span><strong>Applies to:</strong> All users located in Vietnam</span>
+            </div>
+            <div class="terms-meta-item">
+                <span><strong>Last Updated:</strong> January 1, 2025</span>
+            </div>
         </div>
 
         <!-- Body Content -->
         <div class="terms-body">
             <!-- Introduction -->
             <div class="terms-intro">
-                <h3>
-                    <i class='bx bx-info-circle'></i>
-                    Welcome to EVGrid Charging Platform
-                </h3>
-                <p>By creating an account, you agree to the following terms and conditions. Please read them carefully before proceeding with registration.</p>
+                <h2>Introduction</h2>
+                <p>Welcome to <strong>EVGrid</strong>, an electric vehicle (EV) charging management platform operated in Vietnam.</p>
+                <p>By registering for, accessing, or using EVGrid's website, mobile, or related services, you agree to comply with these Terms of Service ("Terms").</p>
+                <p><strong>If you do not agree with any part of these Terms, please discontinue the use of EVGrid immediately.</strong></p>
             </div>
 
-            <!-- Section 1 -->
+            <!-- Section 2: Definitions -->
             <div class="terms-section">
-                <h4 data-number="1">Trẻ con sa mạc truyền tai nhau bài đồng dao</h4>
-                <p>When registering for an EVGrid account, you must comply with the following requirements:</p>
+                <h3>2. Definitions</h3>
                 <ul>
-                    <li>You must provide accurate, current, and complete information during registration</li>
-                    <li>You are responsible for maintaining the security and confidentiality of your account credentials</li>
-                    <li>You must be at least 18 years old to create an account and use our services</li>
-                    <li>You agree to notify us immediately of any unauthorized access to your account</li>
-                    <li>One person may only register one account unless otherwise authorized by EVGrid</li>
+                    <li><strong>"User"</strong> or <strong>"EV Driver"</strong> refers to any individual who creates an EVGrid account and uses EV charging services.</li>
+                    <li><strong>"Staff"</strong> refers to individuals authorized by EVGrid or assigned to a specific charging station to perform management and support operations.</li>
+                    <li><strong>"Admin"</strong> refers to EVGrid system administrators responsible for oversight and management of users, staff, and stations.</li>
+                    <li><strong>"Wallet"</strong> refers to the user's in-app digital wallet for all transactions on EVGrid.</li>
+                    <li><strong>"Subscription"</strong> refers to a package plan purchased or granted to a user that provides special privileges, such as free kWh or charging discounts.</li>
                 </ul>
             </div>
 
-            <!-- Section 2 -->
+            <!-- Section 3: Account Registration and Verification -->
             <div class="terms-section">
-                <h4 data-number="2">Xương rồng đơm lá đơm hóa</h4>
-                <p>Our EV charging services are provided with the following conditions:</p>
+                <h3>3. Account Registration and Verification</h3>
+                
+                <h4>3.1. Registration Requirements</h4>
+                <p>All users, including those registering via Google, must provide:</p>
                 <ul>
-                    <li>All charging stations are available exclusively for registered and verified users</li>
-                    <li>Payment must be completed before or immediately after each charging session</li>
-                    <li>You agree to follow all posted safety guidelines and instructions at charging stations</li>
-                    <li>Charging sessions may be limited based on station availability and demand</li>
-                    <li>EVGrid reserves the right to terminate service for violations of these terms</li>
+                    <li>Full name, phone number, email address, password, and</li>
+                    <li>Upload front and back photos of their Vietnamese Citizen ID (CCCD).</li>
+                </ul>
+
+                <h4>3.2. Verification Process</h4>
+                <p>After registration, the account will remain in <strong>Pending</strong> status until verified by an Admin.</p>
+
+                <h4>3.3. Account Status</h4>
+                <p>Accounts may be set to one of the following statuses:</p>
+                <ul>
+                    <li><strong>Pending</strong> – awaiting verification.</li>
+                    <li><strong>Active</strong> – verified and approved by Admin.</li>
+                    <li><strong>Rejected</strong> – verification rejected (reason provided via email; user may re-upload CCCD).</li>
+                    <li><strong>Banned</strong> – permanently disabled due to violation of Terms or fraudulent activity.</li>
+                </ul>
+
+                <h4>3.4. Email Notifications</h4>
+                <p>Whenever the Admin updates an account status, the system automatically sends an email to the user detailing the change and, if applicable, the reason.</p>
+
+                <h4>3.5. Restrictions</h4>
+                <div class="warning-box">
+                    <strong>⚠️ Important:</strong>
+                    <p>Pending or Rejected accounts cannot:</p>
+                    <p>• Top up wallet</p>
+                    <p>• Book charging ports</p>
+                    <p>• Start charging sessions</p>
+                    <p>However, they may still edit profile information and manage vehicle records.</p>
+                </div>
+            </div>
+
+            <!-- Section 4: Wallet and Payment Policy -->
+            <div class="terms-section">
+                <h3>4. Wallet and Payment Policy</h3>
+
+                <h4>4.1. Digital Wallet System</h4>
+                <p>EVGrid operates exclusively with a digital wallet system.</p>
+
+                <h4>4.2. Cash Payments</h4>
+                <p>Physical cash payments are not supported directly; users must top up their wallet balance.</p>
+
+                <h4>4.3. Wallet Top-ups</h4>
+                <ul>
+                    <li>Funds are credited instantly once payment is confirmed.</li>
+                    <li>Top-ups processed by Staff (via user-provided CCCD) are also instant.</li>
+                </ul>
+
+                <h4>4.4. Non-Refundable Policy</h4>
+                <div class="warning-box">
+                    <strong>⚠️ Non-Refundable:</strong>
+                    <p>All wallet top-ups are final and non-refundable. Funds cannot be withdrawn, reversed, or transferred under any circumstance.</p>
+                </div>
+
+                <h4>4.5. Low-Balance Notification</h4>
+                <p>If the wallet balance falls below <strong>VND 10,000</strong>, the system sends a reminder email once every seven (7) days until the balance is replenished.</p>
+
+                <h4>4.6. Charging Cutoff</h4>
+                <p>If the wallet balance reaches zero during a charging session, the system automatically stops the session and deducts the remaining balance.</p>
+            </div>
+
+            <!-- Section 5: Vehicle Management -->
+            <div class="terms-section">
+                <h3>5. Vehicle Management</h3>
+                <p>Users must register at least one vehicle before starting any charging session.</p>
+                <p>If no default vehicle is set, the system will prompt the user to select one when scanning the QR code.</p>
+            </div>
+
+            <!-- Section 6: Booking Policy -->
+            <div class="terms-section">
+                <h3>6. Booking Policy</h3>
+
+                <h4>6.1. Booking Rules</h4>
+                <ul>
+                    <li>Users may book charging ports in advance.</li>
+                    <li>Each booking lasts <strong>30 minutes</strong> from the booking time.</li>
+                    <li>Unattended bookings are automatically canceled after 30 minutes.</li>
+                    <li>Cancelled or expired bookings still count toward the daily booking limit.</li>
+                </ul>
+
+                <h4>6.2. Booking Fees</h4>
+                <p>Each booking costs <strong>VND 15,000</strong>, which is non-refundable.</p>
+
+                <h4>6.3. Daily Booking Limits by Subscription Type</h4>
+                <table class="terms-table">
+                    <thead>
+                        <tr>
+                            <th>Subscription Plan</th>
+                            <th>Max Bookings per Day</th>
+                            <th>Booking Fee</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Free Plan</td>
+                            <td>2</td>
+                            <td>15,000 VND</td>
+                        </tr>
+                        <tr>
+                            <td>Standard Plan</td>
+                            <td>3</td>
+                            <td>15,000 VND</td>
+                        </tr>
+                        <tr>
+                            <td>Premium Plan</td>
+                            <td>5</td>
+                            <td>Free</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>6.4. Payment Deduction</h4>
+                <p>Booking credits and payments are automatically deducted from the user's wallet.</p>
+            </div>
+
+            <!-- Section 7: Subscription Policy -->
+            <div class="terms-section">
+                <h3>7. Subscription Policy</h3>
+
+                <h4>7.1. Free Plan for New Users</h4>
+                <p>Each newly verified user automatically receives a <strong>Free Plan</strong> with <strong>10 kWh</strong> of complimentary energy.</p>
+
+                <h4>7.2. Automatic Benefits</h4>
+                <p>Subscription benefits (free kWh, discounts, and limits) apply automatically during charging sessions.</p>
+
+                <h4>7.3. Billing After Free kWh</h4>
+                <div class="highlight-box">
+                    <strong>💡 Example:</strong>
+                    <p>Once the free kWh is used up, charging is billed according to the discounted rate of the subscribed plan.</p>
+                    <p>A Pro Plan offers 15% off — if the base rate is 3,300 VND/kWh, the discounted rate will be 2,805 VND/kWh.</p>
+                </div>
+            </div>
+
+            <!-- Section 8: Charging Sessions -->
+            <div class="terms-section">
+                <h3>8. Charging Sessions</h3>
+
+                <h4>8.1. Session Requirements</h4>
+                <p>Charging sessions can only start if:</p>
+                <ul>
+                    <li>The account is <strong>Active</strong>,</li>
+                    <li>The wallet has a positive balance, and</li>
+                    <li>At least one vehicle is registered and selected.</li>
+                </ul>
+
+                <h4>8.2. kWh Tracking</h4>
+                <p>Each session's total kWh usage is tracked and charged based on the connected port type (AC/DC).</p>
+
+                <h4>8.3. Insufficient Balance</h4>
+                <p>If the wallet balance becomes insufficient mid-session, the system stops charging immediately.</p>
+            </div>
+
+            <!-- Section 9: Staff Responsibilities -->
+            <div class="terms-section">
+                <h3>9. Staff Responsibilities</h3>
+
+                <h4>9.1. Assignment</h4>
+                <p>Staff are assigned to specific charging stations and may only access data related to those stations.</p>
+
+                <h4>9.2. Staff Capabilities</h4>
+                <p>Staff can:</p>
+                <ul>
+                    <li>View and update port statuses (Available, Unavailable, Maintenance)</li>
+                    <li>Report incidents (hardware or port issues)</li>
+                    <li>Assist users by topping up their wallet after receiving cash payments</li>
+                    <li>View booking and incident histories</li>
+                </ul>
+
+                <h4>9.3. Restrictions</h4>
+                <p>Staff cannot modify user data or perform administrative actions outside their assigned station.</p>
+            </div>
+
+            <!-- Section 10: Admin Responsibilities -->
+            <div class="terms-section">
+                <h3>10. Admin Responsibilities</h3>
+                <p>Admins have full access and control over the EVGrid system, including:</p>
+                <ul>
+                    <li>Managing and verifying user accounts (approve, reject, ban)</li>
+                    <li>Adding, viewing, or removing staff and assigning them to stations</li>
+                    <li>Managing all charging stations and ports</li>
+                    <li>Viewing, resolving, or deleting incident reports</li>
+                    <li>Managing subscription packages (add or delete only)</li>
+                    <li>Monitoring system activity and user compliance</li>
                 </ul>
             </div>
 
-            <!-- Section 3 -->
+            <!-- Section 11: Communication and Notifications -->
             <div class="terms-section">
-                <h4 data-number="3">Nước đong đầy trên cao nguyên đá</h4>
-                <p>We take your privacy seriously and handle your data with the utmost care:</p>
-                <ul>
-                    <li>We collect and process your personal data in accordance with GDPR and local privacy laws</li>
-                    <li>Your personal information will never be sold or shared with third parties without your consent</li>
-                    <li>You have the right to request access, correction, or deletion of your data at any time</li>
-                    <li>We use industry-standard encryption to protect your sensitive information</li>
-                    <li>Charging history and usage data may be used for service improvement and analytics</li>
-                </ul>
+                <h3>11. Communication and Notifications</h3>
+                <p>All important account, wallet, and booking updates are communicated via system-generated emails.</p>
+                <p>By using EVGrid, you consent to receive these communications.</p>
             </div>
 
-            <!-- Section 4 -->
+            <!-- Section 12: Limitation of Liability -->
             <div class="terms-section">
-                <h4 data-number="4">Là ngày mà hoàng đế trở về nhà</h4>
-                <p>All financial transactions are handled securely through our platform:</p>
+                <h3>12. Limitation of Liability</h3>
+                <p>EVGrid shall not be held liable for:</p>
                 <ul>
-                    <li>All pricing is displayed transparently in VND before you begin charging</li>
-                    <li>Payment is processed securely through our PCI-compliant payment gateway</li>
-                    <li>Refunds are available for technical issues or service failures within 7 days of the transaction</li>
-                    <li>You will receive an email receipt for every transaction completed</li>
-                    <li>Subscription plans automatically renew unless cancelled before the renewal date</li>
-                    <li>Wallet top-ups are non-refundable except in cases of technical errors</li>
+                    <li>Loss of funds caused by user error or negligence</li>
+                    <li>Interruptions due to insufficient wallet balance</li>
+                    <li>Technical failures or maintenance downtime</li>
+                    <li>Misuse or violation of these Terms by any actor</li>
                 </ul>
+                <p>Users are responsible for maintaining accurate personal information and ensuring adequate wallet balance before use.</p>
             </div>
 
-            <!-- Section 5 -->
+            <!-- Section 13: Governing Law -->
             <div class="terms-section">
-                <h4 data-number="5">User Conduct & Responsibilities</h4>
-                <p>As an EVGrid user, you agree to maintain proper conduct:</p>
-                <ul>
-                    <li>Do not damage, vandalize, or misuse any charging equipment or facilities</li>
-                    <li>Report any technical issues, malfunctions, or safety concerns immediately to our support team</li>
-                    <li>Respect other users by adhering to posted time limits and parking regulations</li>
-                    <li>Do not use the service for any illegal activities or fraudulent purposes</li>
-                    <li>You are liable for any damages caused by misuse of our equipment or facilities</li>
-                </ul>
+                <h3>13. Governing Law</h3>
+                <p>These Terms are governed by and construed in accordance with the laws of the <strong>Socialist Republic of Vietnam</strong>.</p>
+                <p>All disputes arising under these Terms shall be resolved under Vietnamese jurisdiction.</p>
             </div>
 
-            <!-- Section 6 -->
+            <!-- Section 14: Contact -->
             <div class="terms-section">
-                <h4 data-number="6">Limitation of Liability</h4>
-                <p>Please understand the following limitations:</p>
-                <ul>
-                    <li>EVGrid is not responsible for any damage to your vehicle during charging</li>
-                    <li>Service availability is not guaranteed and may be affected by maintenance or technical issues</li>
-                    <li>We are not liable for indirect, incidental, or consequential damages</li>
-                    <li>Our maximum liability is limited to the amount paid for the service in question</li>
-                    <li>Force majeure events (natural disasters, power outages, etc.) are beyond our control</li>
-                </ul>
+                <h3>14. Contact</h3>
+                <p>For questions, assistance, or complaints regarding these Terms, please contact:</p>
+                <div class="highlight-box">
+                    <strong>EVGrid Support Team</strong>
+                    <p>Email: support@evgrid.vn</p>
+                    <p>Phone: +84 XXX XXX XXX</p>
+                    <p>Address: [Insert Office Address, Vietnam]</p>
+                </div>
             </div>
 
             <!-- Footer -->
             <div class="terms-footer">
-                <strong><i class='bx bx-calendar'></i> Important Information:</strong>
-                <p><strong>Last Updated:</strong> <span class="date">January 2025</span></p>
-                <p><strong>Effective Date:</strong> January 1, 2025</p>
-                <p><strong>Version:</strong> 1.0.0</p>
-                <p style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(146, 64, 14, 0.2);">
-                    By clicking "I Agree" or using our services, you acknowledge that you have read, understood, and agree to be bound by these Terms of Use. If you do not agree to these terms, please do not use our services.
-                </p>
+                <strong>📋 Agreement</strong>
+                <p>By creating an account or using EVGrid services, you confirm that you have read, understood, and agreed to these Terms of Service.</p>
             </div>
         </div>
 
@@ -516,7 +740,7 @@
             </button>
             <button class="btn btn-secondary" onclick="window.close()">
                 <i class='bx bx-x-circle'></i>
-                T1 vô địch 
+                Close
             </button>
         </div>
     </div>
@@ -549,7 +773,6 @@
         function acceptAndClose() {
             // If opened as popup from parent window
             if (window.opener && !window.opener.closed) {
-                // This logic remains for any popup functionality
                 window.opener.postMessage({ type: 'TERMS_ACCEPTED' }, '*');
                 window.close();
             } else {

@@ -293,6 +293,12 @@
             .info-scrollable {
                 flex: 1;
                 overflow-y: auto;
+                scrollbar-width: none; /* Firefox */
+                -ms-overflow-style: none; /* IE and Edge */
+            }
+
+            .info-scrollable::-webkit-scrollbar {
+                display: none; /* Chrome, Safari, Opera */
             }
 
             .info-content {
@@ -370,12 +376,12 @@
             }
 
             .connector-box.booking-active {
-                background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%) !important;
-                border: 3px solid #fd7e14 !important;
+                background: linear-gradient(135deg, #fef8f1 0%, #fcecd6 100%) !important;
+                border: 3px solid #e09856 !important;
                 border-radius: 12px !important;
                 box-shadow:
-                    0 8px 24px rgba(253, 126, 20, 0.25),
-                    0 0 0 4px rgba(253, 126, 20, 0.1),
+                    0 8px 24px rgba(224, 152, 86, 0.25),
+                    0 0 0 4px rgba(224, 152, 86, 0.1),
                     inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
                 transform: scale(1.02);
                 position: relative;
@@ -386,13 +392,13 @@
                 position: absolute;
                 top: -8px;
                 right: -8px;
-                background: linear-gradient(135deg, #fd7e14, #ff922b);
+                background: linear-gradient(135deg, #e09856, #eca86b);
                 color: white;
                 font-size: 10px;
                 font-weight: 800;
                 padding: 4px 10px;
                 border-radius: 12px;
-                box-shadow: 0 4px 12px rgba(253, 126, 20, 0.4);
+                box-shadow: 0 4px 12px rgba(224, 152, 86, 0.4);
                 letter-spacing: 0.5px;
                 z-index: 10;
                 animation: badgeBounce 2s ease-in-out infinite;
@@ -401,14 +407,14 @@
             @keyframes bookingPulse {
                 0%, 100% {
                     box-shadow:
-                        0 8px 24px rgba(253, 126, 20, 0.25),
-                        0 0 0 4px rgba(253, 126, 20, 0.1),
+                        0 8px 24px rgba(224, 152, 86, 0.25),
+                        0 0 0 4px rgba(224, 152, 86, 0.1),
                         inset 0 1px 0 rgba(255, 255, 255, 0.8);
                 }
                 50% {
                     box-shadow:
-                        0 12px 32px rgba(253, 126, 20, 0.35),
-                        0 0 0 6px rgba(253, 126, 20, 0.15),
+                        0 12px 32px rgba(224, 152, 86, 0.35),
+                        0 0 0 6px rgba(224, 152, 86, 0.15),
                         inset 0 1px 0 rgba(255, 255, 255, 0.8);
                 }
             }
@@ -426,7 +432,7 @@
                 font-weight: 800 !important;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
-                box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3) !important;
+                box-shadow: 0 4px 12px rgba(224, 152, 86, 0.3) !important;
                 animation: statusPulse 1.5s ease-in-out infinite;
             }
 
@@ -1272,7 +1278,7 @@
                     transition: transform 0.3s ease;
                     z-index: 10000;
                     box-shadow: 4px 0 20px rgba(0,0,0,0.2);
-                    width: 220px;
+                    width: 300px;
                     max-width: 85vw;
                     padding: 0;
                     top: 0;
@@ -1347,10 +1353,18 @@
                     align-items: center;
                     padding: 10px 0;
                     border-bottom: 1px solid rgba(255,255,255,0.2);
+                    transition: all 0.2s ease;
                 }
 
                 .mobile-info-row:last-child {
                     border-bottom: none;
+                }
+
+                .mobile-info-row:hover {
+                    background: rgba(255,255,255,0.1);
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    border-radius: 8px;
                 }
 
                 .mobile-info-label {
@@ -1468,6 +1482,7 @@
             <!-- Mobile header with close button -->
             <div class="mobile-sidebar-header">
                 <div class="mobile-sidebar-title">
+                    <span>⚡</span>
                     <span>EV Charging Map</span>
                 </div>
                 <button class="mobile-close-btn" id="mobileCloseBtn">
@@ -1478,22 +1493,37 @@
             <!-- Mobile user info -->
             <c:if test="${not empty sessionScope.user}">
                 <div class="mobile-sidebar-user-info">
-                    <div class="mobile-info-row">
+                    <div class="mobile-info-row" onclick="goToBookingHistory()" style="cursor: pointer;">
                         <div class="mobile-info-label">
                             <i class='bx bx-calendar-check'></i>
                             Today's Bookings
                         </div>
                         <div class="mobile-info-value" id="mobileSidebarBookingCount">-/-</div>
                     </div>
-                    <div class="mobile-info-row">
-                        <div class="mobile-info-label">
-                            <i class='bx bx-wallet'></i>
-                            Wallet Balance
-                        </div>
-                        <div class="mobile-info-value" id="mobileSidebarWalletBalance">
-                            <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
-                        </div>
-                    </div>
+                    <c:choose>
+                        <c:when test="${sessionScope.user.status == 'Active'}">
+                            <div class="mobile-info-row" onclick="openTopupModal()" style="cursor: pointer;">
+                                <div class="mobile-info-label">
+                                    <i class='bx bx-wallet'></i>
+                                    Wallet Balance
+                                </div>
+                                <div class="mobile-info-value" id="mobileSidebarWalletBalance">
+                                    <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
+                                </div>
+                            </div>
+                        </c:when>
+                        <c:otherwise>
+                            <div class="mobile-info-row" onclick="showStatusError()" style="cursor: pointer; opacity: 0.7;">
+                                <div class="mobile-info-label">
+                                    <i class='bx bx-wallet'></i>
+                                    Wallet Balance
+                                </div>
+                                <div class="mobile-info-value" id="mobileSidebarWalletBalance">
+                                    <fmt:formatNumber value="${sessionScope.user.walletBalance}" pattern="#,###" /> VND
+                                </div>
+                            </div>
+                        </c:otherwise>
+                    </c:choose>
                 </div>
             </c:if>
 
@@ -1518,25 +1548,6 @@
                 <i class='bx bx-current-location'></i>
             </button>
 
-            <c:if test="${not empty sessionScope.user}">
-                <div class="sidebar-divider"></div>
-                <button class="sidebar-btn" onclick="goToBookingHistory()" title="Booking History">
-                    <i class='bx bx-history'></i>
-                </button>
-                
-                <c:choose>
-                    <c:when test="${sessionScope.user.status == 'Active'}">
-                        <button class="sidebar-btn" onclick="openTopupModal()" title="Top Up Wallet">
-                            <i class='bx bx-credit-card'></i>
-                        </button>
-                    </c:when>
-                    <c:otherwise>
-                        <button class="sidebar-btn" onclick="showStatusError()" title="Account Inactive" style="opacity: 0.6;">
-                            <i class='bx bx-credit-card'></i>
-                        </button>
-                    </c:otherwise>
-                </c:choose>
-            </c:if>
         </div>
 
         <!-- Top Search Bar -->
@@ -1837,7 +1848,7 @@
 
             function removeTempMarkers() {
                 map.eachLayer(function (layer) {
-                    if (layer instanceof L.CircleMarker && layer.options.fillColor === '#fd7e14') {
+                    if (layer instanceof L.CircleMarker && layer.options.fillColor === '#e09856') {
                         map.removeLayer(layer);
                     }
                 });
@@ -1978,9 +1989,9 @@
                             const hours = Math.floor(chargingMinutes / 60);
                             const minutes = chargingMinutes % 60;
                             if (hours > 0) {
-                                timeInfo = '<div style="color:#dc3545;font-size:12px;margin-top:4px;">⚡ Charging for: ' + hours + 'h ' + minutes + 'm</div>';
+                                timeInfo = '<div style="color:#3b82f6;font-size:12px;margin-top:4px;">⚡ Charging for: ' + hours + 'h ' + minutes + 'm</div>';
                             } else {
-                                timeInfo = '<div style="color:#dc3545;font-size:12px;margin-top:4px;">⚡ Charging for: ' + minutes + ' minutes</div>';
+                                timeInfo = '<div style="color:#3b82f6;font-size:12px;margin-top:4px;">⚡ Charging for: ' + minutes + ' minutes</div>';
                             }
                         } else if (conn.status === 'Booking' && conn.bookingStartTime && conn.bookingEndTime) {
                             const startTime = new Date(conn.bookingStartTime);
@@ -2029,7 +2040,15 @@
                             setTimeout(() => checkBookingOwnership(conn.connectorId), 100);
                         }
 
-                        connectorsHtml += '<div data-connector-id="' + conn.connectorId + '" class="connector-box" style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;">' +
+                        // Debug log
+                        if (conn.status === 'Booking' || conn.status === 'Charging') {
+                            console.log('[DEBUG] Connector ' + conn.connectorId + ' status:', conn.status);
+                        }
+                        
+                        const connectorBorder = conn.status === 'Booking' ? 'border:2px solid #d87979 !important;' : 
+                                                conn.status === 'Charging' ? 'border:2px solid #3b82f6 !important;' : '';
+                        
+                        connectorsHtml += '<div data-connector-id="' + conn.connectorId + '" class="connector-box" style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;' + connectorBorder + '">' +
                                 '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">' +
                                 (conn.chargingType || 'Unknown') + poleName + power +
                                 '<span class="status-badge" style="font-size:12px;padding:4px 8px;border-radius:9px;background:' + getStatusColor(conn.status) + ';color:#fff;">' +
@@ -2229,13 +2248,13 @@
                     case 'Available':
                         return '#198754';
                     case 'Booking':
-                        return '#fd7e14';
+                        return '#e09856';
                     case 'Charging':
-                        return '#dc3545';
+                        return '#3b82f6';
                     case 'Unavailable':
                         return '#6c757d';
                     case 'Maintenance':
-                        return '#6f42c1';
+                        return '#6c757d';
                     default:
                         return '#198754';
                 }
@@ -2725,9 +2744,9 @@
                         if (statusBadge) {
                             const bgColor = statusBadge.style.background || statusBadge.style.backgroundColor || '';
 
-                            const isBooking = bgColor.includes('#fd7e14') ||
-                                    bgColor.includes('rgb(253, 126, 20)') ||
-                                    bgColor.includes('253, 126, 20');
+                            const isBooking = bgColor.includes('#e09856') ||
+                                    bgColor.includes('rgb(224, 152, 86)') ||
+                                    bgColor.includes('224, 152, 86');
 
                             if (isBooking) {
                                 if (!box.classList.contains('booking-active')) {
