@@ -1278,7 +1278,7 @@
                     transition: transform 0.3s ease;
                     z-index: 10000;
                     box-shadow: 4px 0 20px rgba(0,0,0,0.2);
-                    width: 300px;
+                    width: 220px;
                     max-width: 85vw;
                     padding: 0;
                     top: 0;
@@ -1482,7 +1482,6 @@
             <!-- Mobile header with close button -->
             <div class="mobile-sidebar-header">
                 <div class="mobile-sidebar-title">
-                    <span>⚡</span>
                     <span>EV Charging Map</span>
                 </div>
                 <button class="mobile-close-btn" id="mobileCloseBtn">

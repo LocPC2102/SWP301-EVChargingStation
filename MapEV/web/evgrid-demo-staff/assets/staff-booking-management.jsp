@@ -1,4 +1,3 @@
-<!-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo-staff\assets\staff-booking-management.jsp -->
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
@@ -134,20 +133,20 @@
             }
 
             .stat-info h3 {
-                font-size: 11px; /* ✅ CHANGED */
+                font-size: 11px;
                 color: #6b7280;
                 font-weight: 500;
-                margin: 0 0 6px 0; /* ✅ CHANGED */
+                margin: 0 0 6px 0;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
             }
 
             .stat-info p {
-                font-size: 24px; /* ✅ CHANGED - Giảm từ 32px */
+                font-size: 24px;
                 font-weight: 700;
                 color: #1f2937;
                 line-height: 1.2;
-                margin: 0; /* ✅ ADDED */
+                margin: 0;
             }
 
             /* Table Section */
@@ -227,10 +226,10 @@
             }
 
             th {
-                padding: 12px 14px; /* ✅ Giảm từ 16px */
+                padding: 12px 14px;
                 text-align: left;
                 font-weight: 600;
-                font-size: 11px; /* ✅ Giảm từ 13px */
+                font-size: 11px;
                 color: #6b7280;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
@@ -249,12 +248,11 @@
             }
 
             td {
-                padding: 12px 14px; /* ✅ Giảm từ 16px */
+                padding: 12px 14px;
                 color: #374151;
-                font-size: 13px; /* ✅ Giảm từ 14px */
+                font-size: 13px;
             }
 
-            /* ✅ THÊM: Style cho customer name bold */
             td strong {
                 font-weight: 600;
                 color: #1f2937;
@@ -372,15 +370,18 @@
 
             .detail-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
                 gap: 16px;
             }
 
             .detail-item {
                 background: #f9fafb;
-                padding: 16px;
+                padding: 18px;
                 border-radius: 8px;
                 border: 1px solid #e5e7eb;
+                min-height: 80px;
+                display: flex;
+                flex-direction: column;
             }
 
             .detail-item.full-width {
@@ -394,12 +395,16 @@
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
                 margin-bottom: 8px;
+                flex-shrink: 0;
             }
 
             .detail-value {
                 font-size: 15px;
                 font-weight: 600;
                 color: #1f2937;
+                word-break: break-word;
+                overflow-wrap: break-word;
+                line-height: 1.5;
             }
 
             .modal-footer {
@@ -579,7 +584,7 @@
                     <!-- Page Separator -->
                     <div class="page-separator"></div>
 
-                    <!-- ✅ UPDATED: Stats Grid - Now shows "Total" and follows filters -->
+                    <!-- Stats Grid -->
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-header">
@@ -768,7 +773,7 @@
                                 <div class="detail-label">CCCD/ID</div>
                                 <div class="detail-value" id="modal-userCCCD">--</div>
                             </div>
-                            <div class="detail-item">
+                            <div class="detail-item full-width">
                                 <div class="detail-label">Email</div>
                                 <div class="detail-value" id="modal-userEmail">--</div>
                             </div>
@@ -845,22 +850,22 @@
         <script>
             let allBookings = [];
 
-            // ✅ Load on page load
+            // Load on page load
             document.addEventListener('DOMContentLoaded', function () {
-                loadStationBookings(); // Load both stats AND bookings
+                loadStationBookings();
 
                 // Setup filter form
                 document.getElementById('filterForm').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    loadStationBookings(); // Reload stats AND bookings with filters
+                    loadStationBookings();
                 });
             });
 
-            // ✅ UPDATED: Load stats based on current filters
+            // Load stats based on current filters
             function loadBookingStats() {
                 console.log('[DEBUG] Loading booking stats with filters...');
 
-                // Get filter values (same as loadStationBookings)
+                // Get filter values
                 const statusFilter = document.getElementById('statusFilter').value;
                 const fromDate = document.getElementById('fromDate').value;
                 const toDate = document.getElementById('toDate').value;
@@ -887,7 +892,7 @@
                                 return;
                             }
 
-                            // ✅ Update stats cards
+                            // Update stats cards
                             if (data.stats) {
                                 document.getElementById('totalBookings').textContent = data.stats.totalBookings || 0;
                                 document.getElementById('totalActive').textContent = data.stats.totalActive || 0;
@@ -900,7 +905,7 @@
                         });
             }
 
-            // ✅ UPDATED: Load bookings AND stats together
+            // Load bookings AND stats together
             function loadStationBookings() {
                 console.log('[DEBUG] Loading station bookings and stats...');
 
@@ -921,7 +926,7 @@
                     searchPhone: searchPhone
                 });
 
-                // ✅ Load stats with same filters
+                // Load stats with same filters
                 loadBookingStats();
 
                 // Load bookings table
@@ -1017,7 +1022,7 @@
                 document.getElementById('toDate').value = '';
                 document.getElementById('searchCustomer').value = '';
                 document.getElementById('searchPhone').value = '';
-                loadStationBookings(); // Reload with cleared filters
+                loadStationBookings();
             }
 
             function openBookingDetail(index) {
