@@ -72,44 +72,43 @@ public class UserDAO {
         }
     }
 
-   public User loginUser(String email, String password) throws Exception {
-    String sql = "SELECT * FROM Users WHERE Email = ? AND PasswordHash = ?";
+    public User loginUser(String email, String password) throws Exception {
+        String sql = "SELECT * FROM Users WHERE Email = ? AND PasswordHash = ?";
 
-    try (Connection conn = DBUtils.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        String hashedPassword = hashPassword(password);
-        if (hashedPassword == null) {
-            throw new Exception("Error hashing password");
+            String hashedPassword = hashPassword(password);
+            if (hashedPassword == null) {
+                throw new Exception("Error hashing password");
+            }
+
+            ps.setString(1, email);
+            ps.setString(2, hashedPassword);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                User user = mapResultSetToUser(rs);
+
+                // ✅ DEBUG: Check if passwordHash is mapped
+                System.out.println("=== USERDAO LOGIN DEBUG ===");
+                System.out.println("User found: " + user.getEmail());
+                System.out.println("PasswordHash from DB: " + (rs.getString("PasswordHash") != null ? "EXISTS" : "NULL"));
+                System.out.println("PasswordHash in User object: " + (user.getPasswordHash() != null ? "EXISTS" : "NULL"));
+                System.out.println("Password via getPassword(): " + (user.getPassword() != null ? "EXISTS" : "NULL"));
+                System.out.println("========================");
+
+                return user;
+            }
+
+        } catch (SQLException e) {
+            System.out.println("❌ Login error: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Database error during login", e);
         }
 
-        ps.setString(1, email);
-        ps.setString(2, hashedPassword);
-
-        ResultSet rs = ps.executeQuery();
-
-        if (rs.next()) {
-            User user = mapResultSetToUser(rs);
-            
-            // ✅ DEBUG: Check if passwordHash is mapped
-            System.out.println("=== USERDAO LOGIN DEBUG ===");
-            System.out.println("User found: " + user.getEmail());
-            System.out.println("PasswordHash from DB: " + (rs.getString("PasswordHash") != null ? "EXISTS" : "NULL"));
-            System.out.println("PasswordHash in User object: " + (user.getPasswordHash() != null ? "EXISTS" : "NULL"));
-            System.out.println("Password via getPassword(): " + (user.getPassword() != null ? "EXISTS" : "NULL"));
-            System.out.println("========================");
-            
-            return user;
-        }
-
-    } catch (SQLException e) {
-        System.out.println("❌ Login error: " + e.getMessage());
-        e.printStackTrace();
-        throw new Exception("Database error during login", e);
+        return null;
     }
-
-    return null;
-}
 
     public User findOrCreateSocialUser(String socialId, String email, String fullName, String avatarUrl) throws Exception {
         System.out.println("👤 Processing social login for user: - UserDAO.java:104" + fullName);
@@ -811,4 +810,20 @@ public class UserDAO {
         return stats;
     }
 
+    public boolean cccdExists(String cccd, String userId) throws Exception {
+        String sql = "SELECT COUNT(*) FROM Users WHERE CCCD = ? AND UserId != ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, cccd);
+            ps.setString(2, userId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0; // Return true if CCCD exists
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new Exception("Error checking if CCCD exists", e);
+        }
+        return false;
+    }
 }
