@@ -123,13 +123,13 @@ public class StationDAO {
                 );
                 station.setStatus(stationStatus); // Set the station's status
                 station.setBookingFee(bookingfee);
-                System.out.println("[DEBUG] StationDAO - Station: " + station.getName() + ", BookingFee: " + bookingfee);
+                System.out.println("[DEBUG] StationDAO  Station: - StationDAO.java:126" + station.getName() + ", BookingFee: " + bookingfee);
                 station.setConnectorSummary(summary);
 
                 stations.add(station);
             }
         } catch (SQLException e) {
-            System.err.println("Error in searchStations: " + e.getMessage());
+            System.err.println("Error in searchStations: - StationDAO.java:132" + e.getMessage());
             e.printStackTrace();
             throw new Exception("Error searching stations", e);
         }
@@ -154,6 +154,60 @@ public class StationDAO {
             throw new Exception("Lỗi khi tra cứu ID trạm sạc: " + e.getMessage());
         }
         return stationId;
+    }
+
+    public String getStationNameById(String stationId) throws SQLException, Exception {
+        String sql = "SELECT StationName FROM ChargingStations WHERE StationId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, stationId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getString("StationName");
+            }
+        }
+
+        return "Unknown Station";
+    }
+
+    public Map<String, Integer> getStationStatistics() throws Exception {
+        Map<String, Integer> stats = new HashMap<>();
+
+        // Initialize default values
+        stats.put("totalStations", 0);
+        stats.put("activeStations", 0);
+        stats.put("inactiveStations", 0); // Includes Inactive and Maintenance
+
+        // SQL to calculate counts
+        String sql = "SELECT "
+                + "    COUNT(*) AS TotalCount, "
+                + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveCount, "
+                + "    SUM(CASE WHEN Status <> 'Active' THEN 1 ELSE 0 END) AS InactiveCount " // Count anything NOT Active
+                + "FROM ChargingStations";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                stats.put("totalStations", rs.getInt("TotalCount"));
+                stats.put("activeStations", rs.getInt("ActiveCount"));
+                stats.put("inactiveStations", rs.getInt("InactiveCount"));
+            }
+        } catch (SQLException e) {
+            System.err.println("Error fetching station statistics: - StationDAO.java:200" + e.getMessage());
+            e.printStackTrace();
+            // Re-throw or handle as appropriate for your application
+            throw new Exception("Error fetching station statistics: " + e.getMessage(), e);
+        } catch (Exception e) { // Catch other potential errors like connection issues
+            System.err.println("Error fetching station statistics: - StationDAO.java:205" + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error fetching station statistics: " + e.getMessage(), e);
+        }
+
+        return stats;
     }
 
     public Map<String, Object> getStationStatistics(String stationId, String fromDate, String toDate) throws SQLException {
@@ -197,39 +251,6 @@ public class StationDAO {
             }
 
             System.out.println("[DAO] Station statistics for " + stationId + ": " + stats);
-
-        } catch (Exception e) {
-            System.out.println("[DAO ERROR] getStationStatistics: " + e.getMessage());
-            e.printStackTrace();
-            throw new SQLException(e);
-        }
-
-        return stats;
-    }
-
-    public Map<String, Integer> getStationStatistics() throws SQLException {
-        Map<String, Integer> stats = new HashMap<>();
-
-        stats.put("totalStations", 0);
-        stats.put("activeStations", 0);
-        stats.put("inactiveStations", 0);
-
-        String sql
-                = "SELECT "
-                + "    COUNT(*) AS TotalStations, "
-                + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveStations, "
-                + "    SUM(CASE WHEN Status = 'Inactive' THEN 1 ELSE 0 END) AS InactiveStations "
-                + "FROM ChargingStations";
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql);  ResultSet rs = ps.executeQuery()) {
-
-            if (rs.next()) {
-                stats.put("totalStations", rs.getInt("TotalStations"));
-                stats.put("activeStations", rs.getInt("ActiveStations"));
-                stats.put("inactiveStations", rs.getInt("InactiveStations"));
-            }
-
-            System.out.println("[DAO] Overall station statistics: " + stats);
 
         } catch (Exception e) {
             System.out.println("[DAO ERROR] getStationStatistics: " + e.getMessage());
@@ -303,12 +324,12 @@ public class StationDAO {
             ps.setString(6, status);
 
             int rows = ps.executeUpdate();
-            System.out.println("[DAO] Created station: " + stationName + ", rows affected: " + rows);
+            System.out.println("[DAO] Created station: - StationDAO.java:229" + stationName + ", rows affected: " + rows);
 
             return rows > 0;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] createStation: " + e.getMessage());
+            System.out.println("[DAO ERROR] createStation: - StationDAO.java:234" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
@@ -341,7 +362,7 @@ public class StationDAO {
             return null;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] getStationById: " + e.getMessage());
+            System.out.println("[DAO ERROR] getStationById: - StationDAO.java:270" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
@@ -425,7 +446,7 @@ public class StationDAO {
             poles.addAll(poleMap.values());
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] getPolesWithConnectors: " + e.getMessage());
+            System.out.println("[DAO ERROR] getPolesWithConnectors: - StationDAO.java:357" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
@@ -452,12 +473,12 @@ public class StationDAO {
             ps.setString(7, stationId);
 
             int rows = ps.executeUpdate();
-            System.out.println("[DAO] Updated station: " + stationId + ", rows affected: " + rows);
+            System.out.println("[DAO] Updated station: - StationDAO.java:387" + stationId + ", rows affected: " + rows);
 
             return rows > 0;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] updateStation: " + e.getMessage());
+            System.out.println("[DAO ERROR] updateStation: - StationDAO.java:392" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
@@ -471,12 +492,12 @@ public class StationDAO {
             ps.setString(1, stationId);
             int rows = ps.executeUpdate();
 
-            System.out.println("[DAO] Deleted (soft) station: " + stationId + ", rows affected: " + rows);
+            System.out.println("[DAO] Deleted (soft) station: - StationDAO.java:409" + stationId + ", rows affected: " + rows);
 
             return rows > 0;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] deleteStation: " + e.getMessage());
+            System.out.println("[DAO ERROR] deleteStation: - StationDAO.java:414" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
@@ -511,7 +532,7 @@ public class StationDAO {
                 int rows = ps.executeUpdate();
 
                 conn.commit(); // Commit transaction
-                System.out.println("[DAO] Hard deleted station: " + stationId);
+                System.out.println("[DAO] Hard deleted station: - StationDAO.java:449" + stationId);
 
                 return rows > 0;
             }
@@ -524,7 +545,7 @@ public class StationDAO {
                     ex.printStackTrace();
                 }
             }
-            System.out.println("[DAO ERROR] hardDeleteStation: " + e.getMessage());
+            System.out.println("[DAO ERROR] hardDeleteStation: - StationDAO.java:462" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         } finally {
@@ -543,7 +564,7 @@ public class StationDAO {
         Connection conn = null;
         try {
             conn = DBUtils.getConnection();
-            conn.setAutoCommit(false); // Start transaction
+            conn.setAutoCommit(false);
 
             // 1. Update Station Status
             String updateStation = "UPDATE ChargingStations SET Status = ?, UpdatedAt = CURRENT_TIMESTAMP WHERE StationId = ?";
@@ -551,88 +572,87 @@ public class StationDAO {
                 ps.setString(1, status);
                 ps.setString(2, stationId);
                 int rows = ps.executeUpdate();
-
                 if (rows == 0) {
                     throw new SQLException("Station not found: " + stationId);
                 }
             }
 
-            // 2. CASCADE: Update Poles if Station is Inactive/Maintenance
-            if ("Inactive".equals(status)) {
+            // 2. CASCADE BASED ON STATUS
+            if ("Inactive".equals(status) || "Maintenance".equals(status)) {
+                // ========== SHUTDOWN MODE ==========
+
+                // 2a. Update all Poles
                 String updatePoles = "UPDATE ChargingPoles SET Status = ? WHERE StationId = ?";
                 try ( PreparedStatement ps = conn.prepareStatement(updatePoles)) {
                     ps.setString(1, status);
                     ps.setString(2, stationId);
                     int poleRows = ps.executeUpdate();
-                    System.out.println("[DAO] Cascaded to " + poleRows + " poles");
+                    System.out.println("[DAO] Cascaded to - StationDAO.java:504" + poleRows + " poles");
                 }
 
-                // 3. CASCADE: Update Connectors to Unavailable
+                // 2b. Update all Connectors (INCLUDING active ones)
+                String connectorStatus = "Maintenance".equals(status) ? "Maintenance" : "Unavailable";
                 String updateConnectors
-                        = "UPDATE Connectors SET Status = 'Unavailable' "
+                        = "UPDATE Connectors SET Status = ? "
                         + "WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?)";
+
                 try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
-                    ps.setString(1, stationId);
-                    int connRows = ps.executeUpdate();
-                    System.out.println("[DAO] Cascaded to " + connRows + " connectors");
-                }
-            } else if ("Maintenance".equals(status)) {
-                String updatePoles = "UPDATE ChargingPoles SET Status = ? WHERE StationId = ?";
-                try ( PreparedStatement ps = conn.prepareStatement(updatePoles)) {
-                    ps.setString(1, status);
+                    ps.setString(1, connectorStatus);
                     ps.setString(2, stationId);
-                    int poleRows = ps.executeUpdate();
-                    System.out.println("[DAO] Cascaded to " + poleRows + " poles");
+                    int connRows = ps.executeUpdate();
+                    System.out.println("[DAO] ✓ Forced - StationDAO.java:517" + connRows + " connectors to " + connectorStatus);
                 }
 
-                // 3. CASCADE: Update Connectors to Unavailable
-                String updateConnectors
-                        = "UPDATE Connectors SET Status = 'Maintenance' "
-                        + "WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?)";
-                try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
-                    ps.setString(1, stationId);
-                    int connRows = ps.executeUpdate();
-                    System.out.println("[DAO] Cascaded to " + connRows + " connectors");
-                }
             } else if ("Active".equals(status)) {
                 // ========== RESTORE MODE ==========
-                // 2a. Restore all Poles to Active
+
+                // 2a. Restore Poles to Active
                 String restorePoles
                         = "UPDATE ChargingPoles SET Status = 'Active' "
-                        + "WHERE StationId = ? AND Status IN ('Inactive', 'Maintenance')";
+                        + "WHERE StationId = ? "
+                        + "AND Status IN ('Inactive', 'Unavailable', 'Maintenance')";
+
                 try ( PreparedStatement ps = conn.prepareStatement(restorePoles)) {
                     ps.setString(1, stationId);
                     int poleRows = ps.executeUpdate();
-                    System.out.println("[DAO] Restored " + poleRows + " poles to Active");
+                    System.out.println("[DAO] Restored - StationDAO.java:532" + poleRows + " poles to Active");
                 }
 
-                // 2b. Restore all Connectors to Available (only if currently Unavailable)
+                // ✅ 2b. RESTORE CONNECTORS - CHỈ NHỮNG CÁI THỰC SỰ RẢNH
                 String restoreConnectors
                         = "UPDATE Connectors SET Status = 'Available' "
                         + "WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?) "
-                        + "AND (Status = 'Unavailable' OR Status = 'Maintenance')";
+                        + "AND Status IN ('Unavailable', 'Maintenance') "
+                        + // ✅ THÊM: Kiểm tra KHÔNG có session/booking đang active
+                        "AND ConnectorId NOT IN ("
+                        + "    SELECT DISTINCT ConnectorId FROM ChargingSessions "
+                        + "    WHERE Status = 'Active' AND EndTime IS NULL "
+                        + "    UNION "
+                        + "    SELECT DISTINCT ConnectorId FROM Bookings "
+                        + "    WHERE Status IN ('Pending', 'Active') AND EndTime > GETDATE()"
+                        + ")";
+
                 try ( PreparedStatement ps = conn.prepareStatement(restoreConnectors)) {
                     ps.setString(1, stationId);
                     int connRows = ps.executeUpdate();
-                    System.out.println("[DAO] Restored " + connRows + " connectors to Available");
+                    System.out.println("[DAO] ✓ Restored - StationDAO.java:552" + connRows + " connectors to Available (verified not in use)");
                 }
             }
 
             conn.commit();
-            System.out.println("[DAO] Station status updated with cascade: " + stationId + " -> " + status);
-
+            System.out.println("[DAO] Station status updated with cascade: - StationDAO.java:557" + stationId + " -> " + status);
             return true;
 
         } catch (Exception e) {
             if (conn != null) {
                 try {
                     conn.rollback();
-                    System.out.println("[DAO] Transaction rolled back");
+                    System.out.println("[DAO] Transaction rolled back - StationDAO.java:564");
                 } catch (SQLException ex) {
                     ex.printStackTrace();
                 }
             }
-            System.out.println("[DAO ERROR] updateStationStatus: " + e.getMessage());
+            System.out.println("[DAO ERROR] updateStationStatus: - StationDAO.java:569" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         } finally {
@@ -668,12 +688,12 @@ public class StationDAO {
             ps.setString(8, stationId);
 
             int rows = ps.executeUpdate();
-            System.out.println("[DAO] Updated station with BookingFee: " + stationId + ", rows affected: " + rows);
+            System.out.println("[DAO] Updated station with BookingFee: - StationDAO.java:605" + stationId + ", rows affected: " + rows);
 
             return rows > 0;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] updateStationWithBookingFee: " + e.getMessage());
+            System.out.println("[DAO ERROR] updateStationWithBookingFee: - StationDAO.java:610" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
@@ -707,7 +727,7 @@ public class StationDAO {
             return null;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] getStationByIdWithBookingFee: " + e.getMessage());
+            System.out.println("[DAO ERROR] getStationByIdWithBookingFee: - StationDAO.java:644" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }

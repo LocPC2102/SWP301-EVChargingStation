@@ -720,6 +720,182 @@ public class BookingDAO {
         return getRemainingBookingsToday(userId) > 0;
     }
 
+    public List<BookingDTO> getActiveBookingsForPole(String poleId) throws Exception {
+        List<BookingDTO> bookings = new ArrayList<>();
+
+        String sql = "SELECT b.BookingId, b.UserId, b.ConnectorId, b.StartTime, b.EndTime, "
+                + "b.Status, b.BookingFee, b.CreatedAt "
+                + "FROM Bookings b "
+                + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
+                + "WHERE c.PoleId = ? AND b.Status = 'Active'";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, poleId);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                BookingDTO booking = new BookingDTO();
+                booking.setBookingId(rs.getString("BookingId"));
+                booking.setUserId(rs.getString("UserId"));
+                booking.setConnectorId(rs.getString("ConnectorId"));
+                booking.setStartTime(rs.getTimestamp("StartTime"));
+                booking.setEndTime(rs.getTimestamp("EndTime"));
+                booking.setStatus(rs.getString("Status"));
+                booking.setBookingFee(rs.getDouble("BookingFee"));
+                booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                bookings.add(booking);
+            }
+        }
+
+        return bookings;
+    }
+
+    public BookingDTO getActiveBookingByConnector(String connectorId) throws Exception {
+        String sql = "SELECT BookingId, UserId, ConnectorId, StartTime, EndTime, "
+                + "Status, BookingFee, CreatedAt "
+                + "FROM Bookings "
+                + "WHERE ConnectorId = ? AND Status = 'Active'";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, connectorId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                BookingDTO booking = new BookingDTO();
+                booking.setBookingId(rs.getString("BookingId"));
+                booking.setUserId(rs.getString("UserId"));
+                booking.setConnectorId(rs.getString("ConnectorId"));
+                booking.setStartTime(rs.getTimestamp("StartTime"));
+                booking.setEndTime(rs.getTimestamp("EndTime"));
+                booking.setStatus(rs.getString("Status"));
+                booking.setBookingFee(rs.getDouble("BookingFee"));
+                booking.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                return booking;
+            }
+        }
+
+        return null;
+    }
+
+    public boolean cancelBookingWithRefund(String bookingId, String userId) throws Exception {
+        String updateBookingSql = "UPDATE Bookings SET Status = 'Cancelled' "
+                + "WHERE BookingId = ? AND UserId = ? AND Status = 'Active'";
+
+        String getBookingInfoSql = "SELECT BookingFee, ConnectorId FROM Bookings WHERE BookingId = ?";
+
+        String getWalletBalanceSql = "SELECT WalletBalance FROM Users WHERE UserId = ?";
+
+        String refundWalletSql = "UPDATE Users SET WalletBalance = WalletBalance + ? WHERE UserId = ?";
+
+        // ✅ CONNECTOR LẤY STATUS TỪ POLE (hoặc Station nếu Pole Active)
+        String updateConnectorSql = "UPDATE Connectors SET Status = "
+                + "CASE "
+                + "  WHEN EXISTS ("
+                + "    SELECT 1 FROM ChargingPoles cp "
+                + "    INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
+                + "    WHERE cp.PoleId = Connectors.PoleId "
+                + "    AND cs.Status = 'Maintenance'"
+                + "  ) THEN 'Maintenance' "
+                + "  WHEN EXISTS ("
+                + "    SELECT 1 FROM ChargingPoles cp "
+                + "    INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
+                + "    WHERE cp.PoleId = Connectors.PoleId "
+                + "    AND cs.Status = 'Inactive'"
+                + "  ) THEN 'Unavailable' "
+                + "  WHEN EXISTS ("
+                + "    SELECT 1 FROM ChargingPoles cp "
+                + "    WHERE cp.PoleId = Connectors.PoleId "
+                + "    AND cp.Status = 'Maintenance'"
+                + "  ) THEN 'Maintenance' "
+                + "  WHEN EXISTS ("
+                + "    SELECT 1 FROM ChargingPoles cp "
+                + "    WHERE cp.PoleId = Connectors.PoleId "
+                + "    AND cp.Status = 'Inactive'"
+                + "  ) THEN 'Unavailable' "
+                + "  ELSE 'Available' "
+                + "END "
+                + "WHERE ConnectorId = (SELECT ConnectorId FROM Bookings WHERE BookingId = ?)";
+
+        String insertTransactionSql = "INSERT INTO Transactions (UserId, TransactionType, Amount, "
+                + "WalletBalanceBefore, WalletBalanceAfter, Status, PaymentDetails) "
+                + "VALUES (?, 'Booking Refund', ?, ?, ?, 'Completed', ?)";
+
+        try ( Connection conn = DBUtils.getConnection()) {
+            conn.setAutoCommit(false);
+
+            double bookingFee = 0;
+            String connectorId = null;
+
+            try ( PreparedStatement ps = conn.prepareStatement(getBookingInfoSql)) {
+                ps.setString(1, bookingId);
+                ResultSet rs = ps.executeQuery();
+                if (rs.next()) {
+                    bookingFee = rs.getDouble("BookingFee");
+                    connectorId = rs.getString("ConnectorId");
+                } else {
+                    conn.rollback();
+                    System.out.println("[DAO ERROR] Booking not found: " + bookingId);
+                    return false;
+                }
+            }
+
+            double walletBalanceBefore = 0;
+            try ( PreparedStatement ps = conn.prepareStatement(getWalletBalanceSql)) {
+                ps.setString(1, userId);
+                ResultSet rs = ps.executeQuery();
+                if (rs.next()) {
+                    walletBalanceBefore = rs.getDouble("WalletBalance");
+                }
+            }
+
+            try ( PreparedStatement ps = conn.prepareStatement(updateBookingSql)) {
+                ps.setString(1, bookingId);
+                ps.setString(2, userId);
+                int updated = ps.executeUpdate();
+
+                if (updated == 0) {
+                    conn.rollback();
+                    System.out.println("[DAO ERROR] Booking not found or already cancelled: " + bookingId);
+                    return false;
+                }
+            }
+
+            if (bookingFee > 0) {
+                try ( PreparedStatement ps = conn.prepareStatement(refundWalletSql)) {
+                    ps.setDouble(1, bookingFee);
+                    ps.setString(2, userId);
+                    ps.executeUpdate();
+                }
+
+                try ( PreparedStatement ps = conn.prepareStatement(insertTransactionSql)) {
+                    ps.setString(1, userId);
+                    ps.setDouble(2, bookingFee);
+                    ps.setDouble(3, walletBalanceBefore);
+                    ps.setDouble(4, walletBalanceBefore + bookingFee);
+                    ps.setString(5, "Booking refund for booking ID: " + bookingId);
+                    ps.executeUpdate();
+                }
+            }
+
+            try ( PreparedStatement ps = conn.prepareStatement(updateConnectorSql)) {
+                ps.setString(1, bookingId);
+                int connectorUpdated = ps.executeUpdate();
+                System.out.println("[DAO] ✓ Connector " + connectorId + " → status synced with Station/Pole (rows: " + connectorUpdated + ")");
+            }
+
+            conn.commit();
+            System.out.println("[DAO] ✓ Booking cancelled with refund: " + bookingFee + " VND");
+            return true;
+
+        } catch (SQLException e) {
+            System.out.println("[DAO ERROR] cancelBookingWithRefund: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error cancelling booking with refund: " + e.getMessage());
+        }
+    }
+
     /**
      * ✅ NEW: Get bookings for station with filters (for staff)
      */
@@ -850,5 +1026,4 @@ public class BookingDAO {
 
         return bookings;
     }
-
 }
