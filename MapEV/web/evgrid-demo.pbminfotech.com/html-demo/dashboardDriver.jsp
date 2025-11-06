@@ -2307,7 +2307,7 @@
             updateBatteryAndSessionInfo();
 
             updateBatteryAndSessionInfo();
-            window.sessionPollingInterval = setInterval(updateBatteryAndSessionInfo, 1000);
+//            window.sessionPollingInterval = setInterval(updateBatteryAndSessionInfo, 1000);
 
         </script>
         <script>
