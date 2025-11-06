@@ -1,7 +1,7 @@
 <!-- filepath: d:\EV\SWP301-EVChargingStation\MapEV\web\evgrid-demo-admin\assets\vehicle-template.jsp -->
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %> 
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <!DOCTYPE html>
 <html>
@@ -43,7 +43,6 @@
                 padding: 24px;
                 border-radius: 12px;
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
-                border: 2px solid #10b981;
                 margin-bottom: 24px;
                 display: flex;
                 justify-content: space-between;
@@ -69,19 +68,8 @@
                 margin: 0;
             }
 
-            .total-count {
-                background: linear-gradient(135deg, #10b981, #059669);
-                color: white;
-                padding: 10px 20px;
-                border-radius: 25px;
-                font-size: 14px;
-                font-weight: 600;
-                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-            }
-
             /* Card Container - Trắng */
             .card {
-                border: 2px solid #10b981;
                 border-radius: 12px;
                 box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
                 background: #ffffff;
@@ -279,7 +267,6 @@
 
             .dataTables_wrapper .dataTables_filter input {
                 padding: 10px 14px;
-                border: 2px solid #10b981;
                 border-radius: 8px;
                 font-size: 14px;
                 margin-left: 8px;
@@ -366,35 +353,6 @@
                     font-size: 12px;
                     padding: 12px 8px;
                 }
-            }
-
-            /* add btn*/
-            .add-template-btn {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                padding: 12px 24px;
-                background: linear-gradient(135deg, #10b981, #059669); /* Màu xanh */
-                color: white;
-                border: none;
-                border-radius: 10px;
-                font-size: 14px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.3s ease;
-                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25); /* Thêm shadow để nổi bật */
-                margin-left: 16px;
-            }
-
-            .add-template-btn:hover {
-                background: linear-gradient(135deg, #059669, #047857); /* Màu xanh đậm hơn khi hover */
-                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); /* Shadow đậm hơn khi hover */
-                transform: translateY(-2px);
-            }
-
-            .add-template-btn svg {
-                color: white;
-                stroke: white;
             }
 
             /*  modal*/
@@ -849,12 +807,12 @@
                     </div>
                     <div class="header-actions">
                         <c:if test="${not empty templates}">
-                            <div class="total-count">
+                            <div class="btn-add">
                                 <i class="fas fa-database"></i> ${templates.size()} Templates
                             </div>
                         </c:if>
                         <!-- Nút Add Template -->
-                        <button type="button" id="addTemplateBtn" class="add-template-btn" onclick="openModal('addTemplateModal')">
+                        <button type="button" id="addTemplateBtn" class="btn-add" onclick="openModal('addTemplateModal')">
                             <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <line x1="12" y1="5" x2="12" y2="19"/>
                             <line x1="5" y1="12" x2="19" y2="12"/>
@@ -1142,7 +1100,6 @@
                                         }
                                     }
                                 });
-// KHỞI TẠO SELECT2 KHI CLICK VÀO FIELD
                                 let select2Initialized = false;
 
                                 $('#supportedConnectorsSelect').on('click focus', function () {

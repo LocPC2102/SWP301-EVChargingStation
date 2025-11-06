@@ -2,13 +2,11 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<fmt:setLocale value="${sessionScope.currentLocale}" />
-<fmt:setBundle basename="i18n.messages" />
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
 <!DOCTYPE html>
-<html lang="${sessionScope.currentLocale.language}">
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -415,12 +413,12 @@
                                 <summary>CCCD Information</summary>
                                 <div style="display:flex; flex-direction:column; gap: 16px;">
                                     <div>
-                                        <label class="detail-label">Số CCCD</label>
+                                        <label class="detail-label">CCCD Number</label>
                                         <div class="detail-value"><input type="text" value="${detailedUser.cccd}" readonly /></div>
                                     </div>
                                     <div style="display: flex; gap: 16px;">
                                         <div>
-                                            <label class="detail-label">Mặt trước</label>
+                                            <label class="detail-label">CCCD Front</label>
                                             <br/>
                                             <c:url var="frontImgUrl" value="/ViewCCCDController">
                                                 <c:param name="userId" value="${detailedUser.userId}" />
@@ -432,10 +430,10 @@
                                                 <%-- 3. Trỏ src và onclick vào URL của servlet --%>
                                                 <img src="${frontImgUrl}" alt="CCCD Front" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${frontImgUrl}', 'CCCD Mặt trước')">
                                             </c:if>
-                                            <c:if test="${not hasCccdFront}"><em>Chưa có ảnh</em></c:if>
+                                            <c:if test="${not hasCccdFront}"><em>No images</em></c:if>
                                             </div>
                                             <div>
-                                                <label class="detail-label">Mặt sau</label>
+                                                <label class="detail-label">CCCD Back</label>
                                                 <br/>
                                             <c:url var="backImgUrl" value="/ViewCCCDController">
                                                 <c:param name="userId" value="${detailedUser.userId}" />
@@ -445,7 +443,7 @@
                                                 <%-- 3. Trỏ src và onclick vào URL của servlet --%>
                                                 <img src="${backImgUrl}" alt="CCCD Back" style="max-width: 90%; height: 150px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="showImageModal('${backImgUrl}', 'CCCD Mặt sau')">
                                             </c:if>
-                                            <c:if test="${not hasCccdBack}"><em>Chưa có ảnh</em></c:if>
+                                            <c:if test="${not hasCccdBack}"><em>No images</em></c:if>
                                             </div>
                                         </div>
                                     </div>
@@ -711,12 +709,6 @@
                     closeImageModal();
                 }
             });
-            (function () {
-                const savedTheme = localStorage.getItem('theme');
-                if (savedTheme === 'dark') {
-                    document.body.classList.add('dark-mode');
-                }
-            })();
 
             // Gắn sự kiện sau khi toàn bộ trang đã tải xong
             document.addEventListener('DOMContentLoaded', () => {
@@ -743,26 +735,6 @@
 
                 if (sidebarBackdrop) {
                     sidebarBackdrop.addEventListener('click', closeSidebar);
-                }
-                const toggle = document.getElementById('theme-toggle');
-
-                // Chỉ chạy code này nếu đang ở trang Settings (có nút toggle)
-                if (toggle) {
-                    // Đặt trạng thái của nút bấm cho đúng với theme đã lưu
-                    if (localStorage.getItem('theme') === 'dark') {
-                        toggle.checked = true;
-                    }
-
-                    // Lắng nghe sự kiện người dùng bấm vào nút
-                    toggle.addEventListener('change', () => {
-                        if (toggle.checked) {
-                            document.body.classList.add('dark-mode');
-                            localStorage.setItem('theme', 'dark'); // Lưu lựa chọn
-                        } else {
-                            document.body.classList.remove('dark-mode');
-                            localStorage.setItem('theme', 'light'); // Lưu lựa chọn
-                        }
-                    });
                 }
             });
             
