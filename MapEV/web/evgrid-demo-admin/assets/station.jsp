@@ -1530,7 +1530,7 @@
                     <div class="form-group">
                         <label for="maxPowerKW">Max Power (kW) <span class="required">*</span></label>
                         <input type="number" id="maxPowerKW" name="maxPowerKW" required 
-                               step="0.1" min="0" placeholder="e.g., 7.4, 22, 50, 150">
+                               step="0.1" min="1" placeholder="e.g., 7.4, 22, 50, 150">
                         <small id="powerHint">
                             • AC: 3.7-22 kW (slow/medium)<br>
                             • DC: 50-500 kW (fast)
@@ -1540,7 +1540,7 @@
                     <div class="form-group">
                         <label for="basePricePerKWH">Price (VND/kWh) <span class="required">*</span></label>
                         <input type="number" id="basePricePerKWH" name="basePricePerKWH" required 
-                               step="100" min="0" placeholder="e.g., 3000, 3500, 4000">
+                               step="1" min="1000" placeholder="e.g., 3000, 3500, 4000">
                         <small>Typical range: 2,500-4,500 VND/kWh</small>
                     </div>
                 </div>
@@ -1635,7 +1635,7 @@
                     <div class="form-group">
                         <label for="editBookingFee">Booking Fee (VND) <span class="required">*</span></label>
                         <input type="number" id="editBookingFee" name="bookingFee" required 
-                               step="1000" min="0" placeholder="e.g., 15000">
+                               step="1" min="1000" placeholder="e.g., 15000">
                         <small>Fee charged for making a booking</small>
                     </div>
                 </div>
@@ -1698,7 +1698,7 @@
                     <div class="form-group">
                         <label for="editMaxPowerKW">Max Power (kW) <span class="required">*</span></label>
                         <input type="number" id="editMaxPowerKW" name="maxPowerKW" required 
-                               step="0.1" min="0" placeholder="e.g., 7.4, 22, 50, 150">
+                               step="0.1" min="1" placeholder="e.g., 7.4, 22, 50, 150">
                         <small id="editPowerHint">
                             • AC: 3.7-22 kW (slow/medium)<br>
                             • DC: 50-500 kW (fast)
@@ -1708,7 +1708,7 @@
                     <div class="form-group">
                         <label for="editBasePricePerKWH">Price (VND/kWh) <span class="required">*</span></label>
                         <input type="number" id="editBasePricePerKWH" name="basePricePerKWH" required 
-                               step="100" min="0" placeholder="e.g., 3000, 3500, 4000">
+                               step="1" min="1000" placeholder="e.g., 3000, 3500, 4000">
                         <small>Typical range: 2,500-4,500 VND/kWh</small>
                     </div>
                 </div>
@@ -2761,7 +2761,7 @@
         } else if (level === 'DC') {
             powerInput.placeholder = 'e.g., 50, 100, 150, 350, 500';
             powerInput.min = '50';
-            powerInput.max = '500';
+            powerInput.max = '400';
             powerHint.innerHTML = '• DC: 50-500 kW (fast charging)<br>Typical: 50 kW, 150 kW, 350 kW';
         }
     });
