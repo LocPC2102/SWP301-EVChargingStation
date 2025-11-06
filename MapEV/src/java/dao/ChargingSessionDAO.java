@@ -593,16 +593,20 @@ public class ChargingSessionDAO {
     public List<ChargingSessionDTO> getActiveSessions() {
         List<ChargingSessionDTO> sessions = new ArrayList<>();
 
+        // ✅ QUERY ĐẦY ĐỦ THÔNG TIN (giống getActiveSessionsByUser)
         String sql = "SELECT cs.SessionId, cs.UserId, cs.VehicleId, cs.ConnectorId, "
                 + "cs.StartTime, cs.Status, cs.EnergyDeliveredKWH, cs.TotalCost, "
-                + "v.BatteryCapacityKWH, v.MaxChargingPowerKW_DC "
+                + "v.BatteryCapacityKWH, v.MaxChargingPowerKW_AC, v.MaxChargingPowerKW_DC, "
+                + "c.ChargingType, c.ChargingLevel, c.MaxPowerKW "
                 + "FROM ChargingSessions cs "
                 + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
+                + "LEFT JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
                 + "WHERE cs.Status = 'Active'";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             ResultSet rs = stmt.executeQuery();
+
             while (rs.next()) {
                 ChargingSessionDTO session = new ChargingSessionDTO();
                 session.setSessionId(rs.getString("SessionId"));
@@ -614,15 +618,37 @@ public class ChargingSessionDAO {
                 session.setEnergyDeliveredKWH(rs.getDouble("EnergyDeliveredKWH"));
                 session.setTotalCost(rs.getDouble("TotalCost"));
 
-                // Vehicle info
-                session.setBatteryCapacityKWH(rs.getDouble("BatteryCapacityKWH"));
-                session.setMaxChargingPowerKW(rs.getDouble("MaxChargingPowerKW_DC"));
+                // ✅ SET BATTERY CAPACITY (cần cho tính SOC)
+                Object batteryCapacity = rs.getObject("BatteryCapacityKWH");
+                session.setBatteryCapacityKWH(batteryCapacity != null ? rs.getDouble("BatteryCapacityKWH") : 75.0);
+
+                // ✅ SET MAX CHARGING POWER (để log debug)
+                String chargingLevel = rs.getString("ChargingLevel");
+                double connectorMaxPower = rs.getDouble("MaxPowerKW");
+
+                Double vehicleMaxPowerAC = rs.getObject("MaxChargingPowerKW_AC") != null
+                        ? rs.getDouble("MaxChargingPowerKW_AC") : null;
+                Double vehicleMaxPowerDC = rs.getObject("MaxChargingPowerKW_DC") != null
+                        ? rs.getDouble("MaxChargingPowerKW_DC") : null;
+
+                double effectiveMaxPower;
+                if (chargingLevel != null && chargingLevel.equalsIgnoreCase("DC")) {
+                    effectiveMaxPower = vehicleMaxPowerDC != null
+                            ? Math.min(connectorMaxPower, vehicleMaxPowerDC)
+                            : connectorMaxPower;
+                } else {
+                    effectiveMaxPower = vehicleMaxPowerAC != null
+                            ? Math.min(connectorMaxPower, vehicleMaxPowerAC)
+                            : connectorMaxPower;
+                }
+
+                session.setMaxChargingPowerKW(effectiveMaxPower);
 
                 sessions.add(session);
             }
 
         } catch (Exception e) {
-            System.out.println("[ERROR] Error getting active sessions: - ChargingSessionDAO.java:668" + e.getMessage());
+            System.out.println("[ERROR] Error getting active sessions: " + e.getMessage());
             e.printStackTrace();
         }
 
@@ -1708,9 +1734,7 @@ public class ChargingSessionDAO {
     /**
      * ✅ Get charging sessions by station for staff
      */
-    public List<ChargingSessionDTO> getChargingSessionsByStationForStaff(
-            String stationId, String statusFilter, String dateFilter,
-            String searchDriver, String searchVehicle) throws Exception {
+    public List<ChargingSessionDTO> getChargingSessionsByStationForStaff(String stationId, String statusFilter, String dateFilter, String searchDriver, String searchVehicle) throws Exception {
 
         List<ChargingSessionDTO> sessions = new ArrayList<>();
 
@@ -1885,4 +1909,32 @@ public class ChargingSessionDAO {
 
         return sessions;
     }
+
+    private static java.util.concurrent.ConcurrentHashMap<String, String> pendingSummaryDisplays;
+
+    public void markSessionForSummaryDisplay(String sessionId) {
+        // Lưu sessionId vào một cache đơn giản (có thể dùng static Map)
+        if (pendingSummaryDisplays == null) {
+            pendingSummaryDisplays = new java.util.concurrent.ConcurrentHashMap<>();
+        }
+
+        try {
+            ChargingSessionDTO session = getSessionByIdAfterStop(sessionId);
+            if (session != null) {
+                pendingSummaryDisplays.put(session.getUserId(), sessionId);
+                System.out.println("[SUMMARY] Marked session " + sessionId
+                        + " for user " + session.getUserId() + " to display summary");
+            }
+        } catch (Exception e) {
+            System.out.println("[ERROR] Failed to mark session for summary: " + e.getMessage());
+        }
+    }
+
+    public String getPendingSummarySession(String userId) {
+        if (pendingSummaryDisplays != null) {
+            return pendingSummaryDisplays.remove(userId);
+        }
+        return null;
+    }
+
 }
