@@ -228,7 +228,7 @@
             }
 
             h3 {
-                color: #000;
+                /*color: #000;*/
                 font-weight: 500;
             }
             

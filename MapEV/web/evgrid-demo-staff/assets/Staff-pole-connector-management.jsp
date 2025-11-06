@@ -1,4 +1,3 @@
-<%-- filepath: c:\Users\phoen\SWP301-EVChargingStation\MapEV\web\evgrid-demo-staff\assets\Staff-pole-connector-management.jsp --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
@@ -137,97 +136,105 @@
             }
 
             .stat-info h3 {
-                font-size: 11px; /* ✅ CHANGED */
+                font-size: 11px;
                 color: #6b7280;
                 font-weight: 500;
-                margin: 0 0 6px 0; /* ✅ CHANGED */
+                margin: 0 0 6px 0;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
             }
 
             .stat-info p {
-                font-size: 24px; /* ✅ CHANGED - Giảm từ 32px */
+                font-size: 24px;
                 font-weight: 700;
                 color: #1f2937;
                 line-height: 1.2;
-                margin: 0; /* ✅ ADDED */
+                margin: 0;
             }
 
-            /* Filter */
+            /* Filter Section - Đồng bộ với staff-booking-management.jsp */
             .filter-section {
-                background: #ffffff;
+                background: white;
                 padding: 24px;
                 border-radius: 12px;
-                margin-bottom: 24px;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.04);
                 border: 1px solid #e5e7eb;
+                margin-bottom: 24px;
             }
-            .filter-title {
-                font-size: 20px;
-                font-weight: 600;
-                margin-bottom: 20px;
-                color: #1f2937;
-            }
+
             .filter-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
                 gap: 16px;
                 margin-bottom: 16px;
             }
-            .filter-group {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-            }
-            .filter-label {
+
+            .filter-item label {
+                display: block;
                 font-size: 13px;
-                font-weight: 500;
+                font-weight: 600;
                 color: #374151;
+                margin-bottom: 8px;
             }
-            .filter-input, .filter-select {
-                padding: 10px 12px;
-                border: 1px solid #d1d5db;
+
+            .filter-item select,
+            .filter-item input {
+                width: 100%;
+                padding: 10px 14px;
+                border: 2px solid #e5e7eb;
                 border-radius: 8px;
                 font-size: 14px;
-                background: #ffffff;
-                color: #1f2937;
-                font-family: 'Poppins', sans-serif;
+                transition: all 0.2s ease;
             }
-            .filter-input:focus, .filter-select:focus {
+
+            .filter-item select:focus,
+            .filter-item input:focus {
                 outline: none;
                 border-color: #10b981;
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
+
             .filter-actions {
                 display: flex;
                 gap: 12px;
+                justify-content: flex-end;
             }
+
             .btn {
                 padding: 10px 20px;
                 border-radius: 8px;
-                font-size: 14px;
                 font-weight: 600;
                 cursor: pointer;
+                transition: all 0.3s ease;
                 border: none;
-                text-decoration: none;
-                display: inline-block;
-                transition: all 0.2s;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
             }
+
             .btn-primary {
-                background: #10b981;
-                color: #ffffff;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
             }
+
             .btn-primary:hover {
-                background: #059669;
+                background: linear-gradient(135deg, #059669, #047857);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
             }
+
             .btn-secondary {
                 background: #f3f4f6;
                 color: #374151;
                 border: 2px solid #e5e7eb;
             }
+
             .btn-secondary:hover {
                 background: #e5e7eb;
+                color: #1f2937;
             }
+
             .btn-warning {
                 background: #f59e0b;
                 color: #ffffff;
@@ -262,8 +269,8 @@
                 box-shadow: 0 8px 24px rgba(0,0,0,0.08);
             }
             .pole-header {
-                background: #1f2937;
-                color: #ffffff;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: #000;
                 padding: 20px;
                 display: flex;
                 justify-content: space-between;
@@ -351,50 +358,6 @@
                 border-color: #d1d5db;
             }
 
-            /* User Info */
-            .user-info, .booking-info {
-                margin-top: 16px;
-                padding: 12px 16px;
-                border-radius: 8px;
-                border-left: 4px solid;
-                background: #f9fafb;
-                border: 1px solid #e5e7eb;
-            }
-            .user-info {
-                border-left-color: #f59e0b;
-            }
-            .booking-info {
-                border-left-color: #3b82f6;
-            }
-            .user-info-title, .booking-info-title {
-                font-size: 12px;
-                font-weight: 600;
-                margin-bottom: 8px;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-            }
-            .user-info-title {
-                color: #92400e;
-            }
-            .booking-info-title {
-                color: #1e40af;
-            }
-            .user-detail {
-                display: flex;
-                justify-content: space-between;
-                margin: 6px 0;
-                font-size: 14px;
-                color: #1f2937;
-            }
-            .user-label {
-                color: #6b7280;
-                font-weight: 400;
-            }
-            .user-value {
-                font-weight: 600;
-                color: #1f2937;
-            }
-
             /* Modal */
             .modal {
                 display: none;
@@ -418,9 +381,9 @@
                 background: #ffffff;
                 margin: auto;
                 padding: 0;
-                border-radius: 16px;
+                border-radius: 12px;
                 width: 100%;
-                max-width: 700px;
+                max-width: 600px;
                 box-shadow: 0 20px 60px rgba(0,0,0,0.3);
                 border: 1px solid #e5e7eb;
                 overflow: hidden;
@@ -428,20 +391,20 @@
             .modal-header {
                 background: #f9fafb;
                 color: #1f2937;
-                padding: 24px 32px;
+                padding: 16px 24px;
                 border-bottom: 1px solid #e5e7eb;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
             }
             .modal-title {
-                font-size: 24px;
+                font-size: 18px;
                 font-weight: 700;
                 color: #1f2937;
             }
             .close-btn {
                 color: #9ca3af;
-                font-size: 32px;
+                font-size: 28px;
                 font-weight: bold;
                 cursor: pointer;
                 background: none;
@@ -452,54 +415,70 @@
                 color: #1f2937;
             }
             .modal-body {
-                padding: 32px;
+                padding: 16px 24px;
+                max-height: calc(80vh - 100px);
+                overflow-y: auto;
+            }
+            /* Ẩn scrollbar nhưng vẫn cho phép scroll */
+            .modal-body::-webkit-scrollbar {
+                width: 0px;
+                background: transparent;
+            }
+            .modal-body {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
             }
             .info-section {
-                margin-bottom: 24px;
+                margin-bottom: 12px;
+            }
+            .info-section:last-child {
+                margin-bottom: 0;
             }
             .info-section h3 {
                 color: #10b981;
-                font-size: 16px;
+                font-size: 13px;
                 font-weight: 600;
-                margin-bottom: 16px;
-                padding-bottom: 12px;
+                margin-bottom: 8px;
+                padding-bottom: 6px;
                 border-bottom: 1px solid #e5e7eb;
             }
-            .info-row {
-                display: flex;
-                justify-content: space-between;
-                padding: 12px 0;
-                border-bottom: 1px solid #f3f4f6;
-                color: #1f2937;
-                font-size: 15px;
+            .info-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px 16px;
             }
-            .info-row:last-child {
-                border-bottom: none;
+            .info-item {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+            }
+            .info-item.full-width {
+                grid-column: 1 / -1;
             }
             .info-label {
                 font-weight: 500;
                 color: #6b7280;
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
             }
             .info-value {
                 font-weight: 600;
                 color: #1f2937;
-                text-align: right;
+                font-size: 12px;
+                word-break: break-word;
             }
             .modal-actions {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-                margin-top: 24px;
-                padding-top: 24px;
+                padding: 12px 24px;
                 border-top: 1px solid #e5e7eb;
-            }
-            .modal-actions .btn[style*="grid-column"] {
-                width: 100%;
+                display: flex;
+                gap: 12px;
+                background: #f9fafb;
             }
             .modal-actions .btn {
                 flex: 1;
                 text-align: center;
-                padding: 12px 24px;
+                padding: 10px 20px;
             }
 
             .alert {
@@ -517,12 +496,11 @@
                 border-radius: 12px;
                 border: 1px solid #e5e7eb;
             }
-            /* THAY ĐỔI 3: Cập nhật CSS icon */
             .empty-icon {
                 font-size: 48px;
                 margin-bottom: 16px;
-                color: #10b981; /* Đổi màu thành xanh lá */
-                opacity: 0.8;   /* Có thể giảm opacity nếu muốn */
+                color: #10b981;
+                opacity: 0.8;
             }
             .empty-state h3 {
                 color: #1f2937;
@@ -567,11 +545,7 @@
                 <div class="content-wrapper">
                     <div class="page-header-top">
                         <div class="page-header-left">
-                            <p class="page-breadcrumb">
-                                <a href="${pageContext.request.contextPath}/staff-dashboard.jsp">Dashboard</a>
-                                <span>/</span>
-                                Poles & Connectors
-                            </p>
+                            <p class="page-breadcrumb">Staff / Poles & Connectors</p>
                             <h1 class="page-title-main">Poles & Connectors Management</h1>
                         </div>
                     </div>
@@ -582,7 +556,7 @@
                         <div class="alert">${errorMessage}</div>
                     </c:if>
 
-
+                    <!-- Stats Row - Removed "Currently Charging" -->
                     <div class="stats-row">
                         <div class="stat-card">
                             <div class="stat-icon">
@@ -616,19 +590,6 @@
                         <div class="stat-card">
                             <div class="stat-icon">
                                 <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                <circle cx="12" cy="12" r="3" fill="currentColor"/>
-                                </svg>
-                            </div>
-                            <div class="stat-info">
-                                <h3>Currently Charging</h3>
-                                <p id="chargingNow">0</p>
-                            </div>
-                        </div>
-
-                        <div class="stat-card">
-                            <div class="stat-icon">
-                                <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                             </div>
@@ -639,20 +600,20 @@
                         </div>
                     </div>
 
+                    <!-- Filter Section - Synchronized with staff-booking-management.jsp -->
                     <div class="filter-section">
-                        <div class="filter-title">Filter & Search</div>
                         <form method="GET" action="${pageContext.request.contextPath}/PoleConnectorController">
                             <div class="filter-grid">
-                                <div class="filter-group">
-                                    <label class="filter-label">Pole Name</label>
-                                    <input type="text" name="searchPoleName" class="filter-input" 
+                                <div class="filter-item">
+                                    <label>Pole Name</label>
+                                    <input type="text" name="searchPoleName" 
                                            placeholder="Search pole name..." 
                                            value="${searchPoleName != null ? searchPoleName : ''}">
                                 </div>
 
-                                <div class="filter-group">
-                                    <label class="filter-label">Connector Type</label>
-                                    <select name="filterConnectorType" class="filter-select">
+                                <div class="filter-item">
+                                    <label>Connector Type</label>
+                                    <select name="filterConnectorType">
                                         <option value="">All Types</option>
                                         <option value="Type1" ${filterConnectorType == 'Type1' ? 'selected' : ''}>Type1</option>
                                         <option value="Type2" ${filterConnectorType == 'Type2' ? 'selected' : ''}>Type2</option>
@@ -662,9 +623,9 @@
                                     </select>
                                 </div>
 
-                                <div class="filter-group">
-                                    <label class="filter-label">Connector Status</label>
-                                    <select name="filterConnectorStatus" class="filter-select">
+                                <div class="filter-item">
+                                    <label>Connector Status</label>
+                                    <select name="filterConnectorStatus">
                                         <option value="">All Status</option>
                                         <option value="Available" ${filterConnectorStatus == 'Available' ? 'selected' : ''}>Available</option>
                                         <option value="Charging" ${filterConnectorStatus == 'Charging' ? 'selected' : ''}>Charging</option>
@@ -674,9 +635,9 @@
                                     </select>
                                 </div>
 
-                                <div class="filter-group">
-                                    <label class="filter-label">Pole Status</label>
-                                    <select name="filterPoleStatus" class="filter-select">
+                                <div class="filter-item">
+                                    <label>Pole Status</label>
+                                    <select name="filterPoleStatus">
                                         <option value="">All Status</option>
                                         <option value="Active" ${filterPoleStatus == 'Active' ? 'selected' : ''}>Active</option>
                                         <option value="Inactive" ${filterPoleStatus == 'Inactive' ? 'selected' : ''}>Inactive</option>
@@ -686,8 +647,18 @@
                             </div>
 
                             <div class="filter-actions">
-                                <button type="submit" class="btn btn-primary">Apply Filters</button>
-                                <a href="${pageContext.request.contextPath}/PoleConnectorController" class="btn btn-secondary">Clear</a>
+                                <button type="button" class="btn btn-secondary" onclick="clearFilters()">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                    Clear
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                                    </svg>
+                                    Apply Filters
+                                </button>
                             </div>
                         </form>
                     </div>
@@ -705,7 +676,7 @@
                                 <c:forEach items="${poles}" var="pole">
                                     <div class="pole-card">
                                         <div class="pole-header">
-                                            <div class="pole-name">⚡ ${pole.poleName}</div>
+                                            <div class="pole-name">${pole.poleName}</div>
                                             <div class="pole-status">${pole.status}</div>
                                         </div>
 
@@ -738,65 +709,7 @@
                                                                 ${conn.status}
                                                             </span>
                                                         </div>
-
-                                                        <c:if test="${conn.hasUser()}">
-                                                            <c:set var="isBooking" value="${conn.status == 'Booking'}" />
-                                                            <div class="${isBooking ? 'booking-info' : 'user-info'}">
-                                                                <div class="${isBooking ? 'booking-info-title' : 'user-info-title'}">
-                                                                    <c:choose>
-                                                                        <c:when test="${isBooking}"> Booked by</c:when>
-                                                                        <c:otherwise> Currently Charging</c:otherwise>
-                                                                    </c:choose>
-                                                                </div>
-                                                                <div class="user-detail">
-                                                                    <span class="user-label">Name:</span>
-                                                                    <span class="user-value">${conn.userName}</span>
-                                                                </div>
-                                                                <c:if test="${isBooking && conn.startTime != null}">
-                                                                    <div class="user-detail">
-                                                                        <span class="user-label">Start Time:</span>
-                                                                        <span class="user-value">
-                                                                            <fmt:formatDate value="${conn.startTime}" pattern="HH:mm dd/MM/yyyy"/>
-                                                                        </span>
-                                                                    </div>
-                                                                </c:if>
-                                                                <c:if test="${isBooking && conn.endTime != null}">
-                                                                    <div class="user-detail">
-                                                                        <span class="user-label">End Time:</span>
-                                                                        <span class="user-value">
-                                                                            <fmt:formatDate value="${conn.endTime}" pattern="HH:mm dd/MM/yyyy"/>
-                                                                        </span>
-                                                                    </div>
-                                                                </c:if>
-                                                                <c:if test="${not empty conn.userPhone}">
-                                                                    <div class="user-detail">
-                                                                        <span class="user-label">Phone:</span>
-                                                                        <span class="user-value">${conn.userPhone}</span>
-                                                                    </div>
-                                                                </c:if>
-
-                                                                <c:if test="${conn.status == 'Charging'}">
-                                                                    <c:if test="${not empty conn.vehicle and conn.vehicle != ' '}">
-                                                                        <div class="user-detail">
-                                                                            <span class="user-label">Vehicle:</span>
-                                                                            <span class="user-value">${conn.vehicle}</span>
-                                                                        </div>
-                                                                    </c:if>
-                                                                    <c:if test="${not empty conn.licensePlate}">
-                                                                        <div class="user-detail">
-                                                                            <span class="user-label">License:</span>
-                                                                            <span class="user-value">${conn.licensePlate}</span>
-                                                                        </div>
-                                                                    </c:if>
-                                                                    <div class="user-detail">
-                                                                        <span class="user-label">Energy:</span>
-                                                                        <span class="user-value">
-                                                                            <fmt:formatNumber value="${conn.energy}" pattern="#,##0.00"/> kWh
-                                                                        </span>
-                                                                    </div>
-                                                                </c:if>
-                                                            </div>
-                                                        </c:if>
+                                                        <%-- Removed user info display from outside view --%>
                                                     </div>
                                                 </c:forEach>
                                             </c:otherwise>
@@ -816,9 +729,7 @@
                     <h2 class="modal-title" id="modalTitle">Connector Details</h2>
                     <button class="close-btn" onclick="closeModal()">&times;</button>
                 </div>
-                <div class="modal-body">
-                    <div id="modalContent"></div>
-                </div>
+                <div class="modal-body" id="modalContent"></div>
             </div>
         </div>
 
@@ -856,74 +767,82 @@
             };
             </c:forEach>
 
-            // Calculate statistics
-            let totalConnectors = 0, chargingCount = 0, availableCount = 0;
+            // Calculate statistics - Removed "chargingCount"
+            let totalConnectors = 0, availableCount = 0;
             <c:if test="${not empty poles}">
                 <c:forEach items="${poles}" var="pole">
                     <c:forEach items="${pole.connectors}" var="conn">
             totalConnectors++;
-                        <c:if test="${conn.status == 'Charging'}">chargingCount++;</c:if>
                         <c:if test="${conn.status == 'Available'}">availableCount++;</c:if>
                     </c:forEach>
                 </c:forEach>
             </c:if>
 
                             document.getElementById('totalConnectors').textContent = totalConnectors;
-                            document.getElementById('chargingNow').textContent = chargingCount;
                             document.getElementById('availableCount').textContent = availableCount;
+                            
+                            function clearFilters() {
+                                window.location.href = '${pageContext.request.contextPath}/PoleConnectorController';
+                            }
+
                             function openConnectorModal(poleId, poleName, connectorId) {
                             const pole = polesData[poleId];
                             if (!pole) return;
                             const connector = pole.connectors.find(c => c.connectorId === connectorId);
                             if (!connector) return;
-                            document.getElementById('modalTitle').textContent = '🔌 ' + connector.type + ' - ' + connector.position;
+                            document.getElementById('modalTitle').textContent = connector.type + ' - ' + connector.position;
+                            
                             let html = '<div class="info-section">';
-                            html += '<h3 style="color: #1f2937;">Connector Information</h3>';
-                            html += '<div class="info-row"><span class="info-label">Pole Name:</span><span class="info-value">' + poleName + '</span></div>';
-                            html += '<div class="info-row"><span class="info-label">Connector ID:</span><span class="info-value" style="font-size: 11px; word-break: break-all;">' + connector.connectorId + '</span></div>';
-                            html += '<div class="info-row"><span class="info-label">Type:</span><span class="info-value">' + connector.type + '</span></div>';
-                            html += '<div class="info-row"><span class="info-label">Level:</span><span class="info-value">' + connector.level + '</span></div>';
-                            html += '<div class="info-row"><span class="info-label">Power:</span><span class="info-value">' + connector.power.toFixed(1) + ' kW</span></div>';
-                            html += '<div class="info-row"><span class="info-label">Position:</span><span class="info-value">' + connector.position + '</span></div>';
-                            html += '<div class="info-row"><span class="info-label">Status:</span><span class="info-value">' + connector.status + '</span></div>';
-                            html += '<div class="info-row"><span class="info-label">Price:</span><span class="info-value">' + connector.price.toLocaleString('vi-VN') + ' VND/kWh</span></div>';
-                            html += '</div>';
+                            html += '<h3 style="color: #1f2937;">🔌 Connector Information</h3>';
+                            html += '<div class="info-grid">';
+                            html += '<div class="info-item"><span class="info-label">Pole Name</span><span class="info-value">' + poleName + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Type</span><span class="info-value">' + connector.type + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Level</span><span class="info-value">' + connector.level + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Position</span><span class="info-value">' + connector.position + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Power</span><span class="info-value">' + connector.power.toFixed(1) + ' kW</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Status</span><span class="info-value">' + connector.status + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Price</span><span class="info-value">' + connector.price.toLocaleString('vi-VN') + ' VND/kWh</span></div>';
+                            html += '<div class="info-item full-width"><span class="info-label">Connector ID</span><span class="info-value" style="font-size: 10px;">' + connector.connectorId + '</span></div>';
+                            html += '</div></div>';
+
+                            // Display user information if available
                             if (connector.currentUser) {
                             html += '<div class="info-section">';
                             html += '<h3 style="' + (connector.status === 'Booking' ? 'color: #3b82f6;' : 'color: #f59e0b;') + '">';
-                            html += connector.status === 'Booking' ?
-                                    '📅 Booking Information' : '👤 Charging User Information';
+                            html += connector.status === 'Booking' ? '📅 Booking Info' : '👤 User Info';
                             html += '</h3>';
-                            html += '<div class="info-row"><span class="info-label">Name:</span><span class="info-value">' + connector.currentUser.name + '</span></div>';
+                            html += '<div class="info-grid">';
+                            html += '<div class="info-item"><span class="info-label">Name</span><span class="info-value">' + connector.currentUser.name + '</span></div>';
                             if (connector.currentUser.phone) {
-                            html += '<div class="info-row"><span class="info-label">Phone:</span><span class="info-value">' + connector.currentUser.phone + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Phone</span><span class="info-value">' + connector.currentUser.phone + '</span></div>';
                             }
                             if (connector.status === 'Booking') {
                             if (connector.currentUser.startTime) {
-                            html += '<div class="info-row"><span class="info-label">Start Time:</span><span class="info-value">' +
-                                    new Date(connector.currentUser.startTime).toLocaleString('vi-VN') + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Start Time</span><span class="info-value">' +
+                                    new Date(connector.currentUser.startTime).toLocaleString('vi-VN', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}) + '</span></div>';
                             }
                             if (connector.currentUser.endTime) {
-                            html += '<div class="info-row"><span class="info-label">End Time:</span><span class="info-value">' +
-                                    new Date(connector.currentUser.endTime).toLocaleString('vi-VN') + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">End Time</span><span class="info-value">' +
+                                    new Date(connector.currentUser.endTime).toLocaleString('vi-VN', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}) + '</span></div>';
                             }
                             }
                             if (connector.status === 'Charging') {
                             if (connector.currentUser.vehicle) {
-                            html += '<div class="info-row"><span class="info-label">Vehicle:</span><span class="info-value">' + connector.currentUser.vehicle + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Vehicle</span><span class="info-value">' + connector.currentUser.vehicle + '</span></div>';
                             }
                             if (connector.currentUser.plate) {
-                            html += '<div class="info-row"><span class="info-label">License Plate:</span><span class="info-value">' + connector.currentUser.plate + '</span></div>';
+                            html += '<div class="info-item"><span class="info-label">License</span><span class="info-value">' + connector.currentUser.plate + '</span></div>';
                             }
-                            html += '<div class="info-row"><span class="info-label">Energy Delivered:</span><span class="info-value">' + connector.currentUser.energy.toFixed(2) + ' kWh</span></div>';
+                            html += '<div class="info-item"><span class="info-label">Energy</span><span class="info-value">' + connector.currentUser.energy.toFixed(2) + ' kWh</span></div>';
                             }
-                            html += '</div>';
+                            html += '</div></div>';
                             }
 
+                            // Add Report Incident button
                             html += '<div class="modal-actions">';
-//                html += '<a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/Staff-edit-status.jsp?poleId=' + poleId + '&poleName=' + encodeURIComponent(poleName) + '&connectorId=' + connectorId + '&connectorName=' + encodeURIComponent(connector.type + ' - ' + connector.position) + '" class="btn btn-warning">✏️ Edit Status</a>';
-                            html += '<a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff-report-incidents.jsp?poleId=' + poleId + '&poleName=' + encodeURIComponent(poleName) + '&connectorId=' + connectorId + '&connectorName=' + encodeURIComponent(connector.type + ' - ' + connector.position) + '" class="btn btn-danger" style="grid-column: 1 / -1;">⚠️ Report Incident</a>';
+                            html += '<a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff-report-incidents.jsp?poleId=' + poleId + '&poleName=' + encodeURIComponent(poleName) + '&connectorId=' + connectorId + '&connectorName=' + encodeURIComponent(connector.type + ' - ' + connector.position) + '" class="btn btn-danger">⚠️ Report Incident</a>';
                             html += '</div>';
+
                             document.getElementById('modalContent').innerHTML = html;
                             document.getElementById('connectorModal').classList.add('show');
                             }

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 <h2>Staff List</h2>
+
 <div class="page-header-container">
     <%-- NÚT THÊM MỚI --%>
     <a href="${pageContext.request.contextPath}/MainController?action=showAddStaff" class="btn-add">
@@ -17,7 +18,7 @@
         Add staff
     </a>
 </div>
-    
+
 <div class="stat-container">
     <%-- Card 1: Total Staff (Mô phỏng Tăng) --%>
     <div class="stat-card">
@@ -27,7 +28,7 @@
                 <p>${totalStaff}</p>
                 <span class="stat-from">from 2024</span>
             </div>
-            
+
             <span class="stat-change increase">
                 <i class="fas fa-arrow-up"></i>
                 7.1%
@@ -43,7 +44,7 @@
                 <p>${activeStaff}</p>
                 <span class="stat-from">from 2024</span>
             </div>
-            
+
             <span class="stat-change no-change">
                 0.0%
             </span>
@@ -55,8 +56,7 @@
         <h4>Total Cash Handled Today</h4>
         <div class="stat-content">
             <div class="stat-main">
-                <%-- Thay thế thẻ formatNumber bằng text cứng --%>
-                <p>${String.format("%,.0f", totalCashHandledToday)} VND</p>
+                <p><fmt:formatNumber value="${totalCashHandledToday}" pattern="#,###"/> VND</p>
             </div>
         </div>
     </div>
@@ -69,7 +69,7 @@
                 <p>${todayStaffAdded}</p>
                 <span class="stat-from">from 2024</span>
             </div>
-            
+
             <span class="stat-change decrease">
                 <i class="fas fa-arrow-down"></i>
                 66.7%
@@ -93,7 +93,7 @@
     <%-- Form mới trỏ đến StaffController (thông qua MainController) --%>
     <form method="get" action="${pageContext.request.contextPath}/MainController" class="new-filter-form">
         <input type="hidden" name="action" value="manageStaff">
-        
+
         <%-- Các trường ẩn này sẽ được JS cập nhật và gửi đi --%>
         <input type="hidden" name="searchStaffName" id="hiddenSearchStaffName" value="${currentSearchStaffName}">
         <input type="hidden" name="searchStationName" id="hiddenSearchStationName" value="${currentSearchStationName}">
@@ -109,23 +109,23 @@
                    Station Name
                 </option>
             </select>
-            
+
             <%-- A2. Ô input search chính --%>
             <div class="search-input-wrapper">
                 <i class="search-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+                    <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
                     </svg>
                 </i>
                 <c:set var="staffPlaceholder" value="Search by staff name..." />
                 <c:set var="stationPlaceholder" value="Search by station name..." />
                 <c:set var="currentPlaceholder" value="${staffPlaceholder}" />
                 <c:if test="${currentSearchType == 'station'}"><c:set var="currentPlaceholder" value="${stationPlaceholder}" /></c:if>
-                
-                <input 
-                    type="text" 
-                    id="searchQueryInput" 
-                    value="${currentSearchQuery}"
+
+                    <input 
+                        type="text" 
+                        id="searchQueryInput" 
+                        value="${currentSearchQuery}"
                     placeholder="${currentPlaceholder}"
                     class="search-input-main">
             </div>
@@ -141,7 +141,7 @@
                  <option value="Resigned" ${currentStatusFilter == 'Resigned' ? 'selected' : ''}>Resigned</option>
                  <option value="Suspended" ${currentStatusFilter == 'Suspended' ? 'selected' : ''}>Suspended</option>
             </select>
-            
+
             <%-- B2. Filter theo Cash Handled (như yêu cầu) --%>
             <select name="cashFilter" id="cashFilter" class="filter-select-dropdown">
                  <option value="" ${empty currentCashFilter ? 'selected' : ''}>Cash Handled</option>
@@ -152,11 +152,11 @@
             <%-- B3. Nút Filter (giống hình) --%>
             <button type="submit" class="btn btn-filter">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
+                <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
                 </svg>
                 Filter
             </button>
-            
+
             <%-- B4. Nút Xóa Lọc --%>
             <a href="${pageContext.request.contextPath}/MainController?action=manageStaff" class="btn-clear-filter">Clear</a>
         </div>
@@ -198,18 +198,20 @@
                 </td>
                 <td>${s.fullName}</td>
                 <%-- Format tiền tệ cho Cash Handled --%>
-                <td><fmt:formatNumber value="${s.cashHandledToday}" type="currency" currencyCode="VND" maxFractionDigits="0"/></td>
+                <td>    
+                    <fmt:formatNumber value="${s.cashHandledToday}"  pattern="#,###" /> VND
+                </td>
                 <td>
                     <c:set var="currentStatus" value="${not empty s.status ? s.status : 'UNKNOWN'}"/>
                     <span class="status-badge ${currentStatus == 'Active' ? 'status-active' : 
-                                               currentStatus == 'OnLeave' ? 'status-onleave' : 
-                                               currentStatus == 'Resigned' ? 'status-resigned' : 
-                                               currentStatus == 'Suspended' ? 'status-suspended' : 
-                                               'status-inactive'}"> 
-                        <c:choose>
-                            <c:when test="${currentStatus == 'UNKNOWN'}">(Chưa rõ)</c:when>
-                            <c:otherwise>${currentStatus}</c:otherwise>
-                        </c:choose>
+                                                currentStatus == 'OnLeave' ? 'status-onleave' : 
+                                                currentStatus == 'Resigned' ? 'status-resigned' : 
+                                                currentStatus == 'Suspended' ? 'status-suspended' : 
+                                                'status-inactive'}"> 
+                          <c:choose>
+                              <c:when test="${currentStatus == 'UNKNOWN'}">(Chưa rõ)</c:when>
+                              <c:otherwise>${currentStatus}</c:otherwise>
+                          </c:choose>
                     </span>
                 </td>
                 <td class="action-cell">
@@ -298,17 +300,18 @@
                    min="1"
                    max="${totalPages}"
                    value="${currentPage}"
-                   onkeypress="if (event.key === 'Enter') jumpToPage()">
+                   onkeypress="if (event.key === 'Enter')
+                               jumpToPage()">
             <button onclick="jumpToPage()" class="jump-btn">Go</button>
         </div>
     </div>
 </c:if>
-       
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        
+
         // --- MỚI: JAVASCRIPT CHO THANH SEARCH STAFF/STATION ---
-        
+
         // Lấy các element
         const searchTypeSelect = document.getElementById('searchTypeSelect');
         const searchQueryInput = document.getElementById('searchQueryInput');
@@ -326,7 +329,7 @@
         function updateHiddenFields() {
             const query = searchQueryInput.value;
             const type = searchTypeSelect.value;
-            
+
             // Xóa hết giá trị cũ
             hiddenSearchStaffName.value = '';
             hiddenSearchStationName.value = '';
@@ -346,20 +349,20 @@
         }
 
         // --- Gắn sự kiện ---
-        if(searchQueryInput) {
+        if (searchQueryInput) {
             // 1. Khi gõ vào ô search
             searchQueryInput.addEventListener('input', updateHiddenFields);
         }
 
-        if(searchTypeSelect) {
+        if (searchTypeSelect) {
             // 2. Khi thay đổi loại search (Staff/Station)
-            searchTypeSelect.addEventListener('change', function() {
-                updatePlaceholder(); 
+            searchTypeSelect.addEventListener('change', function () {
+                updatePlaceholder();
                 updateHiddenFields(); // Cập nhật lại trường ẩn theo type mới
             });
         }
-        
-        if(form) {
+
+        if (form) {
             // 3. Khi submit form, đảm bảo dữ liệu là mới nhất
             form.addEventListener('submit', updateHiddenFields);
         }
@@ -382,10 +385,14 @@
             // Xây dựng URL động với các filter
             let url = 'MainController?action=manageStaff';
 
-            if (searchStaffName) url += '&searchStaffName=' + encodeURIComponent(searchStaffName);
-            if (searchStationName) url += '&searchStationName=' + encodeURIComponent(searchStationName);
-            if (statusFilter) url += '&statusFilter=' + encodeURIComponent(statusFilter);
-            if (cashFilter) url += '&cashFilter=' + encodeURIComponent(cashFilter);
+            if (searchStaffName)
+                url += '&searchStaffName=' + encodeURIComponent(searchStaffName);
+            if (searchStationName)
+                url += '&searchStationName=' + encodeURIComponent(searchStationName);
+            if (statusFilter)
+                url += '&statusFilter=' + encodeURIComponent(statusFilter);
+            if (cashFilter)
+                url += '&cashFilter=' + encodeURIComponent(cashFilter);
 
             url += '&page=' + page; // Thêm trang muốn nhảy đến
 

@@ -199,7 +199,7 @@
             /* Stats Grid */
             .stats-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
                 gap: 24px;
                 margin-bottom: 16px;
             }
@@ -1896,11 +1896,17 @@
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label>Supported Connectors:</label>
-                                                    <input type="hidden" name="supportedConnectors" id="edit_supportedConnectors_${vehicle.vehicleId}" value="${vehicle.supportedConnectors}" />
-                                                    <select id="edit_connectors_select_${vehicle.vehicleId}" class="connectors-select-edit" multiple="multiple" style="width:100%; background-color: #f9fafb;" disabled aria-label="Supported connectors (read-only)" data-vehicle-id="${vehicle.vehicleId}"></select>
-                                                    <small style="color:#6b7280; display:block; margin-top:6px;">These fields are read-only. Only License Plate can be edited.</small>
-                                                </div>
+    <label>Supported Connectors:</label>
+    <input type="text" 
+           name="supportedConnectors" 
+           id="edit_supportedConnectors_text_${vehicle.vehicleId}" 
+           value="${fn:startsWith(vehicle.supportedConnectors, '[') and fn:endsWith(vehicle.supportedConnectors, ']') 
+                  ? fn:substring(vehicle.supportedConnectors, 1, fn:length(vehicle.supportedConnectors) - 1) 
+                  : vehicle.supportedConnectors}" 
+           readonly 
+           style="background-color: #f9fafb; cursor: not-allowed;">
+    <small style="color:#6b7280; display:block; margin-top:6px;">These fields are read-only. Only License Plate can be edited.</small>
+</div>
                                                 <div class="form-actions">
                                                     <button type="submit" class="btn-primary">Update License Plate</button>
                                                     <button type="button" class="btn-secondary" onclick="hideEditForm('${vehicle.vehicleId}')">Cancel</button>
@@ -2019,83 +2025,8 @@
             </div>
         </div>
 
-        <!-- Add Vehicle Modal -->
-        <div id="addVehicleModal" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('addVehicleModal')">&times;</span>
-                <h3>Add New Vehicle</h3>
-                <form id="addVehicleForm" action="${pageContext.request.contextPath}/MainController" method="post">
-                    <input type="hidden" name="action" value="addVehicle">
-                    <input type="hidden" name="userId" value="${sessionScope.user.userId}">
-
-                    <!-- License Plate -->
-                    <div>
-                        <label>License Plate:</label>
-                        <input type="text" name="licensePlate" required
-                               pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
-                               title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
-                    </div>
-
-                    <!-- Brand Dropdown -->
-                    <div>
-                        <label for="brandSelect">Brand:</label>
-                        <select name="brandName" id="brandSelect" required>
-                            <option value="">-- Select Brand --</option>
-                            <c:forEach var="brand" items="${brandList}">
-                                <option value="${brand}">${brand}</option>
-                            </c:forEach>
-                        </select>
-                    </div>
-
-                    <!-- Model Dropdown -->
-                    <div>
-                        <label for="modelSelect">Model:</label>
-                        <select name="modelName" id="modelSelect" required>
-                            <option value="">-- Select Model --</option>
-                            <c:forEach var="models" items="${brandModelMap}">
-                                <c:forEach var="model" items="${models.value}">
-                                    <option value="${model}">${model}</option>
-                                </c:forEach>
-                            </c:forEach>
-                        </select>
-                    </div>
-
-                    <!-- Battery Capacity -->
-                    <div>
-                        <label for="batteryCapacity">Battery Capacity (kWh):</label>
-                        <input type="number" step="0.01" name="batteryCapacity" id="batteryCapacity" readonly>
-                    </div>
-
-                    <!-- Max AC Power -->
-                    <div>
-                        <label for="maxACPower">Max AC Power (kW):</label>
-                        <input type="number" step="0.01" name="maxACPower" id="maxACPower" readonly>
-                    </div>
-
-                    <!-- Max DC Power -->
-                    <div>
-                        <label for="maxDCPower">Max DC Power (kW):</label>
-                        <input type="number" step="0.01" name="maxDCPower" id="maxDCPower" readonly>
-                    </div>
-
-                    <!-- Supported Connectors -->
-                    <div>
-                        <label for="supportedConnectors">Supported Connectors:</label>
-                        <input type="text" name="supportedConnectors" id="supportedConnectors" readonly>
-                    </div>
-
-                    <!-- Vehicle Status (Full width) -->
-                    <div class="full-width">
-                        <label for="isDefaultCheckbox">Set as Default Vehicle:</label>
-                        <input type="checkbox" id="isDefaultCheckbox" name="isDefault" value="1">
-                    </div>
-                    <small style="color:#6b7280; display:block; margin-top:6px;">
-                        Only one vehicle can be default. Checking this will set this vehicle as default.
-                    </small>
-                    <button type="submit" class="modal-submit-btn full-width-button">Add Vehicle</button>
-                </form>
-            </div>
-        </div>
+        <!-- Include Add Vehicle Modal -->
+        <%@ include file="addVehicleModal.jsp" %>
 
         <!-- Upload Avatar Modal -->
         <div id="uploadAvatarModal" class="modal">
@@ -2286,49 +2217,6 @@
             function showEditForm(vehicleId) {
                 const editForm = document.getElementById('editForm_' + vehicleId);
                 editForm.style.display = 'block';
-
-                // Refresh Select2 when form is shown
-                const $editSelect = $('#edit_connectors_select_' + vehicleId);
-                if ($editSelect.length && $editSelect.hasClass('select2-hidden-accessible')) {
-                    $editSelect.select2('destroy');
-
-                    // Re-initialize with current values
-                    const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type1'];
-                    const hiddenInput = document.getElementById('edit_supportedConnectors_' + vehicleId);
-
-                    // Clear and re-add options
-                    $editSelect.empty();
-                    commonConnectors.forEach(function (c) {
-                        $editSelect.append(new Option(c, c, false, false));
-                    });
-
-                    // Get current values
-                    let currentValues = [];
-                    if (hiddenInput && hiddenInput.value) {
-                        let rawValue = hiddenInput.value.trim();
-                        if (rawValue.startsWith('[') && rawValue.endsWith(']')) {
-                            rawValue = rawValue.substring(1, rawValue.length - 1);
-                        }
-                        currentValues = rawValue.split(',').map(v => v.trim()).filter(v => v);
-
-                        // Add current values as options
-                        currentValues.forEach(function (val) {
-                            if (!$editSelect.find('option[value="' + val + '"]').length) {
-                                $editSelect.append(new Option(val, val, false, false));
-                            }
-                        });
-                    }
-
-                    // Re-initialize Select2
-                    $editSelect.select2({
-                        tags: true,
-                        tokenSeparators: [',', ';'],
-                        placeholder: 'Type or choose connectors'
-                    });
-
-                    // Set values
-                    $editSelect.val(currentValues).trigger('change');
-                }
             }
 
             function hideEditForm(vehicleId) {
@@ -2871,84 +2759,97 @@
         <script>
             // Real-time subscription info update
             function updateSubscriptionTooltip() {
-                fetch('${pageContext.request.contextPath}/getSubscriptionInfo')
-                        .then(res => {
-                            if (!res.ok)
-                                throw new Error('Network response was not ok');
-                            return res.json();
-                        })
-                        .then(data => {
-                            console.log('Subscription data received:', data);
+    fetch('${pageContext.request.contextPath}/getSubscriptionInfo')
+        .then(res => {
+            if (!res.ok)
+                throw new Error('Network response was not ok');
+            return res.json();
+        })
+        .then(data => {
+            console.log('Subscription data received:', data);
 
-                            if (data.hasSubscription) {
-                                // Update Used / Total kWh
-                                const usedKwhElement = document.getElementById('tooltip-used-kwh');
-                                if (usedKwhElement) {
-                                    usedKwhElement.textContent = data.usedFreeKWH.toFixed(2) + ' / ' + data.monthlyFreeKWH.toFixed(0) + ' kWh';
+            if (data.hasSubscription) {
+                const usedKWh = parseFloat(data.usedFreeKWH || 0);
+                const monthlyKWh = parseFloat(data.monthlyFreeKWH || 0);
+                const usagePercentage = parseFloat(data.usagePercentage || 0);
 
-                                    // Update color based on remaining
-                                    if (data.freeKWhRemaining <= 0) {
-                                        usedKwhElement.classList.add('warning');
-                                        usedKwhElement.classList.remove('highlight');
-                                    } else {
-                                        usedKwhElement.classList.add('highlight');
-                                        usedKwhElement.classList.remove('warning');
-                                    }
-                                }
+                // ✅ CHECK: Nếu đã đạt 100%, dừng interval
+                if (usagePercentage >= 100.0) {
+                    console.log('[Subscription] Reached 100% usage, stopping updates');
+                    
+                    // Dừng interval
+                    if (window.subscriptionUpdateInterval) {
+                        clearInterval(window.subscriptionUpdateInterval);
+                        window.subscriptionUpdateInterval = null;
+                    }
 
-                                // Update Remaining kWh
-                                const remainingKwhElement = document.getElementById('tooltip-remaining-kwh');
-                                if (remainingKwhElement) {
-                                    remainingKwhElement.textContent = data.freeKWhRemaining.toFixed(2) + ' kWh';
+                    // Cập nhật UI lần cuối với giá trị 100%
+                    const usedElement = document.getElementById('tooltip-used-kwh');
+                    const remainingElement = document.getElementById('tooltip-remaining-kwh');
+                    const progressFill = document.getElementById('tooltip-progress-fill');
 
-                                    // Update color based on remaining
-                                    if (data.freeKWhRemaining <= 0) {
-                                        remainingKwhElement.classList.add('warning');
-                                        remainingKwhElement.classList.remove('highlight');
-                                    } else {
-                                        remainingKwhElement.classList.add('highlight');
-                                        remainingKwhElement.classList.remove('warning');
-                                    }
-                                }
+                    if (usedElement) usedElement.textContent = monthlyKWh.toFixed(1) + ' kWh';
+                    if (remainingElement) {
+                        remainingElement.textContent = '0 kWh';
+                        remainingElement.classList.add('warning');
+                    }
+                    if (progressFill) {
+                        progressFill.style.width = '100%';
+                        progressFill.classList.add('danger');
+                    }
 
-                                // Update Usage Percentage
-                                const percentageElement = document.getElementById('tooltip-percentage');
-                                if (percentageElement) {
-                                    percentageElement.textContent = data.usagePercentage.toFixed(1) + '% used';
-                                }
-
-                                // Update Progress Bar
-                                const progressFillElement = document.getElementById('tooltip-progress-fill');
-                                if (progressFillElement) {
-                                    progressFillElement.style.width = data.usagePercentage + '%';
-
-                                    // Update progress bar color
-                                    progressFillElement.classList.remove('warning', 'danger');
-                                    if (data.usagePercentage >= 90) {
-                                        progressFillElement.classList.add('danger');
-                                    } else if (data.usagePercentage >= 70) {
-                                        progressFillElement.classList.add('warning');
-                                    }
-                                }
-                            }
-                        })
-                        .catch(err => {
-                            console.error('Error fetching subscription info:', err);
-                        });
-            }
-
-            // Initialize real-time updates when page loads
-            document.addEventListener('DOMContentLoaded', function () {
-                // Check if subscription exists before starting updates
-                const subscriptionTooltip = document.querySelector('.subscription-tooltip-wrapper');
-                if (subscriptionTooltip) {
-                    // Update immediately on load
-                    updateSubscriptionTooltip();
-
-                    // Update every 5 seconds
-                    setInterval(updateSubscriptionTooltip, 1000);
+                    return; // ✅ Thoát khỏi function
                 }
-            });
+
+                // Cập nhật UI bình thường nếu chưa đạt 100%
+                const usedElement = document.getElementById('tooltip-used-kwh');
+                const remainingElement = document.getElementById('tooltip-remaining-kwh');
+                const progressFill = document.getElementById('tooltip-progress-fill');
+
+                if (usedElement) {
+                    usedElement.textContent = usedKWh.toFixed(1) + ' kWh';
+                }
+
+                if (remainingElement) {
+                    const remaining = parseFloat(data.freeKWhRemaining || 0);
+                    remainingElement.textContent = remaining.toFixed(1) + ' kWh';
+                    
+                    remainingElement.classList.remove('highlight', 'warning');
+                    if (remaining > monthlyKWh * 0.5) {
+                        remainingElement.classList.add('highlight');
+                    } else if (remaining > 0) {
+                        remainingElement.classList.add('warning');
+                    }
+                }
+
+                if (progressFill) {
+                    progressFill.style.width = usagePercentage + '%';
+                    
+                    progressFill.classList.remove('warning', 'danger');
+                    if (usagePercentage >= 80) {
+                        progressFill.classList.add('danger');
+                    } else if (usagePercentage >= 50) {
+                        progressFill.classList.add('warning');
+                    }
+                }
+            }
+        })
+        .catch(err => {
+            console.error('Error fetching subscription info:', err);
+        });
+}
+
+// Initialize real-time updates when page loads
+document.addEventListener('DOMContentLoaded', function () {
+    const subscriptionTooltip = document.querySelector('.subscription-tooltip-wrapper');
+    if (subscriptionTooltip) {
+        // Update immediately on load
+        updateSubscriptionTooltip();
+
+        // ✅ Lưu interval ID vào window để có thể clear sau này
+        window.subscriptionUpdateInterval = setInterval(updateSubscriptionTooltip, 1000);
+    }
+});
         </script>
     </body>
 </html>

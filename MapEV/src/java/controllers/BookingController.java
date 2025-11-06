@@ -15,12 +15,16 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utils.DBUtils;
 
 @WebServlet("/BookingController")
 public class BookingController extends HttpServlet {
@@ -72,8 +76,6 @@ public class BookingController extends HttpServlet {
                 case "getTodayBookingStats": // ✅ NEW ACTION
                     handleGetTodayBookingStats(request, response, userId);
                     break;
-                case "getStationBookingsForStaff": // ✅ UPDATED ACTION (with filters)
-                    handleGetStationBookingsForStaff(request, response, userId);
                 // ✅ NEW: Get wallet balance
                 case "getWalletBalance":
                     handleGetWalletBalance(request, response, userId);
@@ -117,12 +119,21 @@ public class BookingController extends HttpServlet {
                 case "checkUserBooking":
                     handleCheckUserBooking(request, response, userId);
                     break;
+                case "getBookingStatsWithFilters":
+                    handleGetBookingStatsWithFilters(request, response, userId);
+                    break;
+                case "getTodayBookingStats": // ✅ NEW ACTION
+                    handleGetTodayBookingStats(request, response, userId);
+                    break;
                 case "getExpiredBookings":
                     handleGetExpiredBookings(request, response, userId);
                     break;
                 case "getRemainingBookings": // ✅ NEW
                     handleGetRemainingBookings(request, response, userId);
                     break;
+                case "getAllBookingStats":
+                    handleGetAllBookingStats(request, response, userId);
+                    ;
                 default:
                     writeErrorResponse(response, "Invalid action");
             }
@@ -536,6 +547,172 @@ public class BookingController extends HttpServlet {
             errorResponse.put("success", false);
             errorResponse.put("message", "Error loading bookings: " + e.getMessage());
             response.getWriter().write(gson.toJson(errorResponse));
+        }
+    }
+
+    /**
+     * ✅ NEW: Get booking statistics based on current filters
+     */
+    private void handleGetBookingStatsWithFilters(HttpServletRequest request, HttpServletResponse response, String userId)
+            throws Exception {
+
+        System.out.println("[DEBUG] ===== GET BOOKING STATS WITH FILTERS =====");
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        PrintWriter out = response.getWriter();
+
+        try {
+            // Get staff info
+            String staffId = staffDAO.getStaffIdByUserId(userId);
+
+            if (staffId == null) {
+                Map<String, Object> errorResponse = new HashMap<>();
+                errorResponse.put("success", false);
+                errorResponse.put("message", "Staff record not found");
+                out.print(gson.toJson(errorResponse));
+                return;
+            }
+
+            StaffDTO staff = staffDAO.getByStaffId(staffId);
+
+            if (staff == null || staff.getStationId() == null) {
+                Map<String, Object> errorResponse = new HashMap<>();
+                errorResponse.put("success", false);
+                errorResponse.put("message", "Staff not assigned to station");
+                out.print(gson.toJson(errorResponse));
+                return;
+            }
+
+            String stationId = staff.getStationId();
+
+            // ✅ Get filter parameters (same as getStationBookingsForStaff)
+            String statusFilter = request.getParameter("statusFilter");
+            String fromDate = request.getParameter("fromDate");
+            String toDate = request.getParameter("toDate");
+            String searchCustomer = request.getParameter("searchCustomer");
+            String searchPhone = request.getParameter("searchPhone");
+
+            System.out.println("[DEBUG] Status Filter: " + statusFilter);
+            System.out.println("[DEBUG] Date Range: " + fromDate + " to " + toDate);
+            System.out.println("[DEBUG] Search Customer: " + searchCustomer);
+            System.out.println("[DEBUG] Search Phone: " + searchPhone);
+
+            // Build date filter
+            String dateFilter = null;
+            if (fromDate != null && !fromDate.isEmpty() && toDate != null && !toDate.isEmpty()) {
+                dateFilter = fromDate + "," + toDate;
+            }
+
+            // Get filtered bookings
+            List<BookingDTO> bookings = bookingDAO.getBookingsForStationWithFilters(
+                    stationId, statusFilter, dateFilter, searchCustomer, searchPhone
+            );
+
+            System.out.println("[DEBUG] Found " + bookings.size() + " bookings matching filters");
+
+            // ✅ Calculate stats
+            Map<String, Object> responseMap = new HashMap<>();
+            Map<String, Object> stats = new HashMap<>();
+
+            int totalBookings = bookings.size();
+            int totalActive = 0;
+            int totalConfirmed = 0;
+            int totalCancelledExpired = 0;
+
+            for (BookingDTO booking : bookings) {
+                String status = booking.getStatus();
+                System.out.println("[DEBUG] Booking " + booking.getBookingId() + " status: " + status);
+
+                if ("Active".equals(status) || "Booking".equals(status)) {
+                    totalActive++;
+                } else if ("Confirmed".equals(status)) {
+                    totalConfirmed++;
+                } else if ("Cancelled".equals(status) || "Expired".equals(status)) {
+                    totalCancelledExpired++;
+                }
+            }
+
+            // ✅ FIXED: Use correct field names matching JSP
+            stats.put("totalBookings", totalBookings);
+            stats.put("totalActive", totalActive);  // ✅ Changed from activeBookings
+            stats.put("totalConfirmed", totalConfirmed);  // ✅ Changed from confirmedBookings
+            stats.put("totalCancelledExpired", totalCancelledExpired);  // ✅ Changed from cancelledExpiredBookings
+
+            responseMap.put("success", true);
+            responseMap.put("stats", stats);
+
+            System.out.println("[DEBUG] Stats calculated:");
+            System.out.println("[DEBUG]   Total Bookings: " + totalBookings);
+            System.out.println("[DEBUG]   Total Active: " + totalActive);
+            System.out.println("[DEBUG]   Total Confirmed: " + totalConfirmed);
+            System.out.println("[DEBUG]   Total Cancelled/Expired: " + totalCancelledExpired);
+
+            out.print(gson.toJson(responseMap));
+
+            System.out.println("[DEBUG] Stats with filters sent successfully");
+
+        } catch (Exception e) {
+            System.out.println("[ERROR] Exception in handleGetBookingStatsWithFilters: " + e.getMessage());
+            e.printStackTrace();
+
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("success", false);
+            errorResponse.put("message", "Error loading stats: " + e.getMessage());
+            out.print(gson.toJson(errorResponse));
+        }
+    }
+    // ✅ Get ALL TIME booking stats (not just today)
+
+    private void handleGetAllBookingStats(HttpServletRequest request, HttpServletResponse response, String userId)
+            throws IOException {
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        try {
+            // Get staff's station
+            String staffId = staffDAO.getStaffIdByUserId(userId);
+
+            if (staffId == null) {
+                response.getWriter().write("{\"success\": false, \"message\": \"Staff not found\"}");
+                return;
+            }
+
+            StaffDTO staff = staffDAO.getByStaffId(staffId);
+            if (staff == null || staff.getStationId() == null) {
+                response.getWriter().write("{\"success\": false, \"message\": \"Station not found\"}");
+                return;
+            }
+
+            // Count ALL TIME bookings (remove date filter)
+            String sql = "SELECT COUNT(*) as totalBookings "
+                    + "FROM Bookings b "
+                    + "INNER JOIN Connectors c ON b.ConnectorId = c.ConnectorId "
+                    + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
+                    + "WHERE p.StationId = ?";
+
+            try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                ps.setString(1, staff.getStationId());
+                ResultSet rs = ps.executeQuery();
+
+                if (rs.next()) {
+                    int totalBookings = rs.getInt("totalBookings");
+
+                    String json = "{"
+                            + "\"success\": true, "
+                            + "\"stats\": {"
+                            + "\"totalBookings\": " + totalBookings
+                            + "}}";
+
+                    response.getWriter().write(json);
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            response.getWriter().write("{\"success\": false, \"message\": \"" + e.getMessage() + "\"}");
         }
     }
 }

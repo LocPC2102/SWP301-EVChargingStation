@@ -23,11 +23,7 @@
         flex-direction: column;
         justify-content: space-between;
     }
-    body.dark-mode .station-card {
-        background-color: rgba(31, 41, 55, 0.3);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(8px);
-    }
+    
     .station-card:hover {
         transform: translateY(-5px);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
@@ -89,16 +85,12 @@
         margin-bottom: 2px;
         text-transform: uppercase;
     }
-    body.dark-mode .station-info-item span {
-        color: #8b949e;
-    }
+
     .station-info-item strong {
         font-size: 1rem;
         font-weight: 600;
     }
-    body.dark-mode .station-info-item strong {
-        color: #e0e0e0;
-    }
+
     .station-info-item strong.status-badge {
         font-size: 0.85rem;
         padding: 3px 10px;
@@ -112,14 +104,6 @@
     .status-inactive, .status-maintenance {
         background-color: #e5e7eb;
         color: #4b5563;
-    }
-    body.dark-mode .status-active {
-        background-color: rgba(16, 185, 129, 0.2);
-        color: #34d399;
-    }
-    body.dark-mode .status-inactive, body.dark-mode .status-maintenance {
-        background-color: rgba(107, 114, 128, 0.2);
-        color: #9ca3af;
     }
 
     .filter-bar {
@@ -180,11 +164,6 @@
         animation: slideDown 0.3s ease-out;
     }
 
-    body.dark-mode .modal-content {
-        background: #1f2937;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
     .modal-header {
         background: linear-gradient(135deg, #10b981, #059669);
         color: white;
@@ -216,10 +195,6 @@
         padding: 32px;
     }
 
-    body.dark-mode .modal-body {
-        color: #e0e0e0;
-    }
-
     .form-group {
         margin-bottom: 20px;
     }
@@ -236,10 +211,6 @@
         color: #374151;
         margin-bottom: 8px;
         font-size: 14px;
-    }
-
-    body.dark-mode .form-group label {
-        color: #e0e0e0;
     }
 
     .form-group label .required {
@@ -259,13 +230,6 @@
         font-family: 'Poppins', sans-serif;
     }
 
-    body.dark-mode .form-group input,
-    body.dark-mode .form-group textarea,
-    body.dark-mode .form-group select {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #e0e0e0;
-    }
 
     .form-group input:focus,
     .form-group textarea:focus,
@@ -287,10 +251,6 @@
         font-size: 13px;
     }
 
-    body.dark-mode .form-group small {
-        color: #9ca3af;
-    }
-
     .modal-footer {
         padding: 16px 32px;
         background: #f9fafb;
@@ -299,11 +259,6 @@
         justify-content: flex-end;
         border-top: 1px solid #e5e7eb;
         border-radius: 0 0 16px 16px;
-    }
-
-    body.dark-mode .modal-footer {
-        background: #111827;
-        border-top-color: rgba(255, 255, 255, 0.1);
     }
 
     .btn-modal {
@@ -319,11 +274,6 @@
     .btn-cancel {
         background: #e5e7eb;
         color: #374151;
-    }
-
-    body.dark-mode .btn-cancel {
-        background: #374151;
-        color: #e0e0e0;
     }
 
     .btn-cancel:hover {
@@ -352,10 +302,6 @@
         border-bottom: 1px solid #f3f4f6;
     }
 
-    body.dark-mode .info-row {
-        border-bottom-color: rgba(255, 255, 255, 0.05);
-    }
-
     .info-row:last-child {
         border-bottom: none;
     }
@@ -365,18 +311,10 @@
         color: #6b7280;
     }
 
-    body.dark-mode .info-label {
-        color: #9ca3af;
-    }
-
     .info-value {
         font-weight: 600;
         color: #1f2937;
         text-align: right;
-    }
-
-    body.dark-mode .info-value {
-        color: #e0e0e0;
     }
 
     /* Pole Card in Modal */
@@ -388,11 +326,6 @@
         border: 1px solid #e5e7eb;
     }
 
-    body.dark-mode .pole-card-modal {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-    }
-
     .pole-header-modal {
         background: #1f2937;
         color: white;
@@ -400,10 +333,6 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-    }
-
-    body.dark-mode .pole-header-modal {
-        background: #111827;
     }
 
     .pole-name-modal {
@@ -425,11 +354,6 @@
         background: white;
     }
 
-    body.dark-mode .connector-item-modal {
-        background: #1f2937;
-        border-bottom-color: rgba(255, 255, 255, 0.05);
-    }
-
     .connector-item-modal:last-child {
         border-bottom: none;
     }
@@ -447,28 +371,16 @@
         font-size: 15px;
     }
 
-    body.dark-mode .connector-info-modal {
-        color: #e0e0e0;
-    }
-
     .connector-specs-modal {
         font-size: 13px;
         color: #6b7280;
         margin-top: 4px;
     }
 
-    body.dark-mode .connector-specs-modal {
-        color: #9ca3af;
-    }
-
     .empty-state-modal {
         text-align: center;
         padding: 40px;
         color: #6b7280;
-    }
-
-    body.dark-mode .empty-state-modal {
-        color: #9ca3af;
     }
 
     .status-select,
@@ -481,13 +393,6 @@
         cursor: pointer;
         transition: all 0.3s;
         background: white;
-    }
-
-    body.dark-mode .status-select,
-    body.dark-mode .status-select-inline {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #e0e0e0;
     }
 
     .status-select-inline {
@@ -619,23 +524,6 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
-    /* Dark mode */
-    body.dark-mode .connector-box {
-        background: #374151 !important;
-        border-color: rgba(255, 255, 255, 0.1) !important;
-    }
-
-    body.dark-mode .connector-box span,
-    body.dark-mode .connector-box div {
-        color: #e0e0e0 !important;
-    }
-
-    body.dark-mode .connector-box .status-select-inline {
-        background: #1f2937;
-        color: #e0e0e0;
-        border-color: rgba(255, 255, 255, 0.1);
-    }
-
     @keyframes slideDown {
         from {
             opacity: 0;
@@ -656,17 +544,10 @@
     }
 
     .station-stat-card {
-        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-        border: 2px solid #10b981;
         border-radius: 12px;
         padding: 20px;
         text-align: center;
         transition: all 0.3s;
-    }
-
-    body.dark-mode .station-stat-card {
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.15) 100%);
-        border-color: rgba(16, 185, 129, 0.3);
     }
 
     .station-stat-card:hover {
@@ -680,19 +561,11 @@
         color: #10b981;
     }
 
-    body.dark-mode .station-stat-icon {
-        color: #34d399;
-    }
-
     .station-stat-value {
         font-size: 28px;
         font-weight: 700;
         color: #065f46;
         margin-bottom: 4px;
-    }
-
-    body.dark-mode .station-stat-value {
-        color: #34d399;
     }
 
     .station-stat-label {
@@ -703,71 +576,54 @@
         letter-spacing: 0.5px;
     }
 
-    body.dark-mode .station-stat-label {
-        color: #6ee7b7;
-    }
-
     /* Different colors for different stats */
     .station-stat-card.revenue {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        border-color: #f59e0b;
-    }
-
-    body.dark-mode .station-stat-card.revenue {
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.15) 100%);
-        border-color: rgba(245, 158, 11, 0.3);
+        background: linear-gradient(135deg, #fda085 0%, #f6d365 100%);
     }
 
     .station-stat-card.revenue .station-stat-icon {
-        color: #f59e0b;
+        color: white;
     }
 
     .station-stat-card.revenue .station-stat-value {
-        color: #92400e;
-    }
-
-    body.dark-mode .station-stat-card.revenue .station-stat-value {
-        color: #fbbf24;
+        color: white;
     }
 
     .station-stat-card.revenue .station-stat-label {
-        color: #b45309;
-    }
-
-    body.dark-mode .station-stat-card.revenue .station-stat-label {
-        color: #fcd34d;
+        color: white;
     }
 
     .station-stat-card.sessions {
-        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-        border-color: #3b82f6;
-    }
-
-    body.dark-mode .station-stat-card.sessions {
-        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.15) 100%);
-        border-color: rgba(59, 130, 246, 0.3);
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
     }
 
     .station-stat-card.sessions .station-stat-icon {
-        color: #3b82f6;
+        color: white;
     }
 
     .station-stat-card.sessions .station-stat-value {
-        color: #1e3a8a;
-    }
-
-    body.dark-mode .station-stat-card.sessions .station-stat-value {
-        color: #60a5fa;
+        color: white;
     }
 
     .station-stat-card.sessions .station-stat-label {
-        color: #1e40af;
+        color: white;
     }
 
-    body.dark-mode .station-stat-card.sessions .station-stat-label {
-        color: #93c5fd;
+    .station-stat-card.energy {
+        background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
     }
 
+    .station-stat-card.energy .station-stat-icon {
+        color: white;
+    }
+
+    .station-stat-card.energy .station-stat-value {
+        color: white;
+    }
+
+    .station-stat-card.energy .station-stat-label {
+        color: white;
+    }
     /* ========== DATE FILTER SECTION ========== */
     .date-filter-section {
         background: #f9fafb;
@@ -775,11 +631,6 @@
         border-radius: 12px;
         padding: 20px;
         margin-bottom: 24px;
-    }
-
-    body.dark-mode .date-filter-section {
-        background: rgba(31, 41, 55, 0.5);
-        border-color: rgba(255, 255, 255, 0.1);
     }
 
     .date-filter-header {
@@ -796,10 +647,6 @@
         display: flex;
         align-items: center;
         gap: 8px;
-    }
-
-    body.dark-mode .date-filter-title {
-        color: #e0e0e0;
     }
 
     .date-filter-title i {
@@ -827,10 +674,6 @@
         text-transform: uppercase;
     }
 
-    body.dark-mode .date-input-group label {
-        color: #9ca3af;
-    }
-
     .date-input-group input[type="date"] {
         padding: 10px 12px;
         border: 2px solid #e5e7eb;
@@ -838,13 +681,6 @@
         font-size: 14px;
         font-family: 'Poppins', sans-serif;
         transition: all 0.3s;
-    }
-
-    body.dark-mode .date-input-group input[type="date"] {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #e0e0e0;
-        color-scheme: dark;
     }
 
     .date-input-group input[type="date"]:focus {
@@ -892,12 +728,6 @@
         transition: all 0.3s;
     }
 
-    body.dark-mode .quick-filter-btn {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #9ca3af;
-    }
-
     .quick-filter-btn:hover {
         border-color: #10b981;
         color: #10b981;
@@ -908,11 +738,6 @@
         background: #10b981;
         border-color: #10b981;
         color: white;
-    }
-
-    body.dark-mode .quick-filter-btn.active {
-        background: #10b981;
-        border-color: #10b981;
     }
 
     .date-range-display {
@@ -926,12 +751,7 @@
         align-items: center;
         gap: 6px;
     }
-
-    body.dark-mode .date-range-display {
-        color: #9ca3af;
-        background: rgba(16, 185, 129, 0.1);
-    }
-
+    
     @media (max-width: 768px) {
         .form-row {
             grid-template-columns: 1fr;
@@ -989,14 +809,20 @@
         text-transform: uppercase;
     }
 
-    /* Dark mode */
-    body.dark-mode #editConnectorWarning {
-        background: rgba(251, 191, 36, 0.15);
-        border-color: #fbbf24;
+    .pole-full-badge {
+        font-size: 11px;
+        padding: 4px 8px;
+        background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+        color: #6b7280;
+        border-radius: 6px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
     }
 
-    body.dark-mode #editConnectorWarning p {
-        color: #fbbf24;
+    .pole-full-badge i {
+        color: #10b981;
     }
 
     /* ========== REVENUE STATS SECTION ========== */
@@ -1014,17 +840,9 @@
         gap: 10px;
     }
 
-    body.dark-mode .revenue-stats-section h3 {
-        color: #e0e0e0;
-    }
-
     .revenue-stats-section h3 i {
         color: #10b981;
         font-size: 1.3rem;
-    }
-
-    body.dark-mode .revenue-stats-section h3 i {
-        color: #34d399;
     }
 
     .revenue-stats-container {
@@ -1073,32 +891,16 @@
         box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
     }
 
-    body.dark-mode .revenue-stat-card:hover {
-        box-shadow: 0 8px 20px rgba(91, 33, 182, 0.4);
-    }
-
+    
     .revenue-stat-card.revenue-card {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        background: linear-gradient(135deg, #fda085 0%, #f6d365 100%);
     }
-
-    body.dark-mode .revenue-stat-card.revenue-card {
-        background: linear-gradient(135deg, #be185d 0%, #dc2626 100%);
-    }
-
     .revenue-stat-card.sessions-card {
         background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
     }
 
-    body.dark-mode .revenue-stat-card.sessions-card {
-        background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
-    }
-
     .revenue-stat-card.energy-card {
-        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-    }
-
-    body.dark-mode .revenue-stat-card.energy-card {
-        background: linear-gradient(135deg, #047857 0%, #059669 100%);
+        background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
     }
 
     .revenue-stat-card h4 {
@@ -1150,17 +952,9 @@
         gap: 10px;
     }
 
-    body.dark-mode .station-stats-section h3 {
-        color: #e0e0e0;
-    }
-
     .station-stats-section h3 i {
         color: #3b82f6;
         font-size: 1.3rem;
-    }
-
-    body.dark-mode .station-stats-section h3 i {
-        color: #60a5fa;
     }
 
     /* ========== STATISTICS DATE FILTER ========== */
@@ -1175,19 +969,11 @@
         backdrop-filter: blur(10px);
     }
 
-    body.dark-mode .statistics-date-filter {
-        background: rgba(31, 41, 55, 0.5);
-    }
-
     .statistics-date-filter label {
         font-size: 0.9rem;
         font-weight: 600;
         color: #374151;
         white-space: nowrap;
-    }
-
-    body.dark-mode .statistics-date-filter label {
-        color: #e0e0e0;
     }
 
     .statistics-date-filter input[type="date"] {
@@ -1197,12 +983,6 @@
         font-size: 0.9rem;
         background: white;
         color: #374151;
-    }
-
-    body.dark-mode .statistics-date-filter input[type="date"] {
-        background: #1f2937;
-        border-color: #374151;
-        color: #e0e0e0;
     }
 
     .statistics-date-filter .btn-apply {
@@ -1260,7 +1040,7 @@
     .new-filter-form {
         margin: 0;
     }
-    
+
     .content-card h2 {
         padding-bottom: 0 !important;
         margin-bottom: 0 !important;
@@ -2165,7 +1945,7 @@
                     statsHtml += '</div>';
 
                     // Total kWh Card
-                    statsHtml += '<div class="station-stat-card">';
+                    statsHtml += '<div class="station-stat-card energy">';
                     statsHtml += '  <div class="station-stat-icon"><i class="fas fa-bolt"></i></div>';
                     statsHtml += '  <div class="station-stat-value">' + parseFloat(stats.totalKWh).toLocaleString('vi-VN', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kWh</div>';
                     statsHtml += '  <div class="station-stat-label">Total Energy Consumed</div>';
@@ -2220,10 +2000,13 @@
                             polesHtml += '    <div class="pole-name-modal">⚡ ' + pole.poleName + '</div>';
                             polesHtml += '    <div style="display:flex; gap:8px; align-items:center;">';
 
-                            // Add Connector Button
-                            polesHtml += '      <button class="btn-action btn-edit" onclick="openAddConnectorModal(\'' + pole.poleId + '\', \'' + data.stationId + '\')" style="padding:4px 8px; font-size:12px;">';
-                            polesHtml += '        <i class="fas fa-plus"></i> Add Connector';
-                            polesHtml += '      </button>';
+                            const connectorCount = pole.connectors ? pole.connectors.length : 0;
+
+                            if (connectorCount < 2) {
+                                polesHtml += '      <button class="btn-action btn-edit" onclick="openAddConnectorModal(\'' + pole.poleId + '\', \'' + data.stationId + '\')" style="padding:4px 8px; font-size:12px;">';
+                                polesHtml += '        <i class="fas fa-plus"></i> Add Connector';
+                                polesHtml += '      </button>';
+                            }
 
                             // Pole Status Dropdown
                             polesHtml += '      <select class="status-select-inline" onchange="updatePoleStatus(\'' + pole.poleId + '\', this.value)">';

@@ -15,9 +15,13 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import utils.DBUtils;
 
 @WebServlet("/StaffChargingHistoryController")
 public class StaffChargingHistoryController extends HttpServlet {
@@ -47,8 +51,10 @@ public class StaffChargingHistoryController extends HttpServlet {
         try {
             if ("getStationChargingHistory".equals(action)) {
                 handleGetChargingHistory(request, response, user);
-            } else if ("getTodayStats".equals(action)) { // ✅ NEW ACTION
+            } else if ("getTodayStats".equals(action)) {
                 handleGetTodayStats(request, response, user);
+            } else if ("getAllTimeStats".equals(action)) { // ✅ FIXED
+                handleGetAllTimeStats(request, response, user);
             } else {
                 request.setAttribute("activePage", "charging-history");
                 request.getRequestDispatcher("/evgrid-demo-staff/assets/staff-charging-history.jsp")
@@ -60,8 +66,8 @@ public class StaffChargingHistoryController extends HttpServlet {
                     "Error loading charging history");
         }
     }
+    // ✅ NEW METHOD: Get today's stats only
 
-// ✅ NEW METHOD: Get today's stats only
     private void handleGetTodayStats(HttpServletRequest request, HttpServletResponse response, User user)
             throws Exception {
 
@@ -211,6 +217,67 @@ public class StaffChargingHistoryController extends HttpServlet {
             errorResponse.put("message", "Error loading charging history: " + e.getMessage());
             out.print(gson.toJson(errorResponse));
         }
+    }
+    // ✅ Get ALL TIME stats (not just today)
+
+    private void handleGetAllTimeStats(HttpServletRequest request, HttpServletResponse response, User user)
+            throws Exception {
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        try {
+            String stationId = getStaffStation(user.getUserId());
+
+            if (stationId == null) {
+                response.getWriter().write("{\"success\": false, \"message\": \"Station not found\"}");
+                return;
+            }
+
+            // Get ALL TIME stats (remove date filter)
+            String sql = "SELECT "
+                    + "COUNT(*) as totalSessions, "
+                    + "ISNULL(SUM(EnergyDeliveredKWH), 0) as totalEnergy, "
+                    + "COUNT(CASE WHEN Status = 'Completed' THEN 1 END) as completedSessions, "
+                    + "ISNULL(SUM(CASE WHEN Status = 'Completed' THEN TotalCost ELSE 0 END), 0) as totalRevenue "
+                    + "FROM ChargingSessions cs "
+                    + "INNER JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
+                    + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
+                    + "WHERE p.StationId = ?";
+
+            try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                ps.setString(1, stationId);
+                ResultSet rs = ps.executeQuery();
+
+                if (rs.next()) {
+                    String json = "{"
+                            + "\"success\": true, "
+                            + "\"stats\": {"
+                            + "\"totalSessions\": " + rs.getInt("totalSessions") + ", "
+                            + "\"totalEnergy\": " + rs.getDouble("totalEnergy") + ", "
+                            + "\"completedSessions\": " + rs.getInt("completedSessions") + ", "
+                            + "\"totalRevenue\": " + rs.getDouble("totalRevenue")
+                            + "}}";
+
+                    response.getWriter().write(json);
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            response.getWriter().write("{\"success\": false, \"message\": \"" + e.getMessage() + "\"}");
+        }
+    }
+
+    private String getStaffStation(String userId) throws Exception {
+        String staffId = staffDAO.getStaffIdByUserId(userId);
+        if (staffId == null) {
+            return null;
+        }
+
+        StaffDTO staff = staffDAO.getByStaffId(staffId);
+        return (staff != null) ? staff.getStationId() : null;
     }
 
     @Override

@@ -41,10 +41,6 @@ public class BalanceThresholdJob implements ServletContextListener {
 
                 int count = 0;
                 for (User driver : drivers) {
-                    if (!"Active".equalsIgnoreCase(driver.getStatus())) {
-                        continue; // Bỏ qua tài khoản không phải Active
-                    }
-
                     double walletBalance = driver.getWalletBalance();
 
                     if (walletBalance < BALANCE_THRESHOLD) {
@@ -83,7 +79,7 @@ public class BalanceThresholdJob implements ServletContextListener {
                 System.err.println("[ERROR] BalanceThresholdJob failed: " + e.getMessage());
                 e.printStackTrace();
             }
-        }, 1, 24 * 60, TimeUnit.MINUTES); // Delay 1 phút, chạy lại mỗi 24 giờ
+        }, 1, 4 * 60, TimeUnit.MINUTES); // Delay 1 phút, chạy lại mỗi 24 giờ
 //        }, 1, 1, TimeUnit.MINUTES); // Delay 1 phút, chạy lại mỗi 24 giờ
 
         System.out.println("[INFO] BalanceThresholdJob started - runs every 24 hours");

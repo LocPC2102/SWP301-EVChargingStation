@@ -4,18 +4,22 @@ import dao.ChargingSessionDAO;
 import dao.SubscriptionDAO;
 import dao.UserDAO;
 import dao.VehicleDAO;
+import dao.VehicleTemplateDAO;
 import dto.ChargingSessionDTO;
 import dto.SubscriptionDTO;
 import dto.User;
 import dto.Vehicle;
+import com.google.gson.Gson;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
 import java.io.IOException;
 import java.text.NumberFormat;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 @WebServlet(name = "ViewChargingController", urlPatterns = {"/ViewChargingController"})
 public class ViewChargingController extends HttpServlet {
@@ -123,12 +127,10 @@ public class ViewChargingController extends HttpServlet {
             int todayChargingCount = sessionDAO.getTodayChargingCount(loginUser.getUserId());
             double thisMonthTotalCost = sessionDAO.getThisMonthTotalCost(loginUser.getUserId());
             double todayTotalCost = sessionDAO.getTodayTotalCost(loginUser.getUserId());
-            double totalChargingCost = sessionDAO.getTotalChargingCost(loginUser.getUserId());
 
             System.out.println("[DEBUG 9] TodayChargingCount: " + todayChargingCount);
             System.out.println("[DEBUG 10] ThisMonthTotalCost: " + thisMonthTotalCost);
             System.out.println("[DEBUG 10.1] TodayTotalCost: " + todayTotalCost);
-            System.out.println("[DEBUG 10.2] TotalChargingCost: " + totalChargingCost);
 
 //            NumberFormat currencyFormat = NumberFormat.getInstance(new Locale("vi", "VN"));
 //            String formattedMonthCost = currencyFormat.format(thisMonthTotalCost);
@@ -148,6 +150,22 @@ public class ViewChargingController extends HttpServlet {
                 System.out.println("[DEBUG VEHICLE] No default vehicle found for user");
             }
 
+            // Check nếu có session nào đã được auto-stop và cần hiển thị summary
+            String pendingSessionId = sessionDAO.getPendingSummarySession(loginUser.getUserId());
+
+            if (pendingSessionId != null) {
+                System.out.println("[SUMMARY] Found pending session to display: " + pendingSessionId);
+
+                // Load session info để hiển thị modal
+                ChargingSessionDTO stoppedSession = sessionDAO.getSessionByIdAfterStop(pendingSessionId);
+
+                if (stoppedSession != null) {
+                    session.setAttribute("stoppedSessionInfo", stoppedSession);
+                    session.setAttribute("pendingPayment", false); // Đã thanh toán rồi
+                    System.out.println("[SUMMARY] Loaded session summary for display");
+                }
+            }
+
             // === GỬI DỮ LIỆU QUA JSP ===
             session.setAttribute("activeSessions", activeSessions);
             session.setAttribute("todaySessions", todaySessions);
@@ -156,13 +174,28 @@ public class ViewChargingController extends HttpServlet {
             session.setAttribute("todayChargingCount", todayChargingCount);
             session.setAttribute("thisMonthTotalCost", thisMonthTotalCost);
             session.setAttribute("todayTotalCost", todayTotalCost);
-            session.setAttribute("totalChargingCost", totalChargingCost);
             session.setAttribute("vehicles", vehicles);
 
             System.out.println("[DEBUG 11] Attributes set to session");
             System.out.println("[DEBUG 11.1] Final Wallet Balance in Session: " + loginUser.getWalletBalance());
 
             request.setAttribute("activePage", "charging");
+
+            // Load Vehicle Templates for Add Vehicle Modal
+            VehicleTemplateDAO templateDAO = new VehicleTemplateDAO();
+            List<String> brandList = templateDAO.getAllBrands();
+            request.setAttribute("brandList", brandList);
+
+            Map<String, List<String>> brandModelMap = new HashMap<>();
+            for (String brand : brandList) {
+                List<String> models = templateDAO.getModelsByBrand(brand);
+                brandModelMap.put(brand, models);
+            }
+            request.setAttribute("brandModelMap", brandModelMap);
+
+            Gson gson = new Gson();
+            String brandModelJson = gson.toJson(brandModelMap);
+            request.setAttribute("brandModelJson", brandModelJson);
 
             String successMessage = (String) request.getAttribute("SUCCESS");
             String errorMessage = (String) request.getAttribute("ERROR");
