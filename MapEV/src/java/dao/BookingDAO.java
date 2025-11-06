@@ -622,7 +622,7 @@ public class BookingDAO {
                 + "WHERE UserId = ? "
                 + "AND CAST(CreatedAt AS DATE) = CAST(GETDATE() AS DATE) "
                 + // ✅ Không tính các booking đã Confirmed (đã được hoàn trả) hoặc Completed
-                "AND Status NOT IN ('Confirmed', 'Completed')";
+                "AND Status NOT IN ('Confirmed', 'Completed', 'System_Cancelled')";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -798,7 +798,7 @@ public class BookingDAO {
     }
 
     public boolean cancelBookingWithRefund(String bookingId, String userId) throws Exception {
-        String updateBookingSql = "UPDATE Bookings SET Status = 'Cancelled' "
+        String updateBookingSql = "UPDATE Bookings SET Status = 'System_Cancelled' "
                 + "WHERE BookingId = ? AND UserId = ? AND Status = 'Active'";
 
         String getBookingInfoSql = "SELECT BookingFee, ConnectorId FROM Bookings WHERE BookingId = ?";

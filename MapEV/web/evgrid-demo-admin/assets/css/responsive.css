@@ -72,19 +72,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
         opacity: 1;
     }
     
-    /* Tinh chỉnh Dark Mode cho sidebar overlay
-    */
-    body.dark-mode .sidebar {
-        /* Đảm bảo nó vẫn có hiệu ứng kính mờ khi là overlay */
-        background-color: rgba(31, 41, 55, 0.7) !important; /* Tăng độ mờ */
-        border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
-        backdrop-filter: blur(10px) !important;
-        -webkit-backdrop-filter: blur(10px) !important;
-    }
     
-    body.dark-mode .sidebar-backdrop {
-        background-color: rgba(0, 0, 0, 0.7); /* Tối hơn một chút */
-    }
 }
 
 
@@ -103,5 +91,17 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 @media (max-width: 739px) {
     .hide-on-mobile {
         display: none;
+    }
+    .pagination-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .pagination-info,
+    .jump-to-page {
+        justify-content: center;
+        text-align: center;
+    }
+    .pagination-controls {
+        justify-content: center;
     }
 } 
