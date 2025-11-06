@@ -1,15 +1,12 @@
 <%-- File: admin-header.jsp (Đã cập nhật toàn bộ CSS) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-
-<fmt:setLocale value="${sessionScope.currentLocale}" />
-<fmt:setBundle basename="i18n.messages" />
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
         <style>
             /* =================================
@@ -39,13 +36,6 @@
                 transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
             }
 
-            body.dark-mode .admin-header {
-                background-color: rgba(59, 130, 246, 0.2);
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-                box-shadow: none; /* Tắt bóng đổ */
-                backdrop-filter: blur(8px);
-                color: white;
-            }
             .header-search {
                 display: none;
             }
@@ -95,14 +85,7 @@
                 background-color: rgba(6, 95, 70, 0.1); /* Nền hover xanh nhạt */
                 color: #065f46;
             }
-            /* FIX 3: Reset màu icon cho Dark Mode */
-            body.dark-mode .header-icon-btn {
-                color: #047857;
-            }
-            body.dark-mode .header-icon-btn:hover {
-                background-color: rgba(6, 95, 70, 0.1);
-                color: white;
-            }
+
 
             .header-icon-btn svg {
                 width: 22px;
@@ -154,14 +137,6 @@
                 /*opacity: 0.8;*/
                 line-height: 1.2;
                  margin-left: auto; 
-            }
-
-            body.dark-mode .user-name {
-                color: #ffffff;
-            }
-
-            body.dark-mode .user-role {
-                color: #d1d5db;
             }
 
             /* =================================
@@ -274,7 +249,6 @@
             </div>
 
             <div class="header-actions">
-                <fmt:message key="header.tooltip.fullscreen" var="fullscreenTitle"/>
                 <button type="button" id="fullscreen-toggle-btn" class="header-icon-btn" title="${fullscreenTitle}">
                     <svg class="fullscreen-icon-enter" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75v4.5m0-4.5h-4.5m4.5 0L15 9m5.25 11.25v-4.5m0 4.5h-4.5m4.5 0L15 15" />
