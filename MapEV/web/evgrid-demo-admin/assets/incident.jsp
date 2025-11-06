@@ -1,22 +1,20 @@
 <%-- File: /evgrid-demo-admin/assets/incident.jsp (Đã sửa) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %> 
-<fmt:setLocale value="${sessionScope.currentLocale}" /> 
-<fmt:setBundle basename="i18n.messages" />
 <%@ include file="admin-header.jsp" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 
 <%-- MỚI: Dịch tiêu đề --%>
-<h2><fmt:message key="incident.list.title" /></h2>
+<h2>Incident List</h2>
     
 <div class="stat-container">
 
     <%-- Card 1: Tổng Sự Cố (Mô phỏng Tăng) --%>
     <div class="stat-card">
-        <h4><fmt:message key="incident.stats.total" /></h4>
+        <h4>Total Incidents</h4>
         <div class="stat-content">
             <div class="stat-main">
                 <p>${totalIncident}</p>
@@ -32,7 +30,7 @@
 
     <%-- Card 2: Sự Cố Mới (Mô phỏng Tăng) --%>
     <div class="stat-card">
-        <h4><fmt:message key="incident.stats.new" /></h4>
+        <h4>New Incidents</h4>
         <div class="stat-content">
             <div class="stat-main">
                 <p>${newIncident}</p>
@@ -48,7 +46,7 @@
 
     <%-- Card 3: Đã Xử Lý (Mô phỏng Giảm) --%>
     <div class="stat-card">
-        <h4><fmt:message key="incident.stats.resolved" /></h4>
+        <h4>Resolved Incidents</h4>
         <div class="stat-content">
             <div class="stat-main">
                 <p>${resolvedIncident}</p>
@@ -64,7 +62,7 @@
 
     <%-- Card 4: Sự Cố Hôm Nay (Mô phỏng không đổi) --%>
     <div class="stat-card">
-        <h4><fmt:message key="incident.stats.today" /></h4>
+        <h4>Incidents Today</h4>
         <div class="stat-content">
             <div class="stat-main">
                 <p>${todayIncident}</p>
@@ -98,10 +96,10 @@
             <%-- A1. Select chọn loại search --%>
             <select name="searchType" id="searchTypeSelect" class="search-type-select">
                 <option value="station" ${currentSearchType == 'station' ? 'selected' : ''}>
-                    <fmt:message key="incident.filter.station"/>
+                    Station Name
                 </option>
                 <option value="staff" ${currentSearchType == 'staff' ? 'selected' : ''}>
-                    <fmt:message key="incident.filter.staff"/>
+                    Staff name
                 </option>
             </select>
             
@@ -113,8 +111,8 @@
                         <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
                     </svg>
                 </i>
-                <fmt:message key="incident.filter.station.placeholder" var="stationPlaceholder"/>
-                <fmt:message key="incident.filter.staff.placeholder" var="staffPlaceholder"/>
+                <c:set var="stationPlaceholder" value="Search station..."/>
+                <c:set var="staffPlaceholder" value="Search staff..."/>
                 <input 
                     type="text" 
                     id="searchQueryInput" 
@@ -128,22 +126,22 @@
         <div class="filter-actions-wrapper">
             <%-- B1. Filter theo Status (như bạn yêu cầu) --%>
             <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
-                <option value="" ${empty currentStatusFilter ? 'selected' : ''}><fmt:message key="incident.filter.status"/>...</option>
-                <option value="New" ${currentStatusFilter == 'New' ? 'selected' : ''}><fmt:message key="status.incident.New"/></option>
-                <option value="Pending" ${currentStatusFilter == 'Pending' ? 'selected' : ''}><fmt:message key="status.incident.Pending"/></option>
-                <option value="In Progress" ${currentStatusFilter == 'In Progress' ? 'selected' : ''}><fmt:message key="status.incident.InProgress"/></option>
-                <option value="Resolved" ${currentStatusFilter == 'Resolved' ? 'selected' : ''}><fmt:message key="status.incident.Resolved"/></option>
-                <option value="Closed" ${currentStatusFilter == 'Closed' ? 'selected' : ''}><fmt:message key="status.incident.Closed"/></option>
-                <option value="Rejected" ${currentStatusFilter == 'Rejected' ? 'selected' : ''}><fmt:message key="status.incident.Rejected"/></option>
+                <option value="" ${empty currentStatusFilter ? 'selected' : ''}>All</option>
+                <option value="New" ${currentStatusFilter == 'New' ? 'selected' : ''}>New</option>
+                <option value="Pending" ${currentStatusFilter == 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="In Progress" ${currentStatusFilter == 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option value="Resolved" ${currentStatusFilter == 'Resolved' ? 'selected' : ''}>Resolved</option>
+                <option value="Closed" ${currentStatusFilter == 'Closed' ? 'selected' : ''}>Closed</option>
+                <option value="Rejected" ${currentStatusFilter == 'Rejected' ? 'selected' : ''}>Rejected</option>
             </select>
             
             <%-- B2. Filter theo Severity (giữ lại từ code cũ) --%>
             <select name="severityFilter" id="severityFilter" class="filter-select-dropdown">
-                <option value="" ${empty currentSeverityFilter ? 'selected' : ''}><fmt:message key="incident.filter.severity"/>...</option>
-                <option value="Low" ${currentSeverityFilter == 'Low' ? 'selected' : ''}><fmt:message key="severity.Low"/></option>
-                <option value="Medium" ${currentSeverityFilter == 'Medium' ? 'selected' : ''}><fmt:message key="severity.Medium"/></option>
-                <option value="High" ${currentSeverityFilter == 'High' ? 'selected' : ''}><fmt:message key="severity.High"/></option>
-                <option value="Urgent" ${currentSeverityFilter == 'Urgent' ? 'selected' : ''}><fmt:message key="severity.Urgent"/></option>
+                <option value="" ${empty currentSeverityFilter ? 'selected' : ''}>Severity</option>
+                <option value="Low" ${currentSeverityFilter == 'Low' ? 'selected' : ''}>Low</option>
+                <option value="Medium" ${currentSeverityFilter == 'Medium' ? 'selected' : ''}>Medium</option>
+                <option value="High" ${currentSeverityFilter == 'High' ? 'selected' : ''}>High</option>
+                <option value="Urgent" ${currentSeverityFilter == 'Urgent' ? 'selected' : ''}>Urgent</option>
             </select>
 
             <%-- B3. Nút Filter (giống hình) --%>
@@ -151,11 +149,11 @@
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
                 </svg>
-                <fmt:message key="button.filter" />
+                Filter
             </button>
             
             <%-- B4. Nút Xóa Lọc --%>
-            <a href="${pageContext.request.contextPath}/MainController?action=listIncidents" class="btn-clear-filter"><fmt:message key="button.clearFilter" /></a>
+            <a href="${pageContext.request.contextPath}/MainController?action=listIncidents" class="btn-clear-filter">Clear</a>
         </div>
     </form>
 </div>
@@ -169,14 +167,14 @@
 <table>
     <thead> <%-- Nên dùng thead --%>
         <tr>
-            <th><fmt:message key="incident.list.header.stt" /></th>
-            <th><fmt:message key="incident.list.header.station" /></th>
-            <th><fmt:message key="incident.list.header.staff" /></th>
-            <th><fmt:message key="incident.list.header.type" /></th>
-            <th><fmt:message key="incident.list.header.severity" /></th>
-            <th><fmt:message key="incident.list.header.description" /></th>
-            <th><fmt:message key="incident.list.header.status" /></th>
-            <th><fmt:message key="incident.list.header.action" /></th>
+            <th>No</th>
+            <th>Station name</th>
+            <th>Fullname</th>
+            <th>Type</th>
+            <th>Serverous</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Action</th>
         </tr>
     </thead>
     <tbody> <%-- Nên dùng tbody --%>
@@ -211,9 +209,9 @@
                     <form method="post" action="${pageContext.request.contextPath}/MainController" style="display:inline">
                         <input type="hidden" name="action" value="deleteIncident" />
                         <input type="hidden" name="incidentId" value="${i.incidentId}" />
-                        <button type="submit" class="btn-delete"><fmt:message key="button.delete" /></button>
+                        <button type="submit" class="btn-delete">Delete</button>
                     </form>
-                    <button type="button" class="btn-detail-incident"><fmt:message key="button.detail" /></button>
+                    <button type="button" class="btn-detail-incident">Detail</button>
                 </td>
             </tr>
         </c:forEach>
@@ -221,10 +219,6 @@
 </table>
        
 <style>  
-    .filter-bar {
-        border:none;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
-    }
     .btn-delete {
         background-color: #dc3545;
         color: white;
@@ -242,8 +236,6 @@
         border-radius: 4px;
         margin-left: 5px;
     }
-    
-
 </style>
 <script>
     // Đợi DOM load xong

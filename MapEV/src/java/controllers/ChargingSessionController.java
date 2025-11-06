@@ -174,7 +174,7 @@ public class ChargingSessionController extends HttpServlet {
             if (success) {
                 response.sendRedirect("ViewChargingController");
             } else {
-                request.setAttribute("ERROR", "Failed to start charging session. Please try again.");
+                request.setAttribute("ERROR", "Failed to start charging session. Please check connector status and try again.");
                 request.getRequestDispatcher("ViewChargingController").forward(request, response);
             }
 

@@ -2,8 +2,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ include file="admin-header.jsp" %>
-<fmt:setLocale value="${sessionScope.currentLocale}" />
-<fmt:setBundle basename="i18n.messages" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
@@ -25,11 +23,7 @@
         flex-direction: column;
         justify-content: space-between;
     }
-    body.dark-mode .station-card {
-        background-color: rgba(31, 41, 55, 0.3);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(8px);
-    }
+    
     .station-card:hover {
         transform: translateY(-5px);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
@@ -91,16 +85,12 @@
         margin-bottom: 2px;
         text-transform: uppercase;
     }
-    body.dark-mode .station-info-item span {
-        color: #8b949e;
-    }
+
     .station-info-item strong {
         font-size: 1rem;
         font-weight: 600;
     }
-    body.dark-mode .station-info-item strong {
-        color: #e0e0e0;
-    }
+
     .station-info-item strong.status-badge {
         font-size: 0.85rem;
         padding: 3px 10px;
@@ -114,14 +104,6 @@
     .status-inactive, .status-maintenance {
         background-color: #e5e7eb;
         color: #4b5563;
-    }
-    body.dark-mode .status-active {
-        background-color: rgba(16, 185, 129, 0.2);
-        color: #34d399;
-    }
-    body.dark-mode .status-inactive, body.dark-mode .status-maintenance {
-        background-color: rgba(107, 114, 128, 0.2);
-        color: #9ca3af;
     }
 
     .filter-bar {
@@ -182,11 +164,6 @@
         animation: slideDown 0.3s ease-out;
     }
 
-    body.dark-mode .modal-content {
-        background: #1f2937;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
     .modal-header {
         background: linear-gradient(135deg, #10b981, #059669);
         color: white;
@@ -218,10 +195,6 @@
         padding: 32px;
     }
 
-    body.dark-mode .modal-body {
-        color: #e0e0e0;
-    }
-
     .form-group {
         margin-bottom: 20px;
     }
@@ -238,10 +211,6 @@
         color: #374151;
         margin-bottom: 8px;
         font-size: 14px;
-    }
-
-    body.dark-mode .form-group label {
-        color: #e0e0e0;
     }
 
     .form-group label .required {
@@ -261,13 +230,6 @@
         font-family: 'Poppins', sans-serif;
     }
 
-    body.dark-mode .form-group input,
-    body.dark-mode .form-group textarea,
-    body.dark-mode .form-group select {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #e0e0e0;
-    }
 
     .form-group input:focus,
     .form-group textarea:focus,
@@ -289,10 +251,6 @@
         font-size: 13px;
     }
 
-    body.dark-mode .form-group small {
-        color: #9ca3af;
-    }
-
     .modal-footer {
         padding: 16px 32px;
         background: #f9fafb;
@@ -301,11 +259,6 @@
         justify-content: flex-end;
         border-top: 1px solid #e5e7eb;
         border-radius: 0 0 16px 16px;
-    }
-
-    body.dark-mode .modal-footer {
-        background: #111827;
-        border-top-color: rgba(255, 255, 255, 0.1);
     }
 
     .btn-modal {
@@ -321,11 +274,6 @@
     .btn-cancel {
         background: #e5e7eb;
         color: #374151;
-    }
-
-    body.dark-mode .btn-cancel {
-        background: #374151;
-        color: #e0e0e0;
     }
 
     .btn-cancel:hover {
@@ -354,10 +302,6 @@
         border-bottom: 1px solid #f3f4f6;
     }
 
-    body.dark-mode .info-row {
-        border-bottom-color: rgba(255, 255, 255, 0.05);
-    }
-
     .info-row:last-child {
         border-bottom: none;
     }
@@ -367,18 +311,10 @@
         color: #6b7280;
     }
 
-    body.dark-mode .info-label {
-        color: #9ca3af;
-    }
-
     .info-value {
         font-weight: 600;
         color: #1f2937;
         text-align: right;
-    }
-
-    body.dark-mode .info-value {
-        color: #e0e0e0;
     }
 
     /* Pole Card in Modal */
@@ -390,11 +326,6 @@
         border: 1px solid #e5e7eb;
     }
 
-    body.dark-mode .pole-card-modal {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-    }
-
     .pole-header-modal {
         background: #1f2937;
         color: white;
@@ -402,10 +333,6 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-    }
-
-    body.dark-mode .pole-header-modal {
-        background: #111827;
     }
 
     .pole-name-modal {
@@ -427,11 +354,6 @@
         background: white;
     }
 
-    body.dark-mode .connector-item-modal {
-        background: #1f2937;
-        border-bottom-color: rgba(255, 255, 255, 0.05);
-    }
-
     .connector-item-modal:last-child {
         border-bottom: none;
     }
@@ -449,28 +371,16 @@
         font-size: 15px;
     }
 
-    body.dark-mode .connector-info-modal {
-        color: #e0e0e0;
-    }
-
     .connector-specs-modal {
         font-size: 13px;
         color: #6b7280;
         margin-top: 4px;
     }
 
-    body.dark-mode .connector-specs-modal {
-        color: #9ca3af;
-    }
-
     .empty-state-modal {
         text-align: center;
         padding: 40px;
         color: #6b7280;
-    }
-
-    body.dark-mode .empty-state-modal {
-        color: #9ca3af;
     }
 
     .status-select,
@@ -483,13 +393,6 @@
         cursor: pointer;
         transition: all 0.3s;
         background: white;
-    }
-
-    body.dark-mode .status-select,
-    body.dark-mode .status-select-inline {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #e0e0e0;
     }
 
     .status-select-inline {
@@ -621,23 +524,6 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
-    /* Dark mode */
-    body.dark-mode .connector-box {
-        background: #374151 !important;
-        border-color: rgba(255, 255, 255, 0.1) !important;
-    }
-
-    body.dark-mode .connector-box span,
-    body.dark-mode .connector-box div {
-        color: #e0e0e0 !important;
-    }
-
-    body.dark-mode .connector-box .status-select-inline {
-        background: #1f2937;
-        color: #e0e0e0;
-        border-color: rgba(255, 255, 255, 0.1);
-    }
-
     @keyframes slideDown {
         from {
             opacity: 0;
@@ -664,11 +550,6 @@
         transition: all 0.3s;
     }
 
-    body.dark-mode .station-stat-card {
-        background: linear-gradient(135deg, #047857 0%, #059669 100%);
-        border-color: rgba(16, 185, 129, 0.3);
-    }
-
     .station-stat-card:hover {
         transform: translateY(-3px);
         box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
@@ -680,19 +561,11 @@
         color: #10b981;
     }
 
-    body.dark-mode .station-stat-icon {
-        color: #34d399;
-    }
-
     .station-stat-value {
         font-size: 28px;
         font-weight: 700;
         color: #065f46;
         margin-bottom: 4px;
-    }
-
-    body.dark-mode .station-stat-value {
-        color: #34d399;
     }
 
     .station-stat-label {
@@ -703,17 +576,9 @@
         letter-spacing: 0.5px;
     }
 
-    body.dark-mode .station-stat-label {
-        color: #6ee7b7;
-    }
-
     /* Different colors for different stats */
     .station-stat-card.revenue {
         background: linear-gradient(135deg, #fda085 0%, #f6d365 100%);
-    }
-
-    body.dark-mode .station-stat-card.revenue {
-        background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
     }
 
     .station-stat-card.revenue .station-stat-icon {
@@ -724,24 +589,12 @@
         color: white;
     }
 
-    body.dark-mode .station-stat-card.revenue .station-stat-value {
-        color: white;
-    }
-
     .station-stat-card.revenue .station-stat-label {
-        color: white;
-    }
-
-    body.dark-mode .station-stat-card.revenue .station-stat-label {
         color: white;
     }
 
     .station-stat-card.sessions {
         background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    }
-
-    body.dark-mode .station-stat-card.sessions {
-        background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
     }
 
     .station-stat-card.sessions .station-stat-icon {
@@ -752,23 +605,11 @@
         color: white;
     }
 
-    body.dark-mode .station-stat-card.sessions .station-stat-value {
-        color: white;
-    }
-
     .station-stat-card.sessions .station-stat-label {
         color: white;
     }
 
-    body.dark-mode .station-stat-card.sessions .station-stat-label {
-        color: white;
-    }
-
     .station-stat-card.energy {
-        background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
-    }
-
-    body.dark-mode .station-stat-card.energy {
         background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
     }
 
@@ -780,15 +621,7 @@
         color: white;
     }
 
-    body.dark-mode .station-stat-card.energy .station-stat-value {
-        color: white;
-    }
-
     .station-stat-card.energy .station-stat-label {
-        color: white;
-    }
-
-    body.dark-mode .station-stat-card.energy .station-stat-label {
         color: white;
     }
     /* ========== DATE FILTER SECTION ========== */
@@ -798,11 +631,6 @@
         border-radius: 12px;
         padding: 20px;
         margin-bottom: 24px;
-    }
-
-    body.dark-mode .date-filter-section {
-        background: rgba(31, 41, 55, 0.5);
-        border-color: rgba(255, 255, 255, 0.1);
     }
 
     .date-filter-header {
@@ -819,10 +647,6 @@
         display: flex;
         align-items: center;
         gap: 8px;
-    }
-
-    body.dark-mode .date-filter-title {
-        color: #e0e0e0;
     }
 
     .date-filter-title i {
@@ -850,10 +674,6 @@
         text-transform: uppercase;
     }
 
-    body.dark-mode .date-input-group label {
-        color: #9ca3af;
-    }
-
     .date-input-group input[type="date"] {
         padding: 10px 12px;
         border: 2px solid #e5e7eb;
@@ -861,13 +681,6 @@
         font-size: 14px;
         font-family: 'Poppins', sans-serif;
         transition: all 0.3s;
-    }
-
-    body.dark-mode .date-input-group input[type="date"] {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #e0e0e0;
-        color-scheme: dark;
     }
 
     .date-input-group input[type="date"]:focus {
@@ -915,12 +728,6 @@
         transition: all 0.3s;
     }
 
-    body.dark-mode .quick-filter-btn {
-        background: #374151;
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #9ca3af;
-    }
-
     .quick-filter-btn:hover {
         border-color: #10b981;
         color: #10b981;
@@ -931,11 +738,6 @@
         background: #10b981;
         border-color: #10b981;
         color: white;
-    }
-
-    body.dark-mode .quick-filter-btn.active {
-        background: #10b981;
-        border-color: #10b981;
     }
 
     .date-range-display {
@@ -949,12 +751,7 @@
         align-items: center;
         gap: 6px;
     }
-
-    body.dark-mode .date-range-display {
-        color: #9ca3af;
-        background: rgba(16, 185, 129, 0.1);
-    }
-
+    
     @media (max-width: 768px) {
         .form-row {
             grid-template-columns: 1fr;
@@ -1012,16 +809,6 @@
         text-transform: uppercase;
     }
 
-    /* Dark mode */
-    body.dark-mode #editConnectorWarning {
-        background: rgba(251, 191, 36, 0.15);
-        border-color: #fbbf24;
-    }
-
-    body.dark-mode #editConnectorWarning p {
-        color: #fbbf24;
-    }
-
     .pole-full-badge {
         font-size: 11px;
         padding: 4px 8px;
@@ -1038,14 +825,6 @@
         color: #10b981;
     }
 
-    body.dark-mode .pole-full-badge {
-        background: rgba(107, 114, 128, 0.2);
-        color: #9ca3af;
-    }
-
-    body.dark-mode .pole-full-badge i {
-        color: #34d399;
-    }
     /* ========== REVENUE STATS SECTION ========== */
     .revenue-stats-section {
         margin: 30px 0 20px 0;
@@ -1061,17 +840,9 @@
         gap: 10px;
     }
 
-    body.dark-mode .revenue-stats-section h3 {
-        color: #e0e0e0;
-    }
-
     .revenue-stats-section h3 i {
         color: #10b981;
         font-size: 1.3rem;
-    }
-
-    body.dark-mode .revenue-stats-section h3 i {
-        color: #34d399;
     }
 
     .revenue-stats-container {
@@ -1120,31 +891,15 @@
         box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
     }
 
-    body.dark-mode .revenue-stat-card:hover {
-        box-shadow: 0 8px 20px rgba(91, 33, 182, 0.4);
-    }
-
+    
     .revenue-stat-card.revenue-card {
         background: linear-gradient(135deg, #fda085 0%, #f6d365 100%);
     }
-
-    body.dark-mode .revenue-stat-card.revenue-card {
-        background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
-    }
-
     .revenue-stat-card.sessions-card {
         background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
     }
 
-    body.dark-mode .revenue-stat-card.sessions-card {
-        background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
-    }
-
     .revenue-stat-card.energy-card {
-        background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
-    }
-
-    body.dark-mode .revenue-stat-card.energy-card {
         background: linear-gradient(to bottom right, #1abc9c 0%, #3ee98a 100%);
     }
 
@@ -1197,17 +952,9 @@
         gap: 10px;
     }
 
-    body.dark-mode .station-stats-section h3 {
-        color: #e0e0e0;
-    }
-
     .station-stats-section h3 i {
         color: #3b82f6;
         font-size: 1.3rem;
-    }
-
-    body.dark-mode .station-stats-section h3 i {
-        color: #60a5fa;
     }
 
     /* ========== STATISTICS DATE FILTER ========== */
@@ -1222,19 +969,11 @@
         backdrop-filter: blur(10px);
     }
 
-    body.dark-mode .statistics-date-filter {
-        background: rgba(31, 41, 55, 0.5);
-    }
-
     .statistics-date-filter label {
         font-size: 0.9rem;
         font-weight: 600;
         color: #374151;
         white-space: nowrap;
-    }
-
-    body.dark-mode .statistics-date-filter label {
-        color: #e0e0e0;
     }
 
     .statistics-date-filter input[type="date"] {
@@ -1244,12 +983,6 @@
         font-size: 0.9rem;
         background: white;
         color: #374151;
-    }
-
-    body.dark-mode .statistics-date-filter input[type="date"] {
-        background: #1f2937;
-        border-color: #374151;
-        color: #e0e0e0;
     }
 
     .statistics-date-filter .btn-apply {
@@ -1314,7 +1047,7 @@
     }
 </style>
 <div>
-    <h2><fmt:message key="sidebar.station" /> (${stationList.size()})</h2>
+    <h2>Manage Station</h2>
 
     <%-- ============================================= --%>
     <%-- REVENUE STATISTICS SECTION --%>
@@ -1418,7 +1151,7 @@
 
             <%-- Card 1: Total Stations (Mô phỏng Tăng) --%>
             <div class="stat-card">
-                <h4><fmt:message key="station.stats.total" /></h4>
+                <h4>Total Stations</h4>
                 <div class="stat-content">
                     <div class="stat-main">
                         <p>${totalStations}</p>
@@ -1434,7 +1167,7 @@
 
             <%-- Card 2: Active Stations (Mô phỏng không đổi) --%>
             <div class="stat-card">
-                <h4><fmt:message key="station.stats.active" /></h4>
+                <h4>Active Stations</h4>
                 <div class="stat-content">
                     <div class="stat-main">
                         <p>${activeStations}</p>
@@ -1449,7 +1182,7 @@
 
             <%-- Card 3: Inactive Stations (Mô phỏng Giảm) --%>
             <div class="stat-card">
-                <h4><fmt:message key="station.stats.inactive" /></h4>
+                <h4>Inactive Stations</h4>
                 <div class="stat-content">
                     <div class="stat-main">
                         <p>${inactiveStations}</p>
@@ -1465,7 +1198,7 @@
 
             <%-- Card 4: View Map Link (Đã căn chỉnh) --%>
             <div class="stat-card stat-card-link">
-                <h4><fmt:message key="station.stats.viewMap" /></h4>
+                <h4>View Map</h4>
                 <p style="font-size: 2rem; text-align: center; margin-top: 10px;">
                     <a href="/MapEV/map.jsp" title="View Station Map">
                         <i class="fas fa-map-location-dot"></i>
@@ -1488,13 +1221,12 @@
                     <i class="search-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" /></svg>
                     </i>
-                    <fmt:message key="stationList.search.placeholder" var="searchPlaceholder"/>
                     <input
                         type="text"
                         name="searchName" 
                         id="searchNameInput"
                         value="${currentSearchName}"
-                        placeholder="${searchPlaceholder}"
+                        placeholder="Search station name or address..."
                         class="search-input-main">
                 </div>
 
@@ -1503,13 +1235,13 @@
                     <%-- B1. Status Filter --%>
                     <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
                         <option value="" ${empty currentStatusFilter || currentStatusFilter == 'all' ? 'selected' : ''}>
-                            <fmt:message key="stationList.filter.status"/>... <%-- Added ... --%>
+                            All
                         </option>
                         <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}>
-                            <fmt:message key="status.active"/>
+                            Active
                         </option>
                         <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}>
-                            <fmt:message key="status.inactive"/>
+                            Inactive
                         </option>
                         <option value="Maintenance" ${currentStatusFilter == 'Maintenance' ? 'selected' : ''}>
                             Maintenance
@@ -1521,11 +1253,11 @@
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
                         </svg>
-                        <fmt:message key="button.filter" />
+                        Filter
                     </button>
 
                     <%-- B3. Clear Filter Link --%>
-                    <a href="${pageContext.request.contextPath}/MainController?action=manageStations" class="btn-clear-filter"><fmt:message key="button.clearFilter" /></a>
+                    <a href="${pageContext.request.contextPath}/MainController?action=manageStations" class="btn-clear-filter">Clear</a>
                 </div>
             </form>
         </div>
@@ -1798,7 +1530,7 @@
                     <div class="form-group">
                         <label for="maxPowerKW">Max Power (kW) <span class="required">*</span></label>
                         <input type="number" id="maxPowerKW" name="maxPowerKW" required 
-                               step="0.1" min="0" placeholder="e.g., 7.4, 22, 50, 150">
+                               step="0.1" min="1" placeholder="e.g., 7.4, 22, 50, 150">
                         <small id="powerHint">
                             • AC: 3.7-22 kW (slow/medium)<br>
                             • DC: 50-500 kW (fast)
@@ -1808,7 +1540,7 @@
                     <div class="form-group">
                         <label for="basePricePerKWH">Price (VND/kWh) <span class="required">*</span></label>
                         <input type="number" id="basePricePerKWH" name="basePricePerKWH" required 
-                               step="100" min="0" placeholder="e.g., 3000, 3500, 4000">
+                               step="1" min="1000" placeholder="e.g., 3000, 3500, 4000">
                         <small>Typical range: 2,500-4,500 VND/kWh</small>
                     </div>
                 </div>
@@ -1903,7 +1635,7 @@
                     <div class="form-group">
                         <label for="editBookingFee">Booking Fee (VND) <span class="required">*</span></label>
                         <input type="number" id="editBookingFee" name="bookingFee" required 
-                               step="1000" min="0" placeholder="e.g., 15000">
+                               step="1" min="1000" placeholder="e.g., 15000">
                         <small>Fee charged for making a booking</small>
                     </div>
                 </div>
@@ -1966,7 +1698,7 @@
                     <div class="form-group">
                         <label for="editMaxPowerKW">Max Power (kW) <span class="required">*</span></label>
                         <input type="number" id="editMaxPowerKW" name="maxPowerKW" required 
-                               step="0.1" min="0" placeholder="e.g., 7.4, 22, 50, 150">
+                               step="0.1" min="1" placeholder="e.g., 7.4, 22, 50, 150">
                         <small id="editPowerHint">
                             • AC: 3.7-22 kW (slow/medium)<br>
                             • DC: 50-500 kW (fast)
@@ -1976,7 +1708,7 @@
                     <div class="form-group">
                         <label for="editBasePricePerKWH">Price (VND/kWh) <span class="required">*</span></label>
                         <input type="number" id="editBasePricePerKWH" name="basePricePerKWH" required 
-                               step="100" min="0" placeholder="e.g., 3000, 3500, 4000">
+                               step="1" min="1000" placeholder="e.g., 3000, 3500, 4000">
                         <small>Typical range: 2,500-4,500 VND/kWh</small>
                     </div>
                 </div>
@@ -3029,7 +2761,7 @@
         } else if (level === 'DC') {
             powerInput.placeholder = 'e.g., 50, 100, 150, 350, 500';
             powerInput.min = '50';
-            powerInput.max = '500';
+            powerInput.max = '400';
             powerHint.innerHTML = '• DC: 50-500 kW (fast charging)<br>Typical: 50 kW, 150 kW, 350 kW';
         }
     });
