@@ -11,7 +11,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Top EV Charging Station Companies in 2024 â Evgrid Demo1HTML Template</title>
+        <title>Top EV Charging Station Companies in 2025</title>
         <meta name="robots" content="noindex, follow">
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">

@@ -127,10 +127,17 @@ public class VehicleController extends HttpServlet {
 
                 boolean added = dao.addVehicle(newVehicle);
                 if (added) {
-                    response.sendRedirect(request.getContextPath() + "/ViewProfileController?success=vehicle_added");
+                    // Get returnUrl from request parameter
+                    String returnUrl = request.getParameter("returnUrl");
+                    // Determine redirect URL based on returnUrl
+                    if (returnUrl != null && returnUrl.contains("ViewChargingController")) {
+//                        response.sendRedirect(request.getContextPath() + "/ViewChargingController?success=vehicle_added");
+                        request.setAttribute("SUCCESS", "Vehicle added successfully!");
+                        request.getRequestDispatcher("ViewChargingController").forward(request, response);
+                    } else {
+                        response.sendRedirect(request.getContextPath() + "/ViewProfileController?success=vehicle_added");
+                    }
                     return;
-//                    response.sendRedirect(request.getContextPath() + "/MainController?action=manageVehicles&success=true");
-//                    request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
                 } else {
                     request.setAttribute("error", "Không thể thêm xe. Vui lòng thử lại!");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);

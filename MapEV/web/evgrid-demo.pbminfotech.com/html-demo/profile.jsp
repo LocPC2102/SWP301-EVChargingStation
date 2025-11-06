@@ -1896,11 +1896,17 @@
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label>Supported Connectors:</label>
-                                                    <input type="hidden" name="supportedConnectors" id="edit_supportedConnectors_${vehicle.vehicleId}" value="${vehicle.supportedConnectors}" />
-                                                    <select id="edit_connectors_select_${vehicle.vehicleId}" class="connectors-select-edit" multiple="multiple" style="width:100%; background-color: #f9fafb;" disabled aria-label="Supported connectors (read-only)" data-vehicle-id="${vehicle.vehicleId}"></select>
-                                                    <small style="color:#6b7280; display:block; margin-top:6px;">These fields are read-only. Only License Plate can be edited.</small>
-                                                </div>
+    <label>Supported Connectors:</label>
+    <input type="text" 
+           name="supportedConnectors" 
+           id="edit_supportedConnectors_text_${vehicle.vehicleId}" 
+           value="${fn:startsWith(vehicle.supportedConnectors, '[') and fn:endsWith(vehicle.supportedConnectors, ']') 
+                  ? fn:substring(vehicle.supportedConnectors, 1, fn:length(vehicle.supportedConnectors) - 1) 
+                  : vehicle.supportedConnectors}" 
+           readonly 
+           style="background-color: #f9fafb; cursor: not-allowed;">
+    <small style="color:#6b7280; display:block; margin-top:6px;">These fields are read-only. Only License Plate can be edited.</small>
+</div>
                                                 <div class="form-actions">
                                                     <button type="submit" class="btn-primary">Update License Plate</button>
                                                     <button type="button" class="btn-secondary" onclick="hideEditForm('${vehicle.vehicleId}')">Cancel</button>
@@ -2019,83 +2025,8 @@
             </div>
         </div>
 
-        <!-- Add Vehicle Modal -->
-        <div id="addVehicleModal" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('addVehicleModal')">&times;</span>
-                <h3>Add New Vehicle</h3>
-                <form id="addVehicleForm" action="${pageContext.request.contextPath}/MainController" method="post">
-                    <input type="hidden" name="action" value="addVehicle">
-                    <input type="hidden" name="userId" value="${sessionScope.user.userId}">
-
-                    <!-- License Plate -->
-                    <div>
-                        <label>License Plate:</label>
-                        <input type="text" name="licensePlate" required
-                               pattern="(^[0-9]{2}[A-Z]-[0-9]{5}$)|(^[0-9]{2}[A-Z][0-9]-[0-9]{4,5}$)"
-                               title="Enter correct format: car (51A-12345) or motorcycle (60G1-57356)">
-                    </div>
-
-                    <!-- Brand Dropdown -->
-                    <div>
-                        <label for="brandSelect">Brand:</label>
-                        <select name="brandName" id="brandSelect" required>
-                            <option value="">-- Select Brand --</option>
-                            <c:forEach var="brand" items="${brandList}">
-                                <option value="${brand}">${brand}</option>
-                            </c:forEach>
-                        </select>
-                    </div>
-
-                    <!-- Model Dropdown -->
-                    <div>
-                        <label for="modelSelect">Model:</label>
-                        <select name="modelName" id="modelSelect" required>
-                            <option value="">-- Select Model --</option>
-                            <c:forEach var="models" items="${brandModelMap}">
-                                <c:forEach var="model" items="${models.value}">
-                                    <option value="${model}">${model}</option>
-                                </c:forEach>
-                            </c:forEach>
-                        </select>
-                    </div>
-
-                    <!-- Battery Capacity -->
-                    <div>
-                        <label for="batteryCapacity">Battery Capacity (kWh):</label>
-                        <input type="number" step="0.01" name="batteryCapacity" id="batteryCapacity" readonly>
-                    </div>
-
-                    <!-- Max AC Power -->
-                    <div>
-                        <label for="maxACPower">Max AC Power (kW):</label>
-                        <input type="number" step="0.01" name="maxACPower" id="maxACPower" readonly>
-                    </div>
-
-                    <!-- Max DC Power -->
-                    <div>
-                        <label for="maxDCPower">Max DC Power (kW):</label>
-                        <input type="number" step="0.01" name="maxDCPower" id="maxDCPower" readonly>
-                    </div>
-
-                    <!-- Supported Connectors -->
-                    <div>
-                        <label for="supportedConnectors">Supported Connectors:</label>
-                        <input type="text" name="supportedConnectors" id="supportedConnectors" readonly>
-                    </div>
-
-                    <!-- Vehicle Status (Full width) -->
-                    <div class="full-width">
-                        <label for="isDefaultCheckbox">Set as Default Vehicle:</label>
-                        <input type="checkbox" id="isDefaultCheckbox" name="isDefault" value="1">
-                    </div>
-                    <small style="color:#6b7280; display:block; margin-top:6px;">
-                        Only one vehicle can be default. Checking this will set this vehicle as default.
-                    </small>
-                    <button type="submit" class="modal-submit-btn full-width-button">Add Vehicle</button>
-                </form>
-            </div>
-        </div>
+        <!-- Include Add Vehicle Modal -->
+        <%@ include file="addVehicleModal.jsp" %>
 
         <!-- Upload Avatar Modal -->
         <div id="uploadAvatarModal" class="modal">
@@ -2286,49 +2217,6 @@
             function showEditForm(vehicleId) {
                 const editForm = document.getElementById('editForm_' + vehicleId);
                 editForm.style.display = 'block';
-
-                // Refresh Select2 when form is shown
-                const $editSelect = $('#edit_connectors_select_' + vehicleId);
-                if ($editSelect.length && $editSelect.hasClass('select2-hidden-accessible')) {
-                    $editSelect.select2('destroy');
-
-                    // Re-initialize with current values
-                    const commonConnectors = ['Type 2', 'CCS2', 'CHAdeMO', 'GB/T', 'Type1'];
-                    const hiddenInput = document.getElementById('edit_supportedConnectors_' + vehicleId);
-
-                    // Clear and re-add options
-                    $editSelect.empty();
-                    commonConnectors.forEach(function (c) {
-                        $editSelect.append(new Option(c, c, false, false));
-                    });
-
-                    // Get current values
-                    let currentValues = [];
-                    if (hiddenInput && hiddenInput.value) {
-                        let rawValue = hiddenInput.value.trim();
-                        if (rawValue.startsWith('[') && rawValue.endsWith(']')) {
-                            rawValue = rawValue.substring(1, rawValue.length - 1);
-                        }
-                        currentValues = rawValue.split(',').map(v => v.trim()).filter(v => v);
-
-                        // Add current values as options
-                        currentValues.forEach(function (val) {
-                            if (!$editSelect.find('option[value="' + val + '"]').length) {
-                                $editSelect.append(new Option(val, val, false, false));
-                            }
-                        });
-                    }
-
-                    // Re-initialize Select2
-                    $editSelect.select2({
-                        tags: true,
-                        tokenSeparators: [',', ';'],
-                        placeholder: 'Type or choose connectors'
-                    });
-
-                    // Set values
-                    $editSelect.val(currentValues).trigger('change');
-                }
             }
 
             function hideEditForm(vehicleId) {

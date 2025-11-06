@@ -273,9 +273,7 @@ public class ChargingSessionController extends HttpServlet {
                 session.setAttribute("stoppedSessionInfo", updatedSessionInfo);
                 session.setAttribute("pendingPayment", true);
 
-//                session.setAttribute("SUCCESS", "Charging session stopped successfully!");
                 response.sendRedirect("ViewChargingController");
-//                response.sendRedirect(request.getContextPath() + "/evgrid-demo.pbminfotech.com/html-demo/dashboardDriver.jsp");
 
             } else {
                 HttpSession session = request.getSession();
