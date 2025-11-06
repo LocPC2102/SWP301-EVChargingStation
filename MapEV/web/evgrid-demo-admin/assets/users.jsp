@@ -3,21 +3,19 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ include file="admin-header.jsp" %>
-<fmt:setLocale value="${sessionScope.currentLocale}" /> 
-<fmt:setBundle basename="i18n.messages" /> 
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 
-<h2><fmt:message key="userList.title" /></h2>
+<h2>User List</h2>
 
 <%-- Khối Thống kê (Giữ nguyên) --%>
 <div class="stat-container">
 
     <%-- Card 1: Total Drivers --%>
     <div class="stat-card">
-        <h4><fmt:message key="user.stats.total" /></h4>
+        <h4>Total Users</h4>
         <%-- Wrapper mới cho nội dung --%>
         <div class="stat-content">
             <%-- Wrapper cho số liệu bên trái --%>
@@ -35,7 +33,7 @@
 
     <%-- Card 2: Pending Drivers --%>
     <div class="stat-card">
-        <h4><fmt:message key="user.stats.pending" /></h4>
+        <h4>Pending Users</h4>
         <div class="stat-content">
             <div class="stat-main">
                 <p>${pendingDrivers}</p>
@@ -50,7 +48,7 @@
 
     <%-- Card 3: Active Drivers --%>
     <div class="stat-card">
-        <h4><fmt:message key="user.stats.active" /></h4>
+        <h4>Active Users</h4>
         <div class="stat-content">
             <div class="stat-main">
                 <p>${activeDrivers}</p>
@@ -65,7 +63,7 @@
 
     <%-- Card 4: Today's Signups --%>
     <div class="stat-card">
-        <h4><fmt:message key="user.stats.today" /></h4>
+        <h4>New Users Today</h4>
         <div class="stat-content">
             <div class="stat-main">
                 <p>${todaySignups}</p>
@@ -111,13 +109,13 @@
             <%-- A1. Select chọn loại search --%>
             <select id="searchTypeSelect" class="search-type-select">
                 <option value="name" ${currentSearchType == 'name' ? 'selected' : ''}>
-                    <fmt:message key="userList.search.name"/>
+                    Username
                 </option>
                 <option value="email" ${currentSearchType == 'email' ? 'selected' : ''}>
-                    <fmt:message key="userList.search.email"/>
+                    Email
                 </option>
                 <option value="phone" ${currentSearchType == 'phone' ? 'selected' : ''}>
-                    <fmt:message key="userList.search.phone"/>
+                    Phone
                 </option>
             </select>
 
@@ -129,9 +127,9 @@
                     </svg>
                 </i>
                 <%-- Đặt placeholder động --%>
-                <fmt:message key="userList.search.name.placeholder" var="namePlaceholder"/>
-                <fmt:message key="userList.search.email.placeholder" var="emailPlaceholder"/>
-                <fmt:message key="userList.search.phone.placeholder" var="phonePlaceholder"/>
+                <c:set var="namePlaceholder" value="Search by name..."/>
+                <c:set var="emailPlaceholder" value="Search by email..."/>
+                <c:set var="phonePlaceholder" value="Search by phone number..."/>
                 <c:set var="currentPlaceholder" value="${namePlaceholder}" />
                 <c:if test="${currentSearchType == 'email'}"><c:set var="currentPlaceholder" value="${emailPlaceholder}" /></c:if>
                 <c:if test="${currentSearchType == 'phone'}"><c:set var="currentPlaceholder" value="${phonePlaceholder}" /></c:if>
@@ -149,12 +147,12 @@
         <div class="filter-actions-wrapper">
             <%-- B1. Filter theo Status (như yêu cầu) --%>
             <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
-                                <option value="" ${empty currentStatusFilter ? 'selected' : ''}><fmt:message key="userList.filter.status"/>...</option>
-                                <option value="Pending" ${currentStatusFilter == 'Pending' ? 'selected' : ''}><fmt:message key="status.user.PENDING" /></option>
-                                <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}><fmt:message key="status.user.ACTIVE" /></option>
-                                <option value="Rejected" ${currentStatusFilter == 'Rejected' ? 'selected' : ''}><fmt:message key="status.user.REJECTED" /></option>
-                                <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}><fmt:message key="status.user.INACTIVE" /></option>
-                                <option value="Banned" ${currentStatusFilter == 'Banned' ? 'selected' : ''}><fmt:message key="status.user.BANNED" /></option>
+                                <option value="" ${empty currentStatusFilter ? 'selected' : ''}>Status</option>
+                                <option value="Pending" ${currentStatusFilter == 'Pending' ? 'selected' : ''}>Pending</option>
+                                <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}>Active</option>
+                                <option value="Rejected" ${currentStatusFilter == 'Rejected' ? 'selected' : ''}>Rejected</option>
+                                <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}>Inactive</option>
+                                <option value="Banned" ${currentStatusFilter == 'Banned' ? 'selected' : ''}>Banned</option>
                             </select>
 
             <%-- B2. Nút Filter (giống hình) --%>
@@ -162,11 +160,11 @@
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.037c0 .684-.31 1.33-.844 1.757l-1.937 1.55A.75.75 0 018 18.25v-5.757a2.25 2.25 0 00-.659-1.59L2.659 6.22A2.25 2.25 0 012 4.629V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
                 </svg>
-                <fmt:message key="button.filter" />
+                Filter
             </button>
 
             <%-- B3. Nút Xóa Lọc --%>
-            <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers" class="btn-clear-filter"><fmt:message key="button.clearFilter" /></a>
+            <a href="${pageContext.request.contextPath}/UserAdminController?action=manageUsers" class="btn-clear-filter">Clear</a>
         </div>
     </form>
 </div>
@@ -196,14 +194,14 @@
     <table>
         <thead>
             <tr>
-                <th><fmt:message key="userList.header.stt" /></th>
-                <th><fmt:message key="userList.header.name" /></th>
-                <th><fmt:message key="userList.header.email" /></th>
-                <th><fmt:message key="userList.header.phone" /></th>
-                <th><fmt:message key="userList.header.role" /></th>
-                <th><fmt:message key="userList.header.wallet" /></th>
-                <th><fmt:message key="userList.header.status" /></th>
-                <th><fmt:message key="userList.header.action" /></th>
+                <th>No</th>
+                <th>Fullname</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>Wallet Balance</th>
+                <th>Status</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -219,7 +217,7 @@
                         <td>${u.role}</td>
                         <td style="min-width: 100px">
                             <span class="wallet-balance-value" data-balance="${u.walletBalance}">******</span>
-                            <fmt:message key="userList.tooltip.toggleBalance" var="toggleTitle"/>
+                            <c:set var="toggleTitle" value="Show/Hide balance"/>
                             <i class="fas fa-eye toggle-balance-visibility" style="cursor: pointer; float:right;" title="${toggleTitle}"></i>
                         </td>
                         <td>
@@ -228,8 +226,7 @@
                             </span>
                         </td>
                         <td class="action-cell"> 
-                            <fmt:message key="button.detail" var="detailTitle"/>
-                            <button type="button" class="btn-icon btn-icon-secondary"
+                            <button type="button" class="btn-detail btn-icon btn-icon-secondary"
                                     title="${detailTitle}"
                                     onclick="window.location.href = '${pageContext.request.contextPath}/UserAdminController?action=viewUserDetail&userId=${u.userId}'">
                                 <i class="fas fa-edit"></i>
@@ -240,7 +237,7 @@
             </c:forEach>
             <c:if test="${count == 0}">
                 <tr>
-                    <td colspan="8" style="text-align: center;"><fmt:message key="userList.noUsersFound" /></td>
+                    <td colspan="8" style="text-align: center;">No matching users found.</td>
                 </tr>
             </c:if>
         </tbody>
@@ -314,174 +311,6 @@
                 </div>
             </c:if>
 </div>
-
-<%-- ============================================= --%>
-<%-- CSS VÀ SCRIPT MỚI --%>
-<%-- ============================================= --%>
-<style>
-    /* --- CSS Nút Bấm Cũ --- */
-    .action-cell {
-        white-space: nowrap; /* Prevent buttons from wrapping */
-    }
-    .btn-icon {
-        display: inline-flex; /* Use flexbox for centering */
-        align-items: center;
-        justify-content: center;
-        width: 32px; /* Fixed width */
-        height: 32px; /* Fixed height */
-        padding: 0; /* Remove default padding */
-        border: none;
-        border-radius: 50%; /* Make it circular */
-        cursor: pointer;
-        transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
-        margin-left: 4px; /* Add a small gap between icons */
-        font-size: 14px; /* Control icon size */
-        vertical-align: middle; /* Align nicely with text if any */
-    }
-
-    /* Secondary color (Detail/View) */
-    .btn-icon-secondary {
-        background-color: #eef2ff; /* Light blue background */
-        color: #4f46e5; /* Blue icon */
-    }
-    .btn-icon-secondary:hover {
-        background-color: #e0e7ff;
-        color: #4338ca;
-        box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
-    }
-
-    body.dark-mode .btn-icon-secondary {
-        background-color: rgba(99, 102, 241, 0.2);
-        color: #a5b4fc;
-    }
-    body.dark-mode .btn-icon-secondary:hover {
-        background-color: rgba(99, 102, 241, 0.3);
-        color: #c7d2fe;
-        box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3);
-    }
-
-    .filter-bar {
-        border:none;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
-    }
-    .pagination-container {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 24px;
-        padding: 20px 0;
-        flex-wrap: wrap;
-        gap: 16px;
-    }
-    .pagination-info {
-        font-size: 14px;
-        color: #6b7280;
-        font-weight: 500;
-    }
-    .pagination-controls {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-    }
-    .page-btn {
-        min-width: 36px;  
-        height: 36px;   
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid #d1d5db;
-        background: white;
-        color: #374151;
-        border-radius: 8px;
-        font-size: 13px;
-        font-weight: 500;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        cursor: pointer;
-        padding: 0 10px;
-    }
-    .page-btn:hover {
-        background: #f9fafb;
-        border-color: #10b981; 
-        color: #10b981;
-    }
-    .page-btn.active {
-        background: #007bff;
-        color: white;
-        border-color: #007bff;
-    }
-    .page-btn i {
-        font-size: 16px; 
-        font-family: "Font Awesome 6 Free";
-        font-weight: 900;
-    }
-    .jump-to-page {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    .jump-to-page span {
-        font-size: 14px;
-        color: #6b7280;
-        font-weight: 500;
-    }
-    .jump-to-page input {
-        width: 55px;
-        height: 36px; 
-        padding: 0 10px;
-        border: 1px solid #d1d5db;
-        border-radius: 8px;
-        font-size: 13px;
-        text-align: center;
-        box-sizing: border-box; 
-    }
-    .jump-to-page input:focus {
-        outline: none;
-        border-color: #007bff;
-        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
-    }
-    .jump-btn {
-        height: 36px;
-        padding: 0 14px;
-        background: #007bff; 
-        color: white;
-        border: none;
-        border-radius: 8px;
-        font-size: 13px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-    .jump-btn:hover {
-        background: #0056b3; 
-    }
-    /* Dark Mode */
-    body.dark-mode .pagination-info,
-    body.dark-mode .jump-to-page span {
-        color: #9ca3af;
-    }
-    body.dark-mode .page-btn {
-        background-color: #374151; 
-        color: #e5e7eb;
-        border-color: #4b5563;
-    }
-    body.dark-mode .page-btn:hover {
-        background-color: #4b5563; 
-        color: white;
-        border-color: #007bff;
-    }
-    body.dark-mode .jump-to-page input {
-        background-color: #374151; 
-        color: #e5e7eb;
-        border-color: #4b5563;
-    }
-    body.dark-mode .jump-to-page input:focus {
-        background-color: #4b5563;
-        border-color: #007bff;
-        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3);
-    }
-</style>
-
 <script>
     document.addEventListener('DOMContentLoaded', function () {
 
@@ -495,8 +324,8 @@
                 const actualBalance = balanceSpan.getAttribute('data-balance');
                 const isMasked = balanceSpan.textContent === '******';
 
-                const showTitle = '<fmt:message key="userList.tooltip.showBalance"/>';
-                const hideTitle = '<fmt:message key="userList.tooltip.hideBalance"/>';
+                const showTitle = 'Show balance';
+                const hideTitle = 'Hide balance';
 
                 if (isMasked) {
                     try {
