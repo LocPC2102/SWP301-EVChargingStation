@@ -2367,7 +2367,7 @@
             }
 
             updateBatteryAndSessionInfo();
-            window.sessionPollingInterval = setInterval(updateBatteryAndSessionInfo, 1000);
+//            window.sessionPollingInterval = setInterval(updateBatteryAndSessionInfo, 1000);
 
             window.addEventListener('beforeunload', function () {
                 if (window.sessionPollingInterval) {

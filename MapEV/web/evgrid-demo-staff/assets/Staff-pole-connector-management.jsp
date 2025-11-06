@@ -16,8 +16,9 @@
     <head>
         <meta charset="UTF-8">
         <title>Poles & Connectors - EVGrid Staff</title>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <!--<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">-->
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link href='https://cdn.boxicons.com/3.0.3/fonts/basic/boxicons.min.css' rel='stylesheet'>
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/css/responsive.css">
         <style>
             * {
@@ -793,7 +794,7 @@
                             document.getElementById('modalTitle').textContent = connector.type + ' - ' + connector.position;
                             
                             let html = '<div class="info-section">';
-                            html += '<h3 style="color: #1f2937;">🔌 Connector Information</h3>';
+                            html += '<h3 style="color: #1f2937;"><i class=\'bx bxs-plug\'></i> Connector Information</h3>';
                             html += '<div class="info-grid">';
                             html += '<div class="info-item"><span class="info-label">Pole Name</span><span class="info-value">' + poleName + '</span></div>';
                             html += '<div class="info-item"><span class="info-label">Type</span><span class="info-value">' + connector.type + '</span></div>';
@@ -809,7 +810,7 @@
                             if (connector.currentUser) {
                             html += '<div class="info-section">';
                             html += '<h3 style="' + (connector.status === 'Booking' ? 'color: #3b82f6;' : 'color: #f59e0b;') + '">';
-                            html += connector.status === 'Booking' ? '📅 Booking Info' : '👤 User Info';
+                            html += connector.status === 'Booking' ? '<i class=\'bx bxs-user-detail\'></i> Booking Info' : '<i class=\'bx bxs-user-detail\'></i> User Info';
                             html += '</h3>';
                             html += '<div class="info-grid">';
                             html += '<div class="info-item"><span class="info-label">Name</span><span class="info-value">' + connector.currentUser.name + '</span></div>';
@@ -840,7 +841,7 @@
 
                             // Add Report Incident button
                             html += '<div class="modal-actions">';
-                            html += '<a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff-report-incidents.jsp?poleId=' + poleId + '&poleName=' + encodeURIComponent(poleName) + '&connectorId=' + connectorId + '&connectorName=' + encodeURIComponent(connector.type + ' - ' + connector.position) + '" class="btn btn-danger">⚠️ Report Incident</a>';
+                            html += '<a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff-report-incidents.jsp?poleId=' + poleId + '&poleName=' + encodeURIComponent(poleName) + '&connectorId=' + connectorId + '&connectorName=' + encodeURIComponent(connector.type + ' - ' + connector.position) + '" class="btn btn-danger"><i class=\'bxr bx-alert-triangle\'></i> Report Incident</a>';
                             html += '</div>';
 
                             document.getElementById('modalContent').innerHTML = html;

@@ -10,6 +10,7 @@
         <title>EV Charging Map - Dropdown Under Search</title>
         <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link href='https://cdn.boxicons.com/3.0.3/fonts/basic/boxicons.min.css' rel='stylesheet'>
         <style>
             :root {
                 --bs-green: #198754;
@@ -1968,7 +1969,7 @@
                 let connectorsHtml = '';
                 if (isStationInactive) {
                     connectorsHtml = '<div style="background:#fee2e2;padding:16px;border-radius:8px;text-align:center;border-left:4px solid #dc3545;">' +
-                            '<div style="font-size:18px;margin-bottom:8px;">⚠️</div>' +
+                            '<div style="font-size:28px; color:#dc3545; margin-bottom:8px;"><i class=\'bxr bx-location-x\'></i></div>' +
                             '<div style="font-size:14px;color:#991b1b;font-weight:600;">Station Unavailable</div>' +
                             '<div style="font-size:13px;color:#7f1d1d;margin-top:4px;">This station is currently ' + station.status.toLowerCase() + '.</div>' +
                             '</div>';
@@ -2061,7 +2062,7 @@
                     });
                     connectorsHtml += '<div style="background:#e8f5e9;padding:12px;border-radius:8px;margin-top:12px;border-left:4px solid #2e7d32;">' +
                             '<div style="font-size:13px;color:#1b5e20;font-weight:600;display:flex;align-items:center;gap:8px;">' +
-                            '<span style="font-size:18px;">💳</span>' +
+                            '<i class=\'bxr bx-credit-card-alt\' style=\'font-size:18px;\'></i>' +
                             '<span>Booking Fee: ' + stationBookingFee.toLocaleString('vi-VN') + ' VND</span>' +
                             '</div>' +
                             '<div style="font-size:11px;color:#2e7d32;margin-top:4px;margin-left:26px;">Valid for 30 minutes • Refundable if used</div>' +

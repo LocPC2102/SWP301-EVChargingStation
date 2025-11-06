@@ -18,8 +18,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Charging History - EVGrid Staff</title>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <!--<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">-->
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/css/responsive.css">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
         <style>
             * {
                 margin: 0;
@@ -578,7 +579,8 @@
                             <div class="stat-header">
                                 <div class="stat-icon">
                                     <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 
+                                          2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
                                     </svg>
                                 </div>
                                 <div class="stat-info">
@@ -743,7 +745,7 @@
                     <!-- Driver Information -->
                     <div class="detail-section">
                         <div class="section-subtitle">
-                            <span class="section-icon">👤</span>
+                            <i class='bx bxs-user-detail' ></i>
                             Driver Information
                         </div>
                         <div class="detail-grid">
@@ -769,7 +771,7 @@
                     <!-- Vehicle Information -->
                     <div class="detail-section">
                         <div class="section-subtitle">
-                            <span class="section-icon">🚗</span>
+                            <i class='bx bxs-car' ></i>
                             Vehicle Information
                         </div>
                         <div class="detail-grid">
@@ -795,7 +797,7 @@
                     <!-- Session Information -->
                     <div class="detail-section">
                         <div class="section-subtitle">
-                            <span class="section-icon">⚡</span>
+                            <i class='bx bx-clipboard' ></i>
                             Session Information
                         </div>
                         <div class="detail-grid">
@@ -833,7 +835,7 @@
                     <!-- Billing Information -->
                     <div class="detail-section">
                         <div class="section-subtitle">
-                            <span class="section-icon">💰</span>
+                            <i class='bx bxs-credit-card' ></i>
                             Billing Information
                         </div>
                         <div class="highlight-box">

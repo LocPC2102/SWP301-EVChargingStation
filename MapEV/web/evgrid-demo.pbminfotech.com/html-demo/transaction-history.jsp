@@ -38,11 +38,12 @@
                 flex-direction: column;
                 min-height: 100vh;
                 margin-top: 80px;
+                padding: 32px;
+                background: #f9f9f9;
             }
 
             .content-wrapper {
-                padding: 32px;
-                max-width: 1400px;
+                max-width: 1200px;
                 width: 100%;
                 margin: 0 auto;
             }
@@ -68,66 +69,17 @@
                 border-left: 4px solid #ef4444;
             }
 
-            .verified-badge {
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                padding: 4px 12px;
-                background: #d1fae5;
-                color: #065f46;
-                border-radius: 20px;
-                font-size: 12px;
-                font-weight: 500;
-            }
-
-            .verified-badge i {
-                color: #10b981;
-                font-size: 14px;
-            }
-
-            /* Page Header */
-            .page-header {
-                margin-bottom: 32px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-
-            .page-title {
-                font-size: 28px;
-                font-weight: 700;
-                color: #1f2937;
-            }
-
-            .balance-info {
-                text-align: right;
-            }
-
-            .balance-label {
-                font-size: 14px;
-                color: #6b7280;
-                margin-bottom: 4px;
-            }
-
-            .balance-amount {
-                font-size: 24px;
-                font-weight: 700;
-                color: #10b981;
-            }
-
             /* Filter Section */
             .filter-section {
                 background: white;
                 border-radius: 16px;
                 padding: 24px;
                 margin-bottom: 24px;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-                border: 1px solid #e5e7eb;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             }
 
             .filter-row {
                 display: flex;
-                /*justify-content: space-between;*/
                 align-items: center;
                 flex-wrap: wrap;
                 gap: 16px;
@@ -148,6 +100,13 @@
             .filter-tabs {
                 display: flex;
                 gap: 12px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .filter-tabs::-webkit-scrollbar {
+                display: none;
             }
 
             .filter-tab {
@@ -161,6 +120,8 @@
                 cursor: pointer;
                 transition: all 0.3s ease;
                 margin-bottom: 20px;
+                white-space: nowrap;
+                flex-shrink: 0;
             }
 
             .filter-tab:hover {
@@ -175,9 +136,8 @@
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
             }
 
-            /* Dropdown for Status */
             .filter-dropdown {
-                appearance: none; /* Xóa style mặc định của trình duyệt */
+                appearance: none;
                 padding: 8px 12px;
                 border: 1px solid #d1d5db;
                 border-radius: 8px;
@@ -195,19 +155,10 @@
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
 
-            /* Focus effect */
             .filter-dropdown:focus {
                 outline: none;
                 border-color: #10b981;
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-            }
-
-            /* Option styling */
-            .filter-dropdown option {
-                font-size: 14px;
-                color: #374151;
-                background: white;
-                padding: 8px;
             }
 
             .date-filters {
@@ -245,41 +196,44 @@
                 box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
             }
 
-            /* Transaction Table */
+            /* Transaction Section */
             .transaction-section {
                 background: white;
                 border-radius: 16px;
-                padding: 28px;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-                border: 1px solid #e5e7eb;
+                padding: 0;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                overflow: hidden;
             }
 
+            /* Desktop Table */
             .table-container {
                 overflow-x: auto;
+                display: block;
             }
 
             .transaction-table {
                 width: 100%;
                 border-collapse: collapse;
+                display: table;
             }
 
             .transaction-table th {
-                background: #f9fafb;
-                padding: 14px 16px;
+                background: #f8fafc;
+                padding: 16px 20px;
                 text-align: left;
                 font-size: 13px;
                 font-weight: 600;
                 color: #374151;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
-                border-bottom: 2px solid #e5e7eb;
+                border-bottom: 1px solid #e5e7eb;
             }
 
             .transaction-table td {
-                padding: 16px;
+                padding: 20px;
                 border-bottom: 1px solid #f3f4f6;
                 font-size: 14px;
-                color: #1f2937;
+                color: #111827;
             }
 
             .transaction-row {
@@ -290,52 +244,147 @@
                 background-color: #f9fafb;
             }
 
+            /* Mobile Cards - Hidden by default */
+            .transaction-cards {
+                display: none;
+                padding: 8px;
+            }
+
+            .transaction-card {
+                background: white;
+                border: 1px solid #e5e7eb;
+                border-radius: 12px;
+                padding: 12px;
+                margin-bottom: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+
+            .transaction-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 8px;
+                padding-bottom: 8px;
+                border-bottom: 1px solid #f3f4f6;
+            }
+
+            .card-date {
+                font-size: 12px;
+                color: #6b7280;
+                font-weight: 500;
+            }
+
+            .card-body {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .card-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 12px;
+            }
+
+            .card-label {
+                color: #6b7280;
+                font-weight: 500;
+            }
+
+            .card-value {
+                color: #111827;
+                font-weight: 600;
+                text-align: right;
+                font-size: 12px;
+            }
+
+            .card-amount {
+                font-size: 15px;
+                color: #10b981;
+                font-weight: 700;
+            }
+
+            .card-footer {
+                margin-top: 8px;
+                padding-top: 8px;
+                border-top: 1px solid #f3f4f6;
+            }
+
             .status-badge {
-                font-size: 12px; /* Tăng kích thước chữ */
-                font-weight: 700; /* Tăng độ đậm của chữ */
-                text-transform: uppercase; /* Chuyển chữ thành in hoa */
-                letter-spacing: 0.5px; /* Tăng khoảng cách giữa các chữ */
+                font-size: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
                 display: inline-block;
-                color: inherit; /* Giữ màu chữ */
-                background: none; /* Không có nền */
-                border: none; /* Không có viền */
             }
 
-            /* Completed Status */
             .status-badge.completed {
-                color: #14b8a6; /* Xanh ngọc sáng hơn nữa */
+                color: #14b8a6;
             }
 
-            /* Pending Status */
             .status-badge.pending {
-                color: #f59e0b; /* Cam sáng hơn nữa */
+                color: #f59e0b;
             }
 
-            /* Failed Status */
             .status-badge.failed {
-                color: #ef4444; /* Đỏ sáng hơn nữa */
+                color: #ef4444;
             }
 
-            /* Cancelled Status */
             .status-badge.cancelled {
-                color: #9ca3af; /* Xám sáng hơn nữa */
+                color: #9ca3af;
             }
 
             .payment-badge {
-                font-size: 13px;
+                font-size: 11px;
                 color: #6b7280;
+                font-weight: 600;
+                padding: 4px 10px;
+                border-radius: 20px;
+                display: inline-block;
+                text-align: center;
+            }
+
+            .payment-badge.charge-payment,
+            .payment-badge.subscription-payment {
+                background: linear-gradient(135deg, #bae6fd, #7dd3fc);
+                color: #0369a1;
+            }
+
+            .payment-badge.wallet-topup {
+                background: linear-gradient(135deg, #FFE5D0, #FFC4A3);
+                color: #B35C2D;
+            }
+
+            .payment-badge.cash-topup {
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                color: #065f46;
+            }
+
+            .payment-badge.booking {
+                background: linear-gradient(135deg, #FFDAD6, #FFB7B2);
+                color: #B23A2E;
             }
 
             .detail-btn {
-                padding: 8px 16px;
+                padding: 6px 14px;
                 background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
                 border: none;
                 border-radius: 8px;
-                font-size: 13px;
+                font-size: 12px;
                 font-weight: 500;
                 cursor: pointer;
                 transition: all 0.3s ease;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
             }
 
             .detail-btn:hover {
@@ -344,21 +393,32 @@
                 transform: translateY(-2px);
             }
 
+            .detail-btn i {
+                font-size: 16px;
+            }
+
             .empty-state {
                 text-align: center;
                 padding: 60px 20px;
-                color: #9ca3af;
+                color: #6b7280;
+            }
+
+            .empty-state i {
+                font-size: 64px;
+                margin-bottom: 16px;
+                color: #d1d5db;
             }
 
             .empty-state p {
                 font-size: 16px;
                 font-weight: 500;
                 margin-bottom: 8px;
+                color: #111827;
             }
 
             .empty-state small {
                 font-size: 14px;
-                color: #d1d5db;
+                color: #6b7280;
             }
 
             /* Modal */
@@ -377,47 +437,41 @@
 
             .modal-content {
                 background-color: white;
-                margin: 5% auto;
-                padding: 32px;
+                margin: 3% auto;
+                padding: 28px;
                 border-radius: 16px;
                 width: 90%;
-                max-width: 700px;
+                max-width: 500px;
                 box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                max-height: 94vh;
+                overflow-y: auto;
+                position: relative;
             }
 
             .close-btn {
                 position: absolute;
-                top: 20px;
-                right: 24px;
-                width: 32px;
-                height: 32px;
+                top: 16px;
+                right: 20px;
+                width: 30px;
+                height: 30px;
                 border: none;
                 border-radius: 50%;
                 background: #f3f4f6;
                 color: #6b7280;
-                font-size: 18px;
-                font-weight: 600;
                 cursor: pointer;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 transition: all 0.2s ease;
                 z-index: 10;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             }
 
             .close-btn:hover {
                 background: #808080;
                 color: white;
                 transform: scale(1.1);
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
             }
 
-            .close-btn:active {
-                transform: scale(0.95);
-            }
-
-            /* Alternative modern close icon */
             .close-btn::before {
                 content: '';
                 position: absolute;
@@ -442,11 +496,12 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                margin-bottom: 24px;
+                margin-bottom: 12px;
+                padding-right: 30px;
             }
 
             .modal-title {
-                font-size: 20px;
+                font-size: 16px;
                 font-weight: 700;
                 color: #1f2937;
             }
@@ -460,33 +515,33 @@
                 position: relative;
                 background: #f3f4f6;
                 border-radius: 10px;
-                padding: 4px;
+                padding: 3px;
                 display: flex;
-                gap: 4px;
+                gap: 3px;
             }
 
             .switch-slider {
                 position: absolute;
-                width: calc(50% - 4px);
-                height: calc(100% - 8px);
+                width: calc(50% - 3px);
+                height: calc(100% - 6px);
                 background: linear-gradient(135deg, #10b981, #059669);
                 border-radius: 8px;
                 transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-                top: 4px;
-                left: 4px;
+                top: 3px;
+                left: 3px;
                 box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
             }
 
             .switch-slider.bill {
-                left: calc(50% + 0px);
+                left: calc(50%);
             }
 
             .switch-option {
-                padding: 8px 20px;
+                padding: 6px 16px;
                 background: transparent;
                 border: none;
                 border-radius: 8px;
-                font-size: 14px;
+                font-size: 13px;
                 font-weight: 500;
                 color: #6b7280;
                 cursor: pointer;
@@ -522,282 +577,78 @@
             .info-grid {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
-                gap: 16px;
+                gap: 6px;
+                row-gap: 8px;
             }
 
             .info-item {
                 display: flex;
                 flex-direction: column;
-                gap: 6px;
+                gap: 2px;
             }
 
             .info-label {
-                font-size: 13px;
+                font-size: 10px;
                 color: #6b7280;
                 font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
             }
 
             .info-value {
-                font-size: 15px;
+                font-size: 12px;
                 color: #1f2937;
-                font-weight: 500;
+                font-weight: 600;
+                line-height: 1.3;
             }
 
             .transaction-id,
             .invoice-number {
                 font-family: 'Courier New', monospace;
-                font-size: 13px;
+                font-size: 11px;
                 color: #059669;
                 background: #ecfdf5;
-                padding: 4px 8px;
-                border-radius: 6px;
+                padding: 2px 6px;
+                border-radius: 4px;
                 display: inline-block;
-                width: fit-content; /* Tự động điều chỉnh chiều rộng theo nội dung */
-                text-align: center;
+                width: fit-content;
+                line-height: 1.4;
             }
 
             .amount-highlight {
-                font-size: 18px;
+                font-size: 15px;
                 font-weight: 700;
                 color: #10b981;
+                line-height: 1.3;
             }
 
             .bill-summary {
                 display: flex;
                 flex-direction: column;
-                gap: 16px;
+                gap: 8px;
             }
 
             .bill-row {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                padding-bottom: 16px;
+                padding-bottom: 8px;
                 border-bottom: 1px solid #f3f4f6;
             }
 
             .bill-label {
-                font-size: 14px;
+                font-size: 10px;
                 color: #6b7280;
                 font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
             }
 
             .bill-value {
-                font-size: 15px;
+                font-size: 12px;
                 color: #1f2937;
                 font-weight: 600;
-            }
-
-            /* Responsive */
-            @media (max-width: 1024px) {
-                .main-content {
-                    margin-left: 0;
-                    margin-top: 140px;
-                }
-
-                .info-grid {
-                    grid-template-columns: 1fr;
-                }
-            }
-
-            @media (max-width: 768px) {
-                .content-wrapper {
-                    padding: 20px;
-                }
-
-                .page-header {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 16px;
-                }
-
-                .transaction-table {
-                    font-size: 12px;
-                }
-
-                .transaction-table th,
-                .transaction-table td {
-                    padding: 10px 8px;
-                }
-
-                .filter-tabs {
-                    gap: 8px;
-                }
-
-                .filter-tab {
-                    font-size: 13px;
-                    padding: 6px 14px;
-                }
-                .filter-row {
-                    /* [Source 22] - Xếp chồng các nhóm filter */
-                    flex-direction: column;
-                    align-items: flex-start;
-                }
-
-                .date-filters {
-                    /* [Source 229] - Xếp chồng bộ lọc ngày */
-                    flex-direction: column;
-                    align-items: flex-start;
-                }
-
-                .date-range {
-                    /* [Source 42] - Sắp xếp lại cho đẹp */
-                    margin-bottom: 8px;
-                }
-
-                .transaction-table {
-                    /* [Source 51] - Giúp bẻ từ nếu cột quá hẹp */
-                    table-layout: fixed;
-                    word-break: break-word;
-                }
-            }
-
-            .transaction-row.has-sessions {
-                cursor: pointer;
-                position: relative;
-            }
-
-            .transaction-row.has-sessions:hover {
-                background-color: #f0f9ff;
-            }
-
-            .transaction-row.has-sessions::after {
-                content: "▼";
-                position: absolute;
-                right: 16px;
-                top: 50%;
-                transform: translateY(-50%);
-                color: #3b82f6;
-                font-size: 12px;
-                transition: transform 0.3s ease;
-            }
-
-            .transaction-row.has-sessions.expanded::after {
-                transform: translateY(-50%) rotate(180deg);
-            }
-
-            .transaction-row:not(.has-sessions) {
-                cursor: default;
-            }
-
-            /* Charging Payment badge style */
-            .payment-badge.charge-payment {
-                background: linear-gradient(135deg, #bae6fd, #7dd3fc); /* Xanh pastel nhạt đến đậm */
-                color: #0369a1; /* Xanh đậm */
-                font-weight: 600;
-                padding: 6px 12px;
-                border-radius: 20px;
-                display: inline-block;
-                text-align: center;
-            }
-            .payment-badge.subscription-payment {
-                background: linear-gradient(135deg, #bae6fd, #7dd3fc); /* Xanh pastel nhạt đến đậm */
-                color: #0369a1; /* Xanh đậm */
-                font-weight: 600;
-                padding: 6px 12px;
-                border-radius: 20px;
-                display: inline-block;
-                text-align: center;
-            }
-
-            /* Wallet Topup */
-            .payment-badge.wallet-topup {
-                background: linear-gradient(135deg, #FFE5D0, #FFC4A3); /* Da pastel nhạt đến đậm */
-                color: #B35C2D; /* Cam đất đậm */
-                font-weight: 600;
-                padding: 6px 12px;
-                border-radius: 20px;
-                display: inline-block;
-                text-align: center;
-            }
-
-            .payment-badge.cash-topup {
-                background: linear-gradient(135deg, #d1fae5, #a7f3d0); /* Pastel xanh lá nhạt -> xanh lá trung tính */
-                color: #065f46; /* Xanh lá đậm cho chữ */
-                font-weight: 600;
-                padding: 6px 12px;
-                border-radius: 20px;
-                display: inline-block;
-                text-align: center;
-            }
-
-            .payment-badge.subscription-payment {
-                background: linear-gradient(135deg, #f3e8ff, #c4b5fd); /* Purple pastel gradient */
-                color: #5b21b6; /* Darker purple for text */
-                font-weight: 600;
-                padding: 6px 12px;
-                border-radius: 20px;
-                display: inline-block;
-                text-align: center;
-            }
-
-            .payment-badge.booking {
-                background: linear-gradient(135deg, #FFDAD6, #FFB7B2); /* Cam pastel nhạt đến đậm */
-                color: #B23A2E; /* Cam đậm cho chữ */
-                font-weight: 600;
-                padding: 6px 12px;
-                border-radius: 20px;
-                display: inline-block;
-                text-align: center;
-            }
-
-            /* Session content animation */
-            .session-row {
-                display: none;
-                transition: all 0.3s ease;
-            }
-
-            /* Session content - mặc định đóng */
-            .session-content {
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.3s ease;
-                background: #f8fafc;
-                border-radius: 8px;
-                margin: 8px 0;
-            }
-
-            /* Session content khi mở */
-            .session-content.open {
-                max-height: 1000px; /* Đủ lớn để chứa content */
-                padding: 16px;
-            }
-            /* Table trong session content */
-            .session-content table {
-                width: 100%;
-                border-collapse: collapse;
-                margin: 0;
-                background: white;
-                border-radius: 6px;
-                overflow: hidden;
-                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            }
-
-            .session-content th,
-            .session-content td {
-                padding: 12px;
-                text-align: left;
-                border-bottom: 1px solid #e5e7eb;
-            }
-
-            .session-content th {
-                background: #f9fafb;
-                font-weight: 600;
-                color: #374151;
-                font-size: 13px;
-            }
-
-            .session-content td {
-                font-size: 14px;
-                color: #6b7280;
-            }
-
-            .session-content tr:last-child td {
-                border-bottom: none;
-            }
-
-            .session-content tr:hover {
-                background: #f9fafb;
+                line-height: 1.3;
             }
 
             /* Toast Notification */
@@ -814,8 +665,8 @@
 
             .toast {
                 pointer-events: auto;
-                background: rgba(255, 255, 255, 0.8); /* Màu trắng với độ trong suốt 80% */
-                backdrop-filter: blur(10px); /* Làm mờ nền phía sau */
+                background: rgba(255, 255, 255, 0.8);
+                backdrop-filter: blur(10px);
                 border-radius: 12px;
                 padding: 16px 20px;
                 box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
@@ -1050,17 +901,166 @@
                 box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
             }
 
-            /* Responsive Pagination */
+            /* Responsive */
+            @media (max-width: 1024px) {
+                .main-content {
+                    margin-left: 0;
+                    margin-top: 140px;
+                }
+
+                .info-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
             @media (max-width: 768px) {
+                .main-content {
+                    padding: 16px;
+                }
+                
+                .content-wrapper {
+                    max-width: 340px;
+                }
+
+                .filter-section {
+                    padding: 20px;
+                    margin-bottom: 20px;
+                }
+
+                .transaction-section {
+                    padding: 0;
+                }
+
+                .filter-row {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .filter-group {
+                    width: 100%;
+                }
+
+                .filter-tab {
+                    padding: 8px 16px;
+                    font-size: 13px;
+                    margin-bottom: 0;
+                }
+
+                .filter-dropdown {
+                    width: 100%;
+                    padding: 10px 32px 10px 12px;
+                    margin-bottom: 0;
+                }
+
+                .date-filters {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    width: 100%;
+                }
+
+                .date-input {
+                    width: 100%;
+                    padding: 10px 12px;
+                }
+
+                /* Hide table, show cards on mobile */
+                .table-container {
+                    display: none !important;
+                }
+
+                .transaction-cards {
+                    display: block !important;
+                    padding: 0;
+                }
+                
+                .transaction-card {
+                    max-width: 480px;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+
+                .modal-content {
+                    margin: 5% auto;
+                    padding: 20px;
+                    width: 95%;
+                    max-width: 420px;
+                    max-height: 90vh;
+                }
+
+                .modal-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 12px;
+                    margin-bottom: 16px;
+                    padding-right: 30px;
+                }
+
+                .modal-title {
+                    font-size: 15px;
+                }
+
+                .switch-toggle {
+                    width: 100%;
+                }
+
+                .switch-option {
+                    flex: 1;
+                    text-align: center;
+                    padding: 6px 14px;
+                    font-size: 12px;
+                }
+
+                .info-grid {
+                    gap: 6px;
+                    row-gap: 20px;
+                }
+
+                .info-label {
+                    font-size: 10px;
+                }
+
+                .info-value {
+                    font-size: 12px;
+                }
+
+                .transaction-id,
+                .invoice-number {
+                    font-size: 11px;
+                    padding: 2px 6px;
+                }
+
+                .amount-highlight {
+                    font-size: 14px;
+                }
+
+                .bill-summary {
+                    gap: 8px;
+                }
+
+                .bill-row {
+                    padding-bottom: 12px;
+                }
+
+                .bill-label {
+                    font-size: 10px;
+                }
+
+                .bill-value {
+                    font-size: 12px;
+                }
+
                 .pagination-container {
                     flex-direction: column;
                     align-items: stretch;
+                    gap: 16px;
+                    padding: 20px 16px;
                 }
 
                 .pagination-info,
                 .jump-to-page {
                     justify-content: center;
                     text-align: center;
+                    width: 100%;
                 }
 
                 .pagination-controls {
@@ -1069,9 +1069,40 @@
                 }
 
                 .page-btn {
-                    min-width: 36px;
-                    height: 36px;
+                    min-width: 38px;
+                    height: 38px;
                     font-size: 13px;
+                }
+
+                .toast-container {
+                    top: 12px;
+                    right: 12px;
+                    left: 12px;
+                }
+
+                .toast {
+                    min-width: auto;
+                    max-width: none;
+                }
+
+                .detail-btn {
+                    width: 100%;
+                    justify-content: center;
+                    padding: 10px 16px;
+                    font-size: 13px;
+                }
+
+                .empty-state {
+                    padding: 60px 20px;
+                }
+
+                .status-badge {
+                    font-size: 11px;
+                }
+
+                .payment-badge {
+                    font-size: 12px;
+                    padding: 5px 10px;
                 }
             }
         </style>
@@ -1090,22 +1121,19 @@
                 <div class="content-wrapper">
                     <!-- Filters -->
                     <div class="filter-section">
-                        <!-- Filter Transaction Type -->
                         <div class="filter-row">
                             <div class="filter-group">
                                 <label class="filter-label">Transaction Type:</label>
                                 <div class="filter-tabs">
                                     <button class="filter-tab transaction-type active" onclick="filterTransactionsByType('all')">All</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('charge-payment')">Charge Payment</button>
-                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('subscription-payment')">Subsription Payment</button>
+                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('subscription-payment')">Subscription Payment</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('wallet-topup')">Wallet Topup</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('cash-topup')">Cash Topup</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('booking')">Booking</button>
-
                                 </div>
                             </div>
 
-                            <!-- Filter Status -->
                             <div class="filter-group">
                                 <label class="filter-label">Status:</label>
                                 <select class="filter-dropdown" onchange="filterTransactions(this.value)">
@@ -1118,7 +1146,6 @@
                             </div>
                         </div>
 
-                        <!-- Date Filters -->
                         <form id="dateFilterForm" action="TransactionController" method="get">
                             <input type="hidden" name="action" value="filterByDate">
                             <div class="date-filters">
@@ -1135,14 +1162,15 @@
                         </form>
                     </div>
 
-                    <!-- Transaction Table -->
+                    <!-- Transaction Table & Cards -->
                     <div class="transaction-section">
+                        <!-- Desktop Table -->
                         <div class="table-container">
                             <table class="transaction-table">
                                 <thead>
                                     <tr>
                                         <th>Transaction Date</th>
-                                        <th>Total amount</th>
+                                        <th>Total Amount</th>
                                         <th>Wallet Balance After</th>
                                         <th>Status</th>
                                         <th>Transaction Type</th>
@@ -1154,15 +1182,8 @@
                                         <c:when test="${not empty requestScope.transactions}">
                                             <c:forEach var="t" items="${requestScope.transactions}">
                                                 <tr class="transaction-row" data-status="${fn:toLowerCase(t.status)}">
-                                                    <!-- Transaction Date -->
                                                     <td><fmt:formatDate value="${t.createdAt}" pattern="dd/MM/yyyy - HH:mm" /></td>
-
-                                                    <!-- Total Amount -->
-                                                    <td>
-                                                        <fmt:formatNumber value="${t.amount}" pattern="#,### VND"/>
-                                                    </td>
-
-                                                    <!-- Wallet Balance After -->
+                                                    <td><fmt:formatNumber value="${t.amount}" pattern="#,### VND"/></td>
                                                     <td>
                                                         <c:choose>
                                                             <c:when test="${not empty t.walletBalanceAfter}">
@@ -1171,8 +1192,6 @@
                                                             <c:otherwise>--</c:otherwise>
                                                         </c:choose>
                                                     </td>
-
-                                                    <!-- Status -->
                                                     <td>
                                                         <span class="status-badge ${fn:toLowerCase(t.status)}">
                                                             <c:choose>
@@ -1184,8 +1203,6 @@
                                                             </c:choose>
                                                         </span>
                                                     </td>
-
-                                                    <!-- Transaction Type -->
                                                     <td>
                                                         <span class="payment-badge
                                                               <c:if test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>charge-payment</c:if>
@@ -1203,21 +1220,18 @@
                                                             </c:choose>
                                                         </span>
                                                     </td>
-
-                                                    <!-- Action -->
                                                     <td>
                                                         <button type="button" class="detail-btn"
                                                                 data-id="${t.transactionId}"
                                                                 data-invoicenumber="${not empty t.invoiceNumber ? t.invoiceNumber : '-'}"
                                                                 data-createdat="<fmt:formatDate value='${t.createdAt}' pattern='dd/MM/yyyy HH:mm'/>"
-                                                                data-amount="<fmt:formatNumber value='${t.amount}'  pattern="#,### VND"/>"
-                                                                data-walletbalancebefore="<c:choose><c:when test='${not empty t.walletBalanceBefore}'><fmt:formatNumber value='${t.walletBalanceBefore}'  pattern="#,### VND"/></c:when><c:otherwise>-</c:otherwise></c:choose>"
-                                                                data-walletbalanceafter="<c:choose><c:when test='${not empty t.walletBalanceAfter}'><fmt:formatNumber value='${t.walletBalanceAfter}'  pattern="#,### VND"/></c:when><c:otherwise>-</c:otherwise></c:choose>"
-                                                                data-paymentdetails="${fn:escapeXml(t.paymentDetails)}"
+                                                                data-amount="<fmt:formatNumber value='${t.amount}' pattern="#,### VND"/>"
+                                                                data-walletbalancebefore="<c:choose><c:when test='${not empty t.walletBalanceBefore}'><fmt:formatNumber value='${t.walletBalanceBefore}' pattern="#,### VND"/></c:when><c:otherwise>-</c:otherwise></c:choose>"
+                                                                data-walletbalanceafter="<c:choose><c:when test='${not empty t.walletBalanceAfter}'><fmt:formatNumber value='${t.walletBalanceAfter}' pattern="#,### VND"/></c:when><c:otherwise>-</c:otherwise></c:choose>"
                                                                 data-transactiontype="<c:choose>
-                                                                    <c:when test='${fn:toUpperCase(t.transactionType) == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
-                                                                    <c:when test='${fn:toUpperCase(t.transactionType) == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
-                                                                    <c:when test='${fn:toUpperCase(t.transactionType) == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                                    <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                                    <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
+                                                                    <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
                                                                     <c:otherwise>${t.transactionType}</c:otherwise>
                                                                 </c:choose>"
                                                                 data-status="<c:choose>
@@ -1234,11 +1248,10 @@
                                                                 data-vehicleinfo="<c:if test='${not empty t.vehicleBrand and not empty t.vehicleModel}'>${t.vehicleBrand} ${t.vehicleModel}</c:if>"
                                                                 data-energydeliveredkwh="<c:if test='${not empty t.energyDeliveredKWH}'><fmt:formatNumber value='${t.energyDeliveredKWH}' type='number' minFractionDigits='2' maxFractionDigits='2'/> kWh</c:if>"
                                                                 data-userfullname="${not empty t.userFullName ? t.userFullName : '-'}"
-                                                                <%--Neww--%>
                                                                 data-freeKWhUsed="<c:if test='${not empty t.freeKWhUsed}'><fmt:formatNumber value='${t.freeKWhUsed}' type='number' minFractionDigits='2' maxFractionDigits='2'/></c:if>"
                                                                 data-subscriptionName="${not empty t.subscriptionPlanName ? t.subscriptionPlanName : ''}"
                                                                 onclick="openModal(this)">
-                                                            Details & Bill
+                                                            <i class='bx bx-receipt'></i> Details & Bill
                                                         </button>
                                                     </td>
                                                 </tr>
@@ -1246,8 +1259,9 @@
                                         </c:when>
                                         <c:otherwise>
                                             <tr>
-                                                <td colspan="5" class="empty-state">
-                                                    <p>No transaction data</p>
+                                                <td colspan="6" class="empty-state">
+                                                    <i class='bx bx-wallet'></i>
+                                                    <p>No Transaction Data</p>
                                                     <small>Make your first electric charging transaction!</small>
                                                 </td>
                                             </tr>
@@ -1256,6 +1270,110 @@
                                 </tbody>
                             </table>
                         </div>
+
+                        <!-- Mobile Cards -->
+                        <div class="transaction-cards">
+                            <c:choose>
+                                <c:when test="${not empty requestScope.transactions}">
+                                    <c:forEach var="t" items="${requestScope.transactions}">
+                                        <div class="transaction-card" data-status="${fn:toLowerCase(t.status)}">
+                                            <div class="card-header">
+                                                <span class="card-date">
+                                                    <fmt:formatDate value="${t.createdAt}" pattern="dd/MM/yyyy HH:mm" />
+                                                </span>
+                                                <span class="status-badge ${fn:toLowerCase(t.status)}">
+                                                    <c:choose>
+                                                        <c:when test="${fn:toLowerCase(t.status) == 'completed'}">✓ DONE</c:when>
+                                                        <c:when test="${fn:toLowerCase(t.status) == 'pending'}">⏳ WAIT</c:when>
+                                                        <c:when test="${fn:toLowerCase(t.status) == 'failed'}">✗ FAIL</c:when>
+                                                        <c:when test="${fn:toLowerCase(t.status) == 'cancelled'}">⊘ CANCEL</c:when>
+                                                    </c:choose>
+                                                </span>
+                                            </div>
+
+                                            <div class="card-body">
+                                                <div class="card-row">
+                                                    <span class="card-label">Type:</span>
+                                                    <span class="payment-badge
+                                                          <c:if test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>charge-payment</c:if>
+                                                          <c:if test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
+                                                          <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
+                                                          <c:if test='${t.transactionType == "Booking"}'>booking</c:if>
+                                                          <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>">
+                                                        <c:choose>
+                                                            <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge</c:when>
+                                                            <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Sub</c:when>
+                                                            <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet</c:when>
+                                                            <c:when test='${t.transactionType == "Booking"}'>Book</c:when>
+                                                            <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash</c:when>
+                                                        </c:choose>
+                                                    </span>
+                                                </div>
+
+                                                <div class="card-row">
+                                                    <span class="card-label">Amount:</span>
+                                                    <span class="card-amount">
+                                                        <fmt:formatNumber value="${t.amount}" pattern="#,### VND"/>
+                                                    </span>
+                                                </div>
+
+                                                <c:if test="${not empty t.walletBalanceAfter}">
+                                                    <div class="card-row">
+                                                        <span class="card-label">Balance After:</span>
+                                                        <span class="card-value">
+                                                            <fmt:formatNumber value="${t.walletBalanceAfter}" pattern="#,### VND"/>
+                                                        </span>
+                                                    </div>
+                                                </c:if>
+                                            </div>
+
+                                            <div class="card-footer">
+                                                <button type="button" class="detail-btn"
+                                                        data-id="${t.transactionId}"
+                                                        data-invoicenumber="${not empty t.invoiceNumber ? t.invoiceNumber : '-'}"
+                                                        data-createdat="<fmt:formatDate value='${t.createdAt}' pattern='dd/MM/yyyy HH:mm'/>"
+                                                        data-amount="<fmt:formatNumber value='${t.amount}' pattern="#,### VND"/>"
+                                                        data-walletbalancebefore="<c:choose><c:when test='${not empty t.walletBalanceBefore}'><fmt:formatNumber value='${t.walletBalanceBefore}' pattern="#,### VND"/></c:when><c:otherwise>-</c:otherwise></c:choose>"
+                                                        data-walletbalanceafter="<c:choose><c:when test='${not empty t.walletBalanceAfter}'><fmt:formatNumber value='${t.walletBalanceAfter}' pattern="#,### VND"/></c:when><c:otherwise>-</c:otherwise></c:choose>"
+                                                        data-transactiontype="<c:choose>
+                                                            <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                            <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
+                                                            <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                            <c:otherwise>${t.transactionType}</c:otherwise>
+                                                        </c:choose>"
+                                                        data-status="<c:choose>
+                                                            <c:when test='${fn:toLowerCase(t.status) == "completed"}'>Completed</c:when>
+                                                            <c:when test='${fn:toLowerCase(t.status) == "pending"}'>Pending</c:when>
+                                                            <c:when test='${fn:toLowerCase(t.status) == "failed"}'>Failed</c:when>
+                                                            <c:when test='${fn:toLowerCase(t.status) == "cancelled"}'>Cancelled</c:when>
+                                                            <c:otherwise>${t.status}</c:otherwise>
+                                                        </c:choose>"
+                                                        data-stationname="${not empty t.stationName ? t.stationName : '-'}"
+                                                        data-stationaddress="${not empty t.stationAddress ? t.stationAddress : '-'}"
+                                                        data-polechargingtype="<c:if test='${not empty t.poleName and not empty t.chargingType}'>${t.poleName} / ${t.chargingType}</c:if>"
+                                                        data-licenseplate="${not empty t.licensePlate ? t.licensePlate : '-'}"
+                                                        data-vehicleinfo="<c:if test='${not empty t.vehicleBrand and not empty t.vehicleModel}'>${t.vehicleBrand} ${t.vehicleModel}</c:if>"
+                                                        data-energydeliveredkwh="<c:if test='${not empty t.energyDeliveredKWH}'><fmt:formatNumber value='${t.energyDeliveredKWH}' type='number' minFractionDigits='2' maxFractionDigits='2'/> kWh</c:if>"
+                                                        data-userfullname="${not empty t.userFullName ? t.userFullName : '-'}"
+                                                        data-freeKWhUsed="<c:if test='${not empty t.freeKWhUsed}'><fmt:formatNumber value='${t.freeKWhUsed}' type='number' minFractionDigits='2' maxFractionDigits='2'/></c:if>"
+                                                        data-subscriptionName="${not empty t.subscriptionPlanName ? t.subscriptionPlanName : ''}"
+                                                        onclick="openModal(this)">
+                                                    <i class='bx bx-receipt'></i> View Details & Bill
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </c:forEach>
+                                </c:when>
+                                <c:otherwise>
+                                    <div class="empty-state">
+                                        <i class='bx bx-wallet'></i>
+                                        <p>No Transaction Data</p>
+                                        <small>Make your first electric charging transaction!</small>
+                                    </div>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+
                         <!-- Pagination -->
                         <c:if test="${totalPages > 1}">
                             <div class="pagination-container">
@@ -1265,7 +1383,6 @@
                                 </div>
 
                                 <div class="pagination-controls">
-                                    <!-- Xây dựng base URL -->
                                     <c:choose>
                                         <c:when test="${isFiltered eq true and not empty fromDate and not empty toDate}">
                                             <c:set var="baseUrl" value="TransactionController?action=filterByDate&fromDate=${fromDate}&toDate=${toDate}" />
@@ -1275,21 +1392,15 @@
                                         </c:otherwise>
                                     </c:choose>
 
-                                    <!-- First Page -->
                                     <c:if test="${currentPage > 1}">
                                         <a href="${baseUrl}&page=1" class="page-btn">
                                             <i class='bx bx-chevrons-left'></i>
                                         </a>
-                                    </c:if>
-
-                                    <!-- Previous Page -->
-                                    <c:if test="${currentPage > 1}">
                                         <a href="${baseUrl}&page=${currentPage - 1}" class="page-btn">
                                             <i class='bx bx-chevron-left'></i>
                                         </a>
                                     </c:if>
 
-                                    <!-- Page Numbers -->
                                     <c:forEach begin="${currentPage - 2 < 1 ? 1 : currentPage - 2}" 
                                                end="${currentPage + 2 > totalPages ? totalPages : currentPage + 2}" 
                                                var="i">
@@ -1299,22 +1410,16 @@
                                         </a>
                                     </c:forEach>
 
-                                    <!-- Next Page -->
                                     <c:if test="${currentPage < totalPages}">
                                         <a href="${baseUrl}&page=${currentPage + 1}" class="page-btn">
                                             <i class='bx bx-chevron-right'></i>
                                         </a>
-                                    </c:if>
-
-                                    <!-- Last Page -->
-                                    <c:if test="${currentPage < totalPages}">
                                         <a href="${baseUrl}&page=${totalPages}" class="page-btn">
                                             <i class='bx bx-chevrons-right'></i>
                                         </a>
                                     </c:if>
                                 </div>
 
-                                <!-- Jump to Page -->
                                 <div class="jump-to-page">
                                     <span>Go to page:</span>
                                     <input type="number" 
@@ -1322,8 +1427,7 @@
                                            min="1" 
                                            max="${totalPages}" 
                                            value="${currentPage}"
-                                           onkeypress="if (event.key === 'Enter')
-                                                       jumpToPage()">
+                                           onkeypress="if (event.key === 'Enter') jumpToPage()">
                                     <button onclick="jumpToPage()" class="jump-btn">Go</button>
                                 </div>
                             </div>
@@ -1338,9 +1442,8 @@
                     <button class="close-btn" onclick="closeModal()"></button>
 
                     <div class="modal-header">
-                        <h3 class="modal-title">Transaction Details</h3>
+                        <h3 class="modal-title"><i class='bx bx-receipt'></i> Transaction Details</h3>
 
-                        <!-- Switch Toggle -->
                         <div class="switch-container">
                             <div class="switch-toggle">
                                 <div class="switch-slider" id="switchSlider"></div>
@@ -1378,11 +1481,11 @@
                                 <span class="info-value amount-highlight" id="modalAmount">-</span>
                             </div>
                             <div class="info-item" id="modalWalletBeforeP">
-                                <span class="info-label">Wallet Balance Before</span>
+                                <span class="info-label">Wallet Before</span>
                                 <span class="info-value" id="modalWalletBefore">-</span>
                             </div>
                             <div class="info-item" id="modalWalletAfterP">
-                                <span class="info-label">Wallet Balance After</span>
+                                <span class="info-label">Wallet After</span>
                                 <span class="info-value" id="modalWalletAfter">-</span>
                             </div>
                             <div class="info-item" id="modalUserP">
@@ -1398,7 +1501,7 @@
                                 <span class="info-value" id="modalStationAddress">-</span>
                             </div>
                             <div class="info-item" id="modalPoleP">
-                                <span class="info-label">Charging Pole / Type</span>
+                                <span class="info-label">Pole / Type</span>
                                 <span class="info-value" id="modalPoleChargingType">-</span>
                             </div>
                             <div class="info-item" id="modalLicenseP">
@@ -1410,18 +1513,18 @@
                                 <span class="info-value" id="modalVehicleInfo">-</span>
                             </div>
                             <div class="info-item" id="modalKwhP">
-                                <span class="info-label">Energy Delivered (kWh)</span>
+                                <span class="info-label">Energy (kWh)</span>
                                 <span class="info-value" id="modalEnergyDeliveredKWH">-</span>
                             </div>
-                            <%--Neww--%>
                             <div class="info-item" id="modalFreeKWhUsedP" style="display: none;">
                                 <span class="info-label" style="color: #10b981; font-weight: 600;">
-                                    <i class="fas fa-bolt"></i> Subscription kWh Used
+                                    <i class='bx bx-bolt'></i> Sub kWh Used
                                 </span>
                                 <span class="info-value" id="modalFreeKWhUsed" style="color: #10b981; font-weight: 600;">-</span>
                             </div>
                         </div>
                     </div>
+
                     <!-- Bill Content -->
                     <div id="billContent" class="bill-content">
                         <div class="bill-summary">
@@ -1454,113 +1557,73 @@
                 </div>
             </div>
         </div>
+
         <script>
-            function toggleSessions(transactionRow, sessionId) {
-                // Kiểm tra xem row có class has-sessions không
-                if (!transactionRow.classList.contains('has-sessions')) {
-                    return; // Không làm gì nếu không phải CHARGE_PAYMENT
-                }
-
-                const sessionTr = transactionRow.nextElementSibling;
-                const content = document.getElementById(sessionId);
-
-                if (sessionTr.style.display === 'table-row') {
-                    sessionTr.style.display = 'none';
-                    content.classList.remove('open');
-                    transactionRow.classList.remove('expanded');
-                    setTimeout(() => sessionTr.style.display = 'none', 300);
-
-                } else {
-                    sessionTr.style.display = 'table-row';
-                    content.classList.add('open');
-                    transactionRow.classList.add('expanded');
-                }
-            }
-            //
             let timer;
             document.querySelectorAll('#startDate, #endDate').forEach(input => {
                 input.addEventListener('change', function () {
                     clearTimeout(timer);
                     timer = setTimeout(() => {
                         document.getElementById('dateFilterForm').submit();
-                    }, 800); // delay 0.8 giây tránh submit liên tiếp
+                    }, 800);
                 });
             });
 
-            let currentView = 'detail';
-            // Lưu trạng thái của các bộ lọc
             let currentStatusFilter = 'all';
             let currentTransactionTypeFilter = 'all';
 
-            // Hàm lọc bảng dựa trên cả status và transaction type
             function applyFilters() {
-                const rows = document.querySelectorAll('.transaction-row');
+                const tableRows = document.querySelectorAll('.transaction-row');
+                const cardRows = document.querySelectorAll('.transaction-card');
 
-                rows.forEach(row => {
-                    const rowStatus = row.dataset.status.toLowerCase();
-                    const transactionType = row.querySelector('.payment-badge').classList.contains('cash-topup')
-                            ? 'cash-topup'
-                            : row.querySelector('.payment-badge').classList.contains('charge-payment')
-                            ? 'charge-payment'
-                            : row.querySelector('.payment-badge').classList.contains('subscription-payment')
-                            ? 'subscription-payment'
-                            : row.querySelector('.payment-badge').classList.contains('wallet-topup')
-                            ? 'wallet-topup'
-                            : row.querySelector('.payment-badge').classList.contains('booking')
-                            ? 'booking'
-                            : 'all';
+                [tableRows, cardRows].forEach(rows => {
+                    rows.forEach(row => {
+                        const rowStatus = row.dataset.status.toLowerCase();
+                        const paymentBadge = row.querySelector('.payment-badge');
+                        
+                        let transactionType = 'all';
+                        if (paymentBadge) {
+                            if (paymentBadge.classList.contains('cash-topup')) transactionType = 'cash-topup';
+                            else if (paymentBadge.classList.contains('charge-payment')) transactionType = 'charge-payment';
+                            else if (paymentBadge.classList.contains('subscription-payment')) transactionType = 'subscription-payment';
+                            else if (paymentBadge.classList.contains('wallet-topup')) transactionType = 'wallet-topup';
+                            else if (paymentBadge.classList.contains('booking')) transactionType = 'booking';
+                        }
 
-                    // Kiểm tra điều kiện lọc
-                    const matchesStatus = currentStatusFilter === 'all' || rowStatus === currentStatusFilter;
-                    const matchesTransactionType = currentTransactionTypeFilter === 'all' || transactionType === currentTransactionTypeFilter;
+                        const matchesStatus = currentStatusFilter === 'all' || rowStatus === currentStatusFilter;
+                        const matchesTransactionType = currentTransactionTypeFilter === 'all' || transactionType === currentTransactionTypeFilter;
 
-                    // Hiển thị hoặc ẩn dòng dựa trên điều kiện
-                    if (matchesStatus && matchesTransactionType) {
-                        row.style.display = '';
-                    } else {
-                        row.style.display = 'none';
-                    }
+                        row.style.display = (matchesStatus && matchesTransactionType) ? '' : 'none';
+                    });
                 });
             }
 
-            // Hàm lọc theo status
             function filterTransactions(status) {
-                currentStatusFilter = status; // Cập nhật trạng thái bộ lọc status
-                document.querySelectorAll('.filter-tab.status').forEach(tab => tab.classList.remove('active'));
-                event.target.classList.add('active');
-                applyFilters(); // Áp dụng bộ lọc
+                currentStatusFilter = status;
+                applyFilters();
             }
 
-            // Hàm lọc theo transaction type
             function filterTransactionsByType(type) {
-                currentTransactionTypeFilter = type; // Cập nhật trạng thái bộ lọc transaction type
+                currentTransactionTypeFilter = type;
                 document.querySelectorAll('.filter-tab.transaction-type').forEach(tab => tab.classList.remove('active'));
                 event.target.classList.add('active');
-                applyFilters(); // Áp dụng bộ lọc
+                applyFilters();
             }
 
-            // Open modal
-            <%--Neww copy paste open modal--%>
             function openModal(button) {
                 document.getElementById("transactionModal").style.display = "block";
                 switchToDetail();
 
-                // Basic transaction info
                 setInnerText("modalTransactionId", button.dataset.id.substring(0, 8));
                 setInnerText("modalCreatedAt", button.dataset.createdat);
                 setInnerText("modalAmount", button.dataset.amount);
                 setInnerText("modalTransactionType", button.dataset.transactiontype);
                 setInnerText("modalStatus", button.dataset.status);
 
-                // Invoice & User info
                 toggleField("modalInvoiceP", "modalInvoiceNumber", button.dataset.invoicenumber);
                 toggleField("modalUserP", "modalUserFullName", button.dataset.userfullname);
-
-                // Wallet balance
                 toggleField("modalWalletBeforeP", "modalWalletBefore", button.dataset.walletbalancebefore);
                 toggleField("modalWalletAfterP", "modalWalletAfter", button.dataset.walletbalanceafter);
-
-                // Charging session info
                 toggleField("modalStationP", "modalStationName", button.dataset.stationname);
                 toggleField("modalStationAddressP", "modalStationAddress", button.dataset.stationaddress);
                 toggleField("modalPoleP", "modalPoleChargingType", button.dataset.polechargingtype);
@@ -1568,21 +1631,16 @@
                 toggleField("modalVehicleP", "modalVehicleInfo", button.dataset.vehicleinfo);
                 toggleField("modalKwhP", "modalEnergyDeliveredKWH", button.dataset.energydeliveredkwh);
 
-                // Subscription kWh info
                 const freeKWhUsed = button.dataset.freekwhused;
                 const subscriptionName = button.dataset.subscriptionname;
-                console.log('[DEBUG] freeKWhUsed:', freeKWhUsed); // ✅ Debug log
-                console.log('[DEBUG] subscriptionName:', subscriptionName);
                 if (freeKWhUsed && freeKWhUsed.trim() !== '' && parseFloat(freeKWhUsed) > 0) {
-                    const displayText = freeKWhUsed + ' kWh' +
-                            (subscriptionName ? ' (' + subscriptionName + ')' : '');
+                    const displayText = freeKWhUsed + ' kWh' + (subscriptionName ? ' (' + subscriptionName + ')' : '');
                     document.getElementById("modalFreeKWhUsed").innerText = displayText;
                     document.getElementById("modalFreeKWhUsedP").style.display = "flex";
                 } else {
                     document.getElementById("modalFreeKWhUsedP").style.display = "none";
                 }
 
-                // Bill info
                 setInnerText("billTransactionId", button.dataset.id.substring(0, 8));
                 setInnerText("billInvoiceNumber", button.dataset.invoicenumber);
                 setInnerText("billCreatedAt", button.dataset.createdat);
@@ -1592,35 +1650,14 @@
 
                 const transactionType = button.dataset.transactiontype.toUpperCase().trim();
                 const billInvoiceRow = document.getElementById("billInvoiceNumber").closest(".bill-row");
-
-                if (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP") {
-                    billInvoiceRow.style.display = "none";
-                } else {
-                    billInvoiceRow.style.display = "flex";
-                }
-            }
-
-            // Helper function to toggle field visibility based on data value
-            function toggleFieldByValue(elementId, data) {
-                const element = document.getElementById(elementId);
-                const parentElement = element.closest('.info-item');
-
-                if (data && data.trim() !== '' && data !== '-' && data !== 'null' && data !== 'undefined') {
-                    const cleanData = data.replace(/\s+/g, ' ').trim();
-                    element.innerText = cleanData;
-                    parentElement.style.display = "flex";
-                } else {
-                    parentElement.style.display = "none";
-                }
+                billInvoiceRow.style.display = (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP") ? "none" : "flex";
             }
 
             function toggleField(parentId, valueId, data) {
                 const parent = document.getElementById(parentId);
                 const valueElement = document.getElementById(valueId);
-
                 if (data && data.trim() !== '' && data !== '-' && data !== 'null' && data !== 'undefined') {
-                    const cleanData = data.replace(/\s+/g, ' ').trim();
-                    valueElement.innerText = cleanData;
+                    valueElement.innerText = data.replace(/\s+/g, ' ').trim();
                     parent.style.display = "flex";
                 } else {
                     parent.style.display = "none";
@@ -1631,14 +1668,11 @@
                 document.getElementById(id).innerText = (value || '-').trim();
             }
 
-            // Close modal
             function closeModal() {
                 document.getElementById("transactionModal").style.display = "none";
             }
 
-            // Switch to detail view
             function switchToDetail() {
-                currentView = 'detail';
                 document.getElementById('detailBtn').classList.add('active');
                 document.getElementById('billBtn').classList.remove('active');
                 document.getElementById('switchSlider').classList.remove('bill');
@@ -1646,9 +1680,7 @@
                 document.getElementById('billContent').classList.remove('active');
             }
 
-            // Switch to bill view
             function switchToBill() {
-                currentView = 'bill';
                 document.getElementById('detailBtn').classList.remove('active');
                 document.getElementById('billBtn').classList.add('active');
                 document.getElementById('switchSlider').classList.add('bill');
@@ -1656,33 +1688,12 @@
                 document.getElementById('billContent').classList.add('active');
             }
 
-            // Close modal when clicking outside
             window.onclick = function (event) {
                 const modal = document.getElementById('transactionModal');
-                if (event.target == modal) {
-                    closeModal();
-                }
+                if (event.target == modal) closeModal();
             }
 
-            // ===== USER MENU TOGGLE =====
-            function toggleUserMenu() {
-                const dropdown = document.getElementById('userMenuDropdown');
-                dropdown.classList.toggle('show');
-            }
-
-            // Close dropdown when clicking outside
-            document.addEventListener('click', function (event) {
-                const userMenu = document.querySelector('.user-menu');
-                const dropdown = document.getElementById('userMenuDropdown');
-
-                if (!userMenu.contains(event.target) && dropdown.classList.contains('show')) {
-                    dropdown.classList.remove('show');
-                }
-            });
-        </script>
-        <script>
             document.addEventListener('DOMContentLoaded', function () {
-                // Check for success/error messages from the server
             <c:if test="${not empty SUCCESS}">
                 showToast('Success', '${SUCCESS}', 'success');
             </c:if>
@@ -1694,50 +1705,40 @@
             function showToast(title, message, type = 'success') {
                 const container = document.getElementById('toastContainer');
                 const toastId = 'toast-' + Date.now();
-
                 const toast = document.createElement('div');
                 toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
                 toast.id = toastId;
                 toast.style.position = 'relative';
+
                 const iconSvg = type === 'success'
                         ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
                         : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+
                 toast.innerHTML =
-                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
-                        iconSvg +
-                        '</div>' +
+                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' + iconSvg + '</div>' +
                         '<div class="toast-content">' +
                         '<p class="toast-title">' + title + '</p>' +
                         (message ? '<p class="toast-message">' + message + '</p>' : '') +
                         '</div>' +
                         '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
-                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
-                        '</svg>' +
+                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>' +
                         '</button>' +
                         '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
-                container.appendChild(toast);
 
-                // Auto hide after 5 seconds
+                container.appendChild(toast);
                 setTimeout(function () {
                     hideToast(toastId);
                 }, 8000);
-
             }
 
             function hideToast(toastId) {
                 const toast = document.getElementById(toastId);
                 if (toast) {
                     toast.classList.add('toast-hiding');
-                    setTimeout(() => {
-                        toast.remove();
-                    }, 300);
+                    setTimeout(() => toast.remove(), 300);
                 }
             }
 
-        </script>
-        <script>
-            // Jump to specific page - cập nhật để giữ filter
             function jumpToPage() {
                 const input = document.getElementById('jumpPageInput');
                 const page = parseInt(input.value);
@@ -1749,27 +1750,16 @@
                     const toDate = '${not empty toDate ? toDate : ""}';
 
                     let url = 'TransactionController?';
-
                     if (isFiltered && fromDate && toDate) {
                         url += 'action=filterByDate&fromDate=' + fromDate + '&toDate=' + toDate + '&page=' + page;
                     } else {
                         url += 'action=view&page=' + page;
                     }
-
                     window.location.href = url;
                 } else {
                     showToast('Invalid Page', 'Please enter a page number between 1 and ' + maxPage, 'error');
                 }
             }
-
-            // Debug - log filter status
-            console.log('Filter Status:', {
-                isFiltered: ${not empty isFiltered and isFiltered},
-                fromDate: '${not empty fromDate ? fromDate : ""}',
-                toDate: '${not empty toDate ? toDate : ""}',
-                currentPage: ${currentPage},
-                totalPages: ${totalPages}
-            });
         </script>
     </body>
 </html>

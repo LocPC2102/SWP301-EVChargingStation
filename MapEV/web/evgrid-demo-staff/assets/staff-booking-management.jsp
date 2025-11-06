@@ -17,7 +17,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Booking Management - EVGrid Staff</title>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <!--<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">-->
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link href='https://cdn.boxicons.com/3.0.3/fonts/basic/boxicons.min.css' rel='stylesheet'>
         <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/css/responsive.css">
         <style>
             * {
@@ -757,7 +759,7 @@
                     <!-- Customer Information -->
                     <div class="detail-section">
                         <div class="section-title">
-                            <span class="section-icon">👤</span>
+                            <i class='bx bxs-user-detail'></i>
                             Customer Information
                         </div>
                         <div class="detail-grid">
@@ -783,7 +785,7 @@
                     <!-- Booking Information -->
                     <div class="detail-section">
                         <div class="section-title">
-                            <span class="section-icon">📋</span>
+                            <i class='bx bx-clipboard' ></i>
                             Booking Information
                         </div>
                         <div class="detail-grid">
@@ -813,7 +815,7 @@
                     <!-- Station & Connector Information -->
                     <div class="detail-section">
                         <div class="section-title">
-                            <span class="section-icon">⚡</span>
+                            <i class='bxr  bx-location'></i> 
                             Station & Connector Details
                         </div>
                         <div class="detail-grid">
