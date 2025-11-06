@@ -1377,6 +1377,7 @@
                 margin: 5px 0px 0px ;
             }
 
+
         </style>
     </head>
     <body>
@@ -1548,10 +1549,10 @@
                                         <i class='bx bxs-car'></i>
                                         <h4>No Default Vehicle Found</h4>
                                         <p>Add your first vehicle to start charging</p>
-                                        <a href="ViewProfileController" class="add-vehicle-btn">
+                                        <button type="button" class="add-vehicle-btn" onclick="openModal('addVehicleModal')">
                                             <i class='bx  bx-plus'  ></i> 
                                             <span>Add Vehicle</span>
-                                        </a>
+                                        </button>
                                     </div>
                                 </div>
                             </c:if>
@@ -1603,6 +1604,9 @@
                 </div>
             </div>
         </div>
+
+        <!-- Include Add Vehicle Modal -->
+        <%@ include file="addVehicleModal.jsp" %>
 
         <!-- QR Scanner Modal -->
         <div id="combinedModal" class="modal">
@@ -1661,9 +1665,9 @@
                                         <div class="no-vehicles">
                                             <i class="fas fa-car" style="font-size: 48px; color: #d1d5db; margin-bottom: 16px;"></i>
                                             <p>No vehicles registered yet.</p>
-                                            <a href="ViewProfileController" class="summary-btn primary" style="margin-top: 16px; display: inline-block;">
+                                            <button type="button" class="summary-btn primary" style="margin-top: 16px; display: inline-block;" onclick="closeCombinedModal(); openModal('addVehicleModal');">
                                                 Add Vehicle
-                                            </a>
+                                            </button>
                                         </div>
                                     </c:otherwise>
                                 </c:choose>
@@ -1866,6 +1870,21 @@
             function closeSessionSummaryModal() {
                 document.getElementById('sessionSummaryModal').style.display = 'none';
                 window.location.reload();
+            }
+
+            // ===== MODAL FUNCTIONS =====
+            function openModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'flex';
+                }
+            }
+
+            function closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'none';
+                }
             }
         </script>
         <script src="https://unpkg.com/html5-qrcode"></script>
@@ -2097,7 +2116,8 @@
                     const vehicleList = document.querySelectorAll('input[name="selectedVehicle"]');
 
                     if (vehicleList.length === 0) {
-                        showToast('Error', 'No vehicles found. Please add a vehicle before starting a charging session.', 'error');
+                        // Open add vehicle modal instead of showing toast
+                        openModal('addVehicleModal');
                         return;
                     }
 
@@ -2174,8 +2194,18 @@
 
         </script>
         <script>
+            // Hiển thị modal nếu có session đã được auto-stop
+            <c:if test="${not empty sessionScope.stoppedSessionInfo}">
+            document.addEventListener('DOMContentLoaded', function () {
+                console.log('[SUMMARY] Displaying auto-stopped session summary');
+                document.getElementById('sessionSummaryModal').style.display = 'flex';
+            });
+                <c:remove var="stoppedSessionInfo" scope="session" />
+            </c:if>
+
             function updateBatteryAndSessionInfo() {
                 console.log('[Polling] Fetching session info...');
+
                 fetch('${pageContext.request.contextPath}/getActiveSessionInfo')
                         .then(res => {
                             console.log('[Polling] Response status:', res.status);
@@ -2188,7 +2218,7 @@
 
                             // ✅ KIỂM TRA FORCE STOP (hỗ trợ cả boolean và string)
                             if (data.sessionForceStop === true || data.sessionForceStop === 'true') {
-                                console.log('[Polling] ⚠️⚠️⚠️ SESSION WAS FORCE-STOPPED! ⚠️⚠️⚠️');
+                                console.log('[Force Stop] Session was force stopped by server');
 
                                 // Stop polling NGAY LẬP TỨC
                                 if (window.sessionPollingInterval) {
@@ -2204,7 +2234,7 @@
                                         'error'
                                         );
 
-                                // Reload page sau 3 giây
+                                // Reload page sau 3 giây để hiển thị summary modal
                                 setTimeout(() => {
                                     console.log('[Reload] Reloading page to show session summary...');
                                     window.location.reload();
@@ -2221,53 +2251,87 @@
                             const timeInfo = document.querySelector('.time-info');
                             const costElement = document.getElementById('currentSessionCost');
 
+                            // ✅ CHECK NẾU SESSION ĐÃ COMPLETED TỪ SERVER (job đã stop)
+                            if (data.sessionStatus === 'Completed' && window.sessionPollingInterval) {
+                                console.log('[DASHBOARD] Session already stopped by server. Reloading...');
+                                clearInterval(window.sessionPollingInterval);
+                                window.sessionPollingInterval = null;
+
+                                // Reload trang để hiển thị summary modal
+                                setTimeout(() => {
+                                    window.location.reload();
+                                }, 1000);
+                                return;
+                            }
+
                             if (data.hasActiveSession && data.SOC !== null) {
                                 const currentSOC = parseFloat(data.SOC);
-                                console.log('[Polling] Active session - SOC:', currentSOC);
+                                console.log('[Polling] Active session - SOC:', currentSOC + '%');
 
-                                // Update battery UI
+                                // ✅ UPDATE BATTERY UI
                                 if (batteryFill && batteryValue && batteryIcon && batteryTip) {
                                     batteryFill.classList.remove('disconnected');
                                     batteryIcon.classList.remove('disconnected');
                                     batteryTip.classList.remove('disconnected');
                                     batteryValue.classList.remove('disconnected');
 
-                                    batteryFill.style.width = data.SOC + '%';
+                                    batteryFill.style.width = currentSOC + '%';
                                     batteryValue.textContent = Math.floor(currentSOC) + '%';
                                 }
 
-                                // Update time remaining
+                                // ✅ UPDATE TIME REMAINING
                                 if (timeInfo) {
-                                    timeInfo.textContent = 'Estimated remaining time: ' + data.estimatedTimeRemaining;
+                                    timeInfo.textContent = 'Estimated remaining time: ' +
+                                            (data.estimatedTimeRemaining || 'Calculating...');
                                 }
 
-                                // Update cost
+                                // ✅ UPDATE COST
                                 if (costElement && data.totalCost !== undefined) {
                                     const formattedCost = new Intl.NumberFormat('vi-VN').format(Math.floor(data.totalCost));
                                     costElement.textContent = formattedCost + ' VND';
                                     costElement.classList.remove('disconnected');
                                 }
 
-                                // ✅ AUTO STOP LOGIC
-                                if (currentSOC >= 100 && data.sessionId && !window.isStoppingSession) {
-                                    console.log("[Auto-Stop] SOC >= 100%, stopping session:", data.sessionId);
+                                // AUTO-STOP KHI SOC >= 100% (CHỈ NẾU USER ĐANG XEM DASHBOARD)
+                                if (currentSOC >= 100 && !window.isStoppingSession) {
+
+                                    console.log('[DASHBOARD AUTO-STOP] Session reached 100% while user is viewing');
                                     window.isStoppingSession = true;
                                     stopChargingSession(data.sessionId);
+
+//                                    showToast('Charging Complete',
+//                                            'Your vehicle is fully charged. Stopping session...', 'success');
+
                                     setTimeout(() => {
+//                                        stopChargingSession(data.sessionId);
                                         window.isStoppingSession = false;
-                                    }, 5000);
+
+                                    }, 2000);
                                 }
 
-                                // Check wallet balance
+                                // ✅ CHECK WALLET BALANCE - AUTO STOP NẾU HẾT TIỀN VÀ HẾT FREE KWH
                                 if (data.totalCost !== undefined && data.walletBalance !== undefined) {
                                     const totalCost = parseFloat(data.totalCost);
                                     const walletBalance = parseFloat(data.walletBalance);
                                     const freeKWhRemaining = parseFloat(data.freeKWhRemaining || 0);
 
-                                    if (totalCost >= walletBalance && freeKWhRemaining <= 0 && data.sessionId && !window.isStoppingSession) {
-                                        console.log("[Auto-Stop] Wallet insufficient, stopping session:", data.sessionId);
+                                    console.log('[Polling] Cost: ' + totalCost + ' VND | Wallet: ' + walletBalance
+                                            + ' VND | Free kWh: ' + freeKWhRemaining);
+
+                                    if (totalCost >= walletBalance
+                                            && freeKWhRemaining <= 0
+                                            && data.sessionId
+                                            && !window.isStoppingSession) {
+
+                                        console.log('[Auto-Stop] Wallet insufficient, stopping session:', data.sessionId);
                                         window.isStoppingSession = true;
+
+                                        showToast('Insufficient Balance',
+                                                'Your wallet balance is low. Stopping session...', 'error');
+
                                         stopChargingSession(data.sessionId);
+
+                                        // Reset flag sau 5 giây để tránh stop nhiều lần
                                         setTimeout(() => {
                                             window.isStoppingSession = false;
                                         }, 5000);
@@ -2275,7 +2339,7 @@
                                 }
 
                             } else {
-                                // No active session - disconnected state
+                                // ✅ NO ACTIVE SESSION - DISCONNECTED STATE
                                 console.log('[Polling] No active session');
 
                                 if (batteryFill && batteryValue && batteryIcon && batteryTip) {
@@ -2302,13 +2366,15 @@
                         });
             }
 
-// ✅ START POLLING
-            console.log('[Init] Starting session polling...');
-            updateBatteryAndSessionInfo();
-
             updateBatteryAndSessionInfo();
 //            window.sessionPollingInterval = setInterval(updateBatteryAndSessionInfo, 1000);
 
+            window.addEventListener('beforeunload', function () {
+                if (window.sessionPollingInterval) {
+                    clearInterval(window.sessionPollingInterval);
+                    console.log('[Cleanup] Stopped polling before page unload');
+                }
+            });
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
