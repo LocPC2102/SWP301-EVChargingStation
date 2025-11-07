@@ -193,9 +193,9 @@
                 border: 1px solid #10b981;
             }
             .status-confirmed {
-                background: #fef3c7;
-                color: #92400e;
-                border: 1px solid #fbbf24;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0); /* Xanh lá nhạt */
+                color: #065f46; /* Xanh lá đậm */
+                border: 1px solid #10b981; /* Viền xanh lá */
             }
             .status-completed {
                 background: #d1fae5;
@@ -212,7 +212,11 @@
                 color: #856404;
                 border: 1px solid #ffc107;
             }
-
+            .status-system_cancelled {
+                background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+                color: #3730a3;
+                border: 1px solid #6366f1;
+            }
             .booking-details {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -909,8 +913,8 @@
                                                 </svg>
                                                 Booking #${booking.bookingId.substring(0, 8).toUpperCase()}
                                             </div>
-                                            <span class="booking-status status-${booking.status.toLowerCase()}">
-                                                ${booking.status}
+                                            <span class="booking-status status-${fn:toLowerCase(fn:replace(booking.status, ' ', '_'))}">
+                                                ${fn:replace(booking.status, '_', ' ')}
                                             </span>
                                         </div>
 

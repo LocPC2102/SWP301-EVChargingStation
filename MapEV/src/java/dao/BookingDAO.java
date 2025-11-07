@@ -42,8 +42,8 @@ public class BookingDAO {
 
         // ✅ KIỂM TRA 2: Chỉ cho phép 1 booking Active tại một thời điểm
         if (hasActiveBooking(userId)) {
-            throw new Exception("Bạn đã có booking đang chờ sử dụng!\n\n"
-                    + "Vui lòng sử dụng hoặc hủy booking hiện tại trước khi đặt booking mới.");
+            throw new Exception("You already have a booking waiting to be used!\n\n"
+                    + "Please use or cancel the current booking before making a new one.");
         }
 
         String getBookingFeeSql = "SELECT cs.BookingFee "

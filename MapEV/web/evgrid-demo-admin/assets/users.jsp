@@ -128,8 +128,8 @@
                 </i>
                 <%-- Đặt placeholder động --%>
                 <c:set var="namePlaceholder" value="Search by name..."/>
-                <c:set var="emailPlaceholder" value="Search by email..."/>
-                <c:set var="phonePlaceholder" value="Search by phone number..."/>
+                                <c:set var="emailPlaceholder" value="Search by email..."/>
+                                <c:set var="phonePlaceholder" value="Search by phone number..."/>
                 <c:set var="currentPlaceholder" value="${namePlaceholder}" />
                 <c:if test="${currentSearchType == 'email'}"><c:set var="currentPlaceholder" value="${emailPlaceholder}" /></c:if>
                 <c:if test="${currentSearchType == 'phone'}"><c:set var="currentPlaceholder" value="${phonePlaceholder}" /></c:if>
@@ -242,74 +242,75 @@
             </c:if>
         </tbody>
     </table>
-            <c:if test="${totalPages > 1}">
-                <div class="pagination-container">
-                    <div class="pagination-info">
-                        Showing page ${currentPage} of ${totalPages}
-                        (${totalFilteredDrivers} users) <%-- Sử dụng biến mới --%>
-                    </div>
+    <c:if test="${totalPages > 1}">
+        <div class="pagination-container">
+            <div class="pagination-info">
+                Showing page ${currentPage} of ${totalPages}
+                (${totalFilteredDrivers} users) <%-- Sử dụng biến mới --%>
+            </div>
 
-                    <div class="pagination-controls">
-                        <c:set var="baseUrl" value="UserAdminController?action=manageUsers" />
-                        <c:if test="${not empty currentSearchName}">
-                            <c:set var="baseUrl" value="${baseUrl}&searchName=${currentSearchName}" />
-                        </c:if>
-                        <c:if test="${not empty currentSearchEmail}">
-                            <c:set var="baseUrl" value="${baseUrl}&searchEmail=${currentSearchEmail}" />
-                        </c:if>
-                        <c:if test="${not empty currentSearchPhone}">
-                            <c:set var="baseUrl" value="${baseUrl}&searchPhone=${currentSearchPhone}" />
-                        </c:if>
-                        <c:if test="${not empty currentStatusFilter}">
-                            <c:set var="baseUrl" value="${baseUrl}&statusFilter=${currentStatusFilter}" />
-                        </c:if>
+            <div class="pagination-controls">
+                <c:set var="baseUrl" value="UserAdminController?action=manageUsers" />
+                <c:if test="${not empty currentSearchName}">
+                    <c:set var="baseUrl" value="${baseUrl}&searchName=${currentSearchName}" />
+                </c:if>
+                <c:if test="${not empty currentSearchEmail}">
+                    <c:set var="baseUrl" value="${baseUrl}&searchEmail=${currentSearchEmail}" />
+                </c:if>
+                <c:if test="${not empty currentSearchPhone}">
+                    <c:set var="baseUrl" value="${baseUrl}&searchPhone=${currentSearchPhone}" />
+                </c:if>
+                <c:if test="${not empty currentStatusFilter}">
+                    <c:set var="baseUrl" value="${baseUrl}&statusFilter=${currentStatusFilter}" />
+                </c:if>
 
-                        <c:if test="${currentPage > 1}">
-                            <a href="${baseUrl}&page=1" class="page-btn">
-                                <i class="fas fa-angle-double-left"></i>
-                            </a>
-                        </c:if>
+                <c:if test="${currentPage > 1}">
+                    <a href="${baseUrl}&page=1" class="page-btn">
+                        <i class="fas fa-angle-double-left"></i>
+                    </a>
+                </c:if>
 
-                        <c:if test="${currentPage > 1}">
-                            <a href="${baseUrl}&page=${currentPage - 1}" class="page-btn">
-                                <i class="fas fa-angle-left"></i>
-                            </a>
-                        </c:if>
+                <c:if test="${currentPage > 1}">
+                    <a href="${baseUrl}&page=${currentPage - 1}" class="page-btn">
+                        <i class="fas fa-angle-left"></i>
+                    </a>
+                </c:if>
 
-                        <c:forEach begin="${currentPage - 2 < 1 ? 1 : currentPage - 2}"
-                                   end="${currentPage + 2 > totalPages ? totalPages : currentPage + 2}"
-                                   var="i">
-                            <a href="${baseUrl}&page=${i}"
-                               class="page-btn ${i == currentPage ? 'active' : ''}">
-                                ${i}
-                            </a>
-                        </c:forEach>
+                <c:forEach begin="${currentPage - 2 < 1 ? 1 : currentPage - 2}"
+                           end="${currentPage + 2 > totalPages ? totalPages : currentPage + 2}"
+                           var="i">
+                    <a href="${baseUrl}&page=${i}"
+                       class="page-btn ${i == currentPage ? 'active' : ''}">
+                        ${i}
+                    </a>
+                </c:forEach>
 
-                        <c:if test="${currentPage < totalPages}">
-                            <a href="${baseUrl}&page=${currentPage + 1}" class="page-btn">
-                                <i class="fas fa-angle-right"></i>
-                            </a>
-                        </c:if>
+                <c:if test="${currentPage < totalPages}">
+                    <a href="${baseUrl}&page=${currentPage + 1}" class="page-btn">
+                        <i class="fas fa-angle-right"></i>
+                    </a>
+                </c:if>
 
-                        <c:if test="${currentPage < totalPages}">
-                            <a href="${baseUrl}&page=${totalPages}" class="page-btn">
-                                <i class="fas fa-angle-double-right"></i>
-                            </a>
-                        </c:if>
-                    </div>
+                <c:if test="${currentPage < totalPages}">
+                    <a href="${baseUrl}&page=${totalPages}" class="page-btn">
+                        <i class="fas fa-angle-double-right"></i>
+                    </a>
+                </c:if>
+            </div>
 
-                    <div class="jump-to-page">
-                        <span>Go to page:</span>
-                        <input type="number"
-                               id="jumpPageInput"
-                               min="1"
-                               max="${totalPages}"
-                               value="${currentPage}"
-                               onkeypress="if (event.key === 'Enter') jumpToPage()">
-                        <button onclick="jumpToPage()" class="jump-btn">Go</button>
-                    </div>
-                </div>
-            </c:if>
+            <div class="jump-to-page">
+                <span>Go to page:</span>
+                <input type="number"
+                       id="jumpPageInput"
+                       min="1"
+                       max="${totalPages}"
+                       value="${currentPage}"
+                       onkeypress="if (event.key === 'Enter')
+                                   jumpToPage()">
+                <button onclick="jumpToPage()" class="jump-btn">Go</button>
+            </div>
+        </div>
+    </c:if>
 </div>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -325,14 +326,13 @@
                 const isMasked = balanceSpan.textContent === '******';
 
                 const showTitle = 'Show balance';
-                const hideTitle = 'Hide balance';
+                                const hideTitle = 'Hide balance';
 
                 if (isMasked) {
                     try {
-                        const formattedBalance = parseFloat(actualBalance).toLocaleString('vi-VN', {
-                            style: 'currency',
-                            currency: 'VND'
-                        });
+                        const formattedBalance = parseFloat(actualBalance)
+                                .toLocaleString('vi-VN', {style: 'currency', currency: 'VND'})
+                                .replace('₫', 'VND');
                         balanceSpan.textContent = formattedBalance;
                     } catch (e) {
                         balanceSpan.textContent = "Lỗi";
@@ -427,10 +427,14 @@
             // Xây dựng URL động với các filter
             let url = 'UserAdminController?action=manageUsers';
 
-            if (searchName) url += '&searchName=' + encodeURIComponent(searchName);
-            if (searchEmail) url += '&searchEmail=' + encodeURIComponent(searchEmail);
-            if (searchPhone) url += '&searchPhone=' + encodeURIComponent(searchPhone);
-            if (statusFilter) url += '&statusFilter=' + encodeURIComponent(statusFilter);
+            if (searchName)
+                url += '&searchName=' + encodeURIComponent(searchName);
+            if (searchEmail)
+                url += '&searchEmail=' + encodeURIComponent(searchEmail);
+            if (searchPhone)
+                url += '&searchPhone=' + encodeURIComponent(searchPhone);
+            if (statusFilter)
+                url += '&statusFilter=' + encodeURIComponent(statusFilter);
 
             url += '&page=' + page; // Thêm trang muốn nhảy đến
 

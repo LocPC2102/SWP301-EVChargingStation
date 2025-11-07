@@ -1060,10 +1060,10 @@
             <div class="user-menu-dropdown" id="userMenuDropdown">
                 <!-- ✅ Show Reset Password ONLY for users WITH password (not Google/Facebook login) -->
                 <c:if test="${sessionScope.hasPassword == true}">
-                    <button type="button" class="user-menu-item" onclick="openResetPasswordModal()">
+<!--                    <button type="button" class="user-menu-item" onclick="openResetPasswordModal()">
                         <i class='bx bx-lock'></i>
                         <span>Reset Password</span>
-                    </button>
+                    </button>-->
                 </c:if>
 
 
@@ -1177,7 +1177,7 @@
 <div id="resetPasswordModal" class="reset-password-modal">
     <div class="reset-modal-content">
         <div class="reset-modal-header">
-            <h3 id="resetModalTitle">Reset Password</h3>
+            <!--<h3 id="resetModalTitle">Reset Password</h3>-->
             <button class="close-btn" onclick="closeResetPasswordModal()">&times;</button>
         </div>
 
@@ -1255,9 +1255,9 @@
                     <i class='bx bx-show password-toggle' onclick="togglePasswordVisibility('confirmNewPassword')"></i>
                 </div>
 
-                <button type="button" class="summary-btn primary" style="width: 100%;" onclick="submitNewPassword()" id="submitPasswordBtn" disabled>
+<!--                <button type="button" class="summary-btn primary" style="width: 100%;" onclick="submitNewPassword()" id="submitPasswordBtn" disabled>
                     Reset Password
-                </button>
+                </button>-->
             </div>
         </div>
     </div>

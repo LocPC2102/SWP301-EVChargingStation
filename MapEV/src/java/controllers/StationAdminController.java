@@ -238,7 +238,7 @@ public class StationAdminController extends HttpServlet {
             boolean success = stationDAO.createStation(stationName, address, latitude, longitude, serviceHours, status);
 
             if (success) {
-                request.getSession().setAttribute("message", "Station created successfully!");
+//                request.getSession().setAttribute("message", "Station created successfully!");
                 System.out.println("[INFO] Station created: - StationAdminController.java:242" + stationName);
             } else {
                 request.getSession().setAttribute("error", "Failed to create station.");
