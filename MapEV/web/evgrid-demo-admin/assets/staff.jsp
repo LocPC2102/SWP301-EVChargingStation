@@ -137,9 +137,7 @@
             <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
                  <option value="" ${empty currentStatusFilter ? 'selected' : ''}>Status</option>
                  <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}>Active</option>
-                 <option value="OnLeave" ${currentStatusFilter == 'OnLeave' ? 'selected' : ''}>OnLeave</option>
-                 <option value="Resigned" ${currentStatusFilter == 'Resigned' ? 'selected' : ''}>Resigned</option>
-                 <option value="Suspended" ${currentStatusFilter == 'Suspended' ? 'selected' : ''}>Suspended</option>
+                 <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}>Inactive</option>
             </select>
 
             <%-- B2. Filter theo Cash Handled (như yêu cầu) --%>
@@ -165,77 +163,80 @@
 
 
 
-<%-- Bảng Danh sách Staff (Giữ nguyên cấu trúc) --%>
-<table>
-    <thead>
-        <tr>
-            <th>No</th>
-            <th>Station name</th>
-            <th>Fullname</th>
-            <th>Cash handled</th>
-            <th>Status</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody>
-        <c:set var="count" value="0" scope="page"/>
-        <c:forEach var="s" items="${staffs}">
-            <c:set var="count" value="${count + 1}" scope="page"/>
-            <tr data-staffid="${s.staffId}" data-stationid="${s.stationId}" data-userid="${s.userId}"
-                data-fullname="${s.fullName}" data-cashhandledtoday="${s.cashHandledToday}"
-                data-status="${s.status}" data-stationname="${s.stationName}" data-notes="${s.notes}" data-email="${s.email}">
+<div class="table-responsive">
+    <%-- Bảng Danh sách Staff (Giữ nguyên cấu trúc) --%>
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Station name</th>
+                <th>Fullname</th>
+                <th>Cash handled</th>
+                <th>Status</th>
+                <th>Action</th>
 
-                <td>${count}</td>
-                <td>
-                    <c:choose>
-                        <c:when test="${not empty s.stationName}">
-                            ${s.stationName}
-                        </c:when>
-                        <c:otherwise>
-                            <span style="color: grey;">(Not Assigned)</span>
-                        </c:otherwise>
-                    </c:choose>
-                </td>
-                <td>${s.fullName}</td>
-                <%-- Format tiền tệ cho Cash Handled --%>
-                <td>    
-                    <fmt:formatNumber value="${s.cashHandledToday}"  pattern="#,###" /> VND
-                </td>
-                <td>
-                    <c:set var="currentStatus" value="${not empty s.status ? s.status : 'UNKNOWN'}"/>
-                    <span class="status-badge ${currentStatus == 'Active' ? 'status-active' : 
-                                                currentStatus == 'OnLeave' ? 'status-onleave' : 
-                                                currentStatus == 'Resigned' ? 'status-resigned' : 
-                                                currentStatus == 'Suspended' ? 'status-suspended' : 
-                                                'status-inactive'}"> 
-                          <c:choose>
-                              <c:when test="${currentStatus == 'UNKNOWN'}">(Chưa rõ)</c:when>
-                              <c:otherwise>${currentStatus}</c:otherwise>
-                          </c:choose>
-                    </span>
-                </td>
-                <td class="action-cell">
-                    <form method="post" action="${pageContext.request.contextPath}/StaffController" style="display:inline"
-                          onsubmit="return confirm('${confirmDeleteMsg}');">
-                        <input type="hidden" name="staffId" value="${s.staffId}" />
-                    </form>
-
-                    <%-- Nút bấm mới --%>
-                    <button type="button" 
-                            class="btn-detail btn-icon btn-icon-secondary" 
-                            title="${detailTitle}">
-                        <i class="fas fa-edit"></i>
-                    </button>
-                </td>
             </tr>
-        </c:forEach>
-         <c:if test="${count == 0}">
-             <tr>
-                 <td colspan="6" style="text-align: center;">No matching staff found.</td> 
-             </tr>
-         </c:if>
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            <c:set var="count" value="0" scope="page"/>
+            <c:forEach var="s" items="${staffs}">
+                <c:set var="count" value="${count + 1}" scope="page"/>
+                <tr data-staffid="${s.staffId}" data-stationid="${s.stationId}" data-userid="${s.userId}"
+                    data-fullname="${s.fullName}" data-cashhandledtoday="${s.cashHandledToday}"
+                    data-status="${s.status}" data-stationname="${s.stationName}" data-notes="${s.notes}" data-email="${s.email}">
+
+                    <td>${count}</td>
+                    <td>
+                        <c:choose>
+                            <c:when test="${not empty s.stationName}">
+                                ${s.stationName}
+                            </c:when>
+                            <c:otherwise>
+                                <span style="color: grey;">(Not Assigned)</span>
+                            </c:otherwise>
+                        </c:choose>
+                    </td>
+                    <td>${s.fullName}</td>
+                    <%-- Format tiền tệ cho Cash Handled --%>
+                    <td>    
+                        <fmt:formatNumber value="${s.cashHandledToday}"  pattern="#,###" /> VND
+                    </td>
+                    <td>
+                        <c:set var="currentStatus" value="${not empty s.status ? s.status : 'UNKNOWN'}"/>
+                        <span class="status-badge ${currentStatus == 'Active' ? 'status-active' : 
+                                                    currentStatus == 'OnLeave' ? 'status-onleave' : 
+                                                    currentStatus == 'Resigned' ? 'status-resigned' : 
+                                                    currentStatus == 'Suspended' ? 'status-suspended' : 
+                                                    'status-inactive'}"> 
+                              <c:choose>
+                                  <c:when test="${currentStatus == 'UNKNOWN'}">(Chưa rõ)</c:when>
+                                  <c:otherwise>${currentStatus}</c:otherwise>
+                              </c:choose>
+                        </span>
+                    </td>
+                    <td class="action-cell">
+                        <form method="post" action="${pageContext.request.contextPath}/StaffController" style="display:inline"
+                              onsubmit="return confirm('${confirmDeleteMsg}');">
+                            <input type="hidden" name="staffId" value="${s.staffId}" />
+                        </form>
+
+                        <%-- Nút bấm mới --%>
+                        <button type="button" 
+                                class="btn-detail btn-detail-staff btn-icon btn-icon-secondary" 
+                                title="${detailTitle}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </td>
+                </tr>
+            </c:forEach>
+             <c:if test="${count == 0}">
+                 <tr>
+                     <td colspan="6" style="text-align: center;">No matching staff found.</td> 
+                 </tr>
+             </c:if>
+        </tbody>
+    </table>
+</div>
 <c:if test="${totalPages > 1}">
     <div class="pagination-container">
         <div class="pagination-info">

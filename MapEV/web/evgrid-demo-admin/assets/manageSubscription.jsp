@@ -425,7 +425,7 @@
                 </span>
                 <h3 class="plan-name">${plan.planName}</h3>
                 <div class="plan-price">
-                    <fmt:formatNumber value="${plan.monthlyFee}" pattern="#,###"/> ₫
+                    <fmt:formatNumber value="${plan.monthlyFee}" pattern="#,###"/> VND
                 </div>
                 <div class="plan-price-label">per month</div>
             </div>
