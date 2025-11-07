@@ -874,7 +874,13 @@ public class StationAdminController extends HttpServlet {
                         );
 
                         System.out.println("[CONTROLLER] Email notification completed - StationAdminController.java:876");
+                        boolean forceStatus = connectorDAO.forceUpdateConnectorStatus(connectorId, newStatus);
 
+                        if (forceStatus) {
+                            System.out.println("[CONTROLLER] Force connector status back to: " + newStatus);
+                        } else {
+                            System.out.println("[CONTROLLER] Failed to force status");
+                        }
                     } catch (Exception e) {
                         System.out.println("[CONTROLLER ERROR] Email/cleanup failed: - StationAdminController.java:879" + e.getMessage());
                         e.printStackTrace();
