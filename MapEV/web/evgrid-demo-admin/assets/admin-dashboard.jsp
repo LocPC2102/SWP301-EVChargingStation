@@ -293,7 +293,7 @@
             }
 
             /* --- Nút "Save changes" (Chính) --- */
-            .panel-actions button[type="submit"] {
+            .panel-actions button, button[type="submit"] {
                 background-color: #3b82f6; /* Màu xanh dương */
                 color: white;
                 border-color: #3b82f6;
@@ -524,9 +524,7 @@
                         <div class="detail-value">
                             <select name="status" id="detail_status_staff">
                                 <option value="Active">Active</option>
-                                <option value="OnLeave">OnLeave</option>
-                                <option value="Resigned">Resigned</option>
-                                <option value="Suspended">Suspended</option>
+                                <option value="Inactive">Inactive</option>
                             </select>
                         </div>
 
