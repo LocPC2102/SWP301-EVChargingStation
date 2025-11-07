@@ -200,7 +200,7 @@
             .transaction-section {
                 background: white;
                 border-radius: 16px;
-                padding: 0;
+                padding: 28px;
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
                 overflow: hidden;
             }
@@ -370,6 +370,11 @@
             .payment-badge.booking {
                 background: linear-gradient(135deg, #FFDAD6, #FFB7B2);
                 color: #B23A2E;
+            }
+
+            .payment-badge.booking-refund {
+                background: linear-gradient(135deg, #E8EBFA, #C7CEEA);
+                color: #4A5578;
             }
 
             .detail-btn {
@@ -917,7 +922,7 @@
                 .main-content {
                     padding: 16px;
                 }
-                
+
                 .content-wrapper {
                     max-width: 340px;
                 }
@@ -972,7 +977,7 @@
                     display: block !important;
                     padding: 0;
                 }
-                
+
                 .transaction-card {
                     max-width: 480px;
                     margin-left: auto;
@@ -1131,6 +1136,8 @@
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('wallet-topup')">Wallet Topup</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('cash-topup')">Cash Topup</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('booking')">Booking</button>
+                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('booking-refund')">Booking Refund</button>
+
                                 </div>
                             </div>
 
@@ -1205,19 +1212,23 @@
                                                     </td>
                                                     <td>
                                                         <span class="payment-badge
-                                                              <c:if test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>charge-payment</c:if>
-                                                              <c:if test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
+                                                              <c:if test='${t.transactionType == "Charge Payment"}'>charge-payment</c:if>
+                                                              <c:if test='${t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
                                                               <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
                                                               <c:if test='${t.transactionType == "Booking"}'>booking</c:if>
-                                                              <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>">
-                                                            <c:choose>
-                                                                <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
-                                                                <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
-                                                                <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
-                                                                <c:when test='${t.transactionType == "Booking"}'>Booking</c:when>
-                                                                <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash Topup</c:when>
-                                                                <c:otherwise>${t.transactionType}</c:otherwise>
-                                                            </c:choose>
+                                                              <c:if test='${t.transactionType == "Cash Topup"}'>cash-topup</c:if>>
+                                                              <c:if test='${t.transactionType == "Booking Refund"}'>booking-refund</c:if>">
+
+                                                              <c:choose>
+                                                                  <c:when test='${t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                                  <c:when test='${t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
+                                                                  <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                                  <c:when test='${t.transactionType == "Booking"}'>Booking</c:when>
+                                                                  <c:when test='${t.transactionType == "Cash Topup"}'>Cash Topup</c:when>
+                                                                  <c:when test='${t.transactionType == "Booking Refund"}'>Booking Refund</c:when>
+
+                                                                  <c:otherwise>${t.transactionType}</c:otherwise>
+                                                              </c:choose>
                                                         </span>
                                                     </td>
                                                     <td>
@@ -1232,6 +1243,9 @@
                                                                     <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
                                                                     <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
                                                                     <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                                    <c:when test='${t.transactionType == "Booking"}'>Booking</c:when>
+                                                                    <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash Topup</c:when>
+                                                                    <c:when test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>Booking Refund</c:when>
                                                                     <c:otherwise>${t.transactionType}</c:otherwise>
                                                                 </c:choose>"
                                                                 data-status="<c:choose>
@@ -1299,13 +1313,17 @@
                                                           <c:if test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
                                                           <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
                                                           <c:if test='${t.transactionType == "Booking"}'>booking</c:if>
-                                                          <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>">
+                                                          <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>>
+                                                        <c:if test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>booking-refund</c:if>">
+
                                                         <c:choose>
                                                             <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge</c:when>
                                                             <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Sub</c:when>
                                                             <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet</c:when>
                                                             <c:when test='${t.transactionType == "Booking"}'>Book</c:when>
                                                             <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash</c:when>
+                                                            <c:when test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>Refund</c:when>
+
                                                         </c:choose>
                                                     </span>
                                                 </div>
@@ -1427,7 +1445,8 @@
                                            min="1" 
                                            max="${totalPages}" 
                                            value="${currentPage}"
-                                           onkeypress="if (event.key === 'Enter') jumpToPage()">
+                                           onkeypress="if (event.key === 'Enter')
+                                                       jumpToPage()">
                                     <button onclick="jumpToPage()" class="jump-btn">Go</button>
                                 </div>
                             </div>
@@ -1580,14 +1599,21 @@
                     rows.forEach(row => {
                         const rowStatus = row.dataset.status.toLowerCase();
                         const paymentBadge = row.querySelector('.payment-badge');
-                        
+
                         let transactionType = 'all';
                         if (paymentBadge) {
-                            if (paymentBadge.classList.contains('cash-topup')) transactionType = 'cash-topup';
-                            else if (paymentBadge.classList.contains('charge-payment')) transactionType = 'charge-payment';
-                            else if (paymentBadge.classList.contains('subscription-payment')) transactionType = 'subscription-payment';
-                            else if (paymentBadge.classList.contains('wallet-topup')) transactionType = 'wallet-topup';
-                            else if (paymentBadge.classList.contains('booking')) transactionType = 'booking';
+                            if (paymentBadge.classList.contains('cash-topup'))
+                                transactionType = 'cash-topup';
+                            else if (paymentBadge.classList.contains('charge-payment'))
+                                transactionType = 'charge-payment';
+                            else if (paymentBadge.classList.contains('subscription-payment'))
+                                transactionType = 'subscription-payment';
+                            else if (paymentBadge.classList.contains('wallet-topup'))
+                                transactionType = 'wallet-topup';
+                            else if (paymentBadge.classList.contains('booking'))
+                                transactionType = 'booking';
+                            else if (paymentBadge.classList.contains('booking-refund'))
+                                transactionType = 'booking-refund';
                         }
 
                         const matchesStatus = currentStatusFilter === 'all' || rowStatus === currentStatusFilter;
@@ -1690,7 +1716,8 @@
 
             window.onclick = function (event) {
                 const modal = document.getElementById('transactionModal');
-                if (event.target == modal) closeModal();
+                if (event.target == modal)
+                    closeModal();
             }
 
             document.addEventListener('DOMContentLoaded', function () {

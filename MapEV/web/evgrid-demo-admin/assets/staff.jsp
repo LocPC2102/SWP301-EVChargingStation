@@ -222,7 +222,7 @@
 
                     <%-- Nút bấm mới --%>
                     <button type="button" 
-                            class="btn-detail btn-icon btn-icon-secondary" 
+                            class="btn-detail btn-icon btn-icon-secondary btn-detail-staff" 
                             title="${detailTitle}">
                         <i class="fas fa-edit"></i>
                     </button>
