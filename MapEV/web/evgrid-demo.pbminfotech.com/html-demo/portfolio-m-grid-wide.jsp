@@ -253,19 +253,11 @@
                                                             <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
-                                                    <li class="dropdown">
+                                                    <li>
                                                         <a href="service-details.jsp">Services</a>
-                                                        <ul>
-                                                            <li><a href="service-details.jsp">Service Detail</a></li>
-                                                        </ul>
                                                     </li>
-                                                    <li class="dropdown active">
+                                                    <li class="active">
                                                         <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
-                                                        <ul>
-                                                            <li class="">
-                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
-                                                            </li>
-                                                        </ul>
                                                     </li>
                                                     <li class="dropdown">
                                                         <a href="blog-sortable-grid-view.jsp">Blogs</a>

@@ -258,20 +258,12 @@
                                                     <li><a href="faq.jsp">Faq</a></li>
                                                 </ul>
                                                 </li>
-                                                <li class="dropdown">
+                                                <li>
                                                     <a href="service-details.jsp">Services</a>
-                                                    <ul>
-                                                        <li><a href="service-details.jsp">Service Detail</a></li>
-                                                    </ul>
                                                 </li>
                                                 
-                                                <li class="dropdown">
+                                                <li>
                                                     <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
-                                                    <ul>
-                                                        <li class="">
-                                                            <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
-                                                        </li>
-                                                    </ul>
                                                 </li>
                                                 <li class="dropdown active">
                                                     <a href="blog-sortable-grid-view.jsp">Blogs</a>
@@ -464,7 +456,7 @@
                         <div class="pbmit-title-bar-content-inner">
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
-                                    <h1 class="pbmit-tbar-title">Top EV Charging Station Companies in 2024</h1>
+                                    <h1 class="pbmit-tbar-title">Top EV Charging Station Companies in 2025</h1>
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">

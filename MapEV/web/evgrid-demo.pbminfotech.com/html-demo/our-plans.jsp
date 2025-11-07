@@ -773,25 +773,14 @@
                                                 </ul>
 
                                                 </li>
-                                                <li class="dropdown">
+                                                <li>
 
                                                     <a href="evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Services</a>
-                                                    <ul>
-
-                                                        <li><a href="evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service Detail</a></li>
-                                                    </ul>
 
                                                 </li>
-                                                <li class="dropdown">
+                                                <li>
 
                                                     <a href="evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a>
-                                                    <ul>
-
-                                                        <li class="">
-                                                            <a href="evgrid-demo.pbminfotech.com/html-demo/portfolio-grid-col-3.jsp">EV Charging station</a>
-
-                                                        </li>
-                                                    </ul>
 
                                                 </li>
                                                 <li class="dropdown">
