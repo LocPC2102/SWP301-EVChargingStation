@@ -198,7 +198,9 @@
                 <li class="nav-item ${activePage == 'poles' ? 'active' : ''}">
                     <a href="${pageContext.request.contextPath}/PoleConnectorController">
                         <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            <rect x="6" y="4" width="8" height="16" rx="1" stroke-width="2"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M10 10l-2 3h3l-2 3M14 7h4v10M18 7v4l2-2"/>
                         </svg>
                         Poles & Connectors
                     </a>

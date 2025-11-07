@@ -1708,7 +1708,7 @@
 
                 const transactionType = button.dataset.transactiontype.toUpperCase().trim();
                 const billInvoiceRow = document.getElementById("billInvoiceNumber").closest(".bill-row");
-                billInvoiceRow.style.display = (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP") ? "none" : "flex";
+                billInvoiceRow.style.display = (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP" || transactionType === "BOOKING REFUND") ? "none" : "flex";
             }
 
             function toggleField(parentId, valueId, data) {
