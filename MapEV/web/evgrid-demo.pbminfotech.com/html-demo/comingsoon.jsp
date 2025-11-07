@@ -251,9 +251,8 @@
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="services.jsp">Services</a>
+                                                        <a href="service-details.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.jsp">Services</a></li>
                                                             <li><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
@@ -268,14 +267,6 @@
                                                     <li class="dropdown">
                                                         <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">Vietnam blogs</a>
-                                                                <ul>
-                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
-                                                                    <li><a href="blog-single-details.jsp">Detail</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>

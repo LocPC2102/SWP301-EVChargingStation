@@ -775,10 +775,8 @@
                                                 </li>
                                                 <li class="dropdown">
 
-                                                    <a href="evgrid-demo.pbminfotech.com/html-demo/services.jsp">Services</a>
+                                                    <a href="evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Services</a>
                                                     <ul>
-
-                                                        <li><a href="evgrid-demo.pbminfotech.com/html-demo/services.jsp">Services</a></li>
 
                                                         <li><a href="evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service Detail</a></li>
                                                     </ul>
@@ -800,19 +798,6 @@
 
                                                     <a href="evgrid-demo.pbminfotech.com/html-demo/blog-sortable-grid-view.jsp">Blogs</a>
                                                     <ul>
-
-                                                        <li class="dropdown">
-
-                                                            <a href="#">Vietnam blogs</a>
-                                                            <ul>
-
-                                                                <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-classic.jsp">Overview</a></li>
-                                                                <li><a href="evgrid-demo.pbminfotech.com/html-demo/blog-single-details.jsp">Detail</a>
-
-                                                                </li>
-
-                                                            </ul>
-                                                        </li>
 
                                                         <li class="dropdown">
                                                             <a href="#">World blogs</a>

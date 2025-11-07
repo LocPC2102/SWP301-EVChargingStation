@@ -256,9 +256,8 @@
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown active">
-                                                        <a href="services.jsp">Services</a>
+                                                        <a href="service-details.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.jsp">Services</a></li>
                                                             <li class="active"><a href="service-details.jsp">Service
                                                                     Detail</a></li>
                                                         </ul>
@@ -274,14 +273,6 @@
                                                     <li class="dropdown">
                                                         <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">Vietnam blogs</a>
-                                                                <ul>
-                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
-                                                                    <li><a href="blog-single-details.jsp">Detail</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
@@ -485,7 +476,7 @@
                                     </span>
                                     <span>
                                         <a title=""
-                                           href="services.jsp"
+                                           href="service-details.jsp"
                                            class="home"><span>Services</span></a>
                                     </span>
                                     <span class="sep">
@@ -739,39 +730,6 @@
                             <!-- Sidebar kept unchanged but mark Home Charging active -->
                             <div class="col-md-12 col-xl-3 service-right-col sidebar">
                                 <aside class="service-sidebar">
-                                    <aside class="widget post-list">
-                                        <h2 class="widget-title">Posts</h2>
-                                        <div class="all-post-list">
-                                            <ul>
-                                                <li class="post-active"><a href="service-details.jsp"> Home Charging </a>
-                                                </li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp">
-                                                        Residential Premises</a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp">
-                                                        Retail & Hospitality</a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp">
-                                                        Commercial Area </a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp">
-                                                        Public Stations </a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp">
-                                                        E-Commerce </a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp">
-                                                        Ev Component</a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp">
-                                                        Potential Buyers </a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp">
-                                                        Component Battery </a></li>
-                                            </ul>
-                                        </div>
-                                    </aside>
                                     <aside class="widget pbmit-download-info">
                                         <h2 class="widget-title">Company profile</h2>
                                         <div class="textwidget">
@@ -827,6 +785,7 @@
                                             </div>
                                         </div>
                                     </aside>
+                                    
                                 </aside>
                             </div>
                         </div>

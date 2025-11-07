@@ -256,9 +256,8 @@
                                                         </ul>
                                                     </li>
                                                     <li class="dropdown">
-                                                        <a href="services.jsp">Services</a>
+                                                        <a href="service-details.jsp">Services</a>
                                                         <ul>
-                                                            <li><a href="services.jsp">Services</a></li>
                                                             <li><a href="service-details.jsp">Service Detail</a></li>
                                                         </ul>
                                                     </li>
@@ -273,14 +272,6 @@
                                                     <li class="dropdown">
                                                         <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">Vietnam blogs</a>
-                                                                <ul>
-                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
-                                                                    <li><a href="blog-single-details.jsp">Detail</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
@@ -527,11 +518,11 @@
                                 <!-- Service  -->
                                 <div>
                                     <div class="sitemap_text">
-                                        <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></h1>
+                                        <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service</a></h1>
                                     </div>
                                     <div class="sitemap_text">  
                                         <div class="sitemap_text-sub">
-                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></h3>
+                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service</a></h3>
                                         </div> 
                                     </div> 
                                     <div class="sitemap_text">  
