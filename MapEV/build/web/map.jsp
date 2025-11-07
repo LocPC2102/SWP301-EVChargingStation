@@ -10,7 +10,6 @@
         <title>EV Charging Map - Dropdown Under Search</title>
         <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-        <link href='https://cdn.boxicons.com/3.0.3/fonts/basic/boxicons.min.css' rel='stylesheet'>
         <style>
             :root {
                 --bs-green: #198754;
@@ -915,6 +914,15 @@
                 pointer-events: none;
             }
 
+            @media (max-width: 768px) {
+                .toast-container {
+                    top: 80px;
+                    right: 16px;
+                    left: auto;
+                    bottom: auto;
+                }
+            }
+
             .toast {
                 pointer-events: auto;
                 background: rgba(255, 255, 255, 0.9);
@@ -1279,7 +1287,7 @@
                     transition: transform 0.3s ease;
                     z-index: 10000;
                     box-shadow: 4px 0 20px rgba(0,0,0,0.2);
-                    width: 220px;
+                    width: 230px;
                     max-width: 85vw;
                     padding: 0;
                     top: 0;
@@ -1456,15 +1464,40 @@
                     right: 16px !important;
                 }
 
-                .toast-container {
-                    left: 16px;
-                    right: 16px;
-                    bottom: 24px;
-                }
-
                 .toast {
                     min-width: auto;
-                    max-width: 100%;
+                    max-width: calc(100vw - 80px);
+                    padding: 10px 14px;
+                    border-radius: 10px;
+                    gap: 8px;
+                }
+
+                .toast-icon {
+                    width: 32px;
+                    height: 32px;
+                }
+
+                .toast-icon svg {
+                    width: 16px;
+                    height: 16px;
+                }
+
+                .toast-title {
+                    font-size: 13px;
+                }
+
+                .toast-message {
+                    font-size: 11px;
+                }
+
+                .toast-close {
+                    width: 24px;
+                    height: 24px;
+                }
+
+                .toast-close svg {
+                    width: 14px;
+                    height: 14px;
                 }
             }
         </style>
@@ -1969,7 +2002,7 @@
                 let connectorsHtml = '';
                 if (isStationInactive) {
                     connectorsHtml = '<div style="background:#fee2e2;padding:16px;border-radius:8px;text-align:center;border-left:4px solid #dc3545;">' +
-                            '<div style="font-size:28px; color:#dc3545; margin-bottom:8px;"><i class=\'bxr bx-location-x\'></i></div>' +
+                            '<div style="font-size:18px;margin-bottom:8px;">⚠️</div>' +
                             '<div style="font-size:14px;color:#991b1b;font-weight:600;">Station Unavailable</div>' +
                             '<div style="font-size:13px;color:#7f1d1d;margin-top:4px;">This station is currently ' + station.status.toLowerCase() + '.</div>' +
                             '</div>';
@@ -2045,10 +2078,17 @@
                             console.log('[DEBUG] Connector ' + conn.connectorId + ' status:', conn.status);
                         }
                         
-                        const connectorBorder = conn.status === 'Booking' ? 'border:2px solid #d87979 !important;' : 
-                                                conn.status === 'Charging' ? 'border:2px solid #3b82f6 !important;' : '';
+                        let connectorStyle = 'padding:10px;border-radius:8px;margin-bottom:8px;';
                         
-                        connectorsHtml += '<div data-connector-id="' + conn.connectorId + '" class="connector-box" style="padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:8px;' + connectorBorder + '">' +
+                        if (conn.status === 'Booking') {
+                            connectorStyle += 'background:#fef0e6;border:4px solid #e09856 !important;box-shadow:0 4px 12px rgba(224, 152, 86, 0.25);';
+                        } else if (conn.status === 'Charging') {
+                            connectorStyle += 'background:#e6f2ff;border:4px solid #3b82f6 !important;box-shadow:0 4px 12px rgba(59, 130, 246, 0.25);';
+                        } else {
+                            connectorStyle += 'background:#fbfbfb;border:1px solid #e5e7eb;';
+                        }
+                        
+                        connectorsHtml += '<div data-connector-id="' + conn.connectorId + '" class="connector-box" style="' + connectorStyle + '">' +
                                 '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;">' +
                                 (conn.chargingType || 'Unknown') + poleName + power +
                                 '<span class="status-badge" style="font-size:12px;padding:4px 8px;border-radius:9px;background:' + getStatusColor(conn.status) + ';color:#fff;">' +
@@ -2062,7 +2102,7 @@
                     });
                     connectorsHtml += '<div style="background:#e8f5e9;padding:12px;border-radius:8px;margin-top:12px;border-left:4px solid #2e7d32;">' +
                             '<div style="font-size:13px;color:#1b5e20;font-weight:600;display:flex;align-items:center;gap:8px;">' +
-                            '<i class=\'bxr bx-credit-card-alt\' style=\'font-size:18px;\'></i>' +
+                            '<span style="font-size:18px;">💳</span>' +
                             '<span>Booking Fee: ' + stationBookingFee.toLocaleString('vi-VN') + ' VND</span>' +
                             '</div>' +
                             '<div style="font-size:11px;color:#2e7d32;margin-top:4px;margin-left:26px;">Valid for 30 minutes • Refundable if used</div>' +
@@ -2504,6 +2544,12 @@
                             console.log('[DEBUG] Status badge updated to Available');
                         }
 
+                        // Update connector box style (background, border, shadow)
+                        element.style.background = '#fbfbfb';
+                        element.style.border = '1px solid #e5e7eb';
+                        element.style.boxShadow = 'none';
+                        console.log('[DEBUG] Connector box style updated to Available');
+
                         const stationName = element.getAttribute('data-station-name') || 'Station';
                         const poleName = element.getAttribute('data-pole-name') || 'N/A';
                         const connectorType = element.getAttribute('data-connector-type') || 'Unknown';
@@ -2542,11 +2588,18 @@
                 const connectorElements = document.querySelectorAll('[data-connector-id]');
                 connectorElements.forEach(element => {
                     if (element.getAttribute('data-connector-id') === connectorId) {
+                        // Update status badge
                         const statusBadge = element.querySelector('.status-badge');
                         if (statusBadge) {
                             statusBadge.textContent = 'Booking';
-                            statusBadge.style.background = '#fd7e14';
+                            statusBadge.style.background = '#e09856';
                         }
+
+                        // Update connector box style (background, border, shadow)
+                        element.style.background = '#fef0e6';
+                        element.style.border = '4px solid #e09856';
+                        element.style.boxShadow = '0 4px 12px rgba(224, 152, 86, 0.25)';
+                        console.log('[DEBUG] Connector box style updated to Booking');
 
                         const bookButton = element.querySelector('.book-btn');
                         if (bookButton) {

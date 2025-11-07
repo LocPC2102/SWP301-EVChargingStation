@@ -342,10 +342,10 @@
             }
 
             .payment-badge {
-                font-size: 11px;
+                font-size: 15px;
                 color: #6b7280;
                 font-weight: 600;
-                padding: 4px 10px;
+                padding: 6px 12px;
                 border-radius: 20px;
                 display: inline-block;
                 text-align: center;
@@ -371,6 +371,10 @@
                 background: linear-gradient(135deg, #FFDAD6, #FFB7B2);
                 color: #B23A2E;
             }
+            .payment-badge.booking-refund {
+                background: linear-gradient(135deg, #343a40, #1f2937); /* Nền màu đen */
+                color: white; /* Chữ màu trắng */
+            }
 
             .payment-badge.booking-refund {
                 background: linear-gradient(135deg, #E8EBFA, #C7CEEA);
@@ -378,18 +382,18 @@
             }
 
             .detail-btn {
-                padding: 6px 14px;
+                padding: 10px 18px;
                 background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
                 border: none;
-                border-radius: 8px;
-                font-size: 12px;
+                border-radius: 10px;
+                font-size: 14px;
                 font-weight: 500;
                 cursor: pointer;
                 transition: all 0.3s ease;
                 display: inline-flex;
                 align-items: center;
-                gap: 4px;
+                gap: 6px;
             }
 
             .detail-btn:hover {
@@ -399,7 +403,7 @@
             }
 
             .detail-btn i {
-                font-size: 16px;
+                font-size: 18px;
             }
 
             .empty-state {
@@ -442,11 +446,11 @@
 
             .modal-content {
                 background-color: white;
-                margin: 3% auto;
-                padding: 28px;
-                border-radius: 16px;
+                margin: 4% auto;
+                padding: 24px; /* Padding đồng đều để cột trái và phải sát viền như nhau */
+                border-radius: 20px;
                 width: 90%;
-                max-width: 500px;
+                max-width: 500px; /* Back lại kích thước cũ */
                 box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
                 max-height: 94vh;
                 overflow-y: auto;
@@ -501,7 +505,7 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                margin-bottom: 12px;
+                margin-bottom: 24px; /* Tăng margin-bottom để tăng chiều cao */
                 padding-right: 30px;
             }
 
@@ -509,6 +513,7 @@
                 font-size: 16px;
                 font-weight: 700;
                 color: #1f2937;
+                margin-bottom: 4px; /* Thêm margin-bottom */
             }
 
             .switch-container {
@@ -568,6 +573,10 @@
             .bill-content.active {
                 display: block;
                 animation: fadeIn 0.3s ease;
+                margin-left: -24px; /* Sát viền trái */
+                margin-right: -24px; /* Sát viền phải */
+                padding-left: 24px; /* Padding lại cho nội dung */
+                padding-right: 24px; /* Padding lại cho nội dung */
             }
 
             @keyframes fadeIn {
@@ -581,19 +590,34 @@
 
             .info-grid {
                 display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 6px;
-                row-gap: 8px;
+                grid-template-columns: repeat(2, 1fr); /* Giữ thiết kế 2 cột */
+                gap: 0; /* Xóa gap ngang để sát lề */
+                row-gap: 28px; /* Tăng khoảng cách dọc để form cao hơn */
+                margin-left: -24px; /* Đẩy ra ngoài để sát viền trái */
+                margin-right: -24px; /* Đẩy ra ngoài để sát viền phải */
+                padding-left: 24px; /* Padding lại cho item bên trái */
+                padding-right: 24px; /* Padding lại cho item bên phải */
+            }
+            
+            /* 1. Đẩy CẢ KHỐI (label + value) của cột bên phải sang sát lề phải */
+            .info-grid .info-item:nth-child(even) {
+                align-items: flex-end;
+            }
+
+            /* 2. Căn lề CHỮ bên trong khối đó sang phải cho đẹp mắt */
+            .info-grid .info-item:nth-child(even) .info-label,
+            .info-grid .info-item:nth-child(even) .info-value {
+                text-align: right;
             }
 
             .info-item {
                 display: flex;
                 flex-direction: column;
-                gap: 2px;
+                gap: 8px; /* Khoảng cách giữa label và value */
             }
 
             .info-label {
-                font-size: 10px;
+                font-size: 11px; /* Tăng font size cho dễ nhìn */
                 color: #6b7280;
                 font-weight: 500;
                 text-transform: uppercase;
@@ -601,48 +625,51 @@
             }
 
             .info-value {
-                font-size: 12px;
+                font-size: 14px; /* Tăng font size cho dễ nhìn */
                 color: #1f2937;
                 font-weight: 600;
-                line-height: 1.3;
+                line-height: 1.4;
+                word-break: break-word;
             }
 
             .transaction-id,
             .invoice-number {
                 font-family: 'Courier New', monospace;
-                font-size: 11px;
+                font-size: 13px; /* Tăng font size cho dễ nhìn */
                 color: #059669;
                 background: #ecfdf5;
-                padding: 2px 6px;
+                padding: 5px 10px;
                 border-radius: 4px;
                 display: inline-block;
                 width: fit-content;
-                line-height: 1.4;
             }
 
             .amount-highlight {
-                font-size: 15px;
+                font-size: 18px; /* Tăng font size cho dễ nhìn */
                 font-weight: 700;
                 color: #10b981;
-                line-height: 1.3;
             }
 
             .bill-summary {
                 display: flex;
                 flex-direction: column;
-                gap: 8px;
+                gap: 16px; /* Đồng nhất với Detail */
+                margin-left: -24px; /* Đẩy ra ngoài để sát viền trái */
+                margin-right: -24px; /* Đẩy ra ngoài để sát viền phải */
+                padding-left: 24px; /* Padding lại cho nội dung */
+                padding-right: 24px; /* Padding lại cho nội dung */
             }
 
             .bill-row {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                padding-bottom: 8px;
+                padding-bottom: 16px;
                 border-bottom: 1px solid #f3f4f6;
             }
 
             .bill-label {
-                font-size: 10px;
+                font-size: 11px; /* Tăng font size cho dễ nhìn */
                 color: #6b7280;
                 font-weight: 500;
                 text-transform: uppercase;
@@ -650,10 +677,10 @@
             }
 
             .bill-value {
-                font-size: 12px;
+                font-size: 14px; /* Tăng font size cho dễ nhìn */
                 color: #1f2937;
                 font-weight: 600;
-                line-height: 1.3;
+                text-align: right; /* Căn phải */
             }
 
             /* Toast Notification */
@@ -914,7 +941,7 @@
                 }
 
                 .info-grid {
-                    grid-template-columns: repeat(2, 1fr);
+                    grid-template-columns: 1fr;
                 }
             }
 
@@ -924,7 +951,7 @@
                 }
 
                 .content-wrapper {
-                    max-width: 340px;
+                    max-width: 400px;
                 }
 
                 .filter-section {
@@ -979,7 +1006,7 @@
                 }
 
                 .transaction-card {
-                    max-width: 480px;
+                    max-width: 400px;
                     margin-left: auto;
                     margin-right: auto;
                 }
@@ -1016,6 +1043,7 @@
                 }
 
                 .info-grid {
+                    grid-template-columns: 1fr 1fr;
                     gap: 6px;
                     row-gap: 20px;
                 }
@@ -1106,7 +1134,7 @@
                 }
 
                 .payment-badge {
-                    font-size: 12px;
+                    font-size: 15px;
                     padding: 5px 10px;
                 }
             }
@@ -1479,14 +1507,11 @@
                                 <span class="info-label">Transaction ID</span>
                                 <span class="info-value transaction-id" id="modalTransactionId">-</span>
                             </div>
-                            <div class="info-item" id="modalInvoiceP">
-                                <span class="info-label">Invoice Number</span>
-                                <span class="info-value transaction-id" id="modalInvoiceNumber">-</span>
-                            </div>
                             <div class="info-item">
                                 <span class="info-label">Transaction Time</span>
                                 <span class="info-value" id="modalCreatedAt">-</span>
                             </div>
+
                             <div class="info-item">
                                 <span class="info-label">Transaction Type</span>
                                 <span class="info-value" id="modalTransactionType">-</span>
@@ -1495,10 +1520,7 @@
                                 <span class="info-label">Status</span>
                                 <span class="info-value" id="modalStatus">-</span>
                             </div>
-                            <div class="info-item">
-                                <span class="info-label">Total Amount</span>
-                                <span class="info-value amount-highlight" id="modalAmount">-</span>
-                            </div>
+
                             <div class="info-item" id="modalWalletBeforeP">
                                 <span class="info-label">Wallet Before</span>
                                 <span class="info-value" id="modalWalletBefore">-</span>
@@ -1507,9 +1529,19 @@
                                 <span class="info-label">Wallet After</span>
                                 <span class="info-value" id="modalWalletAfter">-</span>
                             </div>
+
                             <div class="info-item" id="modalUserP">
                                 <span class="info-label">Customer</span>
                                 <span class="info-value" id="modalUserFullName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Total Amount</span>
+                                <span class="info-value amount-highlight" id="modalAmount">-</span>
+                            </div>
+                            
+                            <div class="info-item" id="modalInvoiceP">
+                                <span class="info-label">Invoice Number</span>
+                                <span class="info-value transaction-id" id="modalInvoiceNumber">-</span>
                             </div>
                             <div class="info-item" id="modalStationP">
                                 <span class="info-label">Charging Station</span>
