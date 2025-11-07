@@ -126,7 +126,7 @@
         <div class="filter-actions-wrapper">
             <%-- B1. Filter theo Status (như bạn yêu cầu) --%>
             <select name="statusFilter" id="statusFilter" class="filter-select-dropdown">
-                <option value="" ${empty currentStatusFilter ? 'selected' : ''}>All</option>
+                <option value="" ${empty currentStatusFilter ? 'selected' : ''}>Status</option>
                 <option value="New" ${currentStatusFilter == 'New' ? 'selected' : ''}>New</option>
                 <option value="Pending" ${currentStatusFilter == 'Pending' ? 'selected' : ''}>Pending</option>
                 <option value="In Progress" ${currentStatusFilter == 'In Progress' ? 'selected' : ''}>In Progress</option>
@@ -163,61 +163,61 @@
 
 
 <c:set var="stt" value="0" />
-
-<table>
-    <thead> <%-- Nên dùng thead --%>
-        <tr>
-            <th>No</th>
-            <th>Station name</th>
-            <th>Fullname</th>
-            <th>Type</th>
-            <th>Serverous</th>
-            <th>Description</th>
-            <th>Status</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody> <%-- Nên dùng tbody --%>
-        <c:forEach var="i" items="${incidents}">
-            <c:set var="stt" value="${stt + 1}" />
-           
-            <tr data-incidentid="${i.incidentId}" data-connectorid="${i.connectorId}" data-poleid="${i.poleId}" 
-                data-type="${i.incidentType}" data-severity="${i.severity}" data-description="${i.description}" 
-                data-reportedby="${i.reportedByStaffId}" data-status="${i.status}" data-createdat="${i.createdAt}">
-               
-                <td>${stt}</td>
-                <td>${i.stationName}</td>
-                <td>${i.staffName}</td>
-                <td>${i.incidentType}</td>
-                <td>${i.severity}</td>
-                <td>${i.description}</td>
-                <td>
-                    <c:set var="currentStatus" value="${i.status}" />
-                    <span class="status-badge ${
-                                currentStatus == 'New' ? 'status-new' :
-                                currentStatus == 'Pending' ? 'status-pending' :
-                                currentStatus == 'In Progress' ? 'status-pending' :
-                                currentStatus == 'Resolved' ? 'status-resolved' :
-                                currentStatus == 'Closed' ? 'status-resolved' :
-                                currentStatus == 'Rejected' ? 'status-rejected' :
-                                'status-inactive'}"> 
-                        ${currentStatus}
-                    </span>
-                </td>
-               
-                <td>
-                    <form method="post" action="${pageContext.request.contextPath}/MainController" style="display:inline">
-                        <input type="hidden" name="action" value="deleteIncident" />
-                        <input type="hidden" name="incidentId" value="${i.incidentId}" />
-                        <button type="submit" class="btn-delete">Delete</button>
-                    </form>
-                    <button type="button" class="btn-detail-incident">Detail</button>
-                </td>
+<div class="table-responsive">
+    <table>
+        <thead> <%-- Nên dùng thead --%>
+            <tr>
+                <th>No</th>
+                <th>Station name</th>
+                <th>Fullname</th>
+                <th>Type</th>
+                <th>Serverous</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
             </tr>
-        </c:forEach>
-    </tbody>
-</table>
-       
+        </thead>
+        <tbody> <%-- Nên dùng tbody --%>
+            <c:forEach var="i" items="${incidents}">
+                <c:set var="stt" value="${stt + 1}" />
+
+                <tr data-incidentid="${i.incidentId}" data-connectorid="${i.connectorId}" data-poleid="${i.poleId}" 
+                    data-type="${i.incidentType}" data-severity="${i.severity}" data-description="${i.description}" 
+                    data-reportedby="${i.reportedByStaffId}" data-status="${i.status}" data-createdat="${i.createdAt}">
+
+                    <td>${stt}</td>
+                    <td>${i.stationName}</td>
+                    <td>${i.staffName}</td>
+                    <td>${i.incidentType}</td>
+                    <td>${i.severity}</td>
+                    <td>${i.description}</td>
+                    <td>
+                        <c:set var="currentStatus" value="${i.status}" />
+                        <span class="status-badge ${
+                                    currentStatus == 'New' ? 'status-new' :
+                                    currentStatus == 'Pending' ? 'status-pending' :
+                                    currentStatus == 'In Progress' ? 'status-pending' :
+                                    currentStatus == 'Resolved' ? 'status-resolved' :
+                                    currentStatus == 'Closed' ? 'status-resolved' :
+                                    currentStatus == 'Rejected' ? 'status-rejected' :
+                                    'status-inactive'}"> 
+                            ${currentStatus}
+                        </span>
+                    </td>
+
+                    <td>
+                        <form method="post" action="${pageContext.request.contextPath}/MainController" style="display:inline">
+                            <input type="hidden" name="action" value="deleteIncident" />
+                            <input type="hidden" name="incidentId" value="${i.incidentId}" />
+                            <button type="submit" class="btn-delete">Delete</button>
+                        </form>
+                        <button type="button" class="btn-detail-incident">Detail</button>
+                    </td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+<div/>
 <style>  
     .btn-delete {
         background-color: #dc3545;
