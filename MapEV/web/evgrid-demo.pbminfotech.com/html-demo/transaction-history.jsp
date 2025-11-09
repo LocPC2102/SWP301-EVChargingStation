@@ -1158,14 +1158,20 @@
                             <div class="filter-group">
                                 <label class="filter-label">Transaction Type:</label>
                                 <div class="filter-tabs">
-                                    <button class="filter-tab transaction-type active" onclick="filterTransactionsByType('all')">All</button>
-                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('charge-payment')">Charge Payment</button>
-                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('subscription-payment')">Subscription Payment</button>
-                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('wallet-topup')">Wallet Topup</button>
-                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('cash-topup')">Cash Topup</button>
-                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('booking')">Booking</button>
-                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('booking-refund')">Booking Refund</button>
-
+                                    <button class="filter-tab transaction-type ${empty transactionType || transactionType eq 'all' ? 'active' : ''}" 
+                                            onclick="filterTransactionsByType('all')">All</button>
+                                    <button class="filter-tab transaction-type ${transactionType eq 'Charge Payment' ? 'active' : ''}" 
+                                            onclick="filterTransactionsByType('Charge Payment')">Charge Payment</button>
+                                    <button class="filter-tab transaction-type ${transactionType eq 'Subscription Payment' ? 'active' : ''}" 
+                                            onclick="filterTransactionsByType('Subscription Payment')">Subscription Payment</button>
+                                    <button class="filter-tab transaction-type ${transactionType eq 'WALLET_TOPUP' || transactionType eq 'Wallet Topup' ? 'active' : ''}" 
+                                            onclick="filterTransactionsByType('Wallet Topup')">Wallet Topup</button>
+                                    <button class="filter-tab transaction-type ${transactionType eq 'Cash Topup' ? 'active' : ''}" 
+                                            onclick="filterTransactionsByType('Cash Topup')">Cash Topup</button>
+                                    <button class="filter-tab transaction-type ${transactionType eq 'Booking' ? 'active' : ''}" 
+                                            onclick="filterTransactionsByType('Booking')">Booking</button>
+                                    <button class="filter-tab transaction-type ${transactionType eq 'Booking Refund' ? 'active' : ''}" 
+                                            onclick="filterTransactionsByType('Booking Refund')">Booking Refund</button>
                                 </div>
                             </div>
 
@@ -1430,6 +1436,9 @@
 
                                 <div class="pagination-controls">
                                     <c:choose>
+                                        <c:when test="${isFilteredByType eq true and not empty transactionType}">
+                                            <c:set var="baseUrl" value="TransactionController?action=filterByType&transactionType=${transactionType}" />
+                                        </c:when>
                                         <c:when test="${isFiltered eq true and not empty fromDate and not empty toDate}">
                                             <c:set var="baseUrl" value="TransactionController?action=filterByDate&fromDate=${fromDate}&toDate=${toDate}" />
                                         </c:when>
@@ -1621,51 +1630,50 @@
             });
 
             let currentStatusFilter = 'all';
-            let currentTransactionTypeFilter = 'all';
 
-            function applyFilters() {
+            function filterTransactions(status) {
+                currentStatusFilter = status;
                 const tableRows = document.querySelectorAll('.transaction-row');
                 const cardRows = document.querySelectorAll('.transaction-card');
 
                 [tableRows, cardRows].forEach(rows => {
                     rows.forEach(row => {
                         const rowStatus = row.dataset.status.toLowerCase();
-                        const paymentBadge = row.querySelector('.payment-badge');
-
-                        let transactionType = 'all';
-                        if (paymentBadge) {
-                            if (paymentBadge.classList.contains('cash-topup'))
-                                transactionType = 'cash-topup';
-                            else if (paymentBadge.classList.contains('charge-payment'))
-                                transactionType = 'charge-payment';
-                            else if (paymentBadge.classList.contains('subscription-payment'))
-                                transactionType = 'subscription-payment';
-                            else if (paymentBadge.classList.contains('wallet-topup'))
-                                transactionType = 'wallet-topup';
-                            else if (paymentBadge.classList.contains('booking'))
-                                transactionType = 'booking';
-                            else if (paymentBadge.classList.contains('booking-refund'))
-                                transactionType = 'booking-refund';
-                        }
-
                         const matchesStatus = currentStatusFilter === 'all' || rowStatus === currentStatusFilter;
-                        const matchesTransactionType = currentTransactionTypeFilter === 'all' || transactionType === currentTransactionTypeFilter;
-
-                        row.style.display = (matchesStatus && matchesTransactionType) ? '' : 'none';
+                        row.style.display = matchesStatus ? '' : 'none';
                     });
                 });
             }
 
-            function filterTransactions(status) {
-                currentStatusFilter = status;
-                applyFilters();
-            }
-
             function filterTransactionsByType(type) {
-                currentTransactionTypeFilter = type;
-                document.querySelectorAll('.filter-tab.transaction-type').forEach(tab => tab.classList.remove('active'));
-                event.target.classList.add('active');
-                applyFilters();
+                // Map display name to database value
+                // Database có thể lưu nhiều format khác nhau, cần map chính xác
+                const typeMapping = {
+                    'all': 'all',
+                    'Charge Payment': 'Charge Payment',  // Có thể là 'Charge Payment' hoặc 'CHARGE_PAYMENT'
+                    'Subscription Payment': 'Subscription Payment',
+                    'Wallet Topup': 'WALLET_TOPUP',  // Database lưu là WALLET_TOPUP (viết hoa, có underscore)
+                    'Cash Topup': 'Cash Topup',  // Database lưu là 'Cash Topup' (có khoảng trắng)
+                    'Booking': 'Booking',
+                    'Booking Refund': 'Booking Refund'
+                };
+                
+                const dbType = typeMapping[type] || type;
+                
+                // Gọi server-side filter
+                const urlParams = new URLSearchParams(window.location.search);
+                
+                // Build URL with transaction type filter
+                let url = 'TransactionController?action=filterByType&transactionType=' + encodeURIComponent(dbType);
+                
+                // Preserve date filter if exists
+                const fromDate = urlParams.get('fromDate');
+                const toDate = urlParams.get('toDate');
+                if (fromDate && toDate) {
+                    url += '&fromDate=' + encodeURIComponent(fromDate) + '&toDate=' + encodeURIComponent(toDate);
+                }
+                
+                window.location.href = url;
             }
 
             function openModal(button) {
@@ -1804,12 +1812,16 @@
                 const maxPage = ${totalPages};
 
                 if (page >= 1 && page <= maxPage) {
+                    const isFilteredByType = ${not empty isFilteredByType and isFilteredByType};
                     const isFiltered = ${not empty isFiltered and isFiltered};
+                    const transactionType = '${not empty transactionType ? transactionType : ""}';
                     const fromDate = '${not empty fromDate ? fromDate : ""}';
                     const toDate = '${not empty toDate ? toDate : ""}';
 
                     let url = 'TransactionController?';
-                    if (isFiltered && fromDate && toDate) {
+                    if (isFilteredByType && transactionType) {
+                        url += 'action=filterByType&transactionType=' + encodeURIComponent(transactionType) + '&page=' + page;
+                    } else if (isFiltered && fromDate && toDate) {
                         url += 'action=filterByDate&fromDate=' + fromDate + '&toDate=' + toDate + '&page=' + page;
                     } else {
                         url += 'action=view&page=' + page;

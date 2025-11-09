@@ -1538,8 +1538,6 @@
                         <div class="station-card-header">
                             <i class="fa-solid fa-charging-station station-icon"></i>
                             <h3>${station.name}</h3>
-                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                            </svg>-->
                         </div>
                         <div class="station-card-footer">
                             <div class="station-info-item">
