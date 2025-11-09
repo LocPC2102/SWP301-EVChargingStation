@@ -279,4 +279,27 @@ public class ConnectorDAO {
             return info;
         }
     }
+
+    public boolean forceUpdateConnectorStatus(String connectorId, String status) throws Exception {
+        String sql = "UPDATE Connectors SET Status = ? WHERE ConnectorId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, status);
+            ps.setString(2, connectorId);
+
+            int updated = ps.executeUpdate();
+
+            if (updated > 0) {
+                System.out.println("[DAO] Force updated connector " + connectorId + " → " + status);
+                return true;
+            }
+
+            return false;
+
+        } catch (SQLException e) {
+            System.out.println("[DAO ERROR] forceUpdateConnectorStatus: " + e.getMessage());
+            throw new Exception("Error forcing connector status update: " + e.getMessage());
+        }
+    }
 }

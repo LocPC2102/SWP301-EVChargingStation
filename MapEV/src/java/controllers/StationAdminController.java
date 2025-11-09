@@ -238,7 +238,7 @@ public class StationAdminController extends HttpServlet {
             boolean success = stationDAO.createStation(stationName, address, latitude, longitude, serviceHours, status);
 
             if (success) {
-                request.getSession().setAttribute("message", "Station created successfully!");
+//                request.getSession().setAttribute("message", "Station created successfully!");
                 System.out.println("[INFO] Station created: - StationAdminController.java:242" + stationName);
             } else {
                 request.getSession().setAttribute("error", "Failed to create station.");
@@ -874,15 +874,21 @@ public class StationAdminController extends HttpServlet {
                         );
 
                         System.out.println("[CONTROLLER] Email notification completed - StationAdminController.java:876");
+                        boolean forceStatus = connectorDAO.forceUpdateConnectorStatus(connectorId, newStatus);
 
+                        if (forceStatus) {
+                            System.out.println("[CONTROLLER] Force connector status back to: - StationAdminController.java:880" + newStatus);
+                        } else {
+                            System.out.println("[CONTROLLER] Failed to force status - StationAdminController.java:882");
+                        }
                     } catch (Exception e) {
-                        System.out.println("[CONTROLLER ERROR] Email/cleanup failed: - StationAdminController.java:879" + e.getMessage());
+                        System.out.println("[CONTROLLER ERROR] Email/cleanup failed: - StationAdminController.java:885" + e.getMessage());
                         e.printStackTrace();
                     }
                 }
 
                 response.getWriter().write("{\"success\":true,\"message\":\"Connector updated successfully\"}");
-                System.out.println("[CONTROLLER] Connector updated: - StationAdminController.java:885" + connectorId + " -> Status: " + newStatus);
+                System.out.println("[CONTROLLER] Connector updated: - StationAdminController.java:891" + connectorId + " -> Status: " + newStatus);
 
             } else {
                 response.getWriter().write("{\"success\":false,\"message\":\"Failed to update connector\"}");
@@ -892,7 +898,7 @@ public class StationAdminController extends HttpServlet {
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"Invalid number format\"}");
         } catch (Exception e) {
-            System.out.println("[ERROR] handleUpdateConnectorFull: - StationAdminController.java:895" + e.getMessage());
+            System.out.println("[ERROR] handleUpdateConnectorFull: - StationAdminController.java:901" + e.getMessage());
             e.printStackTrace();
             response.setContentType("application/json");
             response.getWriter().write("{\"success\":false,\"message\":\"" + e.getMessage() + "\"}");

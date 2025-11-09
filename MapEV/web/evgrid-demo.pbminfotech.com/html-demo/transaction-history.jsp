@@ -200,7 +200,7 @@
             .transaction-section {
                 background: white;
                 border-radius: 16px;
-                padding: 0;
+                padding: 28px;
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
                 overflow: hidden;
             }
@@ -342,10 +342,10 @@
             }
 
             .payment-badge {
-                font-size: 11px;
+                font-size: 15px;
                 color: #6b7280;
                 font-weight: 600;
-                padding: 4px 10px;
+                padding: 6px 12px;
                 border-radius: 20px;
                 display: inline-block;
                 text-align: center;
@@ -371,20 +371,29 @@
                 background: linear-gradient(135deg, #FFDAD6, #FFB7B2);
                 color: #B23A2E;
             }
+            .payment-badge.booking-refund {
+                background: linear-gradient(135deg, #343a40, #1f2937); /* Nền màu đen */
+                color: white; /* Chữ màu trắng */
+            }
+
+            .payment-badge.booking-refund {
+                background: linear-gradient(135deg, #E8EBFA, #C7CEEA);
+                color: #4A5578;
+            }
 
             .detail-btn {
-                padding: 6px 14px;
+                padding: 10px 18px;
                 background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
                 border: none;
-                border-radius: 8px;
-                font-size: 12px;
+                border-radius: 10px;
+                font-size: 14px;
                 font-weight: 500;
                 cursor: pointer;
                 transition: all 0.3s ease;
                 display: inline-flex;
                 align-items: center;
-                gap: 4px;
+                gap: 6px;
             }
 
             .detail-btn:hover {
@@ -394,7 +403,7 @@
             }
 
             .detail-btn i {
-                font-size: 16px;
+                font-size: 18px;
             }
 
             .empty-state {
@@ -437,11 +446,11 @@
 
             .modal-content {
                 background-color: white;
-                margin: 3% auto;
-                padding: 28px;
-                border-radius: 16px;
+                margin: 4% auto;
+                padding: 24px; /* Padding đồng đều để cột trái và phải sát viền như nhau */
+                border-radius: 20px;
                 width: 90%;
-                max-width: 500px;
+                max-width: 500px; /* Back lại kích thước cũ */
                 box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
                 max-height: 94vh;
                 overflow-y: auto;
@@ -496,7 +505,7 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                margin-bottom: 12px;
+                margin-bottom: 24px; /* Tăng margin-bottom để tăng chiều cao */
                 padding-right: 30px;
             }
 
@@ -504,6 +513,7 @@
                 font-size: 16px;
                 font-weight: 700;
                 color: #1f2937;
+                margin-bottom: 4px; /* Thêm margin-bottom */
             }
 
             .switch-container {
@@ -563,6 +573,10 @@
             .bill-content.active {
                 display: block;
                 animation: fadeIn 0.3s ease;
+                margin-left: -24px; /* Sát viền trái */
+                margin-right: -24px; /* Sát viền phải */
+                padding-left: 24px; /* Padding lại cho nội dung */
+                padding-right: 24px; /* Padding lại cho nội dung */
             }
 
             @keyframes fadeIn {
@@ -576,19 +590,34 @@
 
             .info-grid {
                 display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 6px;
-                row-gap: 8px;
+                grid-template-columns: repeat(2, 1fr); /* Giữ thiết kế 2 cột */
+                gap: 0; /* Xóa gap ngang để sát lề */
+                row-gap: 28px; /* Tăng khoảng cách dọc để form cao hơn */
+                margin-left: -24px; /* Đẩy ra ngoài để sát viền trái */
+                margin-right: -24px; /* Đẩy ra ngoài để sát viền phải */
+                padding-left: 24px; /* Padding lại cho item bên trái */
+                padding-right: 24px; /* Padding lại cho item bên phải */
+            }
+            
+            /* 1. Đẩy CẢ KHỐI (label + value) của cột bên phải sang sát lề phải */
+            .info-grid .info-item:nth-child(even) {
+                align-items: flex-end;
+            }
+
+            /* 2. Căn lề CHỮ bên trong khối đó sang phải cho đẹp mắt */
+            .info-grid .info-item:nth-child(even) .info-label,
+            .info-grid .info-item:nth-child(even) .info-value {
+                text-align: right;
             }
 
             .info-item {
                 display: flex;
                 flex-direction: column;
-                gap: 2px;
+                gap: 8px; /* Khoảng cách giữa label và value */
             }
 
             .info-label {
-                font-size: 10px;
+                font-size: 11px; /* Tăng font size cho dễ nhìn */
                 color: #6b7280;
                 font-weight: 500;
                 text-transform: uppercase;
@@ -596,48 +625,51 @@
             }
 
             .info-value {
-                font-size: 12px;
+                font-size: 14px; /* Tăng font size cho dễ nhìn */
                 color: #1f2937;
                 font-weight: 600;
-                line-height: 1.3;
+                line-height: 1.4;
+                word-break: break-word;
             }
 
             .transaction-id,
             .invoice-number {
                 font-family: 'Courier New', monospace;
-                font-size: 11px;
+                font-size: 13px; /* Tăng font size cho dễ nhìn */
                 color: #059669;
                 background: #ecfdf5;
-                padding: 2px 6px;
+                padding: 5px 10px;
                 border-radius: 4px;
                 display: inline-block;
                 width: fit-content;
-                line-height: 1.4;
             }
 
             .amount-highlight {
-                font-size: 15px;
+                font-size: 18px; /* Tăng font size cho dễ nhìn */
                 font-weight: 700;
                 color: #10b981;
-                line-height: 1.3;
             }
 
             .bill-summary {
                 display: flex;
                 flex-direction: column;
-                gap: 8px;
+                gap: 16px; /* Đồng nhất với Detail */
+                margin-left: -24px; /* Đẩy ra ngoài để sát viền trái */
+                margin-right: -24px; /* Đẩy ra ngoài để sát viền phải */
+                padding-left: 24px; /* Padding lại cho nội dung */
+                padding-right: 24px; /* Padding lại cho nội dung */
             }
 
             .bill-row {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                padding-bottom: 8px;
+                padding-bottom: 16px;
                 border-bottom: 1px solid #f3f4f6;
             }
 
             .bill-label {
-                font-size: 10px;
+                font-size: 11px; /* Tăng font size cho dễ nhìn */
                 color: #6b7280;
                 font-weight: 500;
                 text-transform: uppercase;
@@ -645,10 +677,10 @@
             }
 
             .bill-value {
-                font-size: 12px;
+                font-size: 14px; /* Tăng font size cho dễ nhìn */
                 color: #1f2937;
                 font-weight: 600;
-                line-height: 1.3;
+                text-align: right; /* Căn phải */
             }
 
             /* Toast Notification */
@@ -909,7 +941,7 @@
                 }
 
                 .info-grid {
-                    grid-template-columns: repeat(2, 1fr);
+                    grid-template-columns: 1fr;
                 }
             }
 
@@ -917,9 +949,9 @@
                 .main-content {
                     padding: 16px;
                 }
-                
+
                 .content-wrapper {
-                    max-width: 340px;
+                    max-width: 400px;
                 }
 
                 .filter-section {
@@ -972,9 +1004,9 @@
                     display: block !important;
                     padding: 0;
                 }
-                
+
                 .transaction-card {
-                    max-width: 480px;
+                    max-width: 400px;
                     margin-left: auto;
                     margin-right: auto;
                 }
@@ -1011,6 +1043,7 @@
                 }
 
                 .info-grid {
+                    grid-template-columns: 1fr 1fr;
                     gap: 6px;
                     row-gap: 20px;
                 }
@@ -1101,7 +1134,7 @@
                 }
 
                 .payment-badge {
-                    font-size: 12px;
+                    font-size: 15px;
                     padding: 5px 10px;
                 }
             }
@@ -1131,6 +1164,8 @@
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('wallet-topup')">Wallet Topup</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('cash-topup')">Cash Topup</button>
                                     <button class="filter-tab transaction-type" onclick="filterTransactionsByType('booking')">Booking</button>
+                                    <button class="filter-tab transaction-type" onclick="filterTransactionsByType('booking-refund')">Booking Refund</button>
+
                                 </div>
                             </div>
 
@@ -1205,19 +1240,23 @@
                                                     </td>
                                                     <td>
                                                         <span class="payment-badge
-                                                              <c:if test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>charge-payment</c:if>
-                                                              <c:if test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
+                                                              <c:if test='${t.transactionType == "Charge Payment"}'>charge-payment</c:if>
+                                                              <c:if test='${t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
                                                               <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
                                                               <c:if test='${t.transactionType == "Booking"}'>booking</c:if>
-                                                              <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>">
-                                                            <c:choose>
-                                                                <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
-                                                                <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
-                                                                <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
-                                                                <c:when test='${t.transactionType == "Booking"}'>Booking</c:when>
-                                                                <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash Topup</c:when>
-                                                                <c:otherwise>${t.transactionType}</c:otherwise>
-                                                            </c:choose>
+                                                              <c:if test='${t.transactionType == "Cash Topup"}'>cash-topup</c:if>>
+                                                              <c:if test='${t.transactionType == "Booking Refund"}'>booking-refund</c:if>">
+
+                                                              <c:choose>
+                                                                  <c:when test='${t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
+                                                                  <c:when test='${t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
+                                                                  <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                                  <c:when test='${t.transactionType == "Booking"}'>Booking</c:when>
+                                                                  <c:when test='${t.transactionType == "Cash Topup"}'>Cash Topup</c:when>
+                                                                  <c:when test='${t.transactionType == "Booking Refund"}'>Booking Refund</c:when>
+
+                                                                  <c:otherwise>${t.transactionType}</c:otherwise>
+                                                              </c:choose>
                                                         </span>
                                                     </td>
                                                     <td>
@@ -1232,6 +1271,9 @@
                                                                     <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge Payment</c:when>
                                                                     <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Subscription Payment</c:when>
                                                                     <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet Topup</c:when>
+                                                                    <c:when test='${t.transactionType == "Booking"}'>Booking</c:when>
+                                                                    <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash Topup</c:when>
+                                                                    <c:when test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>Booking Refund</c:when>
                                                                     <c:otherwise>${t.transactionType}</c:otherwise>
                                                                 </c:choose>"
                                                                 data-status="<c:choose>
@@ -1299,13 +1341,17 @@
                                                           <c:if test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
                                                           <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
                                                           <c:if test='${t.transactionType == "Booking"}'>booking</c:if>
-                                                          <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>">
+                                                          <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>>
+                                                        <c:if test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>booking-refund</c:if>">
+
                                                         <c:choose>
                                                             <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge</c:when>
                                                             <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Sub</c:when>
                                                             <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet</c:when>
                                                             <c:when test='${t.transactionType == "Booking"}'>Book</c:when>
                                                             <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash</c:when>
+                                                            <c:when test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>Refund</c:when>
+
                                                         </c:choose>
                                                     </span>
                                                 </div>
@@ -1427,7 +1473,8 @@
                                            min="1" 
                                            max="${totalPages}" 
                                            value="${currentPage}"
-                                           onkeypress="if (event.key === 'Enter') jumpToPage()">
+                                           onkeypress="if (event.key === 'Enter')
+                                                       jumpToPage()">
                                     <button onclick="jumpToPage()" class="jump-btn">Go</button>
                                 </div>
                             </div>
@@ -1460,14 +1507,11 @@
                                 <span class="info-label">Transaction ID</span>
                                 <span class="info-value transaction-id" id="modalTransactionId">-</span>
                             </div>
-                            <div class="info-item" id="modalInvoiceP">
-                                <span class="info-label">Invoice Number</span>
-                                <span class="info-value transaction-id" id="modalInvoiceNumber">-</span>
-                            </div>
                             <div class="info-item">
                                 <span class="info-label">Transaction Time</span>
                                 <span class="info-value" id="modalCreatedAt">-</span>
                             </div>
+
                             <div class="info-item">
                                 <span class="info-label">Transaction Type</span>
                                 <span class="info-value" id="modalTransactionType">-</span>
@@ -1476,10 +1520,7 @@
                                 <span class="info-label">Status</span>
                                 <span class="info-value" id="modalStatus">-</span>
                             </div>
-                            <div class="info-item">
-                                <span class="info-label">Total Amount</span>
-                                <span class="info-value amount-highlight" id="modalAmount">-</span>
-                            </div>
+
                             <div class="info-item" id="modalWalletBeforeP">
                                 <span class="info-label">Wallet Before</span>
                                 <span class="info-value" id="modalWalletBefore">-</span>
@@ -1488,9 +1529,19 @@
                                 <span class="info-label">Wallet After</span>
                                 <span class="info-value" id="modalWalletAfter">-</span>
                             </div>
+
                             <div class="info-item" id="modalUserP">
                                 <span class="info-label">Customer</span>
                                 <span class="info-value" id="modalUserFullName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Total Amount</span>
+                                <span class="info-value amount-highlight" id="modalAmount">-</span>
+                            </div>
+                            
+                            <div class="info-item" id="modalInvoiceP">
+                                <span class="info-label">Invoice Number</span>
+                                <span class="info-value transaction-id" id="modalInvoiceNumber">-</span>
                             </div>
                             <div class="info-item" id="modalStationP">
                                 <span class="info-label">Charging Station</span>
@@ -1580,14 +1631,21 @@
                     rows.forEach(row => {
                         const rowStatus = row.dataset.status.toLowerCase();
                         const paymentBadge = row.querySelector('.payment-badge');
-                        
+
                         let transactionType = 'all';
                         if (paymentBadge) {
-                            if (paymentBadge.classList.contains('cash-topup')) transactionType = 'cash-topup';
-                            else if (paymentBadge.classList.contains('charge-payment')) transactionType = 'charge-payment';
-                            else if (paymentBadge.classList.contains('subscription-payment')) transactionType = 'subscription-payment';
-                            else if (paymentBadge.classList.contains('wallet-topup')) transactionType = 'wallet-topup';
-                            else if (paymentBadge.classList.contains('booking')) transactionType = 'booking';
+                            if (paymentBadge.classList.contains('cash-topup'))
+                                transactionType = 'cash-topup';
+                            else if (paymentBadge.classList.contains('charge-payment'))
+                                transactionType = 'charge-payment';
+                            else if (paymentBadge.classList.contains('subscription-payment'))
+                                transactionType = 'subscription-payment';
+                            else if (paymentBadge.classList.contains('wallet-topup'))
+                                transactionType = 'wallet-topup';
+                            else if (paymentBadge.classList.contains('booking'))
+                                transactionType = 'booking';
+                            else if (paymentBadge.classList.contains('booking-refund'))
+                                transactionType = 'booking-refund';
                         }
 
                         const matchesStatus = currentStatusFilter === 'all' || rowStatus === currentStatusFilter;
@@ -1690,7 +1748,8 @@
 
             window.onclick = function (event) {
                 const modal = document.getElementById('transactionModal');
-                if (event.target == modal) closeModal();
+                if (event.target == modal)
+                    closeModal();
             }
 
             document.addEventListener('DOMContentLoaded', function () {

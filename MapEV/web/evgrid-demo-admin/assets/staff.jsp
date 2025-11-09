@@ -162,6 +162,7 @@
 </div>
 
 
+
 <div class="table-responsive">
     <%-- Bảng Danh sách Staff (Giữ nguyên cấu trúc) --%>
     <table>
@@ -173,6 +174,7 @@
                 <th>Cash handled</th>
                 <th>Status</th>
                 <th>Action</th>
+
             </tr>
         </thead>
         <tbody>
