@@ -1538,8 +1538,6 @@
                         <div class="station-card-header">
                             <i class="fa-solid fa-charging-station station-icon"></i>
                             <h3>${station.name}</h3>
-                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                            </svg>
                         </div>
                         <div class="station-card-footer">
                             <div class="station-info-item">
@@ -2919,13 +2917,13 @@
         if (level === 'AC') {
             powerInput.placeholder = 'e.g., 3.7, 7.4, 11, 22';
             powerInput.min = '0';
-            powerInput.max = '22';
-            powerHint.innerHTML = '• AC: 3.7-22 kW (slow/medium)<br>Typical: 7.4 kW, 11 kW, 22 kW';
+            powerInput.max = '100';
+            powerHint.innerHTML = '• AC: 3.7-100 kW (slow/medium)<br>Typical: 7.4 kW, 11 kW, 22 kW';
         } else if (level === 'DC') {
             powerInput.placeholder = 'e.g., 50, 100, 150, 350, 500';
             powerInput.min = '50';
             powerInput.max = '1000';
-            powerHint.innerHTML = '• DC: 50-500 kW (fast charging)<br>Typical: 50 kW, 150 kW, 350 kW';
+            powerHint.innerHTML = '• DC: 50-1000 kW (fast charging)<br>Typical: 50 kW, 150 kW, 350 kW';
         }
     });
 

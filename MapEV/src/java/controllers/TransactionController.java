@@ -59,6 +59,9 @@ public class TransactionController extends HttpServlet {
                 case "filterByDate":
                     filterByDate(request, response);
                     break;
+                case "filterByType":
+                    filterByTransactionType(request, response);
+                    break;
                 default:
                     System.out.println("[DEBUG] Action không hợp lệ: " + action);
                     request.setAttribute("error", "Invalid action.");
@@ -175,6 +178,63 @@ public class TransactionController extends HttpServlet {
         request.setAttribute("fromDate", fromDate);
         request.setAttribute("toDate", toDate);
         request.setAttribute("isFiltered", true);
+        request.setAttribute("activePage", "history");
+
+        request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp")
+                .forward(request, response);
+    }
+
+    private void filterByTransactionType(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String userId = (String) request.getAttribute("userId");
+        String transactionType = request.getParameter("transactionType");
+
+        System.out.println("[DEBUG] filterByTransactionType - userId: " + userId + ", type: " + transactionType);
+
+        // Lấy page parameter
+        String pageParam = request.getParameter("page");
+        int page = 1;
+        if (pageParam != null) {
+            try {
+                page = Integer.parseInt(pageParam);
+                if (page < 1) {
+                    page = 1;
+                }
+            } catch (NumberFormatException e) {
+                page = 1;
+            }
+        }
+
+        int pageSize = 20;
+
+        TransactionDAO dao = new TransactionDAO();
+
+        // Lấy tổng số transactions theo type
+        int totalTransactions = dao.getTotalTransactionCount(userId, transactionType);
+        int totalPages = (int) Math.ceil((double) totalTransactions / pageSize);
+
+        // Đảm bảo page không vượt quá totalPages
+        if (page > totalPages && totalPages > 0) {
+            page = totalPages;
+        }
+
+        // Lấy transactions cho trang hiện tại theo type
+        List<TransactionDTO> transactions = dao.getTransactionsByUserId(userId, page, pageSize, transactionType);
+
+        if (transactions == null) {
+            System.out.println("[DEBUG] transactions = null");
+            transactions = new ArrayList<>();
+        } else {
+            System.out.println("[DEBUG] Trang " + page + "/" + totalPages + " có " + transactions.size() + " giao dịch (type: " + transactionType + ").");
+        }
+
+        request.setAttribute("transactions", transactions);
+        request.setAttribute("currentPage", page);
+        request.setAttribute("totalPages", totalPages);
+        request.setAttribute("totalTransactions", totalTransactions);
+        request.setAttribute("transactionType", transactionType);
+        request.setAttribute("isFilteredByType", true);
         request.setAttribute("activePage", "history");
 
         request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/transaction-history.jsp")

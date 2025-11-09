@@ -34,6 +34,37 @@ public class TransactionDAO {
         return 0;
     }
 
+    // Overload method để đếm theo transaction type
+    public int getTotalTransactionCount(String userId, String transactionType) {
+        StringBuilder sql = new StringBuilder(
+                "SELECT COUNT(*) FROM Transactions t "
+                + "LEFT JOIN UserInvoices ui ON t.UserInvoiceId = ui.UserInvoiceId "
+                + "WHERE (t.UserId = ? OR ui.UserId = ?)");
+
+        if (transactionType != null && !transactionType.isEmpty() && !transactionType.equalsIgnoreCase("all")) {
+            sql.append(" AND t.TransactionType = ?");
+        }
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+            ps.setString(1, userId);
+            ps.setString(2, userId);
+
+            if (transactionType != null && !transactionType.isEmpty() && !transactionType.equalsIgnoreCase("all")) {
+                ps.setString(3, transactionType);
+            }
+
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] getTotalTransactionCount with type: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
     // Sửa method getTransactionsByUserId để hỗ trợ pagination
     public List<TransactionDTO> getTransactionsByUserId(String userId, int page, int pageSize) {
         List<TransactionDTO> list = new ArrayList<>();
@@ -128,6 +159,116 @@ public class TransactionDAO {
             System.out.println("[DAO DEBUG] Trang - TransactionDAO.java:128" + page + " load được: " + list.size() + " giao dịch");
         } catch (Exception e) {
             System.out.println("[DAO ERROR] - TransactionDAO.java:130" + e.getMessage());
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    // Overload method để hỗ trợ filter theo transaction type
+    public List<TransactionDTO> getTransactionsByUserId(String userId, int page, int pageSize, String transactionType) {
+        List<TransactionDTO> list = new ArrayList<>();
+
+        // Tính offset
+        int offset = (page - 1) * pageSize;
+
+        StringBuilder sql = new StringBuilder(
+                "SELECT "
+                + "t.TransactionId, "
+                + "t.TransactionType, "
+                + "t.Amount, "
+                + "t.PaymentDetails, "
+                + "t.WalletBalanceBefore, "
+                + "t.WalletBalanceAfter, "
+                + "t.Status, "
+                + "t.CreatedAt, "
+                + "t.UpdatedAt, "
+                + "t.UserInvoiceId, "
+                + "ui.InvoiceNumber, "
+                + "ui.PaymentMethod, "
+                + "COALESCE(ui.UserId, t.UserId) AS UserId, "
+                + "u.FullName AS UserFullName, "
+                + "cs.SessionId, "
+                + "cs.EnergyDeliveredKWH, "
+                + "cs.StartTime AS SessionStartTime, "
+                + "cs.EndTime AS SessionEndTime, "
+                + "v.LicensePlate, "
+                + "v.BrandName AS VehicleBrand, "
+                + "v.ModelName AS VehicleModel, "
+                + "c.ChargingType, "
+                + "cp.PoleName, "
+                + "st.StationName, "
+                + "st.Address AS StationAddress "
+                + "FROM Transactions t "
+                + "LEFT JOIN UserInvoices ui ON t.UserInvoiceId = ui.UserInvoiceId "
+                + "LEFT JOIN Users u ON COALESCE(ui.UserId, t.UserId) = u.UserId "
+                + "LEFT JOIN ChargingSessions cs ON ui.SessionId = cs.SessionId "
+                + "LEFT JOIN Vehicles v ON cs.VehicleId = v.VehicleId "
+                + "LEFT JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
+                + "LEFT JOIN ChargingPoles cp ON c.PoleId = cp.PoleId "
+                + "LEFT JOIN ChargingStations st ON cp.StationId = st.StationId "
+                + "WHERE (t.UserId = ? OR ui.UserId = ?)");
+
+        if (transactionType != null && !transactionType.isEmpty() && !transactionType.equalsIgnoreCase("all")) {
+            sql.append(" AND t.TransactionType = ?");
+        }
+
+        sql.append(" ORDER BY t.CreatedAt DESC ")
+                .append("OFFSET ? ROWS FETCH NEXT ? ROWS ONLY");
+
+        try ( Connection conn = DBUtils.getConnection()) {
+            if (conn == null) {
+                System.out.println("[DAO DEBUG] Không thể kết nối DB!");
+                return list;
+            }
+
+            PreparedStatement ps = conn.prepareStatement(sql.toString());
+            int paramIndex = 1;
+            ps.setString(paramIndex++, userId);
+            ps.setString(paramIndex++, userId);
+
+            if (transactionType != null && !transactionType.isEmpty() && !transactionType.equalsIgnoreCase("all")) {
+                ps.setString(paramIndex++, transactionType);
+            }
+
+            ps.setInt(paramIndex++, offset);
+            ps.setInt(paramIndex++, pageSize);
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                TransactionDTO dto = new TransactionDTO();
+                dto.setTransactionId(rs.getString("TransactionId"));
+                dto.setTransactionType(rs.getString("TransactionType"));
+                dto.setAmount(rs.getDouble("Amount"));
+                dto.setPaymentDetails(rs.getString("PaymentDetails"));
+                dto.setStatus(rs.getString("Status"));
+                dto.setCreatedAt(rs.getTimestamp("CreatedAt"));
+                dto.setUpdatedAt(rs.getTimestamp("UpdatedAt"));
+
+                double wbAfter = rs.getDouble("WalletBalanceAfter");
+                dto.setWalletBalanceAfter(rs.wasNull() ? null : wbAfter);
+
+                double wbBefore = rs.getDouble("WalletBalanceBefore");
+                dto.setWalletBalanceBefore(rs.wasNull() ? null : wbBefore);
+
+                dto.setUserInvoiceId(rs.getString("UserInvoiceId"));
+                dto.setInvoiceNumber(rs.getString("InvoiceNumber"));
+                dto.setUserId(rs.getString("UserId"));
+                dto.setUserFullName(rs.getString("UserFullName"));
+                dto.setSessionId(rs.getString("SessionId"));
+                dto.setEnergyDeliveredKWH(rs.getObject("EnergyDeliveredKWH") != null ? rs.getDouble("EnergyDeliveredKWH") : null);
+                dto.setLicensePlate(rs.getString("LicensePlate"));
+                dto.setVehicleBrand(rs.getString("VehicleBrand"));
+                dto.setVehicleModel(rs.getString("VehicleModel"));
+                dto.setChargingType(rs.getString("ChargingType"));
+                dto.setPoleName(rs.getString("PoleName"));
+                dto.setStationName(rs.getString("StationName"));
+                dto.setStationAddress(rs.getString("StationAddress"));
+
+                list.add(dto);
+            }
+            System.out.println("[DAO DEBUG] Trang " + page + " load được: " + list.size() + " giao dịch (filter type: " + transactionType + ")");
+        } catch (Exception e) {
+            System.out.println("[DAO ERROR] " + e.getMessage());
             e.printStackTrace();
         }
         return list;

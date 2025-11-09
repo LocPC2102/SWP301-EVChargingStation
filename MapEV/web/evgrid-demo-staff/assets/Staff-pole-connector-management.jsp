@@ -271,7 +271,7 @@
             }
             .pole-header {
                 background: linear-gradient(135deg, #10b981, #059669);
-                color: #000;
+                color: white;
                 padding: 20px;
                 display: flex;
                 justify-content: space-between;
@@ -437,7 +437,7 @@
             }
             .info-section h3 {
                 color: #10b981;
-                font-size: 13px;
+                font-size: 16px;
                 font-weight: 600;
                 margin-bottom: 8px;
                 padding-bottom: 6px;
@@ -459,14 +459,14 @@
             .info-label {
                 font-weight: 500;
                 color: #6b7280;
-                font-size: 10px;
+                font-size: 16px;
                 text-transform: uppercase;
                 letter-spacing: 0.3px;
             }
             .info-value {
                 font-weight: 600;
                 color: #1f2937;
-                font-size: 12px;
+                font-size: 14px !important;
                 word-break: break-word;
             }
             .modal-actions {
