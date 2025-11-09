@@ -780,7 +780,7 @@
                                                 </li>
                                                 <li>
 
-                                                    <a href="evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a>
+                                                    <a href="evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.jsp">Portfolio</a>
 
                                                 </li>
                                                 <li class="dropdown">

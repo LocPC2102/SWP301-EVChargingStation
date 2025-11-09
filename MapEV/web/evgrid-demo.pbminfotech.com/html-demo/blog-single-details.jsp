@@ -263,7 +263,7 @@
                                                 </li>
                                                 
                                                 <li>
-                                                    <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
+                                                    <a href="portfolio-detail-style-02.jsp">Portfolio</a>
                                                 </li>
                                                 <li class="dropdown active">
                                                     <a href="blog-sortable-grid-view.jsp">Blogs</a>

@@ -259,7 +259,7 @@
                                                         <a href="service-details.jsp">Services</a>
                                                     </li>
                                                     <li>
-                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
+                                                        <a href="portfolio-detail-style-02.jsp">Portfolio</a>
                                                     </li>
                                                     <li class="dropdown">
                                                         <a href="blog-sortable-grid-view.jsp">Blogs</a>
@@ -497,7 +497,7 @@
                                     </div>
                                     <div class="sitemap_text">  
                                         <div class="sitemap_text-sub">
-                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/${pageContext.request.contextPath}/ViewSubscriptionPlans">Our plans</a></h3>
+                                            <h3><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our plans</a></h3>
                                         </div>  
                                     </div>
                                     <div class="sitemap_text">  
@@ -512,66 +512,36 @@
                                     <div class="sitemap_text">
                                         <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service</a></h1>
                                     </div>
-                                    <div class="sitemap_text">  
-                                        <div class="sitemap_text-sub">
-                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service</a></h3>
-                                        </div> 
-                                    </div> 
-                                    <div class="sitemap_text">  
-                                        <div class="sitemap_text-sub">
-                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details.jsp">Service Detail</a></h3>
-                                        </div>  
-                                    </div>
+    
                                 </div>
 
                                 <!-- Portfolio -->
                                 <div>
                                     <div class="sitemap_text">
-                                        <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a></h1>
-                                    </div>
-                                    <div class="sitemap_text">  
-                                        <div class="sitemap_text-sub">
-                                            <h3><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.jsp">EV Charging Station</a></h3>
-                                        </div>  
+                                        <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-detail-style-02.jsp">Portfolio</a></h1>
                                     </div>
                                 </div>
 
                                 <!-- Blogs -->
                                 <div>
                                     <div class="sitemap_text">
-                                        <h1 class="content__info-h1"><a href="">Blogs</a></h1>
+                                        <h1 class="content__info-h1"><a href="blog-sortable-grid-view.jsp">Blogs</a></h1>
                                     </div>
+                                    
                                     <div>
                                         <div class="sitemap_text">  
                                             <div class="sitemap_text-sub">
-                                                <h3><a href="">Vietnam Blogs</a></h3>
+                                                <h3><a href="blog-sortable-grid-view.jsp">World Blogs</a></h3>
                                             </div> 
                                         </div> 
                                         <div class="sitemap_text">  
                                             <div class="sitemap_text-sub-sub">
-                                                <h3><a href="">Overview</a></h3>
+                                                <h3><a href="blog-classic.jsp">Overview</a></h3>
                                             </div>  
                                         </div>
                                         <div class="sitemap_text">  
                                             <div class="sitemap_text-sub-sub">
-                                                <h3><a href="">Detail</a></h3>
-                                            </div>  
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="sitemap_text">  
-                                            <div class="sitemap_text-sub">
-                                                <h3><a href="">World Blogs</a></h3>
-                                            </div> 
-                                        </div> 
-                                        <div class="sitemap_text">  
-                                            <div class="sitemap_text-sub-sub">
-                                                <h3><a href="">Overview</a></h3>
-                                            </div>  
-                                        </div>
-                                        <div class="sitemap_text">  
-                                            <div class="sitemap_text-sub-sub">
-                                                <h3><a href="">Detail</a></h3>
+                                                <h3><a href="blog-single-details.jsp">Detail</a></h3>
                                             </div>  
                                         </div>
                                     </div>
@@ -580,22 +550,7 @@
                                 <!-- Profile -->
                                 <div>
                                     <div class="sitemap_text">
-                                        <h1 class="content__info-h1"><a href="">Profile</a></h1>
-                                    </div>
-                                    <div class="sitemap_text">  
-                                        <div class="sitemap_text-sub">
-                                            <h3><a href="">Profile</a></h3>
-                                        </div>  
-                                    </div>
-                                    <div class="sitemap_text">  
-                                        <div class="sitemap_text-sub">
-                                            <h3><a href="">Profile</a></h3>
-                                        </div>  
-                                    </div>
-                                    <div class="sitemap_text">  
-                                        <div class="sitemap_text-sub">
-                                            <h3><a href="">Logout</a></h3>
-                                        </div>  
+                                        <h1 class="content__info-h1"><a href="profile.jsp">Profile</a></h1>
                                     </div>
                                 </div>
 
@@ -606,7 +561,7 @@
                                     <h1 class="content__info-h1"><a href="">Sign in</a></h1>
                                 </div>
                                 <div class="sitemap_text">
-                                    <h1 class="content__info-h1"><a href="">Find station</a></h1>
+                                    <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/map.jsp">Find station</a></h1>
                                 </div>
                                 <div class="sitemap_text">
                                     <h1 class="content__info-h1"><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/privacy.jsp">Privacy policy</a></h1>

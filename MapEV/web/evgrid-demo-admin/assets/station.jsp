@@ -1428,13 +1428,7 @@
                 <div class="stat-content">
                     <div class="stat-main">
                         <p>${totalStations}</p>
-                        <span class="stat-from">from 2024</span>
                     </div>
-
-                    <span class="stat-change increase">
-                        <i class="fas fa-arrow-up"></i>
-                        5.0%
-                    </span>
                 </div>
             </div>
 
@@ -1444,12 +1438,7 @@
                 <div class="stat-content">
                     <div class="stat-main">
                         <p>${activeStations}</p>
-                        <span class="stat-from">from 2024</span>
                     </div>
-
-                    <span class="stat-change no-change">
-                        0.0%
-                    </span>
                 </div>
             </div>
 
@@ -1459,13 +1448,7 @@
                 <div class="stat-content">
                     <div class="stat-main">
                         <p>${inactiveStations}</p>
-                        <span class="stat-from">from 2024</span>
                     </div>
-
-                    <span class="stat-change decrease">
-                        <i class="fas fa-arrow-down"></i>
-                        20.0%
-                    </span>
                 </div>
             </div>
 
