@@ -55,16 +55,7 @@
         font-weight: 600;
         flex-grow: 1;
     }
-    .station-menu-btn {
-        width: 24px;
-        height: 24px;
-        flex-shrink: 0;
-        color: #9ca3af;
-        cursor: pointer;
-    }
-    body.dark-mode .station-menu-btn {
-        color: #8b949e;
-    }
+    
     .station-card-footer {
         display: flex;
         justify-content: space-between;
@@ -1282,7 +1273,6 @@
                         <div class="station-card-header">
                             <i class="fa-solid fa-charging-station station-icon"></i>
                             <h3>${station.name}</h3>
-                            <svg class="station-menu-btn" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
                             </svg>
                         </div>

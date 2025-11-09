@@ -1,6 +1,7 @@
 <%-- File: /evgrid-demo-admin/assets/admin.jsp (Đã dịch) --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ include file="admin-header.jsp" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
@@ -11,6 +12,30 @@
         display: grid;
         grid-template-columns: 1fr 1fr; 
         gap: 20px 24px; 
+    }
+
+    /* Style the station select to match text inputs */
+    .form-container select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 14px;
+        background-color: #fff;
+        box-sizing: border-box;
+        appearance: none; /* hide native arrow on some browsers */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: linear-gradient(45deg, transparent 50%, #6b7280 50%), linear-gradient(135deg, #6b7280 50%, transparent 50%);
+        background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+        background-size: 5px 5px, 5px 5px;
+        background-repeat: no-repeat;
+    }
+
+    .form-container select:focus {
+        border-color: var(--dark-accent-color);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        outline: none;
     }
 
     .form-container .form-row {
@@ -96,7 +121,108 @@
     <h2>Add staff</h2>
 
     <c:if test="${not empty message}">
-        <div class="message ${messageType == 'success' ? 'success' : 'error'}">${message}</div>
+        <!-- Put server message into a hidden element and show via toast on DOM ready -->
+        <div id="server-message" data-type="${messageType}" style="display:none">${message}</div>
+        <script>
+            (function () {
+                function createFallbackToast(msg, type) {
+                    // Use the global toast container if present, otherwise create one.
+                    var container = document.getElementById('toastContainer');
+                    if (!container) {
+                        container = document.createElement('div');
+                        container.id = 'toastContainer';
+                        container.className = 'toast-container';
+                        document.body.appendChild(container);
+                    }
+
+                    var toastEl = document.createElement('div');
+                    toastEl.className = 'toast' + (type === 'error' ? ' toast-error' : '');
+                    toastEl.setAttribute('role', 'status');
+
+                    // Icon
+                    var icon = document.createElement('div');
+                    icon.className = 'toast-icon' + (type === 'error' ? ' error' : '');
+                    icon.innerHTML = type === 'error'
+                        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86l-8.59 8.59M21.71 3.86l-8.59 8.59"/></svg>'
+                        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/></svg>';
+
+                    // Content
+                    var content = document.createElement('div');
+                    content.className = 'toast-content';
+                    var title = document.createElement('div');
+                    title.className = 'toast-title';
+                    title.textContent = type === 'error' ? 'Error' : 'Success';
+                    var message = document.createElement('div');
+                    message.className = 'toast-message';
+                    message.textContent = msg;
+                    content.appendChild(title);
+                    content.appendChild(message);
+
+                    // Close button
+                    var closeBtn = document.createElement('button');
+                    closeBtn.className = 'toast-close';
+                    closeBtn.setAttribute('aria-label', 'Close');
+                    closeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>';
+
+                    // Progress bar
+                    var progress = document.createElement('div');
+                    progress.className = 'toast-progress' + (type === 'error' ? ' error' : '');
+
+                    // Assemble
+                    toastEl.appendChild(icon);
+                    toastEl.appendChild(content);
+                    toastEl.appendChild(closeBtn);
+                    toastEl.appendChild(progress);
+
+                    container.appendChild(toastEl);
+
+                    // Close handler
+                    function removeToast() {
+                        toastEl.classList.add('toast-hiding');
+                        // wait for animation then remove
+                        toastEl.addEventListener('animationend', function () {
+                            try { toastEl.remove(); } catch (e) { /* ignore */ }
+                        });
+                    }
+
+                    closeBtn.addEventListener('click', removeToast);
+                    // Auto remove after 5s (same as progress)
+                    setTimeout(removeToast, 5000);
+                }
+
+                function showServerMessage() {
+                    var el = document.getElementById('server-message');
+                    if (!el) return;
+                    var msg = el.textContent ? el.textContent.trim() : '';
+                    var type = el.dataset.type || 'error';
+
+                    if (window.toast) {
+                        try {
+                            if (type === 'success' && typeof toast.success === 'function') {
+                                toast.success(msg);
+                            } else if (typeof toast.error === 'function') {
+                                toast.error(msg);
+                            } else if (typeof toast === 'function') {
+                                toast(msg);
+                            } else {
+                                // No API functions found, fallback to DOM-based toast
+                                createFallbackToast(msg, type);
+                            }
+                        } catch (e) {
+                            console.error('Toast show failed', e);
+                            createFallbackToast(msg, type);
+                        }
+                    } else {
+                        createFallbackToast(msg, type);
+                    }
+
+                    // remove the hidden node after showing
+                    el.parentNode && el.parentNode.removeChild(el);
+                }
+
+                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showServerMessage); else showServerMessage();
+            })();
+        </script>
     </c:if>
 
     <form method="post" action="${pageContext.request.contextPath}/MainController">
@@ -123,10 +249,13 @@
         </div>
         
         <div class="form-row">
-            <label for="stationName">Station name</label>
-            <input id="stationName" name="stationName" type="text"
-                   placeholder="Enter exactly station name..."
-                   value="${param_stationName}" />
+            <label for="stationId">Station</label>
+            <select id="stationId" name="stationId">
+                <option value="">-- Choose station --</option>
+                <c:forEach var="st" items="${stations}">
+                    <option value="${st.stationId}" <c:if test="${param_stationId == st.stationId}">selected</c:if>>${st.name}</option>
+                </c:forEach>
+            </select>
         </div>
         
         <div class="form-row">
