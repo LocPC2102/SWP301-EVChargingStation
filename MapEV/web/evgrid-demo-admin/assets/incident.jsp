@@ -18,13 +18,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${totalIncident}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-            
-            <span class="stat-change increase">
-                <i class="fas fa-arrow-up"></i>
-                6.7%
-            </span>
         </div>
     </div>
 
@@ -34,13 +28,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${newIncident}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-            
-            <span class="stat-change increase">
-                <i class="fas fa-arrow-up"></i>
-                50.0%
-            </span>
         </div>
     </div>
 
@@ -50,13 +38,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${resolvedIncident}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-            
-            <span class="stat-change decrease">
-                <i class="fas fa-arrow-down"></i>
-                4.3%
-            </span>
         </div>
     </div>
 
@@ -66,12 +48,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${todayIncident}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-            
-            <span class="stat-change no-change">
-                0.0%
-            </span>
         </div>
     </div>
 </div>

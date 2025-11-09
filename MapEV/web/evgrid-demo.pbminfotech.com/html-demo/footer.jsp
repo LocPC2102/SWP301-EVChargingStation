@@ -7,27 +7,6 @@
                 <div class="pbmit-footer-widget-col-1 col-md-4">
                     <div class="widget">
                         <h2 class="widget-title">Subscribe to our newsletter</h2>
-                        <div class="pbmit-footer-text">
-                            <P>
-                                Get exclusive insights, trend
-                                <span class="globalcolor">forecasts and innovative</span>
-                                strategies delivered directly to your inbox.
-                            </p>
-                        </div>
-                        <form>
-                            <div class="pbmit-footer-newsletter">
-                                <input type="email" class="form-control" name="EMAIL"
-                                       placeholder="Your Email Addresss" required="">
-                                <a class="pbmit-btn " href="#">
-                                    <span class="pbmit-button-text">Subscribe</span>
-                                    <span class="pbmit-button-icon-wrapper">
-                                        <span class="pbmit-button-icon">
-                                            <i class="pbmit-base-icon-black-arrow-1"></i>
-                                        </span>
-                                    </span>
-                                </a>
-                            </div>
-                        </form>
                         <div class="pbmit-social-media">
                             <h3 class="pbmit-social-title"> Follow us on </h3>
                             <ul class="pbmit-social-links">
@@ -67,7 +46,6 @@
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">Home</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/about-us.jsp">About us</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/our-history.jsp">Our history</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a></li>
                                 <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our plans</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/blog-sortable-grid-view.jsp">Blogs</a></li>
@@ -84,7 +62,6 @@
                         <h2 class="widget-title">Utility Page</h2>
                         <div class="textwidget">
                             <ul>
-                                <li><a href="#">Instructions</a></li>
                                 <li><a href="http://localhost:8084/MapEV/map.jsp">Find station</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/privacy.jsp">Privacy policy</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/sitemap.jsp">Sitemap</a></li>

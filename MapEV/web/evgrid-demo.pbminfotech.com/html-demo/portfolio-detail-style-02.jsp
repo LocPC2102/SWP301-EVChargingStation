@@ -254,32 +254,15 @@
                                                             <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
-                                                    <li class="dropdown">
-                                                        <a href="services.jsp">Services</a>
-                                                        <ul>
-                                                            <li><a href="services.jsp">Services</a></li>
-                                                            <li><a href="service-details.jsp">Service Detail</a></li>
-                                                        </ul>
+                                                    <li>
+                                                        <a href="service-details.jsp">Services</a>
                                                     </li>
-                                                    <li class="dropdown active">
-                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
-                                                        <ul>
-                                                            <li class="">
-                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
-                                                            </li>
-                                                        </ul>
+                                                    <li>
+                                                        <a href="portfolio-detail-style-02.jsp">Portfolio</a>
                                                     </li>
                                                     <li class="dropdown">
                                                         <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">Vietnam blogs</a>
-                                                                <ul>
-                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
-                                                                    <li><a href="blog-single-details.jsp">Detail</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
@@ -468,25 +451,19 @@
                         <div class="pbmit-title-bar-content-inner">
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
-                                    <h1 class="pbmit-tbar-title">Bikes & Cars</h1>
+                                    <h1 class="pbmit-tbar-title">Portfolio</h1>
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">
                                 <div class="pbmit-breadcrumb-inner">
                                     <span>
-                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp" class="home"><span>Evgrid</span></a>
+                                        <a title="" href="index-2.jsp" class="home"><span>Evgrid</span></a>
                                     </span>
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
                                     <span>
-                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp" class="home"><span>Portfolio</span></a>
-                                    </span>
-                                    <span class="sep">
-                                        <i class="pbmit-base-icon-angle-right"></i>
-                                    </span>
-                                    <span>
-                                        <a title="" href="http://127.0.0.1:5501/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp" class="home"><span>EV Charging station</span></a>
+                                        <a title="" href="portfolio-detail-style-02.jsp" class="home"><span>Portfolio</span></a>
                                     </span>
                                 </div>
                             </div>

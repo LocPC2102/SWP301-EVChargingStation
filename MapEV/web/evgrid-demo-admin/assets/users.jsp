@@ -21,13 +21,7 @@
             <%-- Wrapper cho số liệu bên trái --%>
             <div class="stat-main">
                 <p>${totalDrivers}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-
-            <span class="stat-change increase">
-                <i class="fas fa-arrow-up"></i>
-                5.0%
-            </span>
         </div>
     </div>
 
@@ -37,12 +31,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${pendingDrivers}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-            <span class="stat-change increase">
-                <i class="fas fa-arrow-up"></i>
-                1.2%
-            </span>
         </div>
     </div>
 
@@ -52,12 +41,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${activeDrivers}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-            <span class="stat-change decrease">
-                <i class="fas fa-arrow-down"></i>
-                2.8%
-            </span>
         </div>
     </div>
 
@@ -67,11 +51,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${todaySignups}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-            <span class="stat-change no-change">
-                0.0%
-            </span>
         </div>
     </div>
 </div>

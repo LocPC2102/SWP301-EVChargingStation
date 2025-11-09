@@ -26,13 +26,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${totalStaff}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-
-            <span class="stat-change increase">
-                <i class="fas fa-arrow-up"></i>
-                7.1%
-            </span>
         </div>
     </div>
 
@@ -42,12 +36,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${activeStaff}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-
-            <span class="stat-change no-change">
-                0.0%
-            </span>
         </div>
     </div>
 
@@ -67,13 +56,7 @@
         <div class="stat-content">
             <div class="stat-main">
                 <p>${todayStaffAdded}</p>
-                <span class="stat-from">from 2024</span>
             </div>
-
-            <span class="stat-change decrease">
-                <i class="fas fa-arrow-down"></i>
-                66.7%
-            </span>
         </div>
     </div>
 </div>

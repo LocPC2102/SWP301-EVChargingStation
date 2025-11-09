@@ -259,32 +259,15 @@
                                                     <li><a href="faq.jsp">Faq</a></li>
                                                 </ul>
                                                 </li>
-                                                <li class="dropdown">
-                                                    <a href="services.jsp">Services</a>
-                                                    <ul>
-                                                        <li><a href="services.jsp">Services</a></li>
-                                                        <li><a href="service-details.jsp">Service Detail</a></li>
-                                                    </ul>
+                                                <li>
+                                                    <a href="service-details.jsp">Services</a>
                                                 </li>
-                                                <li class="dropdown">
-                                                    <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
-                                                    <ul>
-                                                        <li class="">
-                                                            <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
-                                                        </li>
-                                                    </ul>
+                                                <li>
+                                                    <a href="portfolio-detail-style-02.jsp">Portfolio</a>
                                                 </li>
                                                 <li class="dropdown">
                                                     <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                     <ul>
-                                                        <li class="dropdown">
-                                                            <a href="#">Vietnam blogs</a>
-                                                            <ul>
-                                                                <li><a href="blog-classic.jsp">Overview</a></li>
-                                                                <li><a href="blog-single-details.jsp">Detail</a>
-                                                                </li>
-                                                            </ul>
-                                                        </li>
                                                         <li class="dropdown">
                                                             <a href="#">World blogs</a>
                                                             <ul>
@@ -495,221 +478,8 @@
 
             <!-- Contact Us Content -->
             <div class="page-content">
-
-                <!-- Contact-us -->
-                <section class="contact-us-section section-md">
-                    <div class="container">
-                        <div class="row">
-                            <div class="pbmit-ihbox pbmit-ihbox-style-15 col-md-6 col-xl-4">
-                                <div class="contact-us-wrap">
-                                    <div class="pbmit-ihbox-box">
-                                        <div class="pbmit-ihbox-contents">
-                                            <div class="pbmit-heading-desc">Have questions? </div>
-                                            <h2 class="pbmit-element-title">
-                                                <a
-                                                    href="https://evgrid-demo.pbminfotech.com/cdn-cgi/l/email-protection#bbd3ded7cbfbcbd9d6d2d5ddd4cfded8d395d8d4d6">
-                                                    <span class="pbmit-button-text"><span class="__cf_email__"
-                                                                                          data-cfemail="c8a0ada4b888b8aaa5a1a6aea7bcadaba0e6aba7a5">[email&#160;protected]</span></span>
-                                                    <span class="pbmit-button-icon-wrapper">
-                                                        <span class="pbmit-button-icon">
-                                                            <i class="pbmit-base-icon-black-arrow-1"></i>
-                                                        </span>
-                                                    </span>
-                                                </a>
-                                            </h2>
-                                        </div>
-                                        <div class="pbmit-ihbox-icon">
-                                            <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
-                                                <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-ev"></i>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pbmit-ihbox pbmit-ihbox-style-15 col-md-6 col-xl-4">
-                                <div class="contact-us-wrap">
-                                    <div class="pbmit-ihbox-box">
-                                        <div class="pbmit-ihbox-contents">
-                                            <div class="pbmit-heading-desc">Join our team?</div>
-                                            <h2 class="pbmit-element-title">
-                                                <a
-                                                    href="https://evgrid-demo.pbminfotech.com/cdn-cgi/l/email-protection#026a676e724272606f6b6c646d7667616a2c616d6f">
-                                                    <span class="pbmit-button-text"><span class="__cf_email__"
-                                                                                          data-cfemail="63000211060611102313010e0a0d050c1706000b4d000c0e">[email&#160;protected]</span></span>
-                                                    <span class="pbmit-button-icon-wrapper">
-                                                        <span class="pbmit-button-icon">
-                                                            <i class="pbmit-base-icon-black-arrow-1"></i>
-                                                        </span>
-                                                    </span>
-                                                </a>
-                                            </h2>
-                                        </div>
-                                        <div class="pbmit-ihbox-icon">
-                                            <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
-                                                <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                    <i class="pbmit-evgrid-icon pbmit-evgrid-icon-bolt"></i>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pbmit-ihbox pbmit-ihbox-style-15 col-md-6 col-xl-4">
-                                <div class="contact-us-wrap">
-                                    <div class="pbmit-ihbox-box">
-                                        <div class="pbmit-ihbox-contents">
-                                            <div class="pbmit-heading-desc">Business inquiries?</div>
-                                            <h2 class="pbmit-element-title">
-                                                <a
-                                                    href="https://evgrid-demo.pbminfotech.com/cdn-cgi/l/email-protection#c8a0ada4b888b8aaa5a1a6aea7bcadaba0e6aba7a5">
-                                                    <span class="pbmit-button-text"><span class="__cf_email__"
-                                                                                          data-cfemail="dab2bfb6aa9aaab8b7b3b4bcb5aebfb9b2f4b9b5b7">[email&#160;protected]</span></span>
-                                                    <span class="pbmit-button-icon-wrapper">
-                                                        <span class="pbmit-button-icon">
-                                                            <i class="pbmit-base-icon-black-arrow-1"></i>
-                                                        </span>
-                                                    </span>
-                                                </a>
-                                            </h2>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- Contact-us End -->
-
-                <!-- Ihbox -->
-                <section class="section-lgb contact-us-bg">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-md-6 col-xl-4">
-                                <div class="contact-us-contants">
-                                    <div class="pbmit-ihbox pbmit-ihbox-style-16">
-                                        <div class="pbmit-ihbox-icon">
-                                            <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-image">
-                                                <img src="images/ihbox/icon-box-img-01.jpg" class="img-fluid" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="pbmit-ihbox-contents">
-                                            <h2 class="pbmit-element-title">Ch</h2>
-                                            <div class="pbmit-heading-desc">701 Sondanella, 18th floor, <br>Gunsberg,
-                                                Switzerland</div>
-                                            <div class="pbmit-element-subtitle">
-                                                <ul>
-                                                    <li>
-                                                        <span>Email :</span>
-                                                        <a href="https://evgrid-demo.pbminfotech.com/cdn-cgi/l/email-protection"
-                                                           class="__cf_email__"
-                                                           data-cfemail="3253565f5b5c7242505f5b5c545d4657515a1c515d5f">[email&#160;protected]</a>
-                                                    </li>
-                                                    <li>
-                                                        <span>Phone :</span>
-                                                        +0 123 456 7891
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                            <div class="pbmit-ihbox-btn">
-                                                <a href="#">
-                                                    <span class="pbmit-button-icon-wrapper">
-                                                        <span class="pbmit-button-icon">
-                                                            <i class="pbmit-base-icon-black-arrow-1"></i>
-                                                        </span>
-                                                    </span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6 col-xl-4">
-                                <div class="contact-us-contants">
-                                    <div class="pbmit-ihbox pbmit-ihbox-style-16">
-                                        <div class="pbmit-ihbox-icon">
-                                            <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-image">
-                                                <img src="images/ihbox/icon-box-img-02.webp" class="img-fluid" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="pbmit-ihbox-contents">
-                                            <h2 class="pbmit-element-title">Uk</h2>
-                                            <div class="pbmit-heading-desc">21 Verneuil street, Office 136,<br> Orchard
-                                                View, London</div>
-                                            <div class="pbmit-element-subtitle">
-                                                <ul>
-                                                    <li>
-                                                        <span>Email :</span>
-                                                        <a href="https://evgrid-demo.pbminfotech.com/cdn-cgi/l/email-protection"
-                                                           class="__cf_email__"
-                                                           data-cfemail="4c2d282125220c3c2e2125222a2338292f24622f2321">[email&#160;protected]</a>
-                                                    </li>
-                                                    <li>
-                                                        <span>Phone :</span>
-                                                        +0 123 456 7891
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                            <div class="pbmit-ihbox-btn">
-                                                <a href="#">
-                                                    <span class="pbmit-button-icon-wrapper">
-                                                        <span class="pbmit-button-icon">
-                                                            <i class="pbmit-base-icon-black-arrow-1"></i>
-                                                        </span>
-                                                    </span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6 col-xl-4">
-                                <div class="contact-us-contants">
-                                    <div class="pbmit-ihbox pbmit-ihbox-style-16">
-                                        <div class="pbmit-ihbox-icon">
-                                            <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-image">
-                                                <img src="images/ihbox/icon-box-img-03.webp" class="img-fluid" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="pbmit-ihbox-contents">
-                                            <h2 class="pbmit-element-title">Fr</h2>
-                                            <div class="pbmit-heading-desc">301 Broadway block, 24th floor, <br> Orchard,
-                                                Paris, France</div>
-                                            <div class="pbmit-element-subtitle">
-                                                <ul>
-                                                    <li>
-                                                        <span>Email :</span>
-                                                        <a href="https://evgrid-demo.pbminfotech.com/cdn-cgi/l/email-protection"
-                                                           class="__cf_email__"
-                                                           data-cfemail="2c4d484145426c5c4e4145424a4358494f44024f4341">[email&#160;protected]</a>
-                                                    </li>
-                                                    <li>
-                                                        <span>Phone :</span>
-                                                        +0 123 456 7891
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                            <div class="pbmit-ihbox-btn">
-                                                <a href="#">
-                                                    <span class="pbmit-button-icon-wrapper">
-                                                        <span class="pbmit-button-icon">
-                                                            <i class="pbmit-base-icon-black-arrow-1"></i>
-                                                        </span>
-                                                    </span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- Ihbox End -->
-
                 <!-- Contact-us-form Start -->
-                <section class="section-lgb contact-us">
+                <section class="section-lgb contact-us" style="margin-top:80px">
                     <div class="container">
                         <div class="row">
                             <div class="col-md-12 col-xl-6">
@@ -780,17 +550,6 @@
                     </div>
                 </section>
                 <!--  Contact-us-form End -->
-
-                <!-- Iframe -->
-                <section class="iframe-section section-lgb">
-                    <div class="container">
-                        <iframe
-                            src="https://maps.google.com/maps?q=London%20Eye%2C%20London%2C%20United%20Kingdom&amp;t=m&amp;z=10&amp;output=embed&amp;iwloc=near"
-                            title="London Eye, London, United Kingdom"
-                            aria-label="London Eye, London, United Kingdom"></iframe>
-                    </div>
-                </section>
-                <!-- Iframe End-->
 
             </div>
             <!-- Contact Us Content End -->
