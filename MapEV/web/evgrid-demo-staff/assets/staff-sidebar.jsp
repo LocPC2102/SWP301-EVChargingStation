@@ -215,9 +215,6 @@
                     </a>
                 </li>
 
-
-
-
                 <li class="nav-item">
                     <a href="${pageContext.request.contextPath}/MainController?action=logout">
                         <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">

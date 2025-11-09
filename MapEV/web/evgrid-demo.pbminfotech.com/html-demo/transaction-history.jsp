@@ -371,10 +371,10 @@
                 background: linear-gradient(135deg, #FFDAD6, #FFB7B2);
                 color: #B23A2E;
             }
-            .payment-badge.booking-refund {
-                background: linear-gradient(135deg, #343a40, #1f2937); /* Nền màu đen */
-                color: white; /* Chữ màu trắng */
-            }
+/*            .payment-badge.booking-refund {
+                background: linear-gradient(135deg, #343a40, #1f2937);  Nền màu đen 
+                color: white;  Chữ màu trắng 
+            }*/
 
             .payment-badge.booking-refund {
                 background: linear-gradient(135deg, #E8EBFA, #C7CEEA);
@@ -1244,7 +1244,7 @@
                                                               <c:if test='${t.transactionType == "Subscription Payment"}'>subscription-payment</c:if>
                                                               <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
                                                               <c:if test='${t.transactionType == "Booking"}'>booking</c:if>
-                                                              <c:if test='${t.transactionType == "Cash Topup"}'>cash-topup</c:if>>
+                                                              <c:if test='${t.transactionType == "Cash Topup"}'>cash-topup</c:if>
                                                               <c:if test='${t.transactionType == "Booking Refund"}'>booking-refund</c:if>">
 
                                                               <c:choose>
