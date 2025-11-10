@@ -9,7 +9,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 
 /* PC (màn hình lớn) */
 @media (min-width: 1024px) {
-    .hide-on-pc {
+        .hide-on-pc {
         display: none !important;
     }
 
@@ -19,7 +19,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 
 /*Mobile AND tABLET*/
 @media (max-width: 1023px) {
-    .hide-on-pc {
+        .hide-on-pc {
         display: flex; /* Dùng flex để căn giữa icon bên trong nút */
     }
 
@@ -48,11 +48,11 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
         z-index: 2000; /* Nằm trên cùng */
         transform: translateX(-100%);
         transition: transform 0.3s ease-in-out;
-        
+
         /* Thêm shadow để tạo cảm giác nổi lên */
-        box-shadow: 0 0 25px rgba(0, 0, 0, 0.15); 
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
     }
-    
+
     /* Nút đóng (dấu X)
       - Hiển thị khi ở chế độ mobile
     */
@@ -71,8 +71,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
         /* Hiển thị lớp phủ */
         opacity: 1;
     }
-    
-    
+
 }
 
 
@@ -80,7 +79,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 
 /* Tablet */
 @media (min-width: 740px) and (max-width: 1023px){
-    .hide-on-tablet {
+        .hide-on-tablet {
         display: none;
     }
 }
@@ -89,7 +88,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 
 /* Mobile */
 @media (max-width: 739px) {
-    .hide-on-mobile {
+        .hide-on-mobile {
         display: none;
     }
     .pagination-container {
@@ -103,5 +102,16 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     }
     .pagination-controls {
         justify-content: center;
+    }
+    /* Toast responsive */
+    .toast-container {
+        top: 16px;
+        right: 16px;
+        left: 16px;
+    }
+
+    .toast {
+        min-width: auto;
+        width: 100%;
     }
 } 

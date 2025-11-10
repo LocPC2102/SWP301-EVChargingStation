@@ -1207,7 +1207,7 @@
 
                 #reader {
                     /* [cite: 618] Giảm chiều cao camera trên mobile cho hợp lý */
-                    height: 300px !important;
+                    height: 253px !important;
                 }
             }
 

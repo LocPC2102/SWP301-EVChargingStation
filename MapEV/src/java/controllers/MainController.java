@@ -1,8 +1,11 @@
 package controllers;
 
 import dao.VehicleDAO;
+import dao.StationDAO;
 import dto.User;
 import dto.Vehicle;
+import dto.StationDTO;
+import java.util.List;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
 import java.io.IOException;
@@ -169,6 +172,17 @@ public class MainController extends HttpServlet {
 
                             // --- Xử lý ADMIN actions ---
                             if ("showAddStaff".equalsIgnoreCase(action)) {
+                                // Load stations so the Add Staff form can populate the select
+                                try {
+                                    StationDAO stationDAO = new StationDAO();
+                                    List<StationDTO> stations = stationDAO.getAllStations();
+                                    request.setAttribute("stations", stations);
+                                    System.out.println("[DEBUG] Loaded stations for AddStaff: " + (stations != null ? stations.size() : 0));
+                                } catch (Exception ex) {
+                                    System.err.println("Error loading stations for AddStaff: " + ex.getMessage());
+                                    ex.printStackTrace();
+                                }
+
                                 request.setAttribute("view", "/evgrid-demo-admin/assets/admin.jsp");
                                 request.setAttribute("activePage", "addStaff");
                                 url = "/evgrid-demo-admin/assets/admin-dashboard.jsp";

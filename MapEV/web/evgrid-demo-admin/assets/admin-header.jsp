@@ -233,6 +233,151 @@
             .pbmit-sign-in-btn .pbmit-button-text i {
                 margin-right: 6px;
             }
+            /* Toast Notification */
+            .toast-container {
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                z-index: 9999;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                pointer-events: none;
+            }
+
+            .toast {
+                pointer-events: auto;
+                background: white;
+                border-radius: 12px;
+                padding: 16px 20px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 320px;
+                max-width: 400px;
+                animation: slideIn 0.3s ease-out;
+                border-left: 4px solid #10b981;
+            }
+
+            .toast.toast-error {
+                border-left-color: #ef4444;
+            }
+
+            .toast.toast-hiding {
+                animation: slideOut 0.3s ease-in forwards;
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+
+            .toast-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .toast-icon.error {
+                background: linear-gradient(135deg, #fee2e2, #fecaca);
+            }
+
+            .toast-icon svg {
+                width: 20px;
+                height: 20px;
+                color: #059669;
+            }
+
+            .toast-icon.error svg {
+                color: #dc2626;
+            }
+
+            .toast-content {
+                flex: 1;
+            }
+
+            .toast-title {
+                font-size: 15px;
+                font-weight: 600;
+                color: #1f2937;
+                margin: 0 0 4px 0;
+            }
+
+            .toast-message {
+                font-size: 13px;
+                color: #6b7280;
+                margin: 0;
+            }
+
+            .toast-close {
+                width: 28px;
+                height: 28px;
+                border: none;
+                background: #f3f4f6;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+            }
+
+            .toast-close:hover {
+                background: #e5e7eb;
+            }
+
+            .toast-close svg {
+                width: 16px;
+                height: 16px;
+                color: #6b7280;
+            }
+
+            .toast-progress {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 3px;
+                background: #10b981;
+                border-radius: 0 0 12px 12px;
+                animation: progress 5s linear forwards;
+            }
+
+            .toast-progress.error {
+                background: #ef4444;
+            }
+
+            @keyframes progress {
+                from {
+                    width: 100%;
+                }
+                to {
+                    width: 0%;
+                }
+            }
         </style>
 
         <header class="admin-header">
@@ -305,7 +450,7 @@
                                             <button type="submit" class="pbmit-dropdown-item pbmit-logout" 
                                                     style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
                                                 <i class='bx bx-log-out'></i>
-                                                <span style="color: red">Logout</span>
+                                                <span style="color: red;">Logout</span>
                                             </button>
                                         </form>
                                     </div>
@@ -321,6 +466,9 @@
                                     <% } %>
                                     </div>
                                     </header>
+
+                                    <!-- Toast container (global) - used by script.js ToastManager -->
+                                    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
                                     <script>
                                         document.addEventListener('DOMContentLoaded', function () {

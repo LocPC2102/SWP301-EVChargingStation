@@ -108,8 +108,8 @@ public class VehicleTemplateDAO {
 
     public boolean addTemplate(VehicleTemplate template) throws Exception {
         String sql = "INSERT INTO VehicleTemplates (BrandName, ModelName, BatteryCapacityKWH, "
-                + "MaxChargingPowerKW_AC, MaxChargingPowerKW_DC, SupportedConnectors, IsActive) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                + "MaxChargingPowerKW_AC, MaxChargingPowerKW_DC, SupportedConnectors) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -130,7 +130,6 @@ public class VehicleTemplateDAO {
             }
 
             ps.setNString(6, template.getSupportedConnectors());
-            ps.setBoolean(7, template.isActive());
 
             return ps.executeUpdate() > 0;
 
@@ -141,7 +140,7 @@ public class VehicleTemplateDAO {
     }
 
     public boolean checkBrandModelExists(String brandName, String modelName) throws Exception {
-        String sql = "SELECT COUNT(*) FROM VehicleTemplates WHERE BrandName = ? AND ModelName = ?";
+        String sql = "SELECT COUNT(*) FROM VehicleTemplates WHERE BrandName = ? AND ModelName = ? AND IsActive = 1";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 

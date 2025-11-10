@@ -54,10 +54,10 @@ public class VehicleTemplateController extends HttpServlet {
                 String errorMessage = (String) request.getAttribute("ERROR");
 
                 if (successMessage != null) {
-                    request.setAttribute("SUCCESS", successMessage);
+                    request.setAttribute("success", successMessage);
                 }
                 if (errorMessage != null) {
-                    request.setAttribute("ERROR", errorMessage);
+                    request.setAttribute("error", errorMessage);
                 }
 
                 request.getRequestDispatcher("/evgrid-demo-admin/assets/vehicle-template.jsp").forward(request, response);
@@ -68,16 +68,27 @@ public class VehicleTemplateController extends HttpServlet {
                 String maxACPowerStr = request.getParameter("maxChargingPowerKW_AC");
                 String maxDCPowerStr = request.getParameter("maxChargingPowerKW_DC");
                 String supportedConnectors = request.getParameter("supportedConnectors");
-                String isActiveStr = request.getParameter("isActive");
 
-                // Validation
+                // Validation - Thêm kiểm tra AC/DC Power bắt buộc
                 if (brandName == null || brandName.trim().isEmpty()
                         || modelName == null || modelName.trim().isEmpty()
                         || batteryCapacityStr == null || batteryCapacityStr.trim().isEmpty()
+                        || maxACPowerStr == null || maxACPowerStr.trim().isEmpty()
+                        || maxDCPowerStr == null || maxDCPowerStr.trim().isEmpty()
                         || supportedConnectors == null || supportedConnectors.trim().isEmpty()) {
 
+                    request.setAttribute("ERROR", "All required fields must be filled.");
                     request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
+                    return;
+                }
 
+                // Kiểm tra giá trị > 0
+                double maxACPower = Double.parseDouble(maxACPowerStr);
+                double maxDCPower = Double.parseDouble(maxDCPowerStr);
+
+                if (maxACPower <= 0 || maxDCPower <= 0) {
+                    request.setAttribute("ERROR", "Max AC Power and Max DC Power must be greater than 0.");
+                    request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
                     return;
                 }
 
@@ -85,6 +96,8 @@ public class VehicleTemplateController extends HttpServlet {
 
                 // Check if brand/model already exists
                 if (dao.checkBrandModelExists(brandName.trim(), modelName.trim())) {
+                    System.out.println("Template with this brand and model already exists.");
+                    request.setAttribute("ERROR", "Template with this brand and model already exists.");
                     request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
                     return;
                 }
@@ -94,29 +107,19 @@ public class VehicleTemplateController extends HttpServlet {
                 template.setBrandName(brandName.trim());
                 template.setModelName(modelName.trim());
                 template.setBatteryCapacityKWH(Double.parseDouble(batteryCapacityStr));
-
-                if (maxACPowerStr != null && !maxACPowerStr.trim().isEmpty()) {
-                    template.setMaxChargingPowerKW_AC(Double.parseDouble(maxACPowerStr));
-                }
-
-                if (maxDCPowerStr != null && !maxDCPowerStr.trim().isEmpty()) {
-                    template.setMaxChargingPowerKW_DC(Double.parseDouble(maxDCPowerStr));
-                }
-
+                template.setMaxChargingPowerKW_AC(maxACPower);
+                template.setMaxChargingPowerKW_DC(maxDCPower);
                 template.setSupportedConnectors(supportedConnectors.trim());
-                template.setActive("1".equals(isActiveStr));
 
                 // Save to database
                 boolean success = dao.addTemplate(template);
 
                 if (success) {
-                    // Sử dụng session để lưu thông báo
                     request.setAttribute("SUCCESS", "Add template successfully");
-                    request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
                 } else {
                     request.setAttribute("ERROR", "Failed to add template.");
-                    request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
                 }
+                request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
             } else if ("updateTemplate".equalsIgnoreCase(action)) {
                 String templateId = request.getParameter("templateId");
                 String brandName = request.getParameter("brandName");
@@ -130,11 +133,22 @@ public class VehicleTemplateController extends HttpServlet {
                 if (templateId == null || brandName == null || brandName.trim().isEmpty()
                         || modelName == null || modelName.trim().isEmpty()
                         || batteryCapacityStr == null || batteryCapacityStr.trim().isEmpty()
+                        || maxACPowerStr == null || maxACPowerStr.trim().isEmpty()
+                        || maxDCPowerStr == null || maxDCPowerStr.trim().isEmpty()
                         || supportedConnectors == null || supportedConnectors.trim().isEmpty()) {
 
                     request.setAttribute("ERROR", "All required fields must be filled.");
-                    request.getRequestDispatcher("VehicleTemplateController?action=view").forward(request, response);
+                    request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
+                    return;
+                }
 
+                // Kiểm tra giá trị > 0
+                double maxACPower = Double.parseDouble(maxACPowerStr);
+                double maxDCPower = Double.parseDouble(maxDCPowerStr);
+
+                if (maxACPower <= 0 || maxDCPower <= 0) {
+                    request.setAttribute("ERROR", "Max AC Power and Max DC Power must be greater than 0.");
+                    request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
                     return;
                 }
 
@@ -146,29 +160,20 @@ public class VehicleTemplateController extends HttpServlet {
                 template.setBrandName(brandName.trim());
                 template.setModelName(modelName.trim());
                 template.setBatteryCapacityKWH(Double.parseDouble(batteryCapacityStr));
-
-                if (maxACPowerStr != null && !maxACPowerStr.trim().isEmpty()) {
-                    template.setMaxChargingPowerKW_AC(Double.parseDouble(maxACPowerStr));
-                }
-
-                if (maxDCPowerStr != null && !maxDCPowerStr.trim().isEmpty()) {
-                    template.setMaxChargingPowerKW_DC(Double.parseDouble(maxDCPowerStr));
-                }
-
+                template.setMaxChargingPowerKW_AC(maxACPower);
+                template.setMaxChargingPowerKW_DC(maxDCPower);
                 template.setSupportedConnectors(supportedConnectors.trim());
 
                 // Update database
                 boolean success = dao.updateTemplate(template);
 
                 if (success) {
-                    session.setAttribute("SUCCESS", "Template updated successfully!");
-                    System.out.println("Template updated successfully! 170");
-                    response.sendRedirect(request.getContextPath() + "/VehicleTemplateController?action=view");
+                    request.setAttribute("SUCCESS", "Template updated successfully!");
                 } else {
                     request.setAttribute("ERROR", "Failed to update template.");
-                    request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
-                }
 
+                }
+                request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
             } else if ("getTemplateById".equalsIgnoreCase(action)) {
                 response.setContentType("application/json");
                 response.setCharacterEncoding("UTF-8");
@@ -213,17 +218,16 @@ public class VehicleTemplateController extends HttpServlet {
                     request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
                     return;
                 }
-
                 VehicleTemplateDAO dao = new VehicleTemplateDAO();
                 boolean success = dao.deleteTemplate(templateId);
 
                 if (success) {
                     request.setAttribute("SUCCESS", "Template deleted successfully!");
-                    request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
                 } else {
                     request.setAttribute("ERROR", "Failed to delete template.");
-                    request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
+
                 }
+                request.getRequestDispatcher("/VehicleTemplateController?action=view").forward(request, response);
 
             } else {
                 request.setAttribute("activePage", "vehicleTemplates");

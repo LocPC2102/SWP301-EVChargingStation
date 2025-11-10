@@ -255,32 +255,15 @@
                                                             <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
-                                                    <li class="dropdown">
-                                                        <a href="services.jsp">Services</a>
-                                                        <ul>
-                                                            <li><a href="services.jsp">Services</a></li>
-                                                            <li><a href="service-details.jsp">Service Detail</a></li>
-                                                        </ul>
+                                                    <li>
+                                                        <a href="service-details.jsp">Services</a>
                                                     </li>
-                                                    <li class="dropdown">
+                                                    <li>
                                                         <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
-                                                        <ul>
-                                                            <li class="">
-                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
-                                                            </li>
-                                                        </ul>
                                                     </li>
                                                     <li class="dropdown">
                                                         <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">Vietnam blogs</a>
-                                                                <ul>
-                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
-                                                                    <li><a href="blog-single-details.jsp">Detail</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
@@ -519,9 +502,9 @@
                         <!-- Tab content -->
                         <div class="grid wide1 tab-content">
                             <div class="tab-pane active">
-                                <h1 class="">GREENCHARGE WEBSITE - TERMS OF USE</h1>
-                                <p class="" style="font-weight: 600; color: black;">WWEBSITE - TERMS OF USE</p>
-                                <p class="">Welcome to the website of GreenCharge, Inc (“GreenCharge”). GreenCharge is the sole owner of this website. Set out below are the terms and conditions of use, which apply to all visitors to or users of  www.greencharge.com (the “Site”).
+                                <h1 class="">Evgrid WEBSITE - TERMS OF USE</h1>
+                                <p class="" style="font-weight: 600; color: black;">WEBSITE - TERMS OF USE</p>
+                                <p class="">Welcome to the website of Evgrid, Inc (“Evgrid”). Evgrid is the sole owner of this website. Set out below are the terms and conditions of use, which apply to all visitors to or users of  www.evgrid.com (the “Site”).
                                     THE FOLLOWING TERMS AND CONDITIONS OF USE TOGETHER WITH THE PRIVACY POLICY, ANY SUPPLEMENTAL TERMS, CONDITIONS, OR RULES POSTED TO A SPECIFIC AREA OF THIS SITE SET FORTH THE LEGALLY BINDING TERMS GOVERNING YOUR USE OF THIS SITE (collectively, the “Terms of Use”).
                                     By entering this Site, you acknowledge and agree to all terms, conditions, and rules stated in these Terms of Use. You are not permitted to use this Site if you do not agree to be legally bound by the Terms of Use. </p>
 
@@ -531,22 +514,22 @@
                                     Be sure to check this page periodically for updates, as your continued use of the Site constitutes your acceptance of and agreement to be bound by these changes without limitation, qualification, or change.</p>
 
                                 <p class="" style="font-weight: 600; color: black;">VIOLATIONS OF TERMS OF USE</p>
-                                <p class="">In the case of any violation of these rules and regulations, GreenCharge reserves the right to seek all remedies available by law and in equity for such violations, including suspending or blocking your access to the Site.</p>
+                                <p class="">In the case of any violation of these rules and regulations, Evgrid reserves the right to seek all remedies available by law and in equity for such violations, including suspending or blocking your access to the Site.</p>
 
                                 <p class="" style="font-weight: 600; color: black;">DATA PRIVACY</p>
-                                <p class="">For information about how we process your personal information, please review our Privacy Policy. GreenCharge's Privacy Policy is incorporated into the Terms of Use by reference.</p>
+                                <p class="">For information about how we process your personal information, please review our Privacy Policy. Evgrid's Privacy Policy is incorporated into the Terms of Use by reference.</p>
 
                                 <p class="" style="font-weight: 600; color: black;">YOUR USE OF OUR SITE</p>
-                                <p class="">You may not use this Site for any purpose that is unlawful or prohibited by the Terms of Use, or cause damage on or through this Site. You promise that none of your communications with or through the Site will violate any applicable local, state, national, or international law. If GreenCharge determines that you have acted inappropriately, we reserve the right to prohibit you from using the Site and take appropriate legal action.</p>
+                                <p class="">You may not use this Site for any purpose that is unlawful or prohibited by the Terms of Use, or cause damage on or through this Site. You promise that none of your communications with or through the Site will violate any applicable local, state, national, or international law. If Evgrid determines that you have acted inappropriately, we reserve the right to prohibit you from using the Site and take appropriate legal action.</p>
 
                                 <p class="" style="font-weight: 600; color: black;">LINKS TO OTHER SITES</p>
-                                <p class="">This Site may contain links to other independent third-party websites. Access to any other sites linked to this Site is at your own risk and ChargePoint assumes no responsibility for the accuracy or reliability of any information, data, opinions, advice or statements made on these linked sites. For example, GreenCharge does not vouch for the accuracy or reliability of the information on third-party websites, even if someone from GreenCharge is quoted or leaves a comment. GreenCharge provides these links merely as a convenience and the inclusion of such links does not imply an endorsement.</p>
+                                <p class="">This Site may contain links to other independent third-party websites. Access to any other sites linked to this Site is at your own risk and ChargePoint assumes no responsibility for the accuracy or reliability of any information, data, opinions, advice or statements made on these linked sites. For example, Evgrid does not vouch for the accuracy or reliability of the information on third-party websites, even if someone from Evgrid is quoted or leaves a comment. Evgrid provides these links merely as a convenience and the inclusion of such links does not imply an endorsement.</p>
 
                                 <p class="" style="font-weight: 600; color: black;">ACCESS TO PASSWORD PROTECTED/SECURE AREAS</p>
                                 <p class="">Access to and use of password protected and/or secure areas of the Site is restricted to authorized users only.  Unauthorized individuals attempting to access these areas of the Site may be subject to prosecution.</p>
 
                                 <p class="" style="font-weight: 600; color: black;">PRIVACY PROTECTION</p>
-                                <p class="">GreenCharge is committed to respecting the privacy and security of its Users. Data which is voluntarily communicated by the User to GreenCharge via the Site shall be handled with maximum care and with all tools necessary to guarantee its security, in full respect of strict Italian privacy legislation, and as specified in the information statement. Please see the privacy policy and information statements published on the data collection pages for further details.</p>
+                                <p class="">Evgrid is committed to respecting the privacy and security of its Users. Data which is voluntarily communicated by the User to Evgrid via the Site shall be handled with maximum care and with all tools necessary to guarantee its security, in full respect of strict Italian privacy legislation, and as specified in the information statement. Please see the privacy policy and information statements published on the data collection pages for further details.</p>
 
                                 <p class="" style="font-weight: 600; color: black;">COOKIES</p>
                                 <p class="">Detailed information regarding what type of cookies are used and how to prevent them from being installed on Your computer can be found on the COOKIES POLICY PAGE.</p>
@@ -554,18 +537,18 @@
                                 <p class="" style="font-weight: 600; color: black;">THIRD-PARTY CONTENT AND SECTIONS</p>
                                 <p class="">The Site contains sections, articles and, in general, material managed or provided by third parties. 
 
-                                    GreenCharge takes no responsibility for the legality, truthfulness, accuracy, completeness or any other characteristic of the above-mentioned material or sections of the Site managed by third parties.
+                                    Evgrid takes no responsibility for the legality, truthfulness, accuracy, completeness or any other characteristic of the above-mentioned material or sections of the Site managed by third parties.
 
                                     Responsibility for the contents of the above-mentioned material or Site sections, including the ownership and right to use the texts, images, photographs, music, videos or anything else lies exclusively with the aforesaid third parties. Any claims concerning the contents of the material or sections of the Site managed or provided by third parties should be addressed exclusively to the corresponding authors or suppliers.</p>
 
                                 <p class="" style="font-weight: 600; color: black;">COMMUNICATIONS AND COMPLAINTS</p>
-                                <p class="">GreenCharge shall remove in a timely fashion any material published on the Site which should prove to be the property of third parties other than the above-mentioned authors or suppliers of the material or section who can legitimately exercise rights or interests over the material and its contents, or whenever the material or its contents should harm interests or rights protected by law or otherwise represent a violation of law.</p>
+                                <p class="">Evgrid shall remove in a timely fashion any material published on the Site which should prove to be the property of third parties other than the above-mentioned authors or suppliers of the material or section who can legitimately exercise rights or interests over the material and its contents, or whenever the material or its contents should harm interests or rights protected by law or otherwise represent a violation of law.</p>
                                 <p class="" style="font-weight: 600; color: black;">SUSPENSION OF THE SERVICE</p>
-                                <p class="">GreenCharge may, at its sole discretion and at any moment, terminate or suspend User access to all or part of the Site.</p>
+                                <p class="">Evgrid may, at its sole discretion and at any moment, terminate or suspend User access to all or part of the Site.</p>
                                 <p class="" style="font-weight: 600; color: black;">FEEDBACK AND INFORMATION</p>
                                 <p class="">Any feedback you provide at this site shall be deemed non-confidential. ChargePoint shall be free to use such information on an unrestricted basis.
-                                <p class="" style="font-weight: 600; color: black;">GREENCHARGE'S VIETNAM TRANSPARENCY IN SUPPLIES CHAIN ACT STATEMENT.</p>
-                                <p class="">All contents are Copyright ©2025 GreenCharge, Inc. All rights reserved. No portion of this service may be reproduced in any form, or by any means, without prior written permission from GreenCharge, Inc.</p>
+                                <p class="" style="font-weight: 600; color: black;">Evgrid'S VIETNAM TRANSPARENCY IN SUPPLIES CHAIN ACT STATEMENT.</p>
+                                <p class="">All contents are Copyright ©2025 Evgrid, Inc. All rights reserved. No portion of this service may be reproduced in any form, or by any means, without prior written permission from Evgrid, Inc.</p>
 
                             </div>
 
@@ -586,10 +569,10 @@
                                 <p class="" style="font-weight: 500;">2.3 Purposes of the Processing</p>
                                 <p class="">Providing the information specified above is necessary to allow you to use our Services, and to allow us to respond to your requests for information or requests for free activation of certain Services. Your refusal would prevent you from using our services and prevent us from responding to your requests.</p>
                                 <p class="" style="font-weight: 500;">2.4 Lawful Basis for Processing</p>
-                                <p class="">We will process your personal data only where one of the lawful bases outlined in the current legislation is present, more specifically legitimate interest on the part of GreenCharge, with particular reference to the ordinary management and maintenance of the site.</p>
+                                <p class="">We will process your personal data only where one of the lawful bases outlined in the current legislation is present, more specifically legitimate interest on the part of Evgrid, with particular reference to the ordinary management and maintenance of the site.</p>
                                 <p class="" style="font-weight: 600;">3 • Data Processing and Storage Methods</p>
                                 <p class="">We will process your data both on hardcopy and through the use of electronic tools, but always in compliance with the security requirements specified by applicable legislation. Our security measures include contractual tools from any contractor (e.g. supplier of services) or agent in order to guarantee the security and confidentiality of your personal data pursuant to the provisions of the Data Protection Legislation.
-                                    Your personal data will be retained for the time strictly necessary to achieve the ends for which they were gathered and to comply with applicable legal and regulatory requirements. The data will be permanently deleted or anonymised when the purposes indicated above have been achieved, except in cases where GreenCharge is required to archive them for a further period in order to comply with legal or regulatory requirements.</p>
+                                    Your personal data will be retained for the time strictly necessary to achieve the ends for which they were gathered and to comply with applicable legal and regulatory requirements. The data will be permanently deleted or anonymised when the purposes indicated above have been achieved, except in cases where Evgrid is required to archive them for a further period in order to comply with legal or regulatory requirements.</p>
                                 <p class="">With particular reference to legal protection of our rights, we inform you that we have adopted a retention period of ten years for personal data, which runs from the date on which the account was closed, based on the ten-year limitation period laid out in article 2946 of the Italian Civil Code.</p>
                                 <p class="" style="font-weight: 600;">4 • Scope of Communication</p>
                                 <p class="" style="font-weight: 500;">4.1 Internal and External Communication of Personal Data</p>
@@ -621,13 +604,13 @@
 
                             <div class="tab-pane">
                                 <h1 class="content__info-h1">INDEPENDENT OPERATOR</h1>
-                                <p class="">Charging Station Information Portal is the GreenCharge portal for independent operators, accessible via:</p>
+                                <p class="">Charging Station Information Portal is the Evgrid portal for independent operators, accessible via:</p>
                                 <p class="" style="font-weight: 600;margin: 20px 0;">
                                     <a href="https://serviceinformation.lamborghini.com" style="text-decoration: none;color: #000;">http://127.0.0.1:5503/EVCharging_stations/index.jsp</a></p>
                                 <p class="">This portal provides all necessary documentation, software tools, diagnostic data, and guidelines needed for maintenance, safety checks, and repairs of charging stations in compliance with European Commission Regulation 692/2008 as later amended.</p>
-                                <p class="">If you have special requests or need specific technical support, contact GreenCharge Service Information Bureau at:</p>
+                                <p class="">If you have special requests or need specific technical support, contact Evgrid Service Information Bureau at:</p>
                                 <p class="" style="font-weight: 600;margin: 20px 0;">
-                                    <a href="https://serviceinformation.lamborghini.com" style="text-decoration: none;color: #000;">greencharge@gmail.com</a></p>
+                                    <a href="https://serviceinformation.lamborghini.com" style="text-decoration: none;color: #000;">evgrid@gmail.com</a></p>
                                 <p class="">Hours of support: Monday to Friday, 8:00-12:00 & 13:00-17:00</p>
                                 <p class="">Remember that:
                                     <br>
@@ -643,240 +626,6 @@
 
                             <div class="tab-pane">
                                 <p class="">Please find below the terms and conditions and privacy policy.</p>
-                                <div class="content__service-text-link">
-                                    <h1 data-target="exContent" onclick="expandContent(this)" class="content__info-h1" style="cursor: pointer;">TP HO CHI MINH</h1>
-                                </div>
-                                <div id="exContent" style="display: none;">
-                                    <div class="lamborghini">
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/AUSTRALIA%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Australia - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/AUSTRALIA%20URUS%20-%20EN.pdf">
-                                                <p>Australia - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/CANADA%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Canada - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/CANADA%20URUS%20-%20EN.pdf">
-                                                <p>Canada - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/FRANCE%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">France - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/FRANCE%20URUS%20-%20EN.pdf">
-                                                <p>France - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/GERMANY%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Germany - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/GERMANY%20URUS%20-%20EN.pdf">
-                                                <p>Germany - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/HONG%20KONG%20URUS%20-%20ZHHK.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Hong Kong - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/HONG%20KONG%20URUS%20-%20ZHHK.pdf">
-                                                <p>Hong Kong - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/HONG%20KONG%20URUS%20-%20ZHHK.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Hong Kong - Chinese</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/HONG%20KONG%20URUS%20-%20ZHHK.pdf">
-                                                <p>Hong Kong - Chinese</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/ITALY%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Italia - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/ITALY%20URUS%20-%20EN.pdf">
-                                                <p>Italia - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/UK%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">UK - UK English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/UK%20URUS%20-%20EN.pdf">
-                                                <p>UK - UK English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/SPAIN%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Spain - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/SPAIN%20URUS%20-%20EN.pdf">
-                                                <p>Spain - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/POLAND%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Poland - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/POLAND%20URUS%20-%20EN.pdf">
-                                                <p>Poland - English</p>
-                                            </a>
-                                        </div>
-
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/MEXICO%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Mexico - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/MEXICO%20URUS%20-%20EN.pdf">
-                                                <p>Mexico - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/JAPAN%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Japan - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/JAPAN%20URUS%20-%20EN.pdf">
-                                                <p>Japan - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/TAIWAN%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Taiwan - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/TAIWAN%20URUS%20-%20EN.pdf">
-                                                <p>Taiwan - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/USA%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">United States - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/USA%20URUS%20-%20EN.pdf">
-                                                <p>United States - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/MALAYSIA%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Malaysia - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/MALAYSIA%20URUS%20-%20EN.pdf">
-                                                <p>Malaysia - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/NORWAY%20%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Norway - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/NORWAY%20%20URUS%20-%20EN.pdf">
-                                                <p>Norway - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/ROMANIA%20%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Romania - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/ROMANIA%20%20URUS%20-%20EN.pdf">
-                                                <p>Romania - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/SINGAPORE%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Singapore - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/SINGAPORE%20URUS%20-%20EN.pdf">
-                                                <p>Singapore - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/SWEDEN%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Sweden - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/SWEDEN%20URUS%20-%20EN.pdf">
-                                                <p>Sweden - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/SOUTH%20AFRICA%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">South Africa - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/SOUTH%20AFRICA%20URUS%20-%20EN.pdf">
-                                                <p>South Africa - English</p>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="content__service-text-link">
-                                    <h1 data-target="exContent-1" onclick="expandContent(this)" class="content__info-h1" style="cursor: pointer;">HA NOI</h1>
-                                </div>
-                                <div id="exContent-1" style="display: none;">
-                                    <div class="lamborghini">
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/AUSTRALIA%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Australia - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/AUSTRALIA%20URUS%20-%20EN.pdf">
-                                                <p>Australia - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/CANADA%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Canada - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/CANADA%20URUS%20-%20EN.pdf">
-                                                <p>Canada - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/FRANCE%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">France - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/FRANCE%20URUS%20-%20EN.pdf">
-                                                <p>France - English</p>
-                                            </a>
-                                        </div>
-                                        <div class="content__service-text-link">
-                                            <a href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/GERMANY%20URUS%20-%20EN.pdf" target="blank" >
-                                                <svg class="content__service-text-link-btn hide-on-mobile-tablet" xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="black"><path d="M283.54-140 87.08-480l196.46-340h392.92l196.46 340-196.46 340H283.54Zm17.08-30.77h358.76L836.77-480 659.36-789.23H300.62L122.23-480l178.39 309.23ZM480-480Z"/></svg>
-                                                <button class="content__service-link-btn hide-on-pc">Germany - English</button>
-                                            </a>
-                                            <a class=" hide-on-mobile-tablet" href="https://www.lamborghini.com/original/DAM/lamborghini/legal/urus/2025/GERMANY%20URUS%20-%20EN.pdf">
-                                                <p>Germany - English</p>
-                                            </a>
-                                        </div>
-
-
-                                    </div>
-                                </div>
                             </div>
 
                         </div>

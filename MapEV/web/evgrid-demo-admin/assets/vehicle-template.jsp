@@ -2,6 +2,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <!DOCTYPE html>
 <html>
@@ -26,15 +27,17 @@
             .admin-layout {
                 display: flex;
                 min-height: 100vh;
+                overflow: hidden;
             }
 
             /* Main content area - Tone trắng xanh lá */
             .main-content {
                 flex: 1;
-                margin-top: 65px;
-                padding: 24px;
-                /*background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);*/
-                min-height: calc(100vh - 65px);
+                margin: 65px 0;
+                padding: 32px !important;
+                padding-bottom: 90px !important;
+                min-height: 100vh;
+                box-sizing: border-box;
             }
 
             /* Page Header - Trắng với viền xanh lá */
@@ -126,7 +129,7 @@
                 background: #10b981;
                 color: white;
                 font-weight: 600;
-                font-size: 13px;
+                /*font-size: 1px;*/
                 padding: 16px 12px;
                 text-align: center;
                 border: none;
@@ -175,16 +178,16 @@
             /* Column Widths */
             .col-brand {
                 width: 120px;
-                font-size: 15px !important;
-                font-weight: 400 !important;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
+                /*font-size: 15px !important;*/
+                /*font-weight: 400 !important;*/
+                /*                overflow: hidden;
+                                text-overflow: ellipsis;
+                                white-space: nowrap;*/
             }
             .col-model {
                 width: 80px;
-                font-size: 16px !important;
-                font-weight: 400 !important;
+                /*                font-size: 16px !important;
+                                font-weight: 400 !important;*/
             }
             .col-battery {
                 width: 130px;
@@ -203,34 +206,10 @@
             }
             /* Badges - Màu xanh lá, đen, trắng */
             .badge {
-                /*padding: 7px 14px;*/
-                /*border-radius: 8px;*/
+                color: black;
                 font-size: 16px;
                 font-weight: 400;
                 display: inline-block;
-                /*box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);*/
-            }
-
-            .badge-connector {
-                margin: 3px;
-                /*background-color: #1f2937;*/
-                color: black;
-                /*border: 2px solid #374151;*/
-            }
-
-            .badge-info {
-                /*background-color: #10b981;*/
-                color: black;
-            }
-
-            .badge-ac-power {
-                /*background-color: #059669;*/
-                color: black;
-            }
-
-            .badge-dc-power {
-                /*background-color: #1f2937;*/
-                color: black;
             }
 
             .badge-success {
@@ -248,6 +227,7 @@
             .dataTables_wrapper .dataTables_filter {
                 padding: 20px 24px 10px;
             }
+
 
             .dataTables_wrapper .dataTables_length label,
             .dataTables_wrapper .dataTables_filter label {
@@ -711,75 +691,53 @@
                 border: 1px solid #4b5563;
             }
 
-            /* FIX: Select2 dropdown trong modal */
-            .select2-container {
-                z-index: 9999 !important; /* Cao hơn modal z-index */
-            }
-
-            .select2-dropdown {
-                z-index: 9999 !important;
-            }
-
-            /* Select2 custom styling cho Add Template Modal */
             .select2-container--default .select2-selection--multiple {
-                min-height: 42px;
-                border: 1px solid #d1d5db;
-                border-radius: 8px;
-                padding: 4px 8px;
-                background-color: white;
-            }
-
-            .select2-container--default.select2-container--focus .select2-selection--multiple {
-                border-color: #10b981;
-                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
-            }
-
-            /* Style cho các tag đã chọn */
-            .select2-container--default .select2-selection--multiple .select2-selection__choice {
-                background-color: #e5e7eb !important;
+                padding: 10px 10px !important;
+                /*padding: 10px 10px 10px 10px !important;*/
                 border: 1px solid #d1d5db !important;
-                border-radius: 6px !important;
-                padding: 4px 8px !important;
-                margin: 4px 4px 0 0 !important;
-                color: #374151 !important;
-                font-size: 14px !important;
+                border-radius: 8px !important;
+            }
+            .select2-container--default .select2-selection--multiple .select2-selection__choice {
+                margin-top: 0px !important;
+                margin-left: 5px !important;
+            }
+            /* Modern Style for Total Templates */
+            .total-templates {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 16px;
+                font-weight: 600;
+                color: #1f2937; /* Dark gray text */
+                background: linear-gradient(135deg, #ffffff, #f0fdf4); /* White to light green gradient */
+                padding: 12px 16px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2); /* Subtle green shadow */
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
             }
 
-            /* Style cho nút X xóa tag */
-            .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
-                color: #6b7280 !important;
-                font-weight: bold !important;
-                margin-right: 6px !important;
-                transition: color 0.2s ease !important;
+            .total-templates i {
+                font-size: 20px;
+                color: #10b981; /* Green icon */
+                transition: color 0.3s ease;
             }
 
-            .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
-                color: #1f2937 !important;
+            .total-templates:hover {
+                transform: translateY(-2px); /* Slight lift on hover */
+                box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3); /* Stronger shadow on hover */
             }
 
-            /* Style cho input field bên trong Select2 */
-            .select2-container--default .select2-search--inline .select2-search__field {
-                margin-top: 4px !important;
-                padding: 4px !important;
-                font-size: 14px !important;
+            .total-templates:hover i {
+                color: #059669; /* Darker green on hover */
             }
 
-            /* Style cho dropdown */
-            .select2-container--default .select2-results__option--highlighted[aria-selected] {
-                background-color: #10b981 !important;
-                color: white !important;
+            div.dataTables_wrapper div.dataTables_filter {
+                text-align: left !important;
             }
-
-            .select2-container--default .select2-results__option[aria-selected=true] {
-                background-color: #d1fae5 !important;
-                color: #065f46 !important;
+            div.dataTables_wrapper div.dataTables_filter input {
+                width: 100% !important;
             }
-
-            /* Style cho dropdown list */
-            .select2-results__option {
-                padding: 8px 12px !important;
-                font-size: 14px !important;
-            }
+                
         </style>
     </head>
     <body>
@@ -802,12 +760,11 @@
                 <!-- Page Header -->
                 <div class="page-header">
                     <div class="page-title">
-                        <i class="fas fa-car-side"></i>
                         <h1>Vehicle Templates</h1>
                     </div>
                     <div class="header-actions">
                         <c:if test="${not empty templates}">
-                            <div class="btn-add">
+                            <div class="total-templates">
                                 <i class="fas fa-database"></i> ${templates.size()} Templates
                             </div>
                         </c:if>
@@ -822,7 +779,7 @@
                     </div>
                 </div>
 
-                <!-- Alerts -->
+                <!--Alerts--> 
                 <c:if test="${not empty error}">
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
                         <i class="fas fa-exclamation-triangle"></i>
@@ -868,17 +825,20 @@
                                     <c:otherwise>
                                         <c:forEach items="${templates}" var="template" varStatus="status">
                                             <tr>
-                                                <td class="col-brand"><strong>${template.brandName}</strong></td>
-                                                <td class="col-model">${template.modelName}</td>
-                                                <td class="col-battery">
-                                                    <span class="badge badge-info">
+                                                <td class="col-brand">
+                                                    <span class="badge">${template.brandName}</span>
+                                                </td>                                                
+                                                <td class="col-model">
+                                                    <span class="badge">${template.modelName}</span>
+                                                </td>                                                   <td class="col-battery">
+                                                    <span class="badge">
                                                         <fmt:formatNumber value="${template.batteryCapacityKWH}" pattern="#,##0.0"/> kWh
                                                     </span>
                                                 </td>
                                                 <td class="col-power">
                                                     <c:choose>
                                                         <c:when test="${not empty template.maxChargingPowerKW_AC}">
-                                                            <span class="badge badge-ac-power">
+                                                            <span class="badge">
                                                                 <fmt:formatNumber value="${template.maxChargingPowerKW_AC}" pattern="#,##0.0"/> kW
                                                             </span>
                                                         </c:when>
@@ -890,7 +850,7 @@
                                                 <td class="col-power">
                                                     <c:choose>
                                                         <c:when test="${not empty template.maxChargingPowerKW_DC}">
-                                                            <span class="badge badge-dc-power">
+                                                            <span class="badge">
                                                                 <fmt:formatNumber value="${template.maxChargingPowerKW_DC}" pattern="#,##0.0"/> kW
                                                             </span>
                                                         </c:when>
@@ -906,7 +866,7 @@
 
                                                         <c:forEach items="${connectorList}" var="connector" varStatus="connStatus">
                                                             <c:if test="${connStatus.index < 2}">
-                                                                <span class="badge badge-connector">
+                                                                <span class="badge">
                                                                     ${fn:trim(connector)}
                                                                 </span>
                                                             </c:if>
@@ -918,7 +878,7 @@
                                                                 <div class="connector-tooltip">
                                                                     <c:forEach items="${connectorList}" var="connector" varStatus="connStatus">
                                                                         <c:if test="${connStatus.index >= 2}">
-                                                                            <span class="badge badge-connector">
+                                                                            <span class="badge">
                                                                                 ${fn:trim(connector)}
                                                                             </span>
                                                                         </c:if>
@@ -985,22 +945,22 @@
                     <!-- Max AC Power -->
                     <div class="form-group">
                         <label for="maxACPower">Max AC Power (kW):</label>
-                        <input type="number" id="maxACPower" name="maxChargingPowerKW_AC" step="0.01" min="0" placeholder="Enter max AC power">
+                        <input type="number" id="maxACPower" name="maxChargingPowerKW_AC" step="0.01" min="0.01" placeholder="Enter max AC power" required>
                     </div>
 
                     <!-- Max DC Power -->
                     <div class="form-group">
                         <label for="maxDCPower">Max DC Power (kW):</label>
-                        <input type="number" id="maxDCPower" name="maxChargingPowerKW_DC" step="0.01" min="0" placeholder="Enter max DC power">
+                        <input type="number" id="maxDCPower" name="maxChargingPowerKW_DC" step="0.01" min="0.01" placeholder="Enter max DC power" required>
                     </div>
 
                     <!-- Supported Connectors -->
                     <div class="form-group">
-                        <label for="supportedConnectors">Supported Connectors: <span style="color: red;">*</span></label>
+                        <label for="supportedConnectorsSelect">Supported Connectors: <span style="color: red;">*</span></label>
                         <input type="hidden" name="supportedConnectors" id="supportedConnectorsHidden" required>
                         <select id="supportedConnectorsSelect" class="form-control" multiple="multiple" style="width: 100%;">
-                            <option value="Type 1">Type 1</option>
-                            <option value="Type 2">Type 2</option>
+                            <option value="Type1">Type1</option>
+                            <option value="Type2">Type2</option>
                             <option value="CCS1">CCS1</option>
                             <option value="CCS2">CCS2</option>
                             <option value="CHAdeMO">CHAdeMO</option>
@@ -1048,21 +1008,27 @@
                     <!-- Max AC Power -->
                     <div class="form-group">
                         <label for="editMaxACPower">Max AC Power (kW):</label>
-                        <input type="number" id="editMaxACPower" name="maxChargingPowerKW_AC" step="0.01" min="0" placeholder="Enter max AC power">
+                        <input type="number" id="editMaxACPower" name="maxChargingPowerKW_AC" step="0.01" min="0.01" placeholder="Enter max AC power">
                     </div>
 
                     <!-- Max DC Power -->
                     <div class="form-group">
                         <label for="editMaxDCPower">Max DC Power (kW):</label>
-                        <input type="number" id="editMaxDCPower" name="maxChargingPowerKW_DC" step="0.01" min="0" placeholder="Enter max DC power">
+                        <input type="number" id="editMaxDCPower" name="maxChargingPowerKW_DC" step="0.01" min="0.01" placeholder="Enter max DC power">
                     </div>
 
                     <!-- Supported Connectors -->
                     <div class="form-group">
-                        <label for="editSupportedConnectors">Supported Connectors: <span style="color: red;">*</span></label>
-                        <input type="text" id="editSupportedConnectors" name="supportedConnectors" placeholder="e.g., Type 2, CCS2, CHAdeMO" required>
+                        <label for="editSupportedConnectorsSelect">Supported Connectors: <span style="color: red;">*</span></label>
+                        <input type="hidden" name="supportedConnectors" id="editSupportedConnectorsHidden" required>
+                        <select id="editSupportedConnectorsSelect" class="form-control" multiple="multiple" style="width: 100%;">
+                            <option value="Type1">Type1</option>
+                            <option value="Type2">Type2</option>
+                            <option value="CCS1">CCS1</option>
+                            <option value="CCS2">CCS2</option>
+                            <option value="CHAdeMO">CHAdeMO</option>
+                        </select>
                     </div>
-
                     <!-- Submit Button -->
                     <div class="form-actions">
                         <button type="submit" class="btn-primary">Update Template</button>
@@ -1081,56 +1047,18 @@
         <script>
                             $(document).ready(function () {
                                 $('#dataTable').DataTable({
-                                    "pageLength": 10,
-                                    "ordering": false, // TẮT SORTING
-                                    "searching": true,
-                                    "responsive": true,
+                                    "paging": false, // Tắt phân trang
+                                    "pageLength": -1, // Hiển thị tất cả
+                                    "ordering": false, // Tắt sorting
+                                    "info": false, // Tắt thông tin "Showing X to Y of Z entries"
+                                    "lengthChange": false, // Tắt dropdown "Show X entries"
+                                    "searching": true, // GIỮ chức năng search
                                     "language": {
                                         "search": "Search:",
-                                        "lengthMenu": "Show _MENU_ entries",
-                                        "info": "Showing _START_ to _END_ of _TOTAL_ entries",
-                                        "infoEmpty": "No entries available",
-                                        "infoFiltered": "(filtered from _MAX_ total entries)",
                                         "zeroRecords": "No matching records found",
-                                        "paginate": {
-                                            "first": "First",
-                                            "last": "Last",
-                                            "next": "Next",
-                                            "previous": "Previous"
-                                        }
-                                    }
-                                });
-                                let select2Initialized = false;
-
-                                $('#supportedConnectorsSelect').on('click focus', function () {
-                                    if (!select2Initialized) {
-                                        initializeSelect2();
-                                        select2Initialized = true;
-                                    }
-                                });
-
-                                // Hàm khởi tạo Select2
-                                function initializeSelect2() {
-                                    $('#supportedConnectorsSelect').select2({
-                                        placeholder: "Select or type connectors (e.g., CCS2, CHAdeMO)",
-                                        allowClear: true,
-                                        tags: true,
-                                        tokenSeparators: [','],
-                                        width: '100%',
-                                        dropdownParent: $('#addTemplateModal')
-                                    });
-                                }
-
-                                // Khi form submit, chuyển giá trị từ Select2 sang hidden input
-                                $('#addTemplateForm').on('submit', function (e) {
-                                    const selectedValues = $('#supportedConnectorsSelect').val();
-                                    if (selectedValues && selectedValues.length > 0) {
-                                        $('#supportedConnectorsHidden').val(selectedValues.join(', '));
-                                    } else {
-                                        e.preventDefault();
-                                        showToast('Error', 'Please select at least one connector type.', 'error');
-                                        return false;
-                                    }
+                                        "emptyTable": "No data available in table"
+                                    },
+                                    "dom": 'ft'  // Chỉ hiển thị Filter (search) và Table
                                 });
                             });
 
@@ -1138,25 +1066,6 @@
                                 const modal = document.getElementById(modalId);
                                 if (modal) {
                                     modal.style.display = 'block';
-                                    // Khởi tạo Select2 cho Add Template Modal sau khi modal được hiển thị
-                                    if (modalId === 'addTemplateModal') {
-                                        // Destroy Select2 cũ nếu có
-                                        if ($('#supportedConnectorsSelect').hasClass("select2-hidden-accessible")) {
-                                            $('#supportedConnectorsSelect').select2('destroy');
-                                        }
-
-                                        // Khởi tạo Select2 mới
-                                        setTimeout(function () {
-                                            $('#supportedConnectorsSelect').select2({
-                                                placeholder: "Select or type connectors (e.g., CCS2, CHAdeMO)",
-                                                allowClear: true,
-                                                tags: true,
-                                                tokenSeparators: [','],
-                                                width: '100%',
-                                                dropdownParent: $('#addTemplateModal') // Quan trọng: Set parent là modal
-                                            });
-                                        }, 100);
-                                    }
                                 }
                             }
 
@@ -1164,14 +1073,6 @@
                                 const modal = document.getElementById(modalId);
                                 if (modal) {
                                     modal.style.display = 'none';
-                                    // Destroy Select2 khi đóng modal để tránh conflict
-                                    if (modalId === 'addTemplateModal') {
-                                        if ($('#supportedConnectorsSelect').hasClass("select2-hidden-accessible")) {
-                                            $('#supportedConnectorsSelect').select2('destroy');
-                                        }
-                                        // Reset form
-                                        $('#addTemplateForm')[0].reset();
-                                    }
                                 }
                             }
 
@@ -1185,14 +1086,16 @@
                                 });
                             };
 
-                            // Form validation
+                            // Form validation cho Add
                             document.getElementById('addTemplateForm').addEventListener('submit', function (e) {
                                 const brandName = document.getElementById('brandName').value.trim();
                                 const modelName = document.getElementById('modelName').value.trim();
                                 const batteryCapacity = document.getElementById('batteryCapacity').value.trim();
-                                const supportedConnectors = document.getElementById('supportedConnectors').value.trim();
+                                const supportedConnectors = document.getElementById('supportedConnectorsHidden').value.trim();
+                                const maxACPower = document.getElementById('maxACPower').value.trim();
+                                const maxDCPower = document.getElementById('maxDCPower').value.trim();
 
-                                if (!brandName || !modelName || !batteryCapacity || !supportedConnectors) {
+                                if (!brandName || !modelName || !batteryCapacity || !supportedConnectors || !maxACPower || !maxDCPower) {
                                     e.preventDefault();
                                     showToast('Error', 'Please fill in all required fields.', 'error');
                                     return false;
@@ -1204,40 +1107,37 @@
                                     return false;
                                 }
 
+                                if (parseFloat(maxACPower) <= 0) {
+                                    e.preventDefault();
+                                    showToast('Error', 'Max AC Power must be greater than 0.', 'error');
+                                    return false;
+                                }
+
+                                if (parseFloat(maxDCPower) <= 0) {
+                                    e.preventDefault();
+                                    showToast('Error', 'Max DC Power must be greater than 0.', 'error');
+                                    return false;
+                                }
+
                                 return true;
                             });
 
                             function updateTemplate(templateId) {
-                                // Gọi API để lấy thông tin template
                                 fetch('${pageContext.request.contextPath}/VehicleTemplateController?action=getTemplateById&templateId=' + templateId)
-                                        .then(response => {
-                                            if (!response.ok) {
-                                                throw new Error('Network response was not ok');
-                                            }
-                                            return response.json();
-                                        })
+                                        .then(response => response.json())
                                         .then(data => {
                                             if (data.success) {
-                                                // Điền dữ liệu vào form edit
+                                                // Điền dữ liệu vào form
                                                 document.getElementById('editTemplateId').value = data.template.templateId;
                                                 document.getElementById('editBrandName').value = data.template.brandName;
                                                 document.getElementById('editModelName').value = data.template.modelName;
                                                 document.getElementById('editBatteryCapacity').value = data.template.batteryCapacityKWH;
+                                                document.getElementById('editMaxACPower').value = data.template.maxChargingPowerKW_AC || '';
+                                                document.getElementById('editMaxDCPower').value = data.template.maxChargingPowerKW_DC || '';
 
-                                                // Xử lý giá trị null cho AC/DC Power
-                                                if (data.template.maxChargingPowerKW_AC !== null && data.template.maxChargingPowerKW_AC !== undefined) {
-                                                    document.getElementById('editMaxACPower').value = data.template.maxChargingPowerKW_AC;
-                                                } else {
-                                                    document.getElementById('editMaxACPower').value = '';
-                                                }
-
-                                                if (data.template.maxChargingPowerKW_DC !== null && data.template.maxChargingPowerKW_DC !== undefined) {
-                                                    document.getElementById('editMaxDCPower').value = data.template.maxChargingPowerKW_DC;
-                                                } else {
-                                                    document.getElementById('editMaxDCPower').value = '';
-                                                }
-
-                                                document.getElementById('editSupportedConnectors').value = data.template.supportedConnectors;
+                                                // Parse và set giá trị cho Select2
+                                                var connectors = data.template.supportedConnectors.split(',').map(c => c.trim());
+                                                $('#editSupportedConnectorsSelect').val(connectors).trigger('change');
 
                                                 // Hiển thị modal
                                                 openModal('editTemplateModal');
@@ -1247,24 +1147,25 @@
                                         })
                                         .catch(error => {
                                             console.error('Error:', error);
-                                            showToast('Error', 'Failed to load template data: ' + error.message, 'error');
+                                            showToast('Error', 'Failed to load template data', 'error');
                                         });
                             }
-
                             function deleteTemplate(templateId) {
                                 if (confirm('Are you sure you want to delete this template?')) {
                                     window.location.href = '${pageContext.request.contextPath}/VehicleTemplateController?action=deleteTemplate&templateId=' + templateId;
                                 }
                             }
 
-                            // Form validation cho edit form
+                            // Form validation cho Edit
                             document.getElementById('editTemplateForm').addEventListener('submit', function (e) {
                                 const brandName = document.getElementById('editBrandName').value.trim();
                                 const modelName = document.getElementById('editModelName').value.trim();
                                 const batteryCapacity = document.getElementById('editBatteryCapacity').value.trim();
-                                const supportedConnectors = document.getElementById('editSupportedConnectors').value.trim();
+                                const supportedConnectors = document.getElementById('editSupportedConnectorsHidden').value.trim();
+                                const maxACPower = document.getElementById('editMaxACPower').value.trim();
+                                const maxDCPower = document.getElementById('editMaxDCPower').value.trim();
 
-                                if (!brandName || !modelName || !batteryCapacity || !supportedConnectors) {
+                                if (!brandName || !modelName || !batteryCapacity || !supportedConnectors || !maxACPower || !maxDCPower) {
                                     e.preventDefault();
                                     showToast('Error', 'Please fill in all required fields.', 'error');
                                     return false;
@@ -1276,19 +1177,15 @@
                                     return false;
                                 }
 
-                                // Kiểm tra AC/DC power nếu có nhập
-                                const acPower = document.getElementById('editMaxACPower').value.trim();
-                                const dcPower = document.getElementById('editMaxDCPower').value.trim();
-
-                                if (acPower && parseFloat(acPower) < 0) {
+                                if (parseFloat(maxACPower) <= 0) {
                                     e.preventDefault();
-                                    showToast('Error', 'AC Power must be greater than or equal to 0.', 'error');
+                                    showToast('Error', 'Max AC Power must be greater than 0.', 'error');
                                     return false;
                                 }
 
-                                if (dcPower && parseFloat(dcPower) < 0) {
+                                if (parseFloat(maxDCPower) <= 0) {
                                     e.preventDefault();
-                                    showToast('Error', 'DC Power must be greater than or equal to 0.', 'error');
+                                    showToast('Error', 'Max DC Power must be greater than 0.', 'error');
                                     return false;
                                 }
 
@@ -1296,66 +1193,180 @@
                             });
         </script>
 
+        <!--        <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        // Check for success/error messages from the server
+        <c:if test="${not empty success}">
+            showToast('Success', '${success}', 'success');
+        </c:if>
+        <c:if test="${not empty sessionScope.ERROR}">
+            showToast('Error', '${sessionScope.ERROR}', 'error');
+        </c:if>
+        });
+
+        function showToast(title, message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toastId = 'toast-' + Date.now();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
+            toast.id = toastId;
+            toast.style.position = 'relative';
+            const iconSvg = type === 'success'
+                    ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+                    : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+            toast.innerHTML =
+                    '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
+                    iconSvg +
+                    '</div>' +
+                    '<div class="toast-content">' +
+                    '<p class="toast-title">' + title + '</p>' +
+                    (message ? '<p class="toast-message">' + message + '</p>' : '') +
+                    '</div>' +
+                    '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
+                    '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
+                    '</svg>' +
+                    '</button>' +
+                    '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
+            container.appendChild(toast);
+
+            // Auto hide after 5 seconds
+            setTimeout(function () {
+                hideToast(toastId);
+            }, 8000);
+
+        }
+
+        function hideToast(toastId) {
+            const toast = document.getElementById(toastId);
+            if (toast) {
+                toast.classList.add('toast-hiding');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }
+        }
+
+//            <c:if test="${not empty sessionScope.SUCCESS}">
+//                <c:remove var="SUCCESS" scope="session" />
+//            </c:if>
+//            <c:if test="${not empty sessionScope.ERROR}">
+//                <c:remove var="ERROR" scope="session" />
+//            </c:if>
+    </script>-->
+
         <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                // Check for success/error messages from the server
-            <c:if test="${not empty sessionScope.SUCCESS}">
-                showToast('Success', '${sessionScope.SUCCESS}', 'success');
-            </c:if>
-            <c:if test="${not empty sessionScope.ERROR}">
-                showToast('Error', '${sessionScope.ERROR}', 'error');
-            </c:if>
-            <c:if test="${not empty sessionScope.SUCCESS}">
-                <c:remove var="SUCCESS" scope="session" />
-            </c:if>
-            <c:if test="${not empty sessionScope.ERROR}">
-                <c:remove var="ERROR" scope="session" />
-            </c:if>
+            $(document).ready(function () {
+                // Khởi tạo Select2 cho add modal
+                $('#supportedConnectorsSelect').select2({
+                    placeholder: 'Choose supported connectors',
+                    allowClear: true,
+                    width: '100%'
+                });
+
+                // Đồng bộ giá trị từ Select2 vào hidden input
+                $('#supportedConnectorsSelect').on('change', function () {
+                    var selectedValues = $(this).val();
+                    if (selectedValues && selectedValues.length > 0) {
+                        $('#supportedConnectorsHidden').val(selectedValues.join(','));
+                    } else {
+                        $('#supportedConnectorsHidden').val('');
+                    }
+                });
+
+                // Khởi tạo Select2 cho Edit Modal
+                $('#editSupportedConnectorsSelect').select2({
+                    placeholder: 'Choose supported connectors',
+                    allowClear: true,
+                    width: '100%'
+                });
+
+                // Đồng bộ giá trị Edit Modal
+                $('#editSupportedConnectorsSelect').on('change', function () {
+                    var selectedValues = $(this).val();
+                    $('#editSupportedConnectorsHidden').val(selectedValues ? selectedValues.join(',') : '');
+                });
             });
 
-            function showToast(title, message, type = 'success') {
-                const container = document.getElementById('toastContainer');
-                const toastId = 'toast-' + Date.now();
+            function openModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'block';
 
-                const toast = document.createElement('div');
-                toast.className = 'toast' + (type === 'error' ? ' toast-error' : '');
-                toast.id = toastId;
-                toast.style.position = 'relative';
-                const iconSvg = type === 'success'
-                        ? '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
-                        : '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
-                toast.innerHTML =
-                        '<div class="toast-icon ' + (type === 'error' ? 'error' : '') + '">' +
-                        iconSvg +
-                        '</div>' +
-                        '<div class="toast-content">' +
-                        '<p class="toast-title">' + title + '</p>' +
-                        (message ? '<p class="toast-message">' + message + '</p>' : '') +
-                        '</div>' +
-                        '<button type="button" class="toast-close" onclick="hideToast(\'' + toastId + '\')">' +
-                        '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' +
-                        '</svg>' +
-                        '</button>' +
-                        '<div class="toast-progress ' + (type === 'error' ? 'error' : '') + '"></div>';
-                container.appendChild(toast);
-
-                // Auto hide after 5 seconds
-                setTimeout(function () {
-                    hideToast(toastId);
-                }, 8000);
-
-            }
-
-            function hideToast(toastId) {
-                const toast = document.getElementById(toastId);
-                if (toast) {
-                    toast.classList.add('toast-hiding');
-                    setTimeout(() => {
-                        toast.remove();
-                    }, 300);
+                    // Reinitialize Select2 với dropdownParent
+                    setTimeout(function () {
+                        if (modalId === 'addTemplateModal') {
+                            $('#supportedConnectorsSelect').select2({
+                                placeholder: 'Choose supported connectors',
+                                allowClear: true,
+                                width: '100%',
+                                dropdownParent: $('#addTemplateModal')
+                            });
+                        } else if (modalId === 'editTemplateModal') {
+                            $('#editSupportedConnectorsSelect').select2({
+                                placeholder: 'Choose supported connectors',
+                                allowClear: true,
+                                width: '100%',
+                                dropdownParent: $('#editTemplateModal')
+                            });
+                        }
+                    }, 100);
                 }
             }
+
+            function closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'none';
+
+                    // Reset Select2
+                    if (modalId === 'addTemplateModal') {
+                        $('#supportedConnectorsSelect').val(null).trigger('change');
+                        $('#supportedConnectorsHidden').val('');
+                    } else if (modalId === 'editTemplateModal') {
+                        $('#editSupportedConnectorsSelect').val(null).trigger('change');
+                        $('#editSupportedConnectorsHidden').val('');
+                    }
+                }
+            }
+        </script>
+
+        <script>
+            // Auto-hide alerts after 8 seconds
+            document.addEventListener('DOMContentLoaded', function () {
+                const alerts = document.querySelectorAll('.alert');
+
+                alerts.forEach(function (alert) {
+                    // Tự động ẩn sau 8 giây
+                    setTimeout(function () {
+                        // Thêm class fade-out để có hiệu ứng mượt
+                        alert.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        alert.style.opacity = '0';
+                        alert.style.transform = 'translateX(100%)';
+
+                        // Xóa hoàn toàn sau khi animation kết thúc
+                        setTimeout(function () {
+                            alert.remove();
+                        }, 500);
+                    }, 8000);
+                });
+
+                // Xử lý khi click nút close
+                const closeButtons = document.querySelectorAll('.alert .btn-close');
+                closeButtons.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const alert = this.closest('.alert');
+                        alert.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                        alert.style.opacity = '0';
+                        alert.style.transform = 'translateX(100%)';
+
+                        setTimeout(function () {
+                            alert.remove();
+                        }, 300);
+                    });
+                });
+            });
         </script>
     </body>
 </html>

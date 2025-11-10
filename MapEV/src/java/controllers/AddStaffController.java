@@ -3,6 +3,8 @@ package controllers;
 import dao.UserDAO;
 import dao.StationDAO; // <-- THÊM IMPORT
 import dto.User;
+import dto.StationDTO;
+import java.util.List;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -22,8 +24,18 @@ public class AddStaffController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // Chuyển hướng này có thể nên được xử lý bởi MainController
-        response.sendRedirect(request.getContextPath() + "/MainController?action=showAddStaff");
+        // Load stations and forward to add-staff view so admin can pick a station from a select
+        try {
+            StationDAO stationDAO = new StationDAO();
+            List<StationDTO> stations = stationDAO.getAllStations();
+            request.setAttribute("stations", stations);
+            request.setAttribute("view", "/evgrid-demo-admin/assets/admin.jsp");
+            request.setAttribute("activePage", "addStaff");
+            request.getRequestDispatcher("/evgrid-demo-admin/assets/admin-dashboard.jsp").forward(request, response);
+        } catch (Exception e) {
+            log("Error loading stations for add staff: " + e.getMessage(), e);
+            response.sendRedirect(request.getContextPath() + "/MainController?action=showAddStaff");
+        }
     }
 
     @Override
@@ -37,7 +49,9 @@ public class AddStaffController extends HttpServlet {
         String email = request.getParameter("email");
         String phone = request.getParameter("phone");
         String password = request.getParameter("password");
-        String stationName = request.getParameter("stationName"); // <-- LẤY TÊN TRẠM
+    // New: get stationId from select. If not present, fallback to stationName (legacy)
+    String stationId = request.getParameter("stationId");
+    String stationName = request.getParameter("stationName"); // legacy fallback
         String notes = request.getParameter("notes");
         try {
             if (isNullOrBlank(fullName) || isNullOrBlank(email) || isNullOrBlank(phone) || isNullOrBlank(password)) {
@@ -50,19 +64,15 @@ public class AddStaffController extends HttpServlet {
             }
 
             // =========== LOGIC TRA CỨU ID ============
-            String stationId = null; // ID (UUID) thật để lưu vào CSDL
-            
-            // Nếu admin có nhập tên trạm
-            if (!isNullOrBlank(stationName)) {
+            // If stationId provided from select, use it. Otherwise, fall back to lookup by typed name.
+            if (isNullOrBlank(stationId) && !isNullOrBlank(stationName)) {
                 StationDAO stationDAO = new StationDAO();
                 stationId = stationDAO.getStationIdByName(stationName.trim());
-                
-                // Nếu nhập tên mà không tìm thấy -> BÁO LỖI
                 if (stationId == null) {
                     throw new Exception("Lỗi: Tên trạm '" + stationName + "' không tìm thấy. Vui lòng kiểm tra lại chính tả.");
                 }
             }
-            // Nếu stationName là rỗng, stationId sẽ là null (không gán trạm)
+            // If still null or blank, it's acceptable (staff has no assigned station)
             // ========================================
 
             User newUser = new User();
@@ -89,8 +99,18 @@ public class AddStaffController extends HttpServlet {
             request.setAttribute("param_fullName", fullName);
             request.setAttribute("param_email", email);
             request.setAttribute("param_phone", phone);
-            request.setAttribute("param_stationName", stationName); // Gửi lại tên đã nhập
+            // preserve selected station id when forwarding back
+            request.setAttribute("param_stationId", stationId);
+            request.setAttribute("param_stationName", stationName); // legacy
             request.setAttribute("param_notes", notes);
+            // Also reload stations list so select can be populated
+            try {
+                StationDAO stationDAO = new StationDAO();
+                List<StationDTO> stations = stationDAO.getAllStations();
+                request.setAttribute("stations", stations);
+            } catch (Exception ex) {
+                log("Error reloading stations on error forward: " + ex.getMessage(), ex);
+            }
             request.setAttribute("view", "/evgrid-demo-admin/assets/admin.jsp");
             request.setAttribute("activePage", "addStaff");
             request.getRequestDispatcher(forwardUrlOnError).forward(request, response);

@@ -255,33 +255,15 @@
                                                             <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
                                                     </li>
-                                                    <li class="dropdown active">
-                                                        <a href="services.jsp">Services</a>
-                                                        <ul>
-                                                            <li><a href="services.jsp">Services</a></li>
-                                                            <li class="active"><a href="service-details.jsp">Service
-                                                                    Detail</a></li>
-                                                        </ul>
+                                                    <li class="active">
+                                                        <a href="service-details.jsp">Services</a>
                                                     </li>
-                                                    <li class="dropdown">
-                                                        <a href="portfolio-m-grid-wide.jsp">Portfolio</a>
-                                                        <ul>
-                                                            <li class="">
-                                                                <a href="portfolio-grid-col-3.jsp">EV Charging station</a>
-                                                            </li>
-                                                        </ul>
+                                                    <li>
+                                                        <a href="portfolio-detail-style-02.jsp">Portfolio</a>
                                                     </li>
                                                     <li class="dropdown">
                                                         <a href="blog-sortable-grid-view.jsp">Blogs</a>
                                                         <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">Vietnam blogs</a>
-                                                                <ul>
-                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
-                                                                    <li><a href="blog-single-details.jsp">Detail</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
                                                             <li class="dropdown">
                                                                 <a href="#">World blogs</a>
                                                                 <ul>
@@ -470,7 +452,7 @@
                         <div class="pbmit-title-bar-content-inner">
                             <div class="pbmit-tbar">
                                 <div class="pbmit-tbar-inner container">
-                                    <h1 class="pbmit-tbar-title">Home Charging</h1>
+                                    <h1 class="pbmit-tbar-title">Our services</h1>
                                 </div>
                             </div>
                             <div class="pbmit-breadcrumb">
@@ -483,15 +465,7 @@
                                     <span class="sep">
                                         <i class="pbmit-base-icon-angle-right"></i>
                                     </span>
-                                    <span>
-                                        <a title=""
-                                           href="services.jsp"
-                                           class="home"><span>Services</span></a>
-                                    </span>
-                                    <span class="sep">
-                                        <i class="pbmit-base-icon-angle-right"></i>
-                                    </span>
-                                    <span><span class="post-root post post-post current-item">Home Charging</span></span>
+                                    <span><span class="post-root post post-post current-item">Our services</span></span>
                                 </div>
                             </div>
                         </div>
@@ -500,10 +474,9 @@
             </div>
             <!-- Title Bar End-->
 
-            <!-- Page Content -->
             <div class="page-content">
 
-                <!-- Service Details - Home Charging (content translated to English, images & layout unchanged) -->
+                <!-- Service Details - EV Charging Station -->
                 <section class="site-content service-details">
                     <div class="container">
                         <div class="row">
@@ -511,77 +484,75 @@
                                 <div class="pbmit-entry-content">
                                     <div class="pbmit-service_content">
                                         <div class="pbmit-heading animation-style2">
-                                            <h3 class="pbmit-title mb-3">Home Charging Solutions — Safe, Convenient & Cost
-                                                Effective</h3>
+                                            <h3 class="pbmit-title mb-3">EV Charging Station Solutions — Reliable, Scalable & Smart</h3>
                                         </div>
                                         <p class="pbmit-firstletter">
-                                            Home charging is the most common and convenient way to keep an electric vehicle
-                                            ready to drive. With a properly installed home charger you can start each day
-                                            with a full battery, save on charging costs compared to public stations, and
-                                            take advantage of off-peak electricity rates. We offer complete <span
-                                                class="pbmit-global-color">Home Charging</span> services: consultation,
-                                            design, installation and maintenance tailored to household needs.
+                                            We provide comprehensive <span class="pbmit-global-color">EV Charging Station</span> services 
+                                            for commercial areas, workplaces, parking facilities, and public infrastructure. 
+                                            Our solutions include consultation, site planning, installation, and smart management systems 
+                                            designed to ensure safe, efficient, and future-ready charging operations.
                                         </p>
+
                                         <div class="service-contant">
                                             <div class="row">
                                                 <div class="col-md-4">
                                                     <div class="pbmit-ihbox-style-1">
                                                         <div class="pbmit-ihbox-headingicon">
                                                             <div class="pbmit-ihbox-icon">
-                                                                <div
-                                                                    class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
                                                                     <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-charging-station"></i>
+                                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-charging-station"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Home Installation</h2>
-                                                                <div class="pbmit-heading-desc">Advice on location, power
-                                                                    capacity and proper electrical connections for
-                                                                    households.</div>
+                                                                <h2 class="pbmit-element-title">Station Installation</h2>
+                                                                <div class="pbmit-heading-desc">
+                                                                    End-to-end deployment: site inspection, electrical design, 
+                                                                    construction, and system commissioning following global safety standards.
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
+
                                                 <div class="col-md-4">
                                                     <div class="pbmit-ihbox-style-1">
                                                         <div class="pbmit-ihbox-headingicon">
                                                             <div class="pbmit-ihbox-icon">
-                                                                <div
-                                                                    class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
                                                                     <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-place"></i>
+                                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-place"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Power Options</h2>
-                                                                <div class="pbmit-heading-desc">Choose Level 1 or Level 2
-                                                                    and optimize settings for the grid and your daily
-                                                                    charging needs.</div>
+                                                                <h2 class="pbmit-element-title">Power & Capacity Planning</h2>
+                                                                <div class="pbmit-heading-desc">
+                                                                    Design scalable infrastructure — from AC to DC fast charging — 
+                                                                    optimized for location demand and grid availability.
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
+
                                                 <div class="col-md-4">
                                                     <div class="pbmit-ihbox-style-1">
                                                         <div class="pbmit-ihbox-headingicon">
                                                             <div class="pbmit-ihbox-icon">
-                                                                <div
-                                                                    class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
+                                                                <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-icon">
                                                                     <div class="pbmit-icon-wrapper pbmit-icon-type-icon">
-                                                                        <i
-                                                                            class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
+                                                                        <i class="pbmit-evgrid-icon pbmit-evgrid-icon-plug"></i>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <div class="pbmit-ihbox-contents">
-                                                                <h2 class="pbmit-element-title">Smart Connectivity</h2>
-                                                                <div class="pbmit-heading-desc">App control, scheduled
-                                                                    charging, energy usage reports and remote updates.</div>
+                                                                <h2 class="pbmit-element-title">Smart Management</h2>
+                                                                <div class="pbmit-heading-desc">
+                                                                    Integrate monitoring, payment, and remote control systems 
+                                                                    to streamline operations and enhance user experience.
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -598,21 +569,20 @@
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-wrapper">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Home Charging — Simple and Safe</h3>
+                                                            <h3 class="pbmit-title">Charging Station — Safe and Efficient Operation</h3>
                                                         </div>
-                                                        <p>We ensure a professional installation process with certified
-                                                            electricians, compliant equipment, and clear user guidance for
-                                                            homeowners.</p>
+                                                        <p>
+                                                            Every station we deliver is engineered for safety, reliability, and ease of use.
+                                                            Our certified engineers ensure installation meets international standards, 
+                                                            and we provide ongoing maintenance and software support.
+                                                        </p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span
-                                                                    class="pbmit-icon-list-text">Installation by certified
-                                                                    electricians</span></li>
-                                                            <li class="list-group-item"><span
-                                                                    class="pbmit-icon-list-text">Scheduled charging &
-                                                                    off-peak optimization</span></li>
-                                                            <li class="list-group-item"><span
-                                                                    class="pbmit-icon-list-text">Warranty and after-sales
-                                                                    support</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">
+                                                                Certified installation & compliance testing</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">
+                                                                Smart monitoring & energy optimization</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">
+                                                                Maintenance, software updates & remote support</span></li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -624,21 +594,19 @@
                                                 <div class="col-md-12 col-xl-6">
                                                     <div class="service-detail-widget-wrap">
                                                         <div class="pbmit-heading">
-                                                            <h3 class="pbmit-title">Our Home Charging Packages</h3>
+                                                            <h3 class="pbmit-title">Our Charging Station Packages</h3>
                                                         </div>
-                                                        <p>Choose the right package — from a basic installation to smart
-                                                            systems integrated with solar panels and home energy management.
+                                                        <p>
+                                                            We offer modular packages — from basic AC charging points 
+                                                            to complete DC fast-charging hubs with integrated software management.
                                                         </p>
                                                         <ul class="list-group list-group-borderless">
-                                                            <li class="list-group-item"><span
-                                                                    class="pbmit-icon-list-text">Free home site assessment &
-                                                                    consultation</span></li>
-                                                            <li class="list-group-item"><span
-                                                                    class="pbmit-icon-list-text">Turnkey installation with
-                                                                    safety checks</span></li>
-                                                            <li class="list-group-item"><span
-                                                                    class="pbmit-icon-list-text">Maintenance support &
-                                                                    remote software updates</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">
+                                                                Site assessment & consultation</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">
+                                                                Turnkey installation with safety certification</span></li>
+                                                            <li class="list-group-item"><span class="pbmit-icon-list-text">
+                                                                Cloud-based management & maintenance services</span></li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -649,84 +617,73 @@
                                             </div>
                                         </div>
 
-                                        <!-- FAQ Section (updated for Home Charging) -->
+                                        <!-- FAQ Section (updated for EV Charging Station) -->
                                         <div class="service-contants mt-5">
                                             <div class="pbmit-heading animation-style2">
-                                                <h3 class="pbmit-title mb-3">Frequently Asked Questions about Home Charging
-                                                </h3>
+                                                <h3 class="pbmit-title mb-3">Frequently Asked Questions about EV Charging Stations</h3>
                                             </div>
-                                            <div class="accordion" id="accordionHomeCharging">
+                                            <div class="accordion" id="accordionStation">
                                                 <div class="accordion-item active">
-                                                    <h2 class="accordion-header" id="headingHome1">
-                                                        <button class="accordion-button" type="button"
-                                                                data-bs-toggle="collapse" data-bs-target="#collapseHome1"
-                                                                aria-expanded="true" aria-controls="collapseHome1">
-                                                            <span class="pbmit-accordion-title">Do I need an electrical
-                                                                upgrade to install a home charger?</span>
+                                                    <h2 class="accordion-header" id="heading1">
+                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                            data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                                            <span class="pbmit-accordion-title">How long does installation take?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseHome1" class="accordion-collapse collapse show"
-                                                         aria-labelledby="headingHome1"
-                                                         data-bs-parent="#accordionHomeCharging">
-                                                        <div class="accordion-body">It depends on the charger type and
-                                                            desired power level. We offer free site surveys and will
-                                                            recommend necessary upgrades (e.g., single-phase vs three-phase,
-                                                            circuit breaker changes) if required.</div>
+                                                    <div id="collapse1" class="accordion-collapse collapse show"
+                                                        aria-labelledby="heading1" data-bs-parent="#accordionStation">
+                                                        <div class="accordion-body">
+                                                            Installation time depends on the number of chargers and site conditions.
+                                                            Typical deployment for a standard site takes 1–3 weeks including testing and certification.
+                                                        </div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingHome2">
-                                                        <button class="accordion-button collapsed" type="button"
-                                                                data-bs-toggle="collapse" data-bs-target="#collapseHome2"
-                                                                aria-expanded="false" aria-controls="collapseHome2">
-                                                            <span class="pbmit-accordion-title">How long does it take to
-                                                                charge a full battery?</span>
+                                                    <h2 class="accordion-header" id="heading2">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                            data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                                            <span class="pbmit-accordion-title">What types of chargers do you provide?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseHome2" class="accordion-collapse collapse"
-                                                         aria-labelledby="headingHome2"
-                                                         data-bs-parent="#accordionHomeCharging">
-                                                        <div class="accordion-body">Charging time depends on battery
-                                                            capacity and charger power. A typical Level 2 charger (~7 kW)
-                                                            can fully charge most EVs in a few hours — ideal for overnight
-                                                            charging.</div>
+                                                    <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2"
+                                                        data-bs-parent="#accordionStation">
+                                                        <div class="accordion-body">
+                                                            We supply both AC (Level 2) and DC fast chargers (up to 350 kW),
+                                                            compatible with all major EV connector standards such as Type 2, CCS, and CHAdeMO.
+                                                        </div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingHome3">
-                                                        <button class="accordion-button collapsed" type="button"
-                                                                data-bs-toggle="collapse" data-bs-target="#collapseHome3"
-                                                                aria-expanded="false" aria-controls="collapseHome3">
-                                                            <span class="pbmit-accordion-title">Are chargers compatible with
-                                                                all cars?</span>
+                                                    <h2 class="accordion-header" id="heading3">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                            data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                                            <span class="pbmit-accordion-title">Can the system support multiple users and payments?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseHome3" class="accordion-collapse collapse"
-                                                         aria-labelledby="headingHome3"
-                                                         data-bs-parent="#accordionHomeCharging">
-                                                        <div class="accordion-body">Most Level 2 chargers use widely adopted
-                                                            connectors (Type 1 or Type 2 depending on region). We provide
-                                                            compatible units or adapters when necessary.</div>
+                                                    <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3"
+                                                        data-bs-parent="#accordionStation">
+                                                        <div class="accordion-body">
+                                                            Yes, our smart management system includes user authentication, 
+                                                            payment integration (QR code, RFID, or app), and real-time usage tracking.
+                                                        </div>
                                                     </div>
                                                 </div>
 
                                                 <div class="accordion-item">
-                                                    <h2 class="accordion-header" id="headingHome4">
-                                                        <button class="accordion-button collapsed" type="button"
-                                                                data-bs-toggle="collapse" data-bs-target="#collapseHome4"
-                                                                aria-expanded="false" aria-controls="collapseHome4">
-                                                            <span class="pbmit-accordion-title">Do you offer warranty and
-                                                                maintenance?</span>
+                                                    <h2 class="accordion-header" id="heading4">
+                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                            data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                                            <span class="pbmit-accordion-title">Do you provide maintenance and warranty?</span>
                                                         </button>
                                                     </h2>
-                                                    <div id="collapseHome4" class="accordion-collapse collapse"
-                                                         aria-labelledby="headingHome4"
-                                                         data-bs-parent="#accordionHomeCharging">
-                                                        <div class="accordion-body">Yes — we provide product warranties,
-                                                            installation guarantees, and optional maintenance/support plans
-                                                            including remote diagnostics and priority field service.</div>
+                                                    <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4"
+                                                        data-bs-parent="#accordionStation">
+                                                        <div class="accordion-body">
+                                                            Absolutely. We offer warranty, preventive maintenance, 
+                                                            and 24/7 remote monitoring services to ensure maximum uptime and reliability.
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -736,42 +693,9 @@
                                 </div>
                             </div>
 
-                            <!-- Sidebar kept unchanged but mark Home Charging active -->
+                            <!-- Sidebar kept unchanged -->
                             <div class="col-md-12 col-xl-3 service-right-col sidebar">
                                 <aside class="service-sidebar">
-                                    <aside class="widget post-list">
-                                        <h2 class="widget-title">Posts</h2>
-                                        <div class="all-post-list">
-                                            <ul>
-                                                <li class="post-active"><a href="service-details.jsp"> Home Charging </a>
-                                                </li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-residental.jsp">
-                                                        Residential Premises</a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-retail.jsp">
-                                                        Retail & Hospitality</a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-commercial.jsp">
-                                                        Commercial Area </a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-detail-public.jsp">
-                                                        Public Stations </a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-E.jsp">
-                                                        E-Commerce </a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-Ev.jsp">
-                                                        Ev Component</a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-potential.jsp">
-                                                        Potential Buyers </a></li>
-                                                <li><a
-                                                        href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/service-details-component.jsp">
-                                                        Component Battery </a></li>
-                                            </ul>
-                                        </div>
-                                    </aside>
                                     <aside class="widget pbmit-download-info">
                                         <h2 class="widget-title">Company profile</h2>
                                         <div class="textwidget">
@@ -782,32 +706,12 @@
                                                             <div class="pbmit-download-wrap">
                                                                 <i class="pbmit-base-icon-pdf"></i>
                                                                 <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">Document of Business
-                                                                    </h3>
-                                                                    <span>Brochures</span>
+                                                                    <h3 class="pbmit-download-title">EV Charging Solutions Brochure</h3>
+                                                                    <span>PDF File</span>
                                                                 </div>
                                                             </div>
                                                             <span class="pbmit-download-item">
-                                                                <i
-                                                                    class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
-                                                            </span>
-                                                        </div>
-                                                    </a>
-                                                </div>
-                                                <div class="item-download">
-                                                    <a href="#" target="_blank" rel="noopener noreferrer">
-                                                        <div class="pbmit-download-content">
-                                                            <div class="pbmit-download-wrap">
-                                                                <i class="pbmit-base-icon-file"></i>
-                                                                <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">Document of Business
-                                                                    </h3>
-                                                                    <span>Brochures</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="pbmit-download-item">
-                                                                <i
-                                                                    class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
+                                                                <i class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
                                                             </span>
                                                         </div>
                                                     </a>
@@ -815,13 +719,14 @@
                                             </div>
                                         </div>
                                     </aside>
+
                                     <aside class="widget pbmit-service-ad">
                                         <div class="textwidget">
                                             <div class="pbmit-service-ads">
-                                                <h3 class="pbmit-ads-title">Looking for Vehicle Charging Solutions?</h3>
+                                                <h3 class="pbmit-ads-title">Need a Charging Station Solution?</h3>
                                                 <div class="pbmit-ads-desc">
                                                     <a href="tel:+(123)-1234-567-8901">
-                                                        <i class="pbmit-base-icon-telephone-call"></i>+(123) 1234-567-8901
+                                                        <i class="pbmit-base-icon-telephone-call"></i> +(123) 1234-567-8901
                                                     </a>
                                                 </div>
                                             </div>
@@ -832,11 +737,9 @@
                         </div>
                     </div>
                 </section>
-                <!-- Service Details End - Home Charging -->
-
-
+                <!-- Service Details End - EV Charging Station -->
             </div>
-            <!-- Page Content End -->
+
 
             <!-- footer -->
             <footer class="site-footer"></footer>

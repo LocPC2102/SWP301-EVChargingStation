@@ -123,36 +123,49 @@
                 border-color: #10b981;
             }
 
-            .filter-button {
-                background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            .btn-filter {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
                 color: white;
                 border: none;
-                padding: 10px 20px;
                 border-radius: 8px;
                 font-size: 14px;
                 font-weight: 600;
                 cursor: pointer;
-                transition: transform 0.2s;
+                transition: all 0.3s;
+                white-space: nowrap;
                 margin-top: 18px;
             }
 
-            .filter-button:hover {
-                transform: scale(1.02);
+            .btn-filter:hover {
+                background: linear-gradient(135deg, #059669, #047857);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
             }
 
-            .clear-filter {
-                background: #6b7280;
-                color: white;
+            .btn-clear {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 20px;
+                background: #f3f4f6;
+                color: #374151;
                 border: none;
-                padding: 10px 16px;
                 border-radius: 8px;
                 font-size: 14px;
+                font-weight: 600;
                 cursor: pointer;
+                transition: all 0.2s;
+                text-decoration: none;
+                white-space: nowrap;
                 margin-top: 18px;
             }
 
-            .clear-filter:hover {
-                background: #4b5563;
+            .btn-clear:hover {
+                background: #e5e7eb;
             }
 
             /* ===== STATISTICS CARDS ===== */
@@ -605,12 +618,19 @@
                                        value="${param.endDate}">
                             </div>
 
-                            <button type="submit" class="filter-button">
-                                <i class='bx bx-search'></i> Filter
+                            <button type="submit" class="btn-filter">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>
+                                </svg> 
+                                Filter
                             </button>
 
-                            <button type="button" class="clear-filter" onclick="clearFilter()">
-                                <i class='bx bx-x'></i> Clear
+                            <button type="button" class="btn-clear" onclick="clearFilter()">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg> 
+                                Clear
                             </button>
                         </form>
                     </div>
@@ -711,7 +731,7 @@
                                     <h3>No Charging History Found</h3>
                                     <c:choose>
                                         <c:when test="${not empty param.startDate or not empty param.endDate}">
-                                            <p>No charging sessions found in the selected date range. Try adjusting your filter criteria.</p>
+                                            <p>No charging sessions found in the selected date range.</p>
                                         </c:when>
                                         <c:otherwise>
                                             <p>You haven't started any charging sessions yet. Start charging to view your history here.</p>
