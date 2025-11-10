@@ -31,6 +31,7 @@ public class StationDAO {
                 + "LEFT JOIN ChargingPoles p ON s.StationId = p.StationId "
                 + "LEFT JOIN Connectors c ON p.PoleId = c.PoleId "
                 + "WHERE 1=1 "
+                + "AND s.Status IN ('Active', 'Inactive', 'Maintenance') AND s.Status != 'Deleted' "
         );
 
         List<Object> params = new ArrayList<>();
@@ -184,7 +185,7 @@ public class StationDAO {
         String sql = "SELECT "
                 + "    COUNT(*) AS TotalCount, "
                 + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveCount, "
-                + "    SUM(CASE WHEN Status <> 'Active' THEN 1 ELSE 0 END) AS InactiveCount " // Count anything NOT Active
+                + "    SUM(CASE WHEN Status NOT IN ('Active', 'Deleted') THEN 1 ELSE 0 END) AS InactiveCount "
                 + "FROM ChargingStations";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -402,7 +403,8 @@ public class StationDAO {
                 + "c.Position, c.Status as ConnectorStatus, c.BasePricePerKWH "
                 + "FROM ChargingPoles p "
                 + "LEFT JOIN Connectors c ON p.PoleId = c.PoleId "
-                + "WHERE p.StationId = ? "
+                + "AND c.Status != 'Deleted' "
+                + "WHERE p.StationId = ? AND p.Status != 'Deleted'"
                 + "ORDER BY p.PoleName, c.Position";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -485,69 +487,66 @@ public class StationDAO {
     }
 
     public boolean deleteStation(String stationId) throws SQLException {
-        String sql = "UPDATE ChargingStations SET Status = 'Inactive', UpdatedAt = CURRENT_TIMESTAMP WHERE StationId = ?";
-
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, stationId);
-            int rows = ps.executeUpdate();
-
-            System.out.println("[DAO] Deleted (soft) station: - StationDAO.java:409" + stationId + ", rows affected: " + rows);
-
-            return rows > 0;
-
-        } catch (Exception e) {
-            System.out.println("[DAO ERROR] deleteStation: - StationDAO.java:414" + e.getMessage());
-            e.printStackTrace();
-            throw new SQLException(e);
-        }
-    }
-
-    public boolean hardDeleteStation(String stationId) throws SQLException {
-        // Xóa theo thứ tự: Connectors -> Poles -> Station
-        String deleteConnectors = "DELETE FROM Connectors WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?)";
-        String deletePoles = "DELETE FROM ChargingPoles WHERE StationId = ?";
-        String deleteStation = "DELETE FROM ChargingStations WHERE StationId = ?";
-
         Connection conn = null;
         try {
             conn = DBUtils.getConnection();
-            conn.setAutoCommit(false); // Start transaction
+            conn.setAutoCommit(false);
 
-            // 1. Delete connectors
-            try ( PreparedStatement ps = conn.prepareStatement(deleteConnectors)) {
+            String checkStatus = "SELECT Status FROM ChargingStations WHERE StationId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(checkStatus)) {
                 ps.setString(1, stationId);
-                ps.executeUpdate();
+                ResultSet rs = ps.executeQuery();
+
+                if (!rs.next()) {
+                    throw new SQLException("Station not found: " + stationId);
+                }
+
+                String currentStatus = rs.getString("Status");
+                if (!"Inactive".equals(currentStatus)) {
+                    throw new SQLException("Cannot delete station. Please set status to 'Inactive' first. Current status: " + currentStatus);
+                }
             }
 
-            // 2. Delete poles
-            try ( PreparedStatement ps = conn.prepareStatement(deletePoles)) {
-                ps.setString(1, stationId);
-                ps.executeUpdate();
-            }
-
-            // 3. Delete station
-            try ( PreparedStatement ps = conn.prepareStatement(deleteStation)) {
+            String updateStation = "UPDATE ChargingStations SET Status = 'Deleted', UpdatedAt = CURRENT_TIMESTAMP WHERE StationId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(updateStation)) {
                 ps.setString(1, stationId);
                 int rows = ps.executeUpdate();
-
-                conn.commit(); // Commit transaction
-                System.out.println("[DAO] Hard deleted station: - StationDAO.java:449" + stationId);
-
-                return rows > 0;
+                if (rows == 0) {
+                    throw new SQLException("Failed to delete station");
+                }
             }
+
+            String updatePoles = "UPDATE ChargingPoles SET Status = 'Deleted' WHERE StationId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(updatePoles)) {
+                ps.setString(1, stationId);
+                int poleRows = ps.executeUpdate();
+                System.out.println("[DAO] Soft deleted " + poleRows + " poles");
+            }
+
+            String updateConnectors
+                    = "UPDATE Connectors SET Status = 'Deleted' "
+                    + "WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?)";
+            try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
+                ps.setString(1, stationId);
+                int connRows = ps.executeUpdate();
+                System.out.println("[DAO] Soft deleted " + connRows + " connectors");
+            }
+
+            conn.commit();
+            System.out.println("[DAO] Soft deleted station (cascade): " + stationId);
+            return true;
 
         } catch (Exception e) {
             if (conn != null) {
                 try {
-                    conn.rollback(); // Rollback on error
+                    conn.rollback();
+                    System.out.println("[DAO] Transaction rolled back");
                 } catch (SQLException ex) {
                     ex.printStackTrace();
                 }
             }
-            System.out.println("[DAO ERROR] hardDeleteStation: - StationDAO.java:462" + e.getMessage());
-            e.printStackTrace();
-            throw new SQLException(e);
+            System.out.println("[DAO ERROR] deleteStation: " + e.getMessage());
+            throw new SQLException(e.getMessage());
         } finally {
             if (conn != null) {
                 try {
@@ -600,7 +599,7 @@ public class StationDAO {
                     ps.setString(1, connectorStatus);
                     ps.setString(2, stationId);
                     int connRows = ps.executeUpdate();
-                    System.out.println("[DAO] ✓ Forced - StationDAO.java:517" + connRows + " connectors to " + connectorStatus);
+                    System.out.println("[DAO] Forced - StationDAO.java:517" + connRows + " connectors to " + connectorStatus);
                 }
 
             } else if ("Active".equals(status)) {
@@ -635,7 +634,7 @@ public class StationDAO {
                 try ( PreparedStatement ps = conn.prepareStatement(restoreConnectors)) {
                     ps.setString(1, stationId);
                     int connRows = ps.executeUpdate();
-                    System.out.println("[DAO] ✓ Restored - StationDAO.java:552" + connRows + " connectors to Available (verified not in use)");
+                    System.out.println("[DAO] Restored - StationDAO.java:552" + connRows + " connectors to Available (verified not in use)");
                 }
             }
 

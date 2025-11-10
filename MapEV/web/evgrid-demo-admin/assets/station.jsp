@@ -55,7 +55,7 @@
         font-weight: 600;
         flex-grow: 1;
     }
-    
+
     .station-card-footer {
         display: flex;
         justify-content: space-between;
@@ -1785,8 +1785,8 @@
                         <input type="number" id="maxPowerKW" name="maxPowerKW" required 
                                step="0.1" min="1" placeholder="e.g., 7.4, 22, 50, 150">
                         <small id="powerHint">
-                            • AC: 3.7-22 kW (slow/medium)<br>
-                            • DC: 50-500 kW (fast)
+                            AC: 3.7-22 kW (slow/medium)<br>
+                            DC: 50-500 kW (fast)
                         </small>
                     </div>
 
@@ -1953,8 +1953,8 @@
                         <input type="number" id="editMaxPowerKW" name="maxPowerKW" required 
                                step="0.1" min="1" placeholder="e.g., 7.4, 22, 50, 150">
                         <small id="editPowerHint">
-                            • AC: 3.7-22 kW (slow/medium)<br>
-                            • DC: 50-500 kW (fast)
+                            AC: 3.7-22 kW (slow/medium)<br>
+                            DC: 50-500 kW (fast)
                         </small>
                     </div>
 
@@ -2335,7 +2335,7 @@
                                     polesHtml += '  <div class="connector-specs-modal">';
                                     polesHtml += '    <div class="connector-spec-item">';
                                     polesHtml += '      <i class="fas fa-bolt"></i>';
-                                    polesHtml += '      <span>' + power + ' kW • ' + level + '</span>';
+                                    polesHtml += '      <span>' + power + ' kW ' + level + '</span>';
                                     polesHtml += '    </div>';
                                     polesHtml += '    <div class="connector-spec-item">';
                                     polesHtml += '      <i class="fas fa-money-bill-wave"></i>';
@@ -2389,18 +2389,18 @@
             confirmMessage =
                     'ACTIVATE STATION?\n\n' +
                     'This will RESTORE:\n' +
-                    '• Station → Active\n' +
-                    '• All Poles → Active\n' +
-                    '• All Connectors → Available\n\n' +
+                    'Station → Active\n' +
+                    'All Poles → Active\n' +
+                    'All Connectors → Available\n\n' +
                     'Continue?';
         } else if (newStatus === 'Inactive' || newStatus === 'Maintenance') {
             confirmMessage =
-                    '⚠️ DEACTIVATE STATION?\n\n' +
+                    'DEACTIVATE STATION?\n\n' +
                     'This will CASCADE:\n' +
-                    '• Station → ' + newStatus + '\n' +
-                    '• All Poles → ' + newStatus + '\n' +
-                    '• All Connectors → Unavailable\n\n' +
-                    '⚠️ Users cannot charge or book!\n\n' +
+                    'Station → ' + newStatus + '\n' +
+                    'All Poles → ' + newStatus + '\n' +
+                    'All Connectors → Unavailable\n\n' +
+                    'Users cannot charge or book!\n\n' +
                     'Continue?';
         } else {
             confirmMessage = 'Update station status to ' + newStatus + '?';
@@ -2530,14 +2530,19 @@
 
 // Delete station
     function deleteStation(stationId) {
-        if (!confirm('⚠️ Delete this station?\n\nThis will set status to Inactive (Soft Delete).\n\nPoles and connectors will remain.')) {
+        if (!confirm('DELETE STATION?\n\n' +
+                'Requirements:\n' +
+                'Station must be Inactive\n' +
+                'This will mark station and all poles/connectors as Deleted\n' +
+                'Data will be kept in database\n\n' +
+                'Continue?')) {
             return;
         }
 
         fetch('${pageContext.request.contextPath}/StationAdminController', {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: 'action=deleteStation&stationId=' + stationId + '&deleteType=soft'
+            body: 'action=deleteStation&stationId=' + stationId
         })
                 .then(response => response.json())
                 .then(data => {
@@ -2546,18 +2551,22 @@
                         closeDetailModal();
                         location.reload();
                     } else {
-                        alert('Failed to delete station: ' + data.message);
+                        alert('Cannot delete station:\n\n' + data.message);
                     }
                 })
                 .catch(error => {
                     console.error('[ERROR]', error);
-                    alert('Error deleting station');
+                    alert('Error deleting station:\n\n' + error.message);
                 });
     }
 
 // Delete pole
     function deletePole(poleId, stationId) {
-        if (!confirm('⚠️ Delete this pole and all its connectors?')) {
+        if (!confirm('DELETE POLE?\n\n' +
+                'Requirements:\n' +
+                'Pole must be Inactive\n' +
+                'This will mark pole and all connectors as Deleted\n\n' +
+                'Continue?')) {
             return;
         }
 
@@ -2570,14 +2579,14 @@
                 .then(data => {
                     if (data.success) {
                         alert('Pole deleted successfully!');
-                        openStationDetail(stationId); // Reload detail
+                        loadStationData(stationId, null, null);
                     } else {
-                        alert('Failed to delete pole: ' + data.message);
+                        alert('Cannot delete pole:\n\n' + data.message);
                     }
                 })
                 .catch(error => {
                     console.error('[ERROR]', error);
-                    alert('Error deleting pole');
+                    alert('Error deleting pole:\n\n' + error.message);
                 });
     }
 
@@ -2607,7 +2616,12 @@
 
 // Delete connector
     function deleteConnector(connectorId, stationId) {
-        if (!confirm('⚠️ Delete this connector?')) {
+        if (!confirm('DELETE CONNECTOR?\n\n' +
+                'Requirements:\n' +
+                'Connector must be Unavailable/Maintenance\n' +
+                'No active charging sessions\n' +
+                'No active bookings\n\n' +
+                'Continue?')) {
             return;
         }
 
@@ -2620,20 +2634,105 @@
                 .then(data => {
                     if (data.success) {
                         alert('Connector deleted successfully!');
-                        openStationDetail(stationId); // Reload detail
+                        loadStationData(stationId, null, null);
                     } else {
-                        alert('Failed to delete connector: ' + data.message);
+                        alert('Cannot delete connector:\n\n' + data.message);
                     }
                 })
                 .catch(error => {
                     console.error('[ERROR]', error);
-                    alert('Error deleting connector');
+                    alert('Error deleting connector:\n\n' + error.message);
                 });
     }
 
+    function openEditStationModal(stationId) {
+        console.log('[DEBUG] Opening edit modal for station:', stationId);
+
+        // Show modal with loading state
+        document.getElementById('editStationModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+
+        // Disable form while loading
+        const form = document.getElementById('editStationForm');
+        form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = true);
+
+        // Fetch station data
+        fetch('${pageContext.request.contextPath}/StationAdminController?action=getStationForEdit&stationId=' + stationId)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch station data');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('[DEBUG] Station data loaded:', data);
+
+                    // Populate form
+                    document.getElementById('editStationId').value = data.stationId;
+                    document.getElementById('editStationName').value = data.stationName;
+                    document.getElementById('editAddress').value = data.address;
+                    document.getElementById('editLatitude').value = data.latitude;
+                    document.getElementById('editLongitude').value = data.longitude;
+                    document.getElementById('editServiceHours').value = data.serviceHours || '';
+                    document.getElementById('editBookingFee').value = data.bookingFee;
+                    document.getElementById('editStatus').value = data.status;
+
+                    // Re-enable form
+                    form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = false);
+                })
+                .catch(error => {
+                    console.error('[ERROR] Loading station for edit:', error);
+                    alert('Failed to load station data: ' + error.message);
+                    closeEditStationModal();
+                });
+    }
+
+    function closeEditStationModal() {
+        document.getElementById('editStationModal').classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+// Handle edit station form submission
+    document.getElementById('editStationForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        formData.append('action', 'updateStationFull');
+
+        // Disable submit button
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+        fetch('${pageContext.request.contextPath}/StationAdminController', {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Station updated successfully!');
+                        closeEditStationModal();
+                        location.reload(); // Reload to see changes
+                    } else {
+                        alert('Failed to update station: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('[ERROR]', error);
+                    alert('Error updating station: ' + error.message);
+                })
+                .finally(() => {
+                    // Re-enable submit button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                });
+    });
+
 // Placeholder for edit station
     function editStation(stationId) {
-        alert('🚧 Edit station feature - coming soon!\nStation ID: ' + stationId);
+        openEditStationModal(stationId);
     }
 
 // ========== DATE FILTER FUNCTIONS ==========
@@ -2642,12 +2741,12 @@
         const toDate = document.getElementById('filterToDate').value;
 
         if (!fromDate || !toDate) {
-            alert('⚠️ Please select both From Date and To Date');
+            alert('Please select both From Date and To Date');
             return;
         }
 
         if (new Date(fromDate) > new Date(toDate)) {
-            alert('⚠️ From Date cannot be later than To Date');
+            alert('From Date cannot be later than To Date');
             return;
         }
 
@@ -2918,12 +3017,12 @@
             powerInput.placeholder = 'e.g., 3.7, 7.4, 11, 22';
             powerInput.min = '0';
             powerInput.max = '100';
-            powerHint.innerHTML = '• AC: 3.7-100 kW (slow/medium)<br>Typical: 7.4 kW, 11 kW, 22 kW';
+            powerHint.innerHTML = 'AC: 3.7-100 kW (slow/medium)<br>Typical: 7.4 kW, 11 kW, 22 kW';
         } else if (level === 'DC') {
             powerInput.placeholder = 'e.g., 50, 100, 150, 350, 500';
             powerInput.min = '50';
             powerInput.max = '1000';
-            powerHint.innerHTML = '• DC: 50-1000 kW (fast charging)<br>Typical: 50 kW, 150 kW, 350 kW';
+            powerHint.innerHTML = 'DC: 50-1000 kW (fast charging)<br>Typical: 50 kW, 150 kW, 350 kW';
         }
     });
 
@@ -2968,7 +3067,7 @@
         }
 
         if (!valid) {
-            alert('⚠️ Invalid power range!\n\n' + message);
+            alert('Invalid power range!\n\n' + message);
             document.getElementById('editMaxPowerKW').focus();
             return false;
         }
