@@ -123,7 +123,7 @@ public class ChargingSessionController extends HttpServlet {
             // Kiểm tra sự tồn tại của StationId, PoleId, ConnectorId
             if (!sessionDAO.isConnectorExist(stationId, poleId, connectorId)) {
                 System.out.println("[WARN] Connector not available. - ChargingSessionController.java:124");
-                request.setAttribute("ERROR", "Connector not available, please try again.");
+                request.setAttribute("ERROR", "Connector not exist, please try again.");
                 request.getRequestDispatcher("ViewChargingController").forward(request, response);
                 return;
             }
