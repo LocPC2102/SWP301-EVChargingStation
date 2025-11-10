@@ -2228,11 +2228,11 @@
                                 }
 
                                 // Show toast notification
-                                showToast(
-                                        'Session Stopped',
-                                        data.message || 'Your charging session was stopped due to station maintenance',
-                                        'error'
-                                        );
+//                                showToast(
+//                                        'Session Stopped',
+//                                        data.message || 'Your charging session was stopped due to station maintenance',
+//                                        'error'
+//                                        );
 
                                 // Reload page sau 3 giây để hiển thị summary modal
                                 setTimeout(() => {
@@ -2326,8 +2326,8 @@
                                         console.log('[Auto-Stop] Wallet insufficient, stopping session:', data.sessionId);
                                         window.isStoppingSession = true;
 
-                                        showToast('Insufficient Balance',
-                                                'Your wallet balance is low. Stopping session...', 'error');
+//                                        showToast('Insufficient Balance',
+//                                                'Your wallet balance is low. Stopping session...', 'error');
 
                                         stopChargingSession(data.sessionId);
 
