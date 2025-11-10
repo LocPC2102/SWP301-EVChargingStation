@@ -30,6 +30,8 @@ public class ConnectorDAO {
                 + "    AND b.Status IN ('Active', 'Booking') "
                 + "    AND b.EndTime > GETDATE() "
                 + "WHERE p.StationId = ? "
+                + "AND c.Status != 'Deleted' "
+                + "AND p.Status != 'Deleted' "
                 + "ORDER BY p.PoleName, c.Position";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -123,7 +125,7 @@ public class ConnectorDAO {
             ps.setString(2, connectorId);
 
             int rows = ps.executeUpdate();
-            System.out.println("[DAO] ✓ Updated connector " + connectorId + " -> " + status);
+            System.out.println("[DAO] Updated connector " + connectorId + " -> " + status);
 
             return rows > 0;
 
@@ -134,17 +136,75 @@ public class ConnectorDAO {
     }
 
     public boolean deleteConnector(String connectorId) throws SQLException {
-        String sql = "DELETE FROM Connectors WHERE ConnectorId = ?";
+        Connection conn = null;
+        try {
+            conn = DBUtils.getConnection();
+            conn.setAutoCommit(false);
 
-        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, connectorId);
-            int rows = ps.executeUpdate();
-            System.out.println("[DAO] Deleted connector: " + connectorId);
-            return rows > 0;
+            String checkSql
+                    = "SELECT c.Status, "
+                    + "       (SELECT COUNT(*) FROM ChargingSessions WHERE ConnectorId = c.ConnectorId AND Status = 'Active') AS ActiveSessions, "
+                    + "       (SELECT COUNT(*) FROM Bookings WHERE ConnectorId = c.ConnectorId AND Status IN ('Active', 'Pending') AND EndTime > GETDATE()) AS ActiveBookings "
+                    + "FROM Connectors c WHERE c.ConnectorId = ?";
+
+            try ( PreparedStatement ps = conn.prepareStatement(checkSql)) {
+                ps.setString(1, connectorId);
+                ResultSet rs = ps.executeQuery();
+
+                if (!rs.next()) {
+                    throw new SQLException("Connector not found: " + connectorId);
+                }
+
+                String currentStatus = rs.getString("Status");
+                int activeSessions = rs.getInt("ActiveSessions");
+                int activeBookings = rs.getInt("ActiveBookings");
+
+                if (activeSessions > 0) {
+                    throw new SQLException("Cannot delete connector. Active charging session found. Please stop charging first.");
+                }
+
+                if (activeBookings > 0) {
+                    throw new SQLException("Cannot delete connector. Active booking found. Please cancel booking first.");
+                }
+
+                if ("Available".equals(currentStatus) || "Charging".equals(currentStatus) || "Booking".equals(currentStatus)) {
+                    throw new SQLException("Cannot delete connector. Please set status to 'Unavailable' or 'Maintenance' first. Current status: " + currentStatus);
+                }
+            }
+
+            String updateSql = "UPDATE Connectors SET Status = 'Deleted' WHERE ConnectorId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(updateSql)) {
+                ps.setString(1, connectorId);
+                int rows = ps.executeUpdate();
+
+                if (rows == 0) {
+                    throw new SQLException("Failed to delete connector");
+                }
+            }
+
+            conn.commit();
+            System.out.println("[DAO] Soft deleted connector: " + connectorId);
+            return true;
+
         } catch (Exception e) {
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
+            }
             System.out.println("[DAO ERROR] deleteConnector: " + e.getMessage());
-            e.printStackTrace();
-            throw new SQLException(e);
+            throw new SQLException(e.getMessage());
+        } finally {
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(true);
+                    conn.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
         }
     }
 
@@ -218,7 +278,8 @@ public class ConnectorDAO {
     }
 
     public int getConnectorCountByPole(String poleId) throws SQLException, Exception {
-        String sql = "SELECT COUNT(*) AS total FROM Connectors WHERE PoleId = ?";
+        String sql = "SELECT COUNT(*) AS total FROM Connectors "
+                 + "WHERE PoleId = ? AND Status != 'Deleted'";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -238,7 +299,8 @@ public class ConnectorDAO {
     }
 
     public boolean isPositionOccupied(String poleId, String position) throws SQLException, Exception {
-        String sql = "SELECT COUNT(*) AS total FROM Connectors WHERE PoleId = ? AND Position = ?";
+        String sql = "SELECT COUNT(*) AS total FROM Connectors "
+                + "WHERE PoleId = ? AND Position = ? AND Status != 'Deleted'";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 

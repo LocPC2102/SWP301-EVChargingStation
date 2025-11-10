@@ -11,7 +11,7 @@ public class PoleDAO {
         String sql = "SELECT cp.PoleName, cs.StationName "
                 + "FROM ChargingPoles cp "
                 + "INNER JOIN ChargingStations cs ON cp.StationId = cs.StationId "
-                + "WHERE cp.PoleId = ?";
+                + "WHERE cp.PoleId = ? AND cp.Status != 'Deleted'";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -39,14 +39,14 @@ public class PoleDAO {
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
                 String poleId = rs.getString(1);
-                System.out.println("[DAO] Created pole: " + poleId + " - " + poleName);
+                System.out.println("[DAO] Created pole: - PoleDAO.java:42" + poleId + " - " + poleName);
                 return poleId;
             }
 
             return null;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] createPole: " + e.getMessage());
+            System.out.println("[DAO ERROR] createPole: - PoleDAO.java:49" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
@@ -59,7 +59,7 @@ public class PoleDAO {
             conn.setAutoCommit(false);
 
             // 1. UPDATE POLE
-            String updatePole = "UPDATE ChargingPoles SET Status = ? WHERE PoleId = ?";
+            String updatePole = "UPDATE ChargingPoles SET Status = ? WHERE PoleId = ? AND Status != 'Deleted'";
             try ( PreparedStatement ps = conn.prepareStatement(updatePole)) {
                 ps.setString(1, status);
                 ps.setString(2, poleId);
@@ -69,24 +69,24 @@ public class PoleDAO {
             // 2. CASCADE TO CONNECTORS
             if ("Inactive".equals(status) || "Maintenance".equals(status)) {
                 String connectorStatus = "Maintenance".equals(status) ? "Maintenance" : "Unavailable";
-                String updateConnectors = "UPDATE Connectors SET Status = ? WHERE PoleId = ?";
+                String updateConnectors = "UPDATE Connectors SET Status = ? WHERE PoleId = ? AND Status != 'Deleted'";
                 try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
                     ps.setString(1, connectorStatus);
                     ps.setString(2, poleId);
                     int rows = ps.executeUpdate();
-                    System.out.println("[DAO] ✓ Set " + rows + " connectors to " + connectorStatus);
+                    System.out.println("[DAO] Set - PoleDAO.java:77" + rows + " connectors to " + connectorStatus);
                 }
 
             } else if ("Active".equals(status)) {
                 String updateConnectors
                         = "UPDATE Connectors SET Status = 'Available' "
-                        + "WHERE PoleId = ? ";
+                        + "WHERE PoleId = ? AND Status != 'Deleted'";
 //                        + "AND Status NOT IN ('Charging', 'Booking')";
 
                 try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
                     ps.setString(1, poleId);
                     int rows = ps.executeUpdate();
-                    System.out.println("[DAO] Restored " + rows + " connectors to Available");
+                    System.out.println("[DAO] Restored - PoleDAO.java:89" + rows + " connectors to Available");
                 }
             }
 
@@ -110,30 +110,45 @@ public class PoleDAO {
      * Delete pole (and its connectors)
      */
     public boolean deletePole(String poleId) throws SQLException {
-        String deleteConnectors = "DELETE FROM Connectors WHERE PoleId = ?";
-        String deletePole = "DELETE FROM ChargingPoles WHERE PoleId = ?";
-
         Connection conn = null;
         try {
             conn = DBUtils.getConnection();
             conn.setAutoCommit(false);
 
-            // 1. Delete connectors first
-            try ( PreparedStatement ps = conn.prepareStatement(deleteConnectors)) {
+            String checkStatus = "SELECT Status FROM ChargingPoles WHERE PoleId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(checkStatus)) {
                 ps.setString(1, poleId);
-                ps.executeUpdate();
+                ResultSet rs = ps.executeQuery();
+
+                if (!rs.next()) {
+                    throw new SQLException("Pole not found: " + poleId);
+                }
+
+                String currentStatus = rs.getString("Status");
+                if (!"Inactive".equals(currentStatus)) {
+                    throw new SQLException("Cannot delete pole. Please set status to 'Inactive' first. Current status: " + currentStatus);
+                }
             }
 
-            // 2. Delete pole
-            try ( PreparedStatement ps = conn.prepareStatement(deletePole)) {
+            String updatePole = "UPDATE ChargingPoles SET Status = 'Deleted' WHERE PoleId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(updatePole)) {
                 ps.setString(1, poleId);
                 int rows = ps.executeUpdate();
-
-                conn.commit();
-                System.out.println("[DAO] Deleted pole: " + poleId);
-
-                return rows > 0;
+                if (rows == 0) {
+                    throw new SQLException("Failed to delete pole");
+                }
             }
+
+            String updateConnectors = "UPDATE Connectors SET Status = 'Deleted' WHERE PoleId = ?";
+            try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
+                ps.setString(1, poleId);
+                int connRows = ps.executeUpdate();
+                System.out.println("[DAO] Soft deleted " + connRows + " connectors");
+            }
+
+            conn.commit();
+            System.out.println("[DAO] Soft deleted pole (cascade): " + poleId);
+            return true;
 
         } catch (Exception e) {
             if (conn != null) {
@@ -144,8 +159,7 @@ public class PoleDAO {
                 }
             }
             System.out.println("[DAO ERROR] deletePole: " + e.getMessage());
-            e.printStackTrace();
-            throw new SQLException(e);
+            throw new SQLException(e.getMessage());
         } finally {
             if (conn != null) {
                 try {
@@ -162,7 +176,8 @@ public class PoleDAO {
      * Get poles by station ID
      */
     public int countPolesByStation(String stationId) throws SQLException {
-        String sql = "SELECT COUNT(*) as total FROM ChargingPoles WHERE StationId = ?";
+        String sql = "SELECT COUNT(*) as total FROM ChargingPoles "
+                 + "WHERE StationId = ? AND Status != 'Deleted'";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -176,7 +191,7 @@ public class PoleDAO {
             return 0;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] countPolesByStation: " + e.getMessage());
+            System.out.println("[DAO ERROR] countPolesByStation: - PoleDAO.java:179" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
