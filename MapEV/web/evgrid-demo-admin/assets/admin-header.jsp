@@ -305,7 +305,7 @@
                                             <button type="submit" class="pbmit-dropdown-item pbmit-logout" 
                                                     style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
                                                 <i class='bx bx-log-out'></i>
-                                                <span>Logout</span>
+                                                <span style="color: red">Logout</span>
                                             </button>
                                         </form>
                                     </div>

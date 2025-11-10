@@ -134,7 +134,7 @@ public class ConnectorDAO {
     }
 
     public boolean deleteConnector(String connectorId) throws SQLException {
-        String sql = "DELETE FROM Connectors WHERE ConnectorId = ?";
+        String sql = "UPDATE Connectors SET Status = 'Deleted' WHERE ConnectorId = ?";
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, connectorId);

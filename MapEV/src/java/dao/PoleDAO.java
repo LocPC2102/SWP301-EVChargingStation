@@ -39,14 +39,14 @@ public class PoleDAO {
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
                 String poleId = rs.getString(1);
-                System.out.println("[DAO] Created pole: " + poleId + " - " + poleName);
+                System.out.println("[DAO] Created pole: - PoleDAO.java:42" + poleId + " - " + poleName);
                 return poleId;
             }
 
             return null;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] createPole: " + e.getMessage());
+            System.out.println("[DAO ERROR] createPole: - PoleDAO.java:49" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
@@ -74,7 +74,7 @@ public class PoleDAO {
                     ps.setString(1, connectorStatus);
                     ps.setString(2, poleId);
                     int rows = ps.executeUpdate();
-                    System.out.println("[DAO] ✓ Set " + rows + " connectors to " + connectorStatus);
+                    System.out.println("[DAO] ✓ Set - PoleDAO.java:77" + rows + " connectors to " + connectorStatus);
                 }
 
             } else if ("Active".equals(status)) {
@@ -86,7 +86,7 @@ public class PoleDAO {
                 try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
                     ps.setString(1, poleId);
                     int rows = ps.executeUpdate();
-                    System.out.println("[DAO] Restored " + rows + " connectors to Available");
+                    System.out.println("[DAO] Restored - PoleDAO.java:89" + rows + " connectors to Available");
                 }
             }
 
@@ -130,7 +130,7 @@ public class PoleDAO {
                 int rows = ps.executeUpdate();
 
                 conn.commit();
-                System.out.println("[DAO] Deleted pole: " + poleId);
+                System.out.println("[DAO] Deleted pole: - PoleDAO.java:133" + poleId);
 
                 return rows > 0;
             }
@@ -143,7 +143,7 @@ public class PoleDAO {
                     ex.printStackTrace();
                 }
             }
-            System.out.println("[DAO ERROR] deletePole: " + e.getMessage());
+            System.out.println("[DAO ERROR] deletePole: - PoleDAO.java:146" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         } finally {
@@ -176,7 +176,7 @@ public class PoleDAO {
             return 0;
 
         } catch (Exception e) {
-            System.out.println("[DAO ERROR] countPolesByStation: " + e.getMessage());
+            System.out.println("[DAO ERROR] countPolesByStation: - PoleDAO.java:179" + e.getMessage());
             e.printStackTrace();
             throw new SQLException(e);
         }
