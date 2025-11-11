@@ -594,7 +594,7 @@ public class StationDAO {
                 // ========== SHUTDOWN MODE ==========
 
                 // 2a. Update all Poles
-                String updatePoles = "UPDATE ChargingPoles SET Status = ? WHERE StationId = ?";
+                String updatePoles = "UPDATE ChargingPoles SET Status = ? WHERE StationId = ? AND Status != 'Deleted'";
                 try ( PreparedStatement ps = conn.prepareStatement(updatePoles)) {
                     ps.setString(1, status);
                     ps.setString(2, stationId);
@@ -606,7 +606,7 @@ public class StationDAO {
                 String connectorStatus = "Maintenance".equals(status) ? "Maintenance" : "Unavailable";
                 String updateConnectors
                         = "UPDATE Connectors SET Status = ? "
-                        + "WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?)";
+                        + "WHERE PoleId IN (SELECT PoleId FROM ChargingPoles WHERE StationId = ?) AND Status != 'Deleted'";
 
                 try ( PreparedStatement ps = conn.prepareStatement(updateConnectors)) {
                     ps.setString(1, connectorStatus);
