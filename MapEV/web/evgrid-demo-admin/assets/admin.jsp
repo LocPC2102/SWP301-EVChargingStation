@@ -7,6 +7,11 @@
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/responsive.css">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/evgrid-demo-admin/assets/css/styleadmin.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Select2 CSS & JS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <style>
     .form-container form {
         display: grid;
@@ -23,19 +28,63 @@
         font-size: 14px;
         background-color: #fff;
         box-sizing: border-box;
-        appearance: none; /* hide native arrow on some browsers */
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        background-image: linear-gradient(45deg, transparent 50%, #6b7280 50%), linear-gradient(135deg, #6b7280 50%, transparent 50%);
-        background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
-        background-size: 5px 5px, 5px 5px;
-        background-repeat: no-repeat;
     }
 
     .form-container select:focus {
         border-color: var(--dark-accent-color);
         box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
         outline: none;
+    }
+
+    /* Select2 Custom Styles */
+    .select2-container--default .select2-selection--single {
+        height: 42px !important;
+        padding: 10px 14px !important;
+        border: 1px solid #d1d5db !important;
+        border-radius: 6px !important;
+        font-size: 14px !important;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 22px !important;
+        padding-left: 0 !important;
+        color: #1f2937 !important;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: #9ca3af !important;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: 40px !important;
+        right: 8px !important;
+    }
+
+    .select2-container--default.select2-container--focus .select2-selection--single {
+        border-color: var(--dark-accent-color) !important;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12) !important;
+        outline: none !important;
+    }
+
+    .select2-dropdown {
+        border: 1px solid #d1d5db !important;
+        border-radius: 6px !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background-color: #3b82f6 !important;
+    }
+
+    .select2-container--default .select2-search--dropdown .select2-search__field {
+        border: 1px solid #d1d5db !important;
+        border-radius: 6px !important;
+        padding: 8px 12px !important;
+    }
+
+    .select2-container--default .select2-search--dropdown .select2-search__field:focus {
+        border-color: var(--dark-accent-color) !important;
+        outline: none !important;
     }
 
     .form-container .form-row {
@@ -269,3 +318,22 @@
         </div>
     </form>
 </div>
+
+<script>
+    // Khởi tạo Select2 cho Station dropdown
+    $(document).ready(function() {
+        $('#stationId').select2({
+            placeholder: '-- Choose station --',
+            allowClear: true,
+            width: '100%',
+            language: {
+                noResults: function() {
+                    return "No stations found";
+                },
+                searching: function() {
+                    return "Searching...";
+                }
+            }
+        });
+    });
+</script>

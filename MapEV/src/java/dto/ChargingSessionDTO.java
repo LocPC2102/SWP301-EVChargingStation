@@ -150,7 +150,7 @@ public class ChargingSessionDTO {
 
         // Use hash of sessionId to generate consistent initial SOC (15-35%)
         int hash = Math.abs(sessionId.hashCode());
-        return 10.0 + (hash % 21); // Range: 15-35%
+        return 70.0 + (hash % 21); // Range: 15-35%
 //        return 50;
     }
 

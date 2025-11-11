@@ -121,30 +121,39 @@ public class StationAdminController extends HttpServlet {
 
             // Get and set station statistics
             try {
+                // Read includeDeleted parameter
+                String includeDeletedParam = request.getParameter("includeDeleted");
+                boolean includeDeleted = "true".equalsIgnoreCase(includeDeletedParam);
+                
+                // Read date filter parameters
+                String fromDate = request.getParameter("statisticsFromDate");
+                String toDate = request.getParameter("statisticsToDate");
+
+                // Get basic station statistics (count)
                 Map<String, Integer> stats = stationDAO.getStationStatistics();
                 request.setAttribute("totalStations", stats.get("totalStations"));
                 request.setAttribute("activeStations", stats.get("activeStations"));
                 request.setAttribute("inactiveStations", stats.get("inactiveStations"));
 
-                // Get overall statistics (revenue, sessions, energy) for all stations
-                // Check for date filter parameters
-                String statisticsFromDate = request.getParameter("statisticsFromDate");
-                String statisticsToDate = request.getParameter("statisticsToDate");
+                // Get statistics with includeDeleted flag
+                Map<String, Object> allStatsMap = stationDAO.getAllStationsStatistics(fromDate, toDate, includeDeleted);
 
-                Map<String, Object> overallStats = stationDAO.getAllStationsStatistics(statisticsFromDate, statisticsToDate);
-                request.setAttribute("totalRevenue", overallStats.get("totalRevenue"));
-                request.setAttribute("totalSessions", overallStats.get("totalSessions"));
-                request.setAttribute("totalKWh", overallStats.get("totalKWh"));
+                request.setAttribute("totalRevenue", allStatsMap.get("totalRevenue"));
+                request.setAttribute("totalSessions", allStatsMap.get("totalSessions"));
+                request.setAttribute("totalKWh", allStatsMap.get("totalKWh"));
 
-                // Pass date parameters back to JSP for display
-                if (statisticsFromDate != null && !statisticsFromDate.isEmpty()) {
-                    request.setAttribute("statisticsFromDate", statisticsFromDate);
+                // Send date range back to JSP for display
+                if (fromDate != null && !fromDate.isEmpty() && toDate != null && !toDate.isEmpty()) {
+                    request.setAttribute("statisticsFromDate", fromDate);
+                    request.setAttribute("statisticsToDate", toDate);
                 }
-                if (statisticsToDate != null && !statisticsToDate.isEmpty()) {
-                    request.setAttribute("statisticsToDate", statisticsToDate);
-                }
+                
+                // Send includeDeleted flag back to JSP
+                request.setAttribute("includeDeleted", includeDeleted);
+
             } catch (Exception e) {
-                log("Error loading station statistics: " + e.getMessage(), e);
+                System.out.println("Error loading station statistics: " + e.getMessage());
+                e.printStackTrace();
                 request.setAttribute("totalStations", 0);
                 request.setAttribute("activeStations", 0);
                 request.setAttribute("inactiveStations", 0);
@@ -154,7 +163,7 @@ public class StationAdminController extends HttpServlet {
             }
 
         } catch (Exception e) {
-            log("Error at handleManageStations: " + e.toString());
+            System.out.println("Error at handleManageStations: " + e.toString());
             e.printStackTrace();
             request.setAttribute("errorMessage", "Could not load station list.");
             request.setAttribute("view", "/evgrid-demo-admin/assets/station.jsp");
