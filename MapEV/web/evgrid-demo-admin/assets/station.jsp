@@ -28,10 +28,7 @@
         transform: translateY(-5px);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
     }
-    body.dark-mode .station-card:hover {
-        background-color: rgba(255, 255, 255, 0.07);
-        box-shadow: none;
-    }
+
     .station-card-header {
         display: flex;
         align-items: center;
@@ -46,9 +43,7 @@
         flex-shrink: 0;
         color: #10b981;
     }
-    body.dark-mode .station-icon {
-        color: #34d399;
-    }
+
     .station-card-header h3 {
         margin: 0;
         font-size: 1.1rem;
@@ -63,9 +58,7 @@
         padding-top: 16px;
         border-top: 1px solid #e5e7eb;
     }
-    body.dark-mode .station-card-footer {
-        border-top-color: rgba(255, 255, 255, 0.1);
-    }
+
     .station-info-item {
         text-align: left;
     }
@@ -836,6 +829,66 @@
         font-size: 1.3rem;
     }
 
+    /* Toggle Deleted Stations Buttons */
+    .deleted-toggle-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        padding: 10px 15px;
+        background: #f9fafb;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+    }
+
+    .deleted-toggle-label {
+        font-size: 0.9rem;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .deleted-toggle-label i {
+        color: #10b981;
+    }
+
+    .deleted-toggle-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-toggle-deleted {
+        padding: 6px 16px;
+        border: 1px solid #d1d5db;
+        background: #ffffff;
+        color: #6b7280;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-toggle-deleted:hover {
+        background: #f3f4f6;
+        color: #374151;
+        border-color: #10b981;
+    }
+
+    .btn-toggle-deleted.active {
+        background: #10b981;
+        color: #ffffff;
+        border-color: #10b981;
+        font-weight: 600;
+    }
+
+    .btn-toggle-deleted i {
+        font-size: 0.9rem;
+    }
+
     .revenue-stats-container {
         display: flex;
         flex-wrap: wrap;
@@ -876,12 +929,6 @@
         transform: translateY(-5px);
         box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
     }
-
-    body.dark-mode .revenue-stat-card {
-        background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 100%);
-        box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
-    }
-
 
     .revenue-stat-card.revenue-card {
         background: linear-gradient(135deg, #fda085 0%, #f6d365 100%);
@@ -1318,6 +1365,34 @@
             min-width: 100px;
         }
     }
+ .btn-map-white {
+        padding: 12px 24px;
+        background: white;
+        color: #10b981;
+        border: 2px solid #10b981;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
+        margin-right: 37%;
+    }
+
+    .btn-map-white:hover {
+        /*background: #10b981;*/
+        /*color: white;*/
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-map-white:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+    }
 </style>
 <div>
     <h2>Manage Station</h2>
@@ -1329,6 +1404,28 @@
         <h3>
             Revenue & Usage Statistics
         </h3>
+
+        <%-- Toggle Deleted Stations --%>
+        <div class="deleted-toggle-container">
+            <div class="deleted-toggle-label">
+                <i class="fas fa-filter"></i>
+                <span>Include Deleted Stations:</span>
+            </div>
+            <div class="deleted-toggle-buttons">
+                <button type="button" 
+                        class="btn-toggle-deleted ${empty param.includeDeleted || param.includeDeleted == 'false' ? 'active' : ''}" 
+                        onclick="toggleDeletedStations(false)">
+                    <i class="fas fa-times-circle"></i>
+                    Exclude
+                </button>
+                <button type="button" 
+                        class="btn-toggle-deleted ${param.includeDeleted == 'true' ? 'active' : ''}" 
+                        onclick="toggleDeletedStations(true)">
+                    <i class="fas fa-check-circle"></i>
+                    Include
+                </button>
+            </div>
+        </div>
 
         <%-- Date Filter for Statistics --%>
         <div class="statistics-date-filter">
@@ -1570,6 +1667,11 @@
 
             <div class="modal-header">
                 <h3><i class="fas fa-plus-circle"></i> Create New Station</h3>
+                <button type="button" class="btn-modal btn-map-white" 
+                        onclick="window.open('/MapEV/map.jsp', '_blank')">
+                    <i class="fas fa-map-marked-alt"></i>
+                    View Map
+                </button>
                 <button type="button" class="modal-close" onclick="closeCreateModal()">&times;</button>
             </div>
 
@@ -2734,6 +2836,22 @@
     function editStation(stationId) {
         openEditStationModal(stationId);
     }
+
+// ========== TOGGLE DELETED STATIONS FUNCTION ==========
+    function toggleDeletedStations(includeDeleted) {
+        // Get current URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+
+        // Update includeDeleted parameter
+        urlParams.set('includeDeleted', includeDeleted);
+
+        // Keep other parameters (searchName, statusFilter, etc.)
+        urlParams.set('action', 'manageStations');
+
+        // Reload page with new parameter
+        window.location.href = '${pageContext.request.contextPath}/StationAdminController?' + urlParams.toString();
+    }
+// ========== END TOGGLE DELETED STATIONS FUNCTION ==========
 
 // ========== DATE FILTER FUNCTIONS ==========
     function applyDateFilter() {

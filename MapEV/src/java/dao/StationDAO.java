@@ -263,6 +263,10 @@ public class StationDAO {
     }
 
     public Map<String, Object> getAllStationsStatistics(String fromDate, String toDate) throws SQLException {
+        return getAllStationsStatistics(fromDate, toDate, false); // Default: exclude deleted
+    }
+
+    public Map<String, Object> getAllStationsStatistics(String fromDate, String toDate, boolean includeDeleted) throws SQLException {
         Map<String, Object> stats = new HashMap<>();
 
         // Initialize default values
@@ -276,11 +280,20 @@ public class StationDAO {
                 + "    ISNULL(SUM(cs.EnergyDeliveredKWH), 0) AS TotalKWh, "
                 + "    ISNULL(SUM(cs.TotalCost), 0) AS TotalRevenue "
                 + "FROM ChargingSessions cs "
-                + "WHERE cs.Status = 'Completed'"; // Only count completed sessions
+                + "INNER JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
+                + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId ";
+        
+        // Add station filter if needed
+        if (!includeDeleted) {
+            sql += "INNER JOIN ChargingStations s ON p.StationId = s.StationId "
+                + "WHERE cs.Status = 'Completed' AND s.Status != 'Deleted' ";
+        } else {
+            sql += "WHERE cs.Status = 'Completed' ";
+        }
 
         // Add date filter if provided
         if (fromDate != null && toDate != null && !fromDate.isEmpty() && !toDate.isEmpty()) {
-            sql += " AND CAST(cs.StartTime AS DATE) BETWEEN ? AND ? ";
+            sql += "AND cs.CreatedAt BETWEEN ? AND DATEADD(day, 1, ?) ";
         }
 
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql.toString())) {
