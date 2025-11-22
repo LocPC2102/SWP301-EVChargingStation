@@ -10,6 +10,11 @@
         response.sendRedirect(request.getContextPath() + "/index.html");
         return;
     }
+    
+    // Get staff status from session
+    String staffStatus = (String) session.getAttribute("staffStatus");
+    boolean isInactive = "Inactive".equalsIgnoreCase(staffStatus);
+    
     request.setAttribute("activePage", "money");
 %>
 <!DOCTYPE html>
@@ -512,6 +517,14 @@
 
                     <div class="page-separator"></div>
 
+                    <%-- Show warning if staff is inactive --%>
+                    <% if (isInactive) { %>
+                        <div class="alert alert-warning">
+                            <strong>Account Inactive</strong><br>
+                            Your staff account is currently inactive. You cannot perform cash top-up operations.
+                        </div>
+                    <% } %>
+
                     <c:if test="${not empty sessionScope.successMessage}">
                         <div class="alert alert-success">${sessionScope.successMessage}</div>
                         <c:remove var="successMessage" scope="session"/>
@@ -568,9 +581,14 @@
                                     <label class="form-label">CCCD Number<span style="color: red;">*</span></label>
                                     <div style="display: flex; gap: 12px;">
                                         <input type="text" name="cccd" class="form-input" 
-                                               placeholder="Enter CCCD number" required 
+                                               placeholder="Enter CCCD number" 
+                                               <%= isInactive ? "disabled" : "required" %>
                                                value="${sessionScope.foundUser != null ? sessionScope.foundUser.cccd : ''}">
-                                        <button type="submit" class="btn btn-secondary">Search</button>
+                                        <button type="submit" class="btn btn-secondary" 
+                                                <%= isInactive ? "disabled style='opacity: 0.5; cursor: not-allowed;'" : "" %>
+                                                <%= isInactive ? "onclick='event.preventDefault(); alert(\"Your account is inactive. You cannot search for users.\"); return false;'" : "" %>>
+                                            Search
+                                        </button>
                                     </div>
                                 </div>
                             </div>

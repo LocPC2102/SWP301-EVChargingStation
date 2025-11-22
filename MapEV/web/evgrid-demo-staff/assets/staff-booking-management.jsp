@@ -272,21 +272,33 @@
             }
 
             .status-active {
-                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
-                color: #065f46;
-                border: 1px solid #6ee7b7;
-            }
-
-            .status-confirmed {
                 background: linear-gradient(135deg, #dbeafe, #bfdbfe);
                 color: #1e40af;
                 border: 1px solid #93c5fd;
+            }
+
+            .status-confirmed {
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                color: #065f46;
+                border: 1px solid #6ee7b7;
             }
 
             .status-cancelled {
                 background: linear-gradient(135deg, #fee2e2, #fecaca);
                 color: #991b1b;
                 border: 1px solid #fca5a5;
+            }
+
+            .status-expired {
+                background: linear-gradient(135deg, #fef3c7, #fde68a);
+                color: #92400e;
+                border: 1px solid #fcd34d;
+            }
+
+            .status-system-cancelled {
+                background: linear-gradient(135deg, #e9d5ff, #d8b4fe);
+                color: #6b21a8;
+                border: 1px solid #c084fc;
             }
 
             /* Modal */
@@ -964,6 +976,8 @@
                                     const statusClass =
                                             (booking.status === 'Active' || booking.status === 'Booking') ? 'status-active' :
                                             booking.status === 'Confirmed' ? 'status-confirmed' :
+                                            booking.status === 'Expired' ? 'status-expired' :
+                                            booking.status === 'System_Cancelled' ? 'status-system-cancelled' :
                                             booking.status === 'Cancelled' ? 'status-cancelled' :
                                             'status-cancelled';
 
@@ -1043,6 +1057,9 @@
                 const statusClass =
                         (booking.status === 'Active' || booking.status === 'Booking') ? 'status-active' :
                         booking.status === 'Confirmed' ? 'status-confirmed' :
+                        booking.status === 'Expired' ? 'status-expired' :
+                        booking.status === 'System_Cancelled' ? 'status-system-cancelled' :
+                        booking.status === 'Cancelled' ? 'status-cancelled' :
                         'status-cancelled';
                 document.getElementById('modal-status').innerHTML = `<span class="status-badge \${statusClass}">\${booking.status}</span>`;
 
