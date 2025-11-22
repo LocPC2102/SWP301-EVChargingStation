@@ -1466,7 +1466,7 @@
                             <div class="card-icon cost">
                                 <i class='bx bxs-wallet'></i>
                             </div>
-                            <div class="card-title">Current Session Cost</div>
+                            <div class="card-title">Estimate Session Cost</div>
                             <div class="card-value" id="currentSessionCost">
                                 <c:choose>
                                     <c:when test="${hasActiveSession}">

@@ -119,6 +119,8 @@ public class PoleConnectorController extends HttpServlet {
         sql.append("LEFT JOIN Users ub ON b.UserId = ub.UserId ");
 
         sql.append("WHERE p.StationId = ? ");
+        sql.append("AND p.Status != 'Deleted' "); // Exclude deleted poles
+        sql.append("AND (c.ConnectorId IS NULL OR c.Status != 'Deleted') "); // Exclude deleted connectors
 
         List<Object> params = new ArrayList<>();
         params.add(stationId);
@@ -258,7 +260,9 @@ public class PoleConnectorController extends HttpServlet {
                     + "COUNT(*) as totalCount "
                     + "FROM Connectors c "
                     + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId "
-                    + "WHERE p.StationId = ?";
+                    + "WHERE p.StationId = ? "
+                    + "AND p.Status != 'Deleted' "
+                    + "AND c.Status != 'Deleted'"; // Exclude deleted poles and connectors
 
             try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 

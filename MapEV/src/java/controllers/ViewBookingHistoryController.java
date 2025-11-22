@@ -45,20 +45,55 @@ public class ViewBookingHistoryController extends HttpServlet {
             String fromDate = request.getParameter("fromDate");
             String toDate = request.getParameter("toDate");
 
-            // Get user's booking history with filters
-            List<BookingDTO> bookingHistory = bookingDAO.getUserBookingsWithFilters(
+            // ✅ PAGINATION PARAMETERS
+            int currentPage = 1;
+            int recordsPerPage = 10; // Số booking mỗi trang
+            
+            String pageParam = request.getParameter("page");
+            if (pageParam != null && !pageParam.isEmpty()) {
+                try {
+                    currentPage = Integer.parseInt(pageParam);
+                    if (currentPage < 1) currentPage = 1;
+                } catch (NumberFormatException e) {
+                    currentPage = 1;
+                }
+            }
+
+            // Get ALL bookings with filters (for total count)
+            List<BookingDTO> allBookings = bookingDAO.getUserBookingsWithFilters(
                     userId,
                     statusFilter,
                     fromDate,
                     toDate,
                     searchStation
             );
+            
+            int totalBookings = allBookings.size();
+            int totalPages = (int) Math.ceil((double) totalBookings / recordsPerPage);
+            
+            // Ensure currentPage doesn't exceed totalPages
+            if (currentPage > totalPages && totalPages > 0) {
+                currentPage = totalPages;
+            }
+            
+            // Calculate pagination range
+            int startIndex = (currentPage - 1) * recordsPerPage;
+            int endIndex = Math.min(startIndex + recordsPerPage, totalBookings);
+            
+            // Get bookings for current page
+            List<BookingDTO> bookingHistory = allBookings.subList(startIndex, endIndex);
 
             // ✅ SET FILTER ATTRIBUTES FOR JSP
             request.setAttribute("currentStatusFilter", statusFilter);
             request.setAttribute("currentSearchStation", searchStation);
             request.setAttribute("currentFromDate", fromDate);
             request.setAttribute("currentToDate", toDate);
+            
+            // ✅ SET PAGINATION ATTRIBUTES
+            request.setAttribute("currentPage", currentPage);
+            request.setAttribute("totalPages", totalPages);
+            request.setAttribute("totalBookings", totalBookings);
+            request.setAttribute("recordsPerPage", recordsPerPage);
 
             // Set attributes for JSP
             request.setAttribute("bookings", bookingHistory);
