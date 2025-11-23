@@ -231,7 +231,7 @@
                 /*color: #000;*/
                 font-weight: 500;
             }
-            
+
             .reason-section {
                 display: none;
                 margin-top: 16px;
@@ -277,7 +277,7 @@
                 color: #92400e;
                 font-size: 13px;
             }
-            
+
             .panel-actions button,
             .panel-actions a {
                 /* --- Kiểu dáng chung --- */
@@ -328,9 +328,9 @@
     <body>
         <div class="app-container">
             <%@ include file="admin-sidebar.jsp" %>
-            
+
             <div id="sidebar-backdrop" class="sidebar-backdrop hide-on-pc"></div>
-            
+
 
             <div class="main-content">
                 <div class="content-wrapper">
@@ -379,21 +379,20 @@
                                 <label class="detail-label">Status</label>
                                 <div class="detail-value">
                                     <select name="status" id="userStatusSelect">
-                                    <option value="Active" ${detailedUser.status == 'Active' ? 'selected' : ''}>Active</option>
-                                    <c:if test="${detailedUser.status != 'Active'}">
-                                        <option value="Pending" ${detailedUser.status == 'Pending' ? 'selected' : ''}>Pending</option>
-                                    </c:if>
-                                    <option value="Rejected" ${detailedUser.status == 'Rejected' ? 'selected' : ''}>Rejected</option>
-                                    <option value="Inactive" ${detailedUser.status == 'Inactive' ? 'selected' : ''}>Inactive</option>
-                                    <option value="Banned" ${detailedUser.status == 'Banned' ? 'selected' : ''}>Banned</option>
+                                        <option value="Active" ${detailedUser.status == 'Active' ? 'selected' : ''}>Active</option>
+                                        <c:if test="${detailedUser.status != 'Active'}">
+                                            <option value="Pending" ${detailedUser.status == 'Pending' ? 'selected' : ''}>Pending</option>
+                                        </c:if>
+                                        <option value="Rejected" ${detailedUser.status == 'Rejected' ? 'selected' : ''}>Rejected</option>
+                                        <option value="Inactive" ${detailedUser.status == 'Inactive' ? 'selected' : ''}>Inactive</option>
                                     </select>
                                 </div>
                             </div>
-                                    
-                            <div id="reasonSection" class="reason-section ${detailedUser.status == 'Rejected' || detailedUser.status == 'Banned' ? 'show' : ''}">
+
+                            <div id="reasonSection" class="reason-section ${detailedUser.status == 'Rejected' || detailedUser.status == 'Inactive' ? 'show' : ''}">
                                 <label for="rejectionReason">
                                     <i class="fas fa-exclamation-triangle"></i>
-                                    Reason for ${detailedUser.status == 'Banned' ? 'Banning' : 'Rejection'} <span style="color: #ef4444;">*</span>
+                                    Reason for ${detailedUser.status == 'Inactive' ? 'Deactivation' : 'Rejection'} <span style="color: #ef4444;">*</span>
                                 </label>
                                 <textarea 
                                     id="rejectionReason" 
@@ -494,7 +493,7 @@
                 <h3>Staff Details</h3>
                 <form id="staffDetailForm" method="post" action="${pageContext.request.contextPath}/StaffController">
                     <input type="hidden" name="staffId" id="detail_staffId" />
-                    
+
                     <%-- THÊM: Input ẩn để gửi StationId --%>
                     <input type="hidden" name="stationId" id="detail_stationId" />
                     <input type="hidden" name="action" value="" />
@@ -649,8 +648,8 @@
             });
             document.querySelector('#staffDetailForm #detail_save_staff').addEventListener('click', () => {
                 const form = document.getElementById('staffDetailForm');
-                form.querySelector('input[name="action"]').value = 'updateStaff'; 
-                form.submit();
+                form.querySelector('input[name="action"]').value = 'updateStaff';
+                                form.submit();
             });
 
             // --- CÀI ĐẶT SỰ KIỆN CHO INCIDENT PANEL ---
@@ -735,8 +734,8 @@
                     sidebarBackdrop.addEventListener('click', closeSidebar);
                 }
             });
-            
-            document.addEventListener('DOMContentLoaded', function() {
+
+            document.addEventListener('DOMContentLoaded', function () {
                 const statusSelect = document.getElementById('userStatusSelect');
                 const reasonSection = document.getElementById('reasonSection');
                 const reasonTextarea = document.getElementById('rejectionReason');
@@ -745,18 +744,18 @@
 
                 if (statusSelect && reasonSection && reasonTextarea) {
                     // Update reason section visibility when status changes
-                    statusSelect.addEventListener('change', function() {
+                    statusSelect.addEventListener('change', function () {
                         const selectedStatus = this.value;
                         const reasonLabel = reasonSection.querySelector('label');
 
-                        if (selectedStatus === 'Rejected' || selectedStatus === 'Banned') {
+                        if (selectedStatus === 'Rejected' || selectedStatus === 'Inactive') {
                             reasonSection.classList.add('show');
                             reasonTextarea.required = true;
 
                             // Update label text
-                            if (selectedStatus === 'Banned') {
-                                reasonLabel.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Reason for Banning <span style="color: #ef4444;">*</span>';
-                                reasonTextarea.placeholder = 'Please provide a clear reason for banning this user (e.g., violation of terms, fraud, etc.)...';
+                            if (selectedStatus === 'Inactive') {
+                                reasonLabel.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Reason for Deactivation <span style="color: #ef4444;">*</span>';
+                                reasonTextarea.placeholder = 'Please provide a clear reason for deactivating this user (e.g., violation of terms, suspicious activity, etc.)...';
                             } else {
                                 reasonLabel.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Reason for Rejection <span style="color: #ef4444;">*</span>';
                                 reasonTextarea.placeholder = 'Please provide a clear reason for rejecting this account (e.g., invalid documents, incomplete information, etc.)...';
@@ -769,25 +768,25 @@
                     });
 
                     // Validate form before submit
-                    form.addEventListener('submit', function(e) {
+                    form.addEventListener('submit', function (e) {
                         const selectedStatus = statusSelect.value;
 
-                        if ((selectedStatus === 'Rejected' || selectedStatus === 'Banned') && 
-                            (!reasonTextarea.value || reasonTextarea.value.trim().length < 10)) {
+                        if ((selectedStatus === 'Rejected' || selectedStatus === 'Inactive') &&
+                                (!reasonTextarea.value || reasonTextarea.value.trim().length < 10)) {
 
                             e.preventDefault();
-                            alert('⚠️ Please provide a detailed reason (at least 10 characters) for ' + 
-                                  (selectedStatus === 'Banned' ? 'banning' : 'rejecting') + ' this user.');
+                            alert('⚠️ Please provide a detailed reason (at least 10 characters) for ' +
+                                    (selectedStatus === 'Inactive' ? 'deactivating' : 'rejecting') + ' this user.');
                             reasonTextarea.focus();
                             return false;
                         }
 
                         // Confirm action
-                        if (selectedStatus === 'Rejected' || selectedStatus === 'Banned') {
-                            const action = selectedStatus === 'Banned' ? 'ban' : 'reject';
+                        if (selectedStatus === 'Rejected' || selectedStatus === 'Inactive') {
+                            const action = selectedStatus === 'Inactive' ? 'deactivate' : 'reject';
                             const confirmMsg = `Are you sure you want to ${action} this user?\n\n` +
-                                             `An email notification will be sent to: ${form.querySelector('input[name="email"]').value}\n\n` +
-                                             `Reason: ${reasonTextarea.value.substring(0, 100)}${reasonTextarea.value.length > 100 ? '...' : ''}`;
+                                    `An email notification will be sent to: ${form.querySelector('input[name="email"]').value}\n\n` +
+                                    `Reason: ${reasonTextarea.value.substring(0, 100)}${reasonTextarea.value.length > 100 ? '...' : ''}`;
 
                             if (!confirm(confirmMsg)) {
                                 e.preventDefault();
@@ -796,7 +795,6 @@
                         }
                     });
                 }
-            });
-        </script>
+            });</script>
     </body>
 </html>
