@@ -360,9 +360,9 @@
             }
 
             .status-completed {
-                background: linear-gradient(135deg, #dbeafe, #bfdbfe);
-                color: #1e40af;
-                border: 1px solid #93c5fd;
+                         background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                color: #065f46;
+                border: 1px solid #6ee7b7;
             }
 
             /* Modal */
@@ -479,8 +479,8 @@
             }
 
             .highlight-box {
-                background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-                border: 2px solid #a7f3d0;
+/*                background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+                border: 2px solid #a7f3d0;*/
                 border-radius: 12px;
                 padding: 20px;
                 margin-top: 16px;

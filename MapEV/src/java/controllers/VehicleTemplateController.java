@@ -17,6 +17,19 @@ import java.util.Map;
 @WebServlet(name = "VehicleTemplateController", urlPatterns = {"/VehicleTemplateController"})
 public class VehicleTemplateController extends HttpServlet {
 
+    /**
+     * Format supported connectors string to have space after commas
+     * Input: "Type2,CCS2,CCS1" or "Type2, CCS2, CCS1"
+     * Output: "Type2, CCS2, CCS1"
+     */
+    private String formatSupportedConnectors(String connectors) {
+        if (connectors == null || connectors.trim().isEmpty()) {
+            return connectors;
+        }
+        // Remove all spaces first, then add space after each comma
+        return connectors.replaceAll("\\s*,\\s*", ", ").trim();
+    }
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -109,7 +122,7 @@ public class VehicleTemplateController extends HttpServlet {
                 template.setBatteryCapacityKWH(Double.parseDouble(batteryCapacityStr));
                 template.setMaxChargingPowerKW_AC(maxACPower);
                 template.setMaxChargingPowerKW_DC(maxDCPower);
-                template.setSupportedConnectors(supportedConnectors.trim());
+                template.setSupportedConnectors(formatSupportedConnectors(supportedConnectors));
 
                 // Save to database
                 boolean success = dao.addTemplate(template);
@@ -162,7 +175,7 @@ public class VehicleTemplateController extends HttpServlet {
                 template.setBatteryCapacityKWH(Double.parseDouble(batteryCapacityStr));
                 template.setMaxChargingPowerKW_AC(maxACPower);
                 template.setMaxChargingPowerKW_DC(maxDCPower);
-                template.setSupportedConnectors(supportedConnectors.trim());
+                template.setSupportedConnectors(formatSupportedConnectors(supportedConnectors));
 
                 // Update database
                 boolean success = dao.updateTemplate(template);

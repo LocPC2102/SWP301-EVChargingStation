@@ -8,6 +8,11 @@
         response.sendRedirect(request.getContextPath() + "/index.html");
         return;
     }
+    
+    // Get staff status from session
+    String staffStatus = (String) session.getAttribute("staffStatus");
+    boolean isInactive = "Inactive".equalsIgnoreCase(staffStatus);
+    
     // Đảm bảo sidebar hiển thị đúng
     request.setAttribute("activePage", "poles");
 %>
@@ -483,12 +488,13 @@
             }
 
             .alert {
-                padding: 16px;
-                border-radius: 12px;
-                margin-bottom: 24px;
-                background: #fef3c7;
-                color: #92400e;
-                border: 1px solid #f59e0b;
+                padding: 16px !important;
+                border-radius: 12px !important;
+                margin-bottom: 24px !important;
+                background: #fef3c7 !important;
+                color: #92400e !important;
+                border-left: 4px solid !important;
+                border-color: #f59e0b !important;
             }
             .empty-state {
                 text-align: center;
@@ -552,6 +558,14 @@
                     </div>
 
                     <div class="page-separator"></div>
+
+                    <%-- Show warning if staff is inactive --%>
+                    <% if (isInactive) { %>
+                    <div class="alert" style="background: #fee2e2; color: #991b1b; border-color: #ef4444;">
+                        <strong>Account Inactive</strong><br>
+                        Your staff account is currently inactive. You cannot report incidents or perform management operations.
+                    </div>
+                    <% } %>
 
                     <c:if test="${not empty errorMessage}">
                         <div class="alert">${errorMessage}</div>
@@ -735,6 +749,8 @@
         </div>
 
         <script>
+            // Staff status check
+            const isStaffInactive = <%= isInactive %>;
             const polesData = {};
             <c:forEach items="${poles}" var="pole">
             polesData['${pole.poleId}'] = {
@@ -781,9 +797,8 @@
 
                             document.getElementById('totalConnectors').textContent = totalConnectors;
                             document.getElementById('availableCount').textContent = availableCount;
-                            
                             function clearFilters() {
-                                window.location.href = '${pageContext.request.contextPath}/PoleConnectorController';
+                            window.location.href = '${pageContext.request.contextPath}/PoleConnectorController';
                             }
 
                             function openConnectorModal(poleId, poleName, connectorId) {
@@ -792,7 +807,6 @@
                             const connector = pole.connectors.find(c => c.connectorId === connectorId);
                             if (!connector) return;
                             document.getElementById('modalTitle').textContent = connector.type + ' - ' + connector.position;
-                            
                             let html = '<div class="info-section">';
                             html += '<h3 style="color: #1f2937;"><i class=\'bx bxs-plug\'></i> Connector Information</h3>';
                             html += '<div class="info-grid">';
@@ -805,7 +819,6 @@
                             html += '<div class="info-item"><span class="info-label">Price</span><span class="info-value">' + connector.price.toLocaleString('vi-VN') + ' VND/kWh</span></div>';
                             html += '<div class="info-item full-width"><span class="info-label">Connector ID</span><span class="info-value" style="font-size: 10px;">' + connector.connectorId + '</span></div>';
                             html += '</div></div>';
-
                             // Display user information if available
                             if (connector.currentUser) {
                             html += '<div class="info-section">';
@@ -841,9 +854,12 @@
 
                             // Add Report Incident button
                             html += '<div class="modal-actions">';
+                            if (isStaffInactive) {
+                            html += '<button class="btn btn-danger" disabled style="opacity: 0.5; cursor: not-allowed;" onclick="alert(\'Your account is inactive. You cannot report incidents.\'); return false;"><i class=\'bxr bx-alert-triangle\'></i> Report Incident</button>';
+                            } else {
                             html += '<a href="${pageContext.request.contextPath}/evgrid-demo-staff/assets/staff-report-incidents.jsp?poleId=' + poleId + '&poleName=' + encodeURIComponent(poleName) + '&connectorId=' + connectorId + '&connectorName=' + encodeURIComponent(connector.type + ' - ' + connector.position) + '" class="btn btn-danger"><i class=\'bxr bx-alert-triangle\'></i> Report Incident</a>';
+                            }
                             html += '</div>';
-
                             document.getElementById('modalContent').innerHTML = html;
                             document.getElementById('connectorModal').classList.add('show');
                             }

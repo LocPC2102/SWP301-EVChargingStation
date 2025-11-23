@@ -88,6 +88,50 @@ public class StaffDAO {
         System.out.println("[WARN] No staff found with StaffId: " + staffId);
         return null;
     }
+    
+    /**
+     * Get staff information by UserId
+     * @param userId the user ID to search for
+     * @return StaffDTO object if found, null otherwise
+     * @throws Exception if database error occurs
+     */
+    public StaffDTO getByUserId(String userId) throws Exception {
+        String sql = "SELECT s.StaffId, s.UserId, s.StationId, s.CashHandledToday, s.Status, u.FullName, cs.StationName, s.Notes, u.Email "
+                + "FROM dbo.Staff s "
+                + "LEFT JOIN dbo.Users u ON s.UserId = u.UserId "
+                + "LEFT JOIN dbo.ChargingStations cs ON s.StationId = cs.StationId "
+                + "WHERE s.UserId = ?";
+
+        try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                StaffDTO sd = new StaffDTO();
+                sd.setStaffId(rs.getString("StaffId"));
+                sd.setUserId(rs.getString("UserId"));
+                sd.setStationId(rs.getString("StationId"));
+                sd.setStationName(rs.getNString("StationName"));
+
+                double cash = rs.getDouble("CashHandledToday");
+                if (!rs.wasNull()) {
+                    sd.setCashHandledToday(cash);
+                }
+
+                sd.setStatus(rs.getString("Status"));
+                sd.setFullName(rs.getNString("FullName"));
+                sd.setNotes(rs.getNString("Notes"));
+                sd.setEmail(rs.getString("Email"));
+                return sd;
+            }
+        } catch (Exception e) {
+            System.err.println("Error in getByUserId: " + e.getMessage());
+            e.printStackTrace();
+            throw new Exception("Error getting staff by UserId: " + e.getMessage(), e);
+        }
+
+        System.out.println("[WARN] No staff found with UserId: " + userId);
+        return null;
+    }
 
     public boolean updateStaff(String staffId, String stationId, String status, String notes) throws Exception {
         String sql = "UPDATE dbo.Staff SET StationId = ?, Status = ?, Notes = ?, UpdatedAt = GETDATE() WHERE StaffId = ?";

@@ -1,7 +1,9 @@
 package servlet;
 
+import dao.StaffDAO;
 import dao.SubscriptionDAO;
 import dao.UserDAO;
+import dto.StaffDTO;
 import dto.SubscriptionDTO;
 import dto.User;
 import jakarta.servlet.ServletException;
@@ -20,11 +22,13 @@ public class LoginServlet extends HttpServlet {
 
     private UserDAO userDAO;
     private SubscriptionDAO subscriptionDAO;
+    private StaffDAO staffDAO;
 
     @Override
     public void init() throws ServletException {
         userDAO = new UserDAO();
         subscriptionDAO = new SubscriptionDAO();
+        staffDAO = new StaffDAO();
         System.out.println("✅ [INIT] LoginServlet initialized successfully!");
     }
 
@@ -82,6 +86,29 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute("hasPassword", hasPassword);
             System.out.println("🔑 hasPassword flag: " + hasPassword);
             System.out.println("🔑 PasswordHash in user object: " + (user.getPasswordHash() != null ? "EXISTS" : "NULL"));
+            
+            // Load staff status if user is STAFF role
+            if ("STAFF".equalsIgnoreCase(user.getRole())) {
+                try {
+                    System.out.println("🔍 Loading staff info for userId: " + user.getUserId());
+                    StaffDTO staffInfo = staffDAO.getByUserId(user.getUserId().toString());
+                    
+                    if (staffInfo != null) {
+                        session.setAttribute("staffStatus", staffInfo.getStatus());
+                        session.setAttribute("staffId", staffInfo.getStaffId());
+                        session.setAttribute("stationId", staffInfo.getStationId());
+                        System.out.println("✅ [STAFF] Loaded staff status: " + staffInfo.getStatus());
+                        System.out.println("   - Staff ID: " + staffInfo.getStaffId());
+                        System.out.println("   - Station ID: " + staffInfo.getStationId());
+                    } else {
+                        System.out.println("⚠️ [STAFF] No staff record found for userId: " + user.getUserId());
+                    }
+                } catch (Exception ex) {
+                    System.err.println("❌ [STAFF ERROR] Failed to load staff info: " + ex.getMessage());
+                    ex.printStackTrace();
+                }
+            }
+            
             try {
                 System.out.println("🔍 Loading active subscription for userId: " + user.getUserId());
                 SubscriptionDTO activeSubscription = subscriptionDAO.getActiveSubscriptionByUser(user.getUserId().toString());

@@ -1216,7 +1216,7 @@
                 position: fixed;
                 top: 24px;
                 right: 24px;
-                z-index: 9999;
+                z-index: 10000;
                 display: flex;
                 flex-direction: column;
                 gap: 12px;
@@ -1466,7 +1466,7 @@
                             <div class="card-icon cost">
                                 <i class='bx bxs-wallet'></i>
                             </div>
-                            <div class="card-title">Current Session Cost</div>
+                            <div class="card-title">Estimate Session Cost</div>
                             <div class="card-value" id="currentSessionCost">
                                 <c:choose>
                                     <c:when test="${hasActiveSession}">
@@ -2116,7 +2116,7 @@
                     const vehicleList = document.querySelectorAll('input[name="selectedVehicle"]');
 
                     if (vehicleList.length === 0) {
-                        // Open add vehicle modal instead of showing toast
+                        showToast('Error', 'No vehicles found. Please add a vehicle before starting a charging session.', 'error');
                         openModal('addVehicleModal');
                         return;
                     }

@@ -1615,10 +1615,12 @@
                     <label>Connector Type</label>
                     <select id="connectorType">
                         <option value="all">All Types</option>
-                        <option value="CCS2">CCS2</option>
                         <option value="CCS1">CCS1</option>
+                        <option value="CCS2">CCS2</option>
                         <option value="CHAdeMO">CHAdeMO</option>
-                        <option value="Type2">AC Type 2</option>
+                        <option value="Type1">Type1</option>
+                        <option value="Type2">Type2</option>
+
                     </select>
                 </div>
 
@@ -1626,9 +1628,9 @@
                     <label>Availability Status</label>
                     <select id="statusFilter">
                         <option value="all">All Status</option>
-                        <option value="available">Available</option>
-                        <option value="charging">Currently Charging</option>
-                        <option value="outoforder">Out of Order</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Maintenance">Maintenance</option>
                     </select>
                 </div>
 
@@ -2114,7 +2116,7 @@
                                         '<span style="font-size:18px;">💳</span>' +
                                         '<span>Booking Fee: ' + stationBookingFee.toLocaleString('vi-VN') + ' VND</span>' +
                                         '</div>' +
-                                        '<div style="font-size:11px;color:#2e7d32;margin-top:4px;margin-left:26px;">Valid for 30 minutes • Refundable if used</div>' +
+                                        '<div style="font-size:11px;color:#2e7d32;margin-top:4px;margin-left:26px;">Valid for 30 minutes</div>' +
                                         '</div>';
                             } else {
                                 connectorsHtml = '<div style="color:#999;padding:18px;text-align:center;">No connector info</div>';
