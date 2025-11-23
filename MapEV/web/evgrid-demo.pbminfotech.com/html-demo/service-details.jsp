@@ -250,7 +250,6 @@
                                                     <li class="dropdown">
                                                         <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.jsp">Our History</a></li>
                                                             <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
                                                             <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
@@ -258,23 +257,6 @@
                                                     <li class="active">
                                                         <a href="service-details.jsp">Services</a>
                                                     </li>
-                                                    <li>
-                                                        <a href="portfolio-detail-style-02.jsp">Portfolio</a>
-                                                    </li>
-                                                    <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
-                                                        <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">World blogs</a>
-                                                                <ul>
-                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
-                                                                    <li><a href="blog-single-details.jsp">Detail</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -475,7 +457,7 @@
                 <section class="site-content service-details">
                     <div class="container">
                         <div class="row">
-                            <div class="col-md-12 col-xl-9 service-left-col">
+                            <div class="col-md-12 col-xl-12">
                                 <div class="pbmit-entry-content">
                                     <div class="pbmit-service_content">
                                         <div class="pbmit-heading animation-style2">
@@ -686,48 +668,6 @@
                                         <!-- End FAQ Section -->
                                     </div>
                                 </div>
-                            </div>
-
-                            <!-- Sidebar kept unchanged -->
-                            <div class="col-md-12 col-xl-3 service-right-col sidebar">
-                                <aside class="service-sidebar">
-                                    <aside class="widget pbmit-download-info">
-                                        <h2 class="widget-title">Company profile</h2>
-                                        <div class="textwidget">
-                                            <div class="download">
-                                                <div class="item-download">
-                                                    <a href="#" target="_blank" rel="noopener noreferrer">
-                                                        <div class="pbmit-download-content">
-                                                            <div class="pbmit-download-wrap">
-                                                                <i class="pbmit-base-icon-pdf"></i>
-                                                                <div class="pbmit-title-wrap">
-                                                                    <h3 class="pbmit-download-title">EV Charging Solutions Brochure</h3>
-                                                                    <span>PDF File</span>
-                                                                </div>
-                                                            </div>
-                                                            <span class="pbmit-download-item">
-                                                                <i class="pbminfotech-base-icons pbmit-righticon pbmit-base-icon-download"></i>
-                                                            </span>
-                                                        </div>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </aside>
-
-                                    <aside class="widget pbmit-service-ad">
-                                        <div class="textwidget">
-                                            <div class="pbmit-service-ads">
-                                                <h3 class="pbmit-ads-title">Need a Charging Station Solution?</h3>
-                                                <div class="pbmit-ads-desc">
-                                                    <a href="tel:+(123)-1234-567-8901">
-                                                        <i class="pbmit-base-icon-telephone-call"></i> +(123) 1234-567-8901
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </aside>
-                                </aside>
                             </div>
                         </div>
                     </div>

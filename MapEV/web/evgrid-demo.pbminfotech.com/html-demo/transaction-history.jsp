@@ -371,10 +371,10 @@
                 background: linear-gradient(135deg, #FFDAD6, #FFB7B2);
                 color: #B23A2E;
             }
-/*            .payment-badge.booking-refund {
-                background: linear-gradient(135deg, #343a40, #1f2937);  Nền màu đen 
-                color: white;  Chữ màu trắng 
-            }*/
+            /*            .payment-badge.booking-refund {
+                            background: linear-gradient(135deg, #343a40, #1f2937);  Nền màu đen 
+                            color: white;  Chữ màu trắng 
+                        }*/
 
             .payment-badge.booking-refund {
                 background: linear-gradient(135deg, #E8EBFA, #C7CEEA);
@@ -598,7 +598,7 @@
                 padding-left: 24px; /* Padding lại cho item bên trái */
                 padding-right: 24px; /* Padding lại cho item bên phải */
             }
-            
+
             /* 1. Đẩy CẢ KHỐI (label + value) của cột bên phải sang sát lề phải */
             .info-grid .info-item:nth-child(even) {
                 align-items: flex-end;
@@ -1224,8 +1224,20 @@
                                             <c:forEach var="t" items="${requestScope.transactions}">
                                                 <tr class="transaction-row" data-status="${fn:toLowerCase(t.status)}">
                                                     <td><fmt:formatDate value="${t.createdAt}" pattern="dd/MM/yyyy - HH:mm" /></td>
-                                                    <td><fmt:formatNumber value="${t.amount}" pattern="#,### VND"/></td>
                                                     <td>
+                                                        <%-- Thêm dấu + hoặc - dựa vào loại giao dịch --%>
+                                                        <c:choose>
+                                                            <c:when test="${t.transactionType == 'Wallet Topup' || t.transactionType == 'WALLET_TOPUP' || 
+                                                                            t.transactionType == 'Cash Topup' || t.transactionType == 'CASH_TOPUP' || 
+                                                                            t.transactionType == 'Booking Refund' || t.transactionType == 'BOOKING_REFUND'}">
+                                                                    <span style="color: #10b981; font-weight: 700;">+</span>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <span style="color: #ef4444; font-weight: 700;">-</span>
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                        <fmt:formatNumber value="${t.amount}" pattern="#,### VND"/>
+                                                    </td>                                                    <td>
                                                         <c:choose>
                                                             <c:when test="${not empty t.walletBalanceAfter}">
                                                                 <fmt:formatNumber value="${t.walletBalanceAfter}" pattern="#,### VND"/>
@@ -1348,23 +1360,34 @@
                                                           <c:if test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>wallet-topup</c:if>
                                                           <c:if test='${t.transactionType == "Booking"}'>booking</c:if>
                                                           <c:if test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>cash-topup</c:if>>
-                                                        <c:if test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>booking-refund</c:if>">
+                                                          <c:if test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>booking-refund</c:if>">
 
-                                                        <c:choose>
-                                                            <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge</c:when>
-                                                            <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Sub</c:when>
-                                                            <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet</c:when>
-                                                            <c:when test='${t.transactionType == "Booking"}'>Book</c:when>
-                                                            <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash</c:when>
-                                                            <c:when test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>Refund</c:when>
+                                                          <c:choose>
+                                                              <c:when test='${t.transactionType == "CHARGE_PAYMENT" || t.transactionType == "Charge Payment"}'>Charge</c:when>
+                                                              <c:when test='${t.transactionType == "SUBSCRIPTION_PAYMENT" || t.transactionType == "Subscription Payment"}'>Sub</c:when>
+                                                              <c:when test='${t.transactionType == "WALLET_TOPUP" || t.transactionType == "Wallet Topup"}'>Wallet</c:when>
+                                                              <c:when test='${t.transactionType == "Booking"}'>Book</c:when>
+                                                              <c:when test='${t.transactionType == "CASH_TOPUP" || t.transactionType == "Cash Topup"}'>Cash</c:when>
+                                                              <c:when test='${t.transactionType == "BOOKING_REFUND" || t.transactionType == "Booking Refund"}'>Refund</c:when>
 
-                                                        </c:choose>
+                                                          </c:choose>
                                                     </span>
                                                 </div>
 
                                                 <div class="card-row">
                                                     <span class="card-label">Amount:</span>
                                                     <span class="card-amount">
+                                                        <%-- Thêm dấu + hoặc - dựa vào loại giao dịch --%>
+                                                        <c:choose>
+                                                            <c:when test="${t.transactionType == 'Wallet Topup' || t.transactionType == 'WALLET_TOPUP' || 
+                                                                            t.transactionType == 'Cash Topup' || t.transactionType == 'CASH_TOPUP' || 
+                                                                            t.transactionType == 'Booking Refund' || t.transactionType == 'BOOKING_REFUND'}">
+                                                                    <span style="color: #10b981;">+</span>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <span style="color: #ef4444;">-</span>
+                                                            </c:otherwise>
+                                                        </c:choose>
                                                         <fmt:formatNumber value="${t.amount}" pattern="#,### VND"/>
                                                     </span>
                                                 </div>
@@ -1547,7 +1570,7 @@
                                 <span class="info-label">Total Amount</span>
                                 <span class="info-value amount-highlight" id="modalAmount">-</span>
                             </div>
-                            
+
                             <div class="info-item" id="modalInvoiceP">
                                 <span class="info-label">Invoice Number</span>
                                 <span class="info-value transaction-id" id="modalInvoiceNumber">-</span>
@@ -1650,39 +1673,97 @@
                 // Database có thể lưu nhiều format khác nhau, cần map chính xác
                 const typeMapping = {
                     'all': 'all',
-                    'Charge Payment': 'Charge Payment',  // Có thể là 'Charge Payment' hoặc 'CHARGE_PAYMENT'
+                    'Charge Payment': 'Charge Payment', // Có thể là 'Charge Payment' hoặc 'CHARGE_PAYMENT'
                     'Subscription Payment': 'Subscription Payment',
-                    'Wallet Topup': 'WALLET_TOPUP',  // Database lưu là WALLET_TOPUP (viết hoa, có underscore)
-                    'Cash Topup': 'Cash Topup',  // Database lưu là 'Cash Topup' (có khoảng trắng)
+                    'Wallet Topup': 'WALLET_TOPUP', // Database lưu là WALLET_TOPUP (viết hoa, có underscore)
+                    'Cash Topup': 'Cash Topup', // Database lưu là 'Cash Topup' (có khoảng trắng)
                     'Booking': 'Booking',
                     'Booking Refund': 'Booking Refund'
                 };
-                
+
                 const dbType = typeMapping[type] || type;
-                
+
                 // Gọi server-side filter
                 const urlParams = new URLSearchParams(window.location.search);
-                
+
                 // Build URL with transaction type filter
                 let url = 'TransactionController?action=filterByType&transactionType=' + encodeURIComponent(dbType);
-                
+
                 // Preserve date filter if exists
                 const fromDate = urlParams.get('fromDate');
                 const toDate = urlParams.get('toDate');
                 if (fromDate && toDate) {
                     url += '&fromDate=' + encodeURIComponent(fromDate) + '&toDate=' + encodeURIComponent(toDate);
                 }
-                
+
                 window.location.href = url;
             }
 
+//            function openModal(button) {
+//                document.getElementById("transactionModal").style.display = "block";
+//                switchToDetail();
+//
+//                setInnerText("modalTransactionId", button.dataset.id.substring(0, 8));
+//                setInnerText("modalCreatedAt", button.dataset.createdat);
+//                setInnerText("modalAmount", button.dataset.amount);
+//                setInnerText("modalTransactionType", button.dataset.transactiontype);
+//                setInnerText("modalStatus", button.dataset.status);
+//
+//                toggleField("modalInvoiceP", "modalInvoiceNumber", button.dataset.invoicenumber);
+//                toggleField("modalUserP", "modalUserFullName", button.dataset.userfullname);
+//                toggleField("modalWalletBeforeP", "modalWalletBefore", button.dataset.walletbalancebefore);
+//                toggleField("modalWalletAfterP", "modalWalletAfter", button.dataset.walletbalanceafter);
+//                toggleField("modalStationP", "modalStationName", button.dataset.stationname);
+//                toggleField("modalStationAddressP", "modalStationAddress", button.dataset.stationaddress);
+//                toggleField("modalPoleP", "modalPoleChargingType", button.dataset.polechargingtype);
+//                toggleField("modalLicenseP", "modalLicensePlate", button.dataset.licenseplate);
+//                toggleField("modalVehicleP", "modalVehicleInfo", button.dataset.vehicleinfo);
+//                toggleField("modalKwhP", "modalEnergyDeliveredKWH", button.dataset.energydeliveredkwh);
+//
+//                const freeKWhUsed = button.dataset.freekwhused;
+//                const subscriptionName = button.dataset.subscriptionname;
+//                if (freeKWhUsed && freeKWhUsed.trim() !== '' && parseFloat(freeKWhUsed) > 0) {
+//                    const displayText = freeKWhUsed + ' kWh' + (subscriptionName ? ' (' + subscriptionName + ')' : '');
+//                    document.getElementById("modalFreeKWhUsed").innerText = displayText;
+//                    document.getElementById("modalFreeKWhUsedP").style.display = "flex";
+//                } else {
+//                    document.getElementById("modalFreeKWhUsedP").style.display = "none";
+//                }
+//
+//                setInnerText("billTransactionId", button.dataset.id.substring(0, 8));
+//                setInnerText("billInvoiceNumber", button.dataset.invoicenumber);
+//                setInnerText("billCreatedAt", button.dataset.createdat);
+//                setInnerText("billAmount", button.dataset.amount);
+//                setInnerText("billStatus", button.dataset.status);
+//                setInnerText("billTransactionType", button.dataset.transactiontype);
+//
+//                const transactionType = button.dataset.transactiontype.toUpperCase().trim();
+//                const billInvoiceRow = document.getElementById("billInvoiceNumber").closest(".bill-row");
+//                billInvoiceRow.style.display = (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP" || transactionType === "BOOKING REFUND" || transactionType === "BOOKING") ? "none" : "flex";
+//            }
             function openModal(button) {
                 document.getElementById("transactionModal").style.display = "block";
                 switchToDetail();
 
                 setInnerText("modalTransactionId", button.dataset.id.substring(0, 8));
                 setInnerText("modalCreatedAt", button.dataset.createdat);
-                setInnerText("modalAmount", button.dataset.amount);
+
+                // ✅ THÊM DẤU +/- CHO MODAL AMOUNT
+                const transactionType = button.dataset.transactiontype.toUpperCase().trim();
+                const amount = button.dataset.amount;
+
+                // Kiểm tra xem có phải loại giao dịch NHẬN TIỀN không
+                const isIncome = transactionType.includes('WALLET TOPUP') ||
+                        transactionType.includes('CASH TOPUP') ||
+                        transactionType.includes('BOOKING REFUND');
+
+                const sign = isIncome ? '+' : '-';
+                const signColor = isIncome ? '#10b981' : '#ef4444';
+
+                // Set HTML với dấu +/- có màu
+                document.getElementById("modalAmount").innerHTML =
+                        '<span style="color: ' + signColor + '; font-weight: 700;">' + sign + '</span> ' + amount;
+
                 setInnerText("modalTransactionType", button.dataset.transactiontype);
                 setInnerText("modalStatus", button.dataset.status);
 
@@ -1710,15 +1791,17 @@
                 setInnerText("billTransactionId", button.dataset.id.substring(0, 8));
                 setInnerText("billInvoiceNumber", button.dataset.invoicenumber);
                 setInnerText("billCreatedAt", button.dataset.createdat);
-                setInnerText("billAmount", button.dataset.amount);
+
+                // ✅ THÊM DẤU +/- CHO BILL AMOUNT
+                document.getElementById("billAmount").innerHTML =
+                        '<span style="color: ' + signColor + '; font-weight: 700;">' + sign + '</span> ' + amount;
                 setInnerText("billStatus", button.dataset.status);
                 setInnerText("billTransactionType", button.dataset.transactiontype);
 
-                const transactionType = button.dataset.transactiontype.toUpperCase().trim();
                 const billInvoiceRow = document.getElementById("billInvoiceNumber").closest(".bill-row");
                 billInvoiceRow.style.display = (transactionType === "WALLET TOPUP" || transactionType === "CASH TOPUP" || transactionType === "BOOKING REFUND" || transactionType === "BOOKING") ? "none" : "flex";
             }
-
+            
             function toggleField(parentId, valueId, data) {
                 const parent = document.getElementById(parentId);
                 const valueElement = document.getElementById(valueId);

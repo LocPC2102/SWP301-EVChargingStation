@@ -245,7 +245,6 @@
                                                     <li class="dropdown">
                                                         <a href="about-us.jsp">About us</a>
                                                         <ul>
-                                                            <li><a href="our-history.jsp">Our History</a></li>
                                                             <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our Plans</a></li>
                                                             <li><a href="faq.jsp">Faq</a></li>
                                                         </ul>
@@ -253,23 +252,6 @@
                                                     <li>
                                                         <a href="service-details.jsp">Services</a>
                                                     </li>
-                                                    <li>
-                                                        <a href="portfolio-detail-style-02.jsp">Portfolio</a>
-                                                    </li>
-                                                    <li class="dropdown">
-                                                        <a href="blog-sortable-grid-view.jsp">Blogs</a>
-                                                        <ul>
-                                                            <li class="dropdown">
-                                                                <a href="#">World blogs</a>
-                                                                <ul>
-                                                                    <li><a href="blog-classic.jsp">Overview</a></li>
-                                                                    <li><a href="blog-single-details.jsp">Detail</a>
-                                                                    </li>
-                                                                </ul>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                    <li><a href="contact-us.jsp">Contact Us</a></li>
                                                 </ul>
                                             </div>
                                         </div>

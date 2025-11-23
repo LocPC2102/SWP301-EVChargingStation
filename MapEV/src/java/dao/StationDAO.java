@@ -182,12 +182,13 @@ public class StationDAO {
         stats.put("inactiveStations", 0); // Includes Inactive and Maintenance
 
         // SQL to calculate counts
+        // SQL to calculate counts - EXCLUDE DELETED STATIONS
         String sql = "SELECT "
                 + "    COUNT(*) AS TotalCount, "
                 + "    SUM(CASE WHEN Status = 'Active' THEN 1 ELSE 0 END) AS ActiveCount, "
-                + "    SUM(CASE WHEN Status NOT IN ('Active', 'Deleted') THEN 1 ELSE 0 END) AS InactiveCount "
-                + "FROM ChargingStations";
-
+                + "    SUM(CASE WHEN Status IN ('Inactive', 'Maintenance') THEN 1 ELSE 0 END) AS InactiveCount "
+                + "FROM ChargingStations "
+                + "WHERE Status != 'Deleted'";
         try ( Connection conn = DBUtils.getConnection();  PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ResultSet rs = ps.executeQuery();
@@ -282,11 +283,11 @@ public class StationDAO {
                 + "FROM ChargingSessions cs "
                 + "INNER JOIN Connectors c ON cs.ConnectorId = c.ConnectorId "
                 + "INNER JOIN ChargingPoles p ON c.PoleId = p.PoleId ";
-        
+
         // Add station filter if needed
         if (!includeDeleted) {
             sql += "INNER JOIN ChargingStations s ON p.StationId = s.StationId "
-                + "WHERE cs.Status = 'Completed' AND s.Status != 'Deleted' ";
+                    + "WHERE cs.Status = 'Completed' AND s.Status != 'Deleted' ";
         } else {
             sql += "WHERE cs.Status = 'Completed' ";
         }
