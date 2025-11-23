@@ -132,7 +132,6 @@
                                 <option value="Active" ${currentStatusFilter == 'Active' ? 'selected' : ''}>Active</option>
                                 <option value="Rejected" ${currentStatusFilter == 'Rejected' ? 'selected' : ''}>Rejected</option>
                                 <option value="Inactive" ${currentStatusFilter == 'Inactive' ? 'selected' : ''}>Inactive</option>
-                                <option value="Banned" ${currentStatusFilter == 'Banned' ? 'selected' : ''}>Banned</option>
                             </select>
 
             <%-- B2. Nút Filter (giống hình) --%>
@@ -201,7 +200,7 @@
                             <i class="fas fa-eye toggle-balance-visibility" style="cursor: pointer; float:right;" title="${toggleTitle}"></i>
                         </td>
                         <td>
-                            <span class="status-badge ${u.status == 'Active' ? 'status-active' : u.status == 'Pending' ? 'status-pending' : u.status == 'Rejected' ? 'status-rejected' : u.status == 'Banned' ? 'status-banned' : 'status-inactive'}">
+                            <span class="status-badge ${u.status == 'Active' ? 'status-active' : u.status == 'Pending' ? 'status-pending' : u.status == 'Rejected' ? 'status-rejected' : 'status-inactive'}">
                                 ${u.status}
                             </span>
                         </td>

@@ -41,11 +41,19 @@ public class UserAdminController extends HttpServlet {
         String searchName = request.getParameter("searchName");
         String searchEmail = request.getParameter("searchEmail");
         String searchPhone = request.getParameter("searchPhone");
-        if (statusFilter == null) statusFilter = "";
-        if (searchName == null) searchName = "";
-        if (searchEmail == null) searchEmail = "";
-        if (searchPhone == null) searchPhone = "";
-        
+        if (statusFilter == null) {
+            statusFilter = "";
+        }
+        if (searchName == null) {
+            searchName = "";
+        }
+        if (searchEmail == null) {
+            searchEmail = "";
+        }
+        if (searchPhone == null) {
+            searchPhone = "";
+        }
+
         // --- ĐỌC THAM SỐ TRANG ---
         String pageParam = request.getParameter("page");
         int currentPage = 1; // Mặc định là trang 1
@@ -58,23 +66,27 @@ public class UserAdminController extends HttpServlet {
         }
 
         try {
-            
+
             // --- LOGIC PHÂN TRANG MỚI ---
             // 3. Lấy tổng số user (đã lọc)
             int totalFilteredDrivers = adminDAO.getTotalDriverCount(statusFilter, searchName, searchEmail, searchPhone);
 
             // 4. Tính toán số trang
             int totalPages = (int) Math.ceil((double) totalFilteredDrivers / ITEMS_PER_PAGE);
-            if (currentPage > totalPages && totalPages > 0) currentPage = totalPages;
-            if (currentPage < 1) currentPage = 1;
-            
+            if (currentPage > totalPages && totalPages > 0) {
+                currentPage = totalPages;
+            }
+            if (currentPage < 1) {
+                currentPage = 1;
+            }
+
             // 5. Tính offset
             int offset = (currentPage - 1) * ITEMS_PER_PAGE;
 
             // 6. Lấy danh sách user (đã lọc VÀ phân trang)
             List<User> filteredUsers = adminDAO.getFilteredUsers(statusFilter, searchName, searchEmail, searchPhone, ITEMS_PER_PAGE, offset);
             request.setAttribute("users", filteredUsers);
-            
+
             // 7. Gửi thông tin phân trang về JSP
             request.setAttribute("currentPage", currentPage);
             request.setAttribute("totalPages", totalPages);
@@ -145,14 +157,22 @@ public class UserAdminController extends HttpServlet {
         String searchName = request.getParameter("searchName");
         String searchEmail = request.getParameter("searchEmail");
         String searchPhone = request.getParameter("searchPhone");
-        if (statusFilter == null) statusFilter = "";
-        if (searchName == null) searchName = "";
-        if (searchEmail == null) searchEmail = "";
-        if (searchPhone == null) searchPhone = "";
-        
+        if (statusFilter == null) {
+            statusFilter = "";
+        }
+        if (searchName == null) {
+            searchName = "";
+        }
+        if (searchEmail == null) {
+            searchEmail = "";
+        }
+        if (searchPhone == null) {
+            searchPhone = "";
+        }
+
         // --- XỬ LÝ TRANG HIỆN TẠI KHI POST ---
         // Sau khi update, ta sẽ tải lại trang 1
-        int currentPage = 1; 
+        int currentPage = 1;
 
         try {
             boolean success = false;
@@ -174,16 +194,16 @@ public class UserAdminController extends HttpServlet {
                 if (success) {
                     successMessage = "User updated successfully!";
                     // (Giữ nguyên logic gửi mail Active/Rejected/Banned...)
-                    if (("Pending".equalsIgnoreCase(oldStatus)||"Rejected".equalsIgnoreCase(oldStatus)) && "Active".equalsIgnoreCase(newStatus)) {
+                    if (("Pending".equalsIgnoreCase(oldStatus) || "Rejected".equalsIgnoreCase(oldStatus)) && "Active".equalsIgnoreCase(newStatus)) {
                         sendVerificationEmail(email, fullName);
                         subscriptionDAO.assignFreePlanToUser(userId);
                         successMessage += " Free Plan has been assigned.";
                     } else if ("Rejected".equalsIgnoreCase(newStatus)) {
                         sendRejectionEmail(email, fullName, reason);
                         successMessage += " Rejection notification sent.";
-                    } else if ("Banned".equalsIgnoreCase(newStatus)) {
-                        sendBannedEmail(email, fullName, reason);
-                        successMessage += " Ban notification sent.";
+                    } else if ("Inactive".equalsIgnoreCase(newStatus)) {
+                        sendInactiveEmail(email, fullName, reason);
+                        successMessage += " Inactive notification sent.";
                     }
                 } else {
                     errorMessage = "Failed to update user status.";
@@ -202,10 +222,14 @@ public class UserAdminController extends HttpServlet {
             int totalFilteredDrivers = adminDAO.getTotalDriverCount(statusFilter, searchName, searchEmail, searchPhone);
             // 4. Tính toán số trang
             int totalPages = (int) Math.ceil((double) totalFilteredDrivers / ITEMS_PER_PAGE);
-            if (currentPage > totalPages && totalPages > 0) currentPage = totalPages;
-            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages && totalPages > 0) {
+                currentPage = totalPages;
+            }
+            if (currentPage < 1) {
+                currentPage = 1;
+            }
             // 5. Tính offset (luôn là 0 vì về trang 1)
-            int offset = (currentPage - 1) * ITEMS_PER_PAGE; 
+            int offset = (currentPage - 1) * ITEMS_PER_PAGE;
             // 6. Lấy danh sách user
             List<User> users = adminDAO.getFilteredUsers(statusFilter, searchName, searchEmail, searchPhone, ITEMS_PER_PAGE, offset);
             request.setAttribute("users", users);
@@ -213,13 +237,13 @@ public class UserAdminController extends HttpServlet {
             request.setAttribute("currentPage", currentPage);
             request.setAttribute("totalPages", totalPages);
             request.setAttribute("totalFilteredDrivers", totalFilteredDrivers);
-            
+
             // Gửi lại filter
             request.setAttribute("currentStatusFilter", statusFilter);
             request.setAttribute("currentSearchName", searchName);
             request.setAttribute("currentSearchEmail", searchEmail);
             request.setAttribute("currentSearchPhone", searchPhone);
-            
+
             // Tải lại Stats
             try {
                 Map<String, Integer> stats = userDAO.getUserStatistics();
@@ -256,7 +280,7 @@ public class UserAdminController extends HttpServlet {
                     .forward(request, response);
         }
     }
-    
+
     private void sendVerificationEmail(String email, String fullName) {
         try {
             String subject = "Welcome to EV Power - Account Verified!";
@@ -268,7 +292,7 @@ public class UserAdminController extends HttpServlet {
             e.printStackTrace();
         }
     }
-    
+
     private void sendRejectionEmail(String email, String fullName, String reason) {
         try {
             String subject = "EV Power - Account Registration Rejected";
@@ -281,135 +305,138 @@ public class UserAdminController extends HttpServlet {
         }
     }
 
-    private void sendBannedEmail(String email, String fullName, String reason) {
+    private void sendInactiveEmail(String email, String fullName, String reason) {
         try {
-            String subject = "EV Power - Account Suspended";
-            String body = buildBannedEmailBody(fullName, reason);
+            String subject = "EV Power - Account Deactivated";
+            String body = buildInactiveEmailBody(fullName, reason);
             EmailUtil.sendEmail(email, subject, body);
-            System.out.println(" Ban email sent to: " + email);
+            System.out.println(" Inactive email sent to: " + email);
         } catch (Exception e) {
-            System.err.println(" Failed to send ban email: " + e.getMessage());
+            System.err.println(" Failed to send inactive email: " + e.getMessage());
             throw e;
         }
     }
 
     private String buildVerificationEmailBody(String fullName) {
-        return "<!DOCTYPE html>" +
-               "<html>" +
-               "<head><meta charset='UTF-8'></head>" +
-               "<body style='font-family: Arial, sans-serif; line-height: 1.6; color: #333;'>" +
-               "  <div style='max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;'>" +
-               "    <div style='background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 30px 20px; border-radius: 8px 8px 0 0; text-align: center;'>" +
-               "      <h1 style='margin: 0; font-size: 28px;'>🎉 Welcome to EV Power!</h1>" +
-               "    </div>" +
-               "    <div style='padding: 30px 20px;'>" +
-               "      <p style='font-size: 16px;'>Dear <strong>" + fullName + "</strong>,</p>" +
-               "      <p>Great news! Your account has been <strong style='color: #10b981;'>VERIFIED</strong> and is now active.</p>" +
-               "      <p><strong>What's next?</strong></p>" +
-               "      <ol>" +
-               "        <li>Log in to your account</li>" +
-               "        <li>Add your vehicle information</li>" +
-               "        <li>Top up your wallet</li>" +
-               "        <li>Find nearby charging stations</li>" +
-               "        <li>Start charging!</li>" +
-               "      </ol>" +
-               "      <div style='text-align: center; margin: 30px 0;'>" +
-               "        <a href='http://localhost:8084/MapEV/index.html' style='display: inline-block; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 600;'>Login Now</a>" +
-               "      </div>" +
-               "      <p>If you have any questions, feel free to contact us at <a href='mailto:support@evpower.com' style='color: #10b981;'>support@evpower.com</a></p>" +
-               "    </div>" +
-               "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>" +
-               "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>" +
-               "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>" +
-               "    </div>" +
-               "  </div>" +
-               "</body>" +
-               "</html>";
+        return "<!DOCTYPE html>"
+                + "<html>"
+                + "<head><meta charset='UTF-8'></head>"
+                + "<body style='font-family: Arial, sans-serif; line-height: 1.6; color: #333;'>"
+                + "  <div style='max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;'>"
+                + "    <div style='background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 30px 20px; border-radius: 8px 8px 0 0; text-align: center;'>"
+                + "      <h1 style='margin: 0; font-size: 28px;'>🎉 Welcome to EV Power!</h1>"
+                + "    </div>"
+                + "    <div style='padding: 30px 20px;'>"
+                + "      <p style='font-size: 16px;'>Dear <strong>" + fullName + "</strong>,</p>"
+                + "      <p>Great news! Your account has been <strong style='color: #10b981;'>VERIFIED</strong> and is now active.</p>"
+                + "      <p><strong>What's next?</strong></p>"
+                + "      <ol>"
+                + "        <li>Log in to your account</li>"
+                + "        <li>Add your vehicle information</li>"
+                + "        <li>Top up your wallet</li>"
+                + "        <li>Find nearby charging stations</li>"
+                + "        <li>Start charging!</li>"
+                + "      </ol>"
+                + "      <div style='text-align: center; margin: 30px 0;'>"
+                + "        <a href='http://localhost:8084/MapEV/index.html' style='display: inline-block; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 600;'>Login Now</a>"
+                + "      </div>"
+                + "      <p>If you have any questions, feel free to contact us at <a href='mailto:support@evpower.com' style='color: #10b981;'>support@evpower.com</a></p>"
+                + "    </div>"
+                + "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>"
+                + "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>"
+                + "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>"
+                + "    </div>"
+                + "  </div>"
+                + "</body>"
+                + "</html>";
     }
 
     /**
      * Build email body for rejection
      */
     private String buildRejectionEmailBody(String fullName, String reason) {
-        return "<!DOCTYPE html>" +
-               "<html>" +
-               "<head><meta charset='UTF-8'></head>" +
-               "<body style='font-family: Arial, sans-serif; line-height: 1.6; color: #333;'>" +
-               "  <div style='max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;'>" +
-               "    <div style='background: linear-gradient(135deg, #ef4444, #dc2626); color: white; padding: 30px 20px; border-radius: 8px 8px 0 0; text-align: center;'>" +
-               "      <h2 style='margin: 0; font-size: 24px;'> Account Registration Rejected</h2>" +
-               "    </div>" +
-               "    <div style='padding: 30px 20px;'>" +
-               "      <p style='font-size: 16px;'>Dear <strong>" + fullName + "</strong>,</p>" +
-               "      <p>We regret to inform you that your account registration has been <strong style='color: #ef4444;'>REJECTED</strong>.</p>" +
-               "      <div style='background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; margin: 25px 0; border-radius: 4px;'>" +
-               "        <h3 style='margin-top: 0; color: #92400e;'>📋 Reason for Rejection:</h3>" +
-               "        <p style='margin-bottom: 0; color: #92400e; white-space: pre-line;'>" + reason + "</p>" +
-               "      </div>" +
-               "      <p><strong>What you can do:</strong></p>" +
-               "      <ul>" +
-               "        <li>Review the reason above carefully</li>" +
-               "        <li>Correct any issues with your documents or information</li>" +
-               "        <li>Ensure all uploaded documents are clear and valid</li>" +
-               "        <li>Upload CCCD again with accurate information</li>" +
-               "      </ul>" +
-               "      <div style='text-align: center; margin: 30px 0;'>" +
-               "        <a href='http://localhost:8084/MapEV/index.html' style='display: inline-block; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 600;'>Upload CCCD</a>" +
-               "      </div>" +
-               "      <p>If you believe this was a mistake or need assistance, please contact us at <a href='mailto:support@evpower.com' style='color: #10b981;'>support@evpower.com</a></p>" +
-               "    </div>" +
-               "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>" +
-               "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>" +
-               "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>" +
-               "    </div>" +
-               "  </div>" +
-               "</body>" +
-               "</html>";
+        return "<!DOCTYPE html>"
+                + "<html>"
+                + "<head><meta charset='UTF-8'></head>"
+                + "<body style='font-family: Arial, sans-serif; line-height: 1.6; color: #333;'>"
+                + "  <div style='max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;'>"
+                + "    <div style='background: linear-gradient(135deg, #ef4444, #dc2626); color: white; padding: 30px 20px; border-radius: 8px 8px 0 0; text-align: center;'>"
+                + "      <h2 style='margin: 0; font-size: 24px;'> Account Registration Rejected</h2>"
+                + "    </div>"
+                + "    <div style='padding: 30px 20px;'>"
+                + "      <p style='font-size: 16px;'>Dear <strong>" + fullName + "</strong>,</p>"
+                + "      <p>We regret to inform you that your account registration has been <strong style='color: #ef4444;'>REJECTED</strong>.</p>"
+                + "      <div style='background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; margin: 25px 0; border-radius: 4px;'>"
+                + "        <h3 style='margin-top: 0; color: #92400e;'>📋 Reason for Rejection:</h3>"
+                + "        <p style='margin-bottom: 0; color: #92400e; white-space: pre-line;'>" + reason + "</p>"
+                + "      </div>"
+                + "      <p><strong>What you can do:</strong></p>"
+                + "      <ul>"
+                + "        <li>Review the reason above carefully</li>"
+                + "        <li>Correct any issues with your documents or information</li>"
+                + "        <li>Ensure all uploaded documents are clear and valid</li>"
+                + "        <li>Upload CCCD again with accurate information</li>"
+                + "      </ul>"
+                + "      <div style='text-align: center; margin: 30px 0;'>"
+                + "        <a href='http://localhost:8084/MapEV/index.html' style='display: inline-block; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 600;'>Upload CCCD</a>"
+                + "      </div>"
+                + "      <p>If you believe this was a mistake or need assistance, please contact us at <a href='mailto:support@evpower.com' style='color: #10b981;'>support@evpower.com</a></p>"
+                + "    </div>"
+                + "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>"
+                + "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>"
+                + "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>"
+                + "    </div>"
+                + "  </div>"
+                + "</body>"
+                + "</html>";
     }
 
     /**
-     * Build email body for ban
+     * Build email body for inactive
      */
-    private String buildBannedEmailBody(String fullName, String reason) {
-        return "<!DOCTYPE html>" +
-               "<html>" +
-               "<head><meta charset='UTF-8'></head>" +
-               "<body style='font-family: Arial, sans-serif; line-height: 1.6; color: #333;'>" +
-               "  <div style='max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;'>" +
-               "    <div style='background: linear-gradient(135deg, #dc2626, #991b1b); color: white; padding: 30px 20px; border-radius: 8px 8px 0 0; text-align: center;'>" +
-               "      <h2 style='margin: 0; font-size: 24px;'>🚫 Account Suspended</h2>" +
-               "    </div>" +
-               "    <div style='padding: 30px 20px;'>" +
-               "      <p style='font-size: 16px;'>Dear <strong>" + fullName + "</strong>,</p>" +
-               "      <p>Your account has been <strong style='color: #dc2626;'>SUSPENDED</strong> due to a violation of our terms of service.</p>" +
-               "      <div style='background: #fee2e2; border-left: 4px solid #ef4444; padding: 20px; margin: 25px 0; border-radius: 4px;'>" +
-               "        <h3 style='margin-top: 0; color: #991b1b;'>⚠️ Reason for Suspension:</h3>" +
-               "        <p style='margin-bottom: 0; color: #991b1b; white-space: pre-line;'>" + reason + "</p>" +
-               "      </div>" +
-               "      <p><strong>Important Information:</strong></p>" +
-               "      <ul>" +
-               "        <li>Your account access has been <strong>revoked</strong></li>" +
-               "        <li>Any active charging sessions have been <strong>stopped</strong></li>" +
-               "        <li>You will <strong>not be able to log in</strong> or use our services</li>" +
-               "        <li>Your wallet balance is frozen until further notice</li>" +
-               "      </ul>" +
-               "      <div style='background: #fef3c7; padding: 15px; border-radius: 4px; margin: 20px 0;'>" +
-               "        <p style='margin: 0; color: #92400e; font-size: 14px;'>" +
-               "          <strong>⚠️ Note:</strong> Repeated violations may result in <strong>permanent account termination</strong> and legal action.</p>" +
-               "      </div>" +
-               "      <p>If you wish to appeal this decision, please contact our support team at <a href='mailto:support@evpower.com' style='color: #10b981;'>support@evpower.com</a> with:</p>" +
-               "      <ul>" +
-               "        <li>Your account email</li>" +
-               "        <li>Detailed explanation of the situation</li>" +
-               "        <li>Any supporting evidence</li>" +
-               "      </ul>" +
-               "    </div>" +
-               "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>" +
-               "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>" +
-               "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>" +
-               "    </div>" +
-               "  </div>" +
-               "</body>" +
-               "</html>";
+    private String buildInactiveEmailBody(String fullName, String reason) {
+        return "<!DOCTYPE html>"
+                + "<html>"
+                + "<head><meta charset='UTF-8'></head>"
+                + "<body style='font-family: Arial, sans-serif; line-height: 1.6; color: #333;'>"
+                + "  <div style='max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;'>"
+                + "    <div style='background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 30px 20px; border-radius: 8px 8px 0 0; text-align: center;'>"
+                + "      <h2 style='margin: 0; font-size: 24px;'>⚠️ Account Deactivated</h2>"
+                + "    </div>"
+                + "    <div style='padding: 30px 20px;'>"
+                + "      <p style='font-size: 16px;'>Dear <strong>" + fullName + "</strong>,</p>"
+                + "      <p>Your account has been <strong style='color: #f59e0b;'>DEACTIVATED</strong> temporarily.</p>"
+                + "      <div style='background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; margin: 25px 0; border-radius: 4px;'>"
+                + "        <h3 style='margin-top: 0; color: #92400e;'>📋 Reason for Deactivation:</h3>"
+                + "        <p style='margin-bottom: 0; color: #92400e; white-space: pre-line;'>" + reason + "</p>"
+                + "      </div>"
+                + "      <p><strong>What this means:</strong></p>"
+                + "      <ul>"
+                + "        <li>Your account access has been <strong>temporarily suspended</strong></li>"
+                + "        <li>You will <strong>not be able to log in</strong> or use our services</li>"
+                + "        <li>Any active charging sessions have been <strong>paused</strong></li>"
+                + "        <li>Your wallet balance is temporarily frozen</li>"
+                + "      </ul>"
+                + "      <div style='background: #dbeafe; padding: 15px; border-radius: 4px; margin: 20px 0;'>"
+                + "        <p style='margin: 0; color: #1e40af; font-size: 14px;'>"
+                + "          <strong>ℹ️ Note:</strong> This is a <strong>temporary</strong> deactivation. You can reactivate your account by contacting support.</p>"
+                + "      </div>"
+                + "      <p>To reactivate your account, please contact our support team at <a href='mailto:support@evpower.com' style='color: #10b981;'>support@evpower.com</a> with:</p>"
+                + "      <ul>"
+                + "        <li>Your account email</li>"
+                + "        <li>Reason for reactivation request</li>"
+                + "        <li>Any additional information requested</li>"
+                + "      </ul>"
+                + "      <div style='text-align: center; margin: 30px 0;'>"
+                + "        <a href='mailto:support@evpower.com' style='display: inline-block; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 600;'>Contact Support</a>"
+                + "      </div>"
+                + "    </div>"
+                + "    <div style='background: #f9fafb; padding: 20px; border-radius: 0 0 8px 8px; text-align: center; font-size: 12px; color: #6b7280;'>"
+                + "      <p style='margin: 0;'>EV Power - Electric Vehicle Charging Platform</p>"
+                + "      <p style='margin: 5px 0 0 0;'>© 2025 EV Power. All rights reserved.</p>"
+                + "    </div>"
+                + "  </div>"
+                + "</body>"
+                + "</html>";
     }
 }
