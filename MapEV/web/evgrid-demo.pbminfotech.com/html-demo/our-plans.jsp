@@ -1030,13 +1030,6 @@
                                     </div>
                                     <% } %>
 
-                                    <div class="pbmit-header-search-btn">
-
-                                        <a href="#" title="Search">
-                                            <i class="pbmit-base-icon-search-1"></i>
-
-                                        </a>
-                                    </div>
                                     <div class="pbmit-button-box-second">
 
                                         <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp">
@@ -1340,25 +1333,7 @@
 
                         <span class="payment-close" onclick="closeCccdModal()">&times;</span>
 
-                        <div class="payment-header" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
-                            <div style="text-align: center;">
-
-                                <div style="background: rgba(255,255,255,0.2);
-                                     width: 80px;
-                                     height: 80px;
-                                     margin: 0 auto 15px;
-                                     border-radius: 50%;
-                                     display: flex;
-                                     align-items: center;
-                                     justify-content: center;">
-                                    <i class='bxr bx-alert-triangle cccd-header-icon'></i>
-                                </div>
-                                <h3 style="color: #fff;
-                                    margin: 0;
-                                    font-size: 24px;
-                                    font-weight: 600;">CCCD Verification Required</h3>
-                            </div>
-                        </div>
+                        <div class="payment-header" style="background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);">  </div>
 
                         <div class="payment-body">
 

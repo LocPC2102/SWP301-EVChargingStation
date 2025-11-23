@@ -415,11 +415,6 @@
                                     </div>
                                     <% } %>
 
-                                    <div class="pbmit-header-search-btn">
-                                        <a href="#" title="Search">
-                                            <i class="pbmit-base-icon-search-1"></i>
-                                        </a>
-                                    </div>
                                     <div class="pbmit-button-box-second">
                                         <a class="pbmit-btn " href="http://localhost:8084/MapEV/map.jsp">
                                             <span class="pbmit-button-text">Find Station</span>
