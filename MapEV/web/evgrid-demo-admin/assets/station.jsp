@@ -2536,7 +2536,7 @@
                                     'Station: Active\n' +
                                     'All Poles: Active\n' +
                                     'All Connectors: Available\n\n' +
-                                    '🎉 Ready to serve users!';
+                                    'Ready to serve users!';
                         } else {
                             successMessage =
                                     'Station Status Updated!\n\n' +

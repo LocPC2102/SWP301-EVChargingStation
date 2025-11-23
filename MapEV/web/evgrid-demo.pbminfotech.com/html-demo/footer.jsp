@@ -7,35 +7,7 @@
                 <div class="pbmit-footer-widget-col-1 col-md-4">
                     <div class="widget">
                         <h2 class="widget-title">Subscribe to our newsletter</h2>
-                        <div class="pbmit-social-media">
-                            <h3 class="pbmit-social-title"> Follow us on </h3>
-                            <ul class="pbmit-social-links">
-                                <li class="pbmit-social-li pbmit-social-facebook">
-                                    <a title="Facebook" href="https://www.facebook.com/" target="_blank"
-                                       rel="noopener">
-                                        <span><i class="pbmit-base-icon-facebook-app-symbol"></i></span>
-                                    </a>
-                                </li>
-                                <li class="pbmit-social-li pbmit-social-twitter">
-                                    <a title="Twitter" href="https://www.twitter.com/" target="_blank"
-                                       rel="noopener">
-                                        <span><i class="pbmit-base-icon-twitter-2"></i></span>
-                                    </a>
-                                </li>
-                                <li class="pbmit-social-li pbmit-social-instagram">
-                                    <a title="Instagram" href="https://www.instagram.com/" target="_blank"
-                                       rel="noopener">
-                                        <span><i class="pbmit-base-icon-instagram"></i></span>
-                                    </a>
-                                </li>
-                                <li class="pbmit-social-li pbmit-social-youtube">
-                                    <a title="Youtube" href="https://www.youtube.com/" target="_blank"
-                                       rel="noopener">
-                                        <span><i class="pbmit-base-icon-youtube-play"></i></span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
+
                     </div>
                 </div>
                 <div class="pbmit-footer-widget-col-2 col-md-4">
@@ -45,14 +17,9 @@
                             <ul>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">Home</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/about-us.jsp">About us</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/services.jsp">Service</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/portfolio-m-grid-wide.jsp">Portfolio</a></li>
                                 <li><a href="${pageContext.request.contextPath}/ViewSubscriptionPlans">Our plans</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/blog-sortable-grid-view.jsp">Blogs</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/faq.jsp">FAQs</a></li>
-                                <!--<li><a href="http://localhost:8084/MapEV/index.jsp">Sign in</a></li>-->
 
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/contact-us.jsp">Contact</a></li>
                             </ul>
                         </div>
                     </aside>
@@ -63,8 +30,6 @@
                         <div class="textwidget">
                             <ul>
                                 <li><a href="http://localhost:8084/MapEV/map.jsp">Find station</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/privacy.jsp">Privacy policy</a></li>
-                                <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/sitemap.jsp">Sitemap</a></li>
                                 <li><a href="http://localhost:8084/MapEV/evgrid-demo.pbminfotech.com/html-demo/comingsoon.jsp">App mobile</a></li>
                             </ul>
                         </div>

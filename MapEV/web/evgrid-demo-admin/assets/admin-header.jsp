@@ -388,7 +388,7 @@
                     </svg>
                 </button>
 
-                <a href="/MapEV/evgrid-demo.pbminfotech.com/html-demo/index-2.jsp">
+                <a href="">
                     <img class="header-logo" src="${pageContext.request.contextPath}/evgrid-demo.pbminfotech.com/html-demo/images/logo.svg" alt="EVgrid Admin">
                 </a>
             </div>
