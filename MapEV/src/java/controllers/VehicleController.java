@@ -174,11 +174,10 @@ public class VehicleController extends HttpServlet {
 
                 // Kiểm tra biển số tồn tại (ngoại trừ xe hiện tại)
                 if (dao.licensePlateExists(licensePlate) && !licensePlate.equals(existingVehicle.getLicensePlate())) {
-                    request.setAttribute("error", "Biển số xe đã được sử dụng.");
+                    request.setAttribute("error", "This license plate already in use.");
                     request.getRequestDispatcher("/evgrid-demo.pbminfotech.com/html-demo/profile.jsp").forward(request, response);
                     return;
                 }
-
                 existingVehicle.setLicensePlate(licensePlate);
                 existingVehicle.setBrandName(brandName);
                 existingVehicle.setModelName(modelName);
